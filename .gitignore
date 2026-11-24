@@ -1,0 +1,25 @@
+# Claude Code local settings (may hold personal permissions/tokens)
+.claude/settings.local.json
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Native builds
+android/app/build/
+ios/build/
+ios/Pods/
+
+# Signing material - never commit
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+.DS_Store
+Thumbs.db
