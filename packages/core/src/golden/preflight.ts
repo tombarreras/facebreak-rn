@@ -87,13 +87,36 @@ export function preflight(input: PreflightInput): PreflightFinding[] {
       }
     }
   }
-  for (const name of MODEL_NAMES) {
-    if (!references.some((r) => r.model === name && r.level === 'model')) {
-      findings.push({
-        reason: 'stale-reference',
-        subject: `golden/references/model/${name}.json`,
-        message: `golden/references/model/${name}.json is missing: record the references with npm run golden:record`,
-      });
+  findings.push(...referenceCoverage(manifest, references));
+  return findings;
+}
+
+/**
+ * Every manifest fixture must be in the reference for its model and level (FR-008, FR-010,
+ * FR-012), so neither level can pass by comparing nothing. A model-level reference is always
+ * required; a pipeline-level reference is required for each model the manifest lists pipeline
+ * fixtures for (models without pipeline originals have none, research A-7).
+ */
+export function referenceCoverage(manifest: FixtureManifest, references: readonly ReferenceFile[]): PreflightFinding[] {
+  const findings: PreflightFinding[] = [];
+  for (const level of ['model', 'pipeline'] as const) {
+    for (const name of MODEL_NAMES) {
+      const expected = manifest.fixtures.filter((f) => f.level === level && f.models.includes(name)).map((f) => f.id);
+      const subject = `golden/references/${level}/${name}.json`;
+      const reference = references.find((r) => r.model === name && r.level === level);
+      if (!reference) {
+        if (level === 'model' || expected.length > 0) {
+          const listed = expected.length > 0 ? ` (the manifest lists ${expected.length} ${level}-level fixtures for ${name})` : '';
+          findings.push({ reason: 'stale-reference', subject, message: `${subject} is missing${listed}: record the references with npm run golden:record` });
+        }
+        continue;
+      }
+      const recorded = new Set(reference.outputs.map((o) => o.fixtureId));
+      const missing = expected.filter((id) => !recorded.has(id));
+      if (missing.length > 0) {
+        const shown = missing.slice(0, 3).join(', ') + (missing.length > 3 ? ` (+${missing.length - 3} more)` : '');
+        findings.push({ reason: 'stale-reference', subject, message: `${subject} has no output for manifest fixture ${shown}; ${RECORD_HINT}` });
+      }
     }
   }
   return findings;

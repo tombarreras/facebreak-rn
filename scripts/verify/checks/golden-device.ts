@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { GoldenFinding, GoldenPlatform, GoldenResults } from '@facebreak/core';
-import { buildReport, compare, failLine, formatReportMarkdown, parseGoldenResults } from '@facebreak/core';
+import { buildReport, compare, failLine, formatReportMarkdown, parseGoldenResults, referenceCoverage } from '@facebreak/core';
 
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 import { readGoldenFiles } from './golden-inputs.ts';
@@ -45,7 +45,14 @@ export function createGoldenDeviceCheck(
   return async (ctx: CheckContext): Promise<CheckOutcome> => {
     const outDir = join(ctx.artifactsDir, 'golden', platform);
     mkdirSync(outDir, { recursive: true });
-    const { references } = readGoldenFiles(ctx.repoRoot);
+    const { manifest, references } = readGoldenFiles(ctx.repoRoot);
+    // Every manifest fixture must have a reference at its level, so no level passes by comparing
+    // nothing (FR-010, FR-012).
+    const uncovered = referenceCoverage(manifest, references);
+    if (uncovered[0]) {
+      const more = uncovered.length > 1 ? ` (+${uncovered.length - 1} more)` : '';
+      return { status: 'fail', reason: `${uncovered[0].message}${more}` };
+    }
     const driver = makeDriver(ctx);
     try {
       await driver.prepare();

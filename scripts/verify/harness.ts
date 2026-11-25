@@ -5,7 +5,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 import type { CheckResult, VerifyRun } from '@facebreak/core';
-import { blockingPrerequisite, exitCodeFor, formatSummary, planRun, resolveBlocked, VerifyArgumentError } from '@facebreak/core';
+import { blockingPrerequisite, exitCodeFor, formatSummary, planRun, REASON_IOS_UNAVAILABLE, resolveBlocked, VerifyArgumentError } from '@facebreak/core';
 
 import { parseVerifyArgs, UsageError, USAGE } from './cli.ts';
 import type { HostDetails } from './host.ts';
@@ -14,6 +14,7 @@ import { runCommand } from './run-command.ts';
 import type { CheckContext, RunnerRegistry } from './types.ts';
 
 export const REASON_NOT_IMPLEMENTED = 'not implemented';
+export const REASON_IOS_REQUIRED_IN_CI = 'iOS unavailable on this CI runner (xcrun failed): the iOS job must run its iOS checks';
 
 export interface HarnessOptions {
   readonly argv: readonly string[];
@@ -69,10 +70,17 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
   mkdirSync(verifyDir, { recursive: true });
   const rel = (path: string) => toPosix(relative(repoRoot, path));
 
+  const requireIos = Boolean(env.CI) && args.platform === 'ios';
   const startedAt = new Date().toISOString();
   const results: CheckResult[] = [];
   for (const step of plan.steps) {
     if (step.action === 'skip') {
+      // The CI iOS job asks for --platform ios: there, an iOS-less runner is a failure, never a
+      // green job with no iOS check run (FR-019).
+      if (requireIos && step.reason === REASON_IOS_UNAVAILABLE) {
+        results.push({ id: step.id, status: 'fail', reason: REASON_IOS_REQUIRED_IN_CI, durationMs: 0, attempts: 1, details: [] });
+        continue;
+      }
       results.push({ id: step.id, status: 'not-run', reason: step.reason, durationMs: 0, attempts: 1, details: [] });
       continue;
     }

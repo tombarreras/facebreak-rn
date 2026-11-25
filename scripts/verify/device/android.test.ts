@@ -147,6 +147,23 @@ describe('AndroidDevice', () => {
     expect(calls.at(-1)).toEqual(['-s', 'emulator-5554', 'exec-out', 'run-as', 'com.thomasjbarrerasconsulting.faces.test', 'cat', 'files/golden-results.json']);
   });
 
+  it.each([
+    [0, 'run-as: package not debuggable: com.thomasjbarrerasconsulting.faces.test'],
+    [1, 'run-as: package not debuggable: com.thomasjbarrerasconsulting.faces.test'],
+  ])('fails fast, naming the step, when run-as refuses a non-debuggable package (exit %i)', async (exitCode, output) => {
+    const { d } = device(() => ({ exitCode, output }));
+    await expect(d.readAppFile('com.thomasjbarrerasconsulting.faces.test', 'files/golden-results.json')).rejects.toThrow(
+      /^read app file: run-as: package not debuggable.*debuggable for adb run-as/,
+    );
+    await expect(d.removeAppFile('com.thomasjbarrerasconsulting.faces.test', 'files/golden-results.json')).rejects.toThrow(/^clear app file: run-as: package not debuggable/);
+  });
+
+  it('clears an app file with run-as rm -f', async () => {
+    const { d, calls } = device(() => ({}));
+    await d.removeAppFile('pkg', 'files/x');
+    expect(calls.at(-1)).toEqual(['shell', 'run-as', 'pkg', 'rm', '-f', 'files/x']);
+  });
+
   it('returns undefined for a missing app file', async () => {
     const { d } = device(() => ({ exitCode: 1, output: 'cat: files/x: No such file or directory' }));
     await expect(d.readAppFile('pkg', 'files/x')).resolves.toBeUndefined();

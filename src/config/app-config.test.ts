@@ -1,8 +1,11 @@
 import type { ConfigContext } from 'expo/config';
 
-import appConfig, { ANDROID_VERSION_CODE, BASE_APP_ID } from '../../app.config';
+import type { AndroidConfig } from 'expo/config-plugins';
+
+import appConfig, { ANDROID_VERSION_CODE, BASE_APP_ID, makeApplicationDebuggable, withDebuggableTestBuild } from '../../app.config';
 
 const context = { config: {} } as unknown as ConfigContext;
+const manifestMod = (config: unknown) => (config as { mods?: { android?: { manifest?: unknown } } }).mods?.android?.manifest;
 
 function evaluate(variant: string | undefined) {
   const saved = process.env.APP_VARIANT;
@@ -62,5 +65,45 @@ describe('app.config.ts', () => {
   it('exposes the variant as EXPO_PUBLIC_APP_VARIANT', () => {
     evaluate('test');
     expect(process.env.EXPO_PUBLIC_APP_VARIANT).toBe('test');
+  });
+
+  // golden-android reads golden-results.json with `adb run-as`, which needs a debuggable package
+  // (research A-44); production and development must never get the plugin.
+  it('makes only the test build debuggable (an Android manifest mod on the test variant only)', () => {
+    expect(typeof manifestMod(evaluate('test'))).toBe('function');
+    for (const variant of ['production', 'development', undefined]) {
+      expect(manifestMod(evaluate(variant))).toBeUndefined();
+    }
+  });
+
+  it('withDebuggableTestBuild registers an Android manifest mod', () => {
+    const config = withDebuggableTestBuild({ name: 'x', slug: 'x' });
+    expect(typeof manifestMod(config)).toBe('function');
+  });
+
+  describe('makeApplicationDebuggable', () => {
+    const manifest = (applicationAttrs: Record<string, string>): AndroidConfig.Manifest.AndroidManifest => ({
+      manifest: {
+        $: { 'xmlns:android': 'http://schemas.android.com/apk/res/android' },
+        queries: [],
+        application: [{ $: { 'android:name': '.MainApplication', ...applicationAttrs } }],
+      },
+    });
+
+    it('sets android:debuggable and ignores lint HardcodedDebugMode, declaring the tools namespace', () => {
+      const result = makeApplicationDebuggable(manifest({}));
+      expect(result.manifest.$['xmlns:tools']).toBe('http://schemas.android.com/tools');
+      expect(result.manifest.application?.[0]?.$).toMatchObject({ 'android:debuggable': 'true', 'tools:ignore': 'HardcodedDebugMode' });
+    });
+
+    it('keeps existing tools:ignore entries and does not duplicate HardcodedDebugMode', () => {
+      const once = makeApplicationDebuggable(manifest({ 'tools:ignore': 'GoogleAppIndexingWarning' }));
+      const twice = makeApplicationDebuggable(once);
+      expect(twice.manifest.application?.[0]?.$['tools:ignore']).toBe('GoogleAppIndexingWarning,HardcodedDebugMode');
+    });
+
+    it('throws when the manifest has no <application>', () => {
+      expect(() => makeApplicationDebuggable({ manifest: { $: { 'xmlns:android': 'x' }, queries: [] } })).toThrow(/<application>/);
+    });
   });
 });

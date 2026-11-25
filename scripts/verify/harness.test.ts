@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { CheckId, VerifyRun } from '@facebreak/core';
 import { CHECK_IDS, exitCodeFor, validateVerifyRun } from '@facebreak/core';
 
-import { REASON_NOT_IMPLEMENTED, runVerify } from './harness.ts';
+import { REASON_IOS_REQUIRED_IN_CI, REASON_NOT_IMPLEMENTED, runVerify } from './harness.ts';
 import type { HostDetails } from './host.ts';
 import type { CheckRunner, RunnerRegistry } from './types.ts';
 
@@ -165,6 +165,31 @@ describe('verify harness', () => {
     for (const id of ['build-ios', 'golden-ios', 'e2e-ios'] as const) {
       expect(status(summary, id)).toMatchObject({ status: 'not-run', reason: 'iOS unavailable on this host' });
     }
+  });
+
+  it('fails the iOS checks, never not-run, when CI asks for --platform ios on a host without iOS', async () => {
+    const code = await runVerify({
+      argv: ['--only', 'build-ios,golden-ios,e2e-ios', '--platform', 'ios'],
+      repoRoot,
+      runners: allPassing(),
+      detectHost: () => linux,
+      env: { CI: 'true' },
+      write: () => undefined,
+      writeError: () => undefined,
+    });
+    const summary = JSON.parse(readFileSync(join(repoRoot, 'artifacts', 'verify', 'summary.json'), 'utf8')) as VerifyRun;
+    expect(code).toBe(1);
+    expect(status(summary, 'build-ios')).toMatchObject({ status: 'fail', reason: REASON_IOS_REQUIRED_IN_CI });
+    // golden-ios and e2e-ios depend on build-ios, so they are reported as blocked by it.
+    for (const id of ['golden-ios', 'e2e-ios'] as const) expect(status(summary, id)?.status).toBe('fail');
+    expect(summary.checks.some((c) => c.status === 'not-run' || c.status === 'pass')).toBe(false);
+    expect(validateVerifyRun(summary)).toEqual([]);
+  });
+
+  it('keeps iOS checks not-run locally with --platform ios on a host without iOS', async () => {
+    const { code, summary } = await verify(['--only', 'build-ios', '--platform', 'ios'], allPassing(), linux);
+    expect(code).toBe(0);
+    expect(status(summary, 'build-ios')).toMatchObject({ status: 'not-run' });
   });
 
   it('fills in a reason when a failing runner gives none', async () => {

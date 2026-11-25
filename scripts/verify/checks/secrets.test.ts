@@ -53,7 +53,16 @@ describe('secrets check', () => {
     const git = ctx.commands.find((c) => c.args[0] === 'git');
     const dir = ctx.commands.find((c) => c.args[0] === 'dir');
     expect(git?.args).toEqual(expect.arrayContaining(['--log-opts=origin/main..HEAD', '--config', join(root, '.gitleaks.toml'), '--redact']));
-    expect(dir?.args).toEqual(expect.arrayContaining(['--config', join(root, '.gitleaks.toml'), '--redact', root]));
+    expect(dir?.args).toEqual(expect.arrayContaining(['--config', join(root, '.gitleaks.toml'), '--redact']));
+  });
+
+  it('scans the working tree as "." from the repo root so the anchored allowlist paths match', async () => {
+    const ctx = fakeContext({ id: 'secrets', repoRoot: root });
+    await secrets(ctx);
+    const dir = ctx.commands.find((c) => c.args[0] === 'dir');
+    expect(dir?.args.at(-1)).toBe('.');
+    expect(dir?.args).not.toContain(root);
+    expect(dir?.options.cwd).toBe(root);
   });
 
   it('fails on a finding, naming the file and rule but never the secret value', async () => {

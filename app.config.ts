@@ -1,4 +1,6 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import type { AndroidConfig, ConfigPlugin } from 'expo/config-plugins';
+import { withAndroidManifest } from 'expo/config-plugins';
 
 // Build variants (research §3). The default is production so that a build without APP_VARIANT
 // can never contain test-only code.
@@ -21,6 +23,32 @@ export function resolveVariant(value: string | undefined): AppVariant {
   throw new Error(`APP_VARIANT must be development, test or production (got "${value}")`);
 }
 
+/**
+ * Marks the test build's <application> android:debuggable="true" (research A-44). The verify
+ * harness reads golden-results.json from the app's private files with `adb run-as`, which only
+ * works on a debuggable package. The manifest attribute is used, not the Gradle buildType flag,
+ * so BuildConfig.DEBUG stays false and the release build keeps its embedded bundle and no dev
+ * support. Lint's HardcodedDebugMode is ignored for this attribute only. Never applied to
+ * production or development.
+ */
+export function makeApplicationDebuggable(manifest: AndroidConfig.Manifest.AndroidManifest): AndroidConfig.Manifest.AndroidManifest {
+  const root = manifest.manifest;
+  const application = root.application?.[0];
+  if (!application) throw new Error('AndroidManifest.xml has no <application> element');
+  root.$['xmlns:tools'] ??= 'http://schemas.android.com/tools';
+  application.$['android:debuggable'] = 'true';
+  const ignored = (application.$['tools:ignore'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!ignored.includes('HardcodedDebugMode')) ignored.push('HardcodedDebugMode');
+  application.$['tools:ignore'] = ignored.join(',');
+  return manifest;
+}
+
+export const withDebuggableTestBuild: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (c) => {
+    c.modResults = makeApplicationDebuggable(c.modResults);
+    return c;
+  });
+
 export default function appConfig({ config }: ConfigContext): ExpoConfig {
   // Expo's and Node's ProcessEnv declarations conflict and make indexed access `any`, so read
   // the environment through an explicit record type.
@@ -38,7 +66,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
   ];
   if (variant === 'development') plugins.push('expo-dev-client');
 
-  return {
+  const result: ExpoConfig = {
     ...config,
     name,
     slug: 'facebreak',
@@ -64,4 +92,6 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       appVariant: variant,
     },
   };
+  // A function plugin is applied directly: ExpoConfig['plugins'] holds only named plugins.
+  return variant === 'test' ? withDebuggableTestBuild(result) : result;
 }

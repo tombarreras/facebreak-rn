@@ -38,3 +38,32 @@ describe('.gitleaks.toml (research A-23)', () => {
     expect(flagged(path)).toBe(false);
   });
 });
+
+/** The `paths = [...]` regexes of the [[allowlists]] blocks. */
+function allowlistPaths(): RegExp[] {
+  const blocks = [...text.matchAll(/\[\[allowlists\]\][\s\S]*?paths\s*=\s*\[([\s\S]*?)\]\s*(?:\n\[|$)/g)];
+  return blocks.flatMap((b) => [...(b[1] ?? '').matchAll(/'''([^']+)'''/g)].map((m) => new RegExp(m[1] ?? '')));
+}
+
+const allowed = (path: string) => allowlistPaths().some((r) => r.test(path));
+
+// The secrets check scans "." from the repo root, so gitleaks reports repo-relative paths
+// (scripts/verify/checks/secrets.ts); the allowlist is written for those.
+describe('.gitleaks.toml allowlist (repo-relative paths)', () => {
+  it.each([
+    'android/app/debug.keystore',
+    'ios/Pods/x.p12',
+    'node_modules/pkg/a.keystore',
+    'artifacts/verify/gitleaks-dir.json',
+    'packages/core/build/index.js',
+    '.claude/settings.local.json',
+    'assets/models/AgeModel.tflite',
+    'fixtures/private/model/a.jpg',
+  ])('allowlists the gitignored path %s', (path) => {
+    expect(allowed(path)).toBe(true);
+  });
+
+  it.each(['src/release.keystore', 'scripts/android/upload.jks', 'src/ios/key.p8', 'app.config.ts'])('does not allowlist %s', (path) => {
+    expect(allowed(path)).toBe(false);
+  });
+});

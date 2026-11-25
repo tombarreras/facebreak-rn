@@ -158,13 +158,23 @@ export class AndroidDevice {
   }
 
   /** Reads a file from the app's private files with `run-as`, or undefined when it is missing. */
+  /** Throws when run-as itself refuses the package (not debuggable, unknown), naming the step. */
+  private static checkRunAs(step: string, packageName: string, output: string): void {
+    const refused = /run-as: (?:package not debuggable|unknown package|package .* is unknown|.*not an application)[^\r\n]*/i.exec(output);
+    if (refused) {
+      throw new DeviceStepError(step, `${refused[0].trim()} (${packageName}); the test build must be debuggable for adb run-as (research A-44)`);
+    }
+  }
+
   async readAppFile(packageName: string, path: string): Promise<string | undefined> {
     const result = await this.adbRun(['exec-out', 'run-as', packageName, 'cat', path], { timeoutMs: 60_000 });
+    AndroidDevice.checkRunAs('read app file', packageName, result.output);
     if (result.exitCode !== 0 || /No such file/.test(result.output)) return undefined;
     return result.output;
   }
 
   async removeAppFile(packageName: string, path: string): Promise<void> {
-    await this.adbRun(['shell', 'run-as', packageName, 'rm', '-f', path], { timeoutMs: 30_000 });
+    const result = await this.adbRun(['shell', 'run-as', packageName, 'rm', '-f', path], { timeoutMs: 30_000 });
+    AndroidDevice.checkRunAs('clear app file', packageName, result.output);
   }
 }

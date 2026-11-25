@@ -20,3 +20,4 @@ name: missing-fixture
     text: ".*synthetic/does-not-exist.*"
 - assertNotVisible:
     id: main-screen
+- takeScreenshot: missing-fixture-end

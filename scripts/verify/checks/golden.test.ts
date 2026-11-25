@@ -197,6 +197,27 @@ describe('golden-android check', () => {
     expect(outcome).toEqual({ status: 'fail', reason: 'install: timed out after 2m' });
   });
 
+  it('fails before launching when a reference leaves out manifest fixtures', async () => {
+    writeReferences(root, lock, (r) => (r.model === 'JawModel5' ? { ...r, outputs: r.outputs.slice(0, 2) } : r));
+    const calls: string[] = [];
+    const outcome = await check(driver([JSON.stringify(results(lock))], calls))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('golden/references/model/JawModel5.json has no output for manifest fixture jaw/model-03');
+    expect(calls).toEqual([]);
+  });
+
+  it('fails when the manifest lists pipeline fixtures but no pipeline reference exists', async () => {
+    const manifestPath = join(root, 'golden', 'fixtures.manifest.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { fixtures: Record<string, unknown>[] };
+    const first = manifest.fixtures.find((f) => f.id === 'jaw/model-01') ?? {};
+    manifest.fixtures.push({ ...first, id: 'jaw/pipeline-01', level: 'pipeline', file: 'jaw/pipeline-01.png' });
+    manifest.fixtures.sort((a, b) => (String(a.id) < String(b.id) ? -1 : 1));
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+    const outcome = await check(driver([JSON.stringify(results(lock))]))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('golden/references/pipeline/JawModel5.json is missing');
+  });
+
   it('covers all 14 models', () => {
     expect(lock.models.map((m) => m.name)).toEqual([...MODEL_NAMES]);
   });

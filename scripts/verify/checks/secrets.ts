@@ -56,7 +56,9 @@ export async function secrets(ctx: CheckContext): Promise<CheckOutcome> {
   const range = hasMain ? ['--log-opts=origin/main..HEAD'] : [];
   if (!hasMain) ctx.log('[secrets] origin/main not found: scanning the whole history\n');
   const git = await ctx.run(gitleaks, ['git', ...range, ...common, '--report-path', gitReport, ctx.repoRoot], { timeoutMs: 10 * 60_000 });
-  const dir = await ctx.run(gitleaks, ['dir', ...common, '--report-path', dirReport, ctx.repoRoot], { timeoutMs: 10 * 60_000 });
+  // Scan "." from the repo root so gitleaks reports repo-relative paths: the `^`-anchored
+  // allowlist entries in .gitleaks.toml (android/, ios/, assets/models/, ...) match only those.
+  const dir = await ctx.run(gitleaks, ['dir', ...common, '--report-path', dirReport, '.'], { cwd: ctx.repoRoot, timeoutMs: 10 * 60_000 });
 
   const root = ctx.repoRoot.replace(/\\/g, '/').toLowerCase();
   const relative = (file?: string) => {

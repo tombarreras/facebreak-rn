@@ -676,3 +676,47 @@ maintainer. Converge appended T126 for the failing check and marked it `BLOCKED:
 because its blocker (no 4 KB page-size emulator or device, see the T096 attempt) was re-checked
 and still applies. This stops later implement passes from retrying it, or from weakening the
 check to make it pass.
+
+## 15d. Assumptions added while addressing review findings (iteration 1)
+
+**A-44** (debuggable test build for `adb run-as`): `golden-android` reads and clears
+`files/golden-results.json` with `adb run-as`, which Android refuses for a package that is not
+debuggable, and `build-android` builds the release buildType (embedded bundle, A-24). The test
+variant therefore gets a config plugin in `app.config.ts` (`withDebuggableTestBuild`) that sets
+`android:debuggable="true"` on `<application>` and adds `tools:ignore="HardcodedDebugMode"` so
+`lintVitalRelease` does not stop the build. The manifest attribute is used rather than the
+Gradle `debuggable true` buildType flag, because the flag also turns `BuildConfig.DEBUG` on, which
+enables React Native dev support (Metro) in the test build. Production and development never get
+the plugin (unit-tested in `src/config/app-config.test.ts`). `AndroidDevice.readAppFile` and
+`removeAppFile` now fail fast, naming the step, when `run-as` reports the package is not
+debuggable, instead of polling until the 10-minute golden budget runs out.
+
+**A-45** (gitleaks `dir` scan source): the `secrets` check runs `gitleaks dir .` with the repo root
+as the working directory, so findings carry repo-relative paths and the `^`-anchored allowlist
+entries in `.gitleaks.toml` (android/, ios/, packages/core/build/, .claude/settings.local.json,
+assets/models/, fixtures/private/) match. With an absolute source they never matched, and a local
+`expo prebuild` (android/app/debug.keystore) or downloaded private assets failed the check. The
+anchors are kept (not loosened to `(^|[\/])`) so that, for example, a `src/ios/x.p8` is still
+flagged. Verified with the project-local gitleaks 8.30.1 in a scratch directory.
+
+**A-46** (reference coverage, FR-008/FR-010/FR-012): `golden-preflight` and the on-device golden
+checks now require every manifest fixture to have an output in the reference for its model and
+level (`referenceCoverage` in `packages/core/src/golden/preflight.ts`). A model-level reference
+is always required; a pipeline-level reference is required for every model the manifest lists
+pipeline fixtures for (models without pipeline originals need none, A-7). A missing or partial
+reference is a `stale-reference` finding with the `npm run golden:record` fix. `golden-android`
+and `golden-ios` check coverage before touching the device, so neither level can pass by
+comparing nothing.
+
+**A-47** (iOS job in CI): when `CI` is set and verify is run with `--platform ios`, an iOS check
+that the plan would skip as "iOS unavailable on this host" is recorded as a failure instead of
+not-run, so the CI iOS job cannot go green without running an iOS check (FR-019). Locally, and in
+runs without `--platform ios`, the not-run behaviour is unchanged.
+
+**A-48** (e2e screenshots, FR-016): every Maestro flow ends with a `takeScreenshot` step, because
+`--test-output-dir` saves screenshots automatically only on failure.
+
+Not fixable in code (still BLOCKED, maintainer action): the golden references are not recorded
+(T096/T126; needs a 4 KB page-size emulator image or a device), and the e2e, golden-device and CI
+validations (T065, T100, T108, T120, T122-T125) have not been run (needs NDK/CMake, Maestro, the
+fixture publish and a pushed PR).
