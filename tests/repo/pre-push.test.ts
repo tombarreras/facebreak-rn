@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -9,8 +9,27 @@ const MESSAGE = 'Direct pushes to main are not allowed. Open a pull request.';
 const SHA = '1'.repeat(40);
 const ZERO = '0'.repeat(40);
 
+/**
+ * The POSIX shell git itself uses to run hooks. On Windows, Git for Windows bundles sh.exe, but
+ * `sh` is only on PATH in Git Bash (not in PowerShell or cmd), so fall back to git's own copy.
+ */
+function resolveSh(): string {
+  if (process.platform !== 'win32') return 'sh';
+  if (!spawnSync('sh', ['-c', 'exit 0']).error) return 'sh';
+  const execPath = spawnSync('git', ['--exec-path'], { encoding: 'utf8' }).stdout.trim();
+  // <git root>/mingw64/libexec/git-core -> <git root>
+  const gitRoot = resolve(execPath, '..', '..', '..');
+  const candidate = [join(gitRoot, 'usr', 'bin', 'sh.exe'), join(gitRoot, 'bin', 'sh.exe')].find((p) =>
+    existsSync(p),
+  );
+  if (!candidate) throw new Error(`Cannot find the sh.exe bundled with git (looked under ${gitRoot}).`);
+  return candidate;
+}
+
+const SH = resolveSh();
+
 function runHook(stdin: string) {
-  return spawnSync('sh', [hook, 'origin', 'git@example.invalid:x/y.git'], { input: stdin, encoding: 'utf8' });
+  return spawnSync(SH, [hook, 'origin', 'git@example.invalid:x/y.git'], { input: stdin, encoding: 'utf8' });
 }
 
 function git(cwd: string, ...args: string[]) {

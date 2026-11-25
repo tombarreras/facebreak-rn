@@ -1,9 +1,11 @@
 // secrets (FR-023, research A-18, A-23): gitleaks over the PR's commits (origin/main..HEAD) and the
 // working tree, with .gitleaks.toml. Locally it is not-run when gitleaks is not installed; in CI
-// (CI set) a missing gitleaks is a failure. Reasons name the file and rule, never the secret.
+// (CI set) a missing gitleaks is a failure. Without GITLEAKS_BIN, a project-local install made by
+// `node scripts/ci/install-gitleaks.ts` (node_modules/.cache) is used before PATH (research A-41). Reasons name the file and rule, never the secret.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { gitleaksBinaryPath, projectLocalDir } from '../../ci/install-gitleaks.ts';
 import type { CheckContext, CheckOutcome } from '../types.ts';
 import { exited } from './tool.ts';
 
@@ -36,7 +38,8 @@ function readReport(path: string): GitleaksFinding[] {
 }
 
 export async function secrets(ctx: CheckContext): Promise<CheckOutcome> {
-  const gitleaks = ctx.env.GITLEAKS_BIN ?? 'gitleaks';
+  const local = gitleaksBinaryPath(projectLocalDir(ctx.repoRoot));
+  const gitleaks = ctx.env.GITLEAKS_BIN ?? (existsSync(local) ? local : 'gitleaks');
   const version = await ctx.run(gitleaks, ['version'], { timeoutMs: 30_000 });
   if (version.exitCode !== 0) {
     return ctx.ci

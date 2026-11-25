@@ -49,13 +49,23 @@ const defaultExtract = (archive: string, intoDir: string) => {
   if (result.status !== 0) throw new Error(`could not extract ${archive}: ${result.stderr}`);
 };
 
+/** Where installGitleaks puts the binary for a target directory and platform. */
+export function gitleaksBinaryPath(targetDir: string, key: string = platformKey()): string {
+  return join(resolve(targetDir, `gitleaks-${GITLEAKS_VERSION}`), key.startsWith('windows') ? 'gitleaks.exe' : 'gitleaks');
+}
+
+/** The default project-local install directory used when no target directory is given. */
+export function projectLocalDir(repoRoot: string): string {
+  return join(repoRoot, 'node_modules', '.cache');
+}
+
 /** Installs gitleaks into targetDir and returns the binary path. */
 export async function installGitleaks(options: InstallOptions): Promise<string> {
   const key = options.platformKey ?? platformKey();
   const expected = (options.pins ?? GITLEAKS_SHA256)[key];
   if (!expected) throw new Error(`no pinned gitleaks ${GITLEAKS_VERSION} checksum for ${key}`);
-  const dir = resolve(options.targetDir, `gitleaks-${GITLEAKS_VERSION}`);
-  const binary = join(dir, key.startsWith('windows') ? 'gitleaks.exe' : 'gitleaks');
+  const binary = gitleaksBinaryPath(options.targetDir, key);
+  const dir = dirname(binary);
   const name = assetName(key);
   const url = `https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${name}`;
   const bytes = await (options.download ?? defaultDownload)(url);
@@ -77,7 +87,7 @@ export async function installGitleaks(options: InstallOptions): Promise<string> 
 
 if (import.meta.main) {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-  const target = process.argv[2] ?? process.env.RUNNER_TEMP ?? join(repoRoot, 'node_modules', '.cache');
+  const target = process.argv[2] ?? process.env.RUNNER_TEMP ?? projectLocalDir(repoRoot);
   installGitleaks({ targetDir: target }).then(
     (binary) => {
       console.log(binary);

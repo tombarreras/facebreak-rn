@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import type { FakeCommand } from '../test-support/fake-context.ts';
 import { fakeContext } from '../test-support/fake-context.ts';
+import { gitleaksBinaryPath, projectLocalDir } from '../../ci/install-gitleaks.ts';
 import { describeFindings, REASON_NOT_INSTALLED, secrets } from './secrets.ts';
 
 describe('secrets check', () => {
@@ -18,6 +19,25 @@ describe('secrets check', () => {
   it('is not-run (gitleaks not installed) locally when gitleaks is missing', async () => {
     const outcome = await secrets(fakeContext({ id: 'secrets', repoRoot: root, answer: missing }));
     expect(outcome).toEqual({ status: 'not-run', reason: REASON_NOT_INSTALLED });
+  });
+
+  it('uses the project-local install in node_modules/.cache when GITLEAKS_BIN is not set', async () => {
+    const local = gitleaksBinaryPath(projectLocalDir(root));
+    mkdirSync(join(local, '..'), { recursive: true });
+    writeFileSync(local, '');
+    const ctx = fakeContext({ id: 'secrets', repoRoot: root });
+    await secrets(ctx);
+    expect(ctx.commands.find((c) => c.args[0] === 'version')?.command).toBe(local);
+    expect(ctx.commands.find((c) => c.args[0] === 'dir')?.command).toBe(local);
+  });
+
+  it('prefers GITLEAKS_BIN over the project-local install', async () => {
+    const local = gitleaksBinaryPath(projectLocalDir(root));
+    mkdirSync(join(local, '..'), { recursive: true });
+    writeFileSync(local, '');
+    const ctx = fakeContext({ id: 'secrets', repoRoot: root, env: { GITLEAKS_BIN: 'custom-gitleaks' } });
+    await secrets(ctx);
+    expect(ctx.commands.find((c) => c.args[0] === 'version')?.command).toBe('custom-gitleaks');
   });
 
   it('fails in CI when gitleaks is missing', async () => {

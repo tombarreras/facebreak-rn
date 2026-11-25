@@ -572,6 +572,28 @@ test use the measured values; the comment in the native app is inaccurate, the c
 images are not yet in `faces-ml-models` (T093, maintainer). If the maintainer changes the
 selection, `fixtures:select`, `fixtures:publish` and `golden:record` run again.
 
+## 15b. Assumptions added while fixing verify failures (iteration 1)
+
+**A-40** (workspace packages in Metro): `metro.config.js` resolves each workspace package from
+the root `package.json` `workspaces` (today only `@facebreak/core`) straight to its directory
+under `packages/`, in every variant, before the production stub redirect. Reason: on Windows npm
+links `node_modules/@facebreak/core` with a junction whose target it stores with a lowercase
+drive letter (`c:...`). Metro follows the link to a path that its case-sensitive file map
+keys as `C:...`, so `release-guard` failed with "Unable to resolve module @facebreak/core"
+whenever Node was started from PowerShell or cmd. (Git Bash happened to work.) Linux and macOS are
+unaffected, and resolution there is the same.
+
+**A-41** (project-local gitleaks; extends A-18): when `GITLEAKS_BIN` is not set, `secrets`
+uses `node_modules/.cache/gitleaks-8.30.1/gitleaks[.exe]` if it exists, and PATH otherwise. That
+is where `node scripts/ci/install-gitleaks.ts` puts the checksum-verified binary when it gets no
+target directory. It is still not a global install, and `not-run` without gitleaks is unchanged.
+
+**A-42** (pre-push hook test on Windows): `tests/repo/pre-push.test.ts` runs the hook with the
+`sh.exe` that ships with Git for Windows (found from `git --exec-path`) when `sh` is not on
+PATH. Git uses that same shell to run hooks, and `sh` is on PATH only inside Git Bash. The
+assertions are unchanged. Before this fix, the four direct hook tests failed when run from
+PowerShell because the spawn failed (status `null`), not because the hook was wrong.
+
 ## 15. Validation log
 
 Implementation tasks record the outcome of each manual or one-off check here (planted failures,
