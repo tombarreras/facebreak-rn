@@ -1,0 +1,80 @@
+// Every src/testing/ module imported from outside src/testing/ needs a production stub with the
+// same exports in src/testing-stub/ (research A-34), because metro.config.js redirects those
+// imports in production builds.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, normalize, relative, resolve, sep } from 'node:path';
+
+const repoRoot = resolve(__dirname, '..', '..');
+const testingDir = join(repoRoot, 'src', 'testing');
+const stubDir = join(repoRoot, 'src', 'testing-stub');
+
+function walk(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+const isSource = (f: string) => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !/\.generated\.ts$/.test(f);
+
+function resolveModule(fromFile: string, specifier: string): string | undefined {
+  const base = normalize(join(dirname(fromFile), specifier));
+  for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx')]) {
+    if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
+  }
+  return undefined;
+}
+
+/** src/testing modules imported from app/ or src/ (outside src/testing/), as paths relative to src/testing/. */
+function importedTestingModules(): string[] {
+  const files = [...walk(join(repoRoot, 'app')), ...walk(join(repoRoot, 'src'))]
+    .filter(isSource)
+    .filter((f) => !f.startsWith(testingDir + sep));
+  const found = new Set<string>();
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    for (const match of text.matchAll(/(?:import|export)[^'"]*?from\s*['"](\.[^'"]+)['"]|import\(\s*['"](\.[^'"]+)['"]\s*\)|require\(\s*['"](\.[^'"]+)['"]\s*\)/g)) {
+      const specifier = match[1] ?? match[2] ?? match[3];
+      if (!specifier) continue;
+      const target = resolveModule(file, specifier);
+      if (target?.startsWith(testingDir + sep)) found.add(relative(testingDir, target));
+    }
+  }
+  return [...found].sort();
+}
+
+/** Names of the runtime exports of a module (types and interfaces are ignored). */
+function runtimeExports(file: string): string[] {
+  const text = readFileSync(file, 'utf8');
+  const names = new Set<string>();
+  for (const m of text.matchAll(/^export\s+(?:async\s+)?(?:const|let|var|function\*?|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    if (m[1]) names.add(m[1]);
+  }
+  for (const m of text.matchAll(/^export\s+\{([^}]*)\}/gm)) {
+    for (const part of (m[1] ?? '').split(',')) {
+      const trimmed = part.trim();
+      if (!trimmed || trimmed.startsWith('type ')) continue;
+      const alias = trimmed.split(/\s+as\s+/).pop();
+      if (alias) names.add(alias.trim());
+    }
+  }
+  if (/^export\s+default\b/m.test(text)) names.add('default');
+  return [...names].sort();
+}
+
+describe('production stubs for src/testing/ (research A-34)', () => {
+  const modules = importedTestingModules();
+
+  it('finds the src/testing modules the app imports', () => {
+    expect(modules).toContain('fake-frame-source.ts');
+  });
+
+  it.each(modules.length > 0 ? modules : ['(none)'])('%s has a stub with the same exports', (module) => {
+    const stub = join(stubDir, module);
+    if (!existsSync(stub)) {
+      throw new Error(`missing stub: src/testing-stub/${module.split(sep).join('/')} (for src/testing/${module})`);
+    }
+    expect(runtimeExports(stub)).toEqual(runtimeExports(join(testingDir, module)));
+  });
+});

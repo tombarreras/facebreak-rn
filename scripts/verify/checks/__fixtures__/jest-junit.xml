@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="11" failures="1" errors="0" time="0.648">
+  <testsuite name="planted" errors="0" failures="1" skipped="0" timestamp="2026-11-25T03:58:02" time="0.51" tests="2">
+    <testcase classname="planted &gt; nested" name="fails on purpose" time="0.003" file="packages\core\src\__planted__\planted.test.ts">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+    at Object.toBe (packages\core\src\__planted__\planted.test.ts:4:46)
+    at Promise.finally.completed (node_modules\jest-circus\build\jestAdapterInit.js:1834:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (node_modules\jest-circus\build\jestAdapterInit.js:1774:10)
+    at _callCircusTest (node_modules\jest-circus\build\jestAdapterInit.js:1167:40)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at _runTestInContext (node_modules\jest-circus\build\jestAdapterInit.js:1103:3)
+    at runTestWithContext (node_modules\jest-circus\build\jestAdapterInit.js:996:5)
+    at _runTestsForDescribeBlockOnce (node_modules\jest-circus\build\jestAdapterInit.js:1008:11)
+    at _runTestsForDescribeBlock (node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+    at _runTestsForDescribeBlockOnce (node_modules\jest-circus\build\jestAdapterInit.js:1003:11)
+    at _runTestsForDescribeBlock (node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+    at _runTestsForDescribeBlockOnce (node_modules\jest-circus\build\jestAdapterInit.js:1003:11)
+    at _runTestsForDescribeBlock (node_modules\jest-circus\build\jestAdapterInit.js:824:5)
+    at run (node_modules\jest-circus\build\jestAdapterInit.js:789:3)
+    at runAndTransformResultsToJestFormat (node_modules\jest-circus\build\jestAdapterInit.js:2300:21)
+    at jestAdapter (node_modules\jest-circus\build\runner.js:111:19)
+    at runTestInternal (node_modules\jest-runner\build\index.js:247:16)
+    at runTest (node_modules\jest-runner\build\index.js:315:7)</failure>
+    </testcase>
+    <testcase classname="planted" name="passes" time="0" file="packages\core\src\__planted__\planted.test.ts">
+    </testcase>
+  </testsuite>
+  <testsuite name="resolveBlocked" errors="0" failures="0" skipped="0" timestamp="2026-11-25T03:58:03" time="0.021" tests="9">
+    <testcase classname="resolveBlocked" name="fails a check whose prerequisite failed, with blockedBy set" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="resolveBlocked" name="keeps the own result of independent checks (US1 AC3)" time="0.001" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="resolveBlocked" name="does not block on a prerequisite that passed, was not run or is absent" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="resolveBlocked" name="names the first failed prerequisite in contract order" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="resolveBlocked" name="does not change the input" time="0.001" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="blockingPrerequisite" name="returns the failed prerequisite or undefined" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="exitCodeFor" name="is 1 if and only if a check failed" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="exitCodeFor" name="never fails for flaky or not-run checks" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+    <testcase classname="exitCodeFor" name="is 0 for an empty run" time="0" file="packages\core\src\verify\aggregate.test.ts">
+    </testcase>
+  </testsuite>
+</testsuites>

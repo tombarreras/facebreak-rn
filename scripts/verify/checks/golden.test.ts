@@ -1,0 +1,265 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import type { GoldenResults, ModelsLock, ReferenceFile } from '@facebreak/core';
+import { MODEL_NAMES, MODEL_SLUGS, toCanonicalJson } from '@facebreak/core';
+
+import { fakeRepoFiles, writeGoldenInputs } from '../../test-support/golden-files.ts';
+import { fakeContext } from '../test-support/fake-context.ts';
+import type { GoldenDriver } from './golden-device.ts';
+import { createGoldenDeviceCheck, GOLDEN_BUDGET_MS } from './golden-device.ts';
+import { goldenPreflight } from './golden-preflight.ts';
+
+const SCORES = { A: 0.25, B: 0.75 };
+
+function writeReferences(root: string, lock: ModelsLock, mutate: (r: ReferenceFile) => ReferenceFile = (r) => r) {
+  for (const model of lock.models) {
+    const reference: ReferenceFile = {
+      version: 1,
+      model: model.name,
+      level: 'model',
+      modelSha256: model.sha256,
+      recordedAt: '2026-11-25T00:00:00Z',
+      recorder: 'tools/golden-recorder/GoldenReferenceRecorderTest.kt',
+      runtimeVersion: '2.7.0',
+      device: 'emulator',
+      outputs: [1, 2, 3, 4, 5].map((i) => ({
+        fixtureId: `${MODEL_SLUGS[model.name]}/model-0${i}`,
+        inputSha256: 'b'.repeat(64),
+        faceFound: true,
+        topLabels: ['B'],
+        scores: SCORES,
+      })),
+    };
+    const dir = join(root, 'golden', 'references', 'model');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, `${model.name}.json`), toCanonicalJson('reference', mutate(reference)));
+  }
+}
+
+function results(lock: ModelsLock, overrides: Partial<GoldenResults> = {}, scores: Record<string, number> = SCORES): GoldenResults {
+  return {
+    version: 1,
+    platform: 'android',
+    appVariant: 'test',
+    runtime: 'react-native-fast-tflite 3.0.1',
+    startedAt: '2026-11-25T00:00:00Z',
+    finishedAt: '2026-11-25T00:01:00Z',
+    error: null,
+    results: lock.models.flatMap((m) =>
+      [1, 2, 3, 4, 5].map((i) => ({
+        fixtureId: `${MODEL_SLUGS[m.name]}/model-0${i}`,
+        model: m.name,
+        level: 'model' as const,
+        modelSha256: m.sha256,
+        inputSha256: 'b'.repeat(64),
+        faceFound: true,
+        topLabels: Object.keys(scores).filter((k) => scores[k] === Math.max(...Object.values(scores))),
+        scores,
+        durationMs: 10,
+      })),
+    ),
+    ...overrides,
+  };
+}
+
+describe('golden-preflight check', () => {
+  let root: string;
+  let lock: ModelsLock;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-gp-'));
+    const files = fakeRepoFiles();
+    lock = writeGoldenInputs(root, files).lock;
+    for (const [path, bytes] of files) {
+      const out = path.startsWith('facebreak-rn-fixtures/')
+        ? join(root, 'fixtures', 'private', ...path.replace('facebreak-rn-fixtures/', '').split('/'))
+        : join(root, 'assets', 'models', path);
+      mkdirSync(join(out, '..'), { recursive: true });
+      writeFileSync(out, bytes);
+    }
+    writeReferences(root, lock);
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it('passes when everything is present and current', async () => {
+    const ctx = fakeContext({ id: 'golden-preflight', repoRoot: root });
+    expect(await goldenPreflight(ctx, { runParity: false })).toEqual({ status: 'pass' });
+  });
+
+  it('turns a missing model into fail with the fetch fix message', async () => {
+    rmSync(join(root, 'assets', 'models', 'JawModel5.tflite'));
+    const outcome = await goldenPreflight(fakeContext({ id: 'golden-preflight', repoRoot: root }), { runParity: false });
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('assets/models/JawModel5.tflite is missing; models unavailable: run npm run assets:fetch');
+  });
+
+  it('turns a stale reference into fail with the golden:record fix', async () => {
+    writeReferences(root, lock, (r) => (r.model === 'AgeModel5' ? { ...r, modelSha256: '0'.repeat(64) } : r));
+    const outcome = await goldenPreflight(fakeContext({ id: 'golden-preflight', repoRoot: root }), { runParity: false });
+    expect(outcome.reason).toContain('npm run golden:record');
+  });
+
+  it('runs the input parity tests (golden Jest project) and fails with the first failing test', async () => {
+    const ctx = fakeContext({
+      id: 'golden-preflight',
+      repoRoot: root,
+      answer: ({ args, options }) => {
+        expect(args).toEqual(expect.arrayContaining(['--selectProjects', 'golden']));
+        const dir = options.env?.JEST_JUNIT_OUTPUT_DIR ?? '';
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'jest.xml'), '<testcase classname="input tensor parity" name="jaw/model-01 matches" file="tests/golden/input-parity.test.ts"><failure>Error: expected abc</failure></testcase>');
+        return { exitCode: 1 };
+      },
+    });
+    const outcome = await goldenPreflight(ctx);
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('input parity: input tensor parity > jaw/model-01 matches');
+  });
+});
+
+describe('golden-android check', () => {
+  let root: string;
+  let lock: ModelsLock;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-gd-'));
+    lock = writeGoldenInputs(root, fakeRepoFiles()).lock;
+    writeReferences(root, lock);
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  function driver(answers: (string | undefined)[], calls: string[] = []): GoldenDriver {
+    return {
+      prepare: () => {
+        calls.push('prepare');
+        return Promise.resolve();
+      },
+      clearResults: () => {
+        calls.push('clear');
+        return Promise.resolve();
+      },
+      launchGolden: (args) => {
+        calls.push(`launch ${JSON.stringify(args)}`);
+        return Promise.resolve();
+      },
+      readResults: () => Promise.resolve(answers.length > 1 ? answers.shift() : answers[0]),
+    };
+  }
+
+  function check(d: GoldenDriver, clock = { t: 0 }) {
+    return createGoldenDeviceCheck('android', () => d, {
+      sleep: (ms) => {
+        clock.t += ms;
+        return Promise.resolve();
+      },
+      now: () => clock.t,
+    });
+  }
+
+  it('launches with mode=golden, polls for the results, compares and writes the reports', async () => {
+    const calls: string[] = [];
+    const ctx = fakeContext({ id: 'golden-android', repoRoot: root });
+    const outcome = await check(driver([undefined, undefined, JSON.stringify(results(lock))], calls))(ctx);
+    expect(outcome).toEqual({ status: 'pass', details: ['artifacts/golden/android/report.md'] });
+    expect(calls).toEqual(['prepare', 'clear', 'launch {"mode":"golden","goldenLevel":"all"}']);
+    const out = join(root, 'artifacts', 'golden', 'android');
+    expect(JSON.parse(readFileSync(join(out, 'results.json'), 'utf8'))).toMatchObject({ platform: 'android' });
+    expect(JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))).toMatchObject({ passed: true, levels: { model: { total: 70, passed: 70 } } });
+    expect(readFileSync(join(out, 'report.md'), 'utf8')).toContain('Result: PASS');
+  });
+
+  it('fails when the results do not arrive within the 10-minute budget', async () => {
+    const clock = { t: 0 };
+    const outcome = await check(driver([undefined]), clock)(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('timed out after 10m');
+    expect(clock.t).toBeGreaterThanOrEqual(GOLDEN_BUDGET_MS);
+  });
+
+  it('fails when golden-results.json has a non-null error', async () => {
+    const text = JSON.stringify(results(lock, { error: 'model JawModel5 failed to load', results: [] }));
+    const outcome = await check(driver([text]))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('run-error  model JawModel5 failed to load');
+  });
+
+  it('makes the first FAIL line the row reason', async () => {
+    const text = JSON.stringify(results(lock, {}, { A: 0.3, B: 0.7 }));
+    const outcome = await check(driver([text]))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toMatch(/^AgeModel5 {2}age\/model-01 {2}model {2}score-out-of-tolerance {2}B 0.700000 vs 0.750000 \(\|diff\| 0\.050000 > 0\.02\) \(\+69 more\)$/);
+    expect(readFileSync(join(root, 'artifacts', 'golden', 'android', 'report.md'), 'utf8').split('\n')[0]).toMatch(/^FAIL {2}AgeModel5/);
+  });
+
+  it('fails when the device step fails, naming it', async () => {
+    const d = { ...driver([undefined]), prepare: () => Promise.reject(new Error('install: timed out after 2m')) };
+    const outcome = await check(d)(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome).toEqual({ status: 'fail', reason: 'install: timed out after 2m' });
+  });
+
+  it('covers all 14 models', () => {
+    expect(lock.models.map((m) => m.name)).toEqual([...MODEL_NAMES]);
+  });
+});
+
+describe('golden-ios check (research A-13 fallback)', () => {
+  let root: string;
+  let lock: ModelsLock;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-gi-'));
+    lock = writeGoldenInputs(root, fakeRepoFiles()).lock;
+    writeReferences(root, lock);
+    // One pipeline-level reference that the simulator cannot run.
+    const dir = join(root, 'golden', 'references', 'pipeline');
+    mkdirSync(dir, { recursive: true });
+    const jaw = lock.models.find((m) => m.name === 'JawModel5');
+    writeFileSync(
+      join(dir, 'JawModel5.json'),
+      toCanonicalJson('reference', {
+        version: 1,
+        model: 'JawModel5',
+        level: 'pipeline',
+        modelSha256: jaw?.sha256 ?? '',
+        recordedAt: '2026-11-25T00:00:00Z',
+        recorder: 'tools/golden-recorder/GoldenReferenceRecorderTest.kt',
+        runtimeVersion: '2.7.0',
+        device: 'emulator',
+        outputs: [{ fixtureId: 'jaw/pipeline-01', inputSha256: 'c'.repeat(64), faceFound: true, topLabels: ['B'], scores: SCORES }],
+      }),
+    );
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const iosDriver = (text: string): GoldenDriver => ({
+    prepare: () => Promise.resolve(),
+    clearResults: () => Promise.resolve(),
+    launchGolden: () => Promise.resolve(),
+    readResults: () => Promise.resolve(text),
+  });
+
+  it('reports the pipeline level as not run (detector unavailable), never pass, and lets the model level decide', async () => {
+    const text = JSON.stringify(results(lock, { platform: 'ios', error: 'detector unavailable on iOS simulator: no arm64 slice' }));
+    const outcome = await createGoldenDeviceCheck('ios', () => iosDriver(text))(fakeContext({ id: 'golden-ios', repoRoot: root }));
+    expect(outcome).toEqual({
+      status: 'pass',
+      reason: 'pipeline level not run (detector unavailable on iOS simulator: no arm64 slice)',
+      details: ['artifacts/golden/ios/report.md'],
+    });
+    const report = readFileSync(join(root, 'artifacts', 'golden', 'ios', 'report.md'), 'utf8');
+    expect(report.split('\n')[0]).toBe('NOT RUN  pipeline level: detector unavailable on iOS simulator: no arm64 slice');
+    expect(report).not.toContain('| pass | JawModel5 | jaw/pipeline-01');
+  });
+
+  it('still fails on a model-level failure when the pipeline level could not run', async () => {
+    const text = JSON.stringify(results(lock, { platform: 'ios', error: 'detector unavailable on iOS simulator: x' }, { A: 0.4, B: 0.6 }));
+    const outcome = await createGoldenDeviceCheck('ios', () => iosDriver(text))(fakeContext({ id: 'golden-ios', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+  });
+
+  it('fails the pipeline level on iOS when the detector works but finds no result', async () => {
+    const text = JSON.stringify(results(lock, { platform: 'ios' }));
+    const outcome = await createGoldenDeviceCheck('ios', () => iosDriver(text))(fakeContext({ id: 'golden-ios', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('JawModel5  jaw/pipeline-01  pipeline  missing-result');
+  });
+});

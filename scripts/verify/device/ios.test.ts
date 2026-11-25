@@ -1,0 +1,59 @@
+import { join } from 'node:path';
+
+import { result } from '../test-support/fake-context.ts';
+import type { IosRunner } from './ios.ts';
+import { IosSimulator, pickSimulator, TEST_BUNDLE_ID } from './ios.ts';
+
+const LIST = JSON.stringify({
+  devices: {
+    'com.apple.CoreSimulator.SimRuntime.iOS-17-5': [{ udid: 'OLD', name: 'iPhone 15', state: 'Shutdown', isAvailable: true }],
+    'com.apple.CoreSimulator.SimRuntime.iOS-18-2': [
+      { udid: 'IPAD', name: 'iPad Air', state: 'Shutdown', isAvailable: true },
+      { udid: 'NEW', name: 'iPhone 16', state: 'Shutdown', isAvailable: true },
+    ],
+  },
+});
+
+function sim(answer: (args: readonly string[]) => Partial<ReturnType<typeof result>> = () => ({})) {
+  const calls: (readonly string[])[] = [];
+  const run: IosRunner = (_c, args) => {
+    calls.push(args);
+    return Promise.resolve(result(answer(args)));
+  };
+  return { s: new IosSimulator(run), calls };
+}
+
+describe('IosSimulator', () => {
+  it('picks a booted simulator, else an iPhone on the newest runtime', () => {
+    expect(pickSimulator(LIST)?.udid).toBe('NEW');
+    expect(pickSimulator(LIST, 'iPhone 15')?.udid).toBe('OLD');
+  });
+
+  it('boots the simulator and waits for bootstatus', async () => {
+    const { s, calls } = sim((args) => (args.includes('list') ? { output: LIST } : {}));
+    await expect(s.boot()).resolves.toBe('NEW');
+    expect(calls).toEqual([
+      ['simctl', 'list', 'devices', 'available', '-j'],
+      ['simctl', 'boot', 'NEW'],
+      ['simctl', 'bootstatus', 'NEW', '-b'],
+    ]);
+  });
+
+  it('installs the app, launches with -key value arguments, and reads results from the data container', async () => {
+    const { s, calls } = sim((args) => (args.includes('get_app_container') ? { output: '/data/Containers/X\n' } : {}));
+    await s.install(__filename);
+    await s.launch(TEST_BUNDLE_ID, { mode: 'golden' });
+    const read = jest.fn((p: string) => (p === join('/data/Containers/X', 'Documents', 'golden-results.json') ? '{"ok":1}' : undefined));
+    await expect(s.readDocument(TEST_BUNDLE_ID, 'golden-results.json', read)).resolves.toBe('{"ok":1}');
+    expect(calls).toContainEqual(['simctl', 'install', 'booted', __filename]);
+    expect(calls).toContainEqual(['simctl', 'launch', 'booted', TEST_BUNDLE_ID, '-mode', 'golden']);
+    expect(calls).toContainEqual(['simctl', 'get_app_container', 'booted', 'com.thomasjbarrerasconsulting.faces.test', 'data']);
+  });
+
+  it('names the step that failed', async () => {
+    const { s } = sim(() => ({ exitCode: 1, tail: 'Unable to boot device' }));
+    await expect(s.boot()).rejects.toThrow(/simctl list: Unable to boot device/);
+    const t = sim(() => ({ exitCode: null, timedOut: true }));
+    await expect(t.s.install(__filename)).rejects.toThrow(/install: timed out after 2m/);
+  });
+});

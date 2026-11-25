@@ -516,7 +516,118 @@ to a temporary bare repository, and the deny rules by `tests/repo/claude-setting
 
 ---
 
+## 15a. Assumptions added during implementation (iteration 1)
+
+**A-36** (TFLite output dequantization): `react-native-fast-tflite` 3.0.1 exposes tensor names,
+types and shapes but not quantization parameters. The adapter dequantizes the uint8 softmax outputs
+with scale 1/256 and zero point 0, the standard TFLite uint8 softmax quantization (the contract's
+example scores are multiples of 1/256). If a model uses other parameters, the golden comparison
+shows it as score differences on every fixture of that model.
+
+**A-37** (where the golden input-parity tests run): `tests/golden/input-parity.test.ts` needs the
+private fixtures and the recorded references, which the CI `static` job does not have (it gets no
+secrets). It therefore lives in a fourth Jest project, `golden`, run by the `golden-preflight`
+check, not by `unit` (which stays `jest --selectProjects core app tooling`, per the contract).
+For the same reason the `static` job runs fast mode with `--only typecheck,lint,core-boundary,unit,release-guard,secrets`,
+and the `android` job runs `golden-preflight` before its device checks. A missing asset still fails
+`golden-preflight`; nothing is skipped.
+
+**A-38** (toolchain friction, no behaviour change):
+- `eslint-config-expo` 58.0.4 bundles `eslint-plugin-react` 7.37, which cannot detect the React
+  version under ESLint 10, so `settings.react.version` is set to `19.3`. Its import plugin looks
+  for `eslint-import-resolver-typescript`, which is only nested inside `eslint-config-expo` and
+  cannot be added at the root (its peer range stops at ESLint 9). The `import/*` rules that need
+  module resolution are turned off; `tsc -b` already fails on unresolved imports and bad exports.
+- Expo's `metro-require.d.ts` and `@types/node` declare `NodeJS.ProcessEnv` through different base
+  interfaces, which made `process.env.X` an `any`. `src/types/process-env.d.ts` restores
+  `string | undefined`.
+- `dependency-cruiser` needs `exportsFields: ['exports']` to resolve exports-only packages such as
+  `fast-png`.
+- `fast-png` and `iobuffer` are ES-module-only, so the Jest projects transform them.
+- Jest runs the Node 24 scripts as CommonJS; `scripts/jest/babel-plugin-import-meta.cjs` rewrites
+  `import.meta.main/url/dirname/filename` for Jest only.
+- `dependency-cruiser` is ESM-only, so the `core-boundary` check and its test call its JS API in a
+  Node child process (`scripts/verify/checks/cruise-core.ts`).
+- `@testing-library/react-native` 14 makes `render` asynchronous; tests `await` it.
+
+**A-39** (config plugins): `react-native-vision-camera` 5.2.4 ships no Expo config plugin, so
+`app.config.ts` sets the camera permission directly (`android.permissions`, iOS
+`NSCameraUsageDescription`). `@react-native-ml-kit/face-detection` 2.0.1 has no config plugin either
+and is autolinked. `react-native-fast-tflite` uses its own plugin. Frame processing for the real
+camera (VisionCamera frame outputs need `react-native-worklets`, which is not in the pinned list) is
+left to the feature that first shows camera frames; `CameraFrameSource.pushFrame` is the entry point
+it will call (A-2).
+
+**A-40** (fixture manifest `origin.fileName`): the dataset stores images as
+`<folder>/<label>/<image>`, so `origin.fileName` records `<label>/<image>`. That keeps the original
+traceable and lets the pipeline-level original be found under the same relative path (A-7).
+
+**A-41** (native lookup table finding): the native `ModelInput` comment says most channel values come
+out one lower than the pixel value. Running the native float arithmetic (Java float on the JBR)
+shows that only some values change (for example 7 -> 6, 13 -> 12, 255 -> 254). The core table and its
+test use the measured values; the comment in the native app is inaccurate, the code is the truth.
+
+**A-42** (golden references recorded before fixture approval): the fixture selection ran on
+`E:\mldata` and `golden/fixtures.manifest.json` is committed with `approvedBy: null` (A-8). The
+images are not yet in `faces-ml-models` (T093, maintainer). If the maintainer changes the
+selection, `fixtures:select`, `fixtures:publish` and `golden:record` run again.
+
 ## 15. Validation log
 
 Implementation tasks record the outcome of each manual or one-off check here (planted failures,
 A-5 and A-13 outcomes, timings, flakiness runs, CI spot checks), with the date and task ID.
+
+### 2026-11-24 - T036 (US1 independent test)
+
+`npm run verify -- --only typecheck,lint,core-boundary,unit` on the skeleton: all four `pass`.
+Each planted failure from quickstart Scenario 2, rows 1-4, one at a time, then reverted:
+
+| Plant | Result |
+|-------|--------|
+| `export const n: number = "x";` in `src/` | `typecheck` FAIL: `src/__plant_tc__.ts(1,14): error TS2322: ...`; lint, core-boundary, unit ran and passed |
+| unused variable in `src/` | `lint` FAIL: `src/__plant_lint__.ts:2:9 @typescript-eslint/no-unused-vars: ...`; the other three ran and passed |
+| `expect(1).toBe(2)` in a core test | `unit` FAIL: `planted failure (packages/core/src/__plant__.test.ts): Error: expect(received).toBe(expected)`; the other three passed |
+| `import { Platform } from 'react-native'` in `packages/core/src/` | `core-boundary` FAIL: `packages/core/src/__plant_boundary__.ts imports "react-native"`. `lint` (no-restricted-imports), `typecheck` and `unit` (the clean-core repo test) also failed, as the three layers of research §8 intend |
+
+All four rows were caught and named; no independent check was skipped.
+
+### 2026-11-24 - T065 (partial), T120 (partial), T123 (partial)
+
+- `npm run verify -- --only release-guard` on Windows: `pass` (production `expo export` for Android
+  and iOS, 2 Hermes bundles and 36 files scanned, about 15 s).
+- Planted the `metro.config.js` alias removal (quickstart Scenario 2, last row): `release-guard`
+  FAIL: `FACEBREAK_FAKE_FRAME_SOURCE found in production bundle artifacts/release-guard/export/_expo/static/js/android/entry-<hash>.hbc`.
+  Reverted.
+- `secrets` with gitleaks 8.30.1 installed project-locally by `scripts/ci/install-gitleaks.ts`
+  (checksum-verified): `pass` on the branch. A planted untracked `test.keystore` (random bytes):
+  FAIL `test.keystore matches rule facebreak-signing-material`. Removed.
+- `npm run verify:fast` on the dev machine (Windows, warm caches): about 28 s in total (typecheck
+  2 s, lint 6 s, core-boundary 1 s, unit 5 s, release-guard 12 s, secrets 1 s), well under the
+  2-minute target (SC-003). `golden-preflight` fails until the references are recorded (T096) and
+  the fixtures are published (T093), as required.
+- Not run on this machine: Android test build (no NDK/CMake here; installing them is a machine-level
+  change), Maestro flows (Maestro not installed), iOS (Windows host), CI runs (agents do not push).
+- `golden/models.lock.json` was written by `npm run assets:lock` from `tombarreras/faces-ml-models`
+  at `681d9f5230cd191e9faa06fb01e9718df33ec640`; every model's SHA-256 equals the copy in the native
+  checkout (`app/src/main/ml/`). `extractLabels` reads all 14 embedded `labels.txt` files (stored
+  entries; no deflate, so A-31 needs no `fflate`).
+- `npm run fixtures:select -- --dataset E:\mldata`: 70 model-level fixtures (5 per model) and 32
+  pipeline-level fixtures. GenderModel2 and HairStyleModel4 have no pipeline originals with matching
+  file names (recorded as none, A-7); CharacterFlawsModel3 has 1, AncestryModel9 and CharacterModel4
+  have 2.
+
+### 2026-11-24 - T096 attempt (golden recording)
+
+`npm run golden:record -- --native C:\projects\tombarreras\facebreak --device emulator-5554` on the
+only local AVD (`Pixel_10a`, API 37, `google_apis_playstore_ps16k`): the native project built
+(81 Gradle tasks), the recorder compiled and started, pushed the 102 fixtures and the manifest, and
+then failed in `TfliteModels.load`:
+`dlopen failed: libtensorflowlite_jni.so program alignment (4096) cannot be smaller than system page size (16384)`.
+The copied recorder was removed from the native checkout in `finally`, and the checkout stayed
+clean. No references were written.
+
+Finding for the maintainer: the native app's TFLite runtime is not 16 KB page-size compatible, so
+the shipping native app cannot load its models on 16 KB page-size Android devices. References must
+be recorded on a 4 KB page-size emulator (for example API 35 `google_apis` x86_64, as in CI) or a
+device. The A-5 outcome (whether the core resize matches Android byte for byte) is therefore still
+open; it is decided by `tests/golden/input-parity.test.ts` once the references exist.

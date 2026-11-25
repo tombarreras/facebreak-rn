@@ -1,0 +1,144 @@
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import type { FixtureManifest, ModelsLock } from '@facebreak/core';
+import { buildInputTensor, decodePngToRgba, inputSha256, parseGoldenResults } from '@facebreak/core';
+
+import type { GoldenRunnerDeps } from './golden-runner';
+import { runGolden } from './golden-runner';
+
+const png = readFileSync(join(resolve(__dirname, '..', '..'), 'fixtures', 'synthetic', 'gradient.png'));
+const SHA = 'e'.repeat(64);
+
+const lock: ModelsLock = {
+  version: 1,
+  source: { repo: 'tombarreras/faces-ml-models', commit: 'a'.repeat(40) },
+  models: [
+    { name: 'GenderModel2', fileName: 'GenderModel2.tflite', sha256: SHA, sizeBytes: 1, cropMode: 'shoulders', premium: false, labels: ['Female', 'Male'] },
+    { name: 'JawModel5', fileName: 'JawModel5.tflite', sha256: SHA, sizeBytes: 1, cropMode: 'shoulders', premium: false, labels: ['Beard', 'Clear'] },
+  ],
+};
+
+const fx = (id: string, level: 'model' | 'pipeline', models: ('GenderModel2' | 'JawModel5')[]) => ({
+  id,
+  level,
+  models,
+  origin: { folder: 'f', fileName: 'x.jpg', license: 'bing-license-filter-unverified' },
+  file: `${id}.png`,
+  sha256: SHA,
+  width: 64,
+  height: 64,
+});
+
+const manifest: FixtureManifest = {
+  version: 1,
+  dataset: 'E:\\mldata',
+  selectedAt: '2026-11-25T00:00:00Z',
+  approvedBy: null,
+  privateSource: { repo: 'tombarreras/faces-ml-models', path: 'facebreak-rn-fixtures' },
+  fixtures: [
+    fx('gender/model-01', 'model', ['GenderModel2']),
+    fx('gender/pipeline-01', 'pipeline', ['GenderModel2']),
+    fx('jaw/model-01', 'model', ['JawModel5']),
+    fx('jaw/pipeline-01', 'pipeline', ['JawModel5']),
+  ],
+};
+
+function deps(overrides: Partial<GoldenRunnerDeps> = {}) {
+  const written: string[] = [];
+  const progress: string[] = [];
+  const d: GoldenRunnerDeps = {
+    lock,
+    manifest,
+    loadModel: (name, labels) =>
+      Promise.resolve({ name, labels, run: () => Promise.resolve(Object.fromEntries(labels.map((l, i) => [l, i === 0 ? 0.75 : 0.25]))) }),
+    modelSha256: () => Promise.resolve(SHA),
+    readFixture: () => Promise.resolve({ png: new Uint8Array(png), uri: 'file:///fixture.png' }),
+    detectFace: (uri) => Promise.resolve(uri ? { left: 10, top: 10, right: 40, bottom: 40 } : null),
+    writeResults: (json) => {
+      written.push(json);
+      return Promise.resolve();
+    },
+    onProgress: (done, total) => progress.push(`${done}/${total}`),
+    now: () => new Date('2026-11-25T00:00:00Z'),
+    clock: () => 0,
+    ...overrides,
+  };
+  return { d, written, progress };
+}
+
+const options = { platform: 'android' as const, appVariant: 'test' };
+
+describe('runGolden', () => {
+  it.each([
+    ['model', ['gender/model-01', 'jaw/model-01']],
+    ['pipeline', ['gender/pipeline-01', 'jaw/pipeline-01']],
+    ['all', ['gender/model-01', 'gender/pipeline-01', 'jaw/model-01', 'jaw/pipeline-01']],
+  ] as const)('runs every %s-level manifest fixture through its models', async (level, ids) => {
+    const { d, written } = deps();
+    const results = await runGolden({ ...options, level }, d);
+    expect(results.results.map((r) => r.fixtureId)).toEqual(ids);
+    expect(written).toHaveLength(1);
+    expect(parseGoldenResults(JSON.parse(written[0] ?? '{}'))).toEqual(results);
+  });
+
+  it('writes golden-results.json in the contract shape with the bundled model SHA-256', async () => {
+    const { d } = deps();
+    const results = await runGolden({ ...options, level: 'model' }, d);
+    expect(results).toMatchObject({ version: 1, platform: 'android', appVariant: 'test', runtime: 'react-native-fast-tflite 3.0.1', error: null });
+    const tensor = buildInputTensor(decodePngToRgba(new Uint8Array(png)));
+    expect(results.results[0]).toEqual({
+      fixtureId: 'gender/model-01',
+      model: 'GenderModel2',
+      level: 'model',
+      modelSha256: SHA,
+      inputSha256: inputSha256(tensor),
+      faceFound: true,
+      topLabels: ['Female'],
+      scores: { Female: 0.75, Male: 0.25 },
+      durationMs: 0,
+    });
+  });
+
+  it('crops to the detected face at pipeline level, and records no face as faceFound false', async () => {
+    const { d } = deps({ detectFace: () => Promise.resolve(null) });
+    const results = await runGolden({ ...options, level: 'pipeline' }, d);
+    expect(results.results[0]).toMatchObject({ faceFound: false, inputSha256: null, topLabels: [], scores: {} });
+    const withFace = await runGolden({ ...options, level: 'pipeline' }, deps().d);
+    expect(withFace.results[0]?.faceFound).toBe(true);
+    expect(withFace.results[0]?.inputSha256).not.toBe(results.results[0]?.inputSha256);
+  });
+
+  it('reports progress as <done>/<total>', async () => {
+    const { d, progress } = deps();
+    await runGolden({ ...options, level: 'all' }, d);
+    expect(progress).toEqual(['0/4', '1/4', '2/4', '3/4', '4/4']);
+  });
+
+  it('limits the run to goldenModels', async () => {
+    const results = await runGolden({ ...options, level: 'all', models: ['JawModel5'] }, deps().d);
+    expect(results.results.every((r) => r.model === 'JawModel5')).toBe(true);
+  });
+
+  it('writes a non-null error when a model fails to load', async () => {
+    const { d, written } = deps({ loadModel: () => Promise.reject(new Error('bad flatbuffer')) });
+    const results = await runGolden({ ...options, level: 'model' }, d);
+    expect(results.error).toBe('model GenderModel2 failed to load: bad flatbuffer');
+    expect(JSON.parse(written[0] ?? '{}')).toMatchObject({ error: 'model GenderModel2 failed to load: bad flatbuffer' });
+  });
+});
+
+describe('runGolden on the iOS simulator without a face detector (research A-13)', () => {
+  it('runs the model level and reports the pipeline level as not run through error', async () => {
+    const { d } = deps({ detectFace: () => Promise.reject(new Error('ML Kit has no arm64 simulator slice')) });
+    const results = await runGolden({ platform: 'ios', appVariant: 'test', level: 'all' }, d);
+    expect(results.results.map((r) => r.fixtureId)).toEqual(['gender/model-01', 'jaw/model-01']);
+    expect(results.error).toBe('detector unavailable on iOS simulator: ML Kit has no arm64 simulator slice');
+  });
+
+  it('treats a detector failure on Android as a run error', async () => {
+    const { d } = deps({ detectFace: () => Promise.reject(new Error('boom')) });
+    const results = await runGolden({ platform: 'android', appVariant: 'test', level: 'pipeline' }, d);
+    expect(results.error).toBe('boom');
+  });
+});

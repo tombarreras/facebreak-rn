@@ -1,0 +1,15 @@
+#!/bin/sh
+# Rejects any push to refs/heads/main (FR-021, contracts/ci-gate.md).
+# Git passes "<local ref> <local sha> <remote ref> <remote sha>" lines on stdin.
+# Installed for this repository by `npm install` (prepare -> core.hooksPath .githooks).
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    status=1
+  fi
+done
+if [ "$status" -ne 0 ]; then
+  echo "Direct pushes to main are not allowed. Open a pull request." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,12 @@
+{
+  "extends": ["expo/tsconfig.base", "./tsconfig.base.json"],
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "types": ["node", "jest"],
+    "tsBuildInfoFile": "node_modules/.cache/tsc/app.tsbuildinfo"
+  },
+  "include": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx", "app.config.ts", "jest.config.ts", "expo-env.d.ts", ".expo/types/**/*.ts"],
+  "exclude": ["node_modules", "android", "ios", "packages", "scripts", "tests"],
+  "references": [{ "path": "./packages/core" }, { "path": "./scripts" }]
+}

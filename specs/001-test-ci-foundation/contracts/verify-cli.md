@@ -21,7 +21,7 @@ Environment variables read: `APP_VARIANT` (forced to `test` for device builds),
 | `typecheck` | fast, full | `tsc -b` over the app and `packages/core` | - |
 | `lint` | fast, full | `eslint . --max-warnings 0` | - |
 | `core-boundary` | fast, full | `depcruise packages/core` with `.dependency-cruiser.cjs` | - |
-| `unit` | fast, full | `jest --selectProjects core app` (includes the core golden comparator and preprocessing tests) | - |
+| `unit` | fast, full | `jest --selectProjects core app tooling` (includes the core golden comparator and preprocessing tests) | - |
 | `release-guard` | fast, full | production `expo export`; fails if the bundle has the fake-source sentinel or fixture assets | - |
 | `secrets` | fast, full | `gitleaks` on the PR commits and the working tree | - |
 | `golden-preflight` | fast, full | models, fixtures and references present; checksums match the lock and manifest; references not stale | - |

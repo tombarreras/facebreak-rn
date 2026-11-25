@@ -1,0 +1,22 @@
+# US3 AC3: an unknown fixture ID shows the error screen with the code and the ID, never a blank
+# screen. testIDs: contracts/test-build-launch.md.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: missing-fixture
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: synthetic/does-not-exist
+- extendedWaitUntil:
+    visible:
+      id: frame-source-error
+    timeout: 60000
+- assertVisible:
+    id: frame-source-error
+    text: ".*fixture-not-found.*"
+- assertVisible:
+    id: frame-source-error
+    text: ".*synthetic/does-not-exist.*"
+- assertNotVisible:
+    id: main-screen

@@ -1,0 +1,87 @@
+// build-ios (macOS only): prebuild the test variant, pod install, and build a Release simulator
+// app with xcodebuild. Research A-13: arm64 first, then the x86_64 simulator under Rosetta.
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { generateFixtureMap } from '../../fixtures/generate-map.ts';
+import type { CheckContext, CheckOutcome } from '../types.ts';
+import { exited, nodeTool } from './tool.ts';
+
+const PREBUILD_TIMEOUT_MS = 10 * 60_000;
+const PODS_TIMEOUT_MS = 15 * 60_000;
+const XCODEBUILD_TIMEOUT_MS = 30 * 60_000;
+
+export function derivedDataPath(artifactsDir: string): string {
+  return join(artifactsDir, 'build', 'ios', 'DerivedData');
+}
+
+export function findWorkspace(iosDir: string, list: (dir: string) => string[] = (d) => (existsSync(d) ? readdirSync(d) : [])): string | undefined {
+  return list(iosDir).find((f) => f.endsWith('.xcworkspace'));
+}
+
+export function findApp(productsDir: string, list: (dir: string) => string[] = (d) => (existsSync(d) ? readdirSync(d) : [])): string | undefined {
+  const app = list(productsDir).find((f) => f.endsWith('.app'));
+  return app ? join(productsDir, app) : undefined;
+}
+
+export function xcodebuildArgs(workspace: string, scheme: string, derivedData: string, arch: 'arm64' | 'x86_64'): string[] {
+  return [
+    '-workspace',
+    workspace,
+    '-scheme',
+    scheme,
+    '-configuration',
+    'Release',
+    '-sdk',
+    'iphonesimulator',
+    '-destination',
+    `generic/platform=iOS Simulator`,
+    '-derivedDataPath',
+    derivedData,
+    `ARCHS=${arch}`,
+    'ONLY_ACTIVE_ARCH=NO',
+    'CODE_SIGNING_ALLOWED=NO',
+    'build',
+  ];
+}
+
+export interface BuildIosDeps {
+  readonly list?: (dir: string) => string[];
+}
+
+export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Promise<CheckOutcome> {
+  const env = { ...ctx.env, APP_VARIANT: 'test', CI: '1' };
+  generateFixtureMap(ctx.repoRoot);
+  const prebuild = await ctx.run(
+    process.execPath,
+    [nodeTool(ctx.repoRoot, 'expo/bin/cli'), 'prebuild', '--platform', 'ios', '--no-install', '--clean'],
+    { env, timeoutMs: PREBUILD_TIMEOUT_MS },
+  );
+  if (prebuild.exitCode !== 0) return { status: 'fail', reason: `expo prebuild ${exited(prebuild.exitCode, prebuild.timedOut, prebuild.spawnError)}` };
+
+  const iosDir = join(ctx.repoRoot, 'ios');
+  const pods = await ctx.run('pod', ['install'], { cwd: iosDir, env, timeoutMs: PODS_TIMEOUT_MS });
+  if (pods.exitCode !== 0) return { status: 'fail', reason: `pod install ${exited(pods.exitCode, pods.timedOut, pods.spawnError)}` };
+
+  const workspace = findWorkspace(iosDir, deps.list);
+  if (!workspace) return { status: 'fail', reason: 'no .xcworkspace in ios/ after prebuild' };
+  const scheme = workspace.replace(/\.xcworkspace$/, '');
+  const derivedData = derivedDataPath(ctx.artifactsDir);
+  const attempts: string[] = [];
+  for (const arch of ['arm64', 'x86_64'] as const) {
+    const build = await ctx.run('xcodebuild', xcodebuildArgs(join(iosDir, workspace), scheme, derivedData, arch), {
+      cwd: iosDir,
+      env,
+      timeoutMs: XCODEBUILD_TIMEOUT_MS,
+    });
+    if (build.exitCode === 0) {
+      const app = findApp(join(derivedData, 'Build', 'Products', 'Release-iphonesimulator'), deps.list);
+      if (!app) return { status: 'fail', reason: 'xcodebuild succeeded but no .app was found' };
+      ctx.log(`[build-ios] built ${app} for ${arch}${attempts.length > 0 ? ` after ${attempts.join('; ')}` : ''}\n`);
+      return { status: 'pass', details: [ctx.rel(app)] };
+    }
+    const error = build.output.split(/\r?\n/).find((l) => /error:/.test(l))?.trim() ?? build.tail.split('\n').at(-1) ?? '';
+    attempts.push(`${arch}: ${error}`);
+  }
+  return { status: 'fail', reason: `xcodebuild failed for arm64 and x86_64 (${attempts.join('; ')})` };
+}

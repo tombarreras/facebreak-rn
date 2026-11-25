@@ -1,0 +1,20 @@
+[
+  {
+    "from": "packages/core/src/__boundary_probe__.ts",
+    "to": "../../../src/ui/x",
+    "module": "../../../src/ui/x",
+    "rule": "core-no-outside"
+  },
+  {
+    "from": "packages/core/src/__boundary_probe__.ts",
+    "to": "node_modules/react-native/index.js",
+    "module": "react-native",
+    "rule": "core-no-platform"
+  },
+  {
+    "from": "packages/core/src/__boundary_probe__.ts",
+    "to": "node_modules/react-native/index.js",
+    "module": "react-native",
+    "rule": "core-only-declared-npm"
+  }
+]
