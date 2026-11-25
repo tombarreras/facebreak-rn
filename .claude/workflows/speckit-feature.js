@@ -296,7 +296,8 @@ const envGaps = (lastVerify?.checks || []).filter(c => c.result === 'env-unavail
 const pr = await agent(`${CONTEXT}
 Finalize branch ${BRANCH}.
 1. Commit any remaining changes (${checkpoint(`Finalize ${BRANCH}`)}) - but you MAY push in step 2.
-2. If a git remote "origin" exists AND \`gh auth status\` succeeds: push ${BRANCH} to origin (never main) and open a pull request
+2. If a git remote "origin" exists AND \`gh auth status\` succeeds: push with exactly \`git push -u origin ${BRANCH}\` as its own
+   command (never chain it with other commands - deny rules match "git push * main*"), then, in a separate command, open a pull request
    to main with gh${ready ? '' : ' as a DRAFT (the pipeline did not fully converge or verify)'}. If a PR for the branch already exists, update it instead.
    Otherwise do not push; report pushed=false, prUrl="" and say what is missing.
 3. PR title: the feature name from ${FEATURE}/spec.md. PR body: summary of what was built, the verify results below, checks
