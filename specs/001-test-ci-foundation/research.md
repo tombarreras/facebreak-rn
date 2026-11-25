@@ -665,3 +665,14 @@ physical device is attached, and installing a 4 KB page-size image (for example 
 Maintainer action: install a 4 KB page-size image or attach a device, then run
 `npm run golden:record -- --native C:\projects\tombarreras\facebreak --device <serial>` and commit
 `golden/references/` and `golden/models.lock.json`.
+
+## 15c. Assumptions added during convergence (iteration 1)
+
+**A-43** (converge, golden-preflight): the only failing check in `npm run verify:fast` is
+`golden-preflight`, because `golden/references/` does not exist. Converge found no other unbuilt
+or incorrectly built work in the code: typecheck, lint, core-boundary, unit, release-guard and
+secrets pass, and every remaining unchecked task is BLOCKED on the environment or the
+maintainer. Converge appended T126 for the failing check and marked it `BLOCKED:` from the start,
+because its blocker (no 4 KB page-size emulator or device, see the T096 attempt) was re-checked
+and still applies. This stops later implement passes from retrying it, or from weakening the
+check to make it pass.

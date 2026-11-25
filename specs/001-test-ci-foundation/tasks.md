@@ -444,3 +444,9 @@ until US5 is done, interim progress is checked with `--only`, which prints `NOT 
 - Never commit `*.tflite`, fixture images, signing material or credentials (Principle VI, FR-007, FR-013).
 - Never push to, commit to or merge into `main`. Throwaway PRs for T120 are closed, not merged.
 - Commit after each task or logical group, on `001-test-ci-foundation`.
+
+---
+
+## Phase 9: Convergence
+
+- [ ] T126 BLOCKED: same blocker as T096, re-checked 2026-11-24 during converge. The only system image is `android-37.2-beta3/google_apis_playstore_ps16k` (16 KB page size, which the native TFLite library cannot load), no device is attached, and installing a 4 KB page-size image is a machine-level change. [US2] Make the still-failing `golden-preflight` check pass. Record `golden/references/model/*.json` (all 14 models) and `golden/references/pipeline/*.json` with `npm run golden:record -- --native C:\projects\tombarreras\facebreak --device <serial>` on a 4 KB page-size emulator (for example API 35 `google_apis` x86_64) or a device. Validate them with `parseReferenceFile`, commit them, and confirm that `npm run verify -- --only golden-preflight` passes without changing the check, per FR-008, FR-011, FR-012 and SC-002 (missing)
