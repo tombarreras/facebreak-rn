@@ -457,3 +457,42 @@ image, whatever the app's target SDK. The minimum SDK is Expo SDK 58's default (
 Classification UI, real model features beyond what the golden runner needs, purchases,
 settings, release signing, store submission, EAS Build. The golden runner screen exists only in
 the test and development variants.
+
+---
+
+## 14. Assumptions added during task generation
+
+**A-26**: the three P1 stories run in the order US1, US3, US2 (not spec order). The golden runner
+needs the Android test build, the fixture asset map and PNG decoding that US3 delivers. The
+priorities are unchanged; only the order among the equal-priority stories is chosen by dependency.
+
+**A-27**: Jest gets a third project, `tooling` (`scripts/**/*.test.ts` and `tests/**/*.test.ts`,
+node environment), for the verify harness, the asset and fixture scripts, the pre-push hook, the
+`.claude/settings.json` rules and the CI workflow. These are tooling, not core logic, so they do
+not belong in `@facebreak/core`, and research §9's two projects had no place for them. The `unit`
+check runs `jest --selectProjects core app tooling`; [contracts/verify-cli.md](contracts/verify-cli.md)
+is updated by task T010.
+
+**A-28**: `yaml` (2.x, pinned exactly, devDependency) is added to parse `ci.yml` in its test. No
+TOML parser is added; `.gitleaks.toml` is checked as text.
+
+**A-29**: the verify harness knows all 13 check IDs from the start. A check that has no runner
+yet is reported as `fail (not implemented)`, never left out or passed. Until every story is done,
+the fast and full modes therefore fail by design, and progress is checked with `--only` (which
+prints `NOT A COMPLETION GATE`).
+
+**A-30**: core computes SHA-256 with a small pure-TypeScript implementation (tested against known
+vectors), because core may not import Node's `crypto` or `expo-crypto` (Principle II). Adapters
+may use `expo-crypto` for large files.
+
+**A-31**: TFLite metadata embeds `labels.txt` in a zip appended to the model. Core reads it with a
+minimal zip central-directory reader that supports stored (uncompressed) entries. If a real model
+uses deflate, the implementer adds `fflate` (pure JS, exact pin) to `@facebreak/core` and records
+it here.
+
+---
+
+## 15. Validation log
+
+Implementation tasks record the outcome of each manual or one-off check here (planted failures,
+A-5 and A-13 outcomes, timings, flakiness runs, CI spot checks), with the date and task ID.
