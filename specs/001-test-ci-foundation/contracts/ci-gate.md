@@ -12,7 +12,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches-ignore: [main]
-  workflow_dispatch: {}        # manual runs, e.g. the SC-005 flakiness measurement on main
+  workflow_dispatch: {}        # manual runs on main, available only after ci.yml is merged (research A-33)
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true

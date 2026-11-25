@@ -328,7 +328,10 @@ downloaded.
   differences between runtimes are measured, through a spec amendment.
 - **iOS builds and simulator runs** use cloud macOS infrastructure from CI or the build
   service, so the maintainer doesn't need a Mac.
-- **Branch protection** is set on the hosting service by the maintainer, or by an agent using
-  the maintainer's authorization. Setting it up is part of this feature.
+- **Repository protection** is enforced on the agent side, as FR-021 describes, because the
+  hosting plan cannot enforce branch protection on a private repository. Setting up that
+  protection (the agent's permission rules and the pre-push hook) is part of this feature. If
+  the repository later moves to a plan that supports branch protection, or is made public, the
+  maintainer may also turn it on at the hosting service.
 - **Out of scope**: classification UI, the real model features, purchases, settings, release
   signing and store submission.

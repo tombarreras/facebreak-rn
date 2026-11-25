@@ -490,6 +490,30 @@ minimal zip central-directory reader that supports stored (uncompressed) entries
 uses deflate, the implementer adds `fflate` (pure JS, exact pin) to `@facebreak/core` and records
 it here.
 
+**A-32** (from `/speckit-analyze`; spec change): the spec's "Branch protection is set on the
+hosting service ... Setting it up is part of this feature" assumption contradicted its own "No
+paid GitHub plan" assumption and FR-021. The spec assumption was reworded to say protection is
+enforced on the agent side (FR-021), and hosting-side branch protection is optional later if
+the plan or visibility changes. No requirement changed.
+
+**A-33** (from `/speckit-analyze`): GitHub offers `workflow_dispatch` only for workflows on the
+default branch. `ci.yml` reaches `main` only when the maintainer merges this feature, and agents
+never push to `main`. So SC-005's 20-run flakiness measurement (T124) runs on the feature PR's
+unchanged head commit with `gh run rerun`, and the iOS check before merge uses the ready-PR `ios`
+job. The maintainer may repeat the measurement on `main` afterwards. The `workflow_dispatch`
+trigger and its `gate` rule stay in `ci.yml` for use after merge.
+
+**A-34** (from `/speckit-analyze`): the production Metro alias redirects every `src/testing/*`
+import to `src/testing-stub/*`, so every `src/testing/` module imported from outside that folder
+(`fake-frame-source.ts`, `golden-runner.ts`) needs a stub with the same exports. A repository
+test enforces this, and the resolver fails loudly on a missing stub instead of falling back to
+the real module.
+
+**A-35** (from `/speckit-analyze`): nobody, agent or test, tries a real push to `main` on
+`origin` to check the hook, because a broken hook would then put the change on the real `main`.
+The hook is proven by an automated end-to-end case in `tests/repo/pre-push.test.ts` that pushes
+to a temporary bare repository, and the deny rules by `tests/repo/claude-settings.test.ts`.
+
 ---
 
 ## 15. Validation log

@@ -81,11 +81,15 @@ git diff --stat golden/          # no changes when models are unchanged; readabl
 3. Download `verify-android` and `verify-ios` from the run: each has screenshots,
    `recording.mp4` and logs for the smoke flow (check it takes under 5 minutes).
 4. Commit a file named `test.keystore` on a branch and push: `secrets` fails.
-5. Try `git push origin HEAD:main`: the pre-push hook rejects it. The agent's permission
-   rules deny the same command before it runs.
+5. The pre-push hook rejects pushes to `main`: proven by the end-to-end case in
+   `tests/repo/pre-push.test.ts`, which pushes to a temporary bare repository, never to `origin`
+   (research A-35). The agent's permission rules deny `git push origin main` before it runs
+   (checked by `tests/repo/claude-settings.test.ts`).
 
 ## Scenario 6 - flakiness budget (SC-005)
 
-Run the `ci.yml` workflow 20 times on unchanged `main` (`workflow_dispatch`); count runs whose
+Run the CI workflow 20 times on one unchanged commit. Before merge, use the feature PR's head
+commit and `gh run rerun`; after the maintainer merges, `workflow_dispatch` on `main` also works
+(research A-33). Count runs whose
 smoke flow is `fail`. At most 1 is allowed. `flaky` results are counted and reported
 separately.

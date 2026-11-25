@@ -56,7 +56,8 @@ Actions minutes with macOS counted 10x, 500 MB artifact storage); smoke flow fal
 fixtures per model; 1 smoke flow plus 2 fake-camera flows; 1 developer; 3 CI jobs plus the gate.
 
 No NEEDS CLARIFICATION remains. Every open point was settled by an assumption in
-[research.md](research.md) (A-1 to A-25).
+[research.md](research.md) (A-1 to A-25; A-26 to A-35 were added during task generation and
+analysis).
 
 ## Constitution Check
 
@@ -146,7 +147,7 @@ src/
 │   ├── fake-frame-source.ts   # contains FACEBREAK_FAKE_FRAME_SOURCE sentinel
 │   ├── fixtures.generated.ts  # generated require() map (gitignored)
 │   └── golden-runner.ts
-├── testing-stub/              # production replacements that throw
+├── testing-stub/              # production replacements that throw (one per imported src/testing module, A-34)
 └── ui/                        # placeholder and error screens
 
 packages/core/
