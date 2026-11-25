@@ -653,3 +653,15 @@ the shipping native app cannot load its models on 16 KB page-size Android device
 be recorded on a 4 KB page-size emulator (for example API 35 `google_apis` x86_64, as in CI) or a
 device. The A-5 outcome (whether the core resize matches Android byte for byte) is therefore still
 open; it is decided by `tests/golden/input-parity.test.ts` once the references exist.
+
+### 2026-11-24 - verify fix attempt (golden-preflight)
+
+`golden-preflight` fails because `golden/references/` does not exist yet (14 model-level files and
+the pipeline-level files). The check is correct per FR-011/FR-012 and was not changed. Recording is
+still impossible on this machine: the only installed system image is
+`android-37.2-beta3/google_apis_playstore_ps16k` (16 KB page size, see T096 attempt above), no
+physical device is attached, and installing a 4 KB page-size image (for example API 35
+`google_apis` x86_64) through `sdkmanager` is a machine-level change that the pipeline may not make.
+Maintainer action: install a 4 KB page-size image or attach a device, then run
+`npm run golden:record -- --native C:\projects\tombarreras\facebreak --device <serial>` and commit
+`golden/references/` and `golden/models.lock.json`.
