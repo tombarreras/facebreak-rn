@@ -1,0 +1,77 @@
+# Contract: CI Gate and Repository Protection
+
+FR-020 - FR-024, US5. Defined in `.github/workflows/ci.yml`. All third-party actions are pinned
+by full commit SHA, with the release tag in a comment.
+
+## Triggers
+
+```yaml
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches-ignore: [main]
+  workflow_dispatch: {}        # manual runs, e.g. the SC-005 flakiness measurement on main
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+```
+
+## Jobs
+
+| Job | Runner | Runs when | Steps (summary) | Timeout |
+|-----|--------|-----------|-----------------|---------|
+| `static` | ubuntu-24.04 | always | checkout (full history), Node 24, `npm ci`, `npm run verify:fast` (secrets included, gitleaks 8.30.1 downloaded with checksum check) | 15 min |
+| `android` | ubuntu-24.04 (KVM enabled) | always | `npm ci`, `assets:fetch` (secret), Java 17, Gradle cache, `verify --only build-android,golden-android,e2e-android` inside `android-emulator-runner` (API 35, x86_64, google_apis) | 30 min |
+| `ios` | macos-15 | `github.event_name == 'workflow_dispatch' \|\| (github.event_name == 'pull_request' && !github.event.pull_request.draft)` (not on branch pushes or drafts) | `npm ci`, `assets:fetch`, Pods cache, Maestro 2.12.1, `verify --only build-ios,golden-ios,e2e-ios --platform ios` | 30 min |
+| `gate` | ubuntu-24.04 | always (`if: always()`) | Fails unless `static` and `android` succeeded, and `ios` succeeded; a skipped `ios` is a failure on a ready PR and allowed only on drafts and branch pushes | 2 min |
+
+`gate` is the single check that means "mergeable". On a draft PR it is green only for the
+Android part and its summary says `iOS pending: mark ready for review`.
+
+Each job writes a step summary (`$GITHUB_STEP_SUMMARY`) from `artifacts/verify/summary.json`,
+and an annotation per `fail` and `flaky` check.
+
+## Artifacts (FR-022)
+
+Every job uploads with `if: always()`, `retention-days: 14`:
+
+| Artifact name | Contents |
+|---------------|----------|
+| `verify-static` | `artifacts/verify/` |
+| `verify-android` | `artifacts/verify/`, `artifacts/golden/android/`, `artifacts/e2e/android/` (screenshots, `recording.mp4`, `device.log`, Maestro output, per attempt) |
+| `verify-ios` | the same for iOS |
+
+## Secrets (FR-023, FR-024)
+
+| Secret | Used by | Scope |
+|--------|---------|-------|
+| `FACEBREAK_ASSETS_TOKEN` | `android`, `ios` (`assets:fetch`) | Fine-grained PAT, read-only, contents of `tombarreras/faces-ml-models` only |
+
+No signing material is used in this feature. Pull requests from forks get no secrets, so their
+golden checks fail with "models unavailable" (edge case), never pass.
+
+The `secrets` check fails the PR when gitleaks finds a match in the PR's commits
+(`origin/main..HEAD`) or the working tree. `.gitleaks.toml` extends the default rules with path
+rules for `*.jks`, `*.keystore`, `*.p12`, `*.p8`, `*.mobileprovision`, `.env*`,
+`google-services.json` and `GoogleService-Info.plist`.
+
+## Repository protection (FR-021)
+
+GitHub Free cannot enforce branch protection on a private repository, so it is enforced on the
+agent side:
+
+1. `.claude/settings.json` (committed) `permissions.deny` includes:
+   `Bash(git push origin main*)`, `Bash(git push * main*)`, `Bash(git push *:main*)`,
+   `Bash(git push --force*)`, `Bash(git push -f*)`, `Bash(git push --force-with-lease*)`,
+   `Bash(gh pr merge*)`, and the same patterns for `PowerShell(...)`.
+2. `.githooks/pre-push` (committed, POSIX sh): reads the refs on stdin and exits 1 with
+   `Direct pushes to main are not allowed. Open a pull request.` when any remote ref is
+   `refs/heads/main`. `npm install` runs `prepare`, which runs
+   `git config core.hooksPath .githooks` for this repository.
+3. Only the maintainer merges, after `gate` is green.
+
+Checks for these: a Jest test runs the hook script with a `refs/heads/main` line on stdin and
+expects exit 1, and with a feature branch and expects exit 0. Another test checks that
+`.claude/settings.json` contains the deny rules above.
