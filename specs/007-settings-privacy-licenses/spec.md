@@ -293,7 +293,8 @@ the clock by an hour → assert no further request.
 **Individual settings** (defaults match native, inventory section 6)
 
 - **FR-010**: **Box line width** MUST default to 5 and accept numbers from 1 to 20 inclusive, with at most
-  one decimal place. Input MUST accept either "." or the current locale's decimal separator.
+  one decimal place. The unit is device-independent points (dp on Android, pt on iOS), not raw pixels as in
+  native (decided by the maintainer, 2026-11-25), so the default looks the same on every screen density. Input MUST accept either "." or the current locale's decimal separator.
 - **FR-011**: **Box colour** MUST default to Green and offer exactly these 11 options: Red, Green, Blue,
   Yellow, Black, White, Dark Gray, Light Gray, Cyan, Magenta, Transparent.
 - **FR-012**: **Font colour** MUST default to White and offer the same 11 options as Box colour.
@@ -340,10 +341,11 @@ the clock by an hour → assert no further request.
     is requested (004 FR-002);
   - how to contact the developer about privacy.
 - **FR-041**: The privacy notice MUST link to a hosted privacy policy at a single configured URL whose
-  content says the same as the in-app notice. The URL is hosted at
-  [NEEDS CLARIFICATION: where should the public privacy policy be hosted, e.g. GitHub Pages for this
-  repository, a page on the developer's own website, or another host? It must stay reachable for as long
-  as either store listing exists].
+  content says the same as the in-app notice. The URL is hosted on **GitHub Pages** (decided by the
+  maintainer, 2026-11-25). The source page lives in this repository, so the policy and the in-app notice
+  change in the same pull request. It must stay reachable for as long as either store listing exists. The
+  repository is private, so the plan must choose a Pages setup that publishes only the policy page, such as
+  a separate public repository or Pages visibility settings.
 - **FR-042**: The same policy URL MUST be entered in the App Store Connect and Play Console listings.
 - **FR-043**: The App Store privacy declaration MUST be "Data Not Collected", the iOS build's privacy
   manifest MUST declare no tracking and no collected data, and the Play Data safety form MUST declare that

@@ -426,12 +426,15 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 **Added in cross-spec review**
 
 - **FR-037**: This spec owns the list of locales in which GenderModel2 runs and the feminine form
-  can be chosen (the "gendered locales"); 008 only supplies the strings. The list is **es** (any
-  region), as in native. [NEEDS CLARIFICATION: 008 proposes extending it to every locale whose
-  imported feminine strings differ from the masculine ones (37 of the 49 native folders). Those
-  feminine strings were never shown to users by native, and FR-021 records display goldens for es
-  only. Default if unanswered: es only for the first release; extending the list is a later change
-  that adds those locales to FR-021's goldens.]
+  can be chosen (the "gendered locales"); 008 only supplies the strings. **Decided by the maintainer
+  (2026-11-25): the gendered locales are every locale whose imported feminine strings differ from
+  the masculine ones** (37 of the 49 native folders, plus Simplified Chinese if its strings differ;
+  008 FR-021 produces the list mechanically from the catalogue). This is an intentional difference
+  from native, which used the feminine strings for es only. Because native never displayed the
+  feminine strings outside es, FR-021's native-recorded display goldens MUST cover es in both
+  gender forms, and for each other gendered locale the feminine output MUST be checked by
+  core-generated goldens. These are the native formatter's line structure with the locale's
+  feminine strings substituted, reviewed once by the maintainer.
 - **FR-038**: 001 recorded no pipeline-level references for GenderModel2 or HairStyleModel4 (no
   matching uncropped originals). The display-golden recording (FR-021) MUST also record both
   models' outputs on existing 001 pipeline fixtures, so the Gender, Hair Style and Spanish-wording
@@ -495,7 +498,7 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
   even though GenderModel2 was trained on shoulder crops and the Emotions crop is tighter. In live
   view the Spanish form can therefore flip between frames on borderline faces; this is accepted for
   parity and can be revisited after 002 measures it.
-- **Display goldens are recorded in en-US and es only.** Other locales' digits and percent patterns
+- **Native-recorded display goldens are in en-US and es only** (other gendered locales use the core-generated goldens of FR-037). Other locales' digits and percent patterns
   are 008's to verify; the rules here are language-independent apart from FR-009 formatting.
 - **Synthetic score vectors** need not be outputs a model could produce. They exist to hit rule
   branches; the native formatter accepts any scores.
@@ -515,10 +518,10 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 - **Ancestry may draw app-store scrutiny.** It infers regional origin from a face. Apple's review
   guidelines and Google Play policy both look closely at apps that infer sensitive traits such as
   ethnicity or race from images, and the iOS listing is new (constitution, Release & Migration), so
-  it gets a full first review. FR-030 and the on-device, no-collection design help, but this spec
-  does not decide the outcome. The maintainer should decide before the first iOS submission
-  whether to ship Ancestry on iOS, rename or reframe it, or prepare a review note. Note that
-  Ancestry is one of only two premium unlocks (constitution), so removing it affects 006's value.
+  it gets a full first review. **Decided by the maintainer (2026-11-25): Ancestry ships on both
+  platforms as-is, as part of the fun.** The release task is to prepare an App Review note. The note
+  should cite the FR-030 Ancestry line, entertainment framing, on-device processing and that no data
+  is collected.
 - **Gender and Character Flaws** are lower-risk but sit near the same policies (binary gender
   inference; unflattering labels). The entertainment line covers them; no extra action is proposed.
 

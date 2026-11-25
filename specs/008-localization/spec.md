@@ -185,10 +185,10 @@ In languages whose adjectives change with gender (Spanish, French, Italian, Port
 others), Character, Character Flaws and the other gendered result labels use the feminine form when spec 003's
 selection logic chooses it, as Spanish already does natively.
 
-**Scope note (cross-spec review)**: which locales are gendered is decided by 003 FR-037, which is currently
-**es only** pending a maintainer decision. This story delivers the catalogue and lookup for every locale, so
-extending 003's list needs no change here; the Italian on-device check below applies only once 003's list
-includes Italian.
+**Scope note**: which locales are gendered is decided by 003 FR-037. The maintainer decided on 2026-11-25
+that it is every locale whose feminine strings differ from the masculine ones. This story delivers the
+catalogue and the lookup, and the import emits that locale list mechanically. The Italian on-device check
+below applies.
 
 **Why this priority**: A quality improvement over native for up to 37 locales; the strings already exist.
 
@@ -212,7 +212,7 @@ A maintainer can re-run the import from the native resources at any time and get
 translations for new strings, and gets an automated failure if a locale is missing a key, breaks a
 placeholder, lacks a plural form, or if UI code contains a hard-coded user-facing string.
 
-**Why this priority**: Keeps 49 locales correct as specs 002–007 add strings, without manual diffing.
+**Why this priority**: Keeps all 50 locales (49 native plus Simplified Chinese) correct as specs 002–007 add strings, without manual diffing.
 
 **Independent Test**: Run the import twice and check the output is byte-identical; seed a broken placeholder and
 a missing key in a test locale and check the Jest checks fail with messages naming the locale and key.
@@ -236,8 +236,9 @@ a missing key in a test locale and check the Jest checks fail with messages nami
   (Spanish), not English.
 - Legacy and modern codes: device reports `id`/`he`/`nb`/`fil` while the native folders are `in`/`iw`/`no`/
   `b+fil`. They must match.
-- Chinese variants: zh-Hans, zh-Hant, zh-TW, zh-HK, zh-CN all resolve to the only Chinese catalogue (Traditional,
-  as native) unless the clarification below adds Simplified Chinese.
+- Chinese variants: zh-Hans, zh-CN and zh-SG resolve to Simplified Chinese; zh-Hant, zh-TW, zh-HK and zh-MO
+  resolve to Traditional Chinese. A bare zh with no script or region resolves to Simplified on iOS and to
+  Traditional on Android (native parity for existing Play users).
 - Language changes while the app is in the background: on return, all visible text, including the overlay
   results and the formatted percentages, is in the new language; averaged results (002) need not reset.
 - A translation is much longer than English (German, Finnish) or uses tall scripts (Thai, Arabic, Hindi):
@@ -324,7 +325,7 @@ a missing key in a test locale and check the Jest checks fail with messages nami
   masculine strings (37 of the 49 native folders do, including es), and the lookup MUST return the feminine
   string whenever 003 selects the feminine form. Which locales may select it (the gendered-locale list),
   selection logic, thresholds and the decision to run the Gender model belong to spec 003 (FR-026, FR-037);
-  that list is es only until the maintainer decides otherwise. When 003 selects the feminine set in a locale
+  that list is every locale with distinct feminine forms (maintainer decision 2026-11-25). When 003 selects the feminine set in a locale
   with identical forms, output is unchanged.
 
 **New strings and translation**
@@ -393,12 +394,13 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 | Native | Rewrite | Reason |
 |---|---|---|
 | No RTL layout support; RTL languages get LTR layouts | Full mirroring for ar, ar-EG, fa, he, ur (FR-016–019) | Native defect; four shipped locales and a new iOS listing deserve correct layout |
-| Feminine strings used only for "es" | Catalogue and lookup ready for every locale with distinct feminine forms (FR-021); which locales use them is 003 FR-037 (es only pending a decision) | The translations already exist in 37 locales; extending use is a product decision because native never showed them |
+| Feminine strings used only for "es" | Feminine strings used in every locale where they differ from the masculine ones (FR-021, 003 FR-037; maintainer decision 2026-11-25) | The translations already exist in 37 locales and match the output to the subject |
+| Traditional Chinese served to all Chinese devices | Simplified Chinese added; zh variants resolve by script/region | The new iOS listing reaches Simplified-Chinese users; maintainer decision 2026-11-25 |
 | English error toasts showing "<message>: <exception>" | Localized, plain-language errors with no exception text (FR-024) | Unlocalized, technical text is a defect in every non-English locale |
 | Sentences assembled from fragments in code | Whole messages with named placeholders, derived from native fragments (FR-005, FR-015) | Lets translators fix word order; the import keeps today's output |
 | No per-app language declaration | iOS and Android per-app language (FR-027–029) | Platform-standard behaviour |
 | pcm/fil/ha/mt ship partially in English | Gaps re-translated by reviewed machine translation (FR-025) | Improves weak locales without dropping any |
-| No placeholder/plural/completeness checks | Automated checks, lint rule, pseudo-locale (FR-030–033) | Keeps 49 locales correct as features change |
+| No placeholder/plural/completeness checks | Automated checks, lint rule, pseudo-locale (FR-030–033) | Keeps all 50 locales (49 native plus Simplified Chinese) correct as features change |
 | Retired ad/consent/analytics strings | Excluded (FR-004) | Features retired by the constitution |
 | Colour and size settings stored as translated text, so changing language can reset them (inventory §6) | Not this spec's to store, but the catalogue keys must let spec 007 store stable identifiers and display translated names | Removes a native quirk |
 
@@ -460,10 +462,13 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 - **Ownership**: each feature spec (002–007) owns the English wording of its strings; this spec owns how they are
   catalogued, translated and verified. Classifier label mapping and display rules stay in 003; share rendering
   stays in 005; settings storage stays in 007.
-- **Chinese**: [NEEDS CLARIFICATION: Should the first release add a Simplified Chinese translation alongside
-  the carried-over Traditional Chinese `zh`? Native serves Traditional Chinese to every Chinese-language
-  device, which is acceptable on Play (unavailable in mainland China) but would affect the new iOS App Store
-  listing in China. Default if unanswered: keep Traditional only, served for all Chinese variants (parity),
-  and track Simplified Chinese as a follow-up.]
+- **Chinese** (decided by the maintainer, 2026-11-25): the first release MUST add **Simplified Chinese
+  (zh-Hans)** alongside the carried-over Traditional Chinese (zh-Hant).
+  - The Simplified catalogue is generated from the Traditional strings with a deterministic
+    Traditional-to-Simplified conversion. It is then put through the same maintainer-reviewed
+    machine-translation pass used for new strings, for vocabulary that differs between the regions,
+    not just the characters.
+  - Each entry records where it came from.
+  - It includes both gender forms (003 FR-037).
 - **Dependencies**: spec 001 (merge gate, Maestro and Jest infrastructure, fake camera), spec 002 (overlay),
   spec 003 (gender selection, label keys, golden reference faces), specs 004–007 (their new strings).

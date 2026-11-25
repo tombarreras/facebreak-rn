@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,9 +31,7 @@
 
 ## Notes
 
-- One [NEEDS CLARIFICATION] marker remains (FR-041): where the public privacy policy is hosted. It is a
-  maintainer decision and blocks both store submissions. Suggested default: GitHub Pages for this public
-  repository. Resolve with `/speckit-clarify` before `/speckit-plan`.
+- The open clarification was resolved by the maintainer on 2026-11-25 (see the PR #2 discussion); no markers remain.
 - Named platform services (Play In-App Review, the iOS system review request, App Store privacy label,
   iOS privacy manifest, Play Data safety form) are fixed by the constitution's iOS + Android targets and
   store-release constraints, so they are allowed under "no implementation details".

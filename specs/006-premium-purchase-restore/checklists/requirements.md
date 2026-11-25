@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,9 +31,7 @@
 
 ## Notes
 
-- One [NEEDS CLARIFICATION] marker remains, in FR-024: whether to turn on iOS Family Sharing for
-  `premium`. It can't be undone in App Store Connect. The default if unanswered is on. Resolve
-  it with `/speckit-clarify` before `/speckit-plan`.
+- The open clarification was resolved by the maintainer on 2026-11-25 (see the PR #2 discussion); no markers remain.
 - Named tools and platform terms are fixed by the constitution, or are store concepts that the
   product itself depends on:
   - Jest and Maestro

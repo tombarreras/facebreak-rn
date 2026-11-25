@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,8 +31,7 @@
 
 ## Notes
 
-- One [NEEDS CLARIFICATION] marker remains (Assumptions, "Chinese"): whether to add Simplified Chinese for
-  the first release. A default (Traditional only, parity) is recorded, so planning can proceed if unanswered.
+- The open clarification was resolved by the maintainer on 2026-11-25 (see the PR #2 discussion); no markers remain.
 - Tool names that appear (Jest, Maestro, lint) are fixed by the constitution, not implementation choices.
   Native file and API names (`strings.xml`, `NumberFormat`) appear only to cite the behaviour being matched
   and the import source.

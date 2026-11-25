@@ -494,10 +494,10 @@ assert the free indicator and the locked marker on Ancestry.
 
 **Platform specifics**
 
-- **FR-024**: iOS Family Sharing for `premium` is [NEEDS CLARIFICATION: turn Family Sharing on
-  for the `premium` product in App Store Connect? Apple doesn't allow it to be turned off once
-  it is on. Default if unanswered: on.]. If it is on, purchases shared through the family MUST
-  entitle the member, and revocations when sharing stops MUST downgrade them (User Story 7).
+- **FR-024**: iOS Family Sharing MUST be **on** for the `premium` product in App Store Connect
+  (decided by the maintainer, 2026-11-25; it can't be turned off later). Purchases shared through
+  the family MUST entitle the member, and revocations when sharing stops MUST downgrade them
+  (User Story 7).
 - **FR-025**: iOS Ask to Buy MUST be treated as pending (User Story 5), and its approval or
   decline MUST be handled as the pending result.
 - **FR-026**: On Android, Play pending purchases MUST be supported (native parity).

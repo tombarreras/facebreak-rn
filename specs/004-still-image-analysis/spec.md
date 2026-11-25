@@ -45,7 +45,9 @@ cover the following, which other specs own:
 
 ### Intentional differences from the native app
 
-1. **Camera captures are not saved to the user's photo library.** Native writes every Take
+1. **Camera captures are not saved to the user's photo library** (accepted by the maintainer on
+   2026-11-25 as a privacy improvement that overrides feature parity; the plan's Constitution Check
+   records this as a justified exception). Native writes every Take
    Picture shot into the gallery, a side effect users don't expect and one that leaves face
    photos behind outside the app. The rewrite keeps the capture in app-private temporary storage
    only. A photo leaves the app only when the user explicitly shares a result (005), which fits
