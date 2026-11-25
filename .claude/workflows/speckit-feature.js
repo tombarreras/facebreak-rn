@@ -210,7 +210,15 @@ If a task cannot be done on this machine (e.g. needs macOS), implement everythin
 "BLOCKED: <reason>" note, and continue.
 ${checkpoint(`Implement ${BRANCH} (iteration ${iter})`)}`,
       { label: `implement#${iter}`, phase: 'Build', schema: STATUS })
-    if (!impl || impl.status === 'blocked') return stop(`implement#${iter}`, impl || { status: 'blocked', blockers: ['implement agent failed'] })
+    if (!impl) return stop(`implement#${iter}`, { status: 'blocked', blockers: ['implement agent failed'] })
+    if (impl.status === 'blocked') {
+      // Only environment/maintainer-blocked work remains (or nothing could be done). If earlier
+      // iterations built something, review it and open a draft PR so CI and the maintainer can unblock it.
+      if (iter === 1) return stop('implement#1', impl)
+      report.stages.push({ stage: `implement#${iter}`, ...impl })
+      log(`Only blocked tasks remain - moving on to review and a draft PR`)
+      break
+    }
 
     let v = await runVerify('fast', `verify#${iter}`)
     for (let fix = 1; fix <= MAX_FIX && failing(v).length; fix++) {
