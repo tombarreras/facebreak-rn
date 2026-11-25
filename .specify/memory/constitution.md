@@ -1,50 +1,138 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# FaceBreak Constitution
+
+FaceBreak is a cross-platform (iOS + Android) React Native / Expo app that classifies faces with
+on-device TFLite models, some of them deliberately humorous.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Work on any feature MUST start with a spec (`/speckit-specify`), followed by a plan and tasks,
+  before any production code is written.
+- Behaviour changes MUST update the spec first; the code follows the spec, not the other way round.
+- Exploratory spikes are allowed but MUST be thrown away or folded into a spec before they merge.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: the specs are the source of truth for both people and agents, and keep automated
+implementation aligned with intent.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Pure TypeScript Core
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- All app logic MUST live in a pure TypeScript core. That includes classification flow, result
+  ranking, model selection, premium and entitlement rules, settings, and state.
+- The core MUST NOT import React Native, Expo, or native modules, and MUST run under Jest in
+  Node.js alone.
+- Native and UI layers MUST stay thin adapters: rendering, camera access, model execution, and
+  platform APIs only, with no business rules.
+- Every core module MUST have Jest unit tests.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: a platform-free core is fast to test, identical on iOS and Android, and easy for agents
+to change safely.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Injectable Camera Pipeline
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- The camera pipeline MUST accept injected frames (still images, recorded sequences, or
+  synthetic frames) through the same interface as the real camera.
+- Every feature that consumes camera input MUST be testable without a physical camera, on
+  simulators, emulators, CI, and device farms.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: camera-dependent code is otherwise untestable in automation.
+
+### IV. Golden-Output Model Tests
+
+- Every shipped model MUST have golden-output tests: a fixed set of input images with recorded
+  expected outputs (labels and scores within a stated tolerance).
+- Golden tests MUST pass before any change to model files, the inference runtime,
+  preprocessing, or postprocessing merges.
+- Intentionally changing a golden output MUST be called out explicitly in the change and
+  justified (for example, a retrained model).
+
+Rationale: model results can drift silently when runtimes or preprocessing change; golden tests
+make drift visible.
+
+### V. End-to-End Coverage with Maestro
+
+- Every user-facing feature MUST have at least one Maestro end-to-end flow that covers its primary
+  acceptance scenario.
+- End-to-end flows MUST run against the fake (injected) camera, never a live one.
+- A feature is not done until its Maestro flows pass on both iOS and Android.
+
+Rationale: unit tests prove the core; end-to-end tests prove the shipped app actually works.
+
+### VI. No Secrets in the Repository
+
+- Signing keys, keystores, provisioning profiles, certificates, API keys, and credentials MUST
+  NOT be committed. This includes `*.jks`, `*.keystore`, `*.p12`, `*.p8`, `*.mobileprovision`,
+  and `.env*`.
+- Secrets MUST come from the environment, CI secret stores, or EAS credentials.
+- A committed secret MUST be treated as compromised: rotate it, then purge it from the history.
+
+Rationale: this is a public résumé repository, and a leaked signing key cannot be taken back.
+
+## Technology & Platform Constraints
+
+- Stack: React Native with Expo, written in TypeScript with strict mode on.
+- Targets: iOS and Android from a single codebase. Platform-specific code MUST sit behind
+  a shared interface.
+- Inference MUST run on-device with TFLite models; classification MUST NOT require a network
+  connection.
+- Testing: Jest for the core and unit tests, Maestro for end-to-end tests.
+- Humorous models are a deliberate part of the product. Specs MUST describe their intended tone,
+  and they MUST be presented as entertainment.
+- Privacy:
+  - The app MUST NOT include advertising, analytics, or tracking SDKs.
+  - Photos, camera frames, and classification results MUST NOT leave the device, except when
+    the user explicitly shares a result.
+  - Network access is limited to the app stores' purchase APIs.
+  - Because nothing is collected, no consent form or iOS App Tracking Transparency prompt is
+    needed. Adding any data collection requires an amendment to this constitution.
+
+## Release & Migration Constraints
+
+The Android build replaces the existing Google Play listing as an update for current users. The
+iOS build is a new App Store listing.
+
+- The Android application ID MUST remain `com.thomasjbarrerasconsulting.faces`, signed through
+  the existing Play App Signing setup.
+- The Android `versionCode` MUST be greater than 54, the last release of the native app.
+- The premium in-app product ID MUST remain `premium`. Existing purchases MUST be recognized
+  and restored automatically on first launch, with no action from the user.
+- Premium unlocks the Ancestry and Character Flaws classifiers. There are no ads to remove.
+- Feature parity: the first Play release MUST include every native-app feature that has not
+  been explicitly retired. Retired so far:
+  - ads
+  - analytics
+  - the GDPR consent form
+  - the analytics and personalized-ads switches
+- Play releases MUST use a staged rollout. The rollout MUST pause if crash rates or ratings get
+  worse than the native app's baseline.
+- Minimum Android version is whatever the chosen Expo SDK supports. Users on older devices keep
+  the last native release; check how many there are in Play Console before the first release.
+- Settings saved by the native app need not be migrated. Premium status MUST be.
+
+## Development Workflow & Quality Gates
+
+- Process: constitution → specify → clarify → plan → tasks → implement → converge. Implement and
+  converge repeat until converge reports no remaining work.
+- Each plan MUST include a Constitution Check confirming compliance with Principles I–VI, or
+  documenting a justified exception.
+- Merge gates. A change MUST NOT merge unless all of these pass:
+  - type check
+  - lint
+  - Jest
+  - golden-output tests (when the change touches models or inference)
+  - the Maestro flows for the affected features
+- Agent-produced changes are held to the same gates and review as human changes.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes other project practices. Where guidance conflicts, it wins.
+- Amendments are made with `/speckit-constitution`. Each amendment MUST state its rationale and
+  include a Sync Impact Report for review.
+- Versioning follows semantic versioning:
+  - MAJOR: a principle is removed or redefined incompatibly.
+  - MINOR: a principle or section is added or materially expanded.
+  - PATCH: clarifications and wording only.
+- Specs, plans, and reviews MUST verify compliance. Any added complexity or exception MUST be
+  justified in the plan.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-24
