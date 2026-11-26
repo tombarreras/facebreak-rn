@@ -182,6 +182,18 @@ input tensor's hash with that, per fixture.
 hash comparison is reported as a diagnostic in the golden report instead of failing, and the
 score tolerance (FR-009) remains the gate. The implementer must record which way it went here.
 
+**Outcome (2026-11-26): matched byte for byte, so the input hash stays a hard check.**
+- The first port used `floor((d + 0.5) * src / dst)`. It matched 41 of 71 model-level fixtures and
+  failed every fixture with a 512-pixel side, plus two that are 64 pixels tall. For those sizes,
+  pixel centres map exactly onto source-pixel boundaries.
+- Input tensors dumped from the native app showed that Skia rounds those boundaries down, and does
+  it differently for rows and columns:
+  - **rows:** float32 mapping, then 16.16 fixed point minus 1;
+  - **columns:** a 32.32 fixed-point start minus 1/65536, stepped by the 32.32 inverse scale.
+- `packages/core/src/image/resize.ts` now implements this and matches all fixtures. Its unit tests
+  pin native-observed indices.
+- The native TFLite 2.7.0 (1.54) and LiteRT 2.4.1 (1.55) builds produce identical input tensors.
+
 ### 5.3 Fixtures
 
 **Decision**: a committed selection tool (`npm run fixtures:select -- --dataset E:\mldata`)

@@ -57,7 +57,8 @@ describe('buildInputTensor', () => {
     const first = inputSha256(buildInputTensor(image));
     expect(first).toMatch(/^[0-9a-f]{64}$/);
     expect(inputSha256(buildInputTensor(image))).toBe(first);
-    // Pinned so an unintended change to resize or the lookup table is caught.
-    expect(first).toBe('1d0f0246f64fbbc60bb13a7a5604497589b24141c48b5f25b27be3aaffcc9944');
+    // Pinned so an unintended change to resize or the lookup table is caught. 64 -> 224 hits Skia's
+    // round-down at exact boundaries (see resize.ts), so this is the native-matching hash.
+    expect(first).toBe('3e547f79b13c1b0e36a23281caa2dcca4ab631132c537f9168c3fb3e33083b1e');
   });
 });

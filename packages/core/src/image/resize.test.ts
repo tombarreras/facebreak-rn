@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { nearestSourceIndex, resizeNearest } from './resize.ts';
+import { nearestSourceColumns, nearestSourceRow, resizeNearest } from './resize.ts';
 
 /** An image whose red channel is the x index and green the y index of each pixel. */
 function coordinateImage(width: number, height: number) {
@@ -35,10 +35,28 @@ describe('resizeNearest (Android createScaledBitmap, filter = false)', () => {
 
   it('downscales 360 -> 224 with hand-computed indices', () => {
     // floor((d + 0.5) * 360 / 224): d=0 -> 0, d=1 -> 2, d=2 -> 4, d=3 -> 5, d=111 -> 179, d=223 -> 359
-    expect([0, 1, 2, 3, 111, 223].map((d) => nearestSourceIndex(d, 360, 224))).toEqual([0, 2, 4, 5, 179, 359]);
+    const ds = [0, 1, 2, 3, 111, 223];
+    expect(ds.map((d) => nearestSourceRow(d, 360, 224))).toEqual([0, 2, 4, 5, 179, 359]);
+    expect(ds.map((d) => nearestSourceColumns(360, 224)[d])).toEqual([0, 2, 4, 5, 179, 359]);
     const out = resizeNearest(coordinateImage(250, 3), 224, 3);
     expect(out.width).toBe(224);
     expect(sampled(out).xs.slice(0, 4)).toEqual([0, 1, 2, 3]);
+  });
+
+  // Indices observed in input tensors dumped from the native app (Android createScaledBitmap) for
+  // the golden fixtures ancestry/model-01 (512x512) and eyebrows/model-04 (204x64). At exact
+  // boundaries such as d=3 for 512 -> 224 ((3.5 * 512) / 224 = 8), Skia rounds down, and rows and
+  // columns round differently (d=80: column 183, row 184).
+  it('matches native rows at exact boundaries (512 -> 224, 64 -> 224)', () => {
+    expect([0, 3, 10, 17, 52, 80, 87, 223].map((d) => nearestSourceRow(d, 512, 224))).toEqual([1, 7, 23, 39, 119, 184, 200, 510]);
+    expect([0, 3, 10, 223].map((d) => nearestSourceRow(d, 64, 224))).toEqual([0, 0, 2, 63]);
+  });
+
+  it('matches native columns at exact boundaries (512 -> 224, 204 -> 224)', () => {
+    const cols512 = nearestSourceColumns(512, 224);
+    expect([0, 3, 10, 17, 52, 80, 87, 223].map((d) => cols512[d])).toEqual([1, 7, 23, 39, 119, 183, 199, 510]);
+    const cols204 = nearestSourceColumns(204, 224);
+    expect([0, 3, 223].map((d) => cols204[d])).toEqual([0, 3, 203]);
   });
 
   it('upscales by repeating source pixels', () => {
