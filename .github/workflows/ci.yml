@@ -54,8 +54,7 @@ jobs:
 
   android:
     runs-on: ubuntu-24.04
-    # A cold (uncached) RN release build is ~15-25 min; the Gradle cache shortens later runs.
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The emulator's userdata partition needs ~7.4 GB, more than the runner has left after the
