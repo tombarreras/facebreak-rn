@@ -167,7 +167,13 @@ export async function recordGolden(options: RecordOptions): Promise<ReferenceFil
       'connectedDebugAndroidTest',
       run(
         join(options.nativeRoot, windows ? 'gradlew.bat' : 'gradlew'),
-        [':app:connectedDebugAndroidTest', `-Pandroid.testInstrumentationRunnerArguments.class=${RECORDER_CLASS}`, '--console=plain'],
+        [
+          ':app:connectedDebugAndroidTest',
+          `-Pandroid.testInstrumentationRunnerArguments.class=${RECORDER_CLASS}`,
+          // AGP uninstalls the app after connected tests, which deletes the recorder output before we can pull it.
+          '-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true',
+          '--console=plain',
+        ],
         { cwd: options.nativeRoot, env, shell: windows },
       ),
     );

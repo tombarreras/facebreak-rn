@@ -223,8 +223,10 @@ function outputProblems(o: unknown, at: string, level: unknown, labels?: readonl
     if (Object.keys(scores).length > 0 || o.topLabels.length > 0) p.push(`${at} with no face must have empty scores and topLabels`);
     return p;
   }
-  if (labels && JSON.stringify(Object.keys(scores)) !== JSON.stringify(labels)) {
-    p.push(`${at}.scores must list every label in label order`);
+  // Compare as sets: JS objects enumerate integer-like keys ("1", "10", "100") in numeric order, so the
+  // label (tensor) order of e.g. AgeModel5 cannot survive in an object. Scores are always looked up by label.
+  if (labels && JSON.stringify(Object.keys(scores).sort()) !== JSON.stringify([...labels].sort())) {
+    p.push(`${at}.scores must have exactly one score for every label`);
   }
   const expectedTop = topLabelsOf(scores);
   if (JSON.stringify([...o.topLabels].sort()) !== JSON.stringify([...expectedTop].sort())) {

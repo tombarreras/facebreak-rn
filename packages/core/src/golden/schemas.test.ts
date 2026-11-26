@@ -80,6 +80,17 @@ describe('parseReferenceFile', () => {
     expect(parseReferenceFile(ref, ['A', 'B', 'C']).outputs[1]?.topLabels).toEqual(['A', 'B']);
   });
 
+  it('accepts numeric labels whose tensor order an object cannot keep (AgeModel5: "1", "10", "100", "11")', () => {
+    const labels = ['1', '10', '100', '11'];
+    const scores: Record<string, number> = {};
+    for (const l of labels) scores[l] = l === '10' ? 0.7 : 0.1;
+    const value = clone(ref);
+    out0(value).scores = scores;
+    out0(value).topLabels = ['10'];
+    (value.outputs as unknown[]).splice(1);
+    expect(() => parseReferenceFile(value, labels)).not.toThrow();
+  });
+
   it('accepts a pipeline entry with no face', () => {
     const noFace = { fixtureId: 'jaw/pipeline-01', inputSha256: null, faceFound: false, topLabels: [], scores: {} };
     expect(() => parseReferenceFile(reference('JawModel5', [noFace], 'pipeline'))).not.toThrow();
@@ -93,7 +104,8 @@ describe('parseReferenceFile', () => {
     ['fixtureId', (v: Mutable) => (out0(v).fixtureId = 'bad id')],
     ['inputSha256 may be null only', (v: Mutable) => (out0(v).inputSha256 = null)],
     ['faceFound must be true at model level', (v: Mutable) => (out0(v).faceFound = false)],
-    ['every label in label order', (v: Mutable) => (out0(v).scores = { C: 0.2, B: 0.7, A: 0.1 })],
+    ['exactly one score for every label', (v: Mutable) => (out0(v).scores = { B: 0.7, A: 0.1 })],
+    ['exactly one score for every label', (v: Mutable) => (out0(v).scores = { A: 0.1, B: 0.7, C: 0.1, D: 0.1 })],
     ['all labels tied at the top', (v: Mutable) => (out0(v).topLabels = ['A'])],
     ['sorted by fixtureId', (v: Mutable) => (v.outputs as unknown[]).reverse()],
   ])('rejects a bad %s', (rule, mutate) => {
