@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "model": "GenderModel2",
+  "level": "model",
+  "modelSha256": "405ec14c61aa70c55fcac5787fe59092f49e7e7af162e0afbfd6baac7c5889ed",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "gender/model-01",
+      "inputSha256": "9ae00ddac099bd0a9375646d396a257c0425c478cf9923bbad8c39e3d9cf7395",
+      "faceFound": true,
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.945313,
+        "Male": 0.054688
+      }
+    },
+    {
+      "fixtureId": "gender/model-02",
+      "inputSha256": "dce026079756846dd2dd93496fbb9d702ca84ee48d965ea33d71b41249425eac",
+      "faceFound": true,
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.042969,
+        "Male": 0.957031
+      }
+    },
+    {
+      "fixtureId": "gender/model-03",
+      "inputSha256": "cbd4f49e5718a935b54e7dac1a6f3cdc779e1c88fe76a9f2cdbe0f6b098da237",
+      "faceFound": true,
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.960938,
+        "Male": 0.039063
+      }
+    },
+    {
+      "fixtureId": "gender/model-04",
+      "inputSha256": "02efdb42dd8e0906d67419db7a43145368fcba2180ecbe22f201bb96150076a3",
+      "faceFound": true,
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.015625,
+        "Male": 0.984375
+      }
+    },
+    {
+      "fixtureId": "gender/model-05",
+      "inputSha256": "902f40628a40bef785f895a6f517827eb99e5bbe5f04c9e457931ff93e4f62de",
+      "faceFound": true,
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.949219,
+        "Male": 0.050781
+      }
+    }
+  ]
+}

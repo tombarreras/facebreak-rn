@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "model": "CharacterFlawsModel3",
+  "level": "model",
+  "modelSha256": "6b5b2feafd35ed16599784481f5836b13d2392e398c3751bf26b61fea03a45d8",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "character-flaws/model-01",
+      "inputSha256": "c01d0746756845e39cfb970119df0b218ae432c531b7c36df676b755132a9331",
+      "faceFound": true,
+      "topLabels": [
+        "Flirty"
+      ],
+      "scores": {
+        "Bossy": 0.023438,
+        "Confused": 0.003906,
+        "Cranky": 0.125,
+        "Flirty": 0.234375,
+        "Grumpy": 0.007813,
+        "Impulsive": 0.027344,
+        "Irritating": 0.003906,
+        "Lazy": 0.132813,
+        "Melodramatic": 0.152344,
+        "Pompous": 0.023438,
+        "Proud": 0.054688,
+        "Rebellious": 0.03125,
+        "Spoiled": 0.046875,
+        "Timid": 0.003906,
+        "Uninhibited": 0.027344,
+        "Vain": 0.039063,
+        "Wild": 0.066406
+      }
+    },
+    {
+      "fixtureId": "character-flaws/model-02",
+      "inputSha256": "59c1fcf71a79c1be17508542052df7085a0a74078f5023a2f24f370fbac62c4c",
+      "faceFound": true,
+      "topLabels": [
+        "Confused"
+      ],
+      "scores": {
+        "Bossy": 0.019531,
+        "Confused": 0.464844,
+        "Cranky": 0.003906,
+        "Flirty": 0.011719,
+        "Grumpy": 0,
+        "Impulsive": 0.027344,
+        "Irritating": 0.015625,
+        "Lazy": 0.003906,
+        "Melodramatic": 0.003906,
+        "Pompous": 0.019531,
+        "Proud": 0.003906,
+        "Rebellious": 0.023438,
+        "Spoiled": 0.007813,
+        "Timid": 0.003906,
+        "Uninhibited": 0.296875,
+        "Vain": 0,
+        "Wild": 0.089844
+      }
+    },
+    {
+      "fixtureId": "character-flaws/model-03",
+      "inputSha256": "c355ea9b9fc3359aaf799acdddd7b0b408b85e53d2b98dc1e4c8645e2f36548f",
+      "faceFound": true,
+      "topLabels": [
+        "Flirty"
+      ],
+      "scores": {
+        "Bossy": 0.25,
+        "Confused": 0,
+        "Cranky": 0.007813,
+        "Flirty": 0.265625,
+        "Grumpy": 0,
+        "Impulsive": 0,
+        "Irritating": 0,
+        "Lazy": 0.003906,
+        "Melodramatic": 0.160156,
+        "Pompous": 0.039063,
+        "Proud": 0.007813,
+        "Rebellious": 0.183594,
+        "Spoiled": 0.042969,
+        "Timid": 0.011719,
+        "Uninhibited": 0.003906,
+        "Vain": 0,
+        "Wild": 0.015625
+      }
+    },
+    {
+      "fixtureId": "character-flaws/model-04",
+      "inputSha256": "d026afe5c57789675e4e8065a464b7dcee40737877aa7bde03eacf3d5fddb3de",
+      "faceFound": true,
+      "topLabels": [
+        "Spoiled"
+      ],
+      "scores": {
+        "Bossy": 0.007813,
+        "Confused": 0.007813,
+        "Cranky": 0.007813,
+        "Flirty": 0.226563,
+        "Grumpy": 0,
+        "Impulsive": 0.003906,
+        "Irritating": 0,
+        "Lazy": 0.003906,
+        "Melodramatic": 0.15625,
+        "Pompous": 0.003906,
+        "Proud": 0.121094,
+        "Rebellious": 0.007813,
+        "Spoiled": 0.332031,
+        "Timid": 0.003906,
+        "Uninhibited": 0.035156,
+        "Vain": 0.042969,
+        "Wild": 0.03125
+      }
+    },
+    {
+      "fixtureId": "character-flaws/model-05",
+      "inputSha256": "f14b8b66ec555f48799c1b2bce5daca3cfee20b02074c5a84b38bc3cea99d343",
+      "faceFound": true,
+      "topLabels": [
+        "Grumpy"
+      ],
+      "scores": {
+        "Bossy": 0.414063,
+        "Confused": 0,
+        "Cranky": 0.015625,
+        "Flirty": 0.003906,
+        "Grumpy": 0.46875,
+        "Impulsive": 0.011719,
+        "Irritating": 0.015625,
+        "Lazy": 0,
+        "Melodramatic": 0.003906,
+        "Pompous": 0,
+        "Proud": 0.007813,
+        "Rebellious": 0,
+        "Spoiled": 0,
+        "Timid": 0.015625,
+        "Uninhibited": 0.011719,
+        "Vain": 0,
+        "Wild": 0.03125
+      }
+    }
+  ]
+}

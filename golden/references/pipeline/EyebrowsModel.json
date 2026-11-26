@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "model": "EyebrowsModel",
+  "level": "pipeline",
+  "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "eyebrows/pipeline-01",
+      "inputSha256": "ed86be273d60af215ddf5628efaf7a1a704c585b0225db69a7b893778faf0e3b",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.125,
+        "No Eyebrows": 0.027344,
+        "Thick Eyebrows": 0.816406,
+        "Thin Eyebrows": 0.03125
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-02",
+      "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.015625,
+        "No Eyebrows": 0.859375,
+        "Thick Eyebrows": 0.074219,
+        "Thin Eyebrows": 0.050781
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-03",
+      "inputSha256": "e35e35b880144aa5b8cb16c11539c7406ca07742c1cebccd4d41bfff79c65b9c",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.015625,
+        "No Eyebrows": 0.035156,
+        "Thick Eyebrows": 0.917969,
+        "Thin Eyebrows": 0.03125
+      }
+    }
+  ]
+}

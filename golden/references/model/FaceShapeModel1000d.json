@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "model": "FaceShapeModel1000d",
+  "level": "model",
+  "modelSha256": "0a9356456c0c67e8babd09420d0c20b747e01c4881ce52142d6eff8efe46b802",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "face-shape/model-01",
+      "inputSha256": "d04e42d41bb25eac5bdb48925eabd3c3c95453d1c5fefe1ef9e76112d871ed7d",
+      "faceFound": true,
+      "topLabels": [
+        "Heart"
+      ],
+      "scores": {
+        "Diamond": 0.179688,
+        "Heart": 0.242188,
+        "Oblong": 0.128906,
+        "Oval": 0.160156,
+        "Pear": 0.050781,
+        "Round": 0.070313,
+        "Square": 0.164063
+      }
+    },
+    {
+      "fixtureId": "face-shape/model-02",
+      "inputSha256": "67a762cfd40bc4a6d4582768e524a56a574a172b02a455cad996a151fcec67a1",
+      "faceFound": true,
+      "topLabels": [
+        "Heart"
+      ],
+      "scores": {
+        "Diamond": 0.171875,
+        "Heart": 0.179688,
+        "Oblong": 0.117188,
+        "Oval": 0.148438,
+        "Pear": 0.164063,
+        "Round": 0.144531,
+        "Square": 0.074219
+      }
+    },
+    {
+      "fixtureId": "face-shape/model-03",
+      "inputSha256": "eb8f358ad3ae9d4008e82fc187fce232c87828e4eb971882a298381e276bc183",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond",
+        "Oblong"
+      ],
+      "scores": {
+        "Diamond": 0.210938,
+        "Heart": 0.132813,
+        "Oblong": 0.210938,
+        "Oval": 0.195313,
+        "Pear": 0.070313,
+        "Round": 0.074219,
+        "Square": 0.109375
+      }
+    },
+    {
+      "fixtureId": "face-shape/model-04",
+      "inputSha256": "37163a5adb81e2a281fa2dbd9f20b09cb2c1fefdcd370629b29bad56005de39d",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond"
+      ],
+      "scores": {
+        "Diamond": 0.269531,
+        "Heart": 0.101563,
+        "Oblong": 0.222656,
+        "Oval": 0.191406,
+        "Pear": 0.03125,
+        "Round": 0.023438,
+        "Square": 0.15625
+      }
+    },
+    {
+      "fixtureId": "face-shape/model-05",
+      "inputSha256": "c1f9ef0be80079821e416674a1e0458d26806963d1b4a60549be9ad1a6f002cc",
+      "faceFound": true,
+      "topLabels": [
+        "Pear"
+      ],
+      "scores": {
+        "Diamond": 0.039063,
+        "Heart": 0.167969,
+        "Oblong": 0.058594,
+        "Oval": 0.050781,
+        "Pear": 0.449219,
+        "Round": 0.136719,
+        "Square": 0.097656
+      }
+    }
+  ]
+}
