@@ -252,7 +252,9 @@ downloaded.
 **CI & repository protection**
 
 - **FR-020**: CI MUST run the full verify gate on both platforms for every pull request to main
-  before it can be merged. Android runs on every push. iOS end-to-end MAY wait until the pull
+  before it can be merged. Android runs on every push to a pull request, and on main after each merge
+  (amended 2026-11-26: pushes to feature branches are covered by their pull request run, so they
+  are not run twice). iOS end-to-end MAY wait until the pull
   request is marked ready for review, to limit macOS runner cost.
 - **FR-021**: Changes reach main only through pull requests with green CI. The hosting plan
   doesn't enforce this on a private repository, so it MUST be enforced on the agent side:

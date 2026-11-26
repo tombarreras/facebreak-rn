@@ -31,7 +31,7 @@ describe('.github/workflows/ci.yml', () => {
   it('has the contract triggers and concurrency', () => {
     expect(workflow.on).toEqual({
       pull_request: { branches: ['main'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] },
-      push: { 'branches-ignore': ['main'] },
+      push: { branches: ['main'] },
       workflow_dispatch: {},
     });
     expect(workflow.concurrency).toEqual({ group: 'ci-${{ github.ref }}', 'cancel-in-progress': true });
