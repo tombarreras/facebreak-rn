@@ -56,7 +56,11 @@ export async function buildAndroid(ctx: CheckContext, deps: BuildAndroidDeps = {
   const androidDir = join(ctx.repoRoot, 'android');
   const windows = (deps.platform ?? process.platform) === 'win32';
   const gradlew = join(androidDir, windows ? 'gradlew.bat' : 'gradlew');
-  const gradle = await ctx.run(gradlew, [':app:assembleRelease', '--console=plain'], {
+  // FACEBREAK_ANDROID_ARCHS (e.g. "x86_64" in CI) limits the native ABIs built; RN otherwise compiles
+  // its C++ for all four, which took CI past its time limit.
+  const archs = ctx.env.FACEBREAK_ANDROID_ARCHS?.trim();
+  const gradleArgs = [':app:assembleRelease', ...(archs ? [`-PreactNativeArchitectures=${archs}`] : []), '--console=plain'];
+  const gradle = await ctx.run(gradlew, gradleArgs, {
     cwd: androidDir,
     env,
     timeoutMs: GRADLE_TIMEOUT_MS,

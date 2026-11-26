@@ -39,6 +39,12 @@ describe('build-android', () => {
     expect(copied).toEqual([join(root, 'android', 'app', 'build', 'outputs', 'apk', 'release', 'app-release.apk'), testApkPath(ctx.artifactsDir)]);
   });
 
+  it('limits native ABIs when FACEBREAK_ANDROID_ARCHS is set (CI builds x86_64 only)', async () => {
+    const ctx = fakeContext({ id: 'build-android', repoRoot: root, env: { FACEBREAK_ANDROID_ARCHS: 'x86_64' } });
+    await buildAndroid(ctx, deps());
+    expect(ctx.commands[1]?.args).toEqual([':app:assembleRelease', '-PreactNativeArchitectures=x86_64', '--console=plain']);
+  });
+
   it('uses gradlew.bat through the shell on Windows', async () => {
     const ctx = fakeContext({ id: 'build-android', repoRoot: root });
     await buildAndroid(ctx, { ...deps(), platform: 'win32' });
