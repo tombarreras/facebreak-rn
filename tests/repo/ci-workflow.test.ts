@@ -82,7 +82,8 @@ describe('.github/workflows/ci.yml', () => {
     const lines = text.split('\n').filter((l) => /^\s*-?\s*uses:/.test(l));
     expect(lines.length).toBeGreaterThan(0);
     for (const line of lines) {
-      expect(line).toMatch(/uses:\s+[\w.-]+\/[\w.-]+@[0-9a-f]{40}\s+#\s+v\d+\.\d+\.\d+\s*$/);
+      // owner/repo or owner/repo/subdir (e.g. actions/cache/restore), always at a full commit SHA
+      expect(line).toMatch(/uses:\s+[\w.-]+\/[\w.-]+(?:\/[\w.-]+)*@[0-9a-f]{40}\s+#\s+v\d+\.\d+\.\d+\s*$/);
     }
   });
 

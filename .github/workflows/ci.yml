@@ -85,8 +85,11 @@ jobs:
         run: npm run assets:fetch
         env:
           FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
-      - name: Gradle cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Restore and save separately: the save runs right after the build, so a later timeout in the
+      # device step still leaves a warm cache (a post-job save never ran on cancelled jobs).
+      - name: Restore Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches
@@ -105,12 +108,22 @@ jobs:
         env:
           # Only the emulator's ABI; building all four RN ABIs exceeded the job time limit.
           FACEBREAK_ANDROID_ARCHS: x86_64
+          # Reuse task outputs between runs (stored under ~/.gradle/caches) and build modules in parallel.
+          GRADLE_OPTS: -Dorg.gradle.caching=true -Dorg.gradle.parallel=true
         run: |
           status=0
           npm run verify -- --only golden-preflight,build-android --platform android || status=$?
           node scripts/ci/step-summary.ts "android (build)"
           rm -rf artifacts/verify-build && mv artifacts/verify artifacts/verify-build
           exit $status
+      - name: Save Gradle cache
+        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
       - name: Verify (Android device checks)
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
