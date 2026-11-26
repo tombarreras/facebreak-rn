@@ -104,6 +104,16 @@ describe('.github/workflows/ci.yml', () => {
     expect(String(emulator?.with?.script)).toContain('e2e-android');
   });
 
+  it('builds the Android APK (x86_64 only) before the emulator starts, not while it runs', () => {
+    const steps = workflow.jobs.android?.steps ?? [];
+    const build = steps.findIndex((s) => s.run?.includes('build-android'));
+    const emulator = steps.findIndex((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
+    expect(build).toBeGreaterThanOrEqual(0);
+    expect(build).toBeLessThan(emulator);
+    expect(steps[build]?.env?.FACEBREAK_ANDROID_ARCHS).toBe('x86_64');
+    expect(String(steps[emulator]?.with?.script)).not.toContain('build-android');
+  });
+
   it('checks out the full history for the static job and installs gitleaks with a checksum', () => {
     const checkout = workflow.jobs.static?.steps[0];
     expect(checkout?.with?.['fetch-depth']).toBe(0);

@@ -97,11 +97,22 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      - name: Verify (Android device checks)
-        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+      # Build before the emulator starts: with both running, the emulator starved Gradle and the
+      # build ran past the job limit. The device checks below install this APK from
+      # artifacts/build/android/ (verify only clears artifacts/verify/), and a prerequisite that is
+      # not part of a run doesn't block. This step's logs move to artifacts/verify-build/.
+      - name: Verify (Android build)
         env:
           # Only the emulator's ABI; building all four RN ABIs exceeded the job time limit.
           FACEBREAK_ANDROID_ARCHS: x86_64
+        run: |
+          status=0
+          npm run verify -- --only golden-preflight,build-android --platform android || status=$?
+          node scripts/ci/step-summary.ts "android (build)"
+          rm -rf artifacts/verify-build && mv artifacts/verify artifacts/verify-build
+          exit $status
+      - name: Verify (Android device checks)
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           arch: x86_64
@@ -109,16 +120,17 @@ jobs:
           disable-animations: true
           disk-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
-          script: npm run verify -- --only golden-preflight,build-android,golden-android,e2e-android --platform android
+          script: npm run verify -- --only golden-android,e2e-android --platform android
       - name: Step summary
         if: always()
-        run: node scripts/ci/step-summary.ts android
+        run: node scripts/ci/step-summary.ts "android (device)"
       - name: Upload verify-android
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verify-android
           path: |
+            artifacts/verify-build/
             artifacts/verify/
             artifacts/golden/android/
             artifacts/e2e/android/
