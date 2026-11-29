@@ -23,8 +23,8 @@ concurrency:
 | Job | Runner | Runs when | Steps (summary) | Timeout |
 |-----|--------|-----------|-----------------|---------|
 | `static` | ubuntu-24.04 | always | checkout (full history), Node 24, `npm ci`, `npm run verify:fast` (secrets included, gitleaks 8.30.1 downloaded with checksum check) | 15 min |
-| `android-build` | ubuntu-24.04 | always | `npm ci`, `assets:fetch` (secret), Java 17, Gradle cache and build cache, ccache for the C++ build, `verify --only golden-preflight,build-android` for the x86_64 ABI only; uploads the APK as `android-apk` | 30 min |
-| `android` | ubuntu-24.04 (KVM enabled) | after `android-build` (`needs`) | `npm ci`, Java 17, downloads `android-apk` to `artifacts/build/android/`, Maestro 2.12.1, `verify --only golden-android,e2e-android` inside `android-emulator-runner` (API 35, x86_64, google_apis); reads only committed golden files, so it gets no secret | 30 min |
+| `android-build` | ubuntu-24.04 | always | `npm ci`, `assets:fetch` (secret), Java 17, Gradle cache and build cache, ccache for the C++ build, `verify --only golden-preflight,build-android` for the x86_64 ABI only; uploads the APK, encrypted, as `android-apk` | 30 min |
+| `android` | ubuntu-24.04 (KVM enabled) | after `android-build` (`needs`) | `npm ci`, Java 17, downloads `android-apk` and decrypts it to `artifacts/build/android/` (secret), Maestro 2.12.1, `verify --only golden-android,e2e-android` inside `android-emulator-runner` (API 35, x86_64, google_apis); reads only committed golden files, so it uses the secret only to decrypt the APK | 30 min |
 | `ios` | macos-26 | `github.event_name == 'workflow_dispatch' \|\| (github.event_name == 'pull_request' && !github.event.pull_request.draft)` (not on branch pushes or drafts) | newest installed Xcode 26 (Expo 58's Swift packages need newer than 26.3, the newest on macos-15), `npm ci`, `assets:fetch`, Pods cache, Maestro 2.12.1, `verify --only build-ios,golden-ios,e2e-ios --platform ios` | 30 min |
 | `gate` | ubuntu-24.04 | always (`if: always()`) | Fails unless `static`, `android-build` and `android` succeeded, and `ios` succeeded; a skipped `ios` is a failure on a ready PR and allowed only on drafts and branch pushes | 2 min |
 
@@ -48,14 +48,17 @@ Every verify job uploads with `if: always()`, `retention-days: 14`:
 | `verify-android` | `artifacts/verify/`, `artifacts/golden/android/`, `artifacts/e2e/android/` (screenshots, `recording.mp4`, `device.log`, Maestro output, per attempt) |
 | `verify-ios` | the same for iOS |
 
-`android-build` also uploads `android-apk` (`artifacts/build/android/app-test.apk`), the hand-off
-to `android`, with `retention-days: 3` and only when the build succeeded.
+`android-build` also uploads `android-apk`, the hand-off to `android`, with `retention-days: 3`
+and only when the build succeeded. The test APK bundles the private models and fixture images,
+and artifacts can be downloaded by anyone who can see the repository, so only an AES-256
+encrypted copy (`openssl enc -aes-256-cbc -pbkdf2`, passphrase `FACEBREAK_ASSETS_TOKEN`) is
+uploaded. No job uploads a plaintext APK, app bundle or `artifacts/build/` (tested).
 
 ## Secrets (FR-023, FR-024)
 
 | Secret | Used by | Scope |
 |--------|---------|-------|
-| `FACEBREAK_ASSETS_TOKEN` | `android-build`, `ios` (`assets:fetch`) | Fine-grained PAT, read-only, contents of `tombarreras/faces-ml-models` only |
+| `FACEBREAK_ASSETS_TOKEN` | `android-build`, `ios` (`assets:fetch`); `android-build` and `android` (APK encryption) | Fine-grained PAT, read-only, contents of `tombarreras/faces-ml-models` only |
 
 No signing material is used in this feature. Pull requests from forks get no secrets, so their
 golden checks fail with "models unavailable" (edge case), never pass.

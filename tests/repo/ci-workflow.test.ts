@@ -90,11 +90,11 @@ describe('.github/workflows/ci.yml', () => {
     }
   });
 
-  it('passes FACEBREAK_ASSETS_TOKEN only to the android-build and ios jobs', () => {
+  it('passes FACEBREAK_ASSETS_TOKEN only to android-build, android (APK decryption) and ios', () => {
     const using = Object.entries(workflow.jobs)
       .filter(([, job]) => JSON.stringify(job).includes('FACEBREAK_ASSETS_TOKEN'))
       .map(([name]) => name);
-    expect(using).toEqual(['android-build', 'ios']);
+    expect(using).toEqual(['android-build', 'android', 'ios']);
     expect(text.split('\n').filter((l) => l.includes('secrets.')).every((l) => l.includes('secrets.FACEBREAK_ASSETS_TOKEN'))).toBe(true);
   });
 
@@ -112,16 +112,36 @@ describe('.github/workflows/ci.yml', () => {
     const build = workflow.jobs['android-build']?.steps.find((s) => s.run?.includes('build-android'));
     expect(build?.env).toMatchObject({ FACEBREAK_ANDROID_ARCHS: 'x86_64', CMAKE_CXX_COMPILER_LAUNCHER: 'ccache' });
     const apk = workflow.jobs['android-build']?.steps.find((s) => s.with?.name === 'android-apk');
-    expect(apk?.with?.path).toBe('artifacts/build/android/app-test.apk');
+    expect(apk?.with?.path).toBe('${{ runner.temp }}/app-test.apk.enc');
 
     const android = workflow.jobs.android;
     expect(android?.needs).toBe('android-build');
     const steps = android?.steps ?? [];
     const download = steps.findIndex((s) => s.uses?.startsWith('actions/download-artifact@'));
     const emulator = steps.findIndex((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
-    expect(steps[download]?.with).toEqual({ name: 'android-apk', path: 'artifacts/build/android' });
+    expect(steps[download]?.with).toEqual({ name: 'android-apk', path: '${{ runner.temp }}/android-apk' });
+    const decrypt = steps.findIndex((s) => s.run?.includes('openssl enc -d -aes-256-cbc'));
+    expect(decrypt).toBeGreaterThan(download);
+    expect(decrypt).toBeLessThan(emulator);
+    expect(steps[decrypt]?.run).toContain('-out artifacts/build/android/app-test.apk');
     expect(download).toBeLessThan(emulator);
     expect(String(steps[emulator]?.with?.script)).not.toContain('build-android');
+  });
+
+  it('never uploads the plaintext test APK, which bundles the private models and fixtures', () => {
+    const uploads = Object.values(workflow.jobs).flatMap((job) => job.steps.filter((s) => s.uses?.startsWith('actions/upload-artifact@')));
+    for (const step of uploads) {
+      const paths = String(step.with?.path).split('\n').map((l) => l.trim()).filter(Boolean);
+      for (const path of paths) {
+        expect(path).not.toMatch(/\.apk$|\.app\/?$|\.ipa$|artifacts\/build/);
+      }
+    }
+    const build = workflow.jobs['android-build']?.steps ?? [];
+    const encrypt = build.findIndex((s) => s.run?.includes('openssl enc -aes-256-cbc'));
+    const upload = build.findIndex((s) => s.with?.name === 'android-apk');
+    expect(encrypt).toBeGreaterThanOrEqual(0);
+    expect(encrypt).toBeLessThan(upload);
+    expect(build[encrypt]?.env?.APK_KEY).toBe('${{ secrets.FACEBREAK_ASSETS_TOKEN }}');
   });
 
   it('selects Xcode 26 in the ios job before installing anything', () => {
