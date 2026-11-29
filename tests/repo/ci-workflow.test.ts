@@ -144,6 +144,14 @@ describe('.github/workflows/ci.yml', () => {
     expect(build[encrypt]?.env?.APK_KEY).toBe('${{ secrets.FACEBREAK_ASSETS_TOKEN }}');
   });
 
+  it.each(['android-build', 'android'])('frees runner disk space in %s before installing anything', (name) => {
+    const steps = workflow.jobs[name]?.steps ?? [];
+    const free = steps.findIndex((s) => s.run?.includes('sudo rm -rf /usr/share/dotnet'));
+    const npmCi = steps.findIndex((s) => s.run === 'npm ci');
+    expect(free).toBeGreaterThanOrEqual(0);
+    expect(free).toBeLessThan(npmCi);
+  });
+
   it('selects Xcode 26 in the ios job before installing anything', () => {
     const steps = workflow.jobs.ios?.steps ?? [];
     const select = steps.findIndex((s) => s.run?.includes('xcode-select -s') && s.run.includes('Xcode_26'));

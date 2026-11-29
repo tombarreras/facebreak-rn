@@ -60,6 +60,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A cold build (Gradle caches, NDK outputs, ccache, node_modules) filled the runner's disk
+      # ("No space left on device"), which hung the job until its time limit. Remove preinstalled
+      # toolchains this job never uses (keeps the Android SDK and JDKs).
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/local/share/powershell \
+            /usr/share/swift /usr/local/julia* /opt/az /opt/microsoft
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -115,6 +126,7 @@ jobs:
           status=0
           npm run verify -- --only golden-preflight,build-android --platform android || status=$?
           ccache --show-stats || true
+          df -h /
           exit $status
       - name: Save Gradle cache
         if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
