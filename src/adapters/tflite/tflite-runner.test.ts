@@ -3,6 +3,7 @@ import { loadTensorflowModel } from 'react-native-fast-tflite';
 import { loadModelRunner, ModelRunnerError, OUTPUT_SCALE } from './tflite-runner';
 
 jest.mock('react-native-fast-tflite', () => ({ loadTensorflowModel: jest.fn() }));
+jest.mock('../assets/bundled-file', () => ({ bundledFileUri: (id: number) => Promise.resolve(`file:///cache/model-${id}.tflite`) }));
 const mockLoad = jest.mocked(loadTensorflowModel);
 
 function fakeModel(outputShape: number[], outputValues: number[], dataType = 'uint8') {
@@ -25,11 +26,17 @@ function fakeModel(outputShape: number[], outputValues: number[], dataType = 'ui
 describe('tflite-runner', () => {
   beforeEach(() => mockLoad.mockReset());
 
-  it('loads the bundled asset on the CPU with no delegate', async () => {
+  it('loads a bundled asset from its file URI on the CPU with no delegate', async () => {
     const { model } = fakeModel([1, 2], [0, 0]);
     mockLoad.mockResolvedValue(model as never);
     await loadModelRunner('GenderModel2', ['Female', 'Male'], 42);
-    expect(mockLoad).toHaveBeenCalledWith(42, []);
+    expect(mockLoad).toHaveBeenCalledWith({ url: 'file:///cache/model-42.tflite' }, []);
+  });
+
+  it('passes a { url } source through unchanged', async () => {
+    mockLoad.mockResolvedValue(fakeModel([1, 2], [0, 0]).model as never);
+    await loadModelRunner('X', ['a', 'b'], { url: 'file:///x.tflite' });
+    expect(mockLoad).toHaveBeenCalledWith({ url: 'file:///x.tflite' }, []);
   });
 
   it('runs a uint8 input and maps the dequantized output to labels in label order', async () => {

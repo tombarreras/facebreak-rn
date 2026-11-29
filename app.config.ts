@@ -17,6 +17,16 @@ const VARIANTS: Record<AppVariant, { name: string; idSuffix: string }> = {
   production: { name: 'FaceBreak', idSuffix: '' },
 };
 
+/**
+ * R8 keep rules for release builds. ML Kit creates its component registrars (FaceRegistrar,
+ * CommonComponentRegistrar, VisionCommonRegistrar) by reflection; without these rules R8 removes
+ * their constructors and face detection fails at runtime ("Invalid component registrar").
+ */
+export const ANDROID_PROGUARD_RULES = [
+  '-keep class com.google.mlkit.** { *; }',
+  '-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }',
+].join('\n');
+
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
   if (value === 'development' || value === 'test' || value === 'production') return value;
@@ -61,7 +71,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
 
   const plugins: NonNullable<ExpoConfig['plugins']> = [
     'expo-router',
-    ['expo-build-properties', { android: {}, ios: {} }],
+    ['expo-build-properties', { android: { extraProguardRules: ANDROID_PROGUARD_RULES }, ios: {} }],
     'react-native-fast-tflite',
   ];
   if (variant === 'development') plugins.push('expo-dev-client');

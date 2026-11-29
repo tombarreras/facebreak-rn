@@ -1,8 +1,8 @@
 // Loads the PNG bytes of fixture frames bundled into the test and development builds.
 // Test-only: lives under src/testing/, which production builds never contain.
-import { Asset } from 'expo-asset';
 import { File } from 'expo-file-system';
 
+import { bundledFileUri } from '../adapters/assets/bundled-file';
 import { FIXTURE_ASSETS } from './fixtures.generated';
 
 /** The fixture IDs bundled into this build. */
@@ -12,9 +12,7 @@ export function bundledFixtureIds(): string[] {
 
 /** Reads one bundled asset (by module ID) as bytes, with the local file URI it was read from. */
 export async function readAssetWithUri(moduleId: number): Promise<{ bytes: Uint8Array; uri: string }> {
-  const asset = Asset.fromModule(moduleId);
-  await asset.downloadAsync();
-  const uri = asset.localUri ?? asset.uri;
+  const uri = await bundledFileUri(moduleId);
   return { bytes: await new File(uri).bytes(), uri };
 }
 

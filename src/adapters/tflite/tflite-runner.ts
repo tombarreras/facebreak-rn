@@ -3,6 +3,8 @@
 import type { ModelSource, TensorflowModel } from 'react-native-fast-tflite';
 import { loadTensorflowModel } from 'react-native-fast-tflite';
 
+import { bundledFileUri } from '../assets/bundled-file';
+
 /**
  * Output dequantization. react-native-fast-tflite does not expose tensor quantization parameters,
  * so the uint8 softmax outputs of the shipped models are read with the standard TFLite uint8
@@ -57,8 +59,12 @@ export function wrapModel(name: string, labels: readonly string[], model: Tensor
   };
 }
 
-/** Loads a bundled model on the CPU (no delegates, research §5.6). */
+/**
+ * Loads a bundled model on the CPU (no delegates, research §5.6). A `require()`d model is first
+ * resolved to a file URI: in release builds it is a bare resource name the loader cannot open.
+ */
 export async function loadModelRunner(name: string, labels: readonly string[], source: ModelSource): Promise<ModelRunner> {
-  const model = await loadTensorflowModel(source, []);
+  const resolved = typeof source === 'number' ? { url: await bundledFileUri(source) } : source;
+  const model = await loadTensorflowModel(resolved, []);
   return wrapModel(name, labels, model);
 }
