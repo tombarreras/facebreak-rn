@@ -124,6 +124,14 @@ describe('.github/workflows/ci.yml', () => {
     expect(String(steps[emulator]?.with?.script)).not.toContain('build-android');
   });
 
+  it('selects Xcode 26 in the ios job before installing anything', () => {
+    const steps = workflow.jobs.ios?.steps ?? [];
+    const select = steps.findIndex((s) => s.run?.includes('xcode-select -s') && s.run.includes('Xcode_26'));
+    const npmCi = steps.findIndex((s) => s.run === 'npm ci');
+    expect(select).toBeGreaterThanOrEqual(0);
+    expect(select).toBeLessThan(npmCi);
+  });
+
   it('checks out the full history for the static job and installs gitleaks with a checksum', () => {
     const checkout = workflow.jobs.static?.steps[0];
     expect(checkout?.with?.['fetch-depth']).toBe(0);
