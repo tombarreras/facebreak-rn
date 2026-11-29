@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "model": "EyebrowsModel",
+  "level": "pipeline",
+  "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
+  "recordedAt": "2026-11-26T16:47:23Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "outputs": [
+    {
+      "fixtureId": "eyebrows/pipeline-01",
+      "inputSha256": "76b95b7ed9da4b1fbd2bfd01b6f72bd70ec0f945e2ce231be3dccb175644d13a",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.152344,
+        "No Eyebrows": 0.035156,
+        "Thick Eyebrows": 0.78125,
+        "Thin Eyebrows": 0.035156
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-02",
+      "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.015625,
+        "No Eyebrows": 0.867188,
+        "Thick Eyebrows": 0.070313,
+        "Thin Eyebrows": 0.046875
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-03",
+      "inputSha256": "4e06028a4d59b2e11d9e76136eb3bb75240e5816bd52c6fb2bb3410a53a6fcaf",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.023438,
+        "No Eyebrows": 0.035156,
+        "Thick Eyebrows": 0.910156,
+        "Thin Eyebrows": 0.035156
+      }
+    }
+  ]
+}

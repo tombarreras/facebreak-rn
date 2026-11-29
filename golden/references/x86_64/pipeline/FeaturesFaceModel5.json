@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "model": "FeaturesFaceModel5",
+  "level": "pipeline",
+  "modelSha256": "eaf333a89c93a5aa339c2a40738c6700d57edb2480b9f5e5d2fbcd46f387396f",
+  "recordedAt": "2026-11-26T16:47:23Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "outputs": [
+    {
+      "fixtureId": "features-face/pipeline-01",
+      "inputSha256": "7e653953e8b1e8f78a42d3caeff8d1a3e587db44d17f525de53e078a00169005",
+      "faceFound": true,
+      "topLabels": [
+        "Clear"
+      ],
+      "scores": {
+        "Bindi": 0.039063,
+        "Clear": 0.90625,
+        "Earrings": 0.011719,
+        "Glasses": 0.019531,
+        "Sunglasses": 0.023438
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-02",
+      "inputSha256": "936fefd82f0185cc28f68be8bd98c49bcd638dc39ca449926e0049c2592894e3",
+      "faceFound": true,
+      "topLabels": [
+        "Clear"
+      ],
+      "scores": {
+        "Bindi": 0.011719,
+        "Clear": 0.902344,
+        "Earrings": 0.035156,
+        "Glasses": 0.023438,
+        "Sunglasses": 0.027344
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-03",
+      "inputSha256": "090a0420ce0d248ed3dd521a7de1cd226d1163b5a87259e23d83c62b7d93eaa0",
+      "faceFound": true,
+      "topLabels": [
+        "Earrings"
+      ],
+      "scores": {
+        "Bindi": 0.011719,
+        "Clear": 0.023438,
+        "Earrings": 0.917969,
+        "Glasses": 0.027344,
+        "Sunglasses": 0.019531
+      }
+    }
+  ]
+}
