@@ -1,0 +1,107 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+import type { AndroidConfig, ConfigPlugin } from 'expo/config-plugins';
+import { withAndroidManifest } from 'expo/config-plugins';
+
+// Build variants (research §3). The default is production so that a build without APP_VARIANT
+// can never contain test-only code.
+export type AppVariant = 'development' | 'test' | 'production';
+
+export const BASE_APP_ID = 'com.thomasjbarrerasconsulting.faces';
+
+/** Floor for Android versionCode: the native app shipped up to 54 (constitution, Release & Migration). */
+export const ANDROID_VERSION_CODE = 55;
+
+const VARIANTS: Record<AppVariant, { name: string; idSuffix: string }> = {
+  development: { name: 'FaceBreak (dev)', idSuffix: '.dev' },
+  test: { name: 'FaceBreak (test)', idSuffix: '.test' },
+  production: { name: 'FaceBreak', idSuffix: '' },
+};
+
+/**
+ * R8 keep rules for release builds. ML Kit creates its component registrars (FaceRegistrar,
+ * CommonComponentRegistrar, VisionCommonRegistrar) by reflection; without these rules R8 removes
+ * their constructors and face detection fails at runtime ("Invalid component registrar").
+ */
+export const ANDROID_PROGUARD_RULES = [
+  '-keep class com.google.mlkit.** { *; }',
+  '-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }',
+].join('\n');
+
+export function resolveVariant(value: string | undefined): AppVariant {
+  if (value === undefined || value === '') return 'production';
+  if (value === 'development' || value === 'test' || value === 'production') return value;
+  throw new Error(`APP_VARIANT must be development, test or production (got "${value}")`);
+}
+
+/**
+ * Marks the test build's <application> android:debuggable="true" (research A-44). The verify
+ * harness reads golden-results.json from the app's private files with `adb run-as`, which only
+ * works on a debuggable package. The manifest attribute is used, not the Gradle buildType flag,
+ * so BuildConfig.DEBUG stays false and the release build keeps its embedded bundle and no dev
+ * support. Lint's HardcodedDebugMode is ignored for this attribute only. Never applied to
+ * production or development.
+ */
+export function makeApplicationDebuggable(manifest: AndroidConfig.Manifest.AndroidManifest): AndroidConfig.Manifest.AndroidManifest {
+  const root = manifest.manifest;
+  const application = root.application?.[0];
+  if (!application) throw new Error('AndroidManifest.xml has no <application> element');
+  root.$['xmlns:tools'] ??= 'http://schemas.android.com/tools';
+  application.$['android:debuggable'] = 'true';
+  const ignored = (application.$['tools:ignore'] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!ignored.includes('HardcodedDebugMode')) ignored.push('HardcodedDebugMode');
+  application.$['tools:ignore'] = ignored.join(',');
+  return manifest;
+}
+
+export const withDebuggableTestBuild: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (c) => {
+    c.modResults = makeApplicationDebuggable(c.modResults);
+    return c;
+  });
+
+export default function appConfig({ config }: ConfigContext): ExpoConfig {
+  // Expo's and Node's ProcessEnv declarations conflict and make indexed access `any`, so read
+  // the environment through an explicit record type.
+  const env = process.env as Record<string, string | undefined>;
+  const variant = resolveVariant(env.APP_VARIANT);
+  const { name, idSuffix } = VARIANTS[variant];
+  const appId = `${BASE_APP_ID}${idSuffix}`;
+  // Inlined into the JS bundle by Expo as process.env.EXPO_PUBLIC_APP_VARIANT.
+  env.EXPO_PUBLIC_APP_VARIANT = variant;
+
+  const plugins: NonNullable<ExpoConfig['plugins']> = [
+    'expo-router',
+    ['expo-build-properties', { android: { extraProguardRules: ANDROID_PROGUARD_RULES }, ios: {} }],
+    'react-native-fast-tflite',
+  ];
+  if (variant === 'development') plugins.push('expo-dev-client');
+
+  const result: ExpoConfig = {
+    ...config,
+    name,
+    slug: 'facebreak',
+    scheme: 'facebreak',
+    version: '1.55.0',
+    orientation: 'portrait',
+    userInterfaceStyle: 'automatic',
+    android: {
+      package: appId,
+      versionCode: ANDROID_VERSION_CODE,
+      permissions: ['android.permission.CAMERA'],
+    },
+    ios: {
+      bundleIdentifier: appId,
+      supportsTablet: false,
+      infoPlist: {
+        NSCameraUsageDescription: 'FaceBreak uses the camera to analyse faces on this device.',
+      },
+    },
+    plugins,
+    extra: {
+      ...config.extra,
+      appVariant: variant,
+    },
+  };
+  // A function plugin is applied directly: ExpoConfig['plugins'] holds only named plugins.
+  return variant === 'test' ? withDebuggableTestBuild(result) : result;
+}

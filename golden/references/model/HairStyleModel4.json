@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "model": "HairStyleModel4",
+  "level": "model",
+  "modelSha256": "822f58f7e484c449ee0a3e9f721e6099f1ee7a9029661c7431a7ae3cb25537da",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "hair-style/model-01",
+      "inputSha256": "ac44ab9f6c001847bd6daead6e4e119cd0b8ecdd7dfed0b27701ce2a7f6f8aa0",
+      "faceFound": true,
+      "topLabels": [
+        "Afro"
+      ],
+      "scores": {
+        "Afro": 0.757813,
+        "Bald": 0.007813,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.003906,
+        "Buzz Cut": 0,
+        "Curly": 0.171875,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.003906,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-style/model-02",
+      "inputSha256": "df616d9d77f389f427542d67b854ebcb7ccb0bcad8d673d9eb3565e5c9a22da9",
+      "faceFound": true,
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Afro": 0.007813,
+        "Bald": 0.820313,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.078125,
+        "Curly": 0.007813,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.003906,
+        "Long": 0.007813,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.007813,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "hair-style/model-03",
+      "inputSha256": "40994dc839ce748d995d89eb492b4b564db866e3a7843fec3392cff582c52a66",
+      "faceFound": true,
+      "topLabels": [
+        "Women's Medium"
+      ],
+      "scores": {
+        "Afro": 0.023438,
+        "Bald": 0.011719,
+        "Bob": 0.183594,
+        "Braided Pig Tails": 0.011719,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.019531,
+        "Hair Bun": 0.011719,
+        "Head Covered": 0.015625,
+        "Long": 0.015625,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.011719,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.015625,
+        "Women's Medium": 0.613281,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "hair-style/model-04",
+      "inputSha256": "c7e79bc67e509ef15d909cdd095f564e9d4561bcd81ccc0bb98c5c5c394ca0d8",
+      "faceFound": true,
+      "topLabels": [
+        "Braided Pig Tails"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.925781,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.003906,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.003906,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-style/model-05",
+      "inputSha256": "b583b500fbb2f3874a00f174c7c1c7e26e485fd9db28175a30c62904656b7d40",
+      "faceFound": true,
+      "topLabels": [
+        "Braids"
+      ],
+      "scores": {
+        "Afro": 0.007813,
+        "Bald": 0.015625,
+        "Bob": 0.03125,
+        "Braided Pig Tails": 0.035156,
+        "Braids": 0.730469,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.015625,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.015625,
+        "Long": 0.039063,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.015625,
+        "Mullet": 0.015625,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.011719
+      }
+    }
+  ]
+}

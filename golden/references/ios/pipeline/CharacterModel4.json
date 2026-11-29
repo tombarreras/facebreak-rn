@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "model": "CharacterModel4",
+  "level": "pipeline",
+  "modelSha256": "1ae3f16fdb05b8ac38a00286dae1d997e9f2f4f8239519cc7fcc2bfdaf959ac1",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "character/pipeline-01",
+      "inputSha256": "e29caa82844b3c990a5bcb4c4533937613b8d14c2c26046832fce5a96a5e22e6",
+      "faceFound": true,
+      "topLabels": [
+        "Compassionate"
+      ],
+      "scores": {
+        "Adorable": 0.019531,
+        "Angelic": 0.015625,
+        "Beautiful": 0.007813,
+        "Compassionate": 0.667969,
+        "Creative": 0.019531,
+        "Free Spirited": 0.125,
+        "Honest": 0.023438,
+        "Kind": 0.003906,
+        "Naturally Beautiful": 0.003906,
+        "Passionate": 0.007813,
+        "Resourceful": 0,
+        "Responsible": 0.007813,
+        "Rugged": 0.03125,
+        "Strong": 0.046875,
+        "Virtuous": 0.011719,
+        "Wise": 0.007813
+      }
+    },
+    {
+      "fixtureId": "character/pipeline-02",
+      "inputSha256": "69b57ac8d8db514b6a8c977a3c81ee016efd26ff67c6b1f690c0b68ae697c22b",
+      "faceFound": true,
+      "topLabels": [
+        "Creative"
+      ],
+      "scores": {
+        "Adorable": 0.015625,
+        "Angelic": 0.003906,
+        "Beautiful": 0.023438,
+        "Compassionate": 0,
+        "Creative": 0.808594,
+        "Free Spirited": 0.015625,
+        "Honest": 0,
+        "Kind": 0,
+        "Naturally Beautiful": 0,
+        "Passionate": 0.054688,
+        "Resourceful": 0.050781,
+        "Responsible": 0,
+        "Rugged": 0.007813,
+        "Strong": 0.003906,
+        "Virtuous": 0.003906,
+        "Wise": 0.003906
+      }
+    }
+  ]
+}

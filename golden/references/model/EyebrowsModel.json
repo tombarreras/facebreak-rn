@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "model": "EyebrowsModel",
+  "level": "model",
+  "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "eyebrows/model-01",
+      "inputSha256": "b7c32e7fa2fe23eb391861d656b42874b6a58e830ed1c2004d507a444db8c508",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.15625,
+        "No Eyebrows": 0.121094,
+        "Thick Eyebrows": 0.660156,
+        "Thin Eyebrows": 0.058594
+      }
+    },
+    {
+      "fixtureId": "eyebrows/model-02",
+      "inputSha256": "8a42f5586464716108bbd03b36f621cf13192ce4238595b023f703542f769df3",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.1875,
+        "No Eyebrows": 0.359375,
+        "Thick Eyebrows": 0.265625,
+        "Thin Eyebrows": 0.1875
+      }
+    },
+    {
+      "fixtureId": "eyebrows/model-03",
+      "inputSha256": "352c8277910b45570b576c4c8b57642b920888a92a770546e5ecad1f5bf1f713",
+      "faceFound": true,
+      "topLabels": [
+        "Medium Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.414063,
+        "No Eyebrows": 0.367188,
+        "Thick Eyebrows": 0.140625,
+        "Thin Eyebrows": 0.078125
+      }
+    },
+    {
+      "fixtureId": "eyebrows/model-04",
+      "inputSha256": "e4b22f1a41c5a9fb7ed091f92c5ca4822e35a7772fad0bc98735e13f3979bf0c",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.261719,
+        "No Eyebrows": 0.296875,
+        "Thick Eyebrows": 0.269531,
+        "Thin Eyebrows": 0.175781
+      }
+    },
+    {
+      "fixtureId": "eyebrows/model-05",
+      "inputSha256": "8a6a5e4dfa0f7ff7c4d8144ce502144100bd43858436898c386b91b7811d4b9d",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.148438,
+        "No Eyebrows": 0.445313,
+        "Thick Eyebrows": 0.328125,
+        "Thin Eyebrows": 0.078125
+      }
+    }
+  ]
+}

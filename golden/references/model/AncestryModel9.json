@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "model": "AncestryModel9",
+  "level": "model",
+  "modelSha256": "939bd22d5f7c3c63c96ddfa66706f8844bd24c9282476ba35f098a1a917ecf09",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "ancestry/model-01",
+      "inputSha256": "e1c0a589dee1867e495c584bf1b3be4dd794b36834023d539e3f50854303ef4e",
+      "faceFound": true,
+      "topLabels": [
+        "North America"
+      ],
+      "scores": {
+        "Central and South America": 0.148438,
+        "China": 0.011719,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.007813,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.035156,
+        "England": 0.003906,
+        "Ireland, Scotland and Wales": 0.003906,
+        "Japan and Korea": 0.011719,
+        "North Africa and the Middle East": 0.121094,
+        "North America": 0.328125,
+        "North India": 0.101563,
+        "Polynesia": 0.003906,
+        "Scandinavia": 0.003906,
+        "South India": 0.023438,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.109375,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.078125,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.003906,
+        "Western Europe (France and Germany)": 0.003906
+      }
+    },
+    {
+      "fixtureId": "ancestry/model-02",
+      "inputSha256": "e2edf812b5398c67b1d75e25de1ef6e6e232dd86b30a2b7162ec312e8f4ede85",
+      "faceFound": true,
+      "topLabels": [
+        "Polynesia"
+      ],
+      "scores": {
+        "Central and South America": 0.097656,
+        "China": 0.042969,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.007813,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.054688,
+        "England": 0.003906,
+        "Ireland, Scotland and Wales": 0.003906,
+        "Japan and Korea": 0.046875,
+        "North Africa and the Middle East": 0.21875,
+        "North America": 0.015625,
+        "North India": 0.015625,
+        "Polynesia": 0.230469,
+        "Scandinavia": 0.0625,
+        "South India": 0.007813,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.089844,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.089844,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.011719,
+        "Western Europe (France and Germany)": 0
+      }
+    },
+    {
+      "fixtureId": "ancestry/model-03",
+      "inputSha256": "9e8d065e975f2349343c79167b640c21292425b476ae3a073ef1877d4db12fef",
+      "faceFound": true,
+      "topLabels": [
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)"
+      ],
+      "scores": {
+        "Central and South America": 0.011719,
+        "China": 0.003906,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.804688,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.027344,
+        "England": 0.003906,
+        "Ireland, Scotland and Wales": 0,
+        "Japan and Korea": 0.003906,
+        "North Africa and the Middle East": 0.039063,
+        "North America": 0.007813,
+        "North India": 0,
+        "Polynesia": 0.003906,
+        "Scandinavia": 0.007813,
+        "South India": 0,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.003906,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.054688,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.019531,
+        "Western Europe (France and Germany)": 0
+      }
+    },
+    {
+      "fixtureId": "ancestry/model-04",
+      "inputSha256": "93c454acbea2498beb0e65a570fc02e60d2e8f151eef9d9702b9a09c8ac0437c",
+      "faceFound": true,
+      "topLabels": [
+        "Scandinavia"
+      ],
+      "scores": {
+        "Central and South America": 0.007813,
+        "China": 0.007813,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.007813,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.175781,
+        "England": 0.183594,
+        "Ireland, Scotland and Wales": 0.054688,
+        "Japan and Korea": 0.007813,
+        "North Africa and the Middle East": 0.011719,
+        "North America": 0.023438,
+        "North India": 0.007813,
+        "Polynesia": 0.007813,
+        "Scandinavia": 0.292969,
+        "South India": 0.007813,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.015625,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.136719,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.007813,
+        "Western Europe (France and Germany)": 0.042969
+      }
+    },
+    {
+      "fixtureId": "ancestry/model-05",
+      "inputSha256": "f923fb3eba491fc26992d1653c7456a75a3d78e327752a4c530e58bc1039f223",
+      "faceFound": true,
+      "topLabels": [
+        "England"
+      ],
+      "scores": {
+        "Central and South America": 0.011719,
+        "China": 0.007813,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.011719,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.066406,
+        "England": 0.511719,
+        "Ireland, Scotland and Wales": 0.070313,
+        "Japan and Korea": 0.015625,
+        "North Africa and the Middle East": 0.011719,
+        "North America": 0.011719,
+        "North India": 0.011719,
+        "Polynesia": 0.007813,
+        "Scandinavia": 0.136719,
+        "South India": 0.011719,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.015625,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.039063,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.015625,
+        "Western Europe (France and Germany)": 0.046875
+      }
+    }
+  ]
+}

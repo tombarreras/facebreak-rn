@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "model": "HeadwearModel3",
+  "level": "pipeline",
+  "modelSha256": "ff3a65a0ab751edc160013d18847ee2555f8b323ad39f8f16c218528b2611bc2",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "headwear/pipeline-01",
+      "inputSha256": "2412fdd17b2d077d9fb8fd78e00ced52c5dc3cd60eac5a2fa1cd72fc02990e03",
+      "faceFound": true,
+      "topLabels": [
+        "Baseball Cap"
+      ],
+      "scores": {
+        "Baseball Cap": 0.78125,
+        "Clear": 0.039063,
+        "Cowboy Hat": 0.027344,
+        "Hat": 0.105469,
+        "Headscarf": 0.042969
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-02",
+      "inputSha256": "7b97def1452857b1579a87773ddb86dea1441cdf52bc42a3f5dc02dee9edf545",
+      "faceFound": true,
+      "topLabels": [
+        "Clear"
+      ],
+      "scores": {
+        "Baseball Cap": 0.015625,
+        "Clear": 0.929688,
+        "Cowboy Hat": 0.019531,
+        "Hat": 0.019531,
+        "Headscarf": 0.015625
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-03",
+      "inputSha256": "a82f0a0ebce1f4040b3ea7ceb1eaecdae1d9e48c186cd070b7385c56c8885fc6",
+      "faceFound": true,
+      "topLabels": [
+        "Cowboy Hat"
+      ],
+      "scores": {
+        "Baseball Cap": 0.019531,
+        "Clear": 0.023438,
+        "Cowboy Hat": 0.886719,
+        "Hat": 0.046875,
+        "Headscarf": 0.023438
+      }
+    }
+  ]
+}

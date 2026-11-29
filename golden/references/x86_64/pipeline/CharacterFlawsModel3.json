@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "model": "CharacterFlawsModel3",
+  "level": "pipeline",
+  "modelSha256": "6b5b2feafd35ed16599784481f5836b13d2392e398c3751bf26b61fea03a45d8",
+  "recordedAt": "2026-11-26T16:47:23Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "outputs": [
+    {
+      "fixtureId": "character-flaws/pipeline-01",
+      "inputSha256": "c19a648d1e06ae895c2e8bb3514088279808b274c4cb3c990e74055efb2939b7",
+      "faceFound": true,
+      "topLabels": [
+        "Cranky"
+      ],
+      "scores": {
+        "Bossy": 0.023438,
+        "Confused": 0.003906,
+        "Cranky": 0.25,
+        "Flirty": 0.207031,
+        "Grumpy": 0.011719,
+        "Impulsive": 0.03125,
+        "Irritating": 0.003906,
+        "Lazy": 0.097656,
+        "Melodramatic": 0.074219,
+        "Pompous": 0.007813,
+        "Proud": 0.046875,
+        "Rebellious": 0.03125,
+        "Spoiled": 0.046875,
+        "Timid": 0.007813,
+        "Uninhibited": 0.050781,
+        "Vain": 0.070313,
+        "Wild": 0.039063
+      }
+    }
+  ]
+}

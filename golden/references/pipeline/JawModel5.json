@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "model": "JawModel5",
+  "level": "pipeline",
+  "modelSha256": "2fa185546cf3d6cf61f0394ec91ee6be44b11f4bbb9f8fc92aa679e4af107c7f",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "jaw/pipeline-01",
+      "inputSha256": "8feda1ab44537e00a3092441716c6057b9ff137000f0c66d2b8e8148583c7a87",
+      "faceFound": true,
+      "topLabels": [
+        "Acne"
+      ],
+      "scores": {
+        "Acne": 0.914063,
+        "Beard": 0.007813,
+        "Clear": 0.007813,
+        "Dark Lips": 0.007813,
+        "Dimples": 0.007813,
+        "Freckles": 0.003906,
+        "Full Lips": 0.007813,
+        "Goatee": 0.007813,
+        "Mask": 0.007813,
+        "Moustache": 0.007813,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.007813,
+        "Stubble": 0.003906
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-02",
+      "inputSha256": "f61b7b4580ff72fa644ed2fa26e370e8615e7d41a2f055e749ab5586cac52516",
+      "faceFound": true,
+      "topLabels": [
+        "Beard"
+      ],
+      "scores": {
+        "Acne": 0.007813,
+        "Beard": 0.851563,
+        "Clear": 0.011719,
+        "Dark Lips": 0.007813,
+        "Dimples": 0.007813,
+        "Freckles": 0.011719,
+        "Full Lips": 0.003906,
+        "Goatee": 0.070313,
+        "Mask": 0.007813,
+        "Moustache": 0.003906,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.007813,
+        "Stubble": 0.003906
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-03",
+      "inputSha256": "a891c58e0508e5a7c1cd7d2277a771465c2378c77e3cb23d2a267821caed2d4e",
+      "faceFound": true,
+      "topLabels": [
+        "Mask"
+      ],
+      "scores": {
+        "Acne": 0.035156,
+        "Beard": 0.078125,
+        "Clear": 0.144531,
+        "Dark Lips": 0.011719,
+        "Dimples": 0.15625,
+        "Freckles": 0.019531,
+        "Full Lips": 0.058594,
+        "Goatee": 0.03125,
+        "Mask": 0.375,
+        "Moustache": 0.035156,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.023438,
+        "Stubble": 0.023438
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "model": "FaceShapeModel1000d",
+  "level": "pipeline",
+  "modelSha256": "0a9356456c0c67e8babd09420d0c20b747e01c4881ce52142d6eff8efe46b802",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "face-shape/pipeline-01",
+      "inputSha256": "4b7a8131ed6a43c04c381d4b696c6cc26b5eb946cf1a340a4dcd02c36aa0462d",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond"
+      ],
+      "scores": {
+        "Diamond": 0.433594,
+        "Heart": 0.128906,
+        "Oblong": 0.085938,
+        "Oval": 0.160156,
+        "Pear": 0.035156,
+        "Round": 0.035156,
+        "Square": 0.117188
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-02",
+      "inputSha256": "f9d8d07c489c79b84cbd19acd16d91ccbfac33cb382a57198e1347a285bd8f93",
+      "faceFound": true,
+      "topLabels": [
+        "Heart"
+      ],
+      "scores": {
+        "Diamond": 0.101563,
+        "Heart": 0.195313,
+        "Oblong": 0.105469,
+        "Oval": 0.160156,
+        "Pear": 0.144531,
+        "Round": 0.191406,
+        "Square": 0.097656
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-03",
+      "inputSha256": "50d94a66631c8ee015ecb5f111b01368f69eb2200b6ade8bb01ce05d674f2cb2",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond"
+      ],
+      "scores": {
+        "Diamond": 0.230469,
+        "Heart": 0.140625,
+        "Oblong": 0.179688,
+        "Oval": 0.203125,
+        "Pear": 0.066406,
+        "Round": 0.105469,
+        "Square": 0.078125
+      }
+    }
+  ]
+}

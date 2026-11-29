@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`formatSummary prints the contract layout 1`] = `
+"FaceBreak verify (full) - windows, iOS unavailable on this host
+
+  CHECK              STATUS    TIME    DETAILS
+  typecheck          pass       14s
+  lint               pass        9s
+  core-boundary      FAIL        2s    packages/core/src/frames/frame.ts imports "react-native"
+                                       -> artifacts/verify/core-boundary.log
+  unit               pass       21s
+  release-guard      pass       48s
+  secrets            not-run           gitleaks not installed
+  golden-preflight   pass        1s
+  build-android      pass     4m12s
+  golden-android     FAIL     2m03s    CharacterFlawsModel3 character-flaws/model-03: score Vain 0.4140 vs 0.4609 (diff 0.0469 > 0.02)
+                                       -> artifacts/golden/android/report.md
+  e2e-android        flaky    1m40s    smoke.yaml passed on retry 2/2 -> artifacts/e2e/android/smoke/
+  build-ios          not-run           iOS unavailable on this host
+  golden-ios         not-run           iOS unavailable on this host
+  e2e-ios            not-run           iOS unavailable on this host
+
+RESULT: FAIL (2 failed, 1 flaky, 4 not run)
+"
+`;

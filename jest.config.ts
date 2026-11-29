@@ -1,0 +1,75 @@
+import type { Config } from 'jest';
+
+// Four Jest projects (research A-27, A-37):
+// - core:    packages/core, plain Node, no React Native preset (research §8, layer 3)
+// - app:     src/, jest-expo
+// - tooling: scripts/ and tests/ (except tests/golden/), plain Node
+// - golden:  tests/golden/, plain Node; needs the private assets, so it runs in golden-preflight,
+//            not in the unit check (research A-37)
+const nodeTransform: NonNullable<Config['transform']> = {
+  '^.+\\.[cm]?[jt]sx?$': ['babel-jest', { plugins: ['./scripts/jest/babel-plugin-import-meta.cjs'] }],
+};
+
+// fast-png and its iobuffer dependency are published as ES modules only, so Jest must transform them.
+const ESM_PACKAGES = ['fast-png', 'iobuffer'];
+const nodeIgnore = [`/node_modules/(?!(${ESM_PACKAGES.join('|')})/)`];
+// jest-expo's default list, plus the ES-module-only packages above.
+const appIgnore = [
+  `/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|${ESM_PACKAGES.join('|')}))`,
+  '/node_modules/react-native-reanimated/plugin/',
+  '/node_modules/@react-native/babel-preset/',
+];
+
+const config: Config = {
+  reporters: [
+    'default',
+    [
+      'jest-junit',
+      {
+        outputDirectory: 'artifacts/verify/junit',
+        outputName: 'jest.xml',
+        addFileAttribute: 'true',
+        classNameTemplate: '{classname}',
+        titleTemplate: '{title}',
+        ancestorSeparator: ' > ',
+      },
+    ],
+  ],
+  projects: [
+    {
+      displayName: 'core',
+      testEnvironment: 'node',
+      roots: ['<rootDir>/packages/core'],
+      testMatch: ['<rootDir>/packages/core/**/*.test.ts'],
+      modulePathIgnorePatterns: ['<rootDir>/packages/core/build/'],
+      transform: { '^.+\\.[cm]?[jt]sx?$': 'babel-jest' },
+      transformIgnorePatterns: nodeIgnore,
+    },
+    {
+      displayName: 'app',
+      preset: 'jest-expo',
+      roots: ['<rootDir>/src'],
+      testMatch: ['<rootDir>/src/**/*.test.ts', '<rootDir>/src/**/*.test.tsx'],
+      transformIgnorePatterns: appIgnore,
+    },
+    {
+      displayName: 'tooling',
+      testEnvironment: 'node',
+      roots: ['<rootDir>/scripts', '<rootDir>/tests'],
+      testMatch: ['<rootDir>/scripts/**/*.test.ts', '<rootDir>/tests/**/*.test.ts'],
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/tests/golden/'],
+      transform: nodeTransform,
+      transformIgnorePatterns: nodeIgnore,
+    },
+    {
+      displayName: 'golden',
+      testEnvironment: 'node',
+      roots: ['<rootDir>/tests/golden'],
+      testMatch: ['<rootDir>/tests/golden/**/*.test.ts'],
+      transform: nodeTransform,
+      transformIgnorePatterns: nodeIgnore,
+    },
+  ],
+};
+
+export default config;

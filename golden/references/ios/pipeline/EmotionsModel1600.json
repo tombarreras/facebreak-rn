@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "model": "EmotionsModel1600",
+  "level": "pipeline",
+  "modelSha256": "5832e54c90af2d17ab962a877303264e3322df82930f76cc502abcb0408437ce",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "emotions/pipeline-01",
+      "inputSha256": "ed0fd5fcbadadf1a97b47928077b66116fce06bbfa41676d608d256b36f36e58",
+      "faceFound": true,
+      "topLabels": [
+        "Angry"
+      ],
+      "scores": {
+        "Angry": 0.796875,
+        "Disgusted": 0.015625,
+        "Happy": 0.007813,
+        "Sad": 0.015625,
+        "Scared": 0.085938,
+        "Serious": 0.019531,
+        "Silly": 0.011719,
+        "Stern": 0.007813,
+        "Surprised": 0.035156,
+        "Suspicious": 0.003906
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-02",
+      "inputSha256": "78f47b6fd3aed19a645b8fa64f6c95628403c75b408e9c74c0e692706f7ccd0c",
+      "faceFound": true,
+      "topLabels": [
+        "Scared"
+      ],
+      "scores": {
+        "Angry": 0.191406,
+        "Disgusted": 0.140625,
+        "Happy": 0.015625,
+        "Sad": 0.042969,
+        "Scared": 0.4375,
+        "Serious": 0.023438,
+        "Silly": 0.011719,
+        "Stern": 0.023438,
+        "Surprised": 0.085938,
+        "Suspicious": 0.03125
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-03",
+      "inputSha256": "095276f44d6c0f2e115fe2dc1671e1ae5ff7db2d5e2a928c2b7948c63410c573",
+      "faceFound": true,
+      "topLabels": [
+        "Happy"
+      ],
+      "scores": {
+        "Angry": 0.027344,
+        "Disgusted": 0.019531,
+        "Happy": 0.722656,
+        "Sad": 0.011719,
+        "Scared": 0.007813,
+        "Serious": 0.058594,
+        "Silly": 0.023438,
+        "Stern": 0.0625,
+        "Surprised": 0.039063,
+        "Suspicious": 0.027344
+      }
+    }
+  ]
+}

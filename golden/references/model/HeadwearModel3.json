@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "model": "HeadwearModel3",
+  "level": "model",
+  "modelSha256": "ff3a65a0ab751edc160013d18847ee2555f8b323ad39f8f16c218528b2611bc2",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "headwear/model-01",
+      "inputSha256": "c792e4d68a1eaf42c2fa3c62da6e0fb8eed28fd265843d2f02e4cbb59b722510",
+      "faceFound": true,
+      "topLabels": [
+        "Baseball Cap"
+      ],
+      "scores": {
+        "Baseball Cap": 0.777344,
+        "Clear": 0.039063,
+        "Cowboy Hat": 0.027344,
+        "Hat": 0.113281,
+        "Headscarf": 0.042969
+      }
+    },
+    {
+      "fixtureId": "headwear/model-02",
+      "inputSha256": "3d011f1919f5b2c387110b52bfabd7fc0ecb31c8696b849a63cc4537d42f6e30",
+      "faceFound": true,
+      "topLabels": [
+        "Clear"
+      ],
+      "scores": {
+        "Baseball Cap": 0.015625,
+        "Clear": 0.933594,
+        "Cowboy Hat": 0.015625,
+        "Hat": 0.015625,
+        "Headscarf": 0.015625
+      }
+    },
+    {
+      "fixtureId": "headwear/model-03",
+      "inputSha256": "780424d92ce7049acd9e04390aa2d52e6b61b9386a0da05a1221d87815ffd55f",
+      "faceFound": true,
+      "topLabels": [
+        "Cowboy Hat"
+      ],
+      "scores": {
+        "Baseball Cap": 0.023438,
+        "Clear": 0.023438,
+        "Cowboy Hat": 0.878906,
+        "Hat": 0.050781,
+        "Headscarf": 0.023438
+      }
+    },
+    {
+      "fixtureId": "headwear/model-04",
+      "inputSha256": "3fc2dce81055165c03964e2f41dfd0578bdfbd59593120f193461aa204726cc8",
+      "faceFound": true,
+      "topLabels": [
+        "Hat"
+      ],
+      "scores": {
+        "Baseball Cap": 0.019531,
+        "Clear": 0.035156,
+        "Cowboy Hat": 0.039063,
+        "Hat": 0.851563,
+        "Headscarf": 0.050781
+      }
+    },
+    {
+      "fixtureId": "headwear/model-05",
+      "inputSha256": "e524760b78a618bccb8c170a6608b433eef6bb1eb79735cee452877a46ff207e",
+      "faceFound": true,
+      "topLabels": [
+        "Headscarf"
+      ],
+      "scores": {
+        "Baseball Cap": 0.019531,
+        "Clear": 0.023438,
+        "Cowboy Hat": 0.019531,
+        "Hat": 0.011719,
+        "Headscarf": 0.921875
+      }
+    }
+  ]
+}

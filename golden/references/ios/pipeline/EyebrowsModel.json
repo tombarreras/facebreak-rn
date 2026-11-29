@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "model": "EyebrowsModel",
+  "level": "pipeline",
+  "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "eyebrows/pipeline-01",
+      "inputSha256": "14fd276bf61099901d632c68bd9082b5e63965a97578d089c98bcb243ded1744",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.136719,
+        "No Eyebrows": 0.035156,
+        "Thick Eyebrows": 0.789063,
+        "Thin Eyebrows": 0.039063
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-02",
+      "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
+      "faceFound": true,
+      "topLabels": [
+        "No Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.015625,
+        "No Eyebrows": 0.859375,
+        "Thick Eyebrows": 0.074219,
+        "Thin Eyebrows": 0.050781
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-03",
+      "inputSha256": "acbeaed98bce53163a2d7d9676302fe4f1de6811606af904466ea1d4f33a780f",
+      "faceFound": true,
+      "topLabels": [
+        "Thick Eyebrows"
+      ],
+      "scores": {
+        "Medium Eyebrows": 0.023438,
+        "No Eyebrows": 0.035156,
+        "Thick Eyebrows": 0.902344,
+        "Thin Eyebrows": 0.039063
+      }
+    }
+  ]
+}

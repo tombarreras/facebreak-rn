@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "model": "JawModel5",
+  "level": "model",
+  "modelSha256": "2fa185546cf3d6cf61f0394ec91ee6be44b11f4bbb9f8fc92aa679e4af107c7f",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "jaw/model-01",
+      "inputSha256": "2f8db61ddf934911a94c4b29c56964edc25873cdd2e85333f6b48bad6ebd2291",
+      "faceFound": true,
+      "topLabels": [
+        "Acne"
+      ],
+      "scores": {
+        "Acne": 0.90625,
+        "Beard": 0.007813,
+        "Clear": 0.011719,
+        "Dark Lips": 0.007813,
+        "Dimples": 0.007813,
+        "Freckles": 0.007813,
+        "Full Lips": 0.007813,
+        "Goatee": 0.007813,
+        "Mask": 0.007813,
+        "Moustache": 0.007813,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.007813,
+        "Stubble": 0.007813
+      }
+    },
+    {
+      "fixtureId": "jaw/model-02",
+      "inputSha256": "51049463562ed17126df3287137695c18859549ae25ac3c234d70f443dc9969d",
+      "faceFound": true,
+      "topLabels": [
+        "Beard"
+      ],
+      "scores": {
+        "Acne": 0.007813,
+        "Beard": 0.765625,
+        "Clear": 0.011719,
+        "Dark Lips": 0.007813,
+        "Dimples": 0.007813,
+        "Freckles": 0.011719,
+        "Full Lips": 0.003906,
+        "Goatee": 0.15625,
+        "Mask": 0.003906,
+        "Moustache": 0.003906,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.007813,
+        "Stubble": 0.003906
+      }
+    },
+    {
+      "fixtureId": "jaw/model-03",
+      "inputSha256": "55b64c6d9378a5e93258ea8c08399dacf49463d31a2442fa4226a42b06d4f103",
+      "faceFound": true,
+      "topLabels": [
+        "Dimples"
+      ],
+      "scores": {
+        "Acne": 0.011719,
+        "Beard": 0.007813,
+        "Clear": 0.425781,
+        "Dark Lips": 0.011719,
+        "Dimples": 0.476563,
+        "Freckles": 0.007813,
+        "Full Lips": 0.003906,
+        "Goatee": 0.011719,
+        "Mask": 0.011719,
+        "Moustache": 0.007813,
+        "Pink Lips": 0.007813,
+        "Red Lips": 0.007813,
+        "Stubble": 0.007813
+      }
+    },
+    {
+      "fixtureId": "jaw/model-04",
+      "inputSha256": "703b9dd5633bf6d2a1d2ebd914138801c24910ed7fbd23e462e3bb5a90e00879",
+      "faceFound": true,
+      "topLabels": [
+        "Dark Lips"
+      ],
+      "scores": {
+        "Acne": 0.007813,
+        "Beard": 0.011719,
+        "Clear": 0.007813,
+        "Dark Lips": 0.816406,
+        "Dimples": 0.007813,
+        "Freckles": 0.011719,
+        "Full Lips": 0.066406,
+        "Goatee": 0.015625,
+        "Mask": 0.011719,
+        "Moustache": 0.011719,
+        "Pink Lips": 0.003906,
+        "Red Lips": 0.019531,
+        "Stubble": 0.007813
+      }
+    },
+    {
+      "fixtureId": "jaw/model-05",
+      "inputSha256": "d0f394aceaefbe49c46638ee671dd8921be78a16680c0ce01785154e6bf940eb",
+      "faceFound": true,
+      "topLabels": [
+        "Pink Lips"
+      ],
+      "scores": {
+        "Acne": 0.015625,
+        "Beard": 0.007813,
+        "Clear": 0.011719,
+        "Dark Lips": 0.007813,
+        "Dimples": 0.015625,
+        "Freckles": 0.011719,
+        "Full Lips": 0.054688,
+        "Goatee": 0.015625,
+        "Mask": 0.011719,
+        "Moustache": 0.011719,
+        "Pink Lips": 0.675781,
+        "Red Lips": 0.152344,
+        "Stubble": 0.007813
+      }
+    }
+  ]
+}

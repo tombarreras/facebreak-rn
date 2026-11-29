@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "model": "EmotionsModel1600",
+  "level": "pipeline",
+  "modelSha256": "5832e54c90af2d17ab962a877303264e3322df82930f76cc502abcb0408437ce",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "emotions/pipeline-01",
+      "inputSha256": "89c113f0ee191279b1a76bf8b7c966fb2521b0b82f453abb47be1a0ecbe5a902",
+      "faceFound": true,
+      "topLabels": [
+        "Angry"
+      ],
+      "scores": {
+        "Angry": 0.742188,
+        "Disgusted": 0.023438,
+        "Happy": 0.015625,
+        "Sad": 0.011719,
+        "Scared": 0.09375,
+        "Serious": 0.015625,
+        "Silly": 0.027344,
+        "Stern": 0.007813,
+        "Surprised": 0.058594,
+        "Suspicious": 0.003906
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-02",
+      "inputSha256": "f71ec29a410419e0c84c5fff8085c4d9a404830bddc509101fc1cced4df8c35b",
+      "faceFound": true,
+      "topLabels": [
+        "Angry"
+      ],
+      "scores": {
+        "Angry": 0.363281,
+        "Disgusted": 0.066406,
+        "Happy": 0.027344,
+        "Sad": 0.035156,
+        "Scared": 0.296875,
+        "Serious": 0.054688,
+        "Silly": 0.011719,
+        "Stern": 0.046875,
+        "Surprised": 0.0625,
+        "Suspicious": 0.039063
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-03",
+      "inputSha256": "4d0a914cf7e5743ce6a5e488eebdadf82ee02dd6c1dc97dcc1f22179e58b46f1",
+      "faceFound": true,
+      "topLabels": [
+        "Happy"
+      ],
+      "scores": {
+        "Angry": 0.023438,
+        "Disgusted": 0.027344,
+        "Happy": 0.582031,
+        "Sad": 0.011719,
+        "Scared": 0.007813,
+        "Serious": 0.121094,
+        "Silly": 0.023438,
+        "Stern": 0.117188,
+        "Surprised": 0.039063,
+        "Suspicious": 0.039063
+      }
+    }
+  ]
+}

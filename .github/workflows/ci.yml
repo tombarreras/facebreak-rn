@@ -1,0 +1,286 @@
+# CI gate (contracts/ci-gate.md; FR-020 - FR-024). `gate` is the single check that means
+# "mergeable". Third-party actions are pinned by full commit SHA, with the release tag in a comment.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install gitleaks 8.30.1 (checksum-verified)
+        run: node scripts/ci/install-gitleaks.ts "$RUNNER_TEMP"
+      # Fast mode without golden-preflight, which needs the private assets (research A-37); the
+      # android job runs golden-preflight with the assets token.
+      - name: Verify (fast)
+        run: npm run verify -- --fast --only typecheck,lint,core-boundary,unit,release-guard,secrets
+      - name: Step summary
+        if: always()
+        run: node scripts/ci/step-summary.ts static
+      - name: Upload verify-static
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-static
+          path: artifacts/verify/
+          retention-days: 14
+          if-no-files-found: warn
+
+  # The Android build and the emulator checks are separate jobs (SC-003: each job under 30 min).
+  # Running both in one job left no time for the device checks, and an emulator running beside
+  # Gradle starved the build.
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Fetch models and fixtures
+        run: npm run assets:fetch
+        env:
+          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+      # Restore and save separately, so a failed or cancelled build still leaves a warm cache.
+      - name: Restore Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+          restore-keys: gradle-${{ runner.os }}-
+      # The RN C++ (CMake) build is most of the build time and Gradle's build cache does not cover
+      # it, so the compiler runs through ccache. ccache is content-addressed: each run saves under
+      # its own key and the next run restores the newest one.
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+      - name: Restore ccache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: ccache-${{ runner.os }}-
+      - name: Verify (Android build)
+        env:
+          # Only the emulator's ABI; building all four RN ABIs exceeded the job time limit.
+          FACEBREAK_ANDROID_ARCHS: x86_64
+          # Reuse task outputs between runs (stored under ~/.gradle/caches) and build modules in parallel.
+          GRADLE_OPTS: -Dorg.gradle.caching=true -Dorg.gradle.parallel=true
+          # CMake 3.17+ reads these as the default compiler launchers.
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_COMPILERCHECK: content
+          CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+          CCACHE_MAXSIZE: 2G
+        run: |
+          mkdir -p "$CCACHE_DIR"
+          ccache --zero-stats
+          status=0
+          npm run verify -- --only golden-preflight,build-android --platform android || status=$?
+          ccache --show-stats || true
+          exit $status
+      - name: Save Gradle cache
+        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+      - name: Save ccache
+        if: always() && steps.ccache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ runner.os }}-${{ github.run_id }}
+      - name: Step summary
+        if: always()
+        run: node scripts/ci/step-summary.ts android-build
+      - name: Upload verify-android-build
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-android-build
+          path: artifacts/verify/
+          retention-days: 14
+          if-no-files-found: warn
+      # Hand-off to the android job only, so it is kept briefly.
+      - name: Upload android-apk
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-apk
+          path: artifacts/build/android/app-test.apk
+          retention-days: 3
+          if-no-files-found: error
+
+  android:
+    needs: android-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The emulator's userdata partition needs ~7.4 GB. Remove preinstalled toolchains this job
+      # never uses (keeps the Android SDK and JDKs).
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/local/share/powershell \
+            /usr/share/swift /usr/local/julia* /opt/az /opt/microsoft
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      # The device checks install the APK from artifacts/build/android/ and read only committed
+      # golden files, so this job needs neither the build nor the private assets.
+      - name: Download android-apk
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-apk
+          path: artifacts/build/android
+      - name: Install Maestro 2.12.1
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Verify (Android device checks)
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          disk-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          script: npm run verify -- --only golden-android,e2e-android --platform android
+      - name: Step summary
+        if: always()
+        run: node scripts/ci/step-summary.ts android
+      - name: Upload verify-android
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-android
+          path: |
+            artifacts/verify/
+            artifacts/golden/android/
+            artifacts/e2e/android/
+          retention-days: 14
+          if-no-files-found: warn
+
+  ios:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Expo 58's Swift packages need Swift tools 6.2 and a compiler newer than Xcode 26.3 (macos-15's
+      # newest; it rejects expo-modules-jsi with "sending 'slot' risks causing data races"). Select the
+      # newest Xcode 26 installed (26.6 on macos-26), or fail naming the problem.
+      - name: Select Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$xcode" ]; then echo "::error title=ios::no Xcode 26 on this runner"; ls -d /Applications/Xcode*.app; exit 1; fi
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Fetch models and fixtures
+        run: npm run assets:fetch
+        env:
+          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+      - name: Pods cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+          restore-keys: pods-${{ runner.os }}-
+      - name: Install Maestro 2.12.1
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Verify (iOS device checks)
+        run: npm run verify -- --only build-ios,golden-ios,e2e-ios --platform ios
+      - name: Step summary
+        if: always()
+        run: node scripts/ci/step-summary.ts ios
+      - name: Upload verify-ios
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-ios
+          path: |
+            artifacts/verify/
+            artifacts/golden/ios/
+            artifacts/e2e/ios/
+          retention-days: 14
+          if-no-files-found: warn
+
+  gate:
+    needs: [static, android-build, android, ios]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Decide
+        run: node scripts/ci/gate.ts
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}

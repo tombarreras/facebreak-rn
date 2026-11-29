@@ -1,0 +1,37 @@
+# gitleaks configuration (FR-023, research A-23). Used by the `secrets` verify check and by CI.
+# The default rules find keys and tokens in file contents; the path rules below fail on files
+# that must never be committed at all, whatever they contain (constitution Principle VI).
+title = "FaceBreak secrets scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "facebreak-signing-material"
+description = "Signing material (*.jks, *.keystore, *.p12, *.p8, *.mobileprovision) must never be committed"
+path = '''(?i)\.(jks|keystore|p12|p8|mobileprovision)$'''
+
+[[rules]]
+id = "facebreak-env-file"
+description = "Environment files (.env*) must never be committed"
+path = '''(?i)(^|[\\/])\.env(\.[^\\/]*)?$'''
+
+[[rules]]
+id = "facebreak-firebase-config"
+description = "Firebase configuration files (google-services.json, GoogleService-Info.plist) must never be committed"
+path = '''(^|[\\/])(google-services\.json|GoogleService-Info\.plist)$'''
+
+# Generated, downloaded or third-party content, and files gitignored by design.
+[[allowlists]]
+description = "Dependencies, generated output and gitignored private files"
+paths = [
+  '''(^|[\\/])node_modules[\\/]''',
+  '''(^|[\\/])artifacts[\\/]''',
+  '''(^|[\\/])\.expo[\\/]''',
+  '''^android[\\/]''',
+  '''^ios[\\/]''',
+  '''^packages[\\/]core[\\/]build[\\/]''',
+  '''^\.claude[\\/]settings\.local\.json$''',
+  '''^assets[\\/]models[\\/]''',
+  '''^fixtures[\\/]private[\\/]''',
+]

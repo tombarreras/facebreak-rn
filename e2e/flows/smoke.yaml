@@ -1,0 +1,33 @@
+# Smoke flow (FR-014, research §11): the test build launches on the fake camera, shows the main
+# screen, names the fixture and receives frames. The harness enforces the 3-minute limit and
+# records the screen (FR-015, FR-016). testIDs: contracts/test-build-launch.md.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: smoke
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: synthetic/gradient
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- assertVisible:
+    id: frame-source-id
+    text: synthetic/gradient
+- copyTextFrom:
+    id: frame-count
+- evalScript: ${output.firstCount = Number(maestro.copiedText)}
+# Wait about 2 s (an optional wait for text that never appears) so more frames arrive at 5 fps.
+- extendedWaitUntil:
+    visible:
+      text: "__never_shown__"
+    timeout: 2000
+    optional: true
+- copyTextFrom:
+    id: frame-count
+- assertTrue:
+    condition: ${Number(maestro.copiedText) > output.firstCount}
+    label: frame-count increases
+- takeScreenshot: smoke-end

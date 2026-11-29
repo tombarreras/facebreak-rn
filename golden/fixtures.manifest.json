@@ -1,0 +1,1596 @@
+{
+  "version": 1,
+  "dataset": "E:\\mldata",
+  "selectedAt": "2026-11-25T04:32:27Z",
+  "approvedBy": "tombarreras",
+  "privateSource": {
+    "repo": "tombarreras/faces-ml-models",
+    "path": "facebreak-rn-fixtures"
+  },
+  "fixtures": [
+    {
+      "id": "age/model-01",
+      "level": "model",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh_cropped_test",
+        "fileName": "1/13dbccae-180a-4ec8-98ff-d10e84b29f03.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/model-01.png",
+      "sha256": "6c7f8787beb284de8f67e712c975805e1f1c129ba11ac45c62a88e24122e74f2",
+      "width": 360,
+      "height": 360
+    },
+    {
+      "id": "age/model-02",
+      "level": "model",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh_cropped_test",
+        "fileName": "10/d36ce245-f965-4737-ae32-4ab75ee5f66a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/model-02.png",
+      "sha256": "77524b15fc4d13b5270dc8a95bfadf434336618f83b7ba585c5750a54e2e4e99",
+      "width": 394,
+      "height": 394
+    },
+    {
+      "id": "age/model-03",
+      "level": "model",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh_cropped_test",
+        "fileName": "100/190ead57-4ff2-4142-9f2c-4f522b1568b8.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/model-03.png",
+      "sha256": "6e3e4d2599518b3fafcb370ab04ddf55f7b61569284b5ae61aee1eba8d319e49",
+      "width": 376,
+      "height": 376
+    },
+    {
+      "id": "age/model-04",
+      "level": "model",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh_cropped_test",
+        "fileName": "11/e4b9b94d-4eff-4059-8e1b-53c0cb9bf617.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/model-04.png",
+      "sha256": "ffe2b811bff93364222e68ff8acbf3ba39a3762e65fc61590472111f90cc2d26",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "id": "age/model-05",
+      "level": "model",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh_cropped_test",
+        "fileName": "12/9b5e9bbf-3db0-4cac-b4e4-d82414871150.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/model-05.png",
+      "sha256": "b4b2a8a8195ae8ff72508e1bf77938a6f2d544062311ac33f6950605592550f5",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "id": "age/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh",
+        "fileName": "1/13dbccae-180a-4ec8-98ff-d10e84b29f03.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/pipeline-01.png",
+      "sha256": "20a24c8beb451cd6eacf8a3a914911e28cd6cb870bef21a2c9f18dcd971ec28b",
+      "width": 512,
+      "height": 379
+    },
+    {
+      "id": "age/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh",
+        "fileName": "10/d36ce245-f965-4737-ae32-4ab75ee5f66a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/pipeline-02.png",
+      "sha256": "fbba2bf99f44fdba4a3a91eda513e106417335130e7d3572d500fe11b1e6eaa1",
+      "width": 512,
+      "height": 341
+    },
+    {
+      "id": "age/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "AgeModel5"
+      ],
+      "origin": {
+        "folder": "ages-fresh",
+        "fileName": "100/190ead57-4ff2-4142-9f2c-4f522b1568b8.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/pipeline-03.png",
+      "sha256": "4be6138b0c23616a20aa82cafb71229937bc5c60664ef39078aa3cde49b84406",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "id": "ancestry/model-01",
+      "level": "model",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry-simple_cropped_test",
+        "fileName": "Central and South America/f8e4a2a9-8db9-4b9c-b387-341efb8cce12.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/model-01.png",
+      "sha256": "654740db5417068c008b875079921c05d211e2f8452ab487563e5c752a298404",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "ancestry/model-02",
+      "level": "model",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry-simple_cropped_test",
+        "fileName": "China/e54223af-58d1-4d5a-a587-fb35881bb9ec.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/model-02.png",
+      "sha256": "018a8bbeca0832b5243a383f1bd82afeb57fa555ee2f583aeb2c49fb8de9dbd7",
+      "width": 172,
+      "height": 172
+    },
+    {
+      "id": "ancestry/model-03",
+      "level": "model",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry-simple_cropped_test",
+        "fileName": "East Africa (Somalia, Kenya, Ethiopia, Eritrea)/9ad30142-7beb-40bc-9a00-1e9b02424dbd.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/model-03.png",
+      "sha256": "23e9e63a150ee40c9a623d01915f44186ddf82b412817c04c8f3e71521e0612d",
+      "width": 210,
+      "height": 210
+    },
+    {
+      "id": "ancestry/model-04",
+      "level": "model",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry-simple_cropped_test",
+        "fileName": "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)/c8cef05d-556a-4a6d-8361-301511806eec.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/model-04.png",
+      "sha256": "97107a142afffb61ae9df4d1d33b0533ce6a28b11e5a03e216a468ef42e5e34c",
+      "width": 108,
+      "height": 108
+    },
+    {
+      "id": "ancestry/model-05",
+      "level": "model",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry-simple_cropped_test",
+        "fileName": "England/34db0b41-f77d-4d53-80b5-e8f6a74980d6.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/model-05.png",
+      "sha256": "93e6ec3c2d48c8e45d7733a84e1da66c61761cb28091c5367400baf17e8d5058",
+      "width": 398,
+      "height": 398
+    },
+    {
+      "id": "ancestry/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry",
+        "fileName": "China/e54223af-58d1-4d5a-a587-fb35881bb9ec.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/pipeline-01.png",
+      "sha256": "c28e2c30f5d736f43bf0f5dc11ee53e4459e3d258911166cb8815d4762e61755",
+      "width": 512,
+      "height": 363
+    },
+    {
+      "id": "ancestry/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "AncestryModel9"
+      ],
+      "origin": {
+        "folder": "ancestry",
+        "fileName": "England/34db0b41-f77d-4d53-80b5-e8f6a74980d6.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "ancestry/pipeline-02.png",
+      "sha256": "d3b7ee706a4d35218d89aafb6c6492d3ac0d0d800b8c0eec4e0ba23a3a5e68a9",
+      "width": 512,
+      "height": 340
+    },
+    {
+      "id": "character-flaws/model-01",
+      "level": "model",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws_cropped_test",
+        "fileName": "Bossy/308f76c3-429f-49cd-b8cf-66c73be81dd5.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/model-01.png",
+      "sha256": "6908d07d1a254d1c0da93511a24b56fc5e8acc1f46a844aceab221dceb6c1406",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "character-flaws/model-02",
+      "level": "model",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws_cropped_test",
+        "fileName": "Confused/244ba536-e38b-4ae6-84f0-30fed44cd478.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/model-02.png",
+      "sha256": "fa50cbf3a662a6ef293a14b4900a127bbd5809c7c69ceff3623261187758785d",
+      "width": 348,
+      "height": 348
+    },
+    {
+      "id": "character-flaws/model-03",
+      "level": "model",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws_cropped_test",
+        "fileName": "Cranky/475b7bc8-7c9d-4f4a-91dd-98c0d7f23150.png",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/model-03.png",
+      "sha256": "4c39e2a216cd5836b7994f5c3870598770d6a2aadcc1d2421c7d2ed074be5d82",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "character-flaws/model-04",
+      "level": "model",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws_cropped_test",
+        "fileName": "Flirty/8f8a369c-ca6d-45ae-80fe-567f1b9f3df1.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/model-04.png",
+      "sha256": "fae91e01988d8d83d7ff4fa919a98f1e79f02109b8606969772ea054b4b38cda",
+      "width": 467,
+      "height": 467
+    },
+    {
+      "id": "character-flaws/model-05",
+      "level": "model",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws_cropped_test",
+        "fileName": "Grumpy/d1b1b1c8-61ec-4b15-b2ca-01f80fe3335a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/model-05.png",
+      "sha256": "967cbe3b3386882833bbe7bc3688b65d3cdefc2b1efe1d698d818f52f18fa040",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "character-flaws/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "CharacterFlawsModel3"
+      ],
+      "origin": {
+        "folder": "character_flaws",
+        "fileName": "Bossy/308f76c3-429f-49cd-b8cf-66c73be81dd5.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character-flaws/pipeline-01.png",
+      "sha256": "62f3535a92e46331c35ff850b464627aebe6afcd6d367f33f355f17f5468ec3c",
+      "width": 512,
+      "height": 341
+    },
+    {
+      "id": "character/model-01",
+      "level": "model",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character_cropped_test",
+        "fileName": "Adorable/137beb71-e36f-4ead-9dc6-58c0587c825f.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/model-01.png",
+      "sha256": "11af4dd1ae66cfeed7e54790eaf79a95e031c37402dfb07b834e0a080b0d2b14",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "character/model-02",
+      "level": "model",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character_cropped_test",
+        "fileName": "Angelic/3c6bd7d6-2f9e-4bc1-8a92-56a4fdae34a8.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/model-02.png",
+      "sha256": "c19e69f0e54d79e940e2772ca709b5b250fa4a4c4717ec1f450c65b445cf5bb6",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "character/model-03",
+      "level": "model",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character_cropped_test",
+        "fileName": "Beautiful/f9d7288e-eb51-4f6e-a62a-8c6246dcc24b.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/model-03.png",
+      "sha256": "ca95d1372bd47637620a8c1dbd3f14a121172b91baf16bdddfc4ea45c8e8442a",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "character/model-04",
+      "level": "model",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character_cropped_test",
+        "fileName": "Compassionate/863be652-4f64-493d-b166-1947d4ec8651.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/model-04.png",
+      "sha256": "1a7ccd55daf86b268e9f65c9f0eb79e6f83810e722eb8f2cd91e4c90a88df28e",
+      "width": 238,
+      "height": 238
+    },
+    {
+      "id": "character/model-05",
+      "level": "model",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character_cropped_test",
+        "fileName": "Creative/2f57adbb-66bd-40de-92fc-37d2a82ffd3b.png",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/model-05.png",
+      "sha256": "3ccb7623a22dd291091c97ba0087da23e390dbbd0b538f85edc81466a9e60782",
+      "width": 257,
+      "height": 257
+    },
+    {
+      "id": "character/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character",
+        "fileName": "Compassionate/863be652-4f64-493d-b166-1947d4ec8651.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/pipeline-01.png",
+      "sha256": "f541bd09d58560010e3ebd4631540e460848c037276130f39b29ce34f7096464",
+      "width": 260,
+      "height": 364
+    },
+    {
+      "id": "character/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "CharacterModel4"
+      ],
+      "origin": {
+        "folder": "character",
+        "fileName": "Creative/2f57adbb-66bd-40de-92fc-37d2a82ffd3b.png",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "character/pipeline-02.png",
+      "sha256": "ef08382909cef03b625c3c09996808303cd5ee49fe32d0cb6d2515a48a996194",
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "emotions/model-01",
+      "level": "model",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Angry/8a5491b1-4ae2-4aa2-9258-d4d4d7c9ba7d.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/model-01.png",
+      "sha256": "01fdf6b8c30df0c334393aece5cd50d6005f685cdd38ba69f16ac2f18129b25f",
+      "width": 480,
+      "height": 361
+    },
+    {
+      "id": "emotions/model-02",
+      "level": "model",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Disgusted/a2f416d2-a766-4f3c-9bbf-db51fe70ff10.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/model-02.png",
+      "sha256": "df25f887a8af4951b417d23efa0db22048d90996ca498c43c7558d1cdd8ffe79",
+      "width": 354,
+      "height": 354
+    },
+    {
+      "id": "emotions/model-03",
+      "level": "model",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Happy/f4efb3b4-6812-4196-b3ee-e46511b970b0.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/model-03.png",
+      "sha256": "8f71ff4f29710ad33f3165e5034a9c888d40ba899dc8625f56f87808fd29df30",
+      "width": 300,
+      "height": 450
+    },
+    {
+      "id": "emotions/model-04",
+      "level": "model",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Sad/f730261b-d04d-416a-82ef-93380c423246.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/model-04.png",
+      "sha256": "a83020b91adc9d269a4f5f8e74bf137435313b68bcd0ac0a2d557c6088cb8eca",
+      "width": 301,
+      "height": 470
+    },
+    {
+      "id": "emotions/model-05",
+      "level": "model",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Scared/2da0681f-dae8-4c56-a05a-02885f9ffe61.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/model-05.png",
+      "sha256": "c81327534bf0f7735833de2ef35a13a19b3e9082d02bef0546cced4d1dfdce81",
+      "width": 512,
+      "height": 380
+    },
+    {
+      "id": "emotions/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Angry/8a5491b1-4ae2-4aa2-9258-d4d4d7c9ba7d.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/pipeline-01.png",
+      "sha256": "01fdf6b8c30df0c334393aece5cd50d6005f685cdd38ba69f16ac2f18129b25f",
+      "width": 480,
+      "height": 361
+    },
+    {
+      "id": "emotions/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Disgusted/a2f416d2-a766-4f3c-9bbf-db51fe70ff10.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/pipeline-02.png",
+      "sha256": "df25f887a8af4951b417d23efa0db22048d90996ca498c43c7558d1cdd8ffe79",
+      "width": 354,
+      "height": 354
+    },
+    {
+      "id": "emotions/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "EmotionsModel1600"
+      ],
+      "origin": {
+        "folder": "emotions",
+        "fileName": "Happy/f4efb3b4-6812-4196-b3ee-e46511b970b0.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "emotions/pipeline-03.png",
+      "sha256": "8f71ff4f29710ad33f3165e5034a9c888d40ba899dc8625f56f87808fd29df30",
+      "width": 300,
+      "height": 450
+    },
+    {
+      "id": "eye-color/model-01",
+      "level": "model",
+      "models": [
+        "EyeColorModel3"
+      ],
+      "origin": {
+        "folder": "features-eyes_test",
+        "fileName": "Blue Eyes/02017c3e-737c-4eff-a56a-733a487807b3.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/model-01.png",
+      "sha256": "897263da14673e510814e4d229cfc2f1bd98ee5ead89d18e9f79e2467d7afc3c",
+      "width": 485,
+      "height": 153
+    },
+    {
+      "id": "eye-color/model-02",
+      "level": "model",
+      "models": [
+        "EyeColorModel3"
+      ],
+      "origin": {
+        "folder": "features-eyes_test",
+        "fileName": "Brown Eyes/0f736fb7-edae-4b7e-96c6-49225046bbe0.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/model-02.png",
+      "sha256": "79f7ab11cc1749a34288b42b97f4a4adbb08fff80b4865e08a0d23f7118d87c6",
+      "width": 469,
+      "height": 147
+    },
+    {
+      "id": "eye-color/model-03",
+      "level": "model",
+      "models": [
+        "EyeColorModel3"
+      ],
+      "origin": {
+        "folder": "features-eyes_test",
+        "fileName": "Closed Eyes/c685aa48-8c75-446f-9ab9-0b3fd1dd1f4a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/model-03.png",
+      "sha256": "51171c56624dac783af5ef73674df7d725365aa2635600a67f3b6613769d1123",
+      "width": 467,
+      "height": 147
+    },
+    {
+      "id": "eye-color/model-04",
+      "level": "model",
+      "models": [
+        "EyeColorModel3"
+      ],
+      "origin": {
+        "folder": "features-eyes_test",
+        "fileName": "Green Eyes/f1c26dab-7953-4d52-bc29-c85d77c912ec.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/model-04.png",
+      "sha256": "83dd1cfe12766e684d5ae4a1c670e9380c94c67930c58e1f7bfdd1a0e659c5b3",
+      "width": 512,
+      "height": 161
+    },
+    {
+      "id": "eye-color/model-05",
+      "level": "model",
+      "models": [
+        "EyeColorModel3"
+      ],
+      "origin": {
+        "folder": "features-eyes_test",
+        "fileName": "Grey Eyes/a1f51d6c-43af-491d-bd31-b66c1adb0885.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/model-05.png",
+      "sha256": "83b3533ef7da6ec0b843eb604083ed25f0c685e598efddf7fd9a5e76ae203184",
+      "width": 512,
+      "height": 161
+    },
+    {
+      "id": "eyebrows/model-01",
+      "level": "model",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified_cropped_test",
+        "fileName": "Medium Eyebrows/5de7f321-ecb2-4fdc-a215-1e0c7c28dd2a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/model-01.png",
+      "sha256": "e4c209610314875c9eb8e47eaeebeb9e0d9cb8fa6febd61dc5113ebce4009ce4",
+      "width": 264,
+      "height": 82
+    },
+    {
+      "id": "eyebrows/model-02",
+      "level": "model",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified_cropped_test",
+        "fileName": "No Eyebrows/29fdacb2-660b-447b-8550-5e3e589d2809.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/model-02.png",
+      "sha256": "ea83b90c7a3de2c9d514e315b94e16af0cb66b9f915a72cda84416f21ea272b5",
+      "width": 347,
+      "height": 109
+    },
+    {
+      "id": "eyebrows/model-03",
+      "level": "model",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified_cropped_test",
+        "fileName": "Thick Eyebrows/3fa9ad25-6c8e-4525-82c2-b950816ce8fa.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/model-03.png",
+      "sha256": "287e291b667d265bb44be90f0e214b2ef39799da6278f934226fd830223e3324",
+      "width": 203,
+      "height": 64
+    },
+    {
+      "id": "eyebrows/model-04",
+      "level": "model",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified_cropped_test",
+        "fileName": "Thin Eyebrows/14962768-e6a2-44e4-a6a8-a27300036072.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/model-04.png",
+      "sha256": "228ab46d345078e2100984e51d8ae336020431535274b8dc48255f9b053a59c9",
+      "width": 204,
+      "height": 64
+    },
+    {
+      "id": "eyebrows/model-05",
+      "level": "model",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified_cropped_test",
+        "fileName": "Medium Eyebrows/690ef78f-71f4-48c8-9b7c-63226b7871d4.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/model-05.png",
+      "sha256": "52933cf259309f414dac62e03e846252ff1d46b38ae19d86c9e6a7b6b6c477bf",
+      "width": 295,
+      "height": 93
+    },
+    {
+      "id": "eyebrows/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified",
+        "fileName": "Medium Eyebrows/5de7f321-ecb2-4fdc-a215-1e0c7c28dd2a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/pipeline-01.png",
+      "sha256": "796aa889275fc1d97700e983fc08bf8e8aae97987b84be970efc821ec7ff9c20",
+      "width": 415,
+      "height": 512
+    },
+    {
+      "id": "eyebrows/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified",
+        "fileName": "No Eyebrows/29fdacb2-660b-447b-8550-5e3e589d2809.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/pipeline-02.png",
+      "sha256": "d19bc29855e5c6ff0bb9c17c1225f072455aef91cb09bb4c0f218315c2c43811",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "eyebrows/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "EyebrowsModel"
+      ],
+      "origin": {
+        "folder": "features-eyebrows-simplified",
+        "fileName": "Thick Eyebrows/3fa9ad25-6c8e-4525-82c2-b950816ce8fa.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eyebrows/pipeline-03.png",
+      "sha256": "b32ca747fd75632d5b867260de301cd313e01836c2662b0d5784a0145e769d0f",
+      "width": 438,
+      "height": 512
+    },
+    {
+      "id": "face-shape/model-01",
+      "level": "model",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated_test",
+        "fileName": "Diamond/a5e3a609-b82e-4d25-a040-f6edfab870df.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/model-01.png",
+      "sha256": "0717d4f70fb479e26f843323cc2395f0c046b999eadf5be7f85178b8b026fb37",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "face-shape/model-02",
+      "level": "model",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated_test",
+        "fileName": "Heart/3780d0a9-0d55-4964-9a5c-c52bc6b09d67.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/model-02.png",
+      "sha256": "6a6858ec20438afdbed515d9771dc517ca46933bd41dbcf71e652f6644ef1c23",
+      "width": 445,
+      "height": 445
+    },
+    {
+      "id": "face-shape/model-03",
+      "level": "model",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated_test",
+        "fileName": "Oblong/7e9e9343-2cc2-4288-9c9e-48d4c946c99e.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/model-03.png",
+      "sha256": "e218dfde48d5699eece8f253109ca9c03101035ec407d7940ea10cd80a81e73e",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "id": "face-shape/model-04",
+      "level": "model",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated_test",
+        "fileName": "Oval/092af7ce-f254-49f5-84e0-533f33238f5c.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/model-04.png",
+      "sha256": "48a87da9b66d27fa22f2f5336e10837b2954c2de17fb81d485174ec1b04c51f2",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "face-shape/model-05",
+      "level": "model",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated_test",
+        "fileName": "Pear/a2bacdb4-f856-4d7b-982c-e7f2694e7878.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/model-05.png",
+      "sha256": "0af004dfd8c9d2ca3b9bed249a66a4fe47e8ca57f900dc5b94d4d7cd35b8e2f1",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "face-shape/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated",
+        "fileName": "Diamond/a5e3a609-b82e-4d25-a040-f6edfab870df.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/pipeline-01.png",
+      "sha256": "1c73aa8f6d00f4226ef28dcc273dba68a667da27de6a7e953651c68658cc2a00",
+      "width": 440,
+      "height": 512
+    },
+    {
+      "id": "face-shape/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated",
+        "fileName": "Heart/3780d0a9-0d55-4964-9a5c-c52bc6b09d67.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/pipeline-02.png",
+      "sha256": "8c96a6f2af23cc6e5c478a9e62eb07e3e52339781b8d5b2d0554034295769890",
+      "width": 362,
+      "height": 512
+    },
+    {
+      "id": "face-shape/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "FaceShapeModel1000d"
+      ],
+      "origin": {
+        "folder": "face_shape_curated",
+        "fileName": "Oblong/7e9e9343-2cc2-4288-9c9e-48d4c946c99e.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "face-shape/pipeline-03.png",
+      "sha256": "774491ac575811f396c0ff258d0884f29ca0085ca63d63eec33ae6eb8ff01494",
+      "width": 200,
+      "height": 241
+    },
+    {
+      "id": "features-face/model-01",
+      "level": "model",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face_cropped_test",
+        "fileName": "Bindi/3b70615f-dcb9-4808-a6d0-33d5cea7e26e.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/model-01.png",
+      "sha256": "0954937210d9ca09e0aaf60843084d23f8331941fcc1fdfb829f52a991cbfb61",
+      "width": 462,
+      "height": 462
+    },
+    {
+      "id": "features-face/model-02",
+      "level": "model",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face_cropped_test",
+        "fileName": "Clear/1c3fd51d-ed82-4f70-be2d-2eb6b40fed34.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/model-02.png",
+      "sha256": "8d4c6d729560a93e232d084ad0da71acd2c7e9fb15d79b14c1a53fa88f91b98e",
+      "width": 409,
+      "height": 409
+    },
+    {
+      "id": "features-face/model-03",
+      "level": "model",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face_cropped_test",
+        "fileName": "Earrings/5d9ad42b-ca33-4715-8594-f2e4f5c03b97.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/model-03.png",
+      "sha256": "27ec12b0fa400c3d949d774364204918c4a238039776464d70de2fd30091e586",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "features-face/model-04",
+      "level": "model",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face_cropped_test",
+        "fileName": "Glasses/439a077f-fbff-45df-9213-082cc4525184.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/model-04.png",
+      "sha256": "bc7b5efbb431a3711e9e8d53868814205632ea0026d6b6835a12bc903862cbf3",
+      "width": 124,
+      "height": 124
+    },
+    {
+      "id": "features-face/model-05",
+      "level": "model",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face_cropped_test",
+        "fileName": "Sunglasses/7a4fe4bb-6504-4eff-9e23-e96e5a7e3d5a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/model-05.png",
+      "sha256": "5ed714eb869f5fc472be7c6177c7f1ffb7cd13e532ac071716e84197549db20e",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "features-face/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face",
+        "fileName": "Bindi/3b70615f-dcb9-4808-a6d0-33d5cea7e26e.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/pipeline-01.png",
+      "sha256": "47ecfdcb27ad3e9e8093e5b073d9733363477982624b153619574a7bad807c04",
+      "width": 466,
+      "height": 466
+    },
+    {
+      "id": "features-face/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face",
+        "fileName": "Clear/1c3fd51d-ed82-4f70-be2d-2eb6b40fed34.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/pipeline-02.png",
+      "sha256": "1f0ee01e4c27b5418b1f9287f15d293864ca97c00edbbdf604724b194149d458",
+      "width": 412,
+      "height": 412
+    },
+    {
+      "id": "features-face/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "FeaturesFaceModel5"
+      ],
+      "origin": {
+        "folder": "features-face",
+        "fileName": "Earrings/5d9ad42b-ca33-4715-8594-f2e4f5c03b97.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "features-face/pipeline-03.png",
+      "sha256": "a561389585885f517c264b986d14f8668fde4cc1382ec422b2c474f8395b908b",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "gender/model-01",
+      "level": "model",
+      "models": [
+        "GenderModel2"
+      ],
+      "origin": {
+        "folder": "gender_cropped_2026_test",
+        "fileName": "Female/body_1cfe97e0-5833-4b5b-8702-bdd6a3985888.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/model-01.png",
+      "sha256": "e70494a54d8c591c6ce6f4b655b1be4cedb522eefc0e789a19bb8895574a0c0d",
+      "width": 299,
+      "height": 299
+    },
+    {
+      "id": "gender/model-02",
+      "level": "model",
+      "models": [
+        "GenderModel2"
+      ],
+      "origin": {
+        "folder": "gender_cropped_2026_test",
+        "fileName": "Male/shoulders_54a0dbf1-e693-4a07-ab0a-899354839626.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/model-02.png",
+      "sha256": "66c3b341f058886d51f42816cf6f00596ce692d2d9b00ec731e461a4dc0a44aa",
+      "width": 292,
+      "height": 292
+    },
+    {
+      "id": "gender/model-03",
+      "level": "model",
+      "models": [
+        "GenderModel2"
+      ],
+      "origin": {
+        "folder": "gender_cropped_2026_test",
+        "fileName": "Female/shoulders_c01d08dc-8ce2-4c92-87b4-712d34a3f859.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/model-03.png",
+      "sha256": "6dcc32a4b45894f37f4d48656fc70602938dcec96def1e6ea7e3b158381316ea",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "gender/model-04",
+      "level": "model",
+      "models": [
+        "GenderModel2"
+      ],
+      "origin": {
+        "folder": "gender_cropped_2026_test",
+        "fileName": "Male/shoulders_f3cecd0e-04bb-414b-9522-17de2609957a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/model-04.png",
+      "sha256": "4af78df2779ae98b62cf1e0ef32f84c56b72bb42f84f3c59eb3a6a7e084e0661",
+      "width": 296,
+      "height": 296
+    },
+    {
+      "id": "gender/model-05",
+      "level": "model",
+      "models": [
+        "GenderModel2"
+      ],
+      "origin": {
+        "folder": "gender_cropped_2026_test",
+        "fileName": "Female/shoulders_b0ef41ef-bc19-47ac-a3c9-fe422346494c.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/model-05.png",
+      "sha256": "f1245ab4a09c9978905b8b27d3d775939be998ef34711d85a7a9a37f04bad3d2",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-color/model-01",
+      "level": "model",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color_cropped_test",
+        "fileName": "Bald/3351aeb9-9a77-47a6-91e0-94e77cb97c61.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/model-01.png",
+      "sha256": "a4ff77d0c358c024163f1613921e309dd7bab70cdd1f87cd522cbd04dc863cbd",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-color/model-02",
+      "level": "model",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color_cropped_test",
+        "fileName": "Black/703e2912-619a-4ff6-8a7e-19989e7c7b15.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/model-02.png",
+      "sha256": "7a0d37029b35118cbf5e77da71d6e3da3f7b0fc2aa9ec6ce059974d703426002",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-color/model-03",
+      "level": "model",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color_cropped_test",
+        "fileName": "Blond/9f141b32-d582-44e2-9063-e10fce4bfb19.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/model-03.png",
+      "sha256": "8fff141fb9629be30bc1a6cbf01c0c2c0bd6d2ef1caa2c44231cde31e2db6096",
+      "width": 400,
+      "height": 400
+    },
+    {
+      "id": "hair-color/model-04",
+      "level": "model",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color_cropped_test",
+        "fileName": "Blue/b2a4bdc9-af51-4232-8367-5ce17b8dff6c.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/model-04.png",
+      "sha256": "189011253ae2ca321ac886ac546e8779aba2dfc565c0ab56ea7bfbeb02be2fca",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-color/model-05",
+      "level": "model",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color_cropped_test",
+        "fileName": "Brown/f121b00f-5a9f-4f15-86bf-44958abac30c.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/model-05.png",
+      "sha256": "7a230b08daeba10c5623d597e056092c00cb96a6c0c522734d48c5d1204444b8",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-color/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color",
+        "fileName": "Bald/3351aeb9-9a77-47a6-91e0-94e77cb97c61.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/pipeline-01.png",
+      "sha256": "6b71260165dd05626d765a62927a4084b5cfa2d16a1b4f3ea4bf2d9a3ad98848",
+      "width": 512,
+      "height": 268
+    },
+    {
+      "id": "hair-color/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color",
+        "fileName": "Black/703e2912-619a-4ff6-8a7e-19989e7c7b15.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/pipeline-02.png",
+      "sha256": "973e1f9d1c89256ceb5ad55bf51a6374cb30170e8607f471991a1fd535233180",
+      "width": 512,
+      "height": 505
+    },
+    {
+      "id": "hair-color/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "HairColorModel8"
+      ],
+      "origin": {
+        "folder": "features-hair color",
+        "fileName": "Blond/9f141b32-d582-44e2-9063-e10fce4bfb19.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-color/pipeline-03.png",
+      "sha256": "7b98800565ca7241b86ec8cb9f635bdea500af3232c37cb5cbc339136e51f4b1",
+      "width": 341,
+      "height": 512
+    },
+    {
+      "id": "hair-style/model-01",
+      "level": "model",
+      "models": [
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair_cropped_test",
+        "fileName": "Afro/shoulders_3e4c0de8-469e-4f78-a09c-6f4a80d84ca4.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/model-01.png",
+      "sha256": "e8bbe12f163813f2c4d80baa80809f9fdb5f716be9407ce38b365479ce83d675",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-style/model-02",
+      "level": "model",
+      "models": [
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair_cropped_test",
+        "fileName": "Bald/shoulders_1ea31f8d-dad0-409c-9305-a7be5c24699b.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/model-02.png",
+      "sha256": "7e08f46bf99f7e130dbe28e586ff88cbb304cdfe245efe24559838189554bb28",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-style/model-03",
+      "level": "model",
+      "models": [
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair_cropped_test",
+        "fileName": "Bob/shoulders_de21b2e1-8dd8-4ae3-b4c0-8f53fd21f272.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/model-03.png",
+      "sha256": "e9c3b63dce1af7136a5c2c84492bd25390bfcca35c083e7d25982a1aedb59009",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-style/model-04",
+      "level": "model",
+      "models": [
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair_cropped_test",
+        "fileName": "Braided Pig Tails/shoulders_557ac902-4807-4bea-af86-ac7a2271dfdf.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/model-04.png",
+      "sha256": "678d21d12dd3af4572f1642b8ceb4c0db60c84c9c862ce6924153cd8f4eb7cae",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hair-style/model-05",
+      "level": "model",
+      "models": [
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair_cropped_test",
+        "fileName": "Braids/shoulders_f6477425-2cb4-459f-a8fb-f57c2401bb31.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/model-05.png",
+      "sha256": "16939a51f13ef581e687099243f4d4f2f69e822e09415cc418999707f7ae7ee7",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headwear/model-01",
+      "level": "model",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear_cropped_test",
+        "fileName": "Baseball Cap/43d2210c-4407-42ff-b11f-7ccdcfddf170.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/model-01.png",
+      "sha256": "110d543ad60048c597afec6859133ca425546a75ff186e157cf061d03da1c526",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headwear/model-02",
+      "level": "model",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear_cropped_test",
+        "fileName": "Clear/2caab5f8-acf7-43d1-9393-53839ef440b6.png",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/model-02.png",
+      "sha256": "50b0067bbe98293c4cf6a34ea7bc1055baa6d9331b7923b0dc4f523b215d9666",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headwear/model-03",
+      "level": "model",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear_cropped_test",
+        "fileName": "Cowboy Hat/844cf9ec-c610-4ff6-9717-ced956410539.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/model-03.png",
+      "sha256": "4b162d829454a63c17edac37254494fe4391a58e827db513cfa22dab4a35d81d",
+      "width": 180,
+      "height": 180
+    },
+    {
+      "id": "headwear/model-04",
+      "level": "model",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear_cropped_test",
+        "fileName": "Hat/a24fed27-7609-42b4-b89a-d2625aec0237.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/model-04.png",
+      "sha256": "6aecac8a343030f508fabca9033c27681c204b17ba249470aff57dbe0810c253",
+      "width": 242,
+      "height": 242
+    },
+    {
+      "id": "headwear/model-05",
+      "level": "model",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear_cropped_test",
+        "fileName": "Headscarf/f10897e3-3fbe-4c4a-be4c-ac35397d227e.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/model-05.png",
+      "sha256": "80936c7b702c97d10e5be73631a14841bd4281180e6c05a478db57635d48e72f",
+      "width": 215,
+      "height": 215
+    },
+    {
+      "id": "headwear/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear",
+        "fileName": "Baseball Cap/43d2210c-4407-42ff-b11f-7ccdcfddf170.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/pipeline-01.png",
+      "sha256": "3f935733f6b1b4ec35a312737fea43a062580fdf19bcbd1b91c257339d8a6009",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headwear/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear",
+        "fileName": "Clear/2caab5f8-acf7-43d1-9393-53839ef440b6.png",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/pipeline-02.png",
+      "sha256": "50b0067bbe98293c4cf6a34ea7bc1055baa6d9331b7923b0dc4f523b215d9666",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "headwear/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "HeadwearModel3"
+      ],
+      "origin": {
+        "folder": "features-headwear",
+        "fileName": "Cowboy Hat/844cf9ec-c610-4ff6-9717-ced956410539.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "headwear/pipeline-03.png",
+      "sha256": "ee26f26cd61e08266937bd09a7ed2b877162fc2b8ff5549db7fd647b9d6df934",
+      "width": 180,
+      "height": 180
+    },
+    {
+      "id": "jaw/model-01",
+      "level": "model",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw_cropped_test",
+        "fileName": "Acne/3e5d9d40-4c68-47da-841f-34896648ccba.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/model-01.png",
+      "sha256": "1074a92d6ef38fe7582a790d14c8f31971311a24f067bd3bfef172238493ded6",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "jaw/model-02",
+      "level": "model",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw_cropped_test",
+        "fileName": "Beard/97c48ad0-8460-4f6e-ae45-e428edbdb55a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/model-02.png",
+      "sha256": "95b689f0294b45ddf207dfb55657b5b14176e5ef541534fe05b16af3530387dd",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "jaw/model-03",
+      "level": "model",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw_cropped_test",
+        "fileName": "Clear/b929cbbf-9bff-4e82-aa1a-3e459e0ac163.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/model-03.png",
+      "sha256": "fbf7789efc17b1393df530d69738846f48c7dec9f22ae7515ca7ce71269990c1",
+      "width": 222,
+      "height": 222
+    },
+    {
+      "id": "jaw/model-04",
+      "level": "model",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw_cropped_test",
+        "fileName": "Dark Lips/8e21413b-4478-4bb3-a1b1-63ff9b10d7d6.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/model-04.png",
+      "sha256": "c9a6eb3715b98e7c403204932098dd3dc51b9e0ad1ca8379bca928eedff4ed98",
+      "width": 335,
+      "height": 335
+    },
+    {
+      "id": "jaw/model-05",
+      "level": "model",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw_cropped_test",
+        "fileName": "Dimples/ef3be994-149f-4649-a38d-5f97acdf4836.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/model-05.png",
+      "sha256": "49534a5df7e5e6d426900ee190ac3a03e27fc6ae0f8c420f49882b0f1df1cdfe",
+      "width": 310,
+      "height": 310
+    },
+    {
+      "id": "jaw/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw",
+        "fileName": "Acne/3e5d9d40-4c68-47da-841f-34896648ccba.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/pipeline-01.png",
+      "sha256": "8e13c31232921b41fb7eac43bd2af63fff37f15960c14fae4b24dd5e9fe06138",
+      "width": 342,
+      "height": 512
+    },
+    {
+      "id": "jaw/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw",
+        "fileName": "Beard/97c48ad0-8460-4f6e-ae45-e428edbdb55a.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/pipeline-02.png",
+      "sha256": "7e9d64df7e30be5ca4d9853b5681642abcd0764f1aa7a5ef4fe9ba319d350f29",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "id": "jaw/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "JawModel5"
+      ],
+      "origin": {
+        "folder": "features-jaw",
+        "fileName": "Clear/b929cbbf-9bff-4e82-aa1a-3e459e0ac163.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "jaw/pipeline-03.png",
+      "sha256": "95e902f24228d46437e0903f3821c69eb3c1aac530cde3053f177f2bc71ec75d",
+      "width": 341,
+      "height": 512
+    }
+  ]
+}

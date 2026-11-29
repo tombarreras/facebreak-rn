@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "model": "EmotionsModel1600",
+  "level": "pipeline",
+  "modelSha256": "5832e54c90af2d17ab962a877303264e3322df82930f76cc502abcb0408437ce",
+  "recordedAt": "2026-11-26T16:47:23Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "outputs": [
+    {
+      "fixtureId": "emotions/pipeline-01",
+      "inputSha256": "44541f88639c8edfad1d0d6a8670074ed499ac7bed0c31711090ffb07c013f9f",
+      "faceFound": true,
+      "topLabels": [
+        "Angry"
+      ],
+      "scores": {
+        "Angry": 0.765625,
+        "Disgusted": 0.019531,
+        "Happy": 0.019531,
+        "Sad": 0.011719,
+        "Scared": 0.066406,
+        "Serious": 0.015625,
+        "Silly": 0.027344,
+        "Stern": 0.011719,
+        "Surprised": 0.0625,
+        "Suspicious": 0.003906
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-02",
+      "inputSha256": "9d25569472f048ad359d5939c92da7a15794239e40ccbcd39a280347282f0185",
+      "faceFound": true,
+      "topLabels": [
+        "Angry"
+      ],
+      "scores": {
+        "Angry": 0.363281,
+        "Disgusted": 0.074219,
+        "Happy": 0.027344,
+        "Sad": 0.0625,
+        "Scared": 0.1875,
+        "Serious": 0.0625,
+        "Silly": 0.011719,
+        "Stern": 0.089844,
+        "Surprised": 0.054688,
+        "Suspicious": 0.066406
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-03",
+      "inputSha256": "fb96bb1723d88160823e33e3b17315d7c26e293048c3dbf89a1988cfc763b271",
+      "faceFound": true,
+      "topLabels": [
+        "Happy"
+      ],
+      "scores": {
+        "Angry": 0.019531,
+        "Disgusted": 0.027344,
+        "Happy": 0.640625,
+        "Sad": 0.011719,
+        "Scared": 0.007813,
+        "Serious": 0.089844,
+        "Silly": 0.023438,
+        "Stern": 0.101563,
+        "Surprised": 0.046875,
+        "Suspicious": 0.03125
+      }
+    }
+  ]
+}

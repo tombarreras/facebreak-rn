@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "model": "EyeColorModel3",
+  "level": "model",
+  "modelSha256": "5ba452eaeb7b3b91282724ea80372b3e55d6d3c818195cb60024c3f29763ffdf",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "eye-color/model-01",
+      "inputSha256": "10a4af24633136350249ff86cca3b6a18b9ccf330d7aca7a69dda0b52bb698d1",
+      "faceFound": true,
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.800781,
+        "Brown Eyes": 0.019531,
+        "Closed Eyes": 0.027344,
+        "Green Eyes": 0.136719,
+        "Grey Eyes": 0.015625
+      }
+    },
+    {
+      "fixtureId": "eye-color/model-02",
+      "inputSha256": "277fa1c40e22a4237e276d64bd1e11b19cede96fe6f0fc877fdace68d3372a61",
+      "faceFound": true,
+      "topLabels": [
+        "Brown Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.015625,
+        "Brown Eyes": 0.753906,
+        "Closed Eyes": 0.015625,
+        "Green Eyes": 0.203125,
+        "Grey Eyes": 0.007813
+      }
+    },
+    {
+      "fixtureId": "eye-color/model-03",
+      "inputSha256": "0be49b76d672e9853c4492b61d58bf984c5512713647aa9615bed32587c1a7ba",
+      "faceFound": true,
+      "topLabels": [
+        "Closed Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.019531,
+        "Brown Eyes": 0.015625,
+        "Closed Eyes": 0.941406,
+        "Green Eyes": 0.015625,
+        "Grey Eyes": 0.011719
+      }
+    },
+    {
+      "fixtureId": "eye-color/model-04",
+      "inputSha256": "490924362d4dec61de9556f498af96f5ddb93d0005a48a2dda97ac618c65fedf",
+      "faceFound": true,
+      "topLabels": [
+        "Green Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.078125,
+        "Brown Eyes": 0.027344,
+        "Closed Eyes": 0.023438,
+        "Green Eyes": 0.828125,
+        "Grey Eyes": 0.042969
+      }
+    },
+    {
+      "fixtureId": "eye-color/model-05",
+      "inputSha256": "c3392a9b7216a2d2fff6a9ba8db270d8ddff124b9472f793dbaddcf45ad0d05d",
+      "faceFound": true,
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.574219,
+        "Brown Eyes": 0.035156,
+        "Closed Eyes": 0.023438,
+        "Green Eyes": 0.109375,
+        "Grey Eyes": 0.253906
+      }
+    }
+  ]
+}

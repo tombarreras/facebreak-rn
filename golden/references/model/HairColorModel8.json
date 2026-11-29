@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "model": "HairColorModel8",
+  "level": "model",
+  "modelSha256": "050a31e4f41f5df2e03afefef2a3087abfdd43e68c2d8fd61a6476a3010e8f2a",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "hair-color/model-01",
+      "inputSha256": "a8e6fb0e47e40ec2812ccbee9604786e3f5e477071b8fea70e4410bde109d6e5",
+      "faceFound": true,
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Bald": 0.902344,
+        "Black": 0.007813,
+        "Blond": 0.011719,
+        "Blue": 0.007813,
+        "Brown": 0.007813,
+        "Green": 0.007813,
+        "Grey": 0.003906,
+        "Neon Red": 0.007813,
+        "Orange": 0.007813,
+        "Pink": 0.007813,
+        "Purple": 0.007813,
+        "Red": 0.003906,
+        "White": 0.007813,
+        "Yellow": 0.007813
+      }
+    },
+    {
+      "fixtureId": "hair-color/model-02",
+      "inputSha256": "861d033a967ec529c5d884867432743506e54ccbbe42138e0e0f170919d65f09",
+      "faceFound": true,
+      "topLabels": [
+        "Black"
+      ],
+      "scores": {
+        "Bald": 0.003906,
+        "Black": 0.933594,
+        "Blond": 0.003906,
+        "Blue": 0.003906,
+        "Brown": 0.015625,
+        "Green": 0.003906,
+        "Grey": 0.003906,
+        "Neon Red": 0.003906,
+        "Orange": 0.003906,
+        "Pink": 0.003906,
+        "Purple": 0.003906,
+        "Red": 0.003906,
+        "White": 0,
+        "Yellow": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-color/model-03",
+      "inputSha256": "8d3c73ec20f372a06dc3bddc81794c6a7b94d1bbb0bead9f7ae8e41eb2052636",
+      "faceFound": true,
+      "topLabels": [
+        "Brown"
+      ],
+      "scores": {
+        "Bald": 0.007813,
+        "Black": 0.015625,
+        "Blond": 0.363281,
+        "Blue": 0.015625,
+        "Brown": 0.484375,
+        "Green": 0.007813,
+        "Grey": 0.015625,
+        "Neon Red": 0.007813,
+        "Orange": 0.011719,
+        "Pink": 0.011719,
+        "Purple": 0.007813,
+        "Red": 0.042969,
+        "White": 0.007813,
+        "Yellow": 0.007813
+      }
+    },
+    {
+      "fixtureId": "hair-color/model-04",
+      "inputSha256": "794f64904316df2590f0084d08ba06455ab1029c5eee0c098259be07ad60c222",
+      "faceFound": true,
+      "topLabels": [
+        "Blue"
+      ],
+      "scores": {
+        "Bald": 0.003906,
+        "Black": 0,
+        "Blond": 0.003906,
+        "Blue": 0.964844,
+        "Brown": 0,
+        "Green": 0,
+        "Grey": 0.007813,
+        "Neon Red": 0,
+        "Orange": 0.003906,
+        "Pink": 0,
+        "Purple": 0.003906,
+        "Red": 0.003906,
+        "White": 0,
+        "Yellow": 0
+      }
+    },
+    {
+      "fixtureId": "hair-color/model-05",
+      "inputSha256": "562614b5fa40b78f8480cf53986c78ff068db996b50b286ac9eb0b29896eb611",
+      "faceFound": true,
+      "topLabels": [
+        "Brown"
+      ],
+      "scores": {
+        "Bald": 0.011719,
+        "Black": 0.015625,
+        "Blond": 0.105469,
+        "Blue": 0.007813,
+        "Brown": 0.6875,
+        "Green": 0.011719,
+        "Grey": 0.015625,
+        "Neon Red": 0.015625,
+        "Orange": 0.007813,
+        "Pink": 0.023438,
+        "Purple": 0.007813,
+        "Red": 0.082031,
+        "White": 0.007813,
+        "Yellow": 0.007813
+      }
+    }
+  ]
+}

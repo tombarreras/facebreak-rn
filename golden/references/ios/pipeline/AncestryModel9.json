@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "model": "AncestryModel9",
+  "level": "pipeline",
+  "modelSha256": "939bd22d5f7c3c63c96ddfa66706f8844bd24c9282476ba35f098a1a917ecf09",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "ancestry/pipeline-01",
+      "inputSha256": "faf3abc6cd08b1f1c82228d57aae5811a199980b5c42c56dc5ab326da13f1636",
+      "faceFound": true,
+      "topLabels": [
+        "Southern Europe (Spain, Italy, Greece and the Balkans)"
+      ],
+      "scores": {
+        "Central and South America": 0.054688,
+        "China": 0.015625,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.007813,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.066406,
+        "England": 0.007813,
+        "Ireland, Scotland and Wales": 0.003906,
+        "Japan and Korea": 0.058594,
+        "North Africa and the Middle East": 0.207031,
+        "North America": 0.015625,
+        "North India": 0.078125,
+        "Polynesia": 0.007813,
+        "Scandinavia": 0.050781,
+        "South India": 0.054688,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.0625,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.285156,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.007813,
+        "Western Europe (France and Germany)": 0.019531
+      }
+    },
+    {
+      "fixtureId": "ancestry/pipeline-02",
+      "inputSha256": "cd34050bbf70c5e59fe5433aa11cb746786327a80c4335efc745bbb02a5a9a09",
+      "faceFound": true,
+      "topLabels": [
+        "England"
+      ],
+      "scores": {
+        "Central and South America": 0.011719,
+        "China": 0.007813,
+        "East Africa (Somalia, Kenya, Ethiopia, Eritrea)": 0.011719,
+        "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)": 0.0625,
+        "England": 0.589844,
+        "Ireland, Scotland and Wales": 0.0625,
+        "Japan and Korea": 0.011719,
+        "North Africa and the Middle East": 0.015625,
+        "North America": 0.011719,
+        "North India": 0.011719,
+        "Polynesia": 0.007813,
+        "Scandinavia": 0.085938,
+        "South India": 0.011719,
+        "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)": 0.011719,
+        "Southern Europe (Spain, Italy, Greece and the Balkans)": 0.042969,
+        "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)": 0.011719,
+        "Western Europe (France and Germany)": 0.035156
+      }
+    }
+  ]
+}
