@@ -753,6 +753,14 @@ recorded from this app's own iOS results (`npm run golden:record-ios`, from a CI
 reason in the commit, whenever a change to the detector, the crop code or the simulator image
 intentionally moves those outputs (Principle IV).
 
+**A-51** (CI artifacts and repository visibility; 2026-11-29): the test APK bundles all 14
+private models and the fixture images (Bing images with unverified licences), and workflow
+artifacts can be downloaded by anyone who can see the repository. So that the repository can be
+made public, `android-build` uploads only an AES-256 encrypted APK (`openssl enc -aes-256-cbc
+-pbkdf2 -iter 200000`, passphrase `FACEBREAK_ASSETS_TOKEN`), and `android` decrypts it. A
+repository test forbids uploading any plaintext APK, app bundle or `artifacts/build/`. The
+other artifacts hold logs, scores, hashes and recordings of the synthetic fixtures only.
+
 Not fixable in code (still BLOCKED, maintainer action): the golden references are not recorded
 (T096/T126; needs a 4 KB page-size emulator image or a device), and the e2e, golden-device and CI
 validations (T065, T100, T108, T120, T122-T125) have not been run (needs NDK/CMake, Maestro, the
