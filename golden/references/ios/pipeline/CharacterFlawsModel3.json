@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "model": "CharacterFlawsModel3",
+  "level": "pipeline",
+  "modelSha256": "6b5b2feafd35ed16599784481f5836b13d2392e398c3751bf26b61fea03a45d8",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "character-flaws/pipeline-01",
+      "inputSha256": "5d95f0de82efc7dded6a3a7c2e651ab72ae0247d96e5c37424e1acd0b47e5338",
+      "faceFound": true,
+      "topLabels": [
+        "Flirty"
+      ],
+      "scores": {
+        "Bossy": 0.015625,
+        "Confused": 0.003906,
+        "Cranky": 0.15625,
+        "Flirty": 0.175781,
+        "Grumpy": 0.011719,
+        "Impulsive": 0.058594,
+        "Irritating": 0,
+        "Lazy": 0.078125,
+        "Melodramatic": 0.0625,
+        "Pompous": 0.007813,
+        "Proud": 0.078125,
+        "Rebellious": 0.03125,
+        "Spoiled": 0.058594,
+        "Timid": 0.007813,
+        "Uninhibited": 0.113281,
+        "Vain": 0.097656,
+        "Wild": 0.039063
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "model": "FaceShapeModel1000d",
+  "level": "pipeline",
+  "modelSha256": "0a9356456c0c67e8babd09420d0c20b747e01c4881ce52142d6eff8efe46b802",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "face-shape/pipeline-01",
+      "inputSha256": "fa7c3bbab9a4ae163dced81eeb871c5d1d3189e55c08d70a28a07897c89c9fcd",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond"
+      ],
+      "scores": {
+        "Diamond": 0.355469,
+        "Heart": 0.164063,
+        "Oblong": 0.089844,
+        "Oval": 0.15625,
+        "Pear": 0.042969,
+        "Round": 0.054688,
+        "Square": 0.136719
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-02",
+      "inputSha256": "2e81c225c4c9b69e4cad0485e0ea68b0a2a8f4132e9b3d4f213312c4bdd3196e",
+      "faceFound": true,
+      "topLabels": [
+        "Round"
+      ],
+      "scores": {
+        "Diamond": 0.082031,
+        "Heart": 0.164063,
+        "Oblong": 0.101563,
+        "Oval": 0.152344,
+        "Pear": 0.132813,
+        "Round": 0.253906,
+        "Square": 0.109375
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-03",
+      "inputSha256": "29c1c34b70c8b0ec1024dc8046ee0935272416be315f1733690dc84abdba9b7b",
+      "faceFound": true,
+      "topLabels": [
+        "Diamond",
+        "Oval"
+      ],
+      "scores": {
+        "Diamond": 0.210938,
+        "Heart": 0.167969,
+        "Oblong": 0.160156,
+        "Oval": 0.210938,
+        "Pear": 0.0625,
+        "Round": 0.121094,
+        "Square": 0.070313
+      }
+    }
+  ]
+}

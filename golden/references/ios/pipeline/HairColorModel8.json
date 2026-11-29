@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "model": "HairColorModel8",
+  "level": "pipeline",
+  "modelSha256": "050a31e4f41f5df2e03afefef2a3087abfdd43e68c2d8fd61a6476a3010e8f2a",
+  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "hair-color/pipeline-01",
+      "inputSha256": "6b552371ce97dcac44e85993023bc9539e84c6bcac8fc7cff4b622759059cc27",
+      "faceFound": true,
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Bald": 0.898438,
+        "Black": 0.007813,
+        "Blond": 0.011719,
+        "Blue": 0.007813,
+        "Brown": 0.007813,
+        "Green": 0.007813,
+        "Grey": 0.003906,
+        "Neon Red": 0.007813,
+        "Orange": 0.007813,
+        "Pink": 0.007813,
+        "Purple": 0.011719,
+        "Red": 0.003906,
+        "White": 0.007813,
+        "Yellow": 0.007813
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-02",
+      "inputSha256": "e018bf3992ff67b87f2597ee4fda79f04f2dd4fb973c4be6636dcf387629b5f7",
+      "faceFound": true,
+      "topLabels": [
+        "Black"
+      ],
+      "scores": {
+        "Bald": 0.003906,
+        "Black": 0.949219,
+        "Blond": 0.003906,
+        "Blue": 0.003906,
+        "Brown": 0.011719,
+        "Green": 0.003906,
+        "Grey": 0.003906,
+        "Neon Red": 0.003906,
+        "Orange": 0,
+        "Pink": 0.003906,
+        "Purple": 0.003906,
+        "Red": 0.003906,
+        "White": 0,
+        "Yellow": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-03",
+      "inputSha256": "b16a51f5731ade9abe0206a5ee34218ec114817c808f33d5b9b7559b8af50c46",
+      "faceFound": true,
+      "topLabels": [
+        "Blond"
+      ],
+      "scores": {
+        "Bald": 0.007813,
+        "Black": 0.007813,
+        "Blond": 0.710938,
+        "Blue": 0.015625,
+        "Brown": 0.097656,
+        "Green": 0.007813,
+        "Grey": 0.007813,
+        "Neon Red": 0.003906,
+        "Orange": 0.007813,
+        "Pink": 0.019531,
+        "Purple": 0.003906,
+        "Red": 0.085938,
+        "White": 0.011719,
+        "Yellow": 0.015625
+      }
+    }
+  ]
+}
