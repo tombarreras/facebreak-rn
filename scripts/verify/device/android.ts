@@ -136,6 +136,13 @@ export class AndroidDevice {
     throw new DeviceStepError('emulator boot', `AVD ${avd} did not finish booting within 5m`);
   }
 
+  /** The device's primary ABI (ro.product.cpu.abi), e.g. arm64-v8a or x86_64, or undefined if unreadable. */
+  async primaryAbi(): Promise<string | undefined> {
+    const result = await this.adbRun(['shell', 'getprop', 'ro.product.cpu.abi'], { timeoutMs: 30_000 });
+    const abi = result.output.trim().split(/\s+/).at(-1);
+    return result.exitCode === 0 && abi ? abi : undefined;
+  }
+
   async install(apk: string): Promise<void> {
     if (!existsSync(apk)) throw new DeviceStepError('install', `APK not found: ${apk}`);
     const result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });

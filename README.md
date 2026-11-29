@@ -80,6 +80,13 @@ git diff golden/                                             # review every chan
 project, runs it there, writes `golden/references/<level>/<Model>.json` and the `sha256` fields of
 `golden/models.lock.json`, removes the copied file and prints `git diff --stat golden/`.
 
+Record the default set on an arm64 phone. CI runs on an x86_64 emulator, whose ML Kit face crops
+differ, so it also has an x86_64 set of pipeline references (`golden/references/x86_64/`; research
+A-49). To record it, temporarily add `x86_64` to the native app's `ndk.abiFilters` (do not commit
+that), start an x86_64 emulator, and run
+`npm run golden:record -- --native <path to facebreak> --device <emulator serial> --set x86_64`.
+It writes only the x86_64 pipeline files and leaves the lock alone.
+
 Commit changed references on their own, with a message that says **why** the outputs changed (for
 example a new model version or a runtime upgrade), as required by constitution Principle IV. A
 reference whose model checksum no longer matches the lock fails `golden-preflight` with

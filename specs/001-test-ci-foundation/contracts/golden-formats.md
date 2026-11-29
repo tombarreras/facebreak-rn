@@ -56,7 +56,10 @@ line by line (FR-011). Numbers are rounded to 6 decimals. Entity rules are in
 
 ## `golden/references/<level>/<Model>.json` (committed)
 
-`<level>` is `model` or `pipeline`.
+`<level>` is `model` or `pipeline`. An architecture whose outputs differ has its own set in
+`golden/references/<abi>/<level>/<Model>.json` (today only `x86_64`, pipeline level). A file
+there overrides the default file for the same model and level; the golden check picks the set
+by the device's ABI, and preflight checks every set (research A-49).
 
 ```json
 {

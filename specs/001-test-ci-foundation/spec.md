@@ -220,6 +220,10 @@ downloaded.
   - **Model level**, on pre-cropped face images, held to FR-009. This is strict.
   - **Pipeline level**, on full photos including face detection, requiring only that the top
     label matches. This is looser, because the face detector differs from the native app's.
+  - Outputs differ between CPU architectures by more than FR-009 allows, so references are kept
+    per architecture: the default set is recorded on an arm64 phone, and CI's x86_64 emulator
+    is compared with an x86_64 set where its outputs differ (research A-49). Golden accuracy
+    matters less than repeatability for this app, so the x86_64 emulator is CI's golden device.
 - **FR-011**: The project MUST include a documented, repeatable way to regenerate the reference
   outputs from the native Android app. The output MUST be text that can be compared line by
   line.

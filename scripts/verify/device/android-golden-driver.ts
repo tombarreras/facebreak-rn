@@ -22,6 +22,7 @@ export function androidGoldenDriver(ctx: CheckContext): GoldenDriver {
       await get().ensureDevice(ctx.env.FACEBREAK_AVD);
       await get().install(testApkPath(ctx.artifactsDir));
     },
+    abi: () => get().primaryAbi(),
     clearResults: () => get().removeAppFile(TEST_PACKAGE, ANDROID_RESULTS_PATH),
     launchGolden: (args) => get().launch(TEST_PACKAGE, args),
     readResults: () => get().readAppFile(TEST_PACKAGE, ANDROID_RESULTS_PATH),

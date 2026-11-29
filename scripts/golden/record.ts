@@ -83,16 +83,22 @@ export function updateLockHashes(lock: ModelsLock, hashes: Readonly<Record<strin
   return { ...lock, models: lock.models.map((m) => ({ ...m, sha256: hashes[m.name] ?? m.sha256 })) };
 }
 
-/** Writes the references and the lock into the repository. */
-export function writeRecording(repoRoot: string, raw: RawRecorderOutput): ReferenceFile[] {
+/**
+ * Writes the references and the lock into the repository. With `set: 'x86_64'` (a recording from
+ * an x86_64 emulator, research A-49) only the pipeline references are written, to
+ * golden/references/x86_64/, and the lock is left as it is: x86_64 matches the default set at
+ * model level, and the models are the same.
+ */
+export function writeRecording(repoRoot: string, raw: RawRecorderOutput, set?: 'x86_64'): ReferenceFile[] {
   const lockPath = join(repoRoot, 'golden', 'models.lock.json');
   const lock = parseModelsLock(JSON.parse(readFileSync(lockPath, 'utf8')));
-  const references = convertRecorderOutput(raw, lock);
+  const references = convertRecorderOutput(raw, lock).filter((r) => set === undefined || r.level === 'pipeline');
   for (const reference of references) {
-    const path = join(repoRoot, 'golden', 'references', reference.level, `${reference.model}.json`);
+    const path = join(repoRoot, 'golden', 'references', ...(set ? [set] : []), reference.level, `${reference.model}.json`);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, toCanonicalJson('reference', reference));
   }
+  if (set) return references;
   const hashes = Object.fromEntries(Object.entries(raw.models).filter(([name]) => isModelName(name))) as Record<ModelName, string>;
   writeFileSync(lockPath, toCanonicalJson('lock', updateLockHashes(lock, hashes)));
   return references;
@@ -124,6 +130,8 @@ export interface RecordOptions {
   readonly repoRoot: string;
   readonly nativeRoot: string;
   readonly device?: string;
+  /** Record the x86_64 reference set instead of the default one (research A-49). */
+  readonly set?: 'x86_64';
   readonly run?: Run;
   readonly adb?: string;
   readonly env?: NodeJS.ProcessEnv;
@@ -179,7 +187,7 @@ export async function recordGolden(options: RecordOptions): Promise<ReferenceFil
     );
     const pulled = await check('pull recorder output', run(adb, [...serial, 'exec-out', 'run-as', NATIVE_PACKAGE, 'cat', OUTPUT_FILE]));
     const raw = JSON.parse(pulled.output) as RawRecorderOutput;
-    const references = writeRecording(options.repoRoot, raw);
+    const references = writeRecording(options.repoRoot, raw, options.set);
     log(`golden:record: wrote ${references.length} reference files`);
     return references;
   } finally {
@@ -190,12 +198,13 @@ export async function recordGolden(options: RecordOptions): Promise<ReferenceFil
 
 if (import.meta.main) {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-  const { values } = parseArgs({ options: { native: { type: 'string' }, device: { type: 'string' } }, strict: true });
-  if (!values.native) {
-    console.error('Usage: npm run golden:record -- --native <path to a facebreak checkout> [--device <adb serial>]');
+  const { values } = parseArgs({ options: { native: { type: 'string' }, device: { type: 'string' }, set: { type: 'string' } }, strict: true });
+  if (!values.native || (values.set !== undefined && values.set !== 'x86_64')) {
+    console.error('Usage: npm run golden:record -- --native <path to a facebreak checkout> [--device <adb serial>] [--set x86_64]');
     process.exitCode = 2;
   } else {
-    recordGolden({ repoRoot, nativeRoot: resolve(values.native), ...(values.device ? { device: values.device } : {}) })
+    const set = values.set === 'x86_64' ? { set: 'x86_64' as const } : {};
+    recordGolden({ repoRoot, nativeRoot: resolve(values.native), ...(values.device ? { device: values.device } : {}), ...set })
       .then(async () => {
         const diff = await defaultRun('git', ['diff', '--stat', 'golden/'], { cwd: repoRoot });
         if (diff.output.trim() === '') console.log('golden:record: no changes in golden/');

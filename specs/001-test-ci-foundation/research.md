@@ -728,6 +728,21 @@ runs without `--platform ios`, the not-run behaviour is unchanged.
 **A-48** (e2e screenshots, FR-016): every Maestro flow ends with a `takeScreenshot` step, because
 `--test-output-dir` saves screenshots automatically only on failure.
 
+**A-49** (golden device in CI, FR-010; decided 2026-11-29): CI compares the x86_64 emulator with
+x86_64 references instead of failing it against the arm64 ones. Measured on CI run 46271864569
+(API 35 x86_64 emulator) against native recordings:
+- Model level: the RN app on x86_64 matches the arm64 (Galaxy A54, native 1.54) references
+  within 0.02 on every fixture. Native 1.55 on x86_64 differs by up to 0.11, so the old gap came
+  from the native app's x86 TFLite kernels, not from the inputs.
+- Pipeline level: ML Kit's face crops on x86_64 differ from arm64 (19 input hashes) but match a
+  native recording on an x86_64 emulator exactly (0 differences, API 37 vs CI's API 35).
+
+So `golden/references/x86_64/` holds only pipeline references, recorded from native 1.55 on an
+x86_64 emulator, and every other file falls back to the default set. The golden check reads the
+device's `ro.product.cpu.abi` to pick the set; preflight checks every committed set. The
+eye-color pipeline fixtures (485x153 eye strips, with no detectable face on any device) are
+removed from the manifest; full-face replacements need maintainer approval (follow-up).
+
 Not fixable in code (still BLOCKED, maintainer action): the golden references are not recorded
 (T096/T126; needs a 4 KB page-size emulator image or a device), and the e2e, golden-device and CI
 validations (T065, T100, T108, T120, T122-T125) have not been run (needs NDK/CMake, Maestro, the

@@ -95,7 +95,8 @@ What the native Android app produced for one fixture and one model.
 | `scores` | `{ [label]: number }` | Every label, rounded to 6 decimals, keys in label order |
 | `topLabels` | string[] | All labels sharing the highest score (usually one) |
 
-Stored one file per model and level: `golden/references/<level>/<Model>.json`, with recording
+Stored one file per model and level: `golden/references/<level>/<Model>.json` (or, for an
+architecture with its own references, `golden/references/<abi>/<level>/<Model>.json`), with recording
 metadata (`recordedAt`, `recorder`, `runtimeVersion`, `device`) at the file level.
 
 ## GoldenResult

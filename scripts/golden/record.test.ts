@@ -52,6 +52,16 @@ describe('golden:record conversion', () => {
     expect(pipeline.outputs[0]?.topLabels).toHaveLength(1);
   });
 
+  it('writes only pipeline references to golden/references/x86_64/ for the x86_64 set, leaving the lock alone', () => {
+    const lockBefore = readFileSync(join(root, 'golden', 'models.lock.json'), 'utf8');
+    const written = writeRecording(root, raw, 'x86_64');
+    expect(written.map((r) => r.level)).toEqual(['pipeline']);
+    expect(existsSync(join(root, 'golden', 'references', 'x86_64', 'pipeline', 'JawModel5.json'))).toBe(true);
+    expect(existsSync(join(root, 'golden', 'references', 'x86_64', 'model'))).toBe(false);
+    expect(existsSync(join(root, 'golden', 'references', 'pipeline'))).toBe(false);
+    expect(readFileSync(join(root, 'golden', 'models.lock.json'), 'utf8')).toBe(lockBefore);
+  });
+
   it('updates only the sha256 fields of golden/models.lock.json', () => {
     writeRecording(root, raw);
     const after = JSON.parse(readFileSync(join(root, 'golden', 'models.lock.json'), 'utf8')) as ModelsLock;

@@ -23,11 +23,14 @@ export async function goldenPreflight(ctx: CheckContext, deps: GoldenPreflightDe
   } catch (error) {
     return { status: 'fail', reason: `golden files invalid or missing: ${error instanceof Error ? error.message.split('\n')[0] : String(error)}` };
   }
-  const findings = preflight({
-    ...inputs,
-    modelHashes: hashModels(ctx.repoRoot, inputs.lock),
-    fixtureHashes: hashFixtures(ctx.repoRoot, inputs.manifest),
-  });
+  const modelHashes = hashModels(ctx.repoRoot, inputs.lock);
+  const fixtureHashes = hashFixtures(ctx.repoRoot, inputs.manifest);
+  // Every committed reference set must be complete and current, not only the one this host uses.
+  const findings = Object.entries(inputs.referenceSets).flatMap(([set, references]) =>
+    preflight({ ...inputs, references, modelHashes, fixtureHashes }).map((f) =>
+      set === 'default' ? f : { ...f, message: `[${set} references] ${f.message}` },
+    ),
+  );
   for (const finding of findings) ctx.log(`[golden-preflight] ${finding.reason}: ${finding.message}\n`);
   const first = findings[0];
   if (first) {

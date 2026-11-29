@@ -13,7 +13,7 @@ import { goldenPreflight } from './golden-preflight.ts';
 
 const SCORES = { A: 0.25, B: 0.75 };
 
-function writeReferences(root: string, lock: ModelsLock, mutate: (r: ReferenceFile) => ReferenceFile = (r) => r) {
+function writeReferences(root: string, lock: ModelsLock, mutate: (r: ReferenceFile) => ReferenceFile = (r) => r, set?: string) {
   for (const model of lock.models) {
     const reference: ReferenceFile = {
       version: 1,
@@ -32,7 +32,7 @@ function writeReferences(root: string, lock: ModelsLock, mutate: (r: ReferenceFi
         scores: SCORES,
       })),
     };
-    const dir = join(root, 'golden', 'references', 'model');
+    const dir = join(root, 'golden', 'references', ...(set ? [set] : []), 'model');
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, `${model.name}.json`), toCanonicalJson('reference', mutate(reference)));
   }
@@ -166,6 +166,57 @@ describe('golden-android check', () => {
     expect(JSON.parse(readFileSync(join(out, 'results.json'), 'utf8'))).toMatchObject({ platform: 'android' });
     expect(JSON.parse(readFileSync(join(out, 'report.json'), 'utf8'))).toMatchObject({ passed: true, levels: { model: { total: 70, passed: 70 } } });
     expect(readFileSync(join(out, 'report.md'), 'utf8')).toContain('Result: PASS');
+  });
+
+  describe('reference sets', () => {
+    const X86_SCORES = { A: 0.4, B: 0.6 };
+    const x86 = (r: ReferenceFile): ReferenceFile => ({ ...r, outputs: r.outputs.map((o) => ({ ...o, scores: X86_SCORES })) });
+    const withAbi = (abi: string | undefined, text: string): GoldenDriver => ({ ...driver([text]), abi: () => Promise.resolve(abi) });
+
+    it('compares an x86_64 device with the x86_64 references when they are committed', async () => {
+      writeReferences(root, lock, x86, 'x86_64');
+      const ctx = fakeContext({ id: 'golden-android', repoRoot: root });
+      const outcome = await check(withAbi('x86_64', JSON.stringify(results(lock, {}, X86_SCORES))))(ctx);
+      expect(outcome.status).toBe('pass');
+      const failing = await check(withAbi('x86_64', JSON.stringify(results(lock))))(ctx);
+      expect(failing.status).toBe('fail');
+    });
+
+    it('uses a default file wherever the x86_64 set has no file for that model and level', async () => {
+      writeReferences(root, { ...lock, models: lock.models.slice(0, 1) }, x86, 'x86_64');
+      const first = lock.models[0]?.name;
+      const mixed = results(lock);
+      const text = JSON.stringify({ ...mixed, results: mixed.results.map((r) => (r.model === first ? { ...r, scores: X86_SCORES } : r)) });
+      const outcome = await check(withAbi('x86_64', text))(fakeContext({ id: 'golden-android', repoRoot: root }));
+      expect(outcome.status).toBe('pass');
+    });
+
+    it('compares an arm64 device with the default references even when an x86_64 set exists', async () => {
+      writeReferences(root, lock, x86, 'x86_64');
+      const outcome = await check(withAbi('arm64-v8a', JSON.stringify(results(lock))))(fakeContext({ id: 'golden-android', repoRoot: root }));
+      expect(outcome.status).toBe('pass');
+    });
+
+    it('falls back to the default references on an x86_64 device without an x86_64 set', async () => {
+      const outcome = await check(withAbi('x86_64', JSON.stringify(results(lock))))(fakeContext({ id: 'golden-android', repoRoot: root }));
+      expect(outcome.status).toBe('pass');
+    });
+
+    it('fails before launching when the x86_64 set leaves out manifest fixtures, naming the set', async () => {
+      writeReferences(root, lock, (r) => ({ ...x86(r), outputs: r.outputs.slice(1) }), 'x86_64');
+      const calls: string[] = [];
+      const outcome = await check(driver([undefined], calls))(fakeContext({ id: 'golden-android', repoRoot: root }));
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason?.startsWith('[x86_64 references] ')).toBe(true);
+      expect(calls).toEqual([]);
+    });
+
+    it('makes golden-preflight check the x86_64 set too', async () => {
+      writeReferences(root, lock, (r) => ({ ...x86(r), modelSha256: 'c'.repeat(64) }), 'x86_64');
+      const outcome = await goldenPreflight(fakeContext({ id: 'golden-preflight', repoRoot: root }), { runParity: false });
+      expect(outcome.status).toBe('fail');
+      expect(readFileSync(join(root, 'artifacts', 'verify', 'golden-preflight.log'), 'utf8')).toContain('[x86_64 references]');
+    });
   });
 
   it('fails when the results do not arrive within the 10-minute budget', async () => {

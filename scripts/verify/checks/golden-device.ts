@@ -8,7 +8,7 @@ import type { GoldenFinding, GoldenPlatform, GoldenResults } from '@facebreak/co
 import { buildReport, compare, failLine, formatReportMarkdown, parseGoldenResults, referenceCoverage } from '@facebreak/core';
 
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
-import { readGoldenFiles } from './golden-inputs.ts';
+import { readGoldenFiles, referenceSetFor } from './golden-inputs.ts';
 
 export const GOLDEN_BUDGET_MS = 10 * 60_000;
 export const POLL_INTERVAL_MS = 5_000;
@@ -17,6 +17,8 @@ export const POLL_INTERVAL_MS = 5_000;
 export interface GoldenDriver {
   /** Boots or finds the device and installs the test build. */
   prepare(): Promise<void>;
+  /** The device's primary ABI (after prepare), which picks the reference set; absent on iOS. */
+  abi?(): Promise<string | undefined>;
   /** Removes a results file left from an earlier run. */
   clearResults(): Promise<void>;
   /** Launches the test build with mode=golden. */
@@ -45,17 +47,26 @@ export function createGoldenDeviceCheck(
   return async (ctx: CheckContext): Promise<CheckOutcome> => {
     const outDir = join(ctx.artifactsDir, 'golden', platform);
     mkdirSync(outDir, { recursive: true });
-    const { manifest, references } = readGoldenFiles(ctx.repoRoot);
-    // Every manifest fixture must have a reference at its level, so no level passes by comparing
-    // nothing (FR-010, FR-012).
-    const uncovered = referenceCoverage(manifest, references);
-    if (uncovered[0]) {
-      const more = uncovered.length > 1 ? ` (+${uncovered.length - 1} more)` : '';
-      return { status: 'fail', reason: `${uncovered[0].message}${more}` };
+    const { manifest, referenceSets } = readGoldenFiles(ctx.repoRoot);
+    // Every manifest fixture must have a reference at its level in every set, so no level passes
+    // by comparing nothing (FR-010, FR-012).
+    for (const [set, refs] of Object.entries(referenceSets)) {
+      const uncovered = referenceCoverage(manifest, refs);
+      if (uncovered[0]) {
+        const more = uncovered.length > 1 ? ` (+${uncovered.length - 1} more)` : '';
+        const prefix = set === 'default' ? '' : `[${set} references] `;
+        return { status: 'fail', reason: `${prefix}${uncovered[0].message}${more}` };
+      }
     }
     const driver = makeDriver(ctx);
+    let references;
     try {
       await driver.prepare();
+      const abi = await driver.abi?.();
+      const set = referenceSetFor(ctx.repoRoot, abi);
+      references = referenceSets[set] ?? [];
+      ctx.log(`[${ctx.id}] device ABI ${abi ?? 'unknown'}: comparing with the ${set} references
+`);
       await driver.clearResults();
       await driver.launchGolden({ mode: 'golden', goldenLevel: 'all' });
     } catch (error) {
