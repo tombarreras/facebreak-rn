@@ -76,7 +76,10 @@ agent side:
 1. `.claude/settings.json` (committed) `permissions.deny` includes:
    `Bash(git push origin main*)`, `Bash(git push * main*)`, `Bash(git push *:main*)`,
    `Bash(git push --force*)`, `Bash(git push -f*)`, `Bash(git push --force-with-lease*)`,
-   `Bash(gh pr merge*)`, and the same patterns for `PowerShell(...)`.
+   `Bash(gh pr merge*--admin*)`, `Bash(gh pr merge*--auto*)`, and the same patterns for
+   `PowerShell(...)`. `permissions.ask` holds `Bash(gh pr merge*)` and `PowerShell(gh pr merge*)`:
+   the agent merges a pull request only when the maintainer asked for that merge and its gate is
+   green, and every merge prompts the maintainer to confirm (constitution v1.2.0, Merge gates).
 2. `.githooks/pre-push` (committed, POSIX sh): reads the refs on stdin and exits 1 with
    `Direct pushes to main are not allowed. Open a pull request.` when any remote ref is
    `refs/heads/main`. `npm install` runs `prepare`, which runs
