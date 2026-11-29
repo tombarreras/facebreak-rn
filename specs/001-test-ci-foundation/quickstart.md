@@ -13,7 +13,7 @@ success criterion in [spec.md](spec.md). Formats and outputs are defined in
 | Android SDK + emulator image, Java 17 | Android Studio SDK and JBR; set `FACEBREAK_AVD` to an AVD name | `android-emulator-runner` |
 | Maestro 2.12.1 | installed per Maestro docs (needed for full mode only) | installed by the workflow |
 | gitleaks 8.30.1 | optional: `node scripts/ci/install-gitleaks.ts` installs it checksum-verified into `node_modules/.cache` (otherwise `secrets` is `not-run`) | downloaded by the workflow |
-| macOS + Xcode | not available: iOS checks report `not-run` | `macos-15` runner |
+| macOS + Xcode | not available: iOS checks report `not-run` | `macos-26` runner |
 
 ## Setup
 

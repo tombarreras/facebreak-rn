@@ -39,7 +39,7 @@ Full pinned list: [research.md §1](research.md#1-pinned-toolchain).
 for e2e, an on-device golden runner, ESLint 10, dependency-cruiser 18.9.0, gitleaks 8.30.1.
 
 **Target Platform**: Android (minimum SDK = Expo 58's default; CI emulator API 35) and iOS
-(Expo 58's minimum; CI simulator on macos-15). The dev machine is Windows: iOS runs only in CI.
+(Expo 58's minimum; CI simulator on macos-26). The dev machine is Windows: iOS runs only in CI.
 
 **Project Type**: mobile app (Expo, Continuous Native Generation) plus a pure TypeScript library
 in an npm workspace.

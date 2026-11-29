@@ -41,7 +41,7 @@ describe('.github/workflows/ci.yml', () => {
     ['static', 'ubuntu-24.04', 15],
     ['android-build', 'ubuntu-24.04', 30],
     ['android', 'ubuntu-24.04', 30],
-    ['ios', 'macos-15', 30],
+    ['ios', 'macos-26', 30],
     ['gate', 'ubuntu-24.04', 2],
   ])('has job %s on %s with a %d-minute timeout', (name, runner, timeout) => {
     expect(workflow.jobs[name]?.['runs-on']).toBe(runner);

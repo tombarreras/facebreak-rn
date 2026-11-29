@@ -218,12 +218,13 @@ jobs:
 
   ios:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The runner's default Xcode (16.4, Swift 6.1) is too old: Expo's Swift packages need Swift
-      # tools 6.2, i.e. Xcode 26. Select the newest Xcode 26 installed, or fail naming the problem.
+      # Expo 58's Swift packages need Swift tools 6.2 and a compiler newer than Xcode 26.3 (macos-15's
+      # newest; it rejects expo-modules-jsi with "sending 'slot' risks causing data races"). Select the
+      # newest Xcode 26 installed (26.6 on macos-26), or fail naming the problem.
       - name: Select Xcode 26
         run: |
           xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)

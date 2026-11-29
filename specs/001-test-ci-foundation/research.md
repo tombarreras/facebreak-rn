@@ -429,7 +429,7 @@ Jobs (details in [contracts/ci-gate.md](contracts/ci-gate.md)):
 - `static` (ubuntu-24.04): `npm ci`, verify fast mode, gitleaks;
 - `android` (ubuntu-24.04, KVM): fetch assets, prebuild, build the test variant, boot an
   emulator with `android-emulator-runner` (API 35, x86_64, google_apis), run golden and e2e;
-- `ios` (macos-15): only when the PR is not a draft; build the test variant for the simulator,
+- `ios` (macos-26): only when the PR is not a draft; build the test variant for the simulator,
   run golden and e2e;
 - `gate`: needs all three and fails unless each succeeded (a skipped `ios` on a ready PR is a
   failure). This is the single check the maintainer looks for before merging.
