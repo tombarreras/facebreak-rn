@@ -265,10 +265,11 @@ downloaded.
   request is marked ready for review, to limit macOS runner cost.
 - **FR-021**: Changes reach main only through pull requests with green CI. The hosting plan
   doesn't enforce this on a private repository, so it MUST be enforced on the agent side:
-  - the coding agent's permission rules deny pushing to main, force-pushing and merging pull
-    requests
+  - the coding agent's permission rules deny pushing to main, force-pushing, and merging with
+    `--admin` or `--auto`; any other pull request merge asks the maintainer first
   - a committed local pre-push hook rejects pushes to main
-  - the maintainer is the only one who merges, after CI is green.
+  - a pull request merges only after its CI gate is green, by the maintainer or by the agent
+    when the maintainer has asked it to merge that pull request (constitution v1.2.0).
 - **FR-022**: CI MUST attach end-to-end screenshots, recordings and failure logs to every run.
   They MUST be kept for at least **14 days**.
 - **FR-023**: CI MUST scan each pull request for committed secrets: private keys, keystores,
@@ -316,7 +317,7 @@ downloaded.
   repository.
 - **No paid GitHub plan.** The hosting service won't enforce branch protection on the private
   repository, so FR-021 relies on the agent's permission rules, a pre-push hook and the
-  maintainer's merge discipline. A person with write access could still bypass it, which is
+  maintainer's confirmation of every merge. A person with write access could still bypass it, which is
   acceptable for a single-maintainer project.
 - **CI minutes**:
   - macOS runners, needed for the iOS simulator, use paid minutes at 10 times the Linux rate

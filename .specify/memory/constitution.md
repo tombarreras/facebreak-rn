@@ -122,6 +122,10 @@ iOS build is a new App Store listing.
   - golden-output tests (when the change touches models or inference)
   - the Maestro flows for the affected features
 - Agent-produced changes are held to the same gates and review as human changes.
+- Changes reach main only by merging a pull request whose CI gate is green, never by a direct
+  push. A coding agent may merge a pull request only when the maintainer has asked it to merge
+  that pull request, and only through the hosting service's pull request merge, without
+  bypassing required checks. Otherwise the maintainer merges.
 
 ## Governance
 
@@ -135,4 +139,4 @@ iOS build is a new App Store listing.
 - Specs, plans, and reviews MUST verify compliance. Any added complexity or exception MUST be
   justified in the plan.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-24
+**Version**: 1.2.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-29
