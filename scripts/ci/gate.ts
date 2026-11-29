@@ -7,6 +7,7 @@ export type JobResult = 'success' | 'failure' | 'cancelled' | 'skipped';
 
 export interface GateInput {
   readonly static: JobResult;
+  readonly 'android-build': JobResult;
   readonly android: JobResult;
   readonly ios: JobResult;
   readonly event: string;
@@ -22,7 +23,7 @@ export const IOS_PENDING = 'iOS pending: mark ready for review';
 
 export function decideGate(input: GateInput): GateDecision {
   const problems: string[] = [];
-  for (const job of ['static', 'android'] as const) {
+  for (const job of ['static', 'android-build', 'android'] as const) {
     if (input[job] !== 'success') problems.push(`${job} ${input[job]}`);
   }
   const iosRequired = input.event === 'workflow_dispatch' || (input.event === 'pull_request' && !input.draft);
@@ -47,6 +48,7 @@ if (import.meta.main) {
   const needs = JSON.parse(process.env.NEEDS_JSON ?? '{}') as Record<string, { result?: string }>;
   const decision = decideGate({
     static: jobResult(needs, 'static'),
+    'android-build': jobResult(needs, 'android-build'),
     android: jobResult(needs, 'android'),
     ios: jobResult(needs, 'ios'),
     event: process.env.GITHUB_EVENT_NAME ?? '',

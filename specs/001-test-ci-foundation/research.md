@@ -38,7 +38,7 @@ packages use the versions Expo SDK 58 bundles (`expo/bundledNativeModules.json`)
 | sharp (dev-only, fixture selection tool) | 0.35.5 | latest |
 | Maestro CLI | 2.12.1 | latest GitHub release |
 | gitleaks | 8.30.1 (binary, checksum-pinned in CI) | latest GitHub release |
-| GitHub Actions | checkout v7.0.1, setup-node v7.1.0, setup-java v6.3.0, cache v6.1.0, upload-artifact v7.0.2, ReactiveCircus/android-emulator-runner v2.38.0 | latest releases, pinned by full commit SHA in workflows |
+| GitHub Actions | checkout v7.0.1, setup-node v7.1.0, setup-java v6.3.0, cache v6.1.0, upload-artifact v7.0.2, download-artifact v8.0.2, ReactiveCircus/android-emulator-runner v2.38.0 | latest releases, pinned by full commit SHA in workflows |
 | Java (Android builds, Maestro) | Temurin 17 | RN 0.88 Gradle requirement; locally the Android Studio JBR |
 
 **Decision**: pin exact versions in `package.json` (no `^`/`~`) and commit `package-lock.json`.

@@ -44,8 +44,8 @@ for e2e, an on-device golden runner, ESLint 10, dependency-cruiser 18.9.0, gitle
 **Project Type**: mobile app (Expo, Continuous Native Generation) plus a pure TypeScript library
 in an npm workspace.
 
-**Performance Goals**: fast verify < 2 min on a typical dev machine; full CI gate < 30 min per
-PR (SC-003); e2e flows fail within 3 min (FR-016).
+**Performance Goals**: fast verify < 2 min on a typical dev machine; each CI job < 30 min and the full CI gate < 45 min
+per PR (SC-003); e2e flows fail within 3 min (FR-016).
 
 **Constraints**: no secrets, model files or fixture images in the repo (Principle VI, FR-007,
 FR-013); fake camera absent from release (FR-006); GitHub Free (no branch protection, 2,000

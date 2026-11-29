@@ -52,13 +52,112 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
-  android:
+  # The Android build and the emulator checks are separate jobs (SC-003: each job under 30 min).
+  # Running both in one job left no time for the device checks, and an emulator running beside
+  # Gradle starved the build.
+  android-build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The emulator's userdata partition needs ~7.4 GB, more than the runner has left after the
-      # RN build. Remove preinstalled toolchains this job never uses (keeps the Android SDK and JDKs).
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Fetch models and fixtures
+        run: npm run assets:fetch
+        env:
+          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+      # Restore and save separately, so a failed or cancelled build still leaves a warm cache.
+      - name: Restore Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+          restore-keys: gradle-${{ runner.os }}-
+      # The RN C++ (CMake) build is most of the build time and Gradle's build cache does not cover
+      # it, so the compiler runs through ccache. ccache is content-addressed: each run saves under
+      # its own key and the next run restores the newest one.
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+      - name: Restore ccache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: ccache-${{ runner.os }}-
+      - name: Verify (Android build)
+        env:
+          # Only the emulator's ABI; building all four RN ABIs exceeded the job time limit.
+          FACEBREAK_ANDROID_ARCHS: x86_64
+          # Reuse task outputs between runs (stored under ~/.gradle/caches) and build modules in parallel.
+          GRADLE_OPTS: -Dorg.gradle.caching=true -Dorg.gradle.parallel=true
+          # CMake 3.17+ reads these as the default compiler launchers.
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          CCACHE_DIR: ${{ runner.temp }}/ccache
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_COMPILERCHECK: content
+          CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+          CCACHE_MAXSIZE: 2G
+        run: |
+          mkdir -p "$CCACHE_DIR"
+          ccache --zero-stats
+          status=0
+          npm run verify -- --only golden-preflight,build-android --platform android || status=$?
+          ccache --show-stats || true
+          exit $status
+      - name: Save Gradle cache
+        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+      - name: Save ccache
+        if: always() && steps.ccache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ runner.os }}-${{ github.run_id }}
+      - name: Step summary
+        if: always()
+        run: node scripts/ci/step-summary.ts android-build
+      - name: Upload verify-android-build
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-android-build
+          path: artifacts/verify/
+          retention-days: 14
+          if-no-files-found: warn
+      # Hand-off to the android job only, so it is kept briefly.
+      - name: Upload android-apk
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-apk
+          path: artifacts/build/android/app-test.apk
+          retention-days: 3
+          if-no-files-found: error
+
+  android:
+    needs: android-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The emulator's userdata partition needs ~7.4 GB. Remove preinstalled toolchains this job
+      # never uses (keeps the Android SDK and JDKs).
       - name: Free disk space
         run: |
           df -h /
@@ -81,49 +180,17 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: npm ci
-      - name: Fetch models and fixtures
-        run: npm run assets:fetch
-        env:
-          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
-      # Restore and save separately: the save runs right after the build, so a later timeout in the
-      # device step still leaves a warm cache (a post-job save never ran on cancelled jobs).
-      - name: Restore Gradle cache
-        id: gradle-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # The device checks install the APK from artifacts/build/android/ and read only committed
+      # golden files, so this job needs neither the build nor the private assets.
+      - name: Download android-apk
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
-          restore-keys: gradle-${{ runner.os }}-
+          name: android-apk
+          path: artifacts/build/android
       - name: Install Maestro 2.12.1
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      # Build before the emulator starts: with both running, the emulator starved Gradle and the
-      # build ran past the job limit. The device checks below install this APK from
-      # artifacts/build/android/ (verify only clears artifacts/verify/), and a prerequisite that is
-      # not part of a run doesn't block. This step's logs move to artifacts/verify-build/.
-      - name: Verify (Android build)
-        env:
-          # Only the emulator's ABI; building all four RN ABIs exceeded the job time limit.
-          FACEBREAK_ANDROID_ARCHS: x86_64
-          # Reuse task outputs between runs (stored under ~/.gradle/caches) and build modules in parallel.
-          GRADLE_OPTS: -Dorg.gradle.caching=true -Dorg.gradle.parallel=true
-        run: |
-          status=0
-          npm run verify -- --only golden-preflight,build-android --platform android || status=$?
-          node scripts/ci/step-summary.ts "android (build)"
-          rm -rf artifacts/verify-build && mv artifacts/verify artifacts/verify-build
-          exit $status
-      - name: Save Gradle cache
-        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
       - name: Verify (Android device checks)
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -136,14 +203,13 @@ jobs:
           script: npm run verify -- --only golden-android,e2e-android --platform android
       - name: Step summary
         if: always()
-        run: node scripts/ci/step-summary.ts "android (device)"
+        run: node scripts/ci/step-summary.ts android
       - name: Upload verify-android
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verify-android
           path: |
-            artifacts/verify-build/
             artifacts/verify/
             artifacts/golden/android/
             artifacts/e2e/android/
@@ -193,7 +259,7 @@ jobs:
           if-no-files-found: warn
 
   gate:
-    needs: [static, android, ios]
+    needs: [static, android-build, android, ios]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2

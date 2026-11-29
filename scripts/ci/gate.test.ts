@@ -1,13 +1,13 @@
 import { decideGate, IOS_PENDING } from './gate.ts';
 
-const ok = { static: 'success', android: 'success', ios: 'success' } as const;
+const ok = { static: 'success', 'android-build': 'success', android: 'success', ios: 'success' } as const;
 
 describe('decideGate', () => {
-  it('is green when all three jobs succeeded on a ready pull request', () => {
+  it('is green when all four jobs succeeded on a ready pull request', () => {
     expect(decideGate({ ...ok, event: 'pull_request', draft: false })).toEqual({ ok: true, message: 'gate: PASS' });
   });
 
-  it.each(['static', 'android'] as const)('needs %s to succeed', (job) => {
+  it.each(['static', 'android-build', 'android'] as const)('needs %s to succeed', (job) => {
     for (const result of ['failure', 'cancelled', 'skipped'] as const) {
       const decision = decideGate({ ...ok, [job]: result, event: 'pull_request', draft: false });
       expect(decision.ok).toBe(false);
