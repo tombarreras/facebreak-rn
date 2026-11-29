@@ -334,4 +334,21 @@ describe('golden-ios check (research A-13 fallback)', () => {
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toContain('JawModel5  jaw/pipeline-01  pipeline  missing-result');
   });
+
+  it('compares iOS with the ios reference set, whose files override the default pipeline references', async () => {
+    const jaw = lock.models.find((m) => m.name === 'JawModel5');
+    const dir = join(root, 'golden', 'references', 'ios', 'pipeline');
+    mkdirSync(dir, { recursive: true });
+    const iosScores = { A: 0.6, B: 0.4 };
+    writeFileSync(join(dir, 'JawModel5.json'), toCanonicalJson('reference', {
+      version: 1, model: 'JawModel5', level: 'pipeline', modelSha256: jaw?.sha256 ?? '', recordedAt: '2026-11-29T00:00:00Z',
+      recorder: 'scripts/golden/record-from-results.ts', runtimeVersion: 'react-native-fast-tflite 3.0.1', device: 'iPhone 17 Pro (iOS 26.5)',
+      outputs: [{ fixtureId: 'jaw/pipeline-01', inputSha256: 'd'.repeat(64), faceFound: true, topLabels: ['A'], scores: iosScores }],
+    }));
+    const base = results(lock, { platform: 'ios' });
+    const pipeline = { ...base.results[0]!, fixtureId: 'jaw/pipeline-01', model: 'JawModel5' as const, level: 'pipeline' as const, modelSha256: jaw?.sha256 ?? '', inputSha256: 'd'.repeat(64), topLabels: ['A'], scores: iosScores };
+    const text = JSON.stringify({ ...base, results: [...base.results, pipeline] });
+    const outcome = await createGoldenDeviceCheck('ios', () => iosDriver(text))(fakeContext({ id: 'golden-ios', repoRoot: root }));
+    expect(outcome.status).toBe('pass');
+  });
 });

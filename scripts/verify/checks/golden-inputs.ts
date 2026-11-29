@@ -10,15 +10,19 @@ import { parseFixtureManifest, parseModelsLock, parseReferenceFile } from '@face
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 
 /**
- * Reference sets. Scores differ between CPU architectures by more than the tolerance, so each
- * architecture that runs golden checks has its own set: `default` (golden/references/, recorded
- * on an arm64 phone) and `x86_64` (golden/references/x86_64/, recorded on an x86_64 emulator,
- * for CI). A file in a non-default set overrides the default file for the same model and level;
- * the default file is used where the set has none (x86_64 matches arm64 at model level, but its
- * ML Kit face crops differ, so its set holds only pipeline references).
+ * Reference sets (research A-49, A-50). Face crops differ between ML Kit builds, so each device
+ * kind that runs golden checks can have its own set:
+ * - `default` (golden/references/): recorded from the native app on an arm64 phone.
+ * - `x86_64` (golden/references/x86_64/): pipeline references from the native app on an x86_64
+ *   emulator, for CI's Android emulator.
+ * - `ios` (golden/references/ios/): pipeline references from this app on CI's iOS simulator.
+ *   There is no native iOS app, and ML Kit for iOS is a different detector, so this set guards
+ *   against drift rather than proving parity.
+ * A file in a non-default set overrides the default file for the same model and level; the
+ * default file is used where the set has none. Model level always uses the default (native) set.
  */
-export type ReferenceSet = 'default' | 'x86_64';
-export const REFERENCE_SETS: readonly ReferenceSet[] = ['default', 'x86_64'];
+export type ReferenceSet = 'default' | 'x86_64' | 'ios';
+export const REFERENCE_SETS: readonly ReferenceSet[] = ['default', 'x86_64', 'ios'];
 
 function referenceDir(repoRoot: string, set: ReferenceSet): string {
   return set === 'default' ? join(repoRoot, 'golden', 'references') : join(repoRoot, 'golden', 'references', set);
@@ -32,9 +36,10 @@ export function hasReferenceSet(repoRoot: string, set: ReferenceSet): boolean {
   });
 }
 
-/** The set to compare a device with this ABI against: its own set when committed, else the default. */
-export function referenceSetFor(repoRoot: string, abi: string | undefined): ReferenceSet {
-  return abi === 'x86_64' && hasReferenceSet(repoRoot, 'x86_64') ? 'x86_64' : 'default';
+/** The set to compare a device against: its own set when committed, else the default. */
+export function referenceSetFor(repoRoot: string, device: { platform: 'android' | 'ios'; abi?: string | undefined }): ReferenceSet {
+  const own: ReferenceSet | undefined = device.platform === 'ios' ? 'ios' : device.abi === 'x86_64' ? 'x86_64' : undefined;
+  return own && hasReferenceSet(repoRoot, own) ? own : 'default';
 }
 
 export interface GoldenInputs {
@@ -65,11 +70,11 @@ export function readGoldenFiles(repoRoot: string): GoldenInputs {
   const lock = parseModelsLock(read('models.lock.json'));
   const manifest = parseFixtureManifest(read('fixtures.manifest.json'));
   const referenceSets: Partial<Record<ReferenceSet, ReferenceFile[]>> = { default: readReferences(repoRoot, lock) };
-  if (hasReferenceSet(repoRoot, 'x86_64')) {
-    const own = readReferences(repoRoot, lock, 'x86_64');
-    const key = (r: ReferenceFile) => `${r.model}/${r.level}`;
+  const key = (r: ReferenceFile) => `${r.model}/${r.level}`;
+  for (const set of REFERENCE_SETS.filter((s) => s !== 'default' && hasReferenceSet(repoRoot, s))) {
+    const own = readReferences(repoRoot, lock, set);
     const overridden = new Set(own.map(key));
-    referenceSets.x86_64 = [...own, ...(referenceSets.default ?? []).filter((r) => !overridden.has(key(r)))];
+    referenceSets[set] = [...own, ...(referenceSets.default ?? []).filter((r) => !overridden.has(key(r)))];
   }
   return { lock, manifest, references: referenceSets.default ?? [], referenceSets };
 }

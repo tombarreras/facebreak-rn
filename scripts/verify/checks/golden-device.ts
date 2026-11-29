@@ -63,10 +63,9 @@ export function createGoldenDeviceCheck(
     try {
       await driver.prepare();
       const abi = await driver.abi?.();
-      const set = referenceSetFor(ctx.repoRoot, abi);
+      const set = referenceSetFor(ctx.repoRoot, { platform, abi });
       references = referenceSets[set] ?? [];
-      ctx.log(`[${ctx.id}] device ABI ${abi ?? 'unknown'}: comparing with the ${set} references
-`);
+      ctx.log(`[${ctx.id}] ${platform} device${abi ? ` (${abi})` : ''}: comparing with the ${set} references\n`);
       await driver.clearResults();
       await driver.launchGolden({ mode: 'golden', goldenLevel: 'all' });
     } catch (error) {

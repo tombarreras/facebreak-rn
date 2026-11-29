@@ -28,6 +28,8 @@ export const OUTPUT_FILE = 'files/golden-recorder-output.json';
 
 /** What the Kotlin recorder writes (raw, not canonical). */
 export interface RawRecorderOutput {
+  /** What produced the outputs; RECORDER_SOURCE when absent. */
+  readonly recorder?: string;
   readonly runtimeVersion: string;
   readonly device: string;
   readonly recordedAt: string;
@@ -67,7 +69,7 @@ export function convertRecorderOutput(raw: RawRecorderOutput, lock: ModelsLock):
         level,
         modelSha256,
         recordedAt: raw.recordedAt,
-        recorder: RECORDER_SOURCE,
+        recorder: raw.recorder ?? RECORDER_SOURCE,
         runtimeVersion: raw.runtimeVersion,
         device: raw.device,
         outputs,
@@ -84,12 +86,12 @@ export function updateLockHashes(lock: ModelsLock, hashes: Readonly<Record<strin
 }
 
 /**
- * Writes the references and the lock into the repository. With `set: 'x86_64'` (a recording from
- * an x86_64 emulator, research A-49) only the pipeline references are written, to
- * golden/references/x86_64/, and the lock is left as it is: x86_64 matches the default set at
- * model level, and the models are the same.
+ * Writes the references and the lock into the repository. With a `set` (`x86_64`: a recording
+ * from an x86_64 emulator, research A-49; `ios`: this app's results on the iOS simulator, A-50)
+ * only the pipeline references are written, to golden/references/<set>/, and the lock is left as
+ * it is: model level always uses the default set, and the models are the same.
  */
-export function writeRecording(repoRoot: string, raw: RawRecorderOutput, set?: 'x86_64'): ReferenceFile[] {
+export function writeRecording(repoRoot: string, raw: RawRecorderOutput, set?: 'x86_64' | 'ios'): ReferenceFile[] {
   const lockPath = join(repoRoot, 'golden', 'models.lock.json');
   const lock = parseModelsLock(JSON.parse(readFileSync(lockPath, 'utf8')));
   const references = convertRecorderOutput(raw, lock).filter((r) => set === undefined || r.level === 'pipeline');

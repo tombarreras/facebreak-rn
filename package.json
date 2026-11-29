@@ -21,6 +21,7 @@
     "fixtures:synthetic": "node scripts/fixtures/generate-synthetic.ts",
     "fixtures:map": "node scripts/fixtures/generate-map.ts",
     "golden:record": "node scripts/golden/record.ts",
+    "golden:record-ios": "node scripts/golden/record-from-results.ts",
     "prepare": "node scripts/setup/install-hooks.ts && node scripts/fixtures/generate-map.ts",
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",

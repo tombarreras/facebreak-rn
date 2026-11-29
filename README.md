@@ -87,6 +87,11 @@ that), start an x86_64 emulator, and run
 `npm run golden:record -- --native <path to facebreak> --device <emulator serial> --set x86_64`.
 It writes only the x86_64 pipeline files and leaves the lock alone.
 
+iOS has no native app to record from, so its pipeline references (`golden/references/ios/`;
+research A-50) come from this app's own iOS CI run. Download the run's `verify-ios` artifact
+(`gh run download <run id> -n verify-ios -D <dir>`) and run
+`npm run golden:record-ios -- --results <dir>/golden/ios/results.json --device "<simulator (iOS version)>"`.
+
 Commit changed references on their own, with a message that says **why** the outputs changed (for
 example a new model version or a runtime upgrade), as required by constitution Principle IV. A
 reference whose model checksum no longer matches the lock fails `golden-preflight` with

@@ -224,6 +224,9 @@ downloaded.
     per architecture: the default set is recorded on an arm64 phone, and CI's x86_64 emulator
     is compared with an x86_64 set where its outputs differ (research A-49). Golden accuracy
     matters less than repeatability for this app, so the x86_64 emulator is CI's golden device.
+  - iOS has no native app to record from, and ML Kit for iOS is a different detector, so iOS
+    pipeline references are recorded from this app's own iOS CI run and guard against drift;
+    iOS parity with the native app is held at model level (research A-50).
 - **FR-011**: The project MUST include a documented, repeatable way to regenerate the reference
   outputs from the native Android app. The output MUST be text that can be compared line by
   line.

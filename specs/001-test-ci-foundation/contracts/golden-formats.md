@@ -57,9 +57,11 @@ line by line (FR-011). Numbers are rounded to 6 decimals. Entity rules are in
 ## `golden/references/<level>/<Model>.json` (committed)
 
 `<level>` is `model` or `pipeline`. An architecture whose outputs differ has its own set in
-`golden/references/<abi>/<level>/<Model>.json` (today only `x86_64`, pipeline level). A file
-there overrides the default file for the same model and level; the golden check picks the set
-by the device's ABI, and preflight checks every set (research A-49).
+`golden/references/<set>/<level>/<Model>.json`: `x86_64` (pipeline level, from the native app
+on an x86_64 emulator) and `ios` (pipeline level, from this app on the iOS simulator; written by
+`npm run golden:record-ios`, with `recorder` set to `scripts/golden/record-from-results.ts`). A
+file there overrides the default file for the same model and level; the golden check picks the
+set by platform and device ABI, and preflight checks every set (research A-49, A-50).
 
 ```json
 {

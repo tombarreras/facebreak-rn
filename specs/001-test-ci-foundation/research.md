@@ -743,6 +743,16 @@ device's `ro.product.cpu.abi` to pick the set; preflight checks every committed 
 eye-color pipeline fixtures (485x153 eye strips, with no detectable face on any device) are
 removed from the manifest; full-face replacements need maintainer approval (follow-up).
 
+**A-50** (iOS pipeline references, FR-010; 2026-11-29): the first iOS CI run (46281279476,
+iPhone 17 Pro simulator, iOS 26.5, Xcode 26.6) passed all 70 model-level fixtures against the
+native arm64 references, so iOS model parity holds. At pipeline level, 4 of 29 top labels
+differed, with 24 input hashes different: ML Kit for iOS crops faces differently. There is no
+native iOS app to record pipeline references from, so `golden/references/ios/pipeline/` is
+recorded from this app's own iOS results (`npm run golden:record-ios`, from a CI run's
+`verify-ios` artifact) and catches drift in the iOS pipeline, not parity. Re-record it, with the
+reason in the commit, whenever a change to the detector, the crop code or the simulator image
+intentionally moves those outputs (Principle IV).
+
 Not fixable in code (still BLOCKED, maintainer action): the golden references are not recorded
 (T096/T126; needs a 4 KB page-size emulator image or a device), and the e2e, golden-device and CI
 validations (T065, T100, T108, T120, T122-T125) have not been run (needs NDK/CMake, Maestro, the
