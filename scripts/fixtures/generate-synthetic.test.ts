@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { sha256Hex } from '@facebreak/core';
 
 import type { SyntheticManifest } from './generate-synthetic.ts';
-import { generateSynthetic } from './generate-synthetic.ts';
+import { generateSynthetic, NO_FACE_PURPOSE } from './generate-synthetic.ts';
 
 const committedDir = resolve(__dirname, '..', '..', 'fixtures', 'synthetic');
 
@@ -32,6 +32,11 @@ describe('scripts/fixtures/generate-synthetic.ts', () => {
       ['synthetic/gradient', 1],
       ['synthetic/sequence-3', 3],
     ]);
+  });
+
+  // Review finding (009 FR-027, US5 scenario 1): the no-face image has a stated purpose.
+  it('states the purpose of the checkerboard as the no-face still image, and of no other frame fixture', () => {
+    expect(committed.fixtures.filter((f) => f.purpose !== undefined).map((f) => [f.id, f.purpose])).toEqual([['synthetic/checkerboard', NO_FACE_PURPOSE]]);
   });
 
   it('gives byte-identical PNGs on two runs, equal to the committed SHA-256s', () => {

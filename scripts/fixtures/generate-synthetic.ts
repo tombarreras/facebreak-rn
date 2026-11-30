@@ -19,7 +19,12 @@ export interface SyntheticFixtureEntry {
   readonly sha256: readonly string[];
   /** SHA-256 of each frame's decoded RGBA8 pixels, in frame order. */
   readonly pixelSha256: readonly string[];
+  /** What 004 uses it for, when it doubles as a still image (the no-face image, 009 FR-027, A-25). */
+  readonly purpose?: string;
 }
+
+/** 009 FR-027: the checkerboard is the no-face still image (research A-25). */
+export const NO_FACE_PURPOSE = '004: a photo with no face (FR-027 no-face image) shows the no-face message instead of a classification';
 
 /** A committed still-image fixture for 004 (009 FR-027 - FR-029, data-model.md "Synthetic list"). */
 export interface SyntheticStillEntry {
@@ -81,12 +86,12 @@ function encodeRgba(data: Uint8Array): Uint8Array {
 }
 
 /** The synthetic images, by file name. */
-export function synthesize(): { readonly fixtures: readonly { id: string; files: { name: string; png: Uint8Array }[] }[] } {
+export function synthesize(): { readonly fixtures: readonly { id: string; files: { name: string; png: Uint8Array }[]; purpose?: string }[] } {
   const gradient = rgbaImage((x, y) => [Math.round((x * 255) / (SIZE - 1)), Math.round((y * 255) / (SIZE - 1)), 128]);
   const checkerboard = rgbaImage((x, y) => ((Math.floor(x / 8) + Math.floor(y / 8)) % 2 === 0 ? [240, 240, 240] : [16, 16, 16]));
   return {
     fixtures: [
-      { id: 'synthetic/checkerboard', files: [{ name: 'checkerboard.png', png: encodeRgba(checkerboard) }] },
+      { id: 'synthetic/checkerboard', files: [{ name: 'checkerboard.png', png: encodeRgba(checkerboard) }], purpose: NO_FACE_PURPOSE },
       { id: 'synthetic/gradient', files: [{ name: 'gradient.png', png: encodeRgba(gradient) }] },
       {
         id: 'synthetic/sequence-3',
@@ -191,7 +196,7 @@ export async function generateSynthetic(outDir: string): Promise<SyntheticManife
       sha256.push(sha256Hex(file.png));
       pixelSha256.push(sha256Hex(decodePngToRgba(file.png).data));
     }
-    fixtures.push({ id: fixture.id, frames, sha256, pixelSha256 });
+    fixtures.push({ id: fixture.id, frames, sha256, pixelSha256, ...(fixture.purpose ? { purpose: fixture.purpose } : {}) });
   }
   const stills: SyntheticStillEntry[] = [];
   for (const still of await synthesizeStills()) {

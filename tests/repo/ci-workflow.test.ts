@@ -6,6 +6,8 @@ import { checksForJob } from '@facebreak/core';
 import { parse } from 'yaml';
 
 interface Step {
+  id?: string;
+  'timeout-minutes'?: number;
   uses?: string;
   run?: string;
   if?: string;
@@ -243,6 +245,36 @@ describe('android-16kb job', () => {
     expect(fallback?.run).toContain('npm run verify -- --job android-16kb');
     const decide = steps.find((s) => s.run?.includes('scripts/ci/device-lane-outcome.ts'));
     expect(decide?.if).toBe('always()');
+  });
+
+  // Review finding: a verify run that started and then died must not look like "no emulator".
+  it('writes the emulator-started sentinel after getconf and before verify in both verify steps', () => {
+    const sentinel = 'artifacts/ci/android-16kb-emulator-started';
+    const primary = String(steps.find((s) => s.id === 'verify16')?.with?.script);
+    const fallback = String(steps.find((s) => s.id === 'verify16-fallback')?.run);
+    for (const script of [primary, fallback]) {
+      const getconf = script.indexOf('getconf PAGE_SIZE');
+      const mark = script.indexOf(sentinel);
+      const verify = script.indexOf('npm run verify -- --job android-16kb');
+      expect(getconf).toBeGreaterThanOrEqual(0);
+      expect(mark).toBeGreaterThan(getconf);
+      expect(verify).toBeGreaterThan(mark);
+    }
+    expect(steps.find((s) => s.id === 'verify16-fallback')?.if).toContain(`hashFiles('${sentinel}') == ''`);
+  });
+
+  // Review finding: a hung emulator must still leave time for the decision step inside the job limit.
+  it('bounds every emulator wait so both verify steps fit in the job limit with setup time to spare', () => {
+    const primary = steps.find((s) => s.id === 'verify16');
+    const fallback = steps.find((s) => s.id === 'verify16-fallback');
+    const SETUP_ALLOWANCE = 8;
+    expect(primary?.['timeout-minutes']).toBeGreaterThan(0);
+    expect(fallback?.['timeout-minutes']).toBeGreaterThan(0);
+    expect((primary?.['timeout-minutes'] ?? 99) + (fallback?.['timeout-minutes'] ?? 99) + SETUP_ALLOWANCE).toBeLessThanOrEqual(job?.['timeout-minutes'] ?? 0);
+    expect(primary?.with?.['emulator-boot-timeout']).toBeLessThanOrEqual(300);
+    const waits = String(fallback?.run).split(/\r?\n/).filter((l) => l.includes('wait-for-device'));
+    expect(waits).toEqual(['timeout 120 "$adb" wait-for-device']);
+    expect(String(fallback?.run)).toContain('timeout 240 bash -c "until');
   });
 
   it('uploads verify-android-16kb with the e2e recordings', () => {

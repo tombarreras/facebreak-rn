@@ -375,9 +375,54 @@ describe('still-image measurement (009 FR-028, R-11)', () => {
     expect(await measureStill(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]))).toEqual({ decodable: false });
   });
 
-  it('checks every committed synthetic still and takes faces from the census of the shared pipeline fixture', async () => {
+  it('checks every committed synthetic still', async () => {
     const root = resolve(__dirname, '..', '..', '..');
     const manifest = { version: 1, dataset: 'x', selectedAt: '2026-11-30T00:00:00Z', approvedBy: 'tombarreras', privateSource: { repo: 'o/r', path: 'p' }, fixtures: [] } as const;
     expect(await stillFindings(root, { manifest, referenceSets: {} }, true)).toEqual([]);
+  });
+});
+
+// T083 / review finding: `faces` comes from the census of the `sharesFileWith` pipeline fixture,
+// on every reference set.
+describe('still faces from the census of the shared pipeline fixture (009 FR-027, FR-028)', () => {
+  type Inputs = Parameters<typeof stillFindings>[1];
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-still-'));
+    // The faces branch never decodes the file; it only has to exist.
+    mkdirSync(join(root, 'fixtures', 'private', 'gender', 'pipeline'), { recursive: true });
+    writeFileSync(join(root, 'fixtures', 'private', 'gender', 'pipeline', 'two.jpg'), 'x');
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const manifest = {
+    version: 1, dataset: 'x', selectedAt: '2026-11-30T00:00:00Z', approvedBy: 'tombarreras', privateSource: { repo: 'o/r', path: 'p' },
+    fixtures: [{ id: 'still/two-faces', level: 'still', file: 'gender/pipeline/two.jpg', sha256: 'a'.repeat(64), property: { faces: 2 }, purpose: 'two faces', sharesFileWith: 'gender/pipeline-04' }],
+  };
+  const row = (fixtureId: string, census: { faceCount?: number }) => ({ fixtureId, inputSha256: 'b'.repeat(64), faceFound: true, topLabels: ['A'], scores: { A: 0.9, B: 0.1 }, ...census });
+  const set = (...rows: ReturnType<typeof row>[]) => [
+    { version: 1, model: 'GenderModel2', level: 'model', outputs: [row('gender/pipeline-04', { faceCount: 9 })] },
+    { version: 1, model: 'GenderModel2', level: 'pipeline', outputs: [row('gender/pipeline-01', { faceCount: 1 }), ...rows] },
+  ];
+  const run = (referenceSets: Record<string, unknown>, censusRules = true) => stillFindings(root, { manifest, referenceSets } as unknown as Inputs, censusRules);
+
+  it('passes when every reference set counts the declared faces for the shared fixture (model-level rows ignored)', async () => {
+    expect(await run({ default: set(row('gender/pipeline-04', { faceCount: 2 })), x86_64: set(row('gender/pipeline-04', { faceCount: 2 })) })).toEqual([]);
+  });
+
+  it('fails naming the disagreeing count when one reference set finds a different number of faces', async () => {
+    expect(await run({ default: set(row('gender/pipeline-04', { faceCount: 2 })), x86_64: set(row('gender/pipeline-04', { faceCount: 1 })) })).toEqual([
+      { reason: 'still-property', subject: 'still/two-faces', message: 'still/two-faces: expected 2 faces, found 1 faces' },
+    ]);
+  });
+
+  it('fails with "no face census" when a reference set has no census for the shared fixture', async () => {
+    const expected = [{ reason: 'still-property', subject: 'still/two-faces', message: 'still/two-faces: expected 2 faces, found no face census' }];
+    expect(await run({ default: set(row('gender/pipeline-04', { faceCount: 2 })), ios: set(row('gender/pipeline-04', {})) })).toEqual(expected);
+    expect(await run({ default: set() })).toEqual(expected);
+  });
+
+  it('skips the faces property while the census rules are off', async () => {
+    expect(await run({ default: set(row('gender/pipeline-04', { faceCount: 1 })) }, false)).toEqual([]);
   });
 });

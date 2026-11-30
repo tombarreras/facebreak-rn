@@ -18,7 +18,10 @@ R-8, R-9, A-7, A-21.
 
 `gate.ts`: `android-16kb` must be `success`, except when docs-only (skipped). A `not-run` 16 KB result
 makes the job succeed with a warning annotation only when the emulator could not start (FR-005: the
-report says `not-run`, never `pass`); the static `native-16kb` check still gates in `android-build`.
+report says `not-run`, never `pass`); the static `native-16kb` check still gates in `android-build`. "Could not start" means no verify step
+wrote `artifacts/ci/android-16kb-emulator-started` (written once `getconf PAGE_SIZE` answers); a verify
+run that started and then crashed or timed out without a summary fails the job. Every emulator wait is
+bounded so both verify steps fit in the 30-minute limit.
 
 ## Cache rules
 

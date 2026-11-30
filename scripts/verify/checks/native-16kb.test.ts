@@ -9,7 +9,7 @@ import { alignedExtra, makeElf, makeZip } from '@facebreak/core';
 import { fakeContext } from '../test-support/fake-context.ts';
 import { testApkPath } from './build-android.ts';
 import type { AarRef } from './native-16kb.ts';
-import { native16kb, npmNativeLibraries, parseAarListing } from './native-16kb.ts';
+import { NO_AARS, native16kb, npmNativeLibraries, parseAarFailures, parseAarListing } from './native-16kb.ts';
 
 const good = makeElf(64, [{ type: 1, align: 16384 }, { type: 1, align: 16384 }]);
 const bad = makeElf(64, [{ type: 1, align: 4096 }]);
@@ -54,6 +54,8 @@ describe('native-16kb', () => {
   }
 
   const listing = (aars: AarRef[]) => () => Promise.resolve(aars);
+  /** A listing with one clean AAR, for tests about the packages themselves. */
+  const cleanAars = () => listing([{ gav: 'com.facebook.fbjni:fbjni:0.7.0', path: writeAar('fbjni', { 'jni/arm64-v8a/libfbjni.so': good }) }]);
   const readReport = () => JSON.parse(readFileSync(join(root, 'artifacts', 'verify', 'native-16kb', 'report.json'), 'utf8')) as NativeLibraryReport;
 
   it('is not-run when build-android has not produced the test APK', async () => {
@@ -92,13 +94,13 @@ describe('native-16kb', () => {
 
   it('fails a library stored compressed in the APK', async () => {
     writeApk(makeZip([{ name: 'lib/x86_64/libapp.so', data: new Uint8Array(deflateRawSync(good)), method: 8 }]));
-    const outcome = await native16kb(context(), { listAars: listing([]) });
+    const outcome = await native16kb(context(), { listAars: cleanAars() });
     expect(outcome.reason).toBe('libapp.so (x86_64, built from source): stored compressed in artifacts/build/android/app-test.apk; cannot be loaded in place');
   });
 
   it('fails an APK with no native libraries', async () => {
     writeApk(makeZip([{ name: 'AndroidManifest.xml', data: new Uint8Array(4) }]));
-    const outcome = await native16kb(context(), { listAars: listing([]) });
+    const outcome = await native16kb(context(), { listAars: cleanAars() });
     expect(outcome.reason).toBe('no native libraries found in artifacts/build/android/app-test.apk');
   });
 
@@ -106,7 +108,7 @@ describe('native-16kb', () => {
     writeApk(apk({ 'lib/x86_64/libapp.so': good }));
     const release = join(root, 'release.aab');
     writeFileSync(release, makeZip([{ name: 'base/lib/arm64-v8a/libapp.so', data: bad, extra: alignedExtra('base/lib/arm64-v8a/libapp.so') }]));
-    const outcome = await native16kb(context({ FACEBREAK_RELEASE_PACKAGE: release }), { listAars: listing([]) });
+    const outcome = await native16kb(context({ FACEBREAK_RELEASE_PACKAGE: release }), { listAars: cleanAars() });
     expect(outcome.reason).toBe('libapp.so (arm64-v8a, built from source): segment alignment 4096 < 16384');
     expect(readReport().packages).toEqual(['artifacts/build/android/app-test.apk', 'release.aab']);
   });
@@ -116,7 +118,7 @@ describe('native-16kb', () => {
     const dir = join(root, 'artifacts', 'build', 'android', 'release');
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'app-release.apk'), apk({ 'lib/arm64-v8a/libapp.so': good }));
-    expect((await native16kb(context(), { listAars: listing([]) })).status).toBe('pass');
+    expect((await native16kb(context(), { listAars: cleanAars() })).status).toBe('pass');
     expect(readReport().packages).toEqual(['artifacts/build/android/app-test.apk', 'artifacts/build/android/release/app-release.apk']);
   });
 
@@ -124,6 +126,30 @@ describe('native-16kb', () => {
     writeApk(apk({ 'lib/x86_64/libapp.so': good }));
     const outcome = await native16kb(context(), { listAars: () => Promise.resolve('Gradle dependency listing (facebreakNativeLibs) exited with code 1: boom') });
     expect(outcome).toEqual({ status: 'fail', reason: 'Gradle dependency listing (facebreakNativeLibs) exited with code 1: boom' });
+  });
+
+  // Review finding: FR-001 / research A-19, R-2: the AAR scan is CI's only arm64 coverage.
+  it('fails when the Gradle listing finds no AARs: a missing AAR scan is never a pass', async () => {
+    writeApk(apk({ 'lib/x86_64/libapp.so': good }));
+    expect(await native16kb(context(), { listAars: listing([]) })).toEqual({ status: 'fail', reason: NO_AARS });
+  });
+
+  it('fails, naming the dependency, when Gradle could not resolve an AAR (lenient view)', async () => {
+    writeApk(apk({ 'lib/x86_64/libapp.so': good }));
+    mkdirSync(join(root, 'android'), { recursive: true });
+    writeFileSync(join(root, 'android', 'gradlew'), '');
+    const output = 'FACEBREAK_AAR a:b:1 /nowhere/b.aar\nFACEBREAK_AAR_FAILURE Could not find org.tensorflow:tensorflow-lite:2.17.0.\nFACEBREAK_AAR_FAILURE Could not download x.aar\n';
+    const ctx = fakeContext({ id: 'native-16kb', repoRoot: root, answer: () => ({ exitCode: 0, output }) });
+    const outcome = await native16kb(ctx, { javaHome: () => '/jbr', platform: 'linux' });
+    expect(outcome).toEqual({
+      status: 'fail',
+      reason: 'Gradle dependency listing (facebreakNativeLibs) could not resolve 2 AAR(s): Could not find org.tensorflow:tensorflow-lite:2.17.0. (+1 more)',
+    });
+  });
+
+  it('parses FACEBREAK_AAR_FAILURE lines', () => {
+    expect(parseAarFailures(['FACEBREAK_AAR g:n:1 /a.aar', 'FACEBREAK_AAR_FAILURE  boom ', 'noise'].join('\r\n'))).toEqual(['boom']);
+    expect(parseAarListing('FACEBREAK_AAR_FAILURE boom')).toEqual([]);
   });
 
   it('runs the init script task in android/ when no listing is injected', async () => {

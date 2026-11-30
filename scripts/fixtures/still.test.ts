@@ -58,6 +58,16 @@ describe('fixtures:still (009 FR-027, R-11, A-15)', () => {
     expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', 870, 580]);
   });
 
+  it('writes only still/50mp when no two-faces fixture is given, keeping the other fixtures', async () => {
+    const manifest = await generateStills({ repoRoot: root, face: 'gender/pipeline-01', fiftyMp: { width: 870, height: 580 } });
+    expect(manifest.fixtures.map((f) => f.id)).toEqual(['gender/pipeline-01', 'still/50mp']);
+    expect(manifest.fixtures.find((f) => f.id === 'still/50mp')).toMatchObject({ level: 'still', property: { minPixels: FIFTY_MP_MIN_PIXELS }, approvedBy: DELEGATED_APPROVER });
+  });
+
+  it('needs the dataset when a two-faces fixture is given', async () => {
+    await expect(generateStills({ repoRoot: root, twoFaces: 'gender/pipeline-01', face: 'gender/pipeline-01' })).rejects.toThrow(/--dataset is needed/);
+  });
+
   it('upscales to 8700x5800 by default: at least 50,000,000 pixels', () => {
     expect(FIFTY_MP.width * FIFTY_MP.height).toBeGreaterThanOrEqual(FIFTY_MP_MIN_PIXELS);
   });

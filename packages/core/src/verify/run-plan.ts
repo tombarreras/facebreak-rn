@@ -84,7 +84,6 @@ export function planRun(options: PlanOptions): RunPlan {
   for (const check of CHECKS) {
     if (onlyIds && !onlyIds.includes(check.id)) continue;
     if (job && check.ciJob !== job) continue;
-    if (job && check.ciJob !== job) continue;
     if (platform && check.platform && check.platform !== platform) continue;
     if (check.macOnly && !host.iosAvailable) {
       steps.push({ id: check.id, action: 'skip', reason: REASON_IOS_UNAVAILABLE });

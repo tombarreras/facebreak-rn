@@ -25,7 +25,8 @@ Covers FR-001 to FR-006. Decisions: research R-1, R-2, R-3, A-18, A-19.
   | package has ≥ 1 library | APK/AAB | `no native libraries found in <package>` |
 - **Statuses**: `pass` when every rule holds for every library; `fail` with the first problem as the
   reason and `(+n more)`; `not-run` only when `build-android` did not pass (dependency rule from 001).
-  If the Gradle listing fails, the check fails naming the step (a missing AAR scan is never a pass).
+  If the Gradle listing fails, the check fails naming the step (a missing AAR scan is never a pass). It also fails when the listing finds no AARs at all, or when the
+  lenient artifact view reports an AAR it could not resolve (`FACEBREAK_AAR_FAILURE` lines).
 - **Outputs**: `artifacts/verify/native-16kb/report.json` (data-model "Native library report") and
   `report.md` (a table: library, ABI, origin, alignment, storage, offset, verdict). The verify summary's
   details link the report. The CI step summary gets one line: `native-16kb: <n> libraries, <abis>,

@@ -36,6 +36,19 @@ export function parseAarListing(output: string): AarRef[] {
   return refs;
 }
 
+/** Parses the `FACEBREAK_AAR_FAILURE <message>` lines: AARs Gradle could not resolve. */
+export function parseAarFailures(output: string): string[] {
+  const failures: string[] = [];
+  for (const line of output.split(/\r?\n/)) {
+    const match = /^FACEBREAK_AAR_FAILURE (.+)$/.exec(line.trim());
+    if (match?.[1]) failures.push(match[1].trim());
+  }
+  return failures;
+}
+
+/** An empty AAR listing means the scan saw nothing (the app depends on fbjni, TFLite, ML Kit). */
+export const NO_AARS = 'Gradle dependency listing (facebreakNativeLibs) found no AARs in releaseRuntimeClasspath: a missing AAR scan is never a pass';
+
 function walk(dir: string, skip: (path: string) => boolean = () => false): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((name) => {
@@ -147,6 +160,8 @@ export async function gradleAarListing(ctx: CheckContext, deps: Native16kbDeps =
     const last = result.tail.split('\n').filter((l) => l.trim() !== '').at(-1) ?? '';
     return `Gradle dependency listing (facebreakNativeLibs) ${exited(result.exitCode, result.timedOut, result.spawnError)}: ${last}`.trim();
   }
+  const failures = parseAarFailures(result.output);
+  if (failures.length > 0) return `Gradle dependency listing (facebreakNativeLibs) could not resolve ${failures.length} AAR(s): ${firstWithCount(failures)}`;
   return parseAarListing(result.output);
 }
 
@@ -164,6 +179,7 @@ export async function native16kb(ctx: CheckContext, deps: Native16kbDeps = {}): 
 
   const aars = await (deps.listAars ?? ((c) => gradleAarListing(c, deps)))(ctx);
   if (typeof aars === 'string') return { status: 'fail', reason: aars };
+  if (aars.length === 0) return { status: 'fail', reason: NO_AARS };
   ctx.log(`[native-16kb] ${aars.length} resolved AAR(s)\n`);
 
   const libraries: NativeLibrary[] = [];

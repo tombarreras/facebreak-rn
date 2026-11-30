@@ -296,7 +296,12 @@ jobs:
   # parallel with the android job so the gate takes no longer. The check fails unless the emulator
   # reports getconf PAGE_SIZE = 16384. If the emulator cannot start, the lane is not-run with a
   # warning, never pass (scripts/ci/device-lane-outcome.ts); the static native-16kb check in
-  # android-build still gates every library.
+  # android-build still gates every library. Once the emulator reports its page size, each verify
+  # step writes artifacts/ci/android-16kb-emulator-started, so a verify run that then crashes or
+  # times out fails the lane instead of reading as "emulator never started".
+  # Time budget (30 minutes): about 8 minutes of setup, 12 for the action's step (boot limited to
+  # 5 minutes) and 10 for the fallback (device wait 2 minutes, boot 4 minutes), so a hung emulator
+  # still leaves time for the decision step (tests/repo/ci-workflow.test.ts pins the sum).
   android-16kb:
     needs: android-build
     runs-on: ubuntu-24.04
@@ -344,6 +349,7 @@ jobs:
       - name: Verify (16 KB device checks)
         id: verify16
         continue-on-error: true
+        timeout-minutes: 12
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -351,17 +357,20 @@ jobs:
           target: google_apis_ps16k
           disable-animations: true
           disk-size: 4096M
+          emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: |
             adb shell getconf PAGE_SIZE
+            mkdir -p artifacts/ci && echo started > artifacts/ci/android-16kb-emulator-started
             npm run verify -- --job android-16kb
       # If the action rejected the target before verify ran (no summary written), install the image
-      # with sdkmanager and start the emulator here instead (research R-3).
+      # with sdkmanager and start the emulator here instead (research R-3). It does not run when the
+      # first emulator started (the sentinel exists): that verify run failed, so the lane fails.
       - name: Verify (16 KB device checks, emulator started by sdkmanager)
         id: verify16-fallback
-        if: steps.verify16.outcome == 'failure' && hashFiles('artifacts/verify/summary.json') == ''
+        if: steps.verify16.outcome == 'failure' && hashFiles('artifacts/verify/summary.json') == '' && hashFiles('artifacts/ci/android-16kb-emulator-started') == ''
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 10
         run: |
           image='system-images;android-35;google_apis_ps16k;x86_64'
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -369,9 +378,10 @@ jobs:
           echo no | "$tools/avdmanager" create avd --force -n ps16k -k "$image"
           "$ANDROID_HOME/emulator/emulator" -avd ps16k -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save &
           adb="$ANDROID_HOME/platform-tools/adb"
-          "$adb" wait-for-device
-          timeout 600 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
+          timeout 120 "$adb" wait-for-device
+          timeout 240 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"
           "$adb" shell getconf PAGE_SIZE
+          mkdir -p artifacts/ci && echo started > artifacts/ci/android-16kb-emulator-started
           npm run verify -- --job android-16kb
       - name: Decide the 16 KB result
         if: always()
