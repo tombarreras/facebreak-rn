@@ -38,28 +38,46 @@ describe('.github/workflows/ci.yml', () => {
   });
 
   it.each([
+    ['changes', 'ubuntu-24.04', 5],
     ['static', 'ubuntu-24.04', 15],
     ['android-build', 'ubuntu-24.04', 30],
     ['android', 'ubuntu-24.04', 30],
-    ['ios', 'macos-26', 30],
+    ['ios', 'macos-26', 45],
     ['gate', 'ubuntu-24.04', 2],
   ])('has job %s on %s with a %d-minute timeout', (name, runner, timeout) => {
     expect(workflow.jobs[name]?.['runs-on']).toBe(runner);
     expect(workflow.jobs[name]?.['timeout-minutes']).toBe(timeout);
   });
 
-  it('has exactly the five jobs', () => {
-    expect(Object.keys(workflow.jobs).sort()).toEqual(['android', 'android-build', 'gate', 'ios', 'static']);
+  it('has exactly the six jobs', () => {
+    expect(Object.keys(workflow.jobs).sort()).toEqual(['android', 'android-build', 'changes', 'gate', 'ios', 'static']);
   });
 
-  it('runs ios only on manual runs and ready pull requests (exact expression)', () => {
+  it('runs ios only on manual runs and ready pull requests that change more than documentation (exact expression)', () => {
+    expect(workflow.jobs.ios?.needs).toBe('changes');
     expect(workflow.jobs.ios?.if).toBe(
-      "github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)",
+      "needs.changes.outputs.docs_only != 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft))",
     );
   });
 
-  it('makes gate need all four jobs and always run', () => {
-    expect(workflow.jobs.gate?.needs).toEqual(['static', 'android-build', 'android', 'ios']);
+  it('skips the Android build (and so the emulator job) for documentation-only changes, never static', () => {
+    expect(workflow.jobs['android-build']?.needs).toBe('changes');
+    expect(workflow.jobs['android-build']?.if).toBe("needs.changes.outputs.docs_only != 'true'");
+    expect(workflow.jobs.android?.needs).toBe('android-build');
+    expect(workflow.jobs.static?.needs).toBeUndefined();
+    expect(workflow.jobs.static?.if).toBeUndefined();
+  });
+
+  it('classifies the change with scripts/ci/docs-only.ts on the full history', () => {
+    const steps = workflow.jobs.changes?.steps ?? [];
+    expect(steps[0]?.with?.['fetch-depth']).toBe(0);
+    const classify = steps.find((s) => s.run?.includes('scripts/ci/docs-only.ts'));
+    expect(classify?.env).toEqual({ BASE_REF: '${{ github.base_ref }}', BEFORE: '${{ github.event.before }}', SHA: '${{ github.sha }}' });
+    expect((workflow.jobs.changes as unknown as { outputs?: Record<string, string> }).outputs).toEqual({ docs_only: '${{ steps.classify.outputs.docs_only }}' });
+  });
+
+  it('makes gate need every job and always run', () => {
+    expect(workflow.jobs.gate?.needs).toEqual(['changes', 'static', 'android-build', 'android', 'ios']);
     expect(workflow.jobs.gate?.if).toBe('always()');
     expect(workflow.jobs.gate?.steps.some((s) => s.run?.includes('scripts/ci/gate.ts'))).toBe(true);
   });

@@ -16,9 +16,9 @@ const DENIED = [
   'gh pr merge*--auto*',
 ];
 
-// The agent may merge a pull request only when the maintainer asks (constitution, Merge gates),
-// so every merge prompts the maintainer.
-const ASKED = ['gh pr merge*'];
+// Autopilot (constitution v1.3.0): the agent merges its own feature pull requests when the gate
+// is green, without a prompt. GitHub's branch protection on main requires the gate check.
+const ALLOWED = ['gh pr merge*'];
 
 interface Settings {
   permissions?: { deny?: string[]; allow?: string[]; ask?: string[] };
@@ -34,15 +34,15 @@ describe('.claude/settings.json', () => {
       expect(load().permissions?.deny).toContain(`${tool}(${pattern})`);
     });
 
-    it.each(ASKED)('asks the maintainer before %s', (pattern) => {
-      expect(load().permissions?.ask).toContain(`${tool}(${pattern})`);
+    it.each(ALLOWED)('allows %s', (pattern) => {
+      expect(load().permissions?.allow).toContain(`${tool}(${pattern})`);
       expect(load().permissions?.deny).not.toContain(`${tool}(${pattern})`);
     });
   });
 
-  it('allows nothing and asks only about merges', () => {
+  it('allows only merges and asks about nothing', () => {
     const settings = load();
-    expect(settings.permissions?.allow ?? []).toEqual([]);
-    expect(settings.permissions?.ask).toEqual(ASKED.flatMap((p) => [`Bash(${p})`, `PowerShell(${p})`]));
+    expect(settings.permissions?.ask ?? []).toEqual([]);
+    expect(settings.permissions?.allow).toEqual(ALLOWED.flatMap((p) => [`Bash(${p})`, `PowerShell(${p})`]));
   });
 });

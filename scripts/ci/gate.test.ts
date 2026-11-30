@@ -1,6 +1,6 @@
-import { decideGate, IOS_PENDING } from './gate.ts';
+import { decideGate, DOCS_ONLY, IOS_PENDING } from './gate.ts';
 
-const ok = { static: 'success', 'android-build': 'success', android: 'success', ios: 'success' } as const;
+const ok = { changes: 'success', docsOnly: false, static: 'success', 'android-build': 'success', android: 'success', ios: 'success' } as const;
 
 describe('decideGate', () => {
   it('is green when all four jobs succeeded on a ready pull request', () => {
@@ -31,6 +31,28 @@ describe('decideGate', () => {
       expect(decision.message).toContain(IOS_PENDING);
     }
     expect(IOS_PENDING).toBe('iOS pending: mark ready for review');
+  });
+
+  it('fails when the changes job did not succeed', () => {
+    expect(decideGate({ ...ok, changes: 'failure', event: 'pull_request', draft: false })).toEqual({ ok: false, message: 'gate: FAIL (changes failure)' });
+    expect(decideGate({ ...ok, changes: 'skipped', docsOnly: true, event: 'pull_request', draft: false }).ok).toBe(false);
+  });
+
+  it('passes a documentation-only change on static alone, with the device jobs skipped', () => {
+    const skipped = { 'android-build': 'skipped', android: 'skipped', ios: 'skipped' } as const;
+    for (const event of ['pull_request', 'push', 'workflow_dispatch']) {
+      expect(decideGate({ ...ok, ...skipped, docsOnly: true, event, draft: false })).toEqual({ ok: true, message: `gate: PASS (${DOCS_ONLY})` });
+    }
+    expect(decideGate({ ...ok, ...skipped, docsOnly: true, static: 'failure', event: 'pull_request', draft: false })).toEqual({
+      ok: false,
+      message: 'gate: FAIL (static failure)',
+    });
+    expect(decideGate({ ...ok, ...skipped, docsOnly: true, android: 'failure', event: 'push', draft: false }).ok).toBe(false);
+  });
+
+  it('still needs every device job when the change is not documentation only', () => {
+    const decision = decideGate({ ...ok, 'android-build': 'skipped', android: 'skipped', event: 'pull_request', draft: false });
+    expect(decision.ok).toBe(false);
   });
 
   it('is red on any ios failure or cancellation, even on a draft', () => {

@@ -22,6 +22,28 @@ env:
   EXPO_NO_TELEMETRY: '1'
 
 jobs:
+  # Documentation-only changes (every changed file is Markdown) skip the Android and iOS device
+  # jobs; static still runs and gate passes on it. Anything unclassifiable runs the full gate.
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Classify the change
+        id: classify
+        run: node scripts/ci/docs-only.ts
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+
   static:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -56,6 +78,8 @@ jobs:
   # Running both in one job left no time for the device checks, and an emulator running beside
   # Gradle starved the build.
   android-build:
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -246,9 +270,11 @@ jobs:
           if-no-files-found: warn
 
   ios:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)
+    needs: changes
+    if: needs.changes.outputs.docs_only != 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft))
     runs-on: macos-26
-    timeout-minutes: 30
+    # SC-003 (amended 2026-11-30): every iOS build is cold, and macOS runner speed varies a lot.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Expo 58's Swift packages need Swift tools 6.2 and a compiler newer than Xcode 26.3 (macos-15's
@@ -297,7 +323,7 @@ jobs:
           if-no-files-found: warn
 
   gate:
-    needs: [static, android-build, android, ios]
+    needs: [changes, static, android-build, android, ios]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
