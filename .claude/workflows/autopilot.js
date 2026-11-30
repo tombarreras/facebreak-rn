@@ -56,7 +56,10 @@ Otherwise:
    - pipeline-level fixtures for GenderModel2, HairStyleModel4 and EyeColorModel3 (full faces; the eye-colour ones were
      removed because they are eye strips), selected from E:\\mldata and approved by the agent under delegated reviews;
    - keep a warm Gradle cache for main: caches on feature branches are not shared and the 10 GB repository limit evicts
-     main's cache (save the Gradle cache only from main, so pull requests restore main's).
+     main's cache (save the Gradle cache only from main, so pull requests restore main's);
+   - cache the iOS build so the ios job gets back under 30 minutes (SC-003 was raised to 45 on 2026-11-30). The current
+     Pods cache does nothing: build-ios runs \`expo prebuild --clean\`, which deletes ios/ (and the restored Pods) after
+     the restore. Consider ccache, as the Android job uses, and remove or fix the Pods cache.
 3. Run the speckit-specify skill (.claude/skills/speckit-specify/SKILL.md) to write ${AMENDMENTS}/spec.md for a feature
    named "Foundation amendments" covering exactly that list. Run its quality checklist and resolve every item yourself.
 4. Commit on the branch, push with exactly \`git push -u origin 009-foundation-amendments\` as its own command, open a PR

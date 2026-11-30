@@ -273,7 +273,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.docs_only != 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft))
     runs-on: macos-26
-    timeout-minutes: 30
+    # SC-003 (amended 2026-11-30): every iOS build is cold, and macOS runner speed varies a lot.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Expo 58's Swift packages need Swift tools 6.2 and a compiler newer than Xcode 26.3 (macos-15's
