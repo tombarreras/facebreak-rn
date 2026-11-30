@@ -262,14 +262,17 @@ downloaded.
   before it can be merged. Android runs on every push to a pull request, and on main after each merge
   (amended 2026-11-26: pushes to feature branches are covered by their pull request run, so they
   are not run twice). iOS end-to-end MAY wait until the pull
-  request is marked ready for review, to limit macOS runner cost.
+  request is marked ready for review, to limit macOS runner cost. A change in which every file is
+  documentation (Markdown) skips the Android and iOS device jobs; the static checks still run, and
+  the gate passes on them (amended 2026-11-29). Anything CI cannot classify runs the full gate.
 - **FR-021**: Changes reach main only through pull requests with green CI. The hosting plan
   doesn't enforce this on a private repository, so it MUST be enforced on the agent side:
   - the coding agent's permission rules deny pushing to main, force-pushing, and merging with
-    `--admin` or `--auto`; any other pull request merge asks the maintainer first
+    `--admin` or `--auto`
   - a committed local pre-push hook rejects pushes to main
-  - a pull request merges only after its CI gate is green, by the maintainer or by the agent
-    when the maintainer has asked it to merge that pull request (constitution v1.2.0).
+  - a pull request merges only after its CI gate is green, which GitHub also enforces (main
+    requires the `gate` check). The agent merges its own feature pull requests under the
+    constitution's autopilot conditions (v1.3.0); otherwise the maintainer merges.
 - **FR-022**: CI MUST attach end-to-end screenshots, recordings and failure logs to every run.
   They MUST be kept for at least **14 days**.
 - **FR-023**: CI MUST scan each pull request for committed secrets: private keys, keystores,
@@ -334,8 +337,9 @@ downloaded.
 - **Face fixtures** come from the maintainer's dataset at `E:\mldata`, which was gathered with
   Bing image search's license filter. That filter is a best effort, not a guarantee, and the
   images have no per-image license records. This is one more reason the images stay out of the
-  repository (FR-007) and are only used privately for testing. The maintainer approves the
-  fixture selection once.
+  repository (FR-007) and are only used privately for testing. The fixture selection is
+  approved once, by the maintainer or, under the constitution's delegated reviews (v1.3.0), by
+  the coding agent, which records what it checked.
 - **The ±0.02 score tolerance** is a starting value. It may be tightened once the real
   differences between runtimes are measured, through a spec amendment.
 - **iOS builds and simulator runs** use cloud macOS infrastructure from CI or the build

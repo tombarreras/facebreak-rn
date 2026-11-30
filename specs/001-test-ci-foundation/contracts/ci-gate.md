@@ -22,11 +22,12 @@ concurrency:
 
 | Job | Runner | Runs when | Steps (summary) | Timeout |
 |-----|--------|-----------|-----------------|---------|
+| `changes` | ubuntu-24.04 | always | full-history checkout, `node scripts/ci/docs-only.ts`: output `docs_only` is `true` only when every changed file is Markdown (pull request: against the base branch; push: against the previous head; manual runs and new branches: `false`) | 5 min |
 | `static` | ubuntu-24.04 | always | checkout (full history), Node 24, `npm ci`, `npm run verify:fast` (secrets included, gitleaks 8.30.1 downloaded with checksum check) | 15 min |
-| `android-build` | ubuntu-24.04 | always | `npm ci`, `assets:fetch` (secret), Java 17, Gradle cache and build cache, ccache for the C++ build, `verify --only golden-preflight,build-android` for the x86_64 ABI only; uploads the APK, encrypted, as `android-apk` | 30 min |
+| `android-build` | ubuntu-24.04 | unless `docs_only` (`needs: changes`) | `npm ci`, `assets:fetch` (secret), Java 17, Gradle cache and build cache, ccache for the C++ build, `verify --only golden-preflight,build-android` for the x86_64 ABI only; uploads the APK, encrypted, as `android-apk` | 30 min |
 | `android` | ubuntu-24.04 (KVM enabled) | after `android-build` (`needs`) | `npm ci`, Java 17, downloads `android-apk` and decrypts it to `artifacts/build/android/` (secret), Maestro 2.12.1, `verify --only golden-android,e2e-android` inside `android-emulator-runner` (API 35, x86_64, google_apis); reads only committed golden files, so it uses the secret only to decrypt the APK | 30 min |
-| `ios` | macos-26 | `github.event_name == 'workflow_dispatch' \|\| (github.event_name == 'pull_request' && !github.event.pull_request.draft)` (not on branch pushes or drafts) | newest installed Xcode 26 (Expo 58's Swift packages need newer than 26.3, the newest on macos-15), `npm ci`, `assets:fetch`, Pods cache, Maestro 2.12.1, `verify --only build-ios,golden-ios,e2e-ios --platform ios` | 30 min |
-| `gate` | ubuntu-24.04 | always (`if: always()`) | Fails unless `static`, `android-build` and `android` succeeded, and `ios` succeeded; a skipped `ios` is a failure on a ready PR and allowed only on drafts and branch pushes | 2 min |
+| `ios` | macos-26 | not `docs_only`, and `github.event_name == 'workflow_dispatch' \|\| (github.event_name == 'pull_request' && !github.event.pull_request.draft)` (not on branch pushes or drafts) | newest installed Xcode 26 (Expo 58's Swift packages need newer than 26.3, the newest on macos-15), `npm ci`, `assets:fetch`, Pods cache, Maestro 2.12.1, `verify --only build-ios,golden-ios,e2e-ios --platform ios` | 30 min |
+| `gate` | ubuntu-24.04 | always (`if: always()`) | Fails unless `changes` succeeded. For a `docs_only` change it passes when `static` succeeded and the device jobs were skipped (or passed). Otherwise it fails unless `static`, `android-build` and `android` succeeded, and `ios` succeeded; a skipped `ios` is a failure on a ready PR and allowed only on drafts and branch pushes | 2 min |
 
 The Android build and the emulator checks are separate jobs so that each fits its 30-minute
 limit (SC-003): in one job, the build left no time for the device checks.
@@ -70,16 +71,17 @@ rules for `*.jks`, `*.keystore`, `*.p12`, `*.p8`, `*.mobileprovision`, `.env*`,
 
 ## Repository protection (FR-021)
 
-GitHub Free cannot enforce branch protection on a private repository, so it is enforced on the
+The repository is public, and GitHub's branch protection on main requires the `gate` check and
+blocks force pushes and deletion (admins may bypass in an emergency). It is also enforced on the
 agent side:
 
 1. `.claude/settings.json` (committed) `permissions.deny` includes:
    `Bash(git push origin main*)`, `Bash(git push * main*)`, `Bash(git push *:main*)`,
    `Bash(git push --force*)`, `Bash(git push -f*)`, `Bash(git push --force-with-lease*)`,
    `Bash(gh pr merge*--admin*)`, `Bash(gh pr merge*--auto*)`, and the same patterns for
-   `PowerShell(...)`. `permissions.ask` holds `Bash(gh pr merge*)` and `PowerShell(gh pr merge*)`:
-   the agent merges a pull request only when the maintainer asked for that merge and its gate is
-   green, and every merge prompts the maintainer to confirm (constitution v1.2.0, Merge gates).
+   `PowerShell(...)`. `permissions.allow` holds `Bash(gh pr merge*)` and
+   `PowerShell(gh pr merge*)`: the agent merges its own feature pull requests under the
+   constitution's autopilot conditions (v1.3.0) without a prompt.
 2. `.githooks/pre-push` (committed, POSIX sh): reads the refs on stdin and exits 1 with
    `Direct pushes to main are not allowed. Open a pull request.` when any remote ref is
    `refs/heads/main`. `npm install` runs `prepare`, which runs
