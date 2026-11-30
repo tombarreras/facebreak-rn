@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { fakeContext } from '../test-support/fake-context.ts';
-import { buildIos, derivedDataPath } from './build-ios.ts';
+import { buildIos, derivedDataPath, simulatorArchOrder } from './build-ios.ts';
 
 describe('build-ios', () => {
   let root: string;
@@ -50,6 +50,15 @@ describe('build-ios', () => {
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toContain('arm64: error: linker failed');
     expect(outcome.reason).toContain('x86_64: error: linker failed');
+  });
+
+  it('builds x86_64 first when ML Kit pods are installed, keeping arm64 as the fallback (research A-13)', async () => {
+    const withMlKit = (dir: string) => (dir.endsWith('Pods') ? ['MLImage', 'MLKitVision', 'React-Core'] : list(dir));
+    const ctx = fakeContext({ id: 'build-ios', repoRoot: root });
+    expect((await buildIos(ctx, { list: withMlKit })).status).toBe('pass');
+    expect(ctx.commands.filter((c) => c.command === 'xcodebuild').map((c) => c.args.find((a) => a.startsWith('ARCHS=')))).toEqual(['ARCHS=x86_64']);
+    expect(simulatorArchOrder(['MLImage'])).toEqual(['x86_64', 'arm64']);
+    expect(simulatorArchOrder(['React-Core'])).toEqual(['arm64', 'x86_64']);
   });
 
   it('fails when pod install fails', async () => {

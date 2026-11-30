@@ -301,6 +301,12 @@ x86_64 simulator under Rosetta. If that also fails, iOS pipeline-level golden is
 `not-run (detector unavailable on iOS simulator)` with a CI annotation, never as passed, and the
 gap is recorded here for a follow-up spec amendment. Model-level golden on iOS is not affected.
 
+*Outcome (2026-11-30)*: the arm64 simulator link always fails (`MLImage.framework[arm64]` is
+built for iOS devices), and x86_64 under Rosetta works. Trying arm64 first meant two full builds.
+On a cold Pods cache that took about 27 minutes, and twice ran the iOS job past its 30-minute limit
+(PR #5). When ML Kit's pods are installed, `build-ios` now builds x86_64 first and keeps arm64 as
+the fallback.
+
 ---
 
 ## 6. Private assets (models and fixture images)

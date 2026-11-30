@@ -1,5 +1,7 @@
 // build-ios (macOS only): prebuild the test variant, pod install, and build a Release simulator
-// app with xcodebuild. Research A-13: arm64 first, then the x86_64 simulator under Rosetta.
+// app with xcodebuild. Research A-13: arm64 first, then the x86_64 simulator under Rosetta, except
+// when ML Kit's pods are installed: their prebuilt MLImage framework has device-only arm64 slices, so
+// the arm64 simulator link always fails, and trying it first costs a whole cold build.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -45,6 +47,13 @@ export function xcodebuildArgs(workspace: string, scheme: string, derivedData: s
   ];
 }
 
+/** Pods whose prebuilt frameworks link only for the x86_64 simulator (their arm64 slice is iOS-device). */
+const X86_ONLY_PODS = ['MLImage', 'MLKitVision', 'MLKitFaceDetection'];
+
+export function simulatorArchOrder(podNames: readonly string[]): readonly ('arm64' | 'x86_64')[] {
+  return podNames.some((p) => X86_ONLY_PODS.includes(p)) ? ['x86_64', 'arm64'] : ['arm64', 'x86_64'];
+}
+
 export interface BuildIosDeps {
   readonly list?: (dir: string) => string[];
 }
@@ -68,7 +77,9 @@ export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Prom
   const scheme = workspace.replace(/\.xcworkspace$/, '');
   const derivedData = derivedDataPath(ctx.artifactsDir);
   const attempts: string[] = [];
-  for (const arch of ['arm64', 'x86_64'] as const) {
+  const listDir = deps.list ?? ((d: string) => (existsSync(d) ? readdirSync(d) : []));
+  const archs = simulatorArchOrder(listDir(join(iosDir, 'Pods')));
+  for (const arch of archs) {
     const build = await ctx.run('xcodebuild', xcodebuildArgs(join(iosDir, workspace), scheme, derivedData, arch), {
       cwd: iosDir,
       env,
@@ -83,5 +94,5 @@ export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Prom
     const error = build.output.split(/\r?\n/).find((l) => /error:/.test(l))?.trim() ?? build.tail.split('\n').at(-1) ?? '';
     attempts.push(`${arch}: ${error}`);
   }
-  return { status: 'fail', reason: `xcodebuild failed for arm64 and x86_64 (${attempts.join('; ')})` };
+  return { status: 'fail', reason: `xcodebuild failed for ${archs.join(' and ')} (${attempts.join('; ')})` };
 }
