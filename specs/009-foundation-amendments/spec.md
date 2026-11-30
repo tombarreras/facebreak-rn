@@ -52,6 +52,16 @@ Requirements in 002 to 008 that only say a feature's own checks run "inside 001'
 FR-022 display goldens, 008 FR-033 and FR-034 locale smoke flows) are owned by those features and are not
 re-specified here; this feature only makes sure the gate can take them (FR-031).
 
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: Which Android package does the 16 KB check inspect: the test build CI already makes, or a separate release build? → A: The Android package CI already builds for the device checks; a locally built release package is checked too when one is present. No extra release build is added to CI (answered from this spec's US1 independent test and 001's CI layout; native libraries are the same across variants).
+- Q: Once warm iOS runs meet SC-007, what does 001 SC-003 say and what is the iOS job's time limit? → A: SC-003 becomes "every CI job finishes in under 30 minutes with a warm cache; a cold iOS run finishes in under 45 minutes", and the iOS job's timeout stays at 45 minutes so cold runs can finish (answered from SC-007 and US7 scenario 4 of this spec; skill's recommended option).
+- Q: On which platforms is the face census (face count and two largest areas) recorded for the near-tie rule? → A: On every platform a pipeline reference is recorded for: Android arm64 (the native-app recorder in tools/golden-recorder also writes the census), Android x86_64 (CI emulator) and iOS (answered from 001's per-architecture golden layout; the existing references hold only `faceFound`, so the recorder gains the census).
+- Q: What is the "test-only code area" every module of which must be registered? → A: `src/testing/` (the directory Metro swaps for `src/testing-stub/` in production builds); stub files under `src/testing-stub/` are production code and are not registered (answered from 001's code: metro.config.js).
+- Q: Is the 50 MP still-image fixture synthetic or a real face? → A: It is generated reproducibly by upscaling an existing private face fixture, so 004 can classify it; it therefore stays private like other face fixtures (answered from 004 spec Edge Cases "shown and classified" and SC-001/SC-003, with FR-028's rule that real-face fixtures stay private).
+
 ## User Scenarios & Testing *(mandatory)*
 
 This feature changes test and CI infrastructure, not app screens, so its "users" are the maintainer and the
@@ -259,7 +269,8 @@ deliberately missing.
 2. **Given** the Pods cache step, **When** this feature is done, **Then** it is either removed or restores
    into a location the build actually uses; no cache step restores files that are deleted before use.
 3. **Given** a warm cache, **When** the iOS job runs, **Then** it finishes within the time in SC-007, and
-   001 SC-003 is amended back to "every CI job finishes in under 30 minutes" once SC-007 is met.
+   001 SC-003 is amended to "every CI job finishes in under 30 minutes with a warm cache; a cold iOS run
+   finishes in under 45 minutes" once SC-007 is met.
 4. **Given** no cache (first run, or a changed dependency set), **When** the iOS job runs, **Then** it still
    finishes within 45 minutes and saves the cache only if it is a main run.
 5. **Given** the iOS cache, **When** golden and end-to-end results are compared with a cold build of the
@@ -306,7 +317,9 @@ deliberately missing.
 - **FR-001**: The verify gate MUST include a check that inspects every native library in the packaged
   Android app, for every architecture it contains, and fails if any library is not compatible with 16 KB
   memory pages (its loadable segments are not aligned to at least 16 KB, or it is stored in the package in a
-  way that prevents loading it in place).
+  way that prevents loading it in place). The package checked is the Android package CI already builds for
+  the device checks; a locally built release package is also checked when one is present. CI builds no
+  extra release package for this check.
 - **FR-002**: A failure MUST name the library, the architecture, what was found (the alignment value or
   storage issue) and, where known, which dependency ships it.
 - **FR-003**: The check's report MUST list every library and architecture inspected, so a pass is
@@ -327,7 +340,8 @@ deliberately missing.
 - **FR-008**: The release guard MUST fail if any registered marker appears in the production bundle of
   either platform, naming the surface, its owning spec and the file it was found in. Its report MUST list
   every surface checked.
-- **FR-009**: Every module in the test-only code area (where 001 keeps test-only code) MUST be covered by a
+- **FR-009**: Every module in the test-only code area (`src/testing/`, which production builds replace with
+  `src/testing-stub/`; stub files are production code and are not registered) MUST be covered by a
   registry entry; the gate MUST fail naming any module that is not, with instructions to register it.
 - **FR-010**: The gate MUST fail on a registry entry whose code no longer exists, or whose marker does not
   appear in the test build (a marker that is never present proves nothing).
@@ -342,7 +356,8 @@ deliberately missing.
 **Near-tie multi-face fixtures (002 FR-041)**
 
 - **FR-014**: For every pipeline-level fixture, the golden tooling MUST record the number of faces the
-  detector finds and the areas of the two largest, per platform.
+  detector finds and the areas of the two largest, per platform: Android arm64 (written by the native-app
+  recorder alongside its references), Android x86_64 and iOS.
 - **FR-015**: A pipeline-level fixture whose two largest faces are within 5% of each other's area on any
   platform MUST be excluded from pipeline-level golden, either by not selecting it or by a manifest flag
   with a stated reason. The gate MUST fail if an unflagged near-tie fixture is in the pipeline set.
@@ -386,7 +401,8 @@ deliberately missing.
 
 - **FR-027**: The shared fixture set MUST gain: a two-face photo (meeting FR-016 so it is not a near-tie), a
   no-face image (the existing synthetic checkerboard MAY serve), one image for each of the eight EXIF
-  orientations, an image of at least 50 megapixels, a corrupt (undecodable) image file, and a PNG with
+  orientations, an image of at least 50 megapixels (generated reproducibly by upscaling an existing private
+  face fixture, so it can be classified; it stays private), a corrupt (undecodable) image file, and a PNG with
   transparency.
 - **FR-028**: Fixtures with no real face MUST be synthetic and generated reproducibly by the existing
   synthetic-fixture tool; fixtures with a real face follow FR-020.
@@ -430,9 +446,9 @@ deliberately missing.
 - **FR-039**: The iOS cache MUST follow the same main-only save rule as FR-032.
 - **FR-040**: The iOS job's log MUST show whether the cache was restored and how much of the build it
   served (for example hit statistics), so the maintainer can tell a warm run from a cold one.
-- **FR-041**: When SC-007 is met, this feature MUST amend 001 SC-003 back to "every CI job finishes in under
-  30 minutes" and lower the iOS job's time limit to match warm runs while still allowing a cold run to
-  finish (45 minutes stays as the cold-run limit if needed; the amendment states which).
+- **FR-041**: When SC-007 is met, this feature MUST amend 001 SC-003 to "every CI job finishes in under
+  30 minutes with a warm cache; a cold iOS run finishes in under 45 minutes". The iOS job's time limit
+  stays at 45 minutes so a cold run can still finish.
 - **FR-042**: The cache MUST NOT change any result: golden and end-to-end results with a warm cache MUST
   equal those of a cold build of the same commit.
 
