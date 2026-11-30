@@ -18,6 +18,11 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
       env.ANDROID_SERIAL = serial;
       await device.install(testApkPath(ctx.artifactsDir));
     },
+    pageSize: async () => {
+      const result = await device.adbRun(['shell', 'getconf', 'PAGE_SIZE'], { timeoutMs: 30_000 });
+      const value = Number(result.output.trim().split(/\s+/).at(-1));
+      return result.exitCode === 0 && Number.isInteger(value) && value > 0 ? value : undefined;
+    },
     startRecording: (dir) => startAndroidRecording(device.adb, device.serial, dir, { run: (c, a, o) => ctx.run(c, a, o) }),
   };
 }

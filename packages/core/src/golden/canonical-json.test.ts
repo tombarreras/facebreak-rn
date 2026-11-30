@@ -49,3 +49,22 @@ describe('toCanonicalJson', () => {
     );
   });
 });
+
+describe('toCanonicalJson and the 009 fields', () => {
+  it('keeps the face census of pipeline outputs, after faceFound', () => {
+    const out = { ...output('jaw/pipeline-01'), faceCount: 2, faceAreas: [900, 400] };
+    const text = toCanonicalJson('reference', reference('JawModel5', [out], 'pipeline'));
+    const written = (JSON.parse(text) as { outputs: Record<string, unknown>[] }).outputs[0] ?? {};
+    expect(Object.keys(written)).toEqual(['fixtureId', 'inputSha256', 'faceFound', 'faceCount', 'faceAreas', 'topLabels', 'scores']);
+    expect(written.faceAreas).toEqual([900, 400]);
+  });
+
+  it('keeps per-fixture approvedBy and pipelineExcluded, and writes nothing for absent fields', () => {
+    const m = manifest();
+    const fixtures = m.fixtures.map((f, i) => (i === 0 ? { ...f, approvedBy: 'claude (delegated by tombarreras)' } : f));
+    const parsed = JSON.parse(toCanonicalJson('manifest', { ...m, fixtures })) as { fixtures: Record<string, unknown>[] };
+    expect(parsed.fixtures[0]?.approvedBy).toBe('claude (delegated by tombarreras)');
+    expect(parsed.fixtures[1]).not.toHaveProperty('approvedBy');
+    expect(parsed.fixtures[1]).not.toHaveProperty('pipelineExcluded');
+  });
+});

@@ -32,7 +32,7 @@ describe('golden:record-ios', () => {
       error: null,
       results: [
         { fixtureId: 'x/model-01', model: model.name, level: 'model', modelSha256: model.sha256, inputSha256: 'a'.repeat(64), faceFound: true, topLabels: [labels[0] ?? ''], scores, durationMs: 1 },
-        { fixtureId: 'x/pipeline-01', model: model.name, level: 'pipeline', modelSha256: model.sha256, inputSha256: 'b'.repeat(64), faceFound: true, topLabels: [labels[0] ?? ''], scores, durationMs: 1 },
+        { fixtureId: 'x/pipeline-01', model: model.name, level: 'pipeline', modelSha256: model.sha256, inputSha256: 'b'.repeat(64), faceFound: true, faceCount: 2, faceAreas: [30000, 12000], topLabels: [labels[0] ?? ''], scores, durationMs: 1 },
       ],
       ...overrides,
     };
@@ -46,6 +46,8 @@ describe('golden:record-ios', () => {
     const reference = parseReferenceFile(JSON.parse(readFileSync(path, 'utf8')), lock.models[0]?.labels);
     expect(reference).toMatchObject({ recorder: RESULTS_RECORDER, runtimeVersion: 'react-native-fast-tflite 3.0.1', device: 'iPhone 17 Pro (iOS 26.5)', recordedAt: '2026-11-29T16:13:16.345Z' });
     expect(reference.outputs[0]?.scores[lock.models[0]?.labels[0] ?? '']).toBe(0.601563);
+    // 009: the census is copied unchanged.
+    expect(reference.outputs[0]).toMatchObject({ faceCount: 2, faceAreas: [30000, 12000] });
     expect(existsSync(join(root, 'golden', 'references', 'ios', 'model'))).toBe(false);
     expect(existsSync(join(root, 'golden', 'references', 'pipeline'))).toBe(false);
   });

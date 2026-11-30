@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import type { VerifyRun } from '@facebreak/core';
 
-import { annotations, summaryMarkdown } from './step-summary.ts';
+import { annotations, ccacheLine, nativeLine, parseCcacheStats, summaryMarkdown } from './step-summary.ts';
 
 const run: VerifyRun = {
   mode: 'fast',
@@ -37,5 +40,31 @@ describe('step summary', () => {
   it('escapes newlines and percent signs in annotations', () => {
     const [line] = annotations({ ...run, checks: [{ id: 'lint', status: 'fail', reason: '100%\nbad', durationMs: 0, attempts: 1, details: [] }] });
     expect(line).toBe('::error title=verify lint::100%25%0Abad');
+  });
+});
+
+describe('native-16kb line (009 contracts/native-16kb.md)', () => {
+  it('names the number of libraries, the ABIs and the verdict', () => {
+    const lib = { name: 'a.so' } as never;
+    expect(nativeLine({ libraries: [lib, lib, lib], abis: ['arm64-v8a', 'x86_64'], verdict: 'pass' })).toBe('native-16kb: 3 libraries, arm64-v8a x86_64, pass');
+    expect(nativeLine({ libraries: [], abis: [], verdict: 'fail' })).toBe('native-16kb: 0 libraries, no ABIs, fail');
+  });
+});
+
+describe('iOS ccache line (009 FR-040)', () => {
+  const stats = readFileSync(join(__dirname, '__fixtures__', 'ccache-stats.txt'), 'utf8');
+
+  it('parses hits and misses from ccache --show-stats --verbose', () => {
+    expect(parseCcacheStats(stats)).toEqual({ hits: 2301, misses: 111 });
+  });
+
+  it('writes hits, misses, hit rate and whether the cache was restored', () => {
+    expect(ccacheLine(parseCcacheStats(stats) ?? { hits: -1, misses: -1 }, true)).toBe('iOS ccache: 2301 hits, 111 misses (95.4%), cache restored');
+    expect(ccacheLine({ hits: 0, misses: 900 }, false)).toBe('iOS ccache: 0 hits, 900 misses (0.0%), cache missed');
+    expect(ccacheLine({ hits: 0, misses: 0 }, false)).toBe('iOS ccache: 0 hits, 0 misses (0.0%), cache missed');
+  });
+
+  it('returns undefined for output without statistics', () => {
+    expect(parseCcacheStats('ccache: command not found')).toBeUndefined();
   });
 });

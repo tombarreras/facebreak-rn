@@ -99,3 +99,12 @@ describe('compare (pipeline level)', () => {
     expect(f?.message).toContain('the reference');
   });
 });
+
+describe('compare and the face census (009 contracts/golden-amendments.md)', () => {
+  it('does not compare census values: detector output differs between builds', () => {
+    const out = { ...output('character-flaws/pipeline-01', { A: 0.1, B: 0.5, C: 0.4 }), faceCount: 2, faceAreas: [2000, 900] };
+    const pipelineRef = reference('CharacterFlawsModel3', [out], 'pipeline');
+    const [finding] = compare(pipelineRef, [resultFor(pipelineRef, out, { faceCount: 1, faceAreas: [1500] })], 'ios');
+    expect(finding?.status).toBe('pass');
+  });
+});

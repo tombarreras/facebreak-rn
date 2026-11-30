@@ -1,11 +1,11 @@
 // The verify harness: plans the run, runs every registered check in contract order, resolves
 // blocked checks, writes artifacts/verify/summary.json and prints the summary
 // (contracts/verify-cli.md; research §10, A-29).
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-import type { CheckResult, VerifyRun } from '@facebreak/core';
-import { blockingPrerequisite, exitCodeFor, formatSummary, planRun, REASON_IOS_UNAVAILABLE, resolveBlocked, VerifyArgumentError } from '@facebreak/core';
+import type { CheckId, CheckResult, VerifyRun } from '@facebreak/core';
+import { blockingPrerequisite, checkById, exitCodeFor, formatSummary, planRun, REASON_IOS_UNAVAILABLE, resolveBlocked, VerifyArgumentError } from '@facebreak/core';
 
 import { parseVerifyArgs, UsageError, USAGE } from './cli.ts';
 import type { HostDetails } from './host.ts';
@@ -15,6 +15,29 @@ import type { CheckContext, RunnerRegistry } from './types.ts';
 
 export const REASON_NOT_IMPLEMENTED = 'not implemented';
 export const REASON_IOS_REQUIRED_IN_CI = 'iOS unavailable on this CI runner (xcrun failed): the iOS job must run its iOS checks';
+
+/**
+ * The output a check leaves for checks in later CI jobs (009 contracts/verify-cli-amendments.md):
+ * with `--job`, a dependency that belongs to another job is satisfied when its output exists, and
+ * the dependent check is `not-run` otherwise. A dependency with no entry here (golden-preflight)
+ * gates its own, earlier job, which the later job needs (research, Assumptions A-22).
+ */
+export const DEPENDENCY_OUTPUTS: Partial<Record<CheckId, (artifactsDir: string) => string>> = {
+  'build-android': (artifactsDir) => join(artifactsDir, 'build', 'android', 'app-test.apk'),
+  'build-ios': (artifactsDir) => join(artifactsDir, 'build', 'ios', 'DerivedData'),
+};
+
+/** The first dependency outside the job whose output is missing, as a not-run reason. */
+export function missingJobDependency(id: CheckId, inPlan: ReadonlySet<CheckId>, artifactsDir: string, rel: (path: string) => string): string | undefined {
+  for (const dep of checkById(id).dependsOn) {
+    if (inPlan.has(dep)) continue;
+    const output = DEPENDENCY_OUTPUTS[dep];
+    if (output && !existsSync(output(artifactsDir))) {
+      return `${dep} (CI job ${checkById(dep).ciJob}) output ${rel(output(artifactsDir))} not found`;
+    }
+  }
+  return undefined;
+}
 
 export interface HarnessOptions {
   readonly argv: readonly string[];
@@ -60,6 +83,7 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
     mode: args.mode,
     host,
     ...(args.only ? { only: args.only } : {}),
+    ...(args.job ? { job: args.job } : {}),
     ...(args.platform ? { platform: args.platform } : {}),
   });
 
@@ -70,7 +94,8 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
   mkdirSync(verifyDir, { recursive: true });
   const rel = (path: string) => toPosix(relative(repoRoot, path));
 
-  const requireIos = Boolean(env.CI) && args.platform === 'ios';
+  const requireIos = Boolean(env.CI) && plan.platform === 'ios';
+  const inPlan = new Set(plan.steps.map((s) => s.id));
   const startedAt = new Date().toISOString();
   const results: CheckResult[] = [];
   for (const step of plan.steps) {
@@ -104,6 +129,13 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
       });
       continue;
     }
+    const missing = plan.job ? missingJobDependency(step.id, inPlan, artifactsDir, rel) : undefined;
+    if (missing) {
+      log(`[verify] not run: ${missing}
+`);
+      results.push({ id: step.id, status: 'not-run', reason: missing, durationMs: 0, attempts: 1, details: [logRelPath] });
+      continue;
+    }
     const runner = options.runners[step.id];
     if (!runner) {
       log(`[verify] ${step.id}: ${REASON_NOT_IMPLEMENTED} (research A-29)\n`);
@@ -128,6 +160,7 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
       mode: plan.mode,
       env,
       ci: Boolean(env.CI),
+      ...(plan.job ? { job: plan.job } : {}),
       log,
       rel,
       run: (command, commandArgs, runOptions) =>
@@ -170,6 +203,7 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
     mode: plan.mode,
     gate: plan.gate,
     ...(plan.only ? { only: plan.only } : {}),
+    ...(plan.job ? { job: plan.job } : {}),
     ...(plan.platform ? { platform: plan.platform } : {}),
     host: { os: host.os, iosAvailable: host.iosAvailable, androidAvailable: host.androidAvailable },
     startedAt,

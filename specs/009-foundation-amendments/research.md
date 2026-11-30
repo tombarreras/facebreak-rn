@@ -118,6 +118,54 @@ Plan-stage assumptions (2026-11-30):
   PR's own runs save nothing, so deleting before merge has the same effect. It is repeated (idempotently)
   by the main-only prune step on main's first run after merge. Recorded here when done.
 
+Implement-stage assumptions (2026-11-30):
+
+- **A-22 Dependencies outside a `--job`**: with `--job`, a dependency that runs in another CI job is
+  satisfied when its output exists: `build-android` leaves `artifacts/build/android/app-test.apk`,
+  `build-ios` leaves `artifacts/build/ios/DerivedData`. `golden-preflight` leaves no file the
+  `android` job can see (each job starts on a fresh runner and the verify folder is reset per run), so
+  it is treated as satisfied: it gates `android-build`, which the `android` job needs. A `--job` run
+  is never a completion gate, and `--job` implies full mode (with the job's platform).
+- **A-23 Starting point (T001)**: `npm ci`, `npm run assets:fetch` (113 assets up to date) and
+  `npm run verify:fast` passed on this branch before any change (`secrets` is `not-run`: gitleaks is
+  not installed on the dev machine). `git ls-files src/testing` matches A-6; the two generated maps
+  exist in the working tree and are gitignored, as A-6 says.
+- **A-24 Each job prunes its own cache prefixes**: the contract's example prunes `gradle-,ccache-,ios-`
+  in one step, but `android-build` cannot know the Xcode version in the iOS keys and would delete
+  main's iOS caches. So `android-build` prunes `gradle-Linux-` and `ccache-Linux-` (keeping its two
+  current keys) and the iOS warm run prunes `ios-ccache-` and `ios-pods-` (keeping its two). Both
+  also delete every cache whose ref is not `refs/heads/main` (setup-node's npm caches excepted), so
+  FR-035's cleanup repeats on every main run.
+- **A-25 The synthetic no-face fixture has no machine-checked property**: `synthetic/checkerboard`
+  (a black and white checkerboard, 001) is the no-face still for 004. A `faces: 0` property can only
+  be measured by ML Kit, which neither the dev machine nor preflight can run, and the checkerboard
+  is not a pipeline fixture, so it has no census. It is therefore listed as before, and only the
+  still images whose property sharp can measure (orientation, pixels, alpha, decodability) or whose
+  census exists (`still/two-faces` through `sharesFileWith`) carry a `property`.
+- **A-26 Recording needs record-references.yml on main**: GitHub dispatches a `workflow_dispatch`
+  workflow only when the file exists on the default branch, and the recording jobs are the only
+  way to record the x86_64 and arm64 sets without the maintainer's phone (A-10). The new pipeline
+  fixtures cannot land before their references (preflight's reference coverage fails on a manifest
+  fixture without references, and the census rules switch on in the same commit, T079). Decision:
+  this pull request lands everything except the new fixtures, the recording round and the 001
+  FR-007 note (T077, T079 to T081, T089); the census rules stay switched off
+  (`CENSUS_RULES_ENABLED = false`), so main never sees a failing or weakened preflight. Those tasks
+  run in a follow-up pull request once `record-references.yml` is on main. No maintainer action is
+  needed for it.
+- **A-27 Prebuilt npm libraries are checked too**: `.so` files that npm packages ship under their
+  `android/` folders (build outputs excluded) are checked with source `npm` (storage `n/a`), and
+  attribute APK libraries of the same name and ABI. None exist on this branch (scan: 0 files).
+- **A-28 Selector behaviour kept from 001**: a full selection still takes pipeline originals only
+  from the model-level picks (001's rule, and the 001 test asserting it is unchanged). Only a
+  `--models` run from the command line (`searchHeldOut`) also searches the rest of the held-out
+  split, which is what 009 needs to reach the new minimums. The 001 test that asserted the
+  EyeColorModel3 pipeline folder `features-eyes` now asserts `features`: that literal is wrong per
+  A-9 (eye strips contain no face), not a weakened check.
+- **A-29 The approval rule is on now**: `unapproved-fixture` needs no new references, and every
+  fixture on main is approved through the manifest-level `approvedBy: "tombarreras"`, so it is
+  enforced immediately. The test-support manifest used by the runner tests now sets an approver,
+  because an "everything present and current" manifest must be approved.
+
 ## Decisions
 
 ### R-1 16 KB check: a TypeScript ELF and ZIP reader, no external tool
@@ -346,3 +394,20 @@ None yet in this stage. Fixture selection approvals (FR-022) are recorded here w
 one entry per photo: fixture id, dataset folder and file, licence field, why chosen, what was checked
 (a single clear face or a clear largest face; face detected on every platform per the census; no
 near-tie; licence field noted; nothing offensive in the labels it would receive) and the decision.
+
+## Planted failures
+
+Each plant was made in the working copy, run, and reverted; none was committed (SC-001).
+
+| Area | Plant | Result | Date |
+|------|-------|--------|------|
+| Gate (§1) | Definition `demo` added to `CHECKS` with no runner | `scripts/verify/checks/index.test.ts` failed with `demo has no runner` | 2026-11-30 |
+| Release guard (§2) | `stubFor` in a scratch copy of `metro.config.js` returns null for `fake-frame-source.ts` (and the `src/testing/` modules it imports, which otherwise stop the production export for lack of a stub) | `fail`: `surface fake-frame-source (001-test-ci-foundation FR-006): marker FACEBREAK_FAKE_FRAME_SOURCE found in production bundle artifacts/release-guard/export/_expo/static/js/android/entry-….hbc (+103 more)`; the log also named `test-asset-maps` LEAKED and the fixture files found | 2026-11-30 |
+| Release guard (§2) | Same for `golden-runner.ts` (and its imports) | `fail`: `surface golden-runner (001-test-ci-foundation FR-010): marker FACEBREAK_GOLDEN_RUNNER found in production bundle …` | 2026-11-30 |
+| Release guard (§2) | Same for the generated maps (`test-asset-maps`): they leak with either module above | `surface test-asset-maps (001-test-ci-foundation FR-006): marker FACEBREAK_TEST_ASSET_MAP found in production bundle …` in both runs | 2026-11-30 |
+| Release guard (§2) | `src/testing/new-fake.ts` with no registry entry | `fail` in 0 s (pass 1, before any export): `src/testing/new-fake.ts is not registered: add it to an entry in scripts/verify/release-guard/surfaces.json (see README.md)` | 2026-11-30 |
+| Release guard (§2) | `golden-runner` entry lists `old-runner.ts`, which does not exist | `fail`: `surface golden-runner lists src/testing/old-runner.ts, which does not exist: remove it from the registry` | 2026-11-30 |
+| Release guard (§2) | Marker `FACEBREAK_NEVER_USED` added to `golden-runner` | `fail`: `surface golden-runner: marker FACEBREAK_NEVER_USED is not in any of its modules` | 2026-11-30 |
+| Still images (§5) | `fixtures/synthetic/still/transparent.png` replaced by an opaque PNG, checksum updated in `synthetic.json` | `golden-preflight` `fail`: `still/transparent: expected alpha, found no alpha channel` | 2026-11-30 |
+| 16 KB (§3, unit level) | Synthetic `.so` with `p_align` 4096; the same library DEFLATED in an APK; an APK with no `lib/` (built in `packages/core/src/native/*.test.ts` and `scripts/verify/checks/native-16kb.test.ts`) | `segment alignment 4096 < 16384`, `stored compressed in <package>; cannot be loaded in place`, `no native libraries found in <package>`, each asserted by a unit test. The repeat on a copy of the real APK (T040) needs the CI-built APK | 2026-11-30 |
+| Census (§5, unit level) | Areas `[1000, 970]` and `[1000, 800]`; a pipeline output without `faceCount`; manifest approver null | `near-tie` naming fixture, set and both areas; `[1000, 800]` passes; `census-missing` naming file and fixture; `<fixture> has no approver` (unit tests in `packages/core/src/golden/preflight.test.ts`). The repeat on committed references waits for the recording round (A-26) | 2026-11-30 |

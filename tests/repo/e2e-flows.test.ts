@@ -43,3 +43,19 @@ describe('e2e/flows', () => {
     expect(steps.at(-1)).toEqual({ takeScreenshot: `${flow.replace(/\.yaml$/, '')}-end` });
   });
 });
+
+// 009 FR-004, contracts/native-16kb.md: flows join the 16 KB lane with the `16kb` tag.
+describe('e2e/flows tags', () => {
+  const DOCUMENTED_TAGS = ['16kb'];
+  const config = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[0]?.toJS() as { tags?: unknown };
+
+  it('tags smoke.yaml 16kb, so it runs on the 16 KB-page emulator', () => {
+    expect(config('smoke.yaml').tags).toEqual(expect.arrayContaining(['16kb']));
+  });
+
+  it.each(flows)('%s uses only documented tags', (flow) => {
+    const tags = config(flow).tags ?? [];
+    expect(Array.isArray(tags)).toBe(true);
+    for (const tag of tags as unknown[]) expect(DOCUMENTED_TAGS).toContain(tag);
+  });
+});

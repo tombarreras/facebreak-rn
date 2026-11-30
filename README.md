@@ -42,13 +42,20 @@ npm run verify:fast                          # static checks, unit tests, releas
 npm run verify                               # everything, including builds, on-device golden tests and Maestro flows
 npm run verify -- --only <id>[,<id>...]      # selected checks (never counts as done)
 npm run verify -- --platform android|ios     # limit device checks to one platform
+npm run verify -- --job <ci-job>             # the checks one CI job runs (static, android-build, android, android-16kb, ios)
 ```
 
 The checks, statuses, output and exit codes are defined in
 [contracts/verify-cli.md](specs/001-test-ci-foundation/contracts/verify-cli.md). Every run writes
 `artifacts/verify/summary.json` and one log per check under `artifacts/verify/`. A check is never
 reported as `pass` unless it ran and passed; golden checks fail, never skip, when models or fixtures
-are missing. `--only` and fast mode print `NOT A COMPLETION GATE`.
+are missing. `--only`, `--job` and fast mode print `NOT A COMPLETION GATE`.
+
+To add a check, see [scripts/verify/README.md](scripts/verify/README.md): one definition and one
+runner, and it runs in its CI job. Test-only code under `src/testing/` must be registered with the
+release guard: see [scripts/verify/release-guard/README.md](scripts/verify/release-guard/README.md).
+Android native libraries are checked for 16 KB pages by `native-16kb` (after `build-android`), and
+flows tagged `16kb` also run on a 16 KB-page emulator in the CI job `android-16kb`.
 
 A change is done when **both** hold:
 
@@ -92,6 +99,19 @@ research A-50) come from this app's own iOS CI run. Download the run's `verify-i
 (`gh run download <run id> -n verify-ios -D <dir>`) and run
 `npm run golden:record-ios -- --results <dir>/golden/ios/results.json --device "<simulator (iOS version)>"`.
 
+Without an arm64 phone or a local x86_64 emulator, CI records the default (arm64) or x86_64 set:
+`gh workflow run record-references.yml -f set=x86_64` (or `-f set=arm64`), then
+`gh run download <run id> -n references-x86_64` and copy the JSON files into `golden/references/`.
+The workflow checks the native app out read-only and uploads only reference JSON (009 R-7).
+
+Every pipeline output carries a face census (`faceCount`, the two largest `faceAreas`), written by
+the recorders. A fixture whose two largest faces are within 5% of each other is a near-tie: give it
+`pipelineExcluded: { "reason": "..." }` in the manifest or select another photo. At least one pipeline
+fixture must have a largest face at least 20% larger than the next on every platform. Each model
+needs its minimum of pipeline fixtures (`MIN_PIPELINE_FIXTURES`). `npm run golden:e2e-fixtures`
+prints the pipeline fixtures whose top label is stable enough (margin above 0.02 in every set) for
+end-to-end flows.
+
 Commit changed references on their own, with a message that says **why** the outputs changed (for
 example a new model version or a runtime upgrade), as required by constitution Principle IV. A
 reference whose model checksum no longer matches the lock fails `golden-preflight` with
@@ -102,6 +122,14 @@ reference whose model checksum no longer matches the lock fails `golden-prefligh
 - `npm run fixtures:select -- --dataset <dataset root>` chooses the fixtures deterministically and
   writes `golden/fixtures.manifest.json` plus a contact sheet for review
   (`fixtures/private/contact-sheet.png`). The maintainer reviews it and sets `approvedBy`.
+  `--models A,B` re-selects only those models and keeps every other fixture; new fixtures carry
+  their own `approvedBy`. `--census <golden-results.json | golden/references>` drops pipeline
+  fixtures that were near-ties or had no face and picks replacements.
+- `npm run fixtures:synthetic` regenerates the committed synthetic frames and the still images for
+  004 (`fixtures/synthetic/still/`: EXIF orientations 1 to 8, a transparent PNG, a corrupt JPEG),
+  each listed in `fixtures/synthetic/synthetic.json` with the property `golden-preflight` verifies.
+- `npm run fixtures:still -- --dataset <root> --two-faces <pipeline fixture> --face <fixture>` writes
+  the private still images (`still/two-faces`, `still/50mp`) and their manifest entries.
 - `npm run fixtures:publish -- --repo <local faces-ml-models checkout>` prepares a commit with the
   fixture images in the private repository; the maintainer pushes it and updates
   `source.commit` in `golden/models.lock.json`.

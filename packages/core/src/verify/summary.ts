@@ -39,7 +39,7 @@ function rowLines(result: CheckResult): string[] {
 }
 
 function headerLine(run: VerifyRun): string {
-  const scope = run.only ? `${run.mode}, --only ${run.only.join(',')}` : run.mode;
+  const scope = run.only ? `${run.mode}, --only ${run.only.join(',')}` : run.job ? `${run.mode}, --job ${run.job}` : run.mode;
   const platform = run.platform ? `, --platform ${run.platform}` : '';
   const ios = run.host.iosAvailable ? '' : ', iOS unavailable on this host';
   return `FaceBreak verify (${scope}${platform}) - ${run.host.os}${ios}`;

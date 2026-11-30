@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import type { Host } from './run-plan.ts';
+import { CHECKS } from './check-ids.ts';
 import { planRun, VerifyArgumentError } from './run-plan.ts';
 
 const windows: Host = { os: 'windows', iosAvailable: false, androidAvailable: true };
@@ -19,8 +20,10 @@ describe('planRun', () => {
     const plan = planRun({ mode: 'fast', host: mac });
     expect(skipped(plan)).toEqual({
       'build-android': 'fast mode',
+      'native-16kb': 'fast mode',
       'golden-android': 'fast mode',
       'e2e-android': 'fast mode',
+      'e2e-android-16kb': 'fast mode',
       'build-ios': 'fast mode',
       'golden-ios': 'fast mode',
       'e2e-ios': 'fast mode',
@@ -43,9 +46,9 @@ describe('planRun', () => {
     expect(skipped(plan)['build-ios']).toBe('iOS unavailable on this host');
   });
 
-  it('full mode on macOS runs all 13 checks in contract order', () => {
+  it('full mode on macOS runs every check in contract order', () => {
     const plan = planRun({ mode: 'full', host: mac });
-    expect(toRun(plan)).toHaveLength(13);
+    expect(toRun(plan)).toEqual(CHECKS.map((c) => c.id));
     expect(plan.gate).toBe(true);
   });
 
@@ -82,5 +85,42 @@ describe('planRun', () => {
 
   it('an empty --only list is an argument error', () => {
     expect(() => planRun({ mode: 'full', host: mac, only: [] })).toThrow(VerifyArgumentError);
+  });
+});
+
+describe('planRun --job (009 contracts/verify-cli-amendments.md)', () => {
+  it('--job static runs the six static checks in full mode, with no platform', () => {
+    const plan = planRun({ mode: 'fast', host: windows, job: 'static' });
+    expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets']);
+    expect(plan.mode).toBe('full');
+    expect(plan.job).toBe('static');
+    expect(plan.platform).toBeUndefined();
+    expect(plan.gate).toBe(false);
+  });
+
+  it('--job android-build selects the android-build checks with platform android', () => {
+    const plan = planRun({ mode: 'full', host: windows, job: 'android-build' });
+    expect(plan.steps.map((s) => s.id)).toEqual(CHECKS.filter((c) => c.ciJob === 'android-build').map((c) => c.id));
+    expect(plan.steps.map((s) => s.id)).toEqual(expect.arrayContaining(['golden-preflight', 'build-android']));
+    expect(plan.platform).toBe('android');
+  });
+
+  it('--job ios selects the iOS checks with platform ios', () => {
+    const plan = planRun({ mode: 'full', host: mac, job: 'ios' });
+    expect(toRun(plan)).toEqual(['build-ios', 'golden-ios', 'e2e-ios']);
+    expect(plan.platform).toBe('ios');
+  });
+
+  it('--job together with --only is an argument error', () => {
+    expect(() => planRun({ mode: 'full', host: mac, job: 'static', only: ['unit'] })).toThrow(/--job cannot be combined with --only/);
+  });
+
+  it('an unknown job is an argument error listing the valid jobs', () => {
+    expect(() => planRun({ mode: 'full', host: mac, job: 'android-emulator' })).toThrow(VerifyArgumentError);
+    expect(() => planRun({ mode: 'full', host: mac, job: 'android-emulator' })).toThrow(/static, android-build, android, android-16kb, ios/);
+  });
+
+  it('a --platform that contradicts the job is an argument error', () => {
+    expect(() => planRun({ mode: 'full', host: mac, job: 'ios', platform: 'android' })).toThrow(VerifyArgumentError);
   });
 });

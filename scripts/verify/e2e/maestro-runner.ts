@@ -17,6 +17,8 @@ export interface FlowRunnerDeps {
   readonly run: (command: string, args: readonly string[], options: { readonly timeoutMs: number; readonly env?: NodeJS.ProcessEnv }) => Promise<CommandResult>;
   readonly startRecording: (attemptDir: string) => Recording;
   readonly env?: NodeJS.ProcessEnv;
+  /** Extra maestro arguments, e.g. ['--include-tags', '16kb'] (009 FR-004). */
+  readonly extraArgs?: readonly string[];
 }
 
 export interface FlowOutcome {
@@ -48,7 +50,7 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
     const recording = deps.startRecording(attemptDir);
     let result: CommandResult;
     try {
-      result = await deps.run(deps.maestro, ['test', flowPath, '--test-output-dir', attemptDir], {
+      result = await deps.run(deps.maestro, ['test', flowPath, ...(deps.extraArgs ?? []), '--test-output-dir', attemptDir], {
         timeoutMs: FLOW_TIMEOUT_MS,
         ...(deps.env ? { env: deps.env } : {}),
       });

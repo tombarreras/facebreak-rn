@@ -32,6 +32,15 @@ describe('scripts/fixtures/generate-map.ts', () => {
     expect(text.match(/require\(/g)).toHaveLength(5);
   });
 
+  // 009 FR-010: the release guard looks for this marker in the test and production bundles.
+  it('puts the FACEBREAK_TEST_ASSET_MAP marker into both maps as a runtime string value', () => {
+    generateFixtureMap(root);
+    for (const file of ['fixtures.generated.ts', 'models.generated.ts']) {
+      const text = readFileSync(join(root, 'src', 'testing', file), 'utf8');
+      expect(text).toContain("export const TEST_ASSET_MAP_MARKER = \"FACEBREAK_TEST_ASSET_MAP\";");
+    }
+  });
+
   it('still writes the synthetic entries when fixtures/private/ is missing', () => {
     mkdirSync(join(root, 'golden'));
     writeFileSync(

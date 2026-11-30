@@ -1,0 +1,208 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+import { fakeContext } from '../test-support/fake-context.ts';
+import type { ReleaseGuardReport } from './release-guard.ts';
+import { releaseGuard, scanExport, SENTINEL } from './release-guard.ts';
+
+const repoRoot = resolve(__dirname, '..', '..', '..');
+const committedSynthetic = join(repoRoot, 'fixtures', 'synthetic');
+const committedRegistry = join(repoRoot, 'scripts', 'verify', 'release-guard', 'surfaces.json');
+
+const MARKERS = ['FACEBREAK_FAKE_FRAME_SOURCE', 'FACEBREAK_GOLDEN_RUNNER', 'FACEBREAK_TEST_ASSET_MAP'];
+/** A test-variant bundle that contains every marker. */
+const TEST_BUNDLE = `bundle ${MARKERS.join(' ')}`;
+
+describe('release-guard', () => {
+  let root: string;
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-guard-'));
+
+    mkdirSync(join(root, 'fixtures', 'synthetic'), { recursive: true });
+    writeFileSync(join(root, 'fixtures', 'synthetic', 'gradient.png'), readFileSync(join(committedSynthetic, 'gradient.png')));
+    writeFileSync(
+      join(root, 'fixtures', 'synthetic', 'synthetic.json'),
+      JSON.stringify({ version: 1, fixtures: [{ id: 'synthetic/gradient', frames: ['gradient.png'] }] }),
+    );
+    // The committed registry and src/testing/ modules that satisfy it.
+    mkdirSync(join(root, 'scripts', 'verify', 'release-guard'), { recursive: true });
+    writeFileSync(join(root, 'scripts', 'verify', 'release-guard', 'surfaces.json'), readFileSync(committedRegistry));
+    mkdirSync(join(root, 'src', 'testing'), { recursive: true });
+    writeFileSync(join(root, 'src', 'testing', 'fake-frame-source.ts'), "const SENTINEL = 'FACEBREAK_FAKE_FRAME_SOURCE';");
+    writeFileSync(join(root, 'src', 'testing', 'fake-frame-source.test.ts'), 'test');
+    writeFileSync(join(root, 'src', 'testing', 'fixture-assets.ts'), 'export {};');
+    writeFileSync(join(root, 'src', 'testing', 'golden-runner.ts'), "export const GOLDEN_RUNNER_MARKER = 'FACEBREAK_GOLDEN_RUNNER';");
+  });
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  /**
+   * A fake `expo export`: the test variant writes a bundle per platform with every marker (or
+   * `testFiles`); the production variant writes the given files.
+   */
+  function exporter(files: Record<string, string | Buffer>, exitCode = 0, testFiles?: Record<string, string>) {
+    return fakeContext({
+      id: 'release-guard',
+      repoRoot: root,
+      answer: ({ args, options }) => {
+        const out = args[args.indexOf('--output-dir') + 1] ?? '';
+        const variant = options.env?.APP_VARIANT;
+        const write = variant === 'test' ? (testFiles ?? { '_expo/static/js/android/index.hbc': TEST_BUNDLE, '_expo/static/js/ios/index.hbc': TEST_BUNDLE }) : files;
+        if (variant === 'test' || exitCode === 0) {
+          for (const [name, content] of Object.entries(write)) {
+            const path = join(out, name);
+            mkdirSync(join(path, '..'), { recursive: true });
+            writeFileSync(path, content);
+          }
+        }
+        const code = variant === 'production' ? exitCode : 0;
+        return { exitCode: code, output: code === 0 ? 'Exported' : 'Error: Unable to resolve module', tail: 'Error: Unable to resolve module' };
+      },
+    });
+  }
+
+  const readReport = () => JSON.parse(readFileSync(join(root, 'artifacts', 'verify', 'release-guard', 'report.json'), 'utf8')) as ReleaseGuardReport;
+
+  it('fails when a bundle contains the sentinel, naming the bundle path', async () => {
+    const ctx = exporter({ '_expo/static/js/android/index-abc.hbc': `xx${SENTINEL}yy`, '_expo/static/js/ios/index-def.hbc': 'clean' });
+    const outcome = await releaseGuard(ctx);
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain(SENTINEL);
+    expect(outcome.reason).toContain('artifacts/release-guard/export/_expo/static/js/android/index-abc.hbc');
+    expect(outcome.reason).toContain('surface fake-frame-source (001-test-ci-foundation FR-006)');
+  });
+
+  it('fails when an exported asset is identical to a fixture file', async () => {
+    const ctx = exporter({
+      '_expo/static/js/android/index.hbc': 'clean',
+      'assets/0123abcd': readFileSync(join(committedSynthetic, 'gradient.png')),
+    });
+    const outcome = await releaseGuard(ctx);
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('fixtures/synthetic/gradient.png');
+    expect(outcome.reason).toContain('artifacts/release-guard/export/assets/0123abcd');
+    expect(readReport().fixturesInProduction).toEqual(['artifacts/release-guard/export/assets/0123abcd']);
+  });
+
+  it('passes a clean export and runs expo export for both platforms with APP_VARIANT=production', async () => {
+    const ctx = exporter({ '_expo/static/js/android/index.hbc': 'clean', '_expo/static/js/ios/index.hbc': 'clean', 'assets/icon': 'icon' });
+    const outcome = await releaseGuard(ctx);
+    expect(outcome).toMatchObject({ status: 'pass' });
+    const call = ctx.commands.find((c) => c.options.env?.APP_VARIANT === 'production');
+    expect(call?.args).toEqual(expect.arrayContaining(['export', '--platform', 'android', 'ios', '--output-dir']));
+    expect(call?.options.env?.APP_VARIANT).toBe('production');
+  });
+
+  it('fails when the export command fails', async () => {
+    const outcome = await releaseGuard(exporter({}, 1));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toMatch(/production export exited with code 1/);
+  });
+
+  it('fails when the export wrote no bundle', async () => {
+    const outcome = await releaseGuard(exporter({ 'assets/icon': 'icon' }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('no bundle');
+  });
+
+  it('regenerates the fixture map before exporting', async () => {
+    await releaseGuard(exporter({ '_expo/static/js/android/index.hbc': 'clean' }));
+    expect(readFileSync(join(root, 'src', 'testing', 'fixtures.generated.ts'), 'utf8')).toContain('synthetic/gradient');
+  });
+
+  it('scanExport reports nothing for a missing export directory', () => {
+    expect(scanExport(root, join(root, 'nope'), join(root, 'fixtures'))).toEqual([]);
+  });
+
+  // 009 contracts/release-guard.md
+  describe('registry passes (009)', () => {
+    const clean = { '_expo/static/js/android/index.hbc': 'clean', '_expo/static/js/ios/index.hbc': 'clean' };
+
+    it('runs pass 1 before any export and fails fast on a registry problem', async () => {
+      writeFileSync(join(root, 'scripts', 'verify', 'release-guard', 'surfaces.json'), JSON.stringify({ version: 1, surfaces: [{ name: 'Bad Name' }] }));
+      const ctx = exporter(clean);
+      const outcome = await releaseGuard(ctx);
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toMatch(/^surfaces\.json: /);
+      expect(ctx.commands).toEqual([]);
+    });
+
+    it('fails fast on an unregistered module, naming it and the README procedure', async () => {
+      writeFileSync(join(root, 'src', 'testing', 'new-fake.ts'), 'export {};');
+      const ctx = exporter(clean);
+      const outcome = await releaseGuard(ctx);
+      expect(outcome.reason).toBe(
+        'src/testing/new-fake.ts is not registered: add it to an entry in scripts/verify/release-guard/surfaces.json (see README.md)',
+      );
+      expect(ctx.commands).toEqual([]);
+      expect(readReport().unregisteredModules).toEqual(['src/testing/new-fake.ts']);
+    });
+
+    it('fails on a stale entry', async () => {
+      rmSync(join(root, 'src', 'testing', 'fixture-assets.ts'));
+      const outcome = await releaseGuard(exporter(clean));
+      expect(outcome.reason).toBe('surface fake-frame-source lists src/testing/fixture-assets.ts, which does not exist: remove it from the registry');
+    });
+
+    it('fails when a marker is missing from a platform test bundle', async () => {
+      const testFiles = { '_expo/static/js/android/index.hbc': TEST_BUNDLE, '_expo/static/js/ios/index.hbc': 'FACEBREAK_FAKE_FRAME_SOURCE FACEBREAK_TEST_ASSET_MAP' };
+      const ctx = exporter(clean, 0, testFiles);
+      const outcome = await releaseGuard(ctx);
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toBe(
+        'surface golden-runner: marker FACEBREAK_GOLDEN_RUNNER is missing from the ios test bundle (a marker that is never present proves nothing)',
+      );
+      const testCall = ctx.commands.find((c) => c.options.env?.APP_VARIANT === 'test');
+      expect(testCall?.args).toEqual(expect.arrayContaining(['export', '--platform', 'android', 'ios']));
+      expect(readReport().surfaces.find((s) => s.name === 'golden-runner')?.testBundle).toEqual({ android: 'pass', ios: 'fail' });
+    });
+
+    it('writes the report in the contract shape with one log line per surface', async () => {
+      const outcome = await releaseGuard(exporter(clean));
+      expect(outcome.status).toBe('pass');
+      expect(outcome.details).toContain('artifacts/verify/release-guard/report.json');
+      const report = readReport();
+      expect(report.surfaces.map((s) => s.name)).toEqual(['fake-frame-source', 'golden-runner', 'test-asset-maps']);
+      expect(report.surfaces[0]).toEqual({
+        name: 'fake-frame-source',
+        spec: '001-test-ci-foundation',
+        requirement: 'FR-006',
+        markers: ['FACEBREAK_FAKE_FRAME_SOURCE'],
+        coverage: 'pass',
+        testBundle: { android: 'pass', ios: 'pass' },
+        productionBundle: { android: 'pass', ios: 'pass' },
+      });
+      expect(report).toMatchObject({ unregisteredModules: [], fixturesInProduction: [], native: 'not-applicable' });
+      const log = readFileSync(join(root, 'artifacts', 'verify', 'release-guard.log'), 'utf8');
+      expect(log).toContain('[release-guard] golden-runner: coverage pass, test pass, production clean');
+      expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(3);
+    });
+
+    it('names surface, spec, requirement and file for a marker found in production, with the count of further problems', async () => {
+      const outcome = await releaseGuard(exporter({ '_expo/static/js/android/index.hbc': 'FACEBREAK_GOLDEN_RUNNER FACEBREAK_TEST_ASSET_MAP', '_expo/static/js/ios/index.hbc': 'clean' }));
+      expect(outcome.reason).toBe(
+        'surface golden-runner (001-test-ci-foundation FR-010): marker FACEBREAK_GOLDEN_RUNNER found in production bundle artifacts/release-guard/export/_expo/static/js/android/index.hbc (+1 more)',
+      );
+      expect(readReport().surfaces.find((s) => s.name === 'golden-runner')?.productionBundle).toEqual({ android: 'fail', ios: 'pass' });
+    });
+
+    it('reports a native surface with no release package as not-run, never pass', async () => {
+      const registry = JSON.parse(readFileSync(committedRegistry, 'utf8')) as { surfaces: Record<string, unknown>[] };
+      registry.surfaces[0] = { ...registry.surfaces[0], native: true };
+      writeFileSync(join(root, 'scripts', 'verify', 'release-guard', 'surfaces.json'), JSON.stringify(registry));
+      const outcome = await releaseGuard(exporter(clean));
+      expect(outcome.status).toBe('not-run');
+      expect(outcome.reason).toContain('native surface(s) fake-frame-source: no release package');
+      expect(readReport().native).toBe('not-run');
+    });
+
+    it('still runs the 001 fixture-byte check', async () => {
+      await releaseGuard(exporter({ ...clean, 'assets/x': readFileSync(join(committedSynthetic, 'gradient.png')) }));
+      expect(existsSync(join(root, 'artifacts', 'verify', 'release-guard', 'report.json'))).toBe(true);
+      expect(readReport().fixturesInProduction).toHaveLength(1);
+    });
+  });
+});

@@ -5,7 +5,7 @@ import type { FixtureManifest, ModelsLock } from '@facebreak/core';
 import { buildInputTensor, decodePngToRgba, inputSha256, parseGoldenResults } from '@facebreak/core';
 
 import type { GoldenRunnerDeps } from './golden-runner';
-import { runGolden } from './golden-runner';
+import { GOLDEN_RUNNER_MARKER, runGolden } from './golden-runner';
 
 const png = readFileSync(join(resolve(__dirname, '..', '..'), 'fixtures', 'synthetic', 'gradient.png'));
 const SHA = 'e'.repeat(64);
@@ -68,6 +68,12 @@ function deps(overrides: Partial<GoldenRunnerDeps> = {}) {
 }
 
 const options = { platform: 'android' as const, appVariant: 'test' };
+
+describe('release-guard marker (009 FR-010)', () => {
+  it('exports FACEBREAK_GOLDEN_RUNNER as a runtime value, so the test bundle keeps it', () => {
+    expect(GOLDEN_RUNNER_MARKER).toBe('FACEBREAK_GOLDEN_RUNNER');
+  });
+});
 
 describe('runGolden', () => {
   it.each([
@@ -140,5 +146,37 @@ describe('runGolden on the iOS simulator without a face detector (research A-13)
     const { d } = deps({ detectFace: () => Promise.reject(new Error('boom')) });
     const results = await runGolden({ platform: 'android', appVariant: 'test', level: 'pipeline' }, d);
     expect(results.error).toBe('boom');
+  });
+});
+
+describe('runGolden face census (009 FR-014, FR-017)', () => {
+  it('records the census of every face while classifying the largest', async () => {
+    const small = { left: 0, top: 0, right: 20, bottom: 20 };
+    const large = { left: 10, top: 10, right: 50, bottom: 50 };
+    const { d } = deps({ detectFaces: () => Promise.resolve([small, large]) });
+    const viaFaces = await runGolden({ ...options, level: 'pipeline' }, d);
+    expect(viaFaces.results[0]).toMatchObject({ faceFound: true, faceCount: 2, faceAreas: [1600, 400] });
+    // The crop is the largest face: same input as a detector that returns only that face.
+    const onlyLarge = await runGolden({ ...options, level: 'pipeline' }, deps({ detectFace: () => Promise.resolve(large) }).d);
+    expect(viaFaces.results[0]?.inputSha256).toBe(onlyLarge.results[0]?.inputSha256);
+    expect(parseGoldenResults(JSON.parse(JSON.stringify(viaFaces)))).toEqual(viaFaces);
+  });
+
+  it('records faceCount 0 and no areas when no face is found, and no census at model level', async () => {
+    const results = await runGolden({ ...options, level: 'all' }, deps({ detectFaces: () => Promise.resolve([]) }).d);
+    expect(results.results.find((r) => r.fixtureId === 'gender/pipeline-01')).toMatchObject({ faceFound: false, faceCount: 0, faceAreas: [] });
+    expect(results.results.find((r) => r.fixtureId === 'gender/model-01')).not.toHaveProperty('faceCount');
+  });
+
+  it('skips pipeline fixtures with pipelineExcluded and still-image fixtures', async () => {
+    const extra: FixtureManifest = {
+      ...manifest,
+      fixtures: [
+        ...manifest.fixtures.map((f) => (f.id === 'jaw/pipeline-01' ? { ...f, pipelineExcluded: { reason: 'near-tie' } } : f)),
+        { ...fx('gender/pipeline-01', 'pipeline', []), id: 'still/two-faces', level: 'still' as const, property: { faces: 2 }, purpose: '004', width: 4096, height: 3000 },
+      ],
+    };
+    const results = await runGolden({ ...options, level: 'all' }, deps({ manifest: extra }).d);
+    expect(results.results.map((r) => r.fixtureId)).toEqual(['gender/model-01', 'gender/pipeline-01', 'jaw/model-01']);
   });
 });

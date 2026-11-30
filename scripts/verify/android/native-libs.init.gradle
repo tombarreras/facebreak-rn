@@ -1,0 +1,32 @@
+// Gradle init script for the native-16kb check (009 research R-2, contracts/native-16kb.md).
+// Adds task :app:facebreakNativeLibs, which prints one line per external AAR of the app's resolved
+// releaseRuntimeClasspath:
+//   FACEBREAK_AAR <group:name:version> <absolute path>
+// Projects built from source in this build (React Native libraries) are not listed: their
+// libraries are attributed "built from source". Usage, in android/:
+//   gradlew -I ../scripts/verify/android/native-libs.init.gradle :app:facebreakNativeLibs -q
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.attributes.Attribute
+
+gradle.allprojects { project ->
+    if (project.path != ':app') return
+    project.tasks.register('facebreakNativeLibs') {
+        group = 'verification'
+        description = 'Lists the AARs of releaseRuntimeClasspath for the native-16kb check.'
+        notCompatibleWithConfigurationCache('reads the resolved configuration at execution time')
+        doLast {
+            def configuration = project.configurations.getByName('releaseRuntimeClasspath')
+            def artifactType = Attribute.of('artifactType', String)
+            def view = configuration.incoming.artifactView {
+                attributes { it.attribute(artifactType, 'aar') }
+                componentFilter { it instanceof ModuleComponentIdentifier }
+                lenient(true)
+            }
+            def lines = view.artifacts.artifacts.collect { artifact ->
+                def id = artifact.id.componentIdentifier
+                "FACEBREAK_AAR ${id.group}:${id.module}:${id.version} ${artifact.file.absolutePath}"
+            }.unique().sort()
+            lines.each { println it }
+        }
+    }
+}

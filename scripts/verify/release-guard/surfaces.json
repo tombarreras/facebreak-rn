@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "surfaces": [
+    {
+      "name": "fake-frame-source",
+      "spec": "001-test-ci-foundation",
+      "requirement": "FR-006",
+      "kind": "code",
+      "markers": ["FACEBREAK_FAKE_FRAME_SOURCE"],
+      "modules": ["fake-frame-source.ts", "fixture-assets.ts"]
+    },
+    {
+      "name": "golden-runner",
+      "spec": "001-test-ci-foundation",
+      "requirement": "FR-010",
+      "kind": "code",
+      "markers": ["FACEBREAK_GOLDEN_RUNNER"],
+      "modules": ["golden-runner.ts"]
+    },
+    {
+      "name": "test-asset-maps",
+      "spec": "001-test-ci-foundation",
+      "requirement": "FR-006",
+      "kind": "code",
+      "markers": ["FACEBREAK_TEST_ASSET_MAP"],
+      "modules": ["fixtures.generated.ts", "models.generated.ts"]
+    }
+  ]
+}

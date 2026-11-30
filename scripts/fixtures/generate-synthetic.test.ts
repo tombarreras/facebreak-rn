@@ -13,12 +13,12 @@ describe('scripts/fixtures/generate-synthetic.ts', () => {
   let first: string;
   let second: string;
 
-  beforeAll(() => {
+  beforeAll(async () => {
     first = mkdtempSync(join(tmpdir(), 'facebreak-synth-a-'));
     second = mkdtempSync(join(tmpdir(), 'facebreak-synth-b-'));
-    generateSynthetic(first);
-    generateSynthetic(second);
-  });
+    await generateSynthetic(first);
+    await generateSynthetic(second);
+  }, 60_000);
   afterAll(() => {
     rmSync(first, { recursive: true, force: true });
     rmSync(second, { recursive: true, force: true });

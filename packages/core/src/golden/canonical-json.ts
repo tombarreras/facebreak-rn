@@ -41,6 +41,12 @@ function fixture(f: Fixture) {
     sha256: f.sha256,
     width: f.width,
     height: f.height,
+    // 009 additions, written only when present (contracts/golden-amendments.md).
+    ...(f.approvedBy !== undefined ? { approvedBy: f.approvedBy } : {}),
+    ...(f.pipelineExcluded !== undefined ? { pipelineExcluded: { reason: f.pipelineExcluded.reason } } : {}),
+    ...(f.property !== undefined ? { property: { ...f.property } } : {}),
+    ...(f.purpose !== undefined ? { purpose: f.purpose } : {}),
+    ...(f.sharesFileWith !== undefined ? { sharesFileWith: f.sharesFileWith } : {}),
   };
 }
 
@@ -49,6 +55,9 @@ function output(o: ReferenceOutput) {
     fixtureId: o.fixtureId,
     inputSha256: o.inputSha256,
     faceFound: o.faceFound,
+    // 009 face census (pipeline level), written only when present.
+    ...(o.faceCount !== undefined ? { faceCount: o.faceCount } : {}),
+    ...(o.faceAreas !== undefined ? { faceAreas: [...o.faceAreas] } : {}),
     topLabels: [...o.topLabels],
     scores: roundScores(o.scores),
   };

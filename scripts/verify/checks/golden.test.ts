@@ -1,15 +1,16 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import type { GoldenResults, ModelsLock, ReferenceFile } from '@facebreak/core';
 import { MODEL_NAMES, MODEL_SLUGS, toCanonicalJson } from '@facebreak/core';
+import sharp from 'sharp';
 
 import { fakeRepoFiles, writeGoldenInputs } from '../../test-support/golden-files.ts';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { GoldenDriver } from './golden-device.ts';
 import { createGoldenDeviceCheck, GOLDEN_BUDGET_MS } from './golden-device.ts';
-import { goldenPreflight } from './golden-preflight.ts';
+import { goldenPreflight, measureStill, stillFindings } from './golden-preflight.ts';
 
 const SCORES = { A: 0.25, B: 0.75 };
 
@@ -85,6 +86,17 @@ describe('golden-preflight check', () => {
   it('passes when everything is present and current', async () => {
     const ctx = fakeContext({ id: 'golden-preflight', repoRoot: root });
     expect(await goldenPreflight(ctx, { runParity: false })).toEqual({ status: 'pass' });
+  });
+
+  // 009 FR-022 and the census rules (contracts/golden-amendments.md).
+  it('fails an unapproved fixture, and applies the census rules only when switched on', async () => {
+    const ctx = fakeContext({ id: 'golden-preflight', repoRoot: root });
+    expect(await goldenPreflight(ctx, { runParity: false, censusRules: false })).toEqual({ status: 'pass' });
+    expect((await goldenPreflight(ctx, { runParity: false, censusRules: true })).status).toBe('fail');
+    const path = join(root, 'golden', 'fixtures.manifest.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    writeFileSync(path, JSON.stringify({ ...manifest, approvedBy: null }));
+    expect((await goldenPreflight(ctx, { runParity: false, censusRules: false })).reason).toMatch(/ has no approver/);
   });
 
   it('turns a missing model into fail with the fetch fix message', async () => {
@@ -350,5 +362,22 @@ describe('golden-ios check (research A-13 fallback)', () => {
     const text = JSON.stringify({ ...base, results: [...base.results, pipeline] });
     const outcome = await createGoldenDeviceCheck('ios', () => iosDriver(text))(fakeContext({ id: 'golden-ios', repoRoot: root }));
     expect(outcome.status).toBe('pass');
+  });
+});
+
+
+describe('still-image measurement (009 FR-028, R-11)', () => {
+  it('measures EXIF orientation, pixels, alpha and decodability with sharp', async () => {
+    const jpeg = await sharp({ create: { width: 30, height: 20, channels: 3, background: { r: 1, g: 2, b: 3 } } }).jpeg().withMetadata({ orientation: 6 }).toBuffer();
+    expect(await measureStill(jpeg)).toEqual({ decodable: true, orientation: 6, pixels: 600, alpha: false });
+    const png = await sharp({ create: { width: 4, height: 4, channels: 4, background: { r: 1, g: 2, b: 3, alpha: 0 } } }).png().toBuffer();
+    expect(await measureStill(png)).toMatchObject({ decodable: true, alpha: true });
+    expect(await measureStill(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]))).toEqual({ decodable: false });
+  });
+
+  it('checks every committed synthetic still and takes faces from the census of the shared pipeline fixture', async () => {
+    const root = resolve(__dirname, '..', '..', '..');
+    const manifest = { version: 1, dataset: 'x', selectedAt: '2026-11-30T00:00:00Z', approvedBy: 'tombarreras', privateSource: { repo: 'o/r', path: 'p' }, fixtures: [] } as const;
+    expect(await stillFindings(root, { manifest, referenceSets: {} }, true)).toEqual([]);
   });
 });

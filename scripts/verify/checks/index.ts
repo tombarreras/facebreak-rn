@@ -6,13 +6,14 @@ import { androidE2eDriver } from '../device/android-e2e-driver.ts';
 import { androidGoldenDriver } from '../device/android-golden-driver.ts';
 import { iosE2eDriver, iosGoldenDriver } from '../device/ios-drivers.ts';
 import { buildIos } from './build-ios.ts';
-import { createE2eCheck } from './e2e-device.ts';
+import { createE2e16kbCheck, createE2eCheck } from './e2e-device.ts';
 import { coreBoundary } from './core-boundary.ts';
 import { createGoldenDeviceCheck } from './golden-device.ts';
 import { goldenPreflight } from './golden-preflight.ts';
-import { releaseGuard } from './release-guard.ts';
+import { releaseGuard } from '../release-guard/release-guard.ts';
 import { secrets } from './secrets.ts';
 import { lint } from './lint.ts';
+import { native16kb } from './native-16kb.ts';
 import { typecheck } from './typecheck.ts';
 import { unit } from './unit.ts';
 
@@ -25,9 +26,22 @@ export const RUNNERS: RunnerRegistry = {
   secrets,
   'golden-preflight': (ctx) => goldenPreflight(ctx),
   'build-android': (ctx) => buildAndroid(ctx),
+  'native-16kb': (ctx) => native16kb(ctx),
   'golden-android': createGoldenDeviceCheck('android', androidGoldenDriver),
   'e2e-android': createE2eCheck('android', androidE2eDriver),
+  'e2e-android-16kb': createE2e16kbCheck(androidE2eDriver),
   'build-ios': (ctx) => buildIos(ctx),
   'golden-ios': createGoldenDeviceCheck('ios', iosGoldenDriver),
   'e2e-ios': createE2eCheck('ios', iosE2eDriver),
 };
+
+/**
+ * Definitions without a runner and runners without a definition (scripts/verify/README.md, "Adding
+ * a check"): every check in `CHECKS` needs exactly one runner here.
+ */
+export function runnerProblems(definitionIds: readonly string[], runners: Readonly<Record<string, unknown>>): string[] {
+  const problems: string[] = [];
+  for (const id of definitionIds) if (!(id in runners)) problems.push(`${id} has no runner`);
+  for (const id of Object.keys(runners)) if (!definitionIds.includes(id)) problems.push(`${id} has no definition`);
+  return problems;
+}

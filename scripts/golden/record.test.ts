@@ -48,7 +48,9 @@ describe('golden:record conversion', () => {
     expect(modelText).toContain('\n  "outputs": [\n');
 
     const pipeline = parseReferenceFile(JSON.parse(readFileSync(join(root, 'golden', 'references', 'pipeline', 'JawModel5.json'), 'utf8')));
-    expect(pipeline.outputs[1]).toEqual({ fixtureId: 'jaw/pipeline-02', inputSha256: null, faceFound: false, topLabels: [], scores: {} });
+    expect(pipeline.outputs[1]).toEqual({ fixtureId: 'jaw/pipeline-02', inputSha256: null, faceFound: false, faceCount: 0, faceAreas: [], topLabels: [], scores: {} });
+    // 009: the census is copied unchanged from the recorder output.
+    expect(pipeline.outputs[0]).toMatchObject({ faceCount: 2, faceAreas: [40401, 9025] });
     expect(pipeline.outputs[0]?.topLabels).toHaveLength(1);
   });
 

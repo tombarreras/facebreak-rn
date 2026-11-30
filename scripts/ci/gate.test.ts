@@ -1,13 +1,13 @@
 import { decideGate, DOCS_ONLY, IOS_PENDING } from './gate.ts';
 
-const ok = { changes: 'success', docsOnly: false, static: 'success', 'android-build': 'success', android: 'success', ios: 'success' } as const;
+const ok = { changes: 'success', docsOnly: false, static: 'success', 'android-build': 'success', android: 'success', 'android-16kb': 'success', ios: 'success' } as const;
 
 describe('decideGate', () => {
   it('is green when all four jobs succeeded on a ready pull request', () => {
     expect(decideGate({ ...ok, event: 'pull_request', draft: false })).toEqual({ ok: true, message: 'gate: PASS' });
   });
 
-  it.each(['static', 'android-build', 'android'] as const)('needs %s to succeed', (job) => {
+  it.each(['static', 'android-build', 'android', 'android-16kb'] as const)('needs %s to succeed', (job) => {
     for (const result of ['failure', 'cancelled', 'skipped'] as const) {
       const decision = decideGate({ ...ok, [job]: result, event: 'pull_request', draft: false });
       expect(decision.ok).toBe(false);
@@ -39,7 +39,7 @@ describe('decideGate', () => {
   });
 
   it('passes a documentation-only change on static alone, with the device jobs skipped', () => {
-    const skipped = { 'android-build': 'skipped', android: 'skipped', ios: 'skipped' } as const;
+    const skipped = { 'android-build': 'skipped', android: 'skipped', 'android-16kb': 'skipped', ios: 'skipped' } as const;
     for (const event of ['pull_request', 'push', 'workflow_dispatch']) {
       expect(decideGate({ ...ok, ...skipped, docsOnly: true, event, draft: false })).toEqual({ ok: true, message: `gate: PASS (${DOCS_ONLY})` });
     }
@@ -58,5 +58,19 @@ describe('decideGate', () => {
   it('is red on any ios failure or cancellation, even on a draft', () => {
     expect(decideGate({ ...ok, ios: 'failure', event: 'pull_request', draft: true }).ok).toBe(false);
     expect(decideGate({ ...ok, ios: 'cancelled', event: 'push', draft: false }).ok).toBe(false);
+  });
+});
+
+describe('decideGate: android-16kb (009 contracts/ci-amendments.md)', () => {
+  it('fails the gate when android-16kb fails', () => {
+    const decision = decideGate({ ...ok, 'android-16kb': 'failure', event: 'pull_request', draft: false });
+    expect(decision).toEqual({ ok: false, message: 'gate: FAIL (android-16kb failure)' });
+  });
+
+  it('allows a skipped android-16kb only for documentation-only changes', () => {
+    expect(decideGate({ ...ok, 'android-16kb': 'skipped', event: 'push', draft: false }).ok).toBe(false);
+    const skipped = { 'android-build': 'skipped', android: 'skipped', 'android-16kb': 'skipped', ios: 'skipped' } as const;
+    expect(decideGate({ ...ok, ...skipped, docsOnly: true, event: 'pull_request', draft: false }).ok).toBe(true);
+    expect(decideGate({ ...ok, ...skipped, 'android-16kb': 'failure', docsOnly: true, event: 'pull_request', draft: false }).ok).toBe(false);
   });
 });

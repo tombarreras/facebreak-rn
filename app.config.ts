@@ -69,9 +69,12 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
   // Inlined into the JS bundle by Expo as process.env.EXPO_PUBLIC_APP_VARIANT.
   env.EXPO_PUBLIC_APP_VARIANT = variant;
 
+  // CI's iOS test build compiles C, C++ and Objective-C through ccache (009 FR-036, research R-9).
+  // Only CI sets FACEBREAK_IOS_CCACHE, and never for production.
+  const iosCcache = variant === 'test' && env.FACEBREAK_IOS_CCACHE === '1';
   const plugins: NonNullable<ExpoConfig['plugins']> = [
     'expo-router',
-    ['expo-build-properties', { android: { extraProguardRules: ANDROID_PROGUARD_RULES }, ios: {} }],
+    ['expo-build-properties', { android: { extraProguardRules: ANDROID_PROGUARD_RULES }, ios: iosCcache ? { ccacheEnabled: true } : {} }],
     'react-native-fast-tflite',
   ];
   if (variant === 'development') plugins.push('expo-dev-client');

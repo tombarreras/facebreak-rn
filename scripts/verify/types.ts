@@ -1,5 +1,5 @@
 // The interface between the verify harness and the check runners.
-import type { CheckId, CheckStatus, VerifyMode } from '@facebreak/core';
+import type { CheckId, CheckStatus, CiJob, VerifyMode } from '@facebreak/core';
 
 import type { HostDetails } from './host.ts';
 import type { CommandOptions, CommandResult } from './run-command.ts';
@@ -18,6 +18,8 @@ export interface CheckContext {
   readonly env: NodeJS.ProcessEnv;
   /** True when running in CI (`CI` is set). */
   readonly ci: boolean;
+  /** The CI job selected with `--job`, if any. */
+  readonly job?: CiJob;
   /** Appends text to this check's log. */
   log(text: string): void;
   /** Runs a command with its output streamed to this check's log. */

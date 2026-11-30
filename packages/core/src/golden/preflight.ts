@@ -5,6 +5,7 @@ import { MODEL_NAMES } from '../models/model-names.ts';
 import type { GoldenReason } from './comparator.ts';
 import type { FixtureManifest, ModelsLock, ReferenceFile } from './schemas.ts';
 import { MIN_MODEL_FIXTURES } from './schemas.ts';
+import { activePipelineFixtures, censusProblem, isClearMultiFace, isNearTie, MIN_PIPELINE_FIXTURES, pipelineFixtureCount } from './census.ts';
 
 export const FETCH_HINT = 'models unavailable: run npm run assets:fetch (needs read access to tombarreras/faces-ml-models; see README)';
 export const RECORD_HINT = 'reference is stale: regenerate with npm run golden:record';
@@ -101,7 +102,8 @@ export function referenceCoverage(manifest: FixtureManifest, references: readonl
   const findings: PreflightFinding[] = [];
   for (const level of ['model', 'pipeline'] as const) {
     for (const name of MODEL_NAMES) {
-      const expected = manifest.fixtures.filter((f) => f.level === level && f.models.includes(name)).map((f) => f.id);
+      // Excluded pipeline fixtures (near-ties) and still fixtures take part in no golden test (009).
+      const expected = manifest.fixtures.filter((f) => f.level === level && f.pipelineExcluded === undefined && f.models.includes(name)).map((f) => f.id);
       const subject = `golden/references/${level}/${name}.json`;
       const reference = references.find((r) => r.model === name && r.level === level);
       if (!reference) {
@@ -118,6 +120,87 @@ export function referenceCoverage(manifest: FixtureManifest, references: readonl
         findings.push({ reason: 'stale-reference', subject, message: `${subject} has no output for manifest fixture ${shown}; ${RECORD_HINT}` });
       }
     }
+  }
+  return findings;
+}
+
+/**
+ * 009's census and minimum rules (contracts/golden-amendments.md, "Preflight additions"). They are
+ * switched on in the same commit that adds the re-recorded references with a census and the new
+ * pipeline fixtures (tasks T057, T074, T079), so main never sees a failing preflight.
+ */
+export const CENSUS_RULES_ENABLED = false;
+
+export const RERECORD_HINT = 're-record (README, Golden tests)';
+
+function pipelineFile(set: string, model: string): string {
+  return set === 'default' ? `golden/references/pipeline/${model}.json` : `golden/references/${set}/pipeline/${model}.json`;
+}
+
+/** Every fixture has an approver, its own or the manifest's (009 FR-022). */
+export function approvalFindings(manifest: FixtureManifest): PreflightFinding[] {
+  return manifest.fixtures
+    .filter((f) => (f.approvedBy !== undefined ? f.approvedBy : manifest.approvedBy) === null)
+    .map((f) => ({ reason: 'unapproved-fixture' as const, subject: f.id, message: `${f.id} has no approver` }));
+}
+
+/** Each model has at least its minimum of non-excluded pipeline fixtures (009 FR-019, FR-026). */
+export function pipelineMinimumFindings(manifest: FixtureManifest): PreflightFinding[] {
+  return MODEL_NAMES.flatMap((name) => {
+    const count = pipelineFixtureCount(manifest, name);
+    const min = MIN_PIPELINE_FIXTURES[name];
+    return count >= min
+      ? []
+      : [
+          {
+            reason: 'too-few-pipeline-fixtures' as const,
+            subject: name,
+            message: `${name} has ${count} pipeline-level fixtures; at least ${min} are required: run npm run fixtures:select -- --models ${name}`,
+          },
+        ];
+  });
+}
+
+/**
+ * Census rules over every reference set (009 FR-014 - FR-016): every pipeline output has a
+ * consistent census; no active pipeline fixture is a near-tie on any set; at least one active
+ * pipeline fixture is clearly multi-face on every set.
+ */
+export function censusFindings(manifest: FixtureManifest, referenceSets: Readonly<Record<string, readonly ReferenceFile[]>>): PreflightFinding[] {
+  const findings: PreflightFinding[] = [];
+  const active = new Set(activePipelineFixtures(manifest).map((f) => f.id));
+  const sets = Object.entries(referenceSets);
+  const nearTies = new Set<string>();
+  for (const [set, references] of sets) {
+    for (const reference of references.filter((r) => r.level === 'pipeline')) {
+      const file = pipelineFile(set, reference.model);
+      for (const output of reference.outputs) {
+        const problem = censusProblem(output);
+        if (problem) {
+          findings.push({ reason: 'census-missing', subject: file, message: `${file} has no face census for ${output.fixtureId} (${problem}); ${RERECORD_HINT}` });
+          continue;
+        }
+        const areas = output.faceAreas ?? [];
+        const key = `${output.fixtureId}@${set}`;
+        if (active.has(output.fixtureId) && isNearTie(areas) && !nearTies.has(key)) {
+          nearTies.add(key);
+          findings.push({
+            reason: 'near-tie',
+            subject: output.fixtureId,
+            message: `${output.fixtureId} is a near-tie on ${set}: faces ${areas[0] ?? 0} and ${areas[1] ?? 0} px² are within 5%; exclude it or select another photo`,
+          });
+        }
+      }
+    }
+  }
+  const clearEverywhere = [...active].some((id) =>
+    sets.every(([, references]) => {
+      const outputs = references.filter((r) => r.level === 'pipeline').flatMap((r) => r.outputs.filter((o) => o.fixtureId === id));
+      return outputs.length > 0 && outputs.every((o) => isClearMultiFace(o.faceAreas ?? []));
+    }),
+  );
+  if (sets.length > 0 && !clearEverywhere) {
+    findings.push({ reason: 'no-multi-face', subject: 'golden/fixtures.manifest.json', message: 'no pipeline fixture has a largest face ≥ 20% larger than the next on every platform' });
   }
   return findings;
 }

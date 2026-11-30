@@ -2,7 +2,7 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 
-import type { CheckId } from '@facebreak/core';
+import type { CheckId, CiJob } from '@facebreak/core';
 
 import type { HostDetails } from '../host.ts';
 import type { CommandOptions, CommandResult } from '../run-command.ts';
@@ -27,6 +27,7 @@ export function fakeContext(options: {
   readonly answer?: FakeCommand;
   readonly env?: NodeJS.ProcessEnv;
   readonly host?: HostDetails;
+  readonly job?: CiJob;
 }): CheckContext & { readonly commands: RecordedCommand[] } {
   const artifactsDir = join(options.repoRoot, 'artifacts');
   const logPath = join(artifactsDir, 'verify', `${options.id}.log`);
@@ -43,6 +44,7 @@ export function fakeContext(options: {
     mode: 'full',
     env,
     ci: Boolean(env.CI),
+    ...(options.job ? { job: options.job } : {}),
     commands,
     log: (text) => appendFileSync(logPath, text),
     rel: (path) => relative(options.repoRoot, path).split(sep).join('/'),

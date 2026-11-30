@@ -134,6 +134,11 @@
       "level": "pipeline",
       "inputSha256": "4444444444444444444444444444444444444444444444444444444444444444",
       "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        40401,
+        9025
+      ],
       "scores": [
         [
           "Acne",
@@ -195,6 +200,8 @@
       "level": "pipeline",
       "inputSha256": null,
       "faceFound": false,
+      "faceCount": 0,
+      "faceAreas": [],
       "scores": []
     }
   ]

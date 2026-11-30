@@ -118,6 +118,9 @@ class GoldenReferenceRecorderTest {
             val fixture = fixtures.getJSONObject(i)
             val id = fixture.getString("id")
             val level = fixture.getString("level")
+            // Still-image fixtures (004) and excluded pipeline fixtures (near-ties) have no golden
+            // references (009 FR-015, FR-030).
+            if (level == "still" || fixture.has("pipelineExcluded")) continue
             val bitmap = decode(File(File(inputDir, "fixtures"), fixture.getString("file")))
             val fixtureModels = fixture.getJSONArray("models")
             for (m in 0 until fixtureModels.length()) {
@@ -129,6 +132,10 @@ class GoldenReferenceRecorderTest {
                 } else {
                     val faces = Tasks.await(detector.process(InputImage.fromBitmap(bitmap, 0)), 60, TimeUnit.SECONDS)
                     val face = faces.maxByOrNull { it.boundingBox.width() * it.boundingBox.height() }
+                    // Face census (009 FR-014): every face found, and the largest two areas.
+                    val areas = JSONArray()
+                    faces.map { it.boundingBox.width() * it.boundingBox.height() }.sortedDescending().take(2).forEach { areas.put(it) }
+                    row.put("faceCount", faces.size).put("faceAreas", areas)
                     if (face == null) {
                         row.put("inputSha256", JSONObject.NULL).put("faceFound", false).put("scores", JSONArray())
                     } else {
