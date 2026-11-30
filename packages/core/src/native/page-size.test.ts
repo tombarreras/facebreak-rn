@@ -47,6 +47,21 @@ describe('judgeLibrary', () => {
     expect(lib).toMatchObject({ verdict: 'fail', minAlign: 0, problem: 'libbad.so (x86): not a valid ELF file' });
   });
 
+  it.each(['armeabi-v7a', 'x86'])('marks a misaligned 32-bit (%s) library not-applicable, keeping the problem text', (abi) => {
+    const lib = judgeLibrary({ name: 'libjsi.so', abi, source: 'aar', origin: 'g:n:1', elf: { elfClass: 32, loadAligns: [4096] }, package: 'x.aar' });
+    expect(lib).toMatchObject({ verdict: 'not-applicable', minAlign: 4096, problem: `libjsi.so (${abi}, g:n:1): segment alignment 4096 < 16384` });
+  });
+
+  it.each(['arm64-v8a', 'x86_64'])('still fails a misaligned 64-bit (%s) library', (abi) => {
+    const lib = judgeLibrary({ name: 'libjsi.so', abi, source: 'aar', origin: 'g:n:1', elf: { elfClass: 64, loadAligns: [4096] }, package: 'x.aar' });
+    expect(lib.verdict).toBe('fail');
+  });
+
+  it('still fails an unparsable 32-bit ELF', () => {
+    const lib = judgeLibrary({ name: 'libbad.so', abi: 'armeabi-v7a', source: 'aar', origin: 'g:n:1', elf: new NativeFormatError('bad magic'), package: 'x.aar' });
+    expect(lib.verdict).toBe('fail');
+  });
+
   it("gives AAR libraries storage 'n/a' and offsetAligned null", () => {
     const lib = judgeLibrary({ name: 'libfoo.so', abi: 'armeabi-v7a', source: 'aar', origin: 'g:n:1', elf: { elfClass: 32, loadAligns: [16384] }, package: 'x.aar' });
     expect(lib).toMatchObject({ storage: 'n/a', offsetAligned: null, verdict: 'pass' });

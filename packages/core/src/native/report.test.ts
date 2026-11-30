@@ -25,6 +25,16 @@ describe('nativeReport', () => {
     expect(report.problems).toEqual(['libb.so (x86_64, built from source): segment alignment 4096 < 16384']);
   });
 
+  it('passes when 32-bit libraries are only not-applicable, and notes them in the Markdown', () => {
+    const report = nativeReport([apk], [lib({}), lib({ name: 'libjsi.so', abi: 'x86', source: 'aar', package: 'r.aar', minAlign: 4096, storage: 'n/a', offsetAligned: null, verdict: 'not-applicable', problem: 'libjsi.so (x86, g:r:1): segment alignment 4096 < 16384' })]);
+    expect(report.verdict).toBe('pass');
+    expect(report.problems).toEqual([]);
+    const md = nativeReportMarkdown(report);
+    expect(md).toContain('Not applicable (32-bit ABI; 16 KB pages exist only on 64-bit devices):');
+    expect(md).toContain('- libjsi.so (x86, g:r:1): segment alignment 4096 < 16384');
+    expect(md).toContain('| libjsi.so | x86 | aar | built from source | 4096 | n/a | n/a | not-applicable |');
+  });
+
   it('fails a package with no native libraries', () => {
     const report = nativeReport([apk], [lib({ source: 'aar', package: 'a.aar' })]);
     expect(report.verdict).toBe('fail');

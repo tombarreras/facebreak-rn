@@ -23,6 +23,11 @@ Covers FR-001 to FR-006. Decisions: research R-1, R-2, R-3, A-18, A-19.
   | entry data offset % 16384 == 0 | APK/AAB | `<lib> (<abi>, <origin>): zip offset <n> is not 16 KB-aligned in <package>` |
   | ELF parses (magic, class, program headers) | all | `<lib> (<abi>): not a valid ELF file` |
   | package has ≥ 1 library | APK/AAB | `no native libraries found in <package>` |
+
+  The first three rules apply to 64-bit ABIs (`arm64-v8a`, `x86_64`) only: 16 KB pages exist only on
+  64-bit devices. A 32-bit library (`armeabi-v7a`, `x86`) that misses one is listed with verdict
+  `not-applicable` and its text under "Not applicable" in `report.md`, never as a failure; it must
+  still parse as ELF (research A-34).
 - **Statuses**: `pass` when every rule holds for every library; `fail` with the first problem as the
   reason and `(+n more)`; `not-run` only when `build-android` did not pass (dependency rule from 001).
   If the Gradle listing fails, the check fails naming the step (a missing AAR scan is never a pass). It also fails when the listing finds no AARs at all, or when the

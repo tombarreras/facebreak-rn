@@ -43,6 +43,10 @@ export function nativeReportMarkdown(report: NativeLibraryReport): string {
     '',
   ];
   if (report.problems.length > 0) lines.push('Problems:', '', ...report.problems.map((p) => `- ${p}`), '');
+  const notApplicable = report.libraries.filter((l) => l.verdict === 'not-applicable');
+  if (notApplicable.length > 0) {
+    lines.push('Not applicable (32-bit ABI; 16 KB pages exist only on 64-bit devices):', '', ...notApplicable.map((l) => `- ${l.problem ?? `${l.name} (${l.abi})`}`), '');
+  }
   lines.push('| Library | ABI | Source | Origin | Alignment | Storage | Offset aligned | Verdict |', '|---|---|---|---|---|---|---|---|');
   for (const l of report.libraries) {
     const offset = l.offsetAligned === null ? 'n/a' : l.offsetAligned ? 'yes' : 'no';

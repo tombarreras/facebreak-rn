@@ -86,10 +86,20 @@ describe('native-16kb', () => {
 
   it('fails a 4 KB-aligned library in an AAR (arm64), naming library, ABI and dependency, with the count of more problems', async () => {
     writeApk(apk({ 'lib/x86_64/libapp.so': good }));
-    const aar = writeAar('ml', { 'jni/arm64-v8a/libml.so': bad, 'jni/armeabi-v7a/libml.so': makeElf(32, [{ type: 1, align: 4096 }]) });
+    const aar = writeAar('ml', { 'jni/arm64-v8a/libml.so': bad, 'jni/x86_64/libml.so': bad, 'jni/armeabi-v7a/libml.so': makeElf(32, [{ type: 1, align: 4096 }]) });
     const outcome = await native16kb(context(), { listAars: listing([{ gav: 'com.google.mlkit:face-detection:16.1.7', path: aar }]) });
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toBe('libml.so (arm64-v8a, com.google.mlkit:face-detection:16.1.7): segment alignment 4096 < 16384 (+1 more)');
+  });
+
+  it('passes when only 32-bit AAR libraries are 4 KB-aligned, listing them as not-applicable (A-34)', async () => {
+    writeApk(apk({ 'lib/x86_64/libapp.so': good }));
+    const aar = writeAar('rn', { 'jni/arm64-v8a/libjsi.so': good, 'jni/armeabi-v7a/libjsi.so': makeElf(32, [{ type: 1, align: 4096 }]), 'jni/x86/libjsi.so': makeElf(32, [{ type: 1, align: 4096 }]) });
+    const outcome = await native16kb(context(), { listAars: listing([{ gav: 'com.facebook.react:react-android:0.88.1', path: aar }]) });
+    expect(outcome.status).toBe('pass');
+    const md = readFileSync(join(root, 'artifacts', 'verify', 'native-16kb', 'report.md'), 'utf8');
+    expect(md).toContain('| libjsi.so | armeabi-v7a | aar | com.facebook.react:react-android:0.88.1 | 4096 | n/a | n/a | not-applicable |');
+    expect(md).toContain('- libjsi.so (x86, com.facebook.react:react-android:0.88.1): segment alignment 4096 < 16384');
   });
 
   it('fails a library stored compressed in the APK', async () => {

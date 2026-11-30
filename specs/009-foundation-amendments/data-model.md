@@ -26,7 +26,7 @@ One per `native-16kb` run, written to `artifacts/verify/native-16kb/report.json`
 | `minAlign` | integer | Smallest `p_align` over `PT_LOAD` segments |
 | `storage` | `stored` \| `deflated` \| `n/a` | ZIP method in the APK/AAB (`n/a` inside AARs) |
 | `offsetAligned` | boolean \| null | Data offset % 16384 == 0 (null inside AARs) |
-| `verdict` | `pass` \| `fail` | Fail if `minAlign < 16384`, or (APK/AAB) `storage = deflated` or `offsetAligned = false`, or the ELF cannot be parsed |
+| `verdict` | `pass` \| `fail` \| `not-applicable` | Fail if `minAlign < 16384`, or (APK/AAB) `storage = deflated` or `offsetAligned = false`, or the ELF cannot be parsed. On a 32-bit ABI (`armeabi-v7a`, `x86`) a missed 16 KB rule is `not-applicable`, not `fail` (16 KB pages are 64-bit only, research A-34); an unparsable ELF still fails |
 | `problem` | string? | Human text, e.g. `segment alignment 4096 < 16384` |
 
 Validation: an empty package (no `.so` at all) is `fail` with reason `no native libraries found`.
