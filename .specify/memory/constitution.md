@@ -123,9 +123,21 @@ iOS build is a new App Store listing.
   - the Maestro flows for the affected features
 - Agent-produced changes are held to the same gates and review as human changes.
 - Changes reach main only by merging a pull request whose CI gate is green, never by a direct
-  push. A coding agent may merge a pull request only when the maintainer has asked it to merge
-  that pull request, and only through the hosting service's pull request merge, without
-  bypassing required checks. Otherwise the maintainer merges.
+  push. The hosting service enforces this: main requires the `gate` check.
+- Autopilot. Features are built unattended, and the coding agent merges its own feature pull
+  requests without asking, when all of these hold:
+  - the CI gate is green on the pull request's head commit;
+  - the pipeline's independent review has no confirmed finding left unfixed;
+  - the pull request is not a draft (the pipeline converged and its full verify passed).
+  The agent merges only through the hosting service's pull request merge, never bypassing
+  required checks, never with auto-merge, never by pushing to main or force-pushing. When a
+  condition fails, the agent leaves a draft pull request and reports why.
+- Delegated reviews. Review and approval steps that specs assign to the maintainer (fixture
+  selections, machine translations, user-facing wording) are delegated to the coding agent. It
+  records each one in the feature's research.md under "Delegated reviews", with what it checked,
+  so the maintainer can spot-check after merge. Only the maintainer handles credentials, store
+  and payment accounts, signing material, legal text sign-off and anything that costs money; the
+  agent stops and asks for those, batching its questions.
 
 ## Governance
 
@@ -139,4 +151,4 @@ iOS build is a new App Store listing.
 - Specs, plans, and reviews MUST verify compliance. Any added complexity or exception MUST be
   justified in the plan.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-29
+**Version**: 1.3.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-29
