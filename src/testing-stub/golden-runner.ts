@@ -4,6 +4,8 @@ import type { GoldenResults } from '@facebreak/core';
 
 const MESSAGE = 'The golden runner is not available in production builds.';
 
+/** Not the test-only marker: production bundles must never contain FACEBREAK_GOLDEN_RUNNER. */
+export const GOLDEN_RUNNER_MARKER = 'golden-runner-stub';
 export const RESULTS_FILE = 'golden-results.json';
 export const RUNTIME = 'react-native-fast-tflite 3.0.1';
 export const DETECTOR_UNAVAILABLE = 'detector unavailable on iOS simulator';

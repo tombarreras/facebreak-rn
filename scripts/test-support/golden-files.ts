@@ -57,7 +57,8 @@ export function writeGoldenInputs(root: string, files = fakeRepoFiles()): { lock
     version: 1,
     dataset: 'E:\\mldata',
     selectedAt: '2026-11-25T00:00:00Z',
-    approvedBy: null,
+    // An approved manifest: 009 FR-022 makes an unapproved fixture a preflight failure.
+    approvedBy: 'tombarreras',
     privateSource: { repo: 'tombarreras/faces-ml-models', path: 'facebreak-rn-fixtures' },
     fixtures,
   };

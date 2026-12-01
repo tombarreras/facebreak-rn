@@ -88,7 +88,8 @@ describe('scripts/fixtures/select.ts', () => {
     expect(pipeline.length).toBeLessThanOrEqual(3);
     const modelNames = manifest.fixtures.filter((f) => f.level === 'model' && f.models[0] === 'EyeColorModel3').map((f) => f.origin.fileName);
     for (const p of pipeline) {
-      expect(p.origin.folder).toBe('features-eyes');
+      // 009 A-9: the EyeColorModel3 originals are the full photos in features (features-eyes holds eye strips).
+      expect(p.origin.folder).toBe('features');
       expect(modelNames).toContain(p.origin.fileName);
     }
   }, 120_000);

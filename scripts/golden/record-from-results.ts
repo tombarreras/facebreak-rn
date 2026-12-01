@@ -35,7 +35,8 @@ export function rawFromResults(results: GoldenResults, lock: ModelsLock, device:
       if (r.faceFound && score === undefined) throw new Error(`${r.model} ${r.fixtureId}: no score for label ${label}`);
       return [label, score ?? 0];
     });
-    return { fixtureId: r.fixtureId, model: r.model, level: r.level, inputSha256: r.inputSha256, faceFound: r.faceFound, scores };
+    const census = r.faceCount !== undefined && r.faceAreas !== undefined ? { faceCount: r.faceCount, faceAreas: [...r.faceAreas] } : {};
+    return { fixtureId: r.fixtureId, model: r.model, level: r.level, inputSha256: r.inputSha256, faceFound: r.faceFound, ...census, scores };
   });
   return { recorder: RESULTS_RECORDER, runtimeVersion: results.runtime, device, recordedAt: results.finishedAt, models, outputs };
 }

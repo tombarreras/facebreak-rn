@@ -20,7 +20,14 @@ export type GoldenReason =
   | 'fixture-checksum-mismatch'
   | 'too-few-fixtures'
   | 'unknown-fixture'
-  | 'run-error';
+  | 'run-error'
+  // 009 preflight additions (contracts/golden-amendments.md)
+  | 'too-few-pipeline-fixtures'
+  | 'census-missing'
+  | 'near-tie'
+  | 'no-multi-face'
+  | 'unapproved-fixture'
+  | 'still-property';
 
 export interface GoldenFinding {
   readonly fixtureId: string;

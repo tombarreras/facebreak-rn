@@ -1,12 +1,15 @@
 // e2e-android / e2e-ios (FR-014 - FR-016): runs every Maestro flow in e2e/flows/ on the installed
 // test build. Maestro missing in full mode is a failure with install instructions (A-19).
-import { existsSync, readdirSync } from 'node:fs';
+// e2e-android-16kb (009 FR-004 - FR-006, contracts/native-16kb.md): the flows tagged `16kb`, on a
+// device whose page size is 16384.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { GoldenPlatform } from '@facebreak/core';
+import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
-import { combineFlows, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
+import { combineFlows, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 
 export interface E2eDriver {
@@ -15,7 +18,25 @@ export interface E2eDriver {
   startRecording(attemptDir: string): Recording;
   /** Environment for maestro (for example ANDROID_SERIAL). */
   readonly maestroEnv?: NodeJS.ProcessEnv;
+  /** The device's memory page size in bytes (`getconf PAGE_SIZE`), or undefined if unreadable. */
+  pageSize?(): Promise<number | undefined>;
 }
+
+export interface E2eCheckOptions {
+  /** Run only the flows with this tag, with `maestro --include-tags <tag>`. */
+  readonly tag?: string;
+  /** Artifacts folder under artifacts/e2e/ (default: the platform). */
+  readonly dirName?: string;
+  /** The device page size the check needs (16384 for the 16 KB lane). */
+  readonly pageSize?: number;
+  /** The CI job in which a wrong page size is a failure rather than `not-run`. */
+  readonly ciJob?: string;
+}
+
+/** Tags a flow may use (contracts/native-16kb.md, "Adding a flow to the 16 KB lane"). */
+export const DOCUMENTED_TAGS = ['16kb'] as const;
+export const TAG_16KB = '16kb';
+export const PAGE_SIZE_16KB = 16384;
 
 export function listFlows(repoRoot: string): string[] {
   const dir = join(repoRoot, 'e2e', 'flows');
@@ -26,6 +47,13 @@ export function listFlows(repoRoot: string): string[] {
     .map((f) => join(dir, f));
 }
 
+/** The `tags` of a flow's config section (the first YAML document). */
+export function flowTags(flowPath: string): string[] {
+  const [config] = parseAllDocuments(readFileSync(flowPath, 'utf8')).map((d) => d.toJS() as unknown);
+  const tags = config && typeof config === 'object' ? (config as { tags?: unknown }).tags : undefined;
+  return Array.isArray(tags) ? tags.filter((t): t is string => typeof t === 'string') : [];
+}
+
 /** MAESTRO_BIN, or `maestro` when it runs. */
 export async function findMaestro(ctx: CheckContext): Promise<string | undefined> {
   const candidate = ctx.env.MAESTRO_BIN ?? 'maestro';
@@ -33,30 +61,46 @@ export async function findMaestro(ctx: CheckContext): Promise<string | undefined
   return probe.exitCode === 0 ? candidate : undefined;
 }
 
-export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: CheckContext) => E2eDriver): CheckRunner {
+export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: CheckContext) => E2eDriver, options: E2eCheckOptions = {}): CheckRunner {
   return async (ctx: CheckContext): Promise<CheckOutcome> => {
     const maestro = await findMaestro(ctx);
     if (!maestro) return { status: 'fail', reason: MAESTRO_INSTALL_HELP };
-    const flows = listFlows(ctx.repoRoot);
-    if (flows.length === 0) return { status: 'fail', reason: 'no flows found in e2e/flows/' };
+    const all = listFlows(ctx.repoRoot);
+    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : all;
+    if (flows.length === 0) return { status: 'fail', reason: options.tag ? `no flows tagged ${options.tag}` : 'no flows found in e2e/flows/' };
     const driver = makeDriver(ctx);
     try {
       await driver.prepare();
     } catch (error) {
       return { status: 'fail', reason: error instanceof Error ? error.message : String(error) };
     }
-    const platformDir = join(ctx.artifactsDir, 'e2e', platform);
+    if (options.pageSize !== undefined) {
+      const actual = driver.pageSize ? await driver.pageSize() : undefined;
+      ctx.log(`[e2e-${platform}] getconf PAGE_SIZE = ${actual ?? 'unreadable'}\n`);
+      if (actual !== options.pageSize) {
+        const label = options.pageSize === PAGE_SIZE_16KB ? '16 KB' : `${options.pageSize}-byte`;
+        const reason = `no ${label}-page device (getconf PAGE_SIZE = ${actual ?? 'unreadable'})`;
+        // In its CI job the emulator image is chosen for this page size: anything else is a
+        // misconfigured image, never a quiet not-run.
+        const inCiJob = ctx.ci && options.ciJob !== undefined && ctx.job === options.ciJob;
+        return { status: inCiJob ? 'fail' : 'not-run', reason };
+      }
+    }
+    const platformDir = join(ctx.artifactsDir, 'e2e', options.dirName ?? platform);
     const outcomes = [];
     for (const flow of flows) {
       outcomes.push(
         await runFlow(flow, platformDir, {
           maestro,
-          run: (command, args, options) => ctx.run(command, args, { ...options, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
+          run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
           startRecording: (dir) => driver.startRecording(dir),
+          timeoutMs: flowTimeoutMs(platform),
+          ...(options.tag ? { extraArgs: ['--include-tags', options.tag] } : {}),
         }),
       );
     }
-    for (const o of outcomes) ctx.log(`[e2e-${platform}] ${o.flow}: ${o.status}${o.reason ? ` (${o.reason})` : ''}, ${o.attempts} attempt(s)\n`);
+    const name = options.dirName ?? platform;
+    for (const o of outcomes) ctx.log(`[e2e-${name}] ${o.flow}: ${o.status}${o.reason ? ` (${o.reason})` : ''}, ${o.attempts} attempt(s)\n`);
     const combined = combineFlows(outcomes);
     return {
       status: combined.status,
@@ -65,4 +109,9 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
       details: [ctx.rel(combined.dir ?? platformDir)],
     };
   };
+}
+
+/** The 16 KB lane: smoke and every other flow tagged 16kb, on a 16 KB-page emulator. */
+export function createE2e16kbCheck(makeDriver: (ctx: CheckContext) => E2eDriver): CheckRunner {
+  return createE2eCheck('android', makeDriver, { tag: TAG_16KB, dirName: 'android-16kb', pageSize: PAGE_SIZE_16KB, ciJob: 'android-16kb' });
 }

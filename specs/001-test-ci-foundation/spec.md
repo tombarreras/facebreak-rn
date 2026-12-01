@@ -200,6 +200,10 @@ downloaded.
   from fixtures, chosen at launch by test or development configuration.
 - **FR-006**: Release builds MUST NOT be able to turn on the fake source. This MUST be checked
   automatically.
+  (Amended 2026-11-30 by 009 FR-007 to FR-013: the check now covers every test-only surface, not only
+  the fake source. Each surface is registered in `scripts/verify/release-guard/surfaces.json` with a
+  marker that must be present in the test bundle and absent from the production bundle; see
+  `scripts/verify/release-guard/README.md`.)
 
 **Golden-output testing**
 
@@ -227,6 +231,11 @@ downloaded.
   - iOS has no native app to record from, and ML Kit for iOS is a different detector, so iOS
     pipeline references are recorded from this app's own iOS CI run and guard against drift;
     iOS parity with the native app is held at model level (research A-50).
+  - (Amended 2026-11-30 by 009 FR-014 to FR-018: every pipeline-level output also records a face
+    census, `faceCount` and the two largest `faceAreas`, on every platform. A fixture whose two
+    largest faces are within 5% of each other is a near-tie and must be excluded from pipeline
+    golden (`pipelineExcluded`), and at least one pipeline fixture must have a largest face at least
+    20% larger than the next on every platform; `golden-preflight` checks both.)
 - **FR-011**: The project MUST include a documented, repeatable way to regenerate the reference
   outputs from the native Android app. The output MUST be text that can be compared line by
   line.
@@ -244,6 +253,9 @@ downloaded.
 - **FR-015**: The smoke flow MUST run on an Android emulator and an iOS simulator.
 - **FR-016**: End-to-end flows MUST fail within **3 minutes** when the app doesn't reach the
   expected state. They MUST capture screenshots and a screen recording whether they pass or fail.
+  (Amended 2026-12-01: on iOS the harness ceiling per flow attempt is **6 minutes**, because Maestro's
+  XCTest driver start-up and the clearState reinstall add 2 to 3 minutes on slow macOS runners. The
+  flows' own waits still fail a stuck app within 3 minutes of launch. Android keeps 3 minutes.)
 
 **Verify gate**
 

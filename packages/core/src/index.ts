@@ -6,3 +6,5 @@ export * from './image/resize.ts';
 export * from './models/index.ts';
 export * from './geometry/index.ts';
 export * from './golden/index.ts';
+export * from './release-guard/index.ts';
+export * from './native/index.ts';

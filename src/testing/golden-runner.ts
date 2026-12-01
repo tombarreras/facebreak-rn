@@ -2,11 +2,13 @@
 // preprocessing and the TFLite adapter (and face detection at pipeline level), and writes
 // golden-results.json (contracts/golden-formats.md) to the documents directory. Test-only: in
 // production builds this module is replaced by src/testing-stub/golden-runner.ts.
-import type { FixtureManifest, GoldenLevel, GoldenPlatform, GoldenResult, GoldenResults, ModelsLock, Rect } from '@facebreak/core';
-import { buildInputTensor, cropFace, decodePngToRgba, inputSha256, parseFixtureManifest, parseModelsLock, topLabelsOf } from '@facebreak/core';
+import type { FaceCensus, FixtureManifest, GoldenLevel, GoldenPlatform, GoldenResult, GoldenResults, ModelsLock, Rect } from '@facebreak/core';
+import { buildInputTensor, cropFace, decodePngToRgba, faceCensus, inputSha256, largestFace, parseFixtureManifest, parseModelsLock, topLabelsOf } from '@facebreak/core';
 
 import type { ModelRunner } from '../adapters/tflite/tflite-runner';
 
+/** Release-guard marker (scripts/verify/release-guard/surfaces.json): a runtime value, so the test bundle keeps it and the production bundle must not contain it. Do not remove or rename. */
+export const GOLDEN_RUNNER_MARKER = 'FACEBREAK_GOLDEN_RUNNER';
 export const RESULTS_FILE = 'golden-results.json';
 export const RUNTIME = 'react-native-fast-tflite 3.0.1';
 /** Prefix of golden-results.json `error` when the pipeline level could not run (research A-13). */
@@ -28,6 +30,8 @@ export interface GoldenRunnerDeps {
   /** The fixture PNG bytes and a file URI for the face detector. */
   readonly readFixture: (fixtureId: string) => Promise<{ readonly png: Uint8Array; readonly uri: string }>;
   readonly detectFace: (uri: string) => Promise<Rect | null>;
+  /** Every face in the image (009 FR-017); when present it is used instead of detectFace. */
+  readonly detectFaces?: (uri: string) => Promise<Rect[]>;
   readonly writeResults: (json: string) => Promise<void>;
   readonly onProgress?: (done: number, total: number) => void;
   readonly now?: () => Date;
@@ -43,11 +47,14 @@ interface Job {
 export function goldenJobs(lock: ModelsLock, manifest: FixtureManifest, options: Pick<GoldenRunOptions, 'level' | 'models'>): Job[] {
   const jobs: Job[] = [];
   for (const fixture of manifest.fixtures) {
-    if (options.level !== 'all' && fixture.level !== options.level) continue;
+    // Still-image fixtures belong to 004 and excluded pipeline fixtures to no golden test (009 FR-015, FR-030).
+    if (fixture.level === 'still' || fixture.pipelineExcluded !== undefined) continue;
+    const level: GoldenLevel = fixture.level;
+    if (options.level !== 'all' && level !== options.level) continue;
     for (const name of fixture.models) {
       if (options.models && !options.models.includes(name)) continue;
       const model = lock.models.find((m) => m.name === name);
-      if (model) jobs.push({ fixtureId: fixture.id, level: fixture.level, model });
+      if (model) jobs.push({ fixtureId: fixture.id, level, model });
     }
   }
   return jobs;
@@ -80,11 +87,20 @@ export async function runGolden(options: GoldenRunOptions, deps: GoldenRunnerDep
       const image = decodePngToRgba(png);
       let input = image;
       let faceFound = true;
+      let census: FaceCensus | undefined;
       if (job.level === 'pipeline') {
         if (detectorUnavailable !== null) continue;
         let face: Rect | null;
         try {
-          face = await deps.detectFace(uri);
+          // 009 FR-017: classify the largest face, and record the census from every face found.
+          if (deps.detectFaces) {
+            const faces = await deps.detectFaces(uri);
+            face = largestFace(faces);
+            census = faceCensus(faces);
+          } else {
+            face = await deps.detectFace(uri);
+            census = faceCensus(face ? [face] : []);
+          }
         } catch (e) {
           // Research A-13: ML Kit may be unavailable on the iOS simulator. The pipeline level is
           // then reported as not run, never as passed; the model level still runs.
@@ -96,12 +112,21 @@ export async function runGolden(options: GoldenRunOptions, deps: GoldenRunnerDep
         else faceFound = false;
       }
       const base = { fixtureId: job.fixtureId, model: job.model.name, level: job.level, modelSha256: entry.sha256 };
+      const censusFields = census ? { faceCount: census.faceCount, faceAreas: [...census.faceAreas] } : {};
       if (!faceFound) {
-        results.push({ ...base, inputSha256: null, faceFound: false, topLabels: [], scores: {}, durationMs: clock() - started });
+        results.push({ ...base, inputSha256: null, faceFound: false, ...censusFields, topLabels: [], scores: {}, durationMs: clock() - started });
       } else {
         const tensor = buildInputTensor(input);
         const scores = await entry.runner.run(tensor);
-        results.push({ ...base, inputSha256: inputSha256(tensor), faceFound: true, topLabels: topLabelsOf(scores), scores, durationMs: clock() - started });
+        results.push({
+          ...base,
+          inputSha256: inputSha256(tensor),
+          faceFound: true,
+          ...censusFields,
+          topLabels: topLabelsOf(scores),
+          scores,
+          durationMs: clock() - started,
+        });
       }
       deps.onProgress?.(index + 1, jobs.length);
     }
@@ -158,6 +183,7 @@ export async function createDeviceGoldenDeps(): Promise<Omit<GoldenRunnerDeps, '
       return { png: bytes, uri };
     },
     detectFace: (uri) => detector.detectLargestFace(uri),
+    detectFaces: (uri) => detector.detectFaces(uri),
     writeResults: async (json) => {
       const file = new File(Paths.document, RESULTS_FILE);
       if (file.exists) file.delete();

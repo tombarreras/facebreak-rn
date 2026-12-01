@@ -41,6 +41,9 @@ export interface RawRecorderOutput {
     readonly level: GoldenLevel;
     readonly inputSha256: string | null;
     readonly faceFound: boolean;
+    /** Face census of a pipeline row (009 FR-014): faces found and the largest two areas. */
+    readonly faceCount?: number;
+    readonly faceAreas?: readonly number[];
     /** [label, score] pairs in label (output tensor) order. */
     readonly scores: readonly (readonly [string, number])[];
   }[];
@@ -57,10 +60,13 @@ export function convertRecorderOutput(raw: RawRecorderOutput, lock: ModelsLock):
       if (!modelSha256) throw new Error(`recorder output has no SHA-256 for ${locked.name}`);
       const outputs: ReferenceOutput[] = rows
         .map((row): ReferenceOutput => {
-          if (!row.faceFound) return { fixtureId: row.fixtureId, inputSha256: null, faceFound: false, topLabels: [], scores: {} };
+          // The census is copied unchanged, at pipeline level only (009 contracts/golden-amendments.md).
+          const census =
+            level === 'pipeline' && row.faceCount !== undefined && row.faceAreas !== undefined ? { faceCount: row.faceCount, faceAreas: [...row.faceAreas] } : {};
+          if (!row.faceFound) return { fixtureId: row.fixtureId, inputSha256: null, faceFound: false, ...census, topLabels: [], scores: {} };
           const scores: Record<string, number> = {};
           for (const [label, score] of row.scores) scores[label] = round6(score);
-          return { fixtureId: row.fixtureId, inputSha256: row.inputSha256, faceFound: true, topLabels: topLabelsOf(scores), scores };
+          return { fixtureId: row.fixtureId, inputSha256: row.inputSha256, faceFound: true, ...census, topLabels: topLabelsOf(scores), scores };
         })
         .sort((a, b) => (a.fixtureId < b.fixtureId ? -1 : a.fixtureId > b.fixtureId ? 1 : 0));
       const reference: ReferenceFile = {

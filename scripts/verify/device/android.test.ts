@@ -136,6 +136,20 @@ describe('AndroidDevice', () => {
     await expect(d.install(__filename)).rejects.toThrow(/install: Failure \[INSTALL_FAILED_INSUFFICIENT_STORAGE\]/);
   });
 
+  it('retries an install once after an adb transport glitch, but not after a real rejection', async () => {
+    let calls = 0;
+    const glitch = 'adb: failed to install app.apk: cmd: Failure calling service package: Broken pipe (32)';
+    const { d } = device(() => (++calls === 1 ? { exitCode: 1, output: glitch, tail: glitch } : {}));
+    await expect(d.install(__filename)).resolves.toBeUndefined();
+    expect(calls).toBe(2);
+
+    let rejected = 0;
+    const storage = 'Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]';
+    const { d: d2 } = device(() => (++rejected > 0 ? { exitCode: 1, output: storage, tail: storage } : {}));
+    await expect(d2.install(__filename)).rejects.toThrow(/INSUFFICIENT_STORAGE/);
+    expect(rejected).toBe(1);
+  });
+
   it('launches with intent extras and reads app files with run-as', async () => {
     const { d, calls } = device((args) => (args.includes('cat') ? { output: '{"ok":true}' } : {}));
     d.serial = 'emulator-5554';

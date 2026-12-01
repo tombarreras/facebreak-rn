@@ -10,6 +10,8 @@ import { findAndroidSdk } from '../host.ts';
 import type { CommandOptions, CommandResult } from '../run-command.ts';
 
 export const BOOT_TIMEOUT_MS = 5 * 60_000;
+/** adb transport failures worth one retry; INSTALL_FAILED_* rejections are not among them. */
+export const TRANSIENT_INSTALL_ERROR = /Broken pipe|device offline|Failure calling service|Can't find service|connection reset/i;
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
 export const TEST_PACKAGE = 'com.thomasjbarrerasconsulting.faces.test';
 
@@ -145,7 +147,12 @@ export class AndroidDevice {
 
   async install(apk: string): Promise<void> {
     if (!existsSync(apk)) throw new DeviceStepError('install', `APK not found: ${apk}`);
-    const result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });
+    let result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });
+    // One retry for adb transport glitches on a busy emulator (PR #6: "Failure calling service
+    // package: Broken pipe"). Real package-manager rejections (INSTALL_FAILED_*) are not retried.
+    if (!result.timedOut && result.exitCode !== 0 && TRANSIENT_INSTALL_ERROR.test(result.output)) {
+      result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });
+    }
     if (result.timedOut) throw new DeviceStepError('install', 'timed out after 2m');
     if (result.exitCode !== 0 || /Failure/.test(result.output)) {
       throw new DeviceStepError('install', result.tail || `adb install exited with code ${String(result.exitCode)}`);

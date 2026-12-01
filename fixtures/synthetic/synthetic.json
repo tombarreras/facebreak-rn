@@ -11,7 +11,8 @@
       ],
       "pixelSha256": [
         "ab2fb64bcd58bb6a476835042b793299dbaf99e0302bc43a930070a735d98b22"
-      ]
+      ],
+      "purpose": "004: a photo with no face (FR-027 no-face image) shows the no-face message instead of a classification"
     },
     {
       "id": "synthetic/gradient",
@@ -42,6 +43,98 @@
         "2c410a5ebc026a523ada531a194e3fd7e4b5f1e4cef32edd071d3a7c03b82db1",
         "bc48559fff17f81f5e5f3b5c6cb7719cb77480fbbfdb964c689379bea1c38b33"
       ]
+    }
+  ],
+  "stills": [
+    {
+      "id": "still/exif-1",
+      "file": "still/exif-1.jpg",
+      "sha256": "f2350f700bc4b2067b07d4025302ae8fc15de2db6f4b4c6cfa6d7ea5f96cb0cb",
+      "property": {
+        "orientation": 1
+      },
+      "purpose": "004: a photo with EXIF orientation 1 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-2",
+      "file": "still/exif-2.jpg",
+      "sha256": "be2b35429ec6c769d1d9e861e1df484584cc3bb5f8930bede97a79a3644f9d49",
+      "property": {
+        "orientation": 2
+      },
+      "purpose": "004: a photo with EXIF orientation 2 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-3",
+      "file": "still/exif-3.jpg",
+      "sha256": "086e6fa849019d1e2711f19245c0b778d4ae3a4479377c40409a1105a59a0834",
+      "property": {
+        "orientation": 3
+      },
+      "purpose": "004: a photo with EXIF orientation 3 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-4",
+      "file": "still/exif-4.jpg",
+      "sha256": "b8906327becde45c4c295df1dbfb6c86e7f5603ed8babb2f7291d93bb0591a12",
+      "property": {
+        "orientation": 4
+      },
+      "purpose": "004: a photo with EXIF orientation 4 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-5",
+      "file": "still/exif-5.jpg",
+      "sha256": "f3420c717f08ca0d5008c9af1d6d8837e0bccb4aa6f2e23a24ca4dc04a39b50f",
+      "property": {
+        "orientation": 5
+      },
+      "purpose": "004: a photo with EXIF orientation 5 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-6",
+      "file": "still/exif-6.jpg",
+      "sha256": "9a82476d2516f2620aa1e422c1fb7445597513d82e13b10c20c0b145f540a471",
+      "property": {
+        "orientation": 6
+      },
+      "purpose": "004: a photo with EXIF orientation 6 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-7",
+      "file": "still/exif-7.jpg",
+      "sha256": "46355a1769ea4e60d1738ad8d819bc13aae0be44e58821125a8b104a1ca7704b",
+      "property": {
+        "orientation": 7
+      },
+      "purpose": "004: a photo with EXIF orientation 7 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/exif-8",
+      "file": "still/exif-8.jpg",
+      "sha256": "9d96fd81e77c87bc43f1d507ffa19a034ba2120900a0cf75bdc7dc95883718dc",
+      "property": {
+        "orientation": 8
+      },
+      "purpose": "004: a photo with EXIF orientation 8 is shown upright (the arrow points right, red mark top left)"
+    },
+    {
+      "id": "still/transparent",
+      "file": "still/transparent.png",
+      "sha256": "214756f091a03bd51855e4b0aaad7096ab80b7a67acb315e449e4831d64bb54c",
+      "property": {
+        "alpha": true
+      },
+      "purpose": "004: a PNG with a transparent region is shown and classified without failing"
+    },
+    {
+      "id": "still/corrupt",
+      "file": "still/corrupt.jpg",
+      "sha256": "d3cfaba4cc443a558bcfaae489ee5b6a5f18027a4d6c5730c8ba08bcbab9411c",
+      "property": {
+        "undecodable": true
+      },
+      "purpose": "004: a file that cannot be decoded shows an error instead of crashing"
     }
   ]
 }

@@ -13,6 +13,8 @@ export interface GateInput {
   readonly static: JobResult;
   readonly 'android-build': JobResult;
   readonly android: JobResult;
+  /** The 16 KB-page emulator lane (009 FR-004 - FR-006). */
+  readonly 'android-16kb': JobResult;
   readonly ios: JobResult;
   readonly event: string;
   readonly draft: boolean;
@@ -32,13 +34,13 @@ export function decideGate(input: GateInput): GateDecision {
   if (input.docsOnly) {
     if (input.static !== 'success') problems.push(`static ${input.static}`);
     // A device job that did run (it should not) still has to pass.
-    for (const job of ['android-build', 'android', 'ios'] as const) {
+    for (const job of ['android-build', 'android', 'android-16kb', 'ios'] as const) {
       if (input[job] !== 'skipped' && input[job] !== 'success') problems.push(`${job} ${input[job]}`);
     }
     if (problems.length > 0) return { ok: false, message: `gate: FAIL (${problems.join('; ')})` };
     return { ok: true, message: `gate: PASS (${DOCS_ONLY})` };
   }
-  for (const job of ['static', 'android-build', 'android'] as const) {
+  for (const job of ['static', 'android-build', 'android', 'android-16kb'] as const) {
     if (input[job] !== 'success') problems.push(`${job} ${input[job]}`);
   }
   const iosRequired = input.event === 'workflow_dispatch' || (input.event === 'pull_request' && !input.draft);
@@ -69,6 +71,7 @@ if (import.meta.main) {
     static: jobResult(needs, 'static'),
     'android-build': jobResult(needs, 'android-build'),
     android: jobResult(needs, 'android'),
+    'android-16kb': jobResult(needs, 'android-16kb'),
     ios: jobResult(needs, 'ios'),
     event: process.env.GITHUB_EVENT_NAME ?? '',
     draft: process.env.PR_DRAFT === 'true',

@@ -20,3 +20,36 @@ describe('app.config.ts', () => {
     expect(entry?.[1].android.extraProguardRules).toBe(ANDROID_PROGUARD_RULES);
   });
 });
+
+// 009 FR-036, research R-9: CI's iOS test build compiles through ccache.
+describe('app.config.ts iOS ccache', () => {
+  const saved = { variant: process.env.APP_VARIANT, ccache: process.env.FACEBREAK_IOS_CCACHE };
+  afterEach(() => {
+    for (const [name, value] of [['APP_VARIANT', saved.variant], ['FACEBREAK_IOS_CCACHE', saved.ccache]] as const) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  });
+
+  function iosProperties(variant: string, ccache: string | undefined) {
+    process.env.APP_VARIANT = variant;
+    if (ccache === undefined) delete process.env.FACEBREAK_IOS_CCACHE;
+    else process.env.FACEBREAK_IOS_CCACHE = ccache;
+    const config = appConfig({ config: {} } as never);
+    const entry = config.plugins?.find((p) => Array.isArray(p) && p[0] === 'expo-build-properties') as [string, { ios: Record<string, unknown> }] | undefined;
+    return entry?.[1].ios;
+  }
+
+  it('sets ios.ccacheEnabled for the test variant when FACEBREAK_IOS_CCACHE=1', () => {
+    expect(iosProperties('test', '1')).toEqual({ ccacheEnabled: true });
+  });
+
+  it.each([
+    ['test', undefined],
+    ['test', '0'],
+    ['production', '1'],
+    ['development', '1'],
+  ])('leaves it unset for %s with FACEBREAK_IOS_CCACHE=%s', (variant, ccache) => {
+    expect(iosProperties(variant, ccache)).toEqual({});
+  });
+});

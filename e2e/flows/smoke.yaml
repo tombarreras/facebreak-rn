@@ -3,6 +3,9 @@
 # records the screen (FR-015, FR-016). testIDs: contracts/test-build-launch.md.
 appId: com.thomasjbarrerasconsulting.faces.test
 name: smoke
+# 009 FR-004: also runs on the 16 KB-page emulator (CI job android-16kb).
+tags:
+  - 16kb
 ---
 - launchApp:
     clearState: true

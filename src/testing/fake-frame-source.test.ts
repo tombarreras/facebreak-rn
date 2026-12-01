@@ -129,4 +129,10 @@ describe('FakeFrameSource', () => {
     const text = readFileSync(join(__dirname, 'fake-frame-source.ts'), 'utf8');
     expect(text).toContain('FACEBREAK_FAKE_FRAME_SOURCE');
   });
+
+  // 009 FR-010: the release-guard marker must be a runtime value so the bundler keeps it.
+  it('uses FACEBREAK_FAKE_FRAME_SOURCE as its runtime kind (release-guard marker)', () => {
+    const source = new FakeFrameSource({ fixtureId: 'x', loadFixture: () => Promise.resolve(undefined) });
+    expect(source.kind).toBe('FACEBREAK_FAKE_FRAME_SOURCE');
+  });
 });

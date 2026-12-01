@@ -7,7 +7,11 @@ import type { CommandResult } from '../run-command.ts';
 import { DeviceStepError } from './android.ts';
 
 export const TEST_BUNDLE_ID = 'com.thomasjbarrerasconsulting.faces.test';
-export const BOOT_TIMEOUT_MS = 5 * 60_000;
+/**
+ * 10 minutes on iOS (research A-20, outcome 2026-12-01): after a cold build, a slow macOS runner's
+ * simulator boot took longer than 5 minutes. Booting during the build made the build itself overrun.
+ */
+export const BOOT_TIMEOUT_MS = 10 * 60_000;
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
 
 export type IosRunner = (command: string, args: readonly string[], options?: { readonly timeoutMs?: number }) => Promise<CommandResult>;

@@ -425,6 +425,27 @@ the full mode decides "done".
 install have their own timeouts (boot 5 min, install 2 min), reported as their own failure
 reasons.
 
+*Outcome (2026-12-01, PR #6)*: on iOS, Maestro does install-like work inside the flow, which the
+harness can't time separately:
+- XCTest driver start-up: 50–70 s before the first step;
+- `clearState`, which reinstalls the app: 13–58 s;
+- a cold start: 36–48 s.
+
+`fake-sequence` passed every step at 2 min 48 s and was then killed at the 3-minute limit, on both
+attempts. The maintainer chose a 6-minute iOS ceiling (`IOS_FLOW_TIMEOUT_MS`); Android keeps 3
+minutes. Cutting the iOS overhead is follow-up work in spec 010.
+
+*Outcome (2026-12-01, PR #6, two more runs)*:
+- After a 25.7-minute cold build, the iOS simulator took longer than the 5-minute boot limit.
+- Pre-booting the simulator during the build made the build itself overrun: it was only about 75%
+  done at 43 minutes. The runner has too few cores and too little memory for both, so the pre-boot
+  was reverted.
+- The iOS boot limit is now 10 minutes. Android keeps 5.
+- `adb install` now gets one retry for transport glitches such as "Failure calling service
+  package: Broken pipe", which failed the 16 KB lane once. Real `INSTALL_FAILED_*` rejections are
+  not retried.
+- These cold-build problems end once main saves the iOS ccache (009 US7).
+
 ---
 
 ## 12. CI (FR-020 - FR-024)
