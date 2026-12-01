@@ -363,3 +363,10 @@ added here when it happens.
   the check was not weakened and no reference was hand-written. The references come from the recording
   round (T024 to T027) after the PR stage pushes the branch, and the check turns green with the census
   commit (T030).
+- **A-27 Verify-fix at HEAD 9316077** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, `adb devices` (SDK platform-tools) lists no device or emulator,
+  and this stage may not push, so neither `record-references.yml` nor `golden:record` can produce the
+  references here. No code defect; nothing weakened, skipped or hand-recorded. Further verify-fix stages
+  before the PR stage pushes the branch cannot change this outcome; the gate turns green only with the
+  recording round (T024 to T027) and the census commit (T030), or the T031 partial path.
