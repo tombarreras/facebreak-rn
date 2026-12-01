@@ -215,14 +215,6 @@ downloaded.
   - The fixture **images** MUST NOT be committed. They are real people's photos, and the tests
     attach labels such as ancestry and "character flaws" to them.
   - A **manifest** of fixture IDs, their dataset of origin and checksums MUST be committed.
-  (Amended 2026-12-01 by 009 FR-019 to FR-027, delivered in 010: GenderModel2, HairStyleModel4 and
-  EyeColorModel3 gained pipeline-level fixtures (`gender/`, `hair-style/` and `eye-color/pipeline-*`);
-  where a model has no matching uncropped photo in its own folder the manifest's `origin.folder` names
-  the folder used instead (EyeColorModel3 uses `features`, 009 A-9). GenderModel2 and HairStyleModel4
-  also run on every other pipeline fixture (009 FR-024). A fixture may carry its own `approvedBy`,
-  which overrides the manifest-level approver; fixtures chosen under a delegated review name
-  `claude (delegated by tombarreras)`. A third level, `still`, lists private still images for 004
-  (`still/50mp`, `still/two-faces`) with the property each must have; see 009 FR-027 to FR-030.)
 - **FR-008**: For each fixture and each model, the project MUST store reference outputs (labels
   and scores) recorded from the native Android FaceBreak app, together with an identifier (a
   checksum) of the exact model file that produced them.

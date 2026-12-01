@@ -411,3 +411,15 @@ added here when it happens.
   covered in packages/core/src/golden/preflight.test.ts. A test asserting the flag is true would only
   restate the missing data. Both findings stay open until the PR stage pushes the branch and runs T024
   to T030, or runs T031 if the arm64 recording fails twice.
+- **A-33 arm64 recording failed twice; partial path taken** (2026-12-01, CI stage): PR run 46713466990 was
+  red only on `golden-preflight` (the 9 `stale-reference` findings of A-22). `record-references.yml -f
+  set=arm64` (run 46715549698) failed on both attempts at "Enable KVM" with `Failed to open the device
+  'kvm': Invalid argument`: the `ubuntu-24.04-arm` runner has no KVM, so the arm64 emulator cannot boot
+  there. That is R-1's partial-path trigger (two failures, emulator cannot boot), so T031 was taken:
+  `golden/fixtures.manifest.json` and `golden/models.lock.json` are back to their main state and the T022
+  001 FR-007 note (c70b566) is reverted; the delegated-review records and the images in
+  `faces-ml-models` stay. The x86_64 and iOS dispatches started alongside the arm64 one (runs 46715556446
+  and 46715562699) were cancelled because they recorded against the new manifest. `CENSUS_RULES_ENABLED`
+  stays false. The default set waits for the maintainer action of 009 A-10 ("Record the arm64 default
+  set: attach the arm64 phone (SM-A546U1) and run `npm run golden:record -- --native <facebreak
+  checkout>`").
