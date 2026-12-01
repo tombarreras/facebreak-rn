@@ -331,3 +331,9 @@ Task: "Failing ci-metrics tests in packages/core/src/verify/ci-metrics.test.ts"
 ## Phase 10: Convergence
 
 - [ ] T084 [US1] Make the still-failing `golden-preflight` check pass: it reports 9 `stale-reference` errors because golden/references/pipeline/{EyeColorModel3,GenderModel2,HairStyleModel4}.json are missing in the default (arm64), x86_64 and iOS sets. Produce them only from the recorders in the recording round (T024 to T027, then the census commit T030 with `CENSUS_RULES_ENABLED = true` in packages/core/src/golden/preflight.ts), never by hand-writing references or weakening the check; if arm64 cannot be recorded, follow the T031 partial path (revert the new fixtures so preflight is green with the rules off) and report blocked with the 009 A-10 maintainer action per SC-001, FR-002, FR-005 (partial) (Pending, implement iteration 2, 2026-12-01: no device on this host (no adb) and the branch is not on GitHub yet, so neither recorder can run here; waits for the PR stage push and the recording round, research A-23)
+
+---
+
+## Phase 11: Convergence
+
+- [ ] T085 [US1] Make the still-failing `golden-preflight` check pass (converge iteration 2, 2026-12-01: still the same 9 `stale-reference` findings for golden/references/{,x86_64/,ios/}pipeline/{EyeColorModel3,GenderModel2,HairStyleModel4}.json; all local tooling of Phases 3, 6 and 7 is present, so this is the only code-level gap). Once the PR stage has pushed the branch, run the recording round T024 to T027 from the recorders and make the census commit T030 (`CENSUS_RULES_ENABLED = true` in packages/core/src/golden/preflight.ts in the same commit as all three census-bearing sets), then confirm `npm run verify:fast -- --only golden-preflight` passes (T032); never hand-write references or weaken the check; if the arm64 recording fails twice, take the T031 partial path and report blocked with the 009 A-10 maintainer action. Completing this also completes T084 per SC-001, FR-002, FR-005 (partial)
