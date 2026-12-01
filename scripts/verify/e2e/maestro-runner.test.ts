@@ -6,7 +6,7 @@ import { createE2eCheck } from '../checks/e2e-device.ts';
 import type { CommandResult } from '../run-command.ts';
 import { fakeContext, result } from '../test-support/fake-context.ts';
 import type { FlowRunnerDeps } from './maestro-runner.ts';
-import { combineFlows, failingStep, FLOW_TIMEOUT_MS, MAESTRO_INSTALL_HELP, runFlow } from './maestro-runner.ts';
+import { combineFlows, failingStep, FLOW_TIMEOUT_MS, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from './maestro-runner.ts';
 
 describe('runFlow', () => {
   function deps(answers: Partial<CommandResult>[]) {
@@ -48,6 +48,14 @@ describe('runFlow', () => {
     const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);
     expect(outcome).toMatchObject({ status: 'fail', attempts: 2, reason: 'smoke.yaml: timed out after 3m' });
     expect(recordings.map((r) => r.stopped)).toEqual([true, true]);
+  });
+
+  it('uses the 6-minute iOS ceiling when given, and names it in the timeout reason (FR-016 amended)', async () => {
+    const { d, calls } = deps([{ exitCode: null, timedOut: true }, { exitCode: null, timedOut: true }]);
+    const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, { ...d, timeoutMs: flowTimeoutMs('ios') });
+    expect(calls.map((c) => c.timeoutMs)).toEqual([360_000, 360_000]);
+    expect(outcome.reason).toBe('smoke.yaml: timed out after 6m');
+    expect(flowTimeoutMs('android')).toBe(FLOW_TIMEOUT_MS);
   });
 
   it('reports a failure followed by a pass on the one retry as flaky with attempts 2', async () => {

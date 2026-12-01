@@ -253,6 +253,9 @@ downloaded.
 - **FR-015**: The smoke flow MUST run on an Android emulator and an iOS simulator.
 - **FR-016**: End-to-end flows MUST fail within **3 minutes** when the app doesn't reach the
   expected state. They MUST capture screenshots and a screen recording whether they pass or fail.
+  (Amended 2026-12-01: on iOS the harness ceiling per flow attempt is **6 minutes**, because Maestro's
+  XCTest driver start-up and the clearState reinstall add 2 to 3 minutes on slow macOS runners. The
+  flows' own waits still fail a stuck app within 3 minutes of launch. Android keeps 3 minutes.)
 
 **Verify gate**
 

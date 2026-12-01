@@ -9,7 +9,7 @@ import type { GoldenPlatform } from '@facebreak/core';
 import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
-import { combineFlows, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
+import { combineFlows, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 
 export interface E2eDriver {
@@ -94,6 +94,7 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
           maestro,
           run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
           startRecording: (dir) => driver.startRecording(dir),
+          timeoutMs: flowTimeoutMs(platform),
           ...(options.tag ? { extraArgs: ['--include-tags', options.tag] } : {}),
         }),
       );

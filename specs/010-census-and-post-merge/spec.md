@@ -81,6 +81,20 @@ This story covers four pieces of validation:
 **Independent Test**: each measurement and planted outcome is recorded with its date in
 `specs/009-foundation-amendments/research.md`, which keeps 009's records in one place.
 
+### User Story 4 - iOS flows fit in 3 minutes again (Priority: P3)
+
+001 FR-016 was amended on 2026-12-01 to give each iOS flow attempt up to 6 minutes. Each iOS flow
+spent 2 to 3 minutes on overhead: Maestro's XCTest driver start-up, the `clearState` reinstall, and a
+cold start of 36 to 48 seconds before the main screen.
+
+The coding agent finds out where this time goes and cuts it, then measures the result. Options include
+clearing app data without reinstalling, keeping one driver session across flows, and finding why the
+cold start is slow.
+
+**Independent Test**: over 10 PR runs, every iOS flow attempt finishes in under 3 minutes. If it does,
+001 FR-016's iOS ceiling goes back to 3 minutes. If not, the timings are recorded and the ceiling stays
+at 6 minutes.
+
 ### Edge Cases
 
 - **Recording changes existing values**: the re-recording moves an existing reference value by more than

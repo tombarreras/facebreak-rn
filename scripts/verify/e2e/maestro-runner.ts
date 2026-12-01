@@ -1,5 +1,5 @@
-// Runs Maestro flows with the harness-enforced 3-minute limit (FR-016, A-20), one retry reported as
-// flaky (A-17), and a screen recording and device log per attempt (FR-015).
+// Runs Maestro flows with the harness-enforced limit (FR-016, A-20: 3 minutes, 6 on iOS), one retry
+// reported as flaky (A-17), and a screen recording and device log per attempt (FR-015).
 import { basename, join } from 'node:path';
 
 import type { CheckStatus } from '@facebreak/core';
@@ -8,7 +8,17 @@ import type { Recording } from '../device/recording.ts';
 import type { CommandResult } from '../run-command.ts';
 
 export const FLOW_TIMEOUT_MS = 3 * 60_000;
+/**
+ * iOS ceiling (001 FR-016 amended 2026-12-01). On slow macOS runners, each iOS flow spends 2 to 3
+ * minutes on install-like overhead before and around its steps: XCTest driver start-up, the
+ * clearState reinstall and a cold start. The flows' own waits still fail a stuck app quickly.
+ */
+export const IOS_FLOW_TIMEOUT_MS = 6 * 60_000;
 export const MAX_ATTEMPTS = 2;
+
+export function flowTimeoutMs(platform: 'android' | 'ios'): number {
+  return platform === 'ios' ? IOS_FLOW_TIMEOUT_MS : FLOW_TIMEOUT_MS;
+}
 export const MAESTRO_INSTALL_HELP =
   'Maestro not found: install Maestro 2.12.1 (https://docs.maestro.dev/getting-started/installing-maestro) and make sure `maestro` is on PATH, or set MAESTRO_BIN';
 
@@ -19,6 +29,8 @@ export interface FlowRunnerDeps {
   readonly env?: NodeJS.ProcessEnv;
   /** Extra maestro arguments, e.g. ['--include-tags', '16kb'] (009 FR-004). */
   readonly extraArgs?: readonly string[];
+  /** Harness limit per attempt; defaults to FLOW_TIMEOUT_MS (3 minutes). */
+  readonly timeoutMs?: number;
 }
 
 export interface FlowOutcome {
@@ -51,7 +63,7 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
     let result: CommandResult;
     try {
       result = await deps.run(deps.maestro, ['test', flowPath, ...(deps.extraArgs ?? []), '--test-output-dir', attemptDir], {
-        timeoutMs: FLOW_TIMEOUT_MS,
+        timeoutMs: deps.timeoutMs ?? FLOW_TIMEOUT_MS,
         ...(deps.env ? { env: deps.env } : {}),
       });
     } finally {
@@ -62,7 +74,7 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
         ? { flow, status: 'pass', attempts: 1, dir }
         : { flow, status: 'flaky', attempts: attempt, reason: `${flow}.yaml passed on retry ${attempt}/${MAX_ATTEMPTS}`, dir };
     }
-    lastReason = result.timedOut ? 'timed out after 3m' : result.spawnError ? `maestro could not start: ${result.spawnError}` : failingStep(result.output);
+    lastReason = result.timedOut ? `timed out after ${Math.round((deps.timeoutMs ?? FLOW_TIMEOUT_MS) / 60_000)}m` : result.spawnError ? `maestro could not start: ${result.spawnError}` : failingStep(result.output);
   }
   return { flow, status: 'fail', attempts: MAX_ATTEMPTS, reason: `${flow}.yaml: ${lastReason}`, dir };
 }
