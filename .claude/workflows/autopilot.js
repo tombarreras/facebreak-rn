@@ -12,6 +12,8 @@ const A = args || {}
 const AMENDMENTS = 'specs/009-foundation-amendments'
 const DEFAULT = [
   AMENDMENTS,
+  // Split out of 009 on 2026-11-30: work that needs 009's workflows and caches on main first.
+  'specs/010-census-and-post-merge',
   'specs/002-live-camera-classification',
   'specs/003-all-classifiers',
   'specs/004-still-image-analysis',

@@ -52,6 +52,21 @@ Requirements in 002 to 008 that only say a feature's own checks run "inside 001'
 FR-022 display goldens, 008 FR-033 and FR-034 locale smoke flows) are owned by those features and are not
 re-specified here; this feature only makes sure the gate can take them (FR-031).
 
+### Scope split (2026-11-30)
+
+The maintainer split some of this feature's work into `specs/010-census-and-post-merge`, because it can
+only run once this feature is on main (research A-26). The requirement text below is unchanged, but these
+parts are delivered and accepted by 010:
+
+- **Census rules and new fixtures**: switching on the census rules after re-recording every pipeline
+  reference (FR-014 to FR-016, FR-026), the new GenderModel2, HairStyleModel4 and EyeColorModel3 pipeline
+  fixtures (FR-019 to FR-025, SC-003, SC-004), `still/two-faces` (part of FR-027) and the 001 FR-007 note.
+- **Cache measurements**: the one-time cache cleanup and cache measurements (FR-035, SC-005, SC-006), the
+  warm iOS validation and the 001 SC-003 change back (FR-041, FR-042, SC-007).
+- **Planted checks**: the APK-level 16 KB plants and the CI-only quickstart walk (part of SC-001).
+
+This feature merges with `CENSUS_RULES_ENABLED = false`, and the census tooling is built and unit-tested.
+
 ## Clarifications
 
 ### Session 2026-11-30

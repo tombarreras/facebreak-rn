@@ -98,7 +98,7 @@ const CONVERGE = {
   type: 'object',
   properties: {
     newTasks: { type: 'integer', description: 'number of tasks appended to tasks.md' },
-    openTasks: { type: 'integer', description: 'unchecked tasks remaining in tasks.md after converge' },
+    openTasks: { type: 'integer', description: 'unchecked tasks remaining in tasks.md after converge, excluding BLOCKED: and MOVED TO tasks' },
     summary: { type: 'string' },
   },
   required: ['newTasks', 'openTasks', 'summary'],
@@ -301,11 +301,14 @@ ${checkpoint(`Fix verify failures for ${BRANCH}`)}`,
 Run the speckit-converge skill for ${FEATURE}: compare the codebase against spec.md, plan.md and tasks.md and append any
 remaining unbuilt or incorrectly built work as new tasks in tasks.md. Also append a task for each of these still-failing
 checks, if any: ${JSON.stringify(failing(v).map(c => c.name))}.
-Do not count tasks marked "BLOCKED:" (maintainer-only) as open work.
+Do not count tasks marked "BLOCKED:" (maintainer-only) or "MOVED TO specs/NNN-..." (split into a later spec that
+exists on this branch) as open work; every other unchecked task counts in openTasks.
 ${checkpoint(`Converge ${BRANCH} (iteration ${iter})`)}`,
       { label: `converge#${iter}`, phase: 'Build', schema: CONVERGE })
     report.stages.push({ stage: `build#${iter}`, implement: impl.summary, verify: v, converge: conv })
-    converged = !!conv && conv.newTasks === 0 && !failing(v).length
+    // Open tasks block convergence too: a feature must not merge with work left unchecked (009 nearly did).
+    // Tasks marked "BLOCKED:" (maintainer-only) or "MOVED TO specs/NNN" are not counted (see the converge prompt).
+    converged = !!conv && conv.newTasks === 0 && (conv.openTasks ?? 1) === 0 && !failing(v).length
   }
   if (!converged) log(`Did not converge within ${MAX_ITER} iterations - continuing to review; PR will be a draft.`)
 }
@@ -418,7 +421,8 @@ const merged = await agent(`${CONTEXT}
 Merge stage (constitution v1.3.0 Autopilot). Merge the pull request for branch ${BRANCH}${prNumber ? ` (#${prNumber})` : ''} only if ALL hold:
 - the PR is open and not a draft;
 - its head commit is ${ci.headSha} (nothing was pushed after CI went green);
-- the required "gate" check on that commit is "success" (gh pr checks).
+- the required "gate" check on that commit is "success" (gh pr checks);
+- ${FEATURE}/tasks.md has no unchecked task except ones marked "BLOCKED:" or "MOVED TO specs/NNN-..." (and that spec exists).
 If so, run \`gh pr merge <number> --merge --delete-branch\` (never --admin, never --auto). Then update the local checkout:
 git switch main, then git pull --ff-only origin main.
 If any condition fails, do not merge; report merged=false with the reason.`,
