@@ -320,3 +320,12 @@ added here when it happens.
   push after this merges saves a real one. Because the warm iOS cache only exists after that push,
   the FR-006 counted runs on this pull request measure a cold iOS build unless they start after a
   main push; this is recorded with the SC-007 numbers (T067) rather than worked around.
+- **A-22 golden-preflight stays red until the recording round** (2026-12-01): the implement-stage verify
+  gate reports 9 `stale-reference` errors (pipeline references for EyeColorModel3, GenderModel2 and
+  HairStyleModel4 missing in the default, x86_64 and iOS sets). This is the intermediate state of A-10,
+  not a code defect: the references can only come from the recorders (009 FR-023; never hand-written),
+  and the recording round (T024 to T030) dispatches `record-references.yml` and `ci.yml` on the branch,
+  which needs the branch on GitHub (A-20). Recording the default set locally on an attached phone was
+  not used: it is the partial-path fallback (R-1), it installs the native app on the maintainer's
+  phone and copies a test into the native checkout, and it would still leave the x86_64 and iOS sets
+  missing. The check is not weakened or skipped; it turns green with the census commit (T030).
