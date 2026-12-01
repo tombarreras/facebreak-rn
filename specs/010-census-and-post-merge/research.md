@@ -377,3 +377,10 @@ added here when it happens.
   `golden-preflight` (the same 9 expected `stale-reference` findings); `secrets` not run (no gitleaks
   locally, runs in CI). Nothing was weakened, skipped or hand-recorded; the tasks stay unchecked for the
   PR stage and the recording round.
+- **A-29 Verify-fix at HEAD 4028bb1** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings (EyeColorModel3, GenderModel2, HairStyleModel4 pipeline
+  references missing in the default, x86_64 and iOS sets). Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
+  may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. The
+  gate turns green only after the PR stage pushes the branch and runs the recording round (T024 to T027)
+  and the census commit (T030), or the T031 partial path if the arm64 recording fails in CI.
