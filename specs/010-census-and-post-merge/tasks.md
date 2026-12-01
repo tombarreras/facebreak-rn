@@ -325,3 +325,9 @@ Task: "Failing ci-metrics tests in packages/core/src/verify/ci-metrics.test.ts"
   merged pull request.
 - Never weaken a preflight rule, the 0.02 tolerance, or a flow's own waits to make something pass.
 - Dates written `2026-12-xx` are filled with the actual date when the task runs.
+
+---
+
+## Phase 10: Convergence
+
+- [ ] T084 [US1] Make the still-failing `golden-preflight` check pass: it reports 9 `stale-reference` errors because golden/references/pipeline/{EyeColorModel3,GenderModel2,HairStyleModel4}.json are missing in the default (arm64), x86_64 and iOS sets. Produce them only from the recorders in the recording round (T024 to T027, then the census commit T030 with `CENSUS_RULES_ENABLED = true` in packages/core/src/golden/preflight.ts), never by hand-writing references or weakening the check; if arm64 cannot be recorded, follow the T031 partial path (revert the new fixtures so preflight is green with the rules off) and report blocked with the 009 A-10 maintainer action per SC-001, FR-002, FR-005 (partial)
