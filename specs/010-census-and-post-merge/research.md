@@ -395,3 +395,19 @@ added here when it happens.
   010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
   may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. Same
   outcome as A-22 to A-30.
+- **A-32 Review findings on the census and the red gate, left open at HEAD 5c997e2** (2026-12-01): the
+  review confirmed two blockers. First, `CENSUS_RULES_ENABLED` is still false and no pipeline reference
+  has `faceCount` (SC-001, FR-001, FR-002, US1). Second, the manifest lists the GenderModel2, HairStyleModel4
+  and EyeColorModel3 pipeline fixtures, but none of the three sets has references for them, so
+  `golden-preflight` reports 9 `stale-reference` findings. Both need the recording round (T024 to T027)
+  and the census commit (T030), and those need the branch on GitHub. Preconditions have not changed:
+  `git ls-remote origin 010-census-and-post-merge` is empty, no `adb` is on PATH, and this review-fix
+  stage may not push. Decisions: (a) no hand-written references and no flag switch-on without the
+  recorded sets (FR-002, Principle IV). (b) The T031 partial path is not taken. Its trigger is a failed
+  arm64 recording in CI, and no recording has been tried yet. Reverting the new fixtures now would also
+  take them away from the recorders that must record them on this branch. FR-005 governs what may
+  *merge*, and the Merge stage will not merge while the gate is red. (c) No new test was added: the
+  preflight logic that catches both gaps (`stale-reference`, `census-missing`, the flag) is already
+  covered in packages/core/src/golden/preflight.test.ts. A test asserting the flag is true would only
+  restate the missing data. Both findings stay open until the PR stage pushes the branch and runs T024
+  to T030, or runs T031 if the arm64 recording fails twice.
