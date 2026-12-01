@@ -264,3 +264,42 @@ at the SHAs pinned in 009.
 None in the clarify or plan stages. The fixture approvals of US2 are recorded per photo in
 `specs/009-foundation-amendments/research.md` (009 FR-022); a one-line summary per approval round is
 added here when it happens.
+
+- **Round 1 (2026-12-01, implement iteration 1)**: reviewed the selector's candidates for GenderModel2,
+  HairStyleModel4 and EyeColorModel3 as numbered contact sheets, then each chosen fixture at its stored
+  size; rejected 28 candidates (stock watermarks, logo or handle overlays, children, recognisable public
+  figures, nudity, a CGI render, faces too small or turned away); approved `gender/`, `hair-style/` and
+  `eye-color/pipeline-01..03`, the two-face collage `eye-color/pipeline-04` and `still/two-faces`
+  (pending the census); published by faces-ml-models PR #2, merge `5b6aec49`. Details per photo in 009
+  research "Delegated reviews".
+
+## Implementation assumptions
+
+- **A-17 Selector options for review rounds** (2026-12-01): `fixtures:select` had no way to leave out a
+  photo rejected in review or to add the two-face photo that 010 T011 picks by hand, so it gained
+  `--exclude <file>` (one `<folder>/<label>/<file>` per line: never picked, and dropped if already in
+  the manifest) and `--include <file>` (one `<Model> <folder>/<label>/<file>` per line: added after the
+  regular picks, only if it is the original of a held-out image, so 009 FR-020 still holds). Both lists
+  stay outside the repository (they name private photos); the reasons are in the review records.
+- **A-18 FR-024 in the selector** (2026-12-01): T010 expected the selector to add GenderModel2 and
+  HairStyleModel4 to existing pipeline fixtures, but it did not. It now does so whenever either model is
+  selected, on every pipeline fixture (`EVERY_PIPELINE_FIXTURE_MODELS`), and a fixture belongs to the
+  model its id names (`gender/pipeline-01` is GenderModel2's), so the added models never count toward
+  that model's own three picks and a re-run is a no-op. GenderModel2 and HairStyleModel4 therefore have
+  39 pipeline fixtures each (3 own plus 36 others').
+- **A-19 The two-face fixture is a collage** (2026-12-01): no natural photo in the held-out originals of
+  the three models had two frontal faces with the second clearly smaller (about 1,000 originals viewed).
+  A make-up collage of one woman (a large face and a smaller three-quarter face) was chosen as
+  `eye-color/pipeline-04`; it counts toward EyeColorModel3 (4 pipeline fixtures). If the census does not
+  find exactly a clear pair, T029 replaces it with the recorded fallback (gender `Male/56eaaab9`).
+- **A-20 Recording and CI steps wait for the PR stage** (2026-12-01): this implement stage may commit but
+  not push (pipeline rule), and `record-references.yml` and `ci.yml` dispatches need the branch on
+  GitHub. So the recording round (T024 to T031), the APK plants run (T046), every CI measurement
+  (T055 to T076, T082, T083) and the draft pull request (T003) are left unchecked for a later stage;
+  everything local is done.
+
+## Runs
+
+- **2026-12-01**: main's first post-merge run 46678829077 was still `in_progress` when checked (T004),
+  so the cache cleanup check (T040) waits for it.
+- Draft pull request: not opened yet (T003, A-20).

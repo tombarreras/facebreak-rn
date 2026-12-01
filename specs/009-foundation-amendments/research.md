@@ -444,6 +444,75 @@ one entry per photo: fixture id, dataset folder and file, licence field, why cho
 (a single clear face or a clear largest face; face detected on every platform per the census; no
 near-tie; licence field noted; nothing offensive in the labels it would receive) and the decision.
 
+### Pipeline fixtures for GenderModel2, HairStyleModel4 and EyeColorModel3 (010 T010 to T018, 2026-12-01)
+
+Selected with `npm run fixtures:select -- --dataset E:\mldata --models
+GenderModel2,HairStyleModel4,EyeColorModel3 --exclude <rejects> --include <two-face photo>` (the
+`--exclude` and `--include` options were added in 010 for this round). Every candidate is the
+uncropped original of an image in the model's held-out test split (FR-020; A-8, A-9). The agent viewed
+the candidates in the selector's order as numbered contact sheets (the first 27 per model, plus about
+640 gender, 216 hair and 162 eye originals searched for a two-face photo), then each chosen fixture at
+its stored 512-pixel size. The licence field of every photo is `bing-license-filter-unverified`, the
+dataset's only value, recorded in the manifest. The census of the recording round is the final face
+check (A-16); until then "face detected on every platform" is pending.
+
+Rejected in review (never picked; listed in the `--exclude` file kept outside the repository):
+- gender, candidates 1 to 10 in selector order: stock watermarks with image IDs (shutterstock,
+  getty, iStock, depositphotos), a TV channel logo over a film still, a URL overlay on a lingerie photo,
+  a CGI render, a small full-body face, children, and partial nudity.
+- features-hair, candidates 1 to 5 and 8 to 16: a child, a probable TV still, recognisable public
+  figures (four), a selfie of a possible minor, a private social-media selfie, a social-media handle
+  overlay, a face turned down under
+  a head covering, a revealing outfit, an iStock watermark over a minor, an alamy watermark over a child,
+  and a probable TV presenter (Mullet).
+- features (eye colour), candidates 1, 2, 4 and 6: children (one with a getty watermark, one with a
+  dreamstime watermark, one with visible skin injuries) and a face cropped at every edge under a
+  heavy colour filter.
+
+Approved (each: one clear adult face, no watermark, logo or handle overlay, not a recognised public
+figure, nothing offensive in the labels it would receive; manifest `approvedBy: "claude (delegated
+by tombarreras)"`):
+- **gender/pipeline-01**: `gender/Female/6fa4d934-ece6-4f97-bdd2-93c7efddac4f.jpg`, 512x352. Studio
+  head-and-shoulders portrait of a woman on white. Approved.
+- **gender/pipeline-02**: `gender/Male/1a0e711b-507e-4be6-9390-00e8070cca95.jpg`, 512x512. Man
+  outdoors, face in three-quarter view, open shirt (no nudity beyond the chest). Approved.
+- **gender/pipeline-03**: `gender/Female/17463e67-3544-4151-8b21-dee86d774ca2.jpg`, 377x512. Older
+  woman, frontal, smiling, studio background. Approved.
+- **hair-style/pipeline-01**: `features-hair/Buzz Cut/db988778-b058-46dd-bf7b-7c534aee8a62.jpg`,
+  410x512. Woman with a shaved head, frontal. Approved.
+- **hair-style/pipeline-02**: `features-hair/Curly/a5c17316-dea8-4b3b-9bb5-9f6b834a6707.jpg`,
+  512x269. Woman with curly hair holding a hair dryer, frontal face. Approved.
+- **hair-style/pipeline-03**: `features-hair/Women's Short/56819c9b-d17f-41de-bbc2-c9d7be245cd4.jpg`,
+  512x341. Older woman with short grey hair, studio background. Approved.
+- **eye-color/pipeline-01**: `features/Blue Eyes/d1de1b49-7b71-48fa-b7a7-4c7430f89786.jpg`, 512x288.
+  Close portrait of a woman, frontal. Approved.
+- **eye-color/pipeline-02**: `features/Grey Eyes/0cd0e5f5-7db0-4f96-b24a-4cb732195906.jpg`, 512x288.
+  Woman with glasses, hands raised beside the face, frontal. Approved.
+- **eye-color/pipeline-03**: `features/Grey Eyes/2a320852-67f9-44ef-a490-d9edd02670ce.jpg`, 200x300
+  (the original is small). Head-and-shoulders portrait of a man. Approved.
+- **eye-color/pipeline-04** (the two-face fixture, A-15, 010 R-6):
+  `features/Closed Eyes/4fb293ce-93fd-4720-b7bd-545cbc4ca4b1.jpg`, 512x288. A make-up collage of one
+  woman: a large frontal face with closed eyes (about 3 times the area of the second), a smaller
+  three-quarter face in the lower right, and an eye close-up (no full face). Why chosen: across the
+  searched originals of the three models no natural photo had two frontal faces with the second
+  clearly smaller; candidates passed over were a second face turned away (gender, Female/aa7ac6ce),
+  three similar-sized faces cut at the edges (Female/86d3eb4f), and profile second faces
+  (Male/56eaaab9, Female/34d907a6, Male/71e9cbe4). Male/56eaaab9 (frontal man, woman in profile) is
+  the fallback if the census does not find two clear faces here. Approved, pending the census
+  (`faces: 2` and largest >= 1.2 x second on all three sets).
+- **still/two-faces**: the same original at 1280x720 (under the 4096-pixel cap), JPEG, written by
+  `npm run fixtures:still` with `sharesFileWith: eye-color/pipeline-04` and `property: { faces: 2 }`;
+  `still/50mp` regenerated byte-identical (sha256 `90b0a707…`). Approved, pending the same census.
+
+Existing pipeline fixtures: the selector added GenderModel2 and HairStyleModel4 to all 29 existing
+pipeline fixtures (009 FR-024); their images and approvals are unchanged.
+
+Published to `tombarreras/faces-ml-models` by pull request #2 (branch
+`facebreak-rn-010-pipeline-fixtures`), merged as `5b6aec4924ce6a0e59d7edb711cc5f395b55aa02`, which is
+now `source.commit` in `golden/models.lock.json`; all 111 manifest images in that commit match their
+checksums. `eye-color/pipeline-01..03.png` replaced the eye strips 001 dropped under the same names;
+earlier commits keep the old files.
+
 ## Planted failures
 
 Each plant was made in the working copy, run, and reverted; none was committed (SC-001).

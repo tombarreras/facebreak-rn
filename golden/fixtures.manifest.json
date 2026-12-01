@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dataset": "E:\\mldata",
-  "selectedAt": "2026-11-25T04:32:27Z",
+  "selectedAt": "2026-12-01T15:54:54Z",
   "approvedBy": "tombarreras",
   "privateSource": {
     "repo": "tombarreras/faces-ml-models",
@@ -92,7 +92,9 @@
       "id": "age/pipeline-01",
       "level": "pipeline",
       "models": [
-        "AgeModel5"
+        "AgeModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "ages-fresh",
@@ -108,7 +110,9 @@
       "id": "age/pipeline-02",
       "level": "pipeline",
       "models": [
-        "AgeModel5"
+        "AgeModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "ages-fresh",
@@ -124,7 +128,9 @@
       "id": "age/pipeline-03",
       "level": "pipeline",
       "models": [
-        "AgeModel5"
+        "AgeModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "ages-fresh",
@@ -220,7 +226,9 @@
       "id": "ancestry/pipeline-01",
       "level": "pipeline",
       "models": [
-        "AncestryModel9"
+        "AncestryModel9",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "ancestry",
@@ -236,7 +244,9 @@
       "id": "ancestry/pipeline-02",
       "level": "pipeline",
       "models": [
-        "AncestryModel9"
+        "AncestryModel9",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "ancestry",
@@ -332,7 +342,9 @@
       "id": "character-flaws/pipeline-01",
       "level": "pipeline",
       "models": [
-        "CharacterFlawsModel3"
+        "CharacterFlawsModel3",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "character_flaws",
@@ -428,7 +440,9 @@
       "id": "character/pipeline-01",
       "level": "pipeline",
       "models": [
-        "CharacterModel4"
+        "CharacterModel4",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "character",
@@ -444,7 +458,9 @@
       "id": "character/pipeline-02",
       "level": "pipeline",
       "models": [
-        "CharacterModel4"
+        "CharacterModel4",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "character",
@@ -540,7 +556,9 @@
       "id": "emotions/pipeline-01",
       "level": "pipeline",
       "models": [
-        "EmotionsModel1600"
+        "EmotionsModel1600",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "emotions",
@@ -556,7 +574,9 @@
       "id": "emotions/pipeline-02",
       "level": "pipeline",
       "models": [
-        "EmotionsModel1600"
+        "EmotionsModel1600",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "emotions",
@@ -572,7 +592,9 @@
       "id": "emotions/pipeline-03",
       "level": "pipeline",
       "models": [
-        "EmotionsModel1600"
+        "EmotionsModel1600",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "emotions",
@@ -665,6 +687,82 @@
       "height": 161
     },
     {
+      "id": "eye-color/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "EyeColorModel3",
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features",
+        "fileName": "Blue Eyes/d1de1b49-7b71-48fa-b7a7-4c7430f89786.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/pipeline-01.png",
+      "sha256": "2048574aedb0f8a38e7249b5919eea3ff38f6e383434556cf295b365dd4e48e5",
+      "width": 512,
+      "height": 288,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "eye-color/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "EyeColorModel3",
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features",
+        "fileName": "Grey Eyes/0cd0e5f5-7db0-4f96-b24a-4cb732195906.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/pipeline-02.png",
+      "sha256": "19c158b4517d0291da826a7ea543ef6db37ddbd38494d46219a3b8e87db14c39",
+      "width": 512,
+      "height": 288,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "eye-color/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "EyeColorModel3",
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features",
+        "fileName": "Grey Eyes/2a320852-67f9-44ef-a490-d9edd02670ce.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/pipeline-03.png",
+      "sha256": "8abcf0e5fec1183a9e34ba6d768dc46224825a25457da487fc8da7db57d9c24f",
+      "width": 200,
+      "height": 300,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "eye-color/pipeline-04",
+      "level": "pipeline",
+      "models": [
+        "EyeColorModel3",
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features",
+        "fileName": "Closed Eyes/4fb293ce-93fd-4720-b7bd-545cbc4ca4b1.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "eye-color/pipeline-04.png",
+      "sha256": "132ec92ede22dbeeacbd92fc0c3cf84e522d03983ec499dac171e4c6aa9a66e7",
+      "width": 512,
+      "height": 288,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
       "id": "eyebrows/model-01",
       "level": "model",
       "models": [
@@ -748,7 +846,9 @@
       "id": "eyebrows/pipeline-01",
       "level": "pipeline",
       "models": [
-        "EyebrowsModel"
+        "EyebrowsModel",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-eyebrows-simplified",
@@ -764,7 +864,9 @@
       "id": "eyebrows/pipeline-02",
       "level": "pipeline",
       "models": [
-        "EyebrowsModel"
+        "EyebrowsModel",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-eyebrows-simplified",
@@ -780,7 +882,9 @@
       "id": "eyebrows/pipeline-03",
       "level": "pipeline",
       "models": [
-        "EyebrowsModel"
+        "EyebrowsModel",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-eyebrows-simplified",
@@ -876,7 +980,9 @@
       "id": "face-shape/pipeline-01",
       "level": "pipeline",
       "models": [
-        "FaceShapeModel1000d"
+        "FaceShapeModel1000d",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "face_shape_curated",
@@ -892,7 +998,9 @@
       "id": "face-shape/pipeline-02",
       "level": "pipeline",
       "models": [
-        "FaceShapeModel1000d"
+        "FaceShapeModel1000d",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "face_shape_curated",
@@ -908,7 +1016,9 @@
       "id": "face-shape/pipeline-03",
       "level": "pipeline",
       "models": [
-        "FaceShapeModel1000d"
+        "FaceShapeModel1000d",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "face_shape_curated",
@@ -1004,7 +1114,9 @@
       "id": "features-face/pipeline-01",
       "level": "pipeline",
       "models": [
-        "FeaturesFaceModel5"
+        "FeaturesFaceModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-face",
@@ -1020,7 +1132,9 @@
       "id": "features-face/pipeline-02",
       "level": "pipeline",
       "models": [
-        "FeaturesFaceModel5"
+        "FeaturesFaceModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-face",
@@ -1036,7 +1150,9 @@
       "id": "features-face/pipeline-03",
       "level": "pipeline",
       "models": [
-        "FeaturesFaceModel5"
+        "FeaturesFaceModel5",
+        "GenderModel2",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-face",
@@ -1129,6 +1245,60 @@
       "height": 512
     },
     {
+      "id": "gender/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "gender",
+        "fileName": "Female/6fa4d934-ece6-4f97-bdd2-93c7efddac4f.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/pipeline-01.png",
+      "sha256": "680c91d93d4aab17ee5685648b2ddfe52049eac249d6ebffb5654b41a161d9c2",
+      "width": 512,
+      "height": 352,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "gender/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "gender",
+        "fileName": "Male/1a0e711b-507e-4be6-9390-00e8070cca95.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/pipeline-02.png",
+      "sha256": "b5c62a6a27ebd3d0433fe88677a18e528480d36fcd0f93877fa87e106f695687",
+      "width": 512,
+      "height": 512,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "gender/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "gender",
+        "fileName": "Female/17463e67-3544-4151-8b21-dee86d774ca2.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "gender/pipeline-03.png",
+      "sha256": "2b09841f6c538a45c52c0b1d2532ccf0e4468fcfec23b7ee40f518f0475d8588",
+      "width": 377,
+      "height": 512,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
       "id": "hair-color/model-01",
       "level": "model",
       "models": [
@@ -1212,7 +1382,9 @@
       "id": "hair-color/pipeline-01",
       "level": "pipeline",
       "models": [
-        "HairColorModel8"
+        "GenderModel2",
+        "HairColorModel8",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-hair color",
@@ -1228,7 +1400,9 @@
       "id": "hair-color/pipeline-02",
       "level": "pipeline",
       "models": [
-        "HairColorModel8"
+        "GenderModel2",
+        "HairColorModel8",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-hair color",
@@ -1244,7 +1418,9 @@
       "id": "hair-color/pipeline-03",
       "level": "pipeline",
       "models": [
-        "HairColorModel8"
+        "GenderModel2",
+        "HairColorModel8",
+        "HairStyleModel4"
       ],
       "origin": {
         "folder": "features-hair color",
@@ -1337,6 +1513,60 @@
       "height": 512
     },
     {
+      "id": "hair-style/pipeline-01",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair",
+        "fileName": "Buzz Cut/db988778-b058-46dd-bf7b-7c534aee8a62.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/pipeline-01.png",
+      "sha256": "9ad6b755b3644cae13a21d3b6c449607578b905110382e2af32fff2113e4200e",
+      "width": 410,
+      "height": 512,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "hair-style/pipeline-02",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair",
+        "fileName": "Curly/a5c17316-dea8-4b3b-9bb5-9f6b834a6707.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/pipeline-02.png",
+      "sha256": "37c993e7edb30e1af5e6de28bbd855fc1c0ff5b6dfe81ec94acf68bdd9406469",
+      "width": 512,
+      "height": 269,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
+      "id": "hair-style/pipeline-03",
+      "level": "pipeline",
+      "models": [
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "features-hair",
+        "fileName": "Women's Short/56819c9b-d17f-41de-bbc2-c9d7be245cd4.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "hair-style/pipeline-03.png",
+      "sha256": "db1e5839b479165d09083c6995f768fad228260fcd49e8317a0888cced71c7dc",
+      "width": 512,
+      "height": 341,
+      "approvedBy": "claude (delegated by tombarreras)"
+    },
+    {
       "id": "headwear/model-01",
       "level": "model",
       "models": [
@@ -1420,6 +1650,8 @@
       "id": "headwear/pipeline-01",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "HeadwearModel3"
       ],
       "origin": {
@@ -1436,6 +1668,8 @@
       "id": "headwear/pipeline-02",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "HeadwearModel3"
       ],
       "origin": {
@@ -1452,6 +1686,8 @@
       "id": "headwear/pipeline-03",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "HeadwearModel3"
       ],
       "origin": {
@@ -1548,6 +1784,8 @@
       "id": "jaw/pipeline-01",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "JawModel5"
       ],
       "origin": {
@@ -1564,6 +1802,8 @@
       "id": "jaw/pipeline-02",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "JawModel5"
       ],
       "origin": {
@@ -1580,6 +1820,8 @@
       "id": "jaw/pipeline-03",
       "level": "pipeline",
       "models": [
+        "GenderModel2",
+        "HairStyleModel4",
         "JawModel5"
       ],
       "origin": {
@@ -1610,6 +1852,26 @@
         "minPixels": 50000000
       },
       "purpose": "004: a 50 MP photo is shown and classified without running out of memory"
+    },
+    {
+      "id": "still/two-faces",
+      "level": "still",
+      "models": [],
+      "origin": {
+        "folder": "features",
+        "fileName": "Closed Eyes/4fb293ce-93fd-4720-b7bd-545cbc4ca4b1.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "still/two-faces.jpg",
+      "sha256": "4fd6e7c14ceabfb760098bd1b0e0354624ff17b13d0ec10a6a8cafa5cfd71b23",
+      "width": 1280,
+      "height": 720,
+      "approvedBy": "claude (delegated by tombarreras)",
+      "property": {
+        "faces": 2
+      },
+      "purpose": "004: a photo with two faces classifies the largest one",
+      "sharesFileWith": "eye-color/pipeline-04"
     }
   ]
 }
