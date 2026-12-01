@@ -52,7 +52,7 @@ Output of `referenceDrift(before, after, tolerance)`; one per difference.
 |-------|------|-------|
 | `file` | string | reference file path |
 | `fixtureId`, `model` | string | |
-| `kind` | `score` \| `top-label` \| `face-found` \| `input-hash` \| `added` \| `removed` | |
+| `kind` | `score` \| `top-label` \| `face-found` \| `input-hash` \| `added` \| `removed` \| `census` | `census` only between two census-bearing files (see below) |
 | `label` | string? | for `score` |
 | `before`, `after` | number \| string \| boolean \| null | |
 | `delta` | number? | for `score`; listed only when `|delta| > tolerance` |
@@ -63,7 +63,8 @@ changes between two census-bearing files is reported as kind `census`.
 ### Flow attempt timing (R-5)
 
 One per Maestro attempt, written to `artifacts/e2e/<dir>/timings.json` as
-`{ platform, flows: [{ flow, attempts: [FlowAttemptTiming] }] }`.
+`{ platform, limitMs, flows: [{ flow, attempts: [FlowAttemptTiming] }] }`, where `limitMs` is the
+harness ceiling in force for that platform (contracts/flow-timings.md).
 
 | Field | Type | Notes |
 |-------|------|-------|

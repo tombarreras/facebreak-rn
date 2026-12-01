@@ -19,9 +19,9 @@ Finish the parts of 009 that needed 009 on main, building on 009's tooling rathe
   (R-3); cache cleanup check, SC-005, SC-006 (due 2026-12-08), SC-007 and the FR-042 cold comparison,
   collected by a `run-metrics` script (R-4, R-7).
 - **iOS flow overhead (US4)**: per-attempt timings with a phase breakdown for every flow, then reductions
-  tried from least to most intrusive, then the ceiling decision of FR-007 over the 10 counted runs (R-5).
+  tried from least to most intrusive, then the ceiling decision of FR-007 over the last set of 10 counted runs (R-5).
 
-All decisions and assumptions: [research.md](research.md) (R-1 to R-8, A-1 to A-14).
+All decisions and assumptions: [research.md](research.md) (R-1 to R-8, A-1 to A-16).
 
 ## Technical Context
 
@@ -107,7 +107,7 @@ may fall after the rest is done (recorded pending, due 2026-12-08).
 specs/010-census-and-post-merge/
 ├── spec.md
 ├── plan.md              # this file
-├── research.md          # R-1..R-8, A-1..A-14, delegated reviews summary
+├── research.md          # R-1..R-8, A-1..A-16, delegated reviews summary
 ├── data-model.md        # filled 009 entities and new ones (drift, timings, counted run)
 ├── quickstart.md        # validation scenarios and plants
 ├── contracts/
@@ -184,7 +184,8 @@ Order that keeps main safe and measures the final code:
 7. **US4 reductions**: measure one run, apply options in R-5 order, keep what helps.
 8. **Counted runs** (T046, T053, US4): mark the pull request ready; 10 consecutive full runs with one
    watcher; `ios_cache=skip` comparison on the head commit; `run-metrics.ts`; plan B if SC-007 fails.
-9. **Decisions and notes**: iOS ceiling (FR-007), 001 SC-003 (T054), 001 FR-016 note; SC-006 recorded or
+9. **Decisions and notes**: iOS ceiling (FR-007), 001 SC-003 (T054; amended only if the first set of 10
+   runs meets SC-007, A-15), 001 FR-016 note; SC-006 recorded or
    pending until 2026-12-08; walk 009 quickstart §3, §4, §6, §7 (T094).
 
 Changes made after step 8 that touch the iOS job or flows restart the 10-run count (A-13).

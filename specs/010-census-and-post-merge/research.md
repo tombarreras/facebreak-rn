@@ -85,6 +85,18 @@ Plan-stage assumptions (2026-12-01):
   listed, including 9 per-run `ccache-Linux-<run id>` keys (about 186 MiB each), 3 `gradle-Linux-…`
   (2.02 GiB each) and 2 `pods-macOS-…` (425 MiB each), most of them from feature branches.
 
+Analysis-stage assumptions (2026-12-01):
+
+- **A-15 001 SC-003 after plan B**: the spec edge case says that when SC-007 is not met after 10 warm
+  runs, plan B is applied and 001 SC-003 keeps 45 minutes for iOS. So SC-003 is amended back to 30
+  minutes only when the first set of 10 counted runs meets SC-007. If plan B is applied, its second set
+  of 10 runs is measured and recorded (and, because plan B changes the iOS job, it is the set the FR-007
+  iOS ceiling decision uses), but it does not change 001 SC-003. A later feature may revisit SC-003 with
+  the plan B numbers.
+- **A-16 Partial path keeps the review records**: in the partial path (FR-005) only the manifest and lock
+  changes and the 001 FR-007 note are reverted; the delegated-review records stay, as R-1 says. The
+  FR-007 note is therefore committed on its own (T023).
+
 ## Decisions
 
 ### R-1 Recording round: order, branches and the partial path
