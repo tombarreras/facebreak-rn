@@ -390,3 +390,8 @@ added here when it happens.
   may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. Same
   outcome as A-22 to A-29: green only after the PR stage pushes the branch and the recording round
   (T024 to T027) and census commit (T030) run, or the T031 partial path.
+- **A-31 Verify-fix at HEAD aeccd39** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
+  may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. Same
+  outcome as A-22 to A-30.
