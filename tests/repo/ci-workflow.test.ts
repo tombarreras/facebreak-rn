@@ -36,7 +36,13 @@ describe('.github/workflows/ci.yml', () => {
       pull_request: { branches: ['main'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] },
       push: { branches: ['main'] },
       // 009 FR-042: a manual run can build iOS without its caches, for the cold-vs-warm comparison.
-      workflow_dispatch: { inputs: { ios_cache: { description: expect.any(String) as unknown, type: 'choice', options: ['use', 'skip'], default: 'use' } } },
+      // 010 R-3: a manual run can plant 16 KB defects in copies of the APK (009 SC-001).
+      workflow_dispatch: {
+        inputs: {
+          ios_cache: { description: expect.any(String) as unknown, type: 'choice', options: ['use', 'skip'], default: 'use' },
+          plants_16kb: { description: expect.any(String) as unknown, type: 'boolean', default: false },
+        },
+      },
     });
     expect(workflow.concurrency).toEqual({ group: 'ci-${{ github.ref }}', 'cancel-in-progress': true });
   });
@@ -213,6 +219,27 @@ describe('.github/workflows/ci.yml', () => {
 });
 
 // 009 FR-004 - FR-006, contracts/ci-amendments.md "Jobs".
+describe('16 KB planted failures (010 R-3, contracts/ci-validation.md)', () => {
+  const steps = workflow.jobs['android-build']?.steps ?? [];
+  const plantIndex = steps.findIndex((s) => s.run?.includes('scripts/verify/native-16kb-plants.ts'));
+  const plant = steps[plantIndex];
+
+  it('runs the plant script in android-build only on a manual run with plants_16kb, after verify --job android-build', () => {
+    expect(plant?.if).toBe("github.event_name == 'workflow_dispatch' && inputs.plants_16kb");
+    const verifyIndex = steps.findIndex((s) => s.run?.includes('npm run verify -- --job android-build'));
+    expect(verifyIndex).toBeGreaterThanOrEqual(0);
+    expect(plantIndex).toBeGreaterThan(verifyIndex);
+    // plants.md goes into the verify-android-build artifact, so the plants run before its upload.
+    const uploadIndex = steps.findIndex((s) => (s.with as { name?: string } | undefined)?.name === 'verify-android-build');
+    expect(plantIndex).toBeLessThan(uploadIndex);
+  });
+
+  it('never runs the plants on pull request or push runs, and needs no secret', () => {
+    expect(steps.filter((s) => s.run?.includes('native-16kb-plants'))).toHaveLength(1);
+    expect(plant?.env).toBeUndefined();
+  });
+});
+
 describe('android-16kb job', () => {
   const job = workflow.jobs['android-16kb'];
   const steps = job?.steps ?? [];
@@ -374,6 +401,15 @@ describe('iOS caches', () => {
     expect(env.CCACHE_COMPILERCHECK).toBe('content');
     expect(steps.find((s) => s.run?.includes('CCACHE_DIR='))?.run).toContain('CCACHE_DIR=$RUNNER_TEMP/ccache');
     expect(steps.some((s) => s.run?.includes('brew install ccache'))).toBe(true);
+  });
+
+  it('puts the cache settings in ccache\'s system config, which Xcode\'s compiler processes read without the job env (010 A-21)', () => {
+    const install = steps.find((s) => s.run?.includes('brew install ccache'))?.run ?? '';
+    expect(install).toContain('$(brew --prefix)/etc/ccache.conf');
+    expect(install).toContain('cache_dir = %s');
+    expect(install).toContain('"$CCACHE_DIR"');
+    expect(install).toContain('compiler_check = content');
+    expect(install).toContain('CCACHE_BINARY=');
   });
 
   it('logs ccache statistics around the full verify run, and the warm step only builds', () => {

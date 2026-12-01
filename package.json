@@ -24,6 +24,7 @@
     "golden:record": "node scripts/golden/record.ts",
     "golden:record-ios": "node scripts/golden/record-from-results.ts",
     "golden:e2e-fixtures": "node scripts/golden/e2e-fixtures.ts",
+    "golden:drift": "node scripts/golden/drift.ts",
     "prepare": "node scripts/setup/install-hooks.ts && node scripts/fixtures/generate-map.ts",
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",

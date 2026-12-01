@@ -35,6 +35,13 @@ of those requirements it delivers and adds only what the split itself needs.
 - Q: Is anything re-specified? → A: No. 009's FR and SC text applies unchanged. This spec only moves the
   work and its acceptance here.
 
+### Session 2026-12-01
+
+- Q: If the arm64 (default) set cannot be recorded in CI, what may still land, and do the census rules switch on? → A: The x86_64 and iOS re-recordings (with census) may be committed with the census rules still off. The new pipeline fixtures, the arm64 re-recording and the switch-on wait until the arm64 set is recorded; that step is reported as blocked with the maintainer action from 009 A-10, and the rules are never switched on early or weakened (answered from 009 research A-10 and A-26, and FR-002 of this spec).
+- Q: Which CI runs count toward the "10 consecutive pull request runs" in 009 SC-005, SC-007 and this spec's US4? → A: Full CI workflow runs on this feature's own pull request that start after main's warm caches exist, including pushes and re-runs of the whole workflow (`gh run rerun`); each counted run is recorded with its run ID and date (answered from 009 SC-005 and SC-007; skill's recommended option, since public-repository runners cost nothing per 009 research).
+- Q: Is US4 (iOS flows back under 3 minutes) required to succeed before this feature merges? → A: No. US4 is required to investigate, try the options and measure; the merge needs the 10-run timings recorded either way. 001 FR-016's iOS ceiling returns to 3 minutes only if all attempts in those runs finish in under 3 minutes; otherwise it stays at 6 minutes with the reason recorded. The flows' own in-flow waits keep failing a stuck app within 3 minutes of launch in both cases (answered from 001 FR-016 as amended 2026-12-01 and this spec's US4 Independent Test).
+- Q: When is SC-006 measured? → A: On or after 2026-12-08, one week after 009 merged (2026-12-01, merge commit 1dfa5e8). If this feature is otherwise finished earlier, 009 research records SC-006 as pending with that due date, and the merge does not wait for it (answered from this spec's Assumptions and 009 SC-006).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Every pipeline reference carries a face census, and the census rules are on (Priority: P1)
@@ -55,7 +62,8 @@ commit it switches on the census rules.
 2. **Given** an unflagged near-tie fixture is planted, **When** the gate runs, **Then** it fails naming
    the fixture, the reference set and both areas.
 3. **Given** a recording run on an arm64 set, **When** no arm64 device is available to CI, **Then** that
-   step is reported as blocked (009 A-10). The rules are not weakened to make it pass.
+   step is reported as blocked (009 A-10). The rules are not weakened to make it pass. The x86_64 and
+   iOS re-recordings may still be committed with the rules off; the new fixtures and the switch-on wait.
 
 ### User Story 2 - GenderModel2, HairStyleModel4 and EyeColorModel3 have pipeline coverage (Priority: P1)
 
@@ -91,7 +99,7 @@ The coding agent finds out where this time goes and cuts it, then measures the r
 clearing app data without reinstalling, keeping one driver session across flows, and finding why the
 cold start is slow.
 
-**Independent Test**: over 10 PR runs, every iOS flow attempt finishes in under 3 minutes. If it does,
+**Independent Test**: over 10 PR runs (counted as in FR-006), every iOS flow attempt finishes in under 3 minutes. If it does,
 001 FR-016's iOS ceiling goes back to 3 minutes. If not, the timings are recorded and the ceiling stays
 at 6 minutes.
 
@@ -118,6 +126,18 @@ at 6 minutes.
   each of them.
 - **FR-004**: No fixture image, model file or credential is committed (Principle VI). Fixture approval
   is a delegated review recorded per photo (constitution, Delegated reviews).
+- **FR-005**: If the arm64 set cannot be recorded, the x86_64 and iOS census re-recordings MAY be committed
+  with `CENSUS_RULES_ENABLED` still false. The new pipeline fixtures (which need references in every set)
+  and the switch-on MUST wait for the arm64 recording, and the blocked step MUST name the maintainer action
+  from 009 A-10.
+- **FR-006**: A "pull request run" for 009 SC-005, SC-007 and US4 is a full CI workflow run on this
+  feature's pull request that starts after main's warm caches exist; pushes and whole-workflow re-runs both
+  count. Each counted run MUST be recorded with its run ID and date in 009 research.
+- **FR-007**: US4 MUST identify where the iOS per-flow overhead goes, try at least one of the listed
+  reductions, and record per-attempt timings over 10 runs. 001 FR-016's iOS ceiling MUST return to 3
+  minutes only if every attempt in those runs finishes in under 3 minutes; otherwise it stays at 6 minutes
+  with the timings and reason recorded. Android's ceiling and the flows' in-flow 3-minute waits are
+  unchanged.
 
 ## Success Criteria *(mandatory)*
 
@@ -130,6 +150,8 @@ at 6 minutes.
   recorded.
 - **SC-004**: 009 SC-005, SC-006 and SC-007 are measured and recorded. 001 SC-003 is amended back to 30
   minutes if SC-007 is met, and otherwise left at 45 minutes with the reason recorded.
+- **SC-005**: Per-attempt iOS flow timings over 10 runs are recorded, and 001 FR-016 states the iOS
+  ceiling the timings support (3 minutes if every attempt is under 3 minutes, otherwise 6).
 
 ## Assumptions
 
@@ -137,5 +159,6 @@ at 6 minutes.
   changes are on main.
 - Recording the arm64 set needs either the CI arm64 path in 009 research R-7 or the maintainer's Galaxy
   A54. If neither is available, that step is reported as blocked (009 A-10).
-- SC-006 is measured one week after 009 merged. If this feature is otherwise finished before then, it
-  records that SC-006 is still pending rather than waiting.
+- SC-006 is measured on or after 2026-12-08, one week after 009 merged (2026-12-01). If this feature is
+  otherwise finished before then, it records that SC-006 is still pending, with that due date, rather
+  than waiting.

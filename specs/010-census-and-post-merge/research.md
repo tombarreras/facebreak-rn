@@ -1,0 +1,431 @@
+# Research: Face census, new pipeline fixtures and post-merge validation
+
+This file records the decisions behind [plan.md](plan.md). Decisions (R-n) state what was chosen, why,
+and what else was considered. Assumptions (A-n) are choices the agent made without a human, as the
+constitution's Autopilot rule requires. A-1 to A-4 come from the clarify stage; A-5 onwards from the plan
+stage (2026-12-01).
+
+Measurements, planted outcomes and fixture reviews for the 009 requirements this feature delivers are
+recorded in `specs/009-foundation-amendments/research.md`, as this spec's US3 asks, so 009's records stay
+in one place. This file holds only the decisions and the delegated reviews specific to 010.
+
+## Assumptions
+
+Recorded by the unattended clarify stage on 2026-12-01 (constitution, Autopilot). Each is also encoded in
+spec.md under Clarifications, Session 2026-12-01.
+
+- **A-1 Partial recording when arm64 is blocked**: if the arm64 emulator cannot record the default set in
+  CI and no phone is attached, the x86_64 and iOS census re-recordings may still be committed with
+  `CENSUS_RULES_ENABLED = false`, because census fields are additive and preflight ignores them while the
+  rules are off. The new fixtures need references in every set, so they and the switch-on wait for arm64.
+  Source: 009 research A-10 and A-26, spec FR-002.
+- **A-2 Which runs count as "10 consecutive pull request runs"**: full CI workflow runs on this feature's
+  own pull request after main's warm caches exist, including whole-workflow re-runs, each recorded with
+  run ID and date. A dedicated stream of separate pull requests is not needed, and runners cost nothing
+  for this public repository (009 research).
+- **A-3 US4 is measured, not mandated to succeed**: the merge needs the investigation and 10-run timings;
+  001 FR-016's iOS ceiling returns to 3 minutes only if every attempt is under 3 minutes.
+- **A-4 SC-006 due date**: 009 merged on 2026-12-01 (merge commit 1dfa5e8), so SC-006 is due on or after
+  2026-12-08. Before then it is recorded as pending with that date.
+
+Plan-stage assumptions (2026-12-01):
+
+- **A-5 State of main at plan time**: 009 is merged (1dfa5e8). On main: `record-references.yml`
+  (inputs `set: x86_64 | arm64`, `native_ref`), `CENSUS_RULES_ENABLED = false` in
+  `packages/core/src/golden/preflight.ts`, the census writers (Kotlin recorder, golden runner,
+  `record.ts`, `record-from-results.ts`), `select.ts --models/--census`, `fixtures:still`, the main-only
+  cache saves and prune step, iOS warm mode and the `ios_cache: skip` dispatch input. The manifest holds
+  70 model, 29 pipeline and 1 still fixture (`still/50mp`); no committed pipeline reference has a census
+  (`grep -c faceCount` is 0 in every pipeline file). Main's first run after the merge (46678829077) was
+  still running at plan time; it is the run that saves the warm caches and runs the first prune.
+- **A-6 Dispatching on the feature branch**: GitHub requires a `workflow_dispatch` workflow to exist on the
+  default branch, but then runs the file from the ref passed with `--ref`. So
+  `gh workflow run record-references.yml --ref 010-census-and-post-merge -f set=…` records against this
+  branch's manifest and fixtures, and `gh workflow run ci.yml --ref 010-census-and-post-merge` uses this
+  branch's `ci.yml`, including inputs added on the branch. Nothing needs to land on main first.
+- **A-7 arm64 is recorded first**: the arm64 recording is the only step that can be blocked (009 A-10), and
+  its outcome decides which manifest the other two sets are recorded against (R-1). Recording it first
+  avoids recording x86_64 and iOS twice.
+- **A-8 Model-level references are not re-recorded**: the census is a pipeline-level field (009
+  contracts/golden-amendments.md), and 001's model-level default set was recorded on the maintainer's
+  arm64 phone, the closest thing to the native app's users. The arm64 workflow artifact also contains
+  model-level files and `golden/models.lock.json`; only `golden/references/pipeline/` is taken from it.
+  The model files and the lock's model hashes do not change in this feature, so the pipeline references
+  and the lock stay consistent (preflight's `stale-reference` rule checks this).
+- **A-9 The iOS set is recorded from a dispatched CI run on the branch**: `record-from-results.ts` needs a
+  `verify-ios` artifact whose `results.json` covers every manifest fixture. The iOS job runs on
+  `workflow_dispatch` and does not need `android-build`, and with `--job ios` `golden-preflight` is
+  treated as satisfied (009 A-22), so a dispatched run produces results for the new fixtures even though
+  their iOS references do not exist yet. That run's `golden-ios` verdict is expected to fail on the
+  fixtures without references; it is a recording run and is never counted toward FR-006's 10 runs.
+- **A-10 Intermediate branch commits may be red**: between adding the new fixtures to the manifest and
+  committing their references, preflight fails on the branch (missing references). FR-002 is about main;
+  main receives the branch only through the pull request merge, after the gate is green on the head
+  commit, so main never sees the intermediate state. The switch-on is still made in the same commit as
+  the census-bearing references, as FR-002 says.
+- **A-11 The 16 KB APK plants run in CI**: the dev machine cannot build Android, and the CI APK artifact
+  is encrypted with the `FACEBREAK_ASSETS_TOKEN` secret, which only CI holds (001 A-51). Asking the
+  maintainer for it is not needed: a manual-only `ci.yml` input runs the plants on a copy of the APK in
+  `android-build` (R-3). Pull request and push runs never run them.
+- **A-12 Maestro's command metadata**: with `--test-output-dir`, Maestro 2.x writes a
+  `commands-*.json` file per flow with each command's status, start timestamp and duration. The timing
+  breakdown (R-5) reads it when present and falls back to the attempt's wall-clock duration alone when it
+  is absent or unreadable, so a format change loses detail, never the measurement. The first CI artifact
+  confirms the format; any difference is recorded here.
+- **A-13 Where the 10 counted runs come from**: they are runs on this feature's pull request after the
+  final code (timings, iOS reductions, references) is pushed, so they measure what merges. Consecutive
+  means every full run in that window counts, failures included; a run cancelled by a newer push is not a
+  full run and is skipped with a note. Re-runs use `gh run rerun <id>` (whole workflow), never
+  `--failed`, so each counted run has all jobs.
+- **A-14 One cleanup check, not a second cleanup**: 009 A-24 makes every main run delete caches whose ref
+  is not `refs/heads/main` (setup-node npm caches excepted). FR-035's one-off cleanup is therefore first
+  checked against `gh cache list` after main's first post-merge run; only caches that run left behind
+  are deleted with `gh cache delete`. The record states what was deleted by the prune step and what by
+  hand, with total sizes before and after. Snapshot at plan time (before main's first prune): 20 caches
+  listed, including 9 per-run `ccache-Linux-<run id>` keys (about 186 MiB each), 3 `gradle-Linux-…`
+  (2.02 GiB each) and 2 `pods-macOS-…` (425 MiB each), most of them from feature branches.
+
+Analysis-stage assumptions (2026-12-01):
+
+- **A-15 001 SC-003 after plan B**: the spec edge case says that when SC-007 is not met after 10 warm
+  runs, plan B is applied and 001 SC-003 keeps 45 minutes for iOS. So SC-003 is amended back to 30
+  minutes only when the first set of 10 counted runs meets SC-007. If plan B is applied, its second set
+  of 10 runs is measured and recorded (and, because plan B changes the iOS job, it is the set the FR-007
+  iOS ceiling decision uses), but it does not change 001 SC-003. A later feature may revisit SC-003 with
+  the plan B numbers.
+- **A-16 Partial path keeps the review records**: in the partial path (FR-005) only the manifest and lock
+  changes and the 001 FR-007 note are reverted; the delegated-review records stay, as R-1 says. The
+  FR-007 note is therefore committed on its own (T023).
+
+## Decisions
+
+### R-1 Recording round: order, branches and the partial path
+
+- **Decision**: the round runs in this order on the feature branch:
+  1. **Select** (local, `E:\mldata`): `npm run fixtures:select -- --dataset E:\mldata --models
+     GenderModel2,HairStyleModel4,EyeColorModel3`, plus one two-face photo (009 A-15) as a pipeline
+     fixture. Delegated review per photo (R-6). Publish the images to a `faces-ml-models` branch, merge
+     that by pull request, move `golden/models.lock.json` `source.commit` to the merge commit, add the
+     `still/two-faces` entry (`sharesFileWith` the multi-face fixture, `property: { faces: 2 }`).
+     Commit and push (manifest only; preflight is red on the branch, A-10).
+  2. **arm64** first (A-7): `gh workflow run record-references.yml --ref <branch> -f set=arm64`. One
+     retry on an infrastructure failure (runner lost, emulator boot timeout). Download
+     `references-arm64` and take only `golden/references/pipeline/` (A-8).
+  3. **x86_64**: same with `-f set=x86_64`; take `golden/references/x86_64/pipeline/`.
+  4. **iOS**: `gh workflow run ci.yml --ref <branch>`; download `verify-ios`; `npm run golden:record-ios
+     -- --results <dir>/golden/ios/results.json --device "<simulator>"` (A-9).
+  5. **Check**: `npm run verify:fast -- --only golden-preflight` with `CENSUS_RULES_ENABLED = true`.
+     A near-tie or faceless new fixture is re-selected with `--census <references dir>` and steps 2 to 4
+     repeat for that fixture's set of models (spec edge case; the rule is never weakened). An existing
+     fixture that turns out to be a near-tie gets `pipelineExcluded: { reason }`, with the reason naming
+     the set and the areas, provided its model stays at or above its minimum; otherwise a replacement is
+     selected.
+  6. **Commit** the three sets and `CENSUS_RULES_ENABLED = true` together (FR-002), with the drift report
+     (R-2) in the commit message.
+- **Partial path (FR-005)**: if step 2 fails twice, or the emulator cannot boot on `ubuntu-24.04-arm`,
+  the arm64 step is reported blocked with 009 A-10's maintainer action ("attach the arm64 phone and run
+  `npm run golden:record -- --native <facebreak checkout>`"). The manifest commit from step 1 is
+  reverted on the branch (the images stay in `faces-ml-models`; the delegated reviews stay recorded),
+  steps 3 and 4 run against the 001 manifest, and the x86_64 and iOS census re-recordings are committed
+  with `CENSUS_RULES_ENABLED` still false. The new fixtures, the arm64 re-recording, the switch-on, US2
+  and SC-001/SC-002 then wait, and the feature reports status `blocked` with that one blocker.
+- **Rationale**: recording against the exact manifest that merges avoids hand-editing references
+  (009 FR-023); arm64 first avoids recording the other sets twice; reverting rather than filtering keeps
+  every reference a recorder output.
+- **Alternatives**: recording on main after a manifest-only merge (would put fixtures without references
+  on main, failing preflight); filtering new-fixture outputs out of recorded files in the partial path
+  (a hand edit).
+
+### R-2 Calling out moved values: a reference drift report
+
+- **Decision**: a pure core function `referenceDrift(before, after, tolerance)` compares two reference
+  files output by output and lists every score that moved by more than the tolerance (0.02), every top
+  label that changed, every `faceFound` that flipped and every input hash that changed, plus outputs
+  added or removed. A CLI `npm run golden:drift -- --base <git ref>` runs it over every reference file
+  that differs from the base and prints a Markdown list. The recording commit's message carries that
+  list (or "no value moved by more than 0.02"), as Principle IV and the spec's first edge case require.
+- **Rationale**: the arm64 set moves from a phone to an emulator (A-8, 009 A-10) and the recorders now
+  write census fields, so a large diff is expected; a mechanical list is the only reliable way to call
+  out every moved value. Pure function, so it is unit-tested under Node (Principle II).
+- **Alternatives**: reading `git diff` by hand (hundreds of lines, easy to miss a value); storing the
+  previous values next to the new ones (duplicated data).
+
+### R-3 16 KB plants on the real APK (T040)
+
+- **Decision**: `ci.yml` gains a `workflow_dispatch` boolean input `plants_16kb` (default false). When
+  true, `android-build` runs `node scripts/verify/native-16kb-plants.ts` after `native-16kb`. The script
+  makes three copies of `artifacts/build/android/app-test.apk` in `$RUNNER_TEMP`: one library's
+  `PT_LOAD` `p_align` patched to 4096; the same library re-zipped DEFLATED; all `lib/` entries removed.
+  For each copy it runs the `native-16kb` check with `FACEBREAK_RELEASE_PACKAGE` pointing at the copy,
+  and expects `fail` with the quickstart §3 text. It writes `artifacts/verify/native-16kb/plants.md`
+  (plant, expected text, actual status and reason) and exits non-zero if any plant is not caught. The
+  copies are deleted at the end. The planting itself (byte patch, entry selection) is pure and lives in
+  `packages/core/src/native/plants.ts` with unit tests; ZIP writing uses `node:zlib` in the script.
+- **Rationale**: the dev machine cannot obtain a plaintext APK (A-11); dispatch-only keeps the gate's
+  pull request runs unchanged; checking the expected text makes the plant self-verifying.
+- **Alternatives**: running the plants on every run (adds to every gate run for no new coverage, since
+  unit tests already plant synthetically); asking the maintainer for the passphrase (a credential).
+
+### R-4 Cache validation (US3)
+
+- **Decision**:
+  - **Cleanup (T045, FR-035)**: per A-14, after main's first post-merge run.
+  - **SC-005**: from each counted run, the `android-build` restore lines: Gradle and ccache each report an
+    exact hit or a restore-key match from main, and no save step runs. Collected by
+    `scripts/ci/run-metrics.ts` (R-7).
+  - **SC-006**: `gh cache list --limit 100` on or after 2026-12-08 (A-4); total of all caches ≤ 8 GB.
+    Recorded as pending with that date if the feature is otherwise done earlier.
+  - **SC-007 and FR-042 (T053)**: iOS job duration and ccache hit rate (the step summary line 009 added)
+    over the 10 counted runs; one `gh workflow run ci.yml --ref <branch> -f ios_cache=skip` on the head
+    commit, comparing `artifacts/golden/ios/report.json` and the e2e results with a warm run of the
+    same commit. If fewer than 9 of 10 warm runs finish under 30 minutes, apply 009 R-9 plan B
+    (DerivedData cache under the same key, prebuild without `--clean`), measure again over 10 runs and
+    record both sets of numbers.
+  - **T054**: 001 SC-003 gets the 009 A-2 amendment note and the iOS `timeout-minutes: 45` comment in
+    `ci.yml` cites it only if SC-007 is met; otherwise both stay and the reason is recorded (spec edge
+    case).
+- **Rationale**: uses only the measurement points 009 built; nothing new on the gate's path.
+
+### R-5 iOS flow overhead (US4)
+
+- **Decision**:
+  1. **Measure** (always): `runFlow` records each attempt's start time and wall-clock duration, and,
+     from Maestro's command metadata (A-12), a breakdown: time before the first command (driver
+     start-up), `launchApp` (includes `clearState`), the first wait for `main-screen` (cold start) and the
+     rest. `createE2eCheck` writes them to `artifacts/e2e/<dir>/timings.json` and the step summary gets
+     one line: attempts, longest attempt, and whether every attempt was under 3 minutes. The pure
+     parsing and verdict live in `packages/core/src/verify/flow-timings.ts`.
+  2. **Try, in this order, keeping each change only if the next run shows it helps**:
+     a. **Keep the XCTest driver between flows**: if `maestro test --help` (logged once in the iOS job)
+        lists an option that skips reinstalling the driver, pass it on iOS for every flow after the
+        first. This touches only the harness.
+     b. **Pay the first-launch cost once**: in the iOS E2E driver's `prepare`, launch and terminate the
+        app once with `xcrun simctl launch` / `terminate` after install, so dyld and signature
+        verification of a fresh install happen outside flow attempts.
+     c. **Clear state without a reinstall on iOS**: if `launchApp`'s `clearState` is shown to reinstall
+        on iOS, the harness clears the app's data container (`xcrun simctl get_app_container <udid>
+        <bundle id> data`, contents of `Documents`, `Library` and `tmp`) before each attempt, and the
+        flows run `clearState` inside a `runFlow` with `when: platform: Android`. The flows keep the same
+        guarantee (each flow starts from cleared app data on both platforms), and
+        `tests/repo/e2e-flows.test.ts` gains an assertion of that guarantee (today no repository test
+        checks `clearState`). This option is taken only if a and b do not reach 3 minutes.
+     d. **Cold start**: if the breakdown shows the wait for `main-screen` itself above 30 s after a and b,
+        the device log for that window (already captured per attempt) is read to find the slow step,
+        and the cause is recorded. A fix is made only where it is a real defect (for example work done at
+        startup that 001's spec does not need), never by changing what the flow checks.
+  3. **Decide (FR-007)**: over the 10 counted runs, if every iOS attempt is under 3 minutes,
+     `IOS_FLOW_TIMEOUT_MS` returns to `3 * 60_000` (so `flowTimeoutMs` is the same on both platforms),
+     and 001 FR-016 gets a dated note withdrawing the iOS 6-minute ceiling. Otherwise both stay, and 001
+     FR-016's note and 009 research record the timings and the reason. Android's ceiling and the flows'
+     in-flow waits are unchanged in both cases.
+- **Rationale**: measurement first, so the decision rests on per-attempt numbers rather than job totals;
+  the options go from least to most intrusive; c changes flow files shared with Android, so it comes
+  last and keeps the state guarantee explicit.
+- **Alternatives**: running all flows in one `maestro test <dir>` session (one driver start, but the
+  harness could no longer enforce a per-flow limit or retry one flow, which 001 FR-016 and A-17
+  require); dropping `clearState` on iOS without a replacement (later features' flows depend on a clean
+  state).
+
+### R-6 Fixture review and approval (US2)
+
+- **Decision**: unchanged from 009 R-6 and A-16: the agent views every candidate image and the contact
+  sheet, writes one delegated-review entry per photo in `specs/009-foundation-amendments/research.md`
+  (fixture id, origin folder and file, licence field, why chosen, checks, decision, date), sets
+  `approvedBy: "claude (delegated by tombarreras)"` per fixture, and the census from the recording round
+  is the final face check. Images go to a `faces-ml-models` branch merged by pull request, never to its
+  main. A summary entry is added under "Delegated reviews" below.
+- **Two-face photo**: chosen from an originals folder of one of the three new models (so it counts
+  toward that model's minimum as well as satisfying `no-multi-face`), with the second face visibly
+  smaller (009 A-15), and confirmed clear (`largest >= 1.2 * second`) on all three sets by the census.
+
+### R-7 Run metrics collection
+
+- **Decision**: `scripts/ci/run-metrics.ts --runs <id,id,…>` fetches, per run, the job list with
+  durations (`gh run view <id> --json jobs`), the `android-build` and `ios` logs' cache restore and
+  save lines and ccache summary (`gh run view <id> --log --job <job id>`), and the `verify-ios`
+  artifact's `timings.json` (`gh run download`). It prints the Markdown tables that go into 009
+  research: SC-005 (restore result per cache, saves skipped), SC-007 (iOS minutes, hit rate, under 30),
+  US4 (per-attempt iOS timings, longest, all under 3 minutes). The parsing and verdicts are pure core
+  functions (`packages/core/src/verify/ci-metrics.ts`).
+- **API budget**: about 6 requests per run (one job list, two logs, one artifact list, one download),
+  60 for all 10 runs, run once at the end. The single CI watcher polls no more often than every 2
+  minutes; with about 45-minute runs that is at most about 25 polls per run.
+- **Alternatives**: reading 30 logs by hand (error-prone); a CI step that posts metrics somewhere
+  (needs storage outside the repository).
+
+### R-8 Dependencies
+
+No new npm dependency. Node 24 built-ins (`node:zlib` for the plants), the existing `yaml` 2.9.1 (flow
+files) and `gh` (already used by `assets:fetch` and the pipeline). Maestro stays 2.12.1; CI actions stay
+at the SHAs pinned in 009.
+
+## Delegated reviews
+
+None in the clarify or plan stages. The fixture approvals of US2 are recorded per photo in
+`specs/009-foundation-amendments/research.md` (009 FR-022); a one-line summary per approval round is
+added here when it happens.
+
+- **Round 1 (2026-12-01, implement iteration 1)**: reviewed the selector's candidates for GenderModel2,
+  HairStyleModel4 and EyeColorModel3 as numbered contact sheets, then each chosen fixture at its stored
+  size; rejected 28 candidates (stock watermarks, logo or handle overlays, children, recognisable public
+  figures, nudity, a CGI render, faces too small or turned away); approved `gender/`, `hair-style/` and
+  `eye-color/pipeline-01..03`, the two-face collage `eye-color/pipeline-04` and `still/two-faces`
+  (pending the census); published by faces-ml-models PR #2, merge `5b6aec49`. Details per photo in 009
+  research "Delegated reviews".
+
+## Implementation assumptions
+
+- **A-17 Selector options for review rounds** (2026-12-01): `fixtures:select` had no way to leave out a
+  photo rejected in review or to add the two-face photo that 010 T011 picks by hand, so it gained
+  `--exclude <file>` (one `<folder>/<label>/<file>` per line: never picked, and dropped if already in
+  the manifest) and `--include <file>` (one `<Model> <folder>/<label>/<file>` per line: added after the
+  regular picks, only if it is the original of a held-out image, so 009 FR-020 still holds). Both lists
+  stay outside the repository (they name private photos); the reasons are in the review records.
+- **A-18 FR-024 in the selector** (2026-12-01): T010 expected the selector to add GenderModel2 and
+  HairStyleModel4 to existing pipeline fixtures, but it did not. It now does so whenever either model is
+  selected, on every pipeline fixture (`EVERY_PIPELINE_FIXTURE_MODELS`), and a fixture belongs to the
+  model its id names (`gender/pipeline-01` is GenderModel2's), so the added models never count toward
+  that model's own three picks and a re-run is a no-op. GenderModel2 and HairStyleModel4 therefore have
+  39 pipeline fixtures each (3 own plus 36 others').
+- **A-19 The two-face fixture is a collage** (2026-12-01): no natural photo in the held-out originals of
+  the three models had two frontal faces with the second clearly smaller (about 1,000 originals viewed).
+  A make-up collage of one woman (a large face and a smaller three-quarter face) was chosen as
+  `eye-color/pipeline-04`; it counts toward EyeColorModel3 (4 pipeline fixtures). If the census does not
+  find exactly a clear pair, T029 replaces it with the recorded fallback (gender `Male/56eaaab9`).
+- **A-20 Recording and CI steps wait for the PR stage** (2026-12-01): this implement stage may commit but
+  not push (pipeline rule), and `record-references.yml` and `ci.yml` dispatches need the branch on
+  GitHub. So the recording round (T024 to T031), the APK plants run (T046), every CI measurement
+  (T055 to T076, T082, T083) and the draft pull request (T003) are left unchecked for a later stage;
+  everything local is done.
+
+## Runs
+
+- **2026-12-01**: main's first post-merge run 46678829077 was still `in_progress` when checked (T004),
+  so the cache cleanup check (T040) waits for it.
+- Draft pull request: not opened yet (T003, A-20).
+- **2026-12-01**: run 46678829077 completed (success, 15:53 UTC); cache cleanup checked (T040, recorded in
+  009 research "Cache cleanup").
+
+## Implementation assumptions (continued)
+
+- **A-21 The iOS ccache never received a compile** (2026-12-01): main's warm build (run 46678829077)
+  sent all 668 compiles through React Native's `ccache-clang.sh`, but ccache counted 0 calls in
+  `$CCACHE_DIR` and the saved `ios-ccache-…` cache was empty. Xcode starts compiler processes without
+  the job's `CCACHE_*` variables, so ccache used its default directory (and the wrapper's
+  `CCACHE_BINARY` came only from the build setting). This is a defect in 009 FR-036 that would make
+  SC-007 fail for a reason unrelated to the runners, so it is fixed rather than measured: the iOS
+  job's "Install ccache" step writes `cache_dir`, `base_dir`, `compiler_check` and `max_size` into
+  ccache's system config (`$(brew --prefix)/etc/ccache.conf`, which ccache always reads) and exports
+  `CCACHE_BINARY`. The empty main cache was deleted (009 research "Cache cleanup"); the first main
+  push after this merges saves a real one. Because the warm iOS cache only exists after that push,
+  the FR-006 counted runs on this pull request measure a cold iOS build unless they start after a
+  main push; this is recorded with the SC-007 numbers (T067) rather than worked around.
+- **A-22 golden-preflight stays red until the recording round** (2026-12-01): the implement-stage verify
+  gate reports 9 `stale-reference` errors (pipeline references for EyeColorModel3, GenderModel2 and
+  HairStyleModel4 missing in the default, x86_64 and iOS sets). This is the intermediate state of A-10,
+  not a code defect: the references can only come from the recorders (009 FR-023; never hand-written),
+  and the recording round (T024 to T030) dispatches `record-references.yml` and `ci.yml` on the branch,
+  which needs the branch on GitHub (A-20). Recording the default set locally on an attached phone was
+  not used: it is the partial-path fallback (R-1), it installs the native app on the maintainer's
+  phone and copies a test into the native checkout, and it would still leave the x86_64 and iOS sets
+  missing. The check is not weakened or skipped; it turns green with the census commit (T030).
+  Re-confirmed by the verify-fix stage (2026-12-01): the same 9 findings, no code defect; that stage
+  may not push, so it cannot dispatch the recorders, and the gate stays red until the PR stage pushes
+  the branch and the recording round runs. Re-confirmed again by the verify-fix stage after implement
+  iteration 2 (2026-12-01, HEAD 8f75169): the same 9 findings; the branch is still not on GitHub
+  (`git ls-remote origin 010-census-and-post-merge` is empty) and the host still has no `adb`, so no
+  recorder can run from this stage. Removing the new fixtures from the manifest would make the check
+  green but is the partial path (R-1, T031), which applies only after the arm64 recording fails in CI;
+  it was not taken.
+- **A-23 Implement iteration 2 had no local work left** (2026-12-01): every unchecked task needs the
+  branch on GitHub (recorder dispatches, PR runs, counted runs) or follows the census commit. The host
+  has no Android device or emulator tooling on PATH (no `adb`) and no iOS, so the references cannot be
+  recorded locally either. `npm run verify:fast` gives the same result as A-22 (every check passes
+  except `golden-preflight` with the 9 expected `stale-reference` findings; `secrets` is not run
+  locally because gitleaks is not installed, and runs in CI). Nothing was weakened; the tasks stay
+  unchecked for the PR stage.
+- **A-24 Implement iteration 3 had no local work left either** (2026-12-01, HEAD 7cfde5d): the branch is
+  still not on GitHub (`git ls-remote origin 010-census-and-post-merge` empty) and the host still has no
+  `adb`, so the recording round (T024 to T031), T084/T085 and every CI-dependent task stay unchecked.
+  `npm run verify:fast` matches A-22/A-23: every local check passes except `golden-preflight` (the same 9
+  expected `stale-reference` findings); `secrets` not run (no gitleaks locally, runs in CI). Nothing was
+  weakened, skipped or hand-recorded.
+- **A-25 Verify-fix after implement iteration 3** (2026-12-01, HEAD 0a75634): `npm run verify:fast -- --only
+  golden-preflight` still reports the same 9 `stale-reference` findings. The branch is still not on
+  GitHub (`git ls-remote origin 010-census-and-post-merge` empty), the host still has no `adb`, and this
+  stage may not push, so no recorder can produce the references here. Not a code defect; the check was
+  not weakened and no reference was hand-written. It turns green with the census commit (T030) after
+  the PR stage pushes the branch and the recording round (T024 to T027) runs, or via the T031 partial
+  path if the arm64 recording fails in CI.
+- **A-26 Verify-fix at HEAD 82e2933** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Unchanged preconditions: `git ls-remote origin
+  010-census-and-post-merge` is empty, `adb` is not on PATH, and this stage may not push. No code defect;
+  the check was not weakened and no reference was hand-written. The references come from the recording
+  round (T024 to T027) after the PR stage pushes the branch, and the check turns green with the census
+  commit (T030).
+- **A-27 Verify-fix at HEAD 9316077** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, `adb devices` (SDK platform-tools) lists no device or emulator,
+  and this stage may not push, so neither `record-references.yml` nor `golden:record` can produce the
+  references here. No code defect; nothing weakened, skipped or hand-recorded. Further verify-fix stages
+  before the PR stage pushes the branch cannot change this outcome; the gate turns green only with the
+  recording round (T024 to T027) and the census commit (T030), or the T031 partial path.
+- **A-28 Implement iteration 4 had no local work left** (2026-12-01, HEAD 28493e0): every unchecked task
+  still needs the branch on GitHub (recorder dispatches, PR and counted runs) or follows the census
+  commit. `git ls-remote origin 010-census-and-post-merge` is empty, `adb` is not on PATH, and this stage
+  may not push. `npm run verify:fast` matches A-22 to A-27: every local check passes except
+  `golden-preflight` (the same 9 expected `stale-reference` findings); `secrets` not run (no gitleaks
+  locally, runs in CI). Nothing was weakened, skipped or hand-recorded; the tasks stay unchecked for the
+  PR stage and the recording round.
+- **A-29 Verify-fix at HEAD 4028bb1** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings (EyeColorModel3, GenderModel2, HairStyleModel4 pipeline
+  references missing in the default, x86_64 and iOS sets). Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
+  may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. The
+  gate turns green only after the PR stage pushes the branch and runs the recording round (T024 to T027)
+  and the census commit (T030), or the T031 partial path if the arm64 recording fails in CI.
+- **A-30 Verify-fix at HEAD eee30e7** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
+  may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. Same
+  outcome as A-22 to A-29: green only after the PR stage pushes the branch and the recording round
+  (T024 to T027) and census commit (T030) run, or the T031 partial path.
+- **A-31 Verify-fix at HEAD aeccd39** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Preconditions unchanged: `git ls-remote origin
+  010-census-and-post-merge` is empty, the SDK's `adb devices` lists no device or emulator, and this stage
+  may not push, so no recorder can run. No code defect; nothing weakened, skipped or hand-recorded. Same
+  outcome as A-22 to A-30.
+- **A-32 Review findings on the census and the red gate, left open at HEAD 5c997e2** (2026-12-01): the
+  review confirmed two blockers. First, `CENSUS_RULES_ENABLED` is still false and no pipeline reference
+  has `faceCount` (SC-001, FR-001, FR-002, US1). Second, the manifest lists the GenderModel2, HairStyleModel4
+  and EyeColorModel3 pipeline fixtures, but none of the three sets has references for them, so
+  `golden-preflight` reports 9 `stale-reference` findings. Both need the recording round (T024 to T027)
+  and the census commit (T030), and those need the branch on GitHub. Preconditions have not changed:
+  `git ls-remote origin 010-census-and-post-merge` is empty, no `adb` is on PATH, and this review-fix
+  stage may not push. Decisions: (a) no hand-written references and no flag switch-on without the
+  recorded sets (FR-002, Principle IV). (b) The T031 partial path is not taken. Its trigger is a failed
+  arm64 recording in CI, and no recording has been tried yet. Reverting the new fixtures now would also
+  take them away from the recorders that must record them on this branch. FR-005 governs what may
+  *merge*, and the Merge stage will not merge while the gate is red. (c) No new test was added: the
+  preflight logic that catches both gaps (`stale-reference`, `census-missing`, the flag) is already
+  covered in packages/core/src/golden/preflight.test.ts. A test asserting the flag is true would only
+  restate the missing data. Both findings stay open until the PR stage pushes the branch and runs T024
+  to T030, or runs T031 if the arm64 recording fails twice.
+- **A-33 arm64 recording failed twice; partial path taken** (2026-12-01, CI stage): PR run 46713466990 was
+  red only on `golden-preflight` (the 9 `stale-reference` findings of A-22). `record-references.yml -f
+  set=arm64` (run 46715549698) failed on both attempts at "Enable KVM" with `Failed to open the device
+  'kvm': Invalid argument`: the `ubuntu-24.04-arm` runner has no KVM, so the arm64 emulator cannot boot
+  there. That is R-1's partial-path trigger (two failures, emulator cannot boot), so T031 was taken:
+  `golden/fixtures.manifest.json` and `golden/models.lock.json` are back to their main state and the T022
+  001 FR-007 note (c70b566) is reverted; the delegated-review records and the images in
+  `faces-ml-models` stay. The x86_64 and iOS dispatches started alongside the arm64 one (runs 46715556446
+  and 46715562699) were cancelled because they recorded against the new manifest. `CENSUS_RULES_ENABLED`
+  stays false. The default set waits for the maintainer action of 009 A-10 ("Record the arm64 default
+  set: attach the arm64 phone (SM-A546U1) and run `npm run golden:record -- --native <facebreak
+  checkout>`").
+- **A-34 Recorder workflow: gradlew is not executable** (2026-12-01, CI stage): `record-references.yml
+  -f set=x86_64` against the reverted manifest (run 46716208564) failed with `spawn .../native/gradlew
+  EACCES`: the native repository stores `gradlew` as mode 100644. Both "Prepare the runner's copy" steps
+  now run `chmod +x native/gradlew` (only the runner's copy changes; the native repository is untouched).
+  The PR gate was already green at aef68a3 (run 46716208584); the x86_64 and iOS census re-recordings of
+  T031 are left for the next stage that can dispatch and commit them.

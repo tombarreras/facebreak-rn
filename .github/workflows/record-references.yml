@@ -67,6 +67,8 @@ jobs:
         run: |
           mkdir -p native/app/src/main/ml
           cp assets/models/*.tflite native/app/src/main/ml/
+          # The native repository stores gradlew without the executable bit (mode 100644).
+          chmod +x native/gradlew
           sed -i "s/abiFilters 'arm64-v8a', 'armeabi-v7a'/abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'/" native/app/build.gradle
           grep -n abiFilters native/app/build.gradle
       - name: Record (x86_64 emulator, 4 KB pages)
@@ -124,6 +126,8 @@ jobs:
         run: |
           mkdir -p native/app/src/main/ml
           cp assets/models/*.tflite native/app/src/main/ml/
+          # The native repository stores gradlew without the executable bit (mode 100644).
+          chmod +x native/gradlew
       # If the arm64 emulator cannot boot here, the default set needs the maintainer's arm64 phone
       # with `npm run golden:record` (research A-10).
       - name: Record (arm64 emulator, 4 KB pages)
