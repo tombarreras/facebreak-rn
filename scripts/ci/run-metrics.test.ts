@@ -13,7 +13,7 @@ function recordedGh(options: { failView?: boolean; noArtifact?: boolean } = {}) 
   const gh: Gh = (args) => {
     calls.push([...args]);
     if (args[0] === 'run' && args[1] === 'view' && args.includes('--json')) return options.failView ? { status: 1, stdout: '' } : { status: 0, stdout: fixture('run.json') };
-    if (args.includes('--log')) return { status: 0, stdout: fixture(args.at(-1) === '101' ? 'android-build.log' : 'ios.log') };
+    if (args.includes('--log')) return { status: 0, stdout: fixture(args.at(-1) === '101' ? 'android-build-log.txt' : 'ios-log.txt') };
     if (args[1] === 'download') {
       if (options.noArtifact) return { status: 1, stdout: '' };
       const dir = args[args.indexOf('-D') + 1] ?? '';
