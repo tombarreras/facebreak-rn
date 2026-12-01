@@ -331,7 +331,12 @@ added here when it happens.
   missing. The check is not weakened or skipped; it turns green with the census commit (T030).
   Re-confirmed by the verify-fix stage (2026-12-01): the same 9 findings, no code defect; that stage
   may not push, so it cannot dispatch the recorders, and the gate stays red until the PR stage pushes
-  the branch and the recording round runs.
+  the branch and the recording round runs. Re-confirmed again by the verify-fix stage after implement
+  iteration 2 (2026-12-01, HEAD 8f75169): the same 9 findings; the branch is still not on GitHub
+  (`git ls-remote origin 010-census-and-post-merge` is empty) and the host still has no `adb`, so no
+  recorder can run from this stage. Removing the new fixtures from the manifest would make the check
+  green but is the partial path (R-1, T031), which applies only after the arm64 recording fails in CI;
+  it was not taken.
 - **A-23 Implement iteration 2 had no local work left** (2026-12-01): every unchecked task needs the
   branch on GitHub (recorder dispatches, PR runs, counted runs) or follows the census commit. The host
   has no Android device or emulator tooling on PATH (no `adb`) and no iOS, so the references cannot be
