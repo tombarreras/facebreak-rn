@@ -488,11 +488,6 @@ jobs:
           cache: npm
       - run: npm ci
         if: steps.mode.outputs.build == 'true'
-      # Start the simulator booting now so it overlaps the build; golden-ios then reuses it. A slow
-      # runner's cold boot has passed the harness's 5-minute boot limit (001 research A-20).
-      - name: Pre-boot the iOS simulator
-        if: steps.mode.outputs.build == 'true'
-        run: node scripts/ci/preboot-ios-simulator.ts
       - name: Fetch models and fixtures
         if: steps.mode.outputs.build == 'true'
         run: npm run assets:fetch
