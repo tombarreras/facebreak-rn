@@ -370,3 +370,10 @@ added here when it happens.
   references here. No code defect; nothing weakened, skipped or hand-recorded. Further verify-fix stages
   before the PR stage pushes the branch cannot change this outcome; the gate turns green only with the
   recording round (T024 to T027) and the census commit (T030), or the T031 partial path.
+- **A-28 Implement iteration 4 had no local work left** (2026-12-01, HEAD 28493e0): every unchecked task
+  still needs the branch on GitHub (recorder dispatches, PR and counted runs) or follows the census
+  commit. `git ls-remote origin 010-census-and-post-merge` is empty, `adb` is not on PATH, and this stage
+  may not push. `npm run verify:fast` matches A-22 to A-27: every local check passes except
+  `golden-preflight` (the same 9 expected `stale-reference` findings); `secrets` not run (no gitleaks
+  locally, runs in CI). Nothing was weakened, skipped or hand-recorded; the tasks stay unchecked for the
+  PR stage and the recording round.
