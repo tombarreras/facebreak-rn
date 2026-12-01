@@ -344,3 +344,9 @@ added here when it happens.
   except `golden-preflight` with the 9 expected `stale-reference` findings; `secrets` is not run
   locally because gitleaks is not installed, and runs in CI). Nothing was weakened; the tasks stay
   unchecked for the PR stage.
+- **A-24 Implement iteration 3 had no local work left either** (2026-12-01, HEAD 7cfde5d): the branch is
+  still not on GitHub (`git ls-remote origin 010-census-and-post-merge` empty) and the host still has no
+  `adb`, so the recording round (T024 to T031), T084/T085 and every CI-dependent task stay unchecked.
+  `npm run verify:fast` matches A-22/A-23: every local check passes except `golden-preflight` (the same 9
+  expected `stale-reference` findings); `secrets` not run (no gitleaks locally, runs in CI). Nothing was
+  weakened, skipped or hand-recorded.
