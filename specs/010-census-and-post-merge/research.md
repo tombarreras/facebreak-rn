@@ -357,3 +357,9 @@ added here when it happens.
   not weakened and no reference was hand-written. It turns green with the census commit (T030) after
   the PR stage pushes the branch and the recording round (T024 to T027) runs, or via the T031 partial
   path if the arm64 recording fails in CI.
+- **A-26 Verify-fix at HEAD 82e2933** (2026-12-01): `npm run verify:fast -- --only golden-preflight` still
+  reports the same 9 `stale-reference` findings. Unchanged preconditions: `git ls-remote origin
+  010-census-and-post-merge` is empty, `adb` is not on PATH, and this stage may not push. No code defect;
+  the check was not weakened and no reference was hand-written. The references come from the recording
+  round (T024 to T027) after the PR stage pushes the branch, and the check turns green with the census
+  commit (T030).
