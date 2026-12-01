@@ -350,3 +350,10 @@ added here when it happens.
   `npm run verify:fast` matches A-22/A-23: every local check passes except `golden-preflight` (the same 9
   expected `stale-reference` findings); `secrets` not run (no gitleaks locally, runs in CI). Nothing was
   weakened, skipped or hand-recorded.
+- **A-25 Verify-fix after implement iteration 3** (2026-12-01, HEAD 0a75634): `npm run verify:fast -- --only
+  golden-preflight` still reports the same 9 `stale-reference` findings. The branch is still not on
+  GitHub (`git ls-remote origin 010-census-and-post-merge` empty), the host still has no `adb`, and this
+  stage may not push, so no recorder can produce the references here. Not a code defect; the check was
+  not weakened and no reference was hand-written. It turns green with the census commit (T030) after
+  the PR stage pushes the branch and the recording round (T024 to T027) runs, or via the T031 partial
+  path if the arm64 recording fails in CI.
