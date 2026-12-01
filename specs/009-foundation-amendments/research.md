@@ -460,3 +460,22 @@ Each plant was made in the working copy, run, and reverted; none was committed (
 | Still images (§5) | `fixtures/synthetic/still/transparent.png` replaced by an opaque PNG, checksum updated in `synthetic.json` | `golden-preflight` `fail`: `still/transparent: expected alpha, found no alpha channel` | 2026-11-30 |
 | 16 KB (§3, unit level) | Synthetic `.so` with `p_align` 4096; the same library DEFLATED in an APK; an APK with no `lib/` (built in `packages/core/src/native/*.test.ts` and `scripts/verify/checks/native-16kb.test.ts`) | `segment alignment 4096 < 16384`, `stored compressed in <package>; cannot be loaded in place`, `no native libraries found in <package>`, each asserted by a unit test. The repeat on a copy of the real APK (T040) needs the CI-built APK | 2026-11-30 |
 | Census (§5, unit level) | Areas `[1000, 970]` and `[1000, 800]`; a pipeline output without `faceCount`; manifest approver null | `near-tie` naming fixture, set and both areas; `[1000, 800]` passes; `census-missing` naming file and fixture; `<fixture> has no approver` (unit tests in `packages/core/src/golden/preflight.test.ts`). The repeat on committed references waits for the recording round (A-26) | 2026-11-30 |
+
+## CI validation (2026-12-01, PR #6)
+
+Run 46656939216, head 86f6cbf, full gate green:
+
+- **T038:** `native-16kb` passed on the CI-built APK in 4 s. 32-bit ABIs are reported as not applicable (A-34).
+- **T039:** in `android-16kb`, `getconf PAGE_SIZE` returned 16384, and `e2e-android-16kb` passed the smoke flow in 38 s.
+- **T093:** job times and limits:
+
+  | Job | Time | Limit |
+  |---|---|---|
+  | `static` | 1 min 38 s | 15 min |
+  | `android-build` | 7 min 30 s | 30 min |
+  | `android` | 5 min 43 s | 30 min |
+  | `android-16kb` | 4 min 36 s | 30 min |
+  | `ios` (cold) | 44 min 6 s | 45 min |
+
+  The whole gate took 44 min 53 s, just under the 45-minute limit.
+- **iOS margin:** the iOS job ran cold every time on this PR, because the iOS ccache saves only from main. It got past the slow macOS runners only after these 001 amendments: the 6-minute iOS flow ceiling (FR-016), the 10-minute iOS boot limit (A-20) and the adb install retry. 010 measures the warm times (SC-007) after this merges.
