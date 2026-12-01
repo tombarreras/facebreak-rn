@@ -1,8 +1,10 @@
 // Runs Maestro flows with the harness-enforced limit (FR-016, A-20: 3 minutes, 6 on iOS), one retry
 // reported as flaky (A-17), and a screen recording and device log per attempt (FR-015).
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import type { CheckStatus } from '@facebreak/core';
+import type { CheckStatus, FlowAttemptTiming } from '@facebreak/core';
+import { flowPhases } from '@facebreak/core';
 
 import type { Recording } from '../device/recording.ts';
 import type { CommandResult } from '../run-command.ts';
@@ -31,6 +33,10 @@ export interface FlowRunnerDeps {
   readonly extraArgs?: readonly string[];
   /** Harness limit per attempt; defaults to FLOW_TIMEOUT_MS (3 minutes). */
   readonly timeoutMs?: number;
+  /** Clock for the attempt timings (010 R-5); defaults to Date.now. */
+  readonly now?: () => number;
+  /** Maestro's command metadata of an attempt (`commands-*.json`), or undefined (A-12). */
+  readonly readCommands?: (attemptDir: string) => unknown;
 }
 
 export interface FlowOutcome {
@@ -40,6 +46,33 @@ export interface FlowOutcome {
   readonly reason?: string;
   /** artifacts/e2e/<platform>/<flow>/ */
   readonly dir: string;
+  /** One entry per attempt (010 R-5, data-model.md "Flow attempt timing"). */
+  readonly timings: readonly FlowAttemptTiming[];
+}
+
+/** The first `commands-*.json` under the attempt folder, parsed; undefined when absent or unreadable (A-12). */
+export function readMaestroCommands(attemptDir: string): unknown {
+  const find = (dir: string, depth: number): string | undefined => {
+    if (!existsSync(dir)) return undefined;
+    const names = readdirSync(dir).sort();
+    const own = names.find((n) => /^commands-.*.json$/.test(n));
+    if (own) return join(dir, own);
+    if (depth === 0) return undefined;
+    for (const n of names) {
+      const path = join(dir, n);
+      if (statSync(path).isDirectory()) {
+        const found = find(path, depth - 1);
+        if (found) return found;
+      }
+    }
+    return undefined;
+  };
+  try {
+    const file = find(attemptDir, 2);
+    return file ? (JSON.parse(readFileSync(file, 'utf8')) as unknown) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** The first failing step Maestro reports, or the last meaningful output line. */
@@ -57,26 +90,42 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
   const flow = flowName(flowPath);
   const dir = join(platformDir, flow);
   let lastReason = '';
+  const now = deps.now ?? Date.now;
+  const timings: FlowAttemptTiming[] = [];
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const attemptDir = join(dir, `attempt-${attempt}`);
     const recording = deps.startRecording(attemptDir);
     let result: CommandResult;
+    const startedMs = now();
+    let endedMs = startedMs;
     try {
       result = await deps.run(deps.maestro, ['test', flowPath, ...(deps.extraArgs ?? []), '--test-output-dir', attemptDir], {
         timeoutMs: deps.timeoutMs ?? FLOW_TIMEOUT_MS,
         ...(deps.env ? { env: deps.env } : {}),
       });
+      // The attempt ends when maestro exits (or the harness stops it), before the recording stops.
+      endedMs = now();
     } finally {
       await recording.stop();
     }
-    if (result.exitCode === 0 && !result.timedOut) {
+    const durationMs = Math.max(0, Math.round(endedMs - startedMs));
+    const passed = result.exitCode === 0 && !result.timedOut;
+    const phases = flowPhases((deps.readCommands ?? readMaestroCommands)(attemptDir), durationMs, startedMs);
+    timings.push({
+      attempt,
+      startedAt: new Date(startedMs).toISOString(),
+      durationMs,
+      status: passed ? 'pass' : result.timedOut ? 'timeout' : 'fail',
+      ...(phases ? { phases } : {}),
+    });
+    if (passed) {
       return attempt === 1
-        ? { flow, status: 'pass', attempts: 1, dir }
-        : { flow, status: 'flaky', attempts: attempt, reason: `${flow}.yaml passed on retry ${attempt}/${MAX_ATTEMPTS}`, dir };
+        ? { flow, status: 'pass', attempts: 1, dir, timings }
+        : { flow, status: 'flaky', attempts: attempt, reason: `${flow}.yaml passed on retry ${attempt}/${MAX_ATTEMPTS}`, dir, timings };
     }
     lastReason = result.timedOut ? `timed out after ${Math.round((deps.timeoutMs ?? FLOW_TIMEOUT_MS) / 60_000)}m` : result.spawnError ? `maestro could not start: ${result.spawnError}` : failingStep(result.output);
   }
-  return { flow, status: 'fail', attempts: MAX_ATTEMPTS, reason: `${flow}.yaml: ${lastReason}`, dir };
+  return { flow, status: 'fail', attempts: MAX_ATTEMPTS, reason: `${flow}.yaml: ${lastReason}`, dir, timings };
 }
 
 /** Combines the flow outcomes into one check result: any fail fails, else any flaky is flaky. */

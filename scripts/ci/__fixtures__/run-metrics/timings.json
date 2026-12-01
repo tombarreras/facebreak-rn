@@ -1,0 +1,12 @@
+{
+  "platform": "ios",
+  "limitMs": 360000,
+  "flows": [
+    {
+      "flow": "smoke",
+      "attempts": [
+        { "attempt": 1, "startedAt": "2026-12-02T10:20:00.000Z", "durationMs": 142000, "status": "pass", "phases": { "driverMs": 61000, "launchMs": 38000, "coldStartMs": 40000, "restMs": 3000 } }
+      ]
+    }
+  ]
+}

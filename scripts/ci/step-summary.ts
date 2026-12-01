@@ -5,8 +5,8 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { NativeLibraryReport, VerifyRun } from '@facebreak/core';
-import { formatDuration } from '@facebreak/core';
+import type { NativeLibraryReport, TimingsFile, VerifyRun } from '@facebreak/core';
+import { formatDuration, timingsLine } from '@facebreak/core';
 
 const escapeCell = (text: string) => text.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 // Workflow commands need %, CR and LF escaped in the message.
@@ -56,6 +56,26 @@ export function ccacheLine(stats: CcacheStats, restored: boolean): string {
   return `iOS ccache: ${stats.hits} hits, ${stats.misses} misses (${rate.toFixed(1)}%), cache ${restored ? 'restored' : 'missed'}`;
 }
 
+/** E2E artifact folders and their summary labels (010 contracts/flow-timings.md). */
+export const TIMINGS_DIRS: readonly (readonly [string, string])[] = [
+  ['android', 'Android'],
+  ['android-16kb', 'Android 16 KB'],
+  ['ios', 'iOS'],
+];
+
+/** One line per artifacts/e2e/<dir>/timings.json present; none when no E2E check ran. */
+export function flowTimingsLines(artifactsDir: string): string[] {
+  return TIMINGS_DIRS.flatMap(([dir, label]) => {
+    const path = join(artifactsDir, 'e2e', dir, 'timings.json');
+    if (!existsSync(path)) return [];
+    try {
+      return [timingsLine(label, JSON.parse(readFileSync(path, 'utf8')) as TimingsFile)];
+    } catch {
+      return [`${label} flows: timings.json unreadable`];
+    }
+  });
+}
+
 export function annotations(run: VerifyRun): string[] {
   return run.checks.flatMap((c) => {
     if (c.status !== 'fail' && c.status !== 'flaky') return [];
@@ -82,6 +102,12 @@ if (import.meta.main) {
       if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n\n`);
     }
     for (const line of annotations(run)) console.log(line);
+  }
+  for (const line of flowTimingsLines(join(repoRoot, 'artifacts'))) {
+    console.log(line);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}
+
+`);
   }
   // The iOS job saves `ccache --show-stats --verbose` to CCACHE_STATS_FILE (009 FR-040).
   const statsFile = process.env.CCACHE_STATS_FILE;

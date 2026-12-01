@@ -303,3 +303,20 @@ added here when it happens.
 - **2026-12-01**: main's first post-merge run 46678829077 was still `in_progress` when checked (T004),
   so the cache cleanup check (T040) waits for it.
 - Draft pull request: not opened yet (T003, A-20).
+- **2026-12-01**: run 46678829077 completed (success, 15:53 UTC); cache cleanup checked (T040, recorded in
+  009 research "Cache cleanup").
+
+## Implementation assumptions (continued)
+
+- **A-21 The iOS ccache never received a compile** (2026-12-01): main's warm build (run 46678829077)
+  sent all 668 compiles through React Native's `ccache-clang.sh`, but ccache counted 0 calls in
+  `$CCACHE_DIR` and the saved `ios-ccache-…` cache was empty. Xcode starts compiler processes without
+  the job's `CCACHE_*` variables, so ccache used its default directory (and the wrapper's
+  `CCACHE_BINARY` came only from the build setting). This is a defect in 009 FR-036 that would make
+  SC-007 fail for a reason unrelated to the runners, so it is fixed rather than measured: the iOS
+  job's "Install ccache" step writes `cache_dir`, `base_dir`, `compiler_check` and `max_size` into
+  ccache's system config (`$(brew --prefix)/etc/ccache.conf`, which ccache always reads) and exports
+  `CCACHE_BINARY`. The empty main cache was deleted (009 research "Cache cleanup"); the first main
+  push after this merges saves a real one. Because the warm iOS cache only exists after that push,
+  the FR-006 counted runs on this pull request measure a cold iOS build unless they start after a
+  main push; this is recorded with the SC-007 numbers (T067) rather than worked around.

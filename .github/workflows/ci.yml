@@ -15,6 +15,10 @@ on:
         type: choice
         options: [use, skip]
         default: use
+      plants_16kb:
+        description: Run the 16 KB planted failures on a copy of the APK (009 SC-001)
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -165,6 +169,12 @@ jobs:
           ccache --show-stats || true
           df -h /
           exit $status
+      # 010 R-3: manual runs only. Plants three 16 KB defects in copies of the test APK under
+      # $RUNNER_TEMP, runs native-16kb on each and writes artifacts/verify/native-16kb/plants.md
+      # (uploaded with verify-android-build below). The copies never leave the runner.
+      - name: 16 KB planted failures
+        if: github.event_name == 'workflow_dispatch' && inputs.plants_16kb
+        run: node scripts/verify/native-16kb-plants.ts
       - name: Save Gradle cache
         if: always() && github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -498,11 +508,21 @@ jobs:
         run: |
           brew install ccache
           ccache --version | head -1
+          # Xcode starts the compiler with its own environment, so the CCACHE_* variables of this job
+          # did not reach React Native's ccache-clang.sh wrapper (main run 46678829077: 0 calls in
+          # $CCACHE_DIR after a 25-minute build). ccache always reads its system config file, so the
+          # settings go there too, and the wrapper's CCACHE_BINARY is exported (010 research A-21).
+          conf="$(brew --prefix)/etc/ccache.conf"
+          printf 'cache_dir = %s\nbase_dir = %s\ncompiler_check = content\nmax_size = 2G\n' "$CCACHE_DIR" "$CCACHE_BASEDIR" > "$conf"
+          cat "$conf"
+          echo "CCACHE_BINARY=$(command -v ccache)" >> "$GITHUB_ENV"
       - name: Install Maestro 2.12.1
         if: steps.mode.outputs.mode == 'full'
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          # 010 R-5 option a: log the test options once, to see whether one keeps the XCTest driver.
+          "$HOME/.maestro/bin/maestro" test --help || true
       - name: Verify (iOS device checks)
         if: steps.mode.outputs.mode == 'full'
         run: |

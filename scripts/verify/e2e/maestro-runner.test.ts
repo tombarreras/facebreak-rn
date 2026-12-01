@@ -6,7 +6,7 @@ import { createE2eCheck } from '../checks/e2e-device.ts';
 import type { CommandResult } from '../run-command.ts';
 import { fakeContext, result } from '../test-support/fake-context.ts';
 import type { FlowRunnerDeps } from './maestro-runner.ts';
-import { combineFlows, failingStep, FLOW_TIMEOUT_MS, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from './maestro-runner.ts';
+import { combineFlows, failingStep, FLOW_TIMEOUT_MS, flowTimeoutMs, MAESTRO_INSTALL_HELP, readMaestroCommands, runFlow } from './maestro-runner.ts';
 
 describe('runFlow', () => {
   function deps(answers: Partial<CommandResult>[]) {
@@ -80,17 +80,88 @@ describe('runFlow', () => {
   });
 });
 
+describe('runFlow attempt timings (010 R-5, A-12)', () => {
+  const platformDir = join('artifacts', 'e2e', 'ios');
+  const START = Date.parse('2026-12-01T10:00:00Z');
+  const commands = [
+    { command: { launchAppCommand: { clearState: true } }, metadata: { timestamp: START + 61_000, duration: 38_000 } },
+    { command: { assertConditionCommand: { condition: { visible: { idRegex: 'main-screen' } } } }, metadata: { timestamp: START + 99_000, duration: 40_000 } },
+  ];
+
+  function timed(answers: Partial<CommandResult>[], durations: number[], read: (dir: string) => unknown) {
+    let clock = START;
+    const ends = [...durations];
+    let running = false;
+    const d: FlowRunnerDeps = {
+      maestro: 'maestro',
+      run: () => {
+        running = true;
+        return Promise.resolve(result(answers.shift() ?? {}));
+      },
+      startRecording: () => ({ stop: () => Promise.resolve() }),
+      // Each call after a run returns the attempt's end; the next start follows it.
+      now: () => {
+        if (running) {
+          running = false;
+          clock += ends.shift() ?? 0;
+        }
+        return clock;
+      },
+      readCommands: read,
+    };
+    return d;
+  }
+
+  it('returns one timing per attempt with start, wall clock, status and phases from commands-*.json', async () => {
+    const reads: string[] = [];
+    const d = timed([{ exitCode: 1, output: 'FAILED' }, {}], [142_000, 100_000], (dir) => {
+      reads.push(dir);
+      return dir.endsWith('attempt-1') ? commands : undefined;
+    });
+    const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);
+    expect(outcome.status).toBe('flaky');
+    expect(outcome.timings).toEqual([
+      { attempt: 1, startedAt: '2026-12-01T10:00:00.000Z', durationMs: 142_000, status: 'fail', phases: { driverMs: 61_000, launchMs: 38_000, coldStartMs: 40_000, restMs: 3_000 } },
+      { attempt: 2, startedAt: '2026-12-01T10:02:22.000Z', durationMs: 100_000, status: 'pass' },
+    ]);
+    expect(reads).toEqual([join(platformDir, 'smoke', 'attempt-1'), join(platformDir, 'smoke', 'attempt-2')]);
+  });
+
+  it('records a harness timeout as status timeout', async () => {
+    const d = timed([{ exitCode: null, timedOut: true }, { exitCode: null, timedOut: true }], [360_000, 360_000], () => undefined);
+    const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);
+    expect(outcome.timings.map((t) => [t.status, t.durationMs])).toEqual([
+      ['timeout', 360_000],
+      ['timeout', 360_000],
+    ]);
+  });
+
+  it('reads commands-*.json from the attempt folder and omits phases when it is unreadable', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'facebreak-maestro-'));
+    try {
+      expect(readMaestroCommands(dir)).toBeUndefined();
+      mkdirSync(join(dir, 'nested'), { recursive: true });
+      writeFileSync(join(dir, 'nested', 'commands-(smoke).json'), JSON.stringify(commands));
+      expect(readMaestroCommands(dir)).toEqual(commands);
+      writeFileSync(join(dir, 'commands-(smoke).json'), '{ not json');
+      expect(readMaestroCommands(dir)).toBeUndefined();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('combineFlows and failingStep', () => {
   it('fails if any flow failed, naming the first; else flaky if any flaky', () => {
     expect(
       combineFlows([
-        { flow: 'a', status: 'pass', attempts: 1, dir: 'x/a' },
-        { flow: 'b', status: 'flaky', attempts: 2, reason: 'b.yaml passed on retry 2/2', dir: 'x/b' },
-        { flow: 'c', status: 'fail', attempts: 2, reason: 'c.yaml: step', dir: 'x/c' },
+        { flow: 'a', status: 'pass', attempts: 1, dir: 'x/a', timings: [] },
+        { flow: 'b', status: 'flaky', attempts: 2, reason: 'b.yaml passed on retry 2/2', dir: 'x/b', timings: [] },
+        { flow: 'c', status: 'fail', attempts: 2, reason: 'c.yaml: step', dir: 'x/c', timings: [] },
       ]),
     ).toEqual({ status: 'fail', attempts: 2, reason: 'c.yaml: step', dir: 'x/c' });
-    expect(combineFlows([{ flow: 'b', status: 'flaky', attempts: 2, reason: 'r', dir: 'x/b' }])).toMatchObject({ status: 'flaky', attempts: 2 });
-    expect(combineFlows([{ flow: 'a', status: 'pass', attempts: 1, dir: 'x/a' }])).toEqual({ status: 'pass', attempts: 1 });
+    expect(combineFlows([{ flow: 'b', status: 'flaky', attempts: 2, reason: 'r', dir: 'x/b', timings: [] }])).toMatchObject({ status: 'flaky', attempts: 2 });
+    expect(combineFlows([{ flow: 'a', status: 'pass', attempts: 1, dir: 'x/a', timings: [] }])).toEqual({ status: 'pass', attempts: 1 });
   });
 
   it('falls back to the last output line', () => {

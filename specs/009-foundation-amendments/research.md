@@ -548,3 +548,29 @@ Run 46656939216, head 86f6cbf, full gate green:
 
   The whole gate took 44 min 53 s, just under the 45-minute limit.
 - **iOS margin:** the iOS job ran cold every time on this PR, because the iOS ccache saves only from main. It got past the slow macOS runners only after these 001 amendments: the 6-minute iOS flow ceiling (FR-016), the 10-minute iOS boot limit (A-20) and the adb install retry. 010 measures the warm times (SC-007) after this merges.
+
+## Cache cleanup (010 T040, 2026-12-01)
+
+Checked once after main's first post-merge run 46678829077 (push of 1dfa5e8, completed 2026-12-01
+15:53 UTC, all jobs green), which saved the warm caches and ran the first prune (A-24, 010 A-14).
+
+- **Before** (010 A-14 snapshot at plan time, before the first prune): 20 caches, including 9 per-run
+  `ccache-Linux-<run id>` keys (about 186 MiB each), 3 `gradle-Linux-…` (2.02 GiB each) and 2
+  `pods-macOS-…` (425 MiB each), most of them from feature branches.
+- **Deleted by the prune step** of run 46678829077: every Gradle, ccache and iOS cache not on
+  `refs/heads/main` and every superseded key: all the snapshot's per-run ccache keys, feature-branch
+  Gradle caches and old `pods-macOS-…` keys are gone (the exact list is not in the run log; the count
+  fell from 20 to 9 although the run itself saved five new main caches).
+- **After the prune**: 9 caches, 3.55 GiB: on main `gradle-Linux-cfb3d30d…` (2,377 MiB),
+  `ccache-Linux-cfb3d30d…` (186 MiB), `ios-pods-26.6-cfb3d30d…` (266 MiB),
+  `ios-ccache-26.6-x86_64-cfb3d30d…` (0 MiB) and two setup-node npm caches (170 and 160 MiB); on
+  `refs/pull/3`, `/5` and `/6` one setup-node npm cache each (160 MiB), which A-14 excepts.
+- **Deleted by hand**: no feature-branch cache was left to delete. One main cache was deleted:
+  `ios-ccache-26.6-x86_64-cfb3d30d…` (id 11390737151, 0 MiB). The warm build of run 46678829077
+  compiled 668 files through React Native's `ccache-clang.sh` wrapper, yet ccache counted 0 calls in
+  `$CCACHE_DIR` (`iOS ccache: 0 hits, 0 misses`): Xcode starts the compiler without the job's
+  `CCACHE_*` variables, so the saved cache was empty. Kept, it would have been an exact hit for every
+  later main run (same key), so main would never have saved a real one. 010 writes the settings into
+  ccache's system config instead (010 research A-21); the next main push saves a real cache.
+- **Total after**: 8 caches, 3.55 GiB. SC-006 (all caches ≤ 8 GB, due on or after 2026-12-08) is
+  measured in 010 T071.

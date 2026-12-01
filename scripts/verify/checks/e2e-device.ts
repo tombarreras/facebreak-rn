@@ -2,10 +2,10 @@
 // test build. Maestro missing in full mode is a failure with install instructions (A-19).
 // e2e-android-16kb (009 FR-004 - FR-006, contracts/native-16kb.md): the flows tagged `16kb`, on a
 // device whose page size is 16384.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { GoldenPlatform } from '@facebreak/core';
+import type { GoldenPlatform, TimingsFile } from '@facebreak/core';
 import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
@@ -37,6 +37,8 @@ export interface E2eCheckOptions {
 export const DOCUMENTED_TAGS = ['16kb'] as const;
 export const TAG_16KB = '16kb';
 export const PAGE_SIZE_16KB = 16384;
+/** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
+export const TIMINGS_FILE = 'timings.json';
 
 export function listFlows(repoRoot: string): string[] {
   const dir = join(repoRoot, 'e2e', 'flows');
@@ -100,6 +102,11 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
       );
     }
     const name = options.dirName ?? platform;
+    // 010 R-5, contracts/flow-timings.md: per-attempt timings, inside the existing verify artifact.
+    const timings: TimingsFile = { platform, limitMs: flowTimeoutMs(platform), flows: outcomes.map((o) => ({ flow: o.flow, attempts: o.timings })) };
+    mkdirSync(platformDir, { recursive: true });
+    writeFileSync(join(platformDir, TIMINGS_FILE), `${JSON.stringify(timings, null, 2)}
+`);
     for (const o of outcomes) ctx.log(`[e2e-${name}] ${o.flow}: ${o.status}${o.reason ? ` (${o.reason})` : ''}, ${o.attempts} attempt(s)\n`);
     const combined = combineFlows(outcomes);
     return {

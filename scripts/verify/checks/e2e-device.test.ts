@@ -1,12 +1,13 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { CiJob } from '@facebreak/core';
+import type { CiJob, TimingsFile } from '@facebreak/core';
 
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { E2eDriver } from './e2e-device.ts';
-import { createE2e16kbCheck, flowTags } from './e2e-device.ts';
+import { flowTimeoutMs } from '../e2e/maestro-runner.ts';
+import { createE2e16kbCheck, createE2eCheck, flowTags } from './e2e-device.ts';
 
 const TAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: smoke\ntags:\n  - 16kb\n---\n- launchApp\n';
 const UNTAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: other\n---\n- launchApp\n';
@@ -74,5 +75,47 @@ describe('e2e-android-16kb (009 contracts/native-16kb.md)', () => {
   it('reads the tags of a flow', () => {
     expect(flowTags(join(root, 'e2e', 'flows', 'smoke.yaml'))).toEqual(['16kb']);
     expect(flowTags(join(root, 'e2e', 'flows', 'other.yaml'))).toEqual([]);
+  });
+});
+
+describe('timings.json (010 contracts/flow-timings.md)', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-e2e-timings-'));
+    mkdirSync(join(root, 'e2e', 'flows'), { recursive: true });
+    writeFileSync(join(root, 'e2e', 'flows', 'smoke.yaml'), TAGGED);
+    writeFileSync(join(root, 'e2e', 'flows', 'other.yaml'), UNTAGGED);
+  });
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  const driver: E2eDriver = { prepare: () => Promise.resolve(), startRecording: () => ({ stop: () => Promise.resolve() }) };
+
+  it('writes artifacts/e2e/<dir>/timings.json with the platform, its ceiling and every attempt of every flow', async () => {
+    let call = 0;
+    // other.yaml fails once, then passes; smoke.yaml passes.
+    const ctx = fakeContext({ id: 'e2e-ios', repoRoot: root, answer: ({ args }) => (args[0] === 'test' && call++ === 0 ? { exitCode: 1, output: 'FAILED' } : {}) });
+    const outcome = await createE2eCheck('ios', () => driver)(ctx);
+    expect(outcome.status).toBe('flaky');
+    const timings = JSON.parse(readFileSync(join(root, 'artifacts', 'e2e', 'ios', 'timings.json'), 'utf8')) as TimingsFile;
+    expect(timings.platform).toBe('ios');
+    expect(timings.limitMs).toBe(flowTimeoutMs('ios'));
+    expect(timings.flows.map((f) => [f.flow, f.attempts.map((a) => [a.attempt, a.status])])).toEqual([
+      ['other', [[1, 'fail'], [2, 'pass']]],
+      ['smoke', [[1, 'pass']]],
+    ]);
+    for (const a of timings.flows.flatMap((f) => f.attempts)) {
+      expect(Number.isNaN(Date.parse(a.startedAt))).toBe(false);
+      expect(a.durationMs).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('uses the dirName and the Android ceiling for the 16 KB lane', async () => {
+    const ctx = fakeContext({ id: 'e2e-android-16kb', repoRoot: root });
+    await createE2e16kbCheck(() => ({ ...driver, pageSize: () => Promise.resolve(16384) }))(ctx);
+    const timings = JSON.parse(readFileSync(join(root, 'artifacts', 'e2e', 'android-16kb', 'timings.json'), 'utf8')) as TimingsFile;
+    expect(timings).toMatchObject({ platform: 'android', limitMs: flowTimeoutMs('android') });
+    expect(timings.flows.map((f) => f.flow)).toEqual(['smoke']);
   });
 });
