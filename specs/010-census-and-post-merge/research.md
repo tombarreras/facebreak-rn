@@ -423,3 +423,9 @@ added here when it happens.
   stays false. The default set waits for the maintainer action of 009 A-10 ("Record the arm64 default
   set: attach the arm64 phone (SM-A546U1) and run `npm run golden:record -- --native <facebreak
   checkout>`").
+- **A-34 Recorder workflow: gradlew is not executable** (2026-12-01, CI stage): `record-references.yml
+  -f set=x86_64` against the reverted manifest (run 46716208564) failed with `spawn .../native/gradlew
+  EACCES`: the native repository stores `gradlew` as mode 100644. Both "Prepare the runner's copy" steps
+  now run `chmod +x native/gradlew` (only the runner's copy changes; the native repository is untouched).
+  The PR gate was already green at aef68a3 (run 46716208584); the x86_64 and iOS census re-recordings of
+  T031 are left for the next stage that can dispatch and commit them.
