@@ -329,3 +329,6 @@ added here when it happens.
   not used: it is the partial-path fallback (R-1), it installs the native app on the maintainer's
   phone and copies a test into the native checkout, and it would still leave the x86_64 and iOS sets
   missing. The check is not weakened or skipped; it turns green with the census commit (T030).
+  Re-confirmed by the verify-fix stage (2026-12-01): the same 9 findings, no code defect; that stage
+  may not push, so it cannot dispatch the recorders, and the gate stays red until the PR stage pushes
+  the branch and the recording round runs.
