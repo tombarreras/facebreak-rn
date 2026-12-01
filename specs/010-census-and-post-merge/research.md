@@ -332,3 +332,10 @@ added here when it happens.
   Re-confirmed by the verify-fix stage (2026-12-01): the same 9 findings, no code defect; that stage
   may not push, so it cannot dispatch the recorders, and the gate stays red until the PR stage pushes
   the branch and the recording round runs.
+- **A-23 Implement iteration 2 had no local work left** (2026-12-01): every unchecked task needs the
+  branch on GitHub (recorder dispatches, PR runs, counted runs) or follows the census commit. The host
+  has no Android device or emulator tooling on PATH (no `adb`) and no iOS, so the references cannot be
+  recorded locally either. `npm run verify:fast` gives the same result as A-22 (every check passes
+  except `golden-preflight` with the 9 expected `stale-reference` findings; `secrets` is not run
+  locally because gitleaks is not installed, and runs in CI). Nothing was weakened; the tasks stay
+  unchecked for the PR stage.
