@@ -3,15 +3,19 @@
   "model": "EyebrowsModel",
   "level": "pipeline",
   "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
-  "recordedAt": "2026-11-26T16:47:23Z",
+  "recordedAt": "2026-12-09T11:48:45Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
-  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "device": "sdk_gphone64_x86_64 (API 35)",
   "outputs": [
     {
       "fixtureId": "eyebrows/pipeline-01",
       "inputSha256": "76b95b7ed9da4b1fbd2bfd01b6f72bd70ec0f945e2ce231be3dccb175644d13a",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        36740
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],
@@ -26,6 +30,10 @@
       "fixtureId": "eyebrows/pipeline-02",
       "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        70599
+      ],
       "topLabels": [
         "No Eyebrows"
       ],
@@ -40,6 +48,10 @@
       "fixtureId": "eyebrows/pipeline-03",
       "inputSha256": "4e06028a4d59b2e11d9e76136eb3bb75240e5816bd52c6fb2bb3410a53a6fcaf",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        36520
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],

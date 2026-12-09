@@ -85,7 +85,8 @@ describe('golden-preflight check', () => {
 
   it('passes when everything is present and current', async () => {
     const ctx = fakeContext({ id: 'golden-preflight', repoRoot: root });
-    expect(await goldenPreflight(ctx, { runParity: false })).toEqual({ status: 'pass' });
+    // The fake repo has model-level fixtures only; the census rules are covered by the next test.
+    expect(await goldenPreflight(ctx, { runParity: false, censusRules: false })).toEqual({ status: 'pass' });
   });
 
   // 009 FR-022 and the census rules (contracts/golden-amendments.md).
@@ -124,7 +125,7 @@ describe('golden-preflight check', () => {
         return { exitCode: 1 };
       },
     });
-    const outcome = await goldenPreflight(ctx);
+    const outcome = await goldenPreflight(ctx, { censusRules: false });
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toContain('input parity: input tensor parity > jaw/model-01 matches');
   });

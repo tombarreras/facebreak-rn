@@ -3,7 +3,7 @@
   "model": "JawModel5",
   "level": "pipeline",
   "modelSha256": "2fa185546cf3d6cf61f0394ec91ee6be44b11f4bbb9f8fc92aa679e4af107c7f",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "jaw/pipeline-01",
       "inputSha256": "e88f55c2a828b637270c615bf1b8e21eee278f7e6c15e6ab709eafe599ef3862",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        59536
+      ],
       "topLabels": [
         "Acne"
       ],
@@ -35,6 +39,10 @@
       "fixtureId": "jaw/pipeline-02",
       "inputSha256": "73f06dbb33fbea4eaf0fc5c749bd7080d37403713aa9ba097f5495b54c666b51",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        28900
+      ],
       "topLabels": [
         "Beard"
       ],
@@ -58,6 +66,10 @@
       "fixtureId": "jaw/pipeline-03",
       "inputSha256": "9fc04967aebd24d18bcb9b94c12d8ea59b0e4400e397d132f8902a28f4d4d484",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        7920
+      ],
       "topLabels": [
         "Dimples"
       ],

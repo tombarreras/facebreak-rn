@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "model": "JawModel5",
+  "level": "pipeline",
+  "modelSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "recordedAt": "2026-11-26T16:42:12Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "jaw/pipeline-01",
+      "inputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "faceFound": true,
+      "topLabels": ["Square"],
+      "scores": { "Round": 0.3, "Square": 0.7 }
+    },
+    {
+      "fixtureId": "jaw/pipeline-02",
+      "inputSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "faceFound": true,
+      "topLabels": ["Round"],
+      "scores": { "Round": 0.6, "Square": 0.4 }
+    }
+  ]
+}

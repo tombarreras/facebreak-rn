@@ -32,6 +32,16 @@ export const PIPELINE_PER_MODEL = 3;
 export const DELEGATED_APPROVER = 'claude (delegated by tombarreras)';
 /** Crop-mode prefixes of the cropped test files that the uncropped originals do not have (009 A-8). */
 export const CROP_PREFIXES = ['body_', 'shoulders_', 'face_', 'eyes_'] as const;
+/**
+ * Models that also run on every other model's pipeline fixtures (009 FR-024, 003 FR-038): when one of
+ * them is selected, the selector adds it to every pipeline fixture, so the recordings include its
+ * outputs on them and 003's flows have recorded expected labels.
+ */
+export const EVERY_PIPELINE_FIXTURE_MODELS: readonly ModelName[] = ['GenderModel2', 'HairStyleModel4'];
+
+/** Whether the fixture belongs to the model, by the id's slug (`gender/pipeline-01` is GenderModel2's). */
+const ownedBy = (f: Fixture, model: ModelName) => f.id.split('/')[0] === MODEL_SLUGS[model];
+const inModelOrder = (models: readonly ModelName[]) => MODEL_NAMES.filter((m) => models.includes(m));
 
 /** Model-level (held-out) folder and pipeline-level source folder per model (research §5.3). */
 export const DATASET_FOLDERS: Readonly<Record<ModelName, { readonly model: string; readonly pipeline: string }>> = {
@@ -173,6 +183,13 @@ export interface SelectOptions {
   readonly models?: readonly ModelName[];
   /** Recorded census used to drop near-tie or faceless pipeline fixtures (FR-018). */
   readonly census?: CensusByFixture;
+  /** Originals rejected in review, as `<folder>/<label>/<file>` (010 T012): never picked, and dropped if already selected. */
+  readonly exclude?: ReadonlySet<string>;
+  /**
+   * Originals added on purpose after the regular picks, per model, as `<folder>/<label>/<file>` (010 R-6:
+   * the two-face photo). Each must be the original of a held-out image (009 FR-020).
+   */
+  readonly include?: Readonly<Partial<Record<ModelName, readonly string[]>>>;
   /** Search the whole held-out split, not only the model-level picks, for pipeline originals (009 --models). */
   readonly searchHeldOut?: boolean;
   readonly now?: () => Date;
@@ -232,9 +249,11 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
   const selected = options.models ?? MODEL_NAMES;
   const partial = options.models !== undefined && previous !== undefined;
   const census = options.census ?? new Map();
+  const exclude = options.exclude ?? new Set<string>();
 
   // --models: every other model's fixtures stay exactly as they are.
-  const fixtures: Fixture[] = partial ? previous.fixtures.filter((f) => !f.models.some((m) => selected.includes(m)) || f.level === 'still') : [];
+  // A fixture belongs to the model its id names; one another model also runs on (FR-024) is kept.
+  const fixtures: Fixture[] = partial ? previous.fixtures.filter((f) => f.level === 'still' || !selected.some((m) => ownedBy(f, m))) : [];
   const shortModels: ModelName[] = [];
   const shortPipelineModels: ShortPipelineModel[] = [];
   for (const model of selected) {
@@ -259,14 +278,14 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
     // Pipeline level: keep the model's existing pipeline fixtures (--models) unless their census
     // rules them out, then add originals of held-out images: the model-level picks first, then the
     // rest of the held-out split in the same order (only held-out images, so FR-020 holds).
-    const existing = partial ? previous.fixtures.filter((f) => f.level === 'pipeline' && f.models.includes(model)) : [];
+    const existing = partial ? previous.fixtures.filter((f) => f.level === 'pipeline' && ownedBy(f, model)) : [];
     const used = new Set<string>();
     let pipelineCount = 0;
     let nextNumber = 1;
     for (const f of existing) {
       used.add(`${f.origin.folder}/${f.origin.fileName}`);
       nextNumber = Math.max(nextNumber, numberOf(f.id) + 1);
-      const reason = censusSkipReason(census, f.id);
+      const reason = exclude.has(`${f.origin.folder}/${f.origin.fileName}`) ? 'rejected in review' : censusSkipReason(census, f.id);
       if (reason) {
         log(`skip ${f.origin.folder}/${f.origin.fileName}: ${reason}`);
         continue;
@@ -278,11 +297,7 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
     const rest = roundRobin(groups, Number.MAX_SAFE_INTEGER).filter((c) => !pickedPaths.has(c.path));
     // 001's rule takes originals of the model-level picks only; a --models run from the command line
     // also searches the rest of the held-out split to reach the minimum.
-    for (const candidate of options.searchHeldOut ? [...picked, ...rest] : picked) {
-      if (pipelineCount >= PIPELINE_PER_MODEL) break;
-      const originName = `${candidate.label}/${originalFileName(candidate.fileName)}`;
-      const original = join(options.dataset, folders.pipeline, ...originName.split('/'));
-      if (used.has(`${folders.pipeline}/${originName}`) || !existsSync(original)) continue;
+    const addPipeline = async (originName: string, original: string) => {
       used.add(`${folders.pipeline}/${originName}`);
       const pid = `${slug}/pipeline-${String(nextNumber).padStart(2, '0')}`;
       nextNumber += 1;
@@ -297,12 +312,38 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
         ...ppng,
         ...(partial ? { approvedBy: DELEGATED_APPROVER } : {}),
       });
+    };
+    for (const candidate of options.searchHeldOut ? [...picked, ...rest] : picked) {
+      if (pipelineCount >= PIPELINE_PER_MODEL) break;
+      const originName = `${candidate.label}/${originalFileName(candidate.fileName)}`;
+      const original = join(options.dataset, folders.pipeline, ...originName.split('/'));
+      if (used.has(`${folders.pipeline}/${originName}`) || exclude.has(`${folders.pipeline}/${originName}`) || !existsSync(original)) continue;
+      await addPipeline(originName, original);
+    }
+    for (const name of options.include?.[model] ?? []) {
+      if (used.has(name)) continue;
+      const originName = name.slice(folders.pipeline.length + 1);
+      const original = join(options.dataset, folders.pipeline, ...originName.split('/'));
+      const heldOut = [...picked, ...rest].some((c) => `${c.label}/${originalFileName(c.fileName)}` === originName);
+      if (!name.startsWith(`${folders.pipeline}/`) || !heldOut || !existsSync(original)) {
+        throw new Error(`include ${name}: not the original in ${folders.pipeline} of a held-out ${folders.model} image for ${model} (009 FR-020)`);
+      }
+      await addPipeline(originName, original);
     }
     const min = MIN_PIPELINE_FIXTURES[model];
     if (pipelineCount < min) {
       shortPipelineModels.push({ model, count: pipelineCount, min, searched: [join(options.dataset, folders.model), join(options.dataset, folders.pipeline)] });
     }
     log(`fixtures:select: ${model}: ${picked.length} model-level, ${pipelineCount} pipeline-level`);
+  }
+  // 009 FR-024: the models of EVERY_PIPELINE_FIXTURE_MODELS run on every pipeline fixture, once they
+  // are selected in this run or the manifest already has pipeline fixtures for them.
+  const everywhere = EVERY_PIPELINE_FIXTURE_MODELS.filter((m) => selected.includes(m) || fixtures.some((f) => f.level === 'pipeline' && f.models.includes(m)));
+  for (const [i, f] of fixtures.entries()) {
+    const missing = everywhere.filter((m) => !f.models.includes(m));
+    if (f.level !== 'pipeline' || missing.length === 0) continue;
+    fixtures[i] = { ...f, models: inModelOrder([...f.models, ...missing]) };
+    log(`fixtures:select: ${f.id} also runs ${missing.join(', ')} (009 FR-024)`);
   }
   fixtures.sort(byId);
 
@@ -330,6 +371,28 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
   return { manifest, contactSheet, shortModels, shortPipelineModels };
 }
 
+/** An exclude list: one `<folder>/<label>/<file>` per line; blank lines and `#` comments ignored; `\` read as `/`. */
+export function readExcludeList(text: string): Set<string> {
+  return new Set(
+    text
+      .split(/\r?\n/)
+      .map((l) => l.replace(/#.*$/, '').trim().replace(/\\/g, '/'))
+      .filter(Boolean),
+  );
+}
+
+/** An include list: one `<Model> <folder>/<label>/<file>` per line; blank lines and `#` comments ignored. */
+export function readIncludeList(text: string): Partial<Record<ModelName, string[]>> {
+  const include: Partial<Record<ModelName, string[]>> = {};
+  for (const line of readExcludeList(text)) {
+    const space = line.indexOf(' ');
+    const model = line.slice(0, space);
+    if (space < 0 || !isModelName(model)) throw new Error(`include line must be "<Model> <folder>/<label>/<file>" (got ${JSON.stringify(line)})`);
+    (include[model] ??= []).push(line.slice(space + 1).trim());
+  }
+  return include;
+}
+
 export function parseModelList(value: string | undefined): ModelName[] | undefined {
   if (value === undefined) return undefined;
   const names = value.split(',').map((s) => s.trim()).filter(Boolean);
@@ -340,9 +403,9 @@ export function parseModelList(value: string | undefined): ModelName[] | undefin
 
 if (import.meta.main) {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-  const { values } = parseArgs({ options: { dataset: { type: 'string' }, models: { type: 'string' }, census: { type: 'string' } }, strict: true });
+  const { values } = parseArgs({ options: { dataset: { type: 'string' }, models: { type: 'string' }, census: { type: 'string' }, exclude: { type: 'string' }, include: { type: 'string' } }, strict: true });
   if (!values.dataset) {
-    console.error('Usage: npm run fixtures:select -- --dataset <path, e.g. E:\\mldata> [--models A,B] [--census <golden-results.json | golden/references>]');
+    console.error('Usage: npm run fixtures:select -- --dataset <path, e.g. E:\\mldata> [--models A,B] [--census <golden-results.json | golden/references>] [--exclude <file of rejected <folder>/<label>/<file> lines>] [--include <file of <Model> <folder>/<label>/<file> lines>]');
     process.exitCode = 2;
   } else {
     const dataset = values.dataset;
@@ -350,7 +413,16 @@ if (import.meta.main) {
       .then(() => {
         const models = parseModelList(values.models);
         const census = values.census ? readCensus(values.census) : undefined;
-        return selectFixtures({ dataset, repoRoot, ...(models ? { models, searchHeldOut: true } : {}), ...(census ? { census } : {}) });
+        const exclude = values.exclude ? readExcludeList(readFileSync(values.exclude, 'utf8')) : undefined;
+        const include = values.include ? readIncludeList(readFileSync(values.include, 'utf8')) : undefined;
+        return selectFixtures({
+          dataset,
+          repoRoot,
+          ...(models ? { models, searchHeldOut: true } : {}),
+          ...(census ? { census } : {}),
+          ...(exclude ? { exclude } : {}),
+          ...(include ? { include } : {}),
+        });
       })
       .then(
         (result) => {

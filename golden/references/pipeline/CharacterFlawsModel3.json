@@ -3,15 +3,19 @@
   "model": "CharacterFlawsModel3",
   "level": "pipeline",
   "modelSha256": "6b5b2feafd35ed16599784481f5836b13d2392e398c3751bf26b61fea03a45d8",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "character-flaws/pipeline-01",
       "inputSha256": "f720e36e0e1d57b17cea17e47991561aba333f123cd921c4fe9222b7f9a424ce",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        9350
+      ],
       "topLabels": [
         "Flirty"
       ],

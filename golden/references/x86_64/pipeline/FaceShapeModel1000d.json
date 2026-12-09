@@ -3,15 +3,19 @@
   "model": "FaceShapeModel1000d",
   "level": "pipeline",
   "modelSha256": "0a9356456c0c67e8babd09420d0c20b747e01c4881ce52142d6eff8efe46b802",
-  "recordedAt": "2026-11-26T16:47:23Z",
+  "recordedAt": "2026-12-09T11:48:45Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
-  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "device": "sdk_gphone64_x86_64 (API 35)",
   "outputs": [
     {
       "fixtureId": "face-shape/pipeline-01",
       "inputSha256": "3de337552896e45d7a020980fe94b93dbb9e8c37d9ac34f28882769960f9d708",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        14008
+      ],
       "topLabels": [
         "Diamond"
       ],
@@ -29,6 +33,11 @@
       "fixtureId": "face-shape/pipeline-02",
       "inputSha256": "1bca3f83b0e517ffa6d30d05c0d1ef4fae4b4d0a818aafb9627b7a65bad58f7f",
       "faceFound": true,
+      "faceCount": 3,
+      "faceAreas": [
+        17442,
+        315
+      ],
       "topLabels": [
         "Heart"
       ],
@@ -46,6 +55,10 @@
       "fixtureId": "face-shape/pipeline-03",
       "inputSha256": "b33b6a2a5b590a3b7cd9ef312d7532fa67962ba0f9f1d257846cd0294a4fd0e8",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        8034
+      ],
       "topLabels": [
         "Diamond"
       ],

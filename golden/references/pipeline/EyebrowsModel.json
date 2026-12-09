@@ -3,15 +3,19 @@
   "model": "EyebrowsModel",
   "level": "pipeline",
   "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "eyebrows/pipeline-01",
       "inputSha256": "ed86be273d60af215ddf5628efaf7a1a704c585b0225db69a7b893778faf0e3b",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        38080
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],
@@ -26,6 +30,10 @@
       "fixtureId": "eyebrows/pipeline-02",
       "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        70599
+      ],
       "topLabels": [
         "No Eyebrows"
       ],
@@ -40,6 +48,10 @@
       "fixtureId": "eyebrows/pipeline-03",
       "inputSha256": "e35e35b880144aa5b8cb16c11539c7406ca07742c1cebccd4d41bfff79c65b9c",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        36686
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],

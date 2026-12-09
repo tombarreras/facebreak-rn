@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "model": "GenderModel2",
+  "level": "pipeline",
+  "modelSha256": "405ec14c61aa70c55fcac5787fe59092f49e7e7af162e0afbfd6baac7c5889ed",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "age/pipeline-02",
+      "inputSha256": "f05423939de27e726454f781ba1f2112b9de496b12084bf9a0b4d3f7589769b8",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        7744
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.941406,
+        "Male": 0.058594
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-03",
+      "inputSha256": "3341105cb576e442163a747a679c7ebc5cf558aa69ccb789aa6fa8159b6ba5b2",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        4032
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.074219,
+        "Male": 0.925781
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-04",
+      "inputSha256": "acf4f67e5cbddf0eec7515429644e3cc87f639e2aedfc857e122bca2844fa2cc",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        45796
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.023438,
+        "Male": 0.976563
+      }
+    },
+    {
+      "fixtureId": "ancestry/pipeline-01",
+      "inputSha256": "2618ecb8e86b190dd3a0bad4be31286f74467d6a5242e6c0689257e6735c9798",
+      "faceFound": true,
+      "faceCount": 3,
+      "faceAreas": [
+        2256,
+        1681
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.046875,
+        "Male": 0.953125
+      }
+    },
+    {
+      "fixtureId": "ancestry/pipeline-02",
+      "inputSha256": "cd34050bbf70c5e59fe5433aa11cb746786327a80c4335efc745bbb02a5a9a09",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        126736
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.90625,
+        "Male": 0.09375
+      }
+    },
+    {
+      "fixtureId": "character-flaws/pipeline-01",
+      "inputSha256": "5d95f0de82efc7dded6a3a7c2e651ab72ae0247d96e5c37424e1acd0b47e5338",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        10816
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.960938,
+        "Male": 0.039063
+      }
+    },
+    {
+      "fixtureId": "character/pipeline-01",
+      "inputSha256": "e29caa82844b3c990a5bcb4c4533937613b8d14c2c26046832fce5a96a5e22e6",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        4032
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.957031,
+        "Male": 0.042969
+      }
+    },
+    {
+      "fixtureId": "character/pipeline-02",
+      "inputSha256": "69b57ac8d8db514b6a8c977a3c81ee016efd26ff67c6b1f690c0b68ae697c22b",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6642
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.710938,
+        "Male": 0.289063
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-01",
+      "inputSha256": "5cdd54a310b22863de855d20fc91773fc3a5ca30a77e0518bd75f0d2180f3464",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        85849,
+        48510
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.945313,
+        "Male": 0.054688
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-02",
+      "inputSha256": "e7a6386944180c5aa76c8353c941176640bc64765b7e06243f2d259664460f9c",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        30976
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.921875,
+        "Male": 0.078125
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-03",
+      "inputSha256": "785be66dc881cbe89e34c547286151701d448178d2e24ee98aab2c59970a2c0a",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        34965
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.976563,
+        "Male": 0.023438
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-01",
+      "inputSha256": "40630c632f1cef4cd081cd7debd9cb6b48e4a9ad776a3c0e0200dd54b7517246",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        89670
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.96875,
+        "Male": 0.03125
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-02",
+      "inputSha256": "a2ea91ad7705b267a47baba1807c2ff9fab321da23c02f7cc154f4685c2bd0e6",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        20164
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.953125,
+        "Male": 0.046875
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-03",
+      "inputSha256": "51251f12d4742391d9176d1007e1b7abd6df802d36b8f7fca9849d2c09d1ca84",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        21025
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.027344,
+        "Male": 0.972656
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-04",
+      "inputSha256": "6cd8d422703172119eef57f20fc57f6d9cb12bb0beacb909e6447918628d274e",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        103648,
+        26080
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.933594,
+        "Male": 0.066406
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-01",
+      "inputSha256": "14fd276bf61099901d632c68bd9082b5e63965a97578d089c98bcb243ded1744",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        43681
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.910156,
+        "Male": 0.089844
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-02",
+      "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        81225
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.84375,
+        "Male": 0.15625
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-03",
+      "inputSha256": "acbeaed98bce53163a2d7d9676302fe4f1de6811606af904466ea1d4f33a780f",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        42025
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.792969,
+        "Male": 0.207031
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-01",
+      "inputSha256": "37796778f85b3b3b45c7c1ad7dc3e2ab9aea4aa918e7b0d0910b81c38ea8770a",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18496
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.941406,
+        "Male": 0.058594
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-02",
+      "inputSha256": "eead9d78b38f60032d5cd770ad3cba02f81c3836f7c00fa6ca1d9e973640064a",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        19044
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.453125,
+        "Male": 0.546875
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-03",
+      "inputSha256": "709230e83b38212234c2094edbdf085b7484a1f1f2c6b479a0dfd4318fb61ee7",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        9604
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.929688,
+        "Male": 0.070313
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-01",
+      "inputSha256": "41aa69140fcec24f0324aab5ae6c72e90dd6d3b9cf96c62197ee498f991935c1",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        57600
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.058594,
+        "Male": 0.941406
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-02",
+      "inputSha256": "936fefd82f0185cc28f68be8bd98c49bcd638dc39ca449926e0049c2592894e3",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        56644
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.828125,
+        "Male": 0.171875
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-03",
+      "inputSha256": "090a0420ce0d248ed3dd521a7de1cd226d1163b5a87259e23d83c62b7d93eaa0",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        119358
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.914063,
+        "Male": 0.085938
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-01",
+      "inputSha256": "3a45909c6111741ecc23049e270ecd17c7fdb6ef5938001920894ebf1d66146f",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18088
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.957031,
+        "Male": 0.042969
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-02",
+      "inputSha256": "34a8d8eaef6959809e22c77b622ac9c324a62989174786cedf3457b1732471e2",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        24025
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.023438,
+        "Male": 0.976563
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-03",
+      "inputSha256": "ab2211c1738ae8052e035504d7a458abd0a7fa89aa2c85e449fd948dc29c9333",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        54289
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.933594,
+        "Male": 0.066406
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-01",
+      "inputSha256": "6b552371ce97dcac44e85993023bc9539e84c6bcac8fc7cff4b622759059cc27",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        23560
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.429688,
+        "Male": 0.570313
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-02",
+      "inputSha256": "e018bf3992ff67b87f2597ee4fda79f04f2dd4fb973c4be6636dcf387629b5f7",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        70756
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.96875,
+        "Male": 0.03125
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-03",
+      "inputSha256": "b16a51f5731ade9abe0206a5ee34218ec114817c808f33d5b9b7559b8af50c46",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6724
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.054688,
+        "Male": 0.945313
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-01",
+      "inputSha256": "c5b003a6467c57d9bcf9b52fa4a78ab3af01cb945c5fea6caf8b23c8ef50f14c",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        51984
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.839844,
+        "Male": 0.160156
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-02",
+      "inputSha256": "723c3903d077ff061b3383cd65e381ac4f5b000966fa4ea7d9a9162b3c83b352",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        20164
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.921875,
+        "Male": 0.078125
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-03",
+      "inputSha256": "a80242fcd9957ee8228ce11233f0d7148d8c4135fda120df94bf834eeb018142",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        16256
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.945313,
+        "Male": 0.054688
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-01",
+      "inputSha256": "2412fdd17b2d077d9fb8fd78e00ced52c5dc3cd60eac5a2fa1cd72fc02990e03",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        92416
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.132813,
+        "Male": 0.867188
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-02",
+      "inputSha256": "423044cb1c1ff10a2a1c0fdefd44e110b12dac8831e879bca30f0cd68a847172",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        96721
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.046875,
+        "Male": 0.953125
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-03",
+      "inputSha256": "a82f0a0ebce1f4040b3ea7ceb1eaecdae1d9e48c186cd070b7385c56c8885fc6",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        11449
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.914063,
+        "Male": 0.085938
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-01",
+      "inputSha256": "e88f55c2a828b637270c615bf1b8e21eee278f7e6c15e6ab709eafe599ef3862",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        59536
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.898438,
+        "Male": 0.101563
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-02",
+      "inputSha256": "73f06dbb33fbea4eaf0fc5c749bd7080d37403713aa9ba097f5495b54c666b51",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        28900
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.042969,
+        "Male": 0.957031
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-03",
+      "inputSha256": "9fc04967aebd24d18bcb9b94c12d8ea59b0e4400e397d132f8902a28f4d4d484",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        7920
+      ],
+      "topLabels": [
+        "Female"
+      ],
+      "scores": {
+        "Female": 0.980469,
+        "Male": 0.019531
+      }
+    }
+  ]
+}

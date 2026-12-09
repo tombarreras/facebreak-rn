@@ -3,15 +3,20 @@
   "model": "EmotionsModel1600",
   "level": "pipeline",
   "modelSha256": "5832e54c90af2d17ab962a877303264e3322df82930f76cc502abcb0408437ce",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "emotions/pipeline-01",
       "inputSha256": "89c113f0ee191279b1a76bf8b7c966fb2521b0b82f453abb47be1a0ecbe5a902",
       "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        80028,
+        45730
+      ],
       "topLabels": [
         "Angry"
       ],
@@ -32,6 +37,10 @@
       "fixtureId": "emotions/pipeline-02",
       "inputSha256": "f71ec29a410419e0c84c5fff8085c4d9a404830bddc509101fc1cced4df8c35b",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        26884
+      ],
       "topLabels": [
         "Angry"
       ],
@@ -52,6 +61,10 @@
       "fixtureId": "emotions/pipeline-03",
       "inputSha256": "4d0a914cf7e5743ce6a5e488eebdadf82ee02dd6c1dc97dcc1f22179e58b46f1",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        29400
+      ],
       "topLabels": [
         "Happy"
       ],

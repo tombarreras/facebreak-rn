@@ -3,7 +3,7 @@
   "model": "CharacterModel4",
   "level": "pipeline",
   "modelSha256": "1ae3f16fdb05b8ac38a00286dae1d997e9f2f4f8239519cc7fcc2bfdaf959ac1",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "character/pipeline-01",
       "inputSha256": "e29caa82844b3c990a5bcb4c4533937613b8d14c2c26046832fce5a96a5e22e6",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        4032
+      ],
       "topLabels": [
         "Compassionate"
       ],
@@ -38,6 +42,10 @@
       "fixtureId": "character/pipeline-02",
       "inputSha256": "69b57ac8d8db514b6a8c977a3c81ee016efd26ff67c6b1f690c0b68ae697c22b",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6642
+      ],
       "topLabels": [
         "Creative"
       ],

@@ -3,7 +3,7 @@
   "model": "HairColorModel8",
   "level": "pipeline",
   "modelSha256": "050a31e4f41f5df2e03afefef2a3087abfdd43e68c2d8fd61a6476a3010e8f2a",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "hair-color/pipeline-01",
       "inputSha256": "6b552371ce97dcac44e85993023bc9539e84c6bcac8fc7cff4b622759059cc27",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        23560
+      ],
       "topLabels": [
         "Bald"
       ],
@@ -36,6 +40,10 @@
       "fixtureId": "hair-color/pipeline-02",
       "inputSha256": "e018bf3992ff67b87f2597ee4fda79f04f2dd4fb973c4be6636dcf387629b5f7",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        70756
+      ],
       "topLabels": [
         "Black"
       ],
@@ -60,6 +68,10 @@
       "fixtureId": "hair-color/pipeline-03",
       "inputSha256": "b16a51f5731ade9abe0206a5ee34218ec114817c808f33d5b9b7559b8af50c46",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6724
+      ],
       "topLabels": [
         "Blond"
       ],

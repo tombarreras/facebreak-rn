@@ -3,7 +3,7 @@
   "model": "HeadwearModel3",
   "level": "pipeline",
   "modelSha256": "ff3a65a0ab751edc160013d18847ee2555f8b323ad39f8f16c218528b2611bc2",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "headwear/pipeline-01",
       "inputSha256": "2412fdd17b2d077d9fb8fd78e00ced52c5dc3cd60eac5a2fa1cd72fc02990e03",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        92416
+      ],
       "topLabels": [
         "Baseball Cap"
       ],
@@ -27,6 +31,10 @@
       "fixtureId": "headwear/pipeline-02",
       "inputSha256": "423044cb1c1ff10a2a1c0fdefd44e110b12dac8831e879bca30f0cd68a847172",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        96721
+      ],
       "topLabels": [
         "Clear"
       ],
@@ -42,6 +50,10 @@
       "fixtureId": "headwear/pipeline-03",
       "inputSha256": "a82f0a0ebce1f4040b3ea7ceb1eaecdae1d9e48c186cd070b7385c56c8885fc6",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        11449
+      ],
       "topLabels": [
         "Cowboy Hat"
       ],
