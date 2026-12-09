@@ -336,8 +336,9 @@ export async function selectFixtures(options: SelectOptions): Promise<SelectResu
     }
     log(`fixtures:select: ${model}: ${picked.length} model-level, ${pipelineCount} pipeline-level`);
   }
-  // 009 FR-024: the selected models of EVERY_PIPELINE_FIXTURE_MODELS run on every pipeline fixture.
-  const everywhere = EVERY_PIPELINE_FIXTURE_MODELS.filter((m) => selected.includes(m));
+  // 009 FR-024: the models of EVERY_PIPELINE_FIXTURE_MODELS run on every pipeline fixture, once they
+  // are selected in this run or the manifest already has pipeline fixtures for them.
+  const everywhere = EVERY_PIPELINE_FIXTURE_MODELS.filter((m) => selected.includes(m) || fixtures.some((f) => f.level === 'pipeline' && f.models.includes(m)));
   for (const [i, f] of fixtures.entries()) {
     const missing = everywhere.filter((m) => !f.models.includes(m));
     if (f.level !== 'pipeline' || missing.length === 0) continue;

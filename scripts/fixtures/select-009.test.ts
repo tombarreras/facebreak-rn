@@ -116,6 +116,15 @@ describe('fixtures:select (009)', () => {
     expect(readFileSync(join(root, 'golden', 'fixtures.manifest.json'), 'utf8')).toBe(text);
   }, 120_000);
 
+  it('keeps adding GenderModel2 to new pipeline fixtures of another model once it runs everywhere (009 FR-024)', async () => {
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
+    // A later run that re-selects only EyeColorModel3 must still give its new fixtures GenderModel2.
+    await selectFixtures({ dataset, repoRoot: root, models: ['EyeColorModel3'], searchHeldOut: true, log: () => undefined });
+    const eye = pipelineOf('EyeColorModel3');
+    expect(eye).toHaveLength(3);
+    for (const f of eye) expect(f.models).toEqual(['EyeColorModel3', 'GenderModel2']);
+  }, 120_000);
+
   it('never picks an original rejected in review and drops it when already selected (010 T012)', async () => {
     await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
     const first = read().fixtures.find((f) => f.id === 'gender/pipeline-01');
