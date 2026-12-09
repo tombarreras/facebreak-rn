@@ -1,0 +1,1226 @@
+{
+  "version": 1,
+  "model": "HairStyleModel4",
+  "level": "pipeline",
+  "modelSha256": "822f58f7e484c449ee0a3e9f721e6099f1ee7a9029661c7431a7ae3cb25537da",
+  "recordedAt": "2026-12-09T01:48:38Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "age/pipeline-01",
+      "inputSha256": "ef3bcc52d16ab3733c227514fdc83c53d9026501437a449155f1273a391b15ca",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        3136,
+        2714
+      ],
+      "topLabels": [
+        "Women's Short"
+      ],
+      "scores": {
+        "Afro": 0.011719,
+        "Bald": 0.058594,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.089844,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.011719,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.011719,
+        "Long": 0.007813,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.003906,
+        "Mullet": 0.015625,
+        "Pig Tails": 0.273438,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.464844
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-02",
+      "inputSha256": "de6afb1a331c737d4e0fe8a8fa3e7552bcdd3d4cf9c7286f51a76a0fe512c66d",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6279
+      ],
+      "topLabels": [
+        "Women's Medium"
+      ],
+      "scores": {
+        "Afro": 0.019531,
+        "Bald": 0.015625,
+        "Bob": 0.035156,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.066406,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.019531,
+        "Long": 0.214844,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.015625,
+        "Mullet": 0.019531,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.015625,
+        "Women's Medium": 0.464844,
+        "Women's Short": 0.027344
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-03",
+      "inputSha256": "4b895e10153b035a651befe4623621b033cb9e304299013eed37e3a2802bbed0",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        3185
+      ],
+      "topLabels": [
+        "Women's Short"
+      ],
+      "scores": {
+        "Afro": 0,
+        "Bald": 0.003906,
+        "Bob": 0,
+        "Braided Pig Tails": 0,
+        "Braids": 0,
+        "Buzz Cut": 0,
+        "Curly": 0.003906,
+        "Hair Bun": 0,
+        "Head Covered": 0.003906,
+        "Long": 0,
+        "Men's Medium": 0,
+        "Mohawk": 0.003906,
+        "Mullet": 0.003906,
+        "Pig Tails": 0,
+        "Pixie": 0,
+        "Women's Medium": 0,
+        "Women's Short": 0.976563
+      }
+    },
+    {
+      "fixtureId": "ancestry/pipeline-01",
+      "inputSha256": "91dd2f51941b883c7cb64a4d49c1750b9712bed354484f775c86f07c162bf047",
+      "faceFound": true,
+      "faceCount": 3,
+      "faceAreas": [
+        1728,
+        1376
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.003906,
+        "Buzz Cut": 0,
+        "Curly": 0,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.953125,
+        "Mohawk": 0.003906,
+        "Mullet": 0.003906,
+        "Pig Tails": 0,
+        "Pixie": 0,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.003906
+      }
+    },
+    {
+      "fixtureId": "ancestry/pipeline-02",
+      "inputSha256": "7676f4e5a2307374dd70813746d36eb8b9c939abe2b7e2482d7ddfa228db5e02",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        103944
+      ],
+      "topLabels": [
+        "Women's Short"
+      ],
+      "scores": {
+        "Afro": 0,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.003906,
+        "Hair Bun": 0,
+        "Head Covered": 0.007813,
+        "Long": 0,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.003906,
+        "Mullet": 0,
+        "Pig Tails": 0,
+        "Pixie": 0,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.953125
+      }
+    },
+    {
+      "fixtureId": "character-flaws/pipeline-01",
+      "inputSha256": "f720e36e0e1d57b17cea17e47991561aba333f123cd921c4fe9222b7f9a424ce",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        9350
+      ],
+      "topLabels": [
+        "Long"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.007813,
+        "Bob": 0.085938,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.015625,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.019531,
+        "Long": 0.742188,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.027344,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.019531,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "character/pipeline-01",
+      "inputSha256": "3be58f5a33553dc891a58be07ccba3999bb6b8eee8dd2f7ee2b5b6a7759fda0e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        3588
+      ],
+      "topLabels": [
+        "Long"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.019531,
+        "Bob": 0.019531,
+        "Braided Pig Tails": 0.023438,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.015625,
+        "Hair Bun": 0.109375,
+        "Head Covered": 0.074219,
+        "Long": 0.464844,
+        "Men's Medium": 0.058594,
+        "Mohawk": 0.085938,
+        "Mullet": 0.046875,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "character/pipeline-02",
+      "inputSha256": "b0ac8e3b0385134a52dada2ab99a12a8a3b0ff88d319d8d03c2c459ba8ff70fd",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        5808
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.023438,
+        "Bald": 0.015625,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.011719,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.007813,
+        "Hair Bun": 0.011719,
+        "Head Covered": 0.097656,
+        "Long": 0.0625,
+        "Men's Medium": 0.578125,
+        "Mohawk": 0.023438,
+        "Mullet": 0.070313,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-01",
+      "inputSha256": "5cdd54a310b22863de855d20fc91773fc3a5ca30a77e0518bd75f0d2180f3464",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        80028,
+        45730
+      ],
+      "topLabels": [
+        "Curly"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.007813,
+        "Bob": 0.019531,
+        "Braided Pig Tails": 0.0625,
+        "Braids": 0.066406,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.574219,
+        "Hair Bun": 0.070313,
+        "Head Covered": 0.007813,
+        "Long": 0.027344,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.007813,
+        "Mullet": 0.019531,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.070313,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-02",
+      "inputSha256": "ffbb57d5fcf714a2adb30883f04b9802b9690d945650771b175cfe8f212c8efa",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        26884
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0,
+        "Bald": 0.003906,
+        "Bob": 0,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.003906,
+        "Buzz Cut": 0,
+        "Curly": 0.003906,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.953125,
+        "Mohawk": 0.003906,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.003906,
+        "Pixie": 0,
+        "Women's Medium": 0,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "emotions/pipeline-03",
+      "inputSha256": "37ee360f88aeda5fc585eea58b908ec9864bcb6c5441844576ae87f67a3d3e5e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        29400
+      ],
+      "topLabels": [
+        "Mullet"
+      ],
+      "scores": {
+        "Afro": 0.023438,
+        "Bald": 0.011719,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.117188,
+        "Braids": 0.046875,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.015625,
+        "Hair Bun": 0.015625,
+        "Head Covered": 0.011719,
+        "Long": 0.039063,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.03125,
+        "Mullet": 0.519531,
+        "Pig Tails": 0.03125,
+        "Pixie": 0.015625,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.074219
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-01",
+      "inputSha256": "40630c632f1cef4cd081cd7debd9cb6b48e4a9ad776a3c0e0200dd54b7517246",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        61258
+      ],
+      "topLabels": [
+        "Bob"
+      ],
+      "scores": {
+        "Afro": 0.027344,
+        "Bald": 0.007813,
+        "Bob": 0.480469,
+        "Braided Pig Tails": 0.128906,
+        "Braids": 0.023438,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.015625,
+        "Hair Bun": 0.015625,
+        "Head Covered": 0.023438,
+        "Long": 0.019531,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.019531,
+        "Mullet": 0.011719,
+        "Pig Tails": 0.039063,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.074219,
+        "Women's Short": 0.070313
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-02",
+      "inputSha256": "f487f810ce4e23871f673d86d1abcafad18adc6dc2c21478a7a36d8c9cc58552",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18960
+      ],
+      "topLabels": [
+        "Braided Pig Tails"
+      ],
+      "scores": {
+        "Afro": 0.019531,
+        "Bald": 0.039063,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.441406,
+        "Braids": 0.058594,
+        "Buzz Cut": 0.019531,
+        "Curly": 0.03125,
+        "Hair Bun": 0.015625,
+        "Head Covered": 0.015625,
+        "Long": 0.015625,
+        "Men's Medium": 0.019531,
+        "Mohawk": 0.007813,
+        "Mullet": 0.03125,
+        "Pig Tails": 0.175781,
+        "Pixie": 0.023438,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.0625
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-03",
+      "inputSha256": "bcfef07e533edeb608309b0db59069f3c5fd708ab486e51d4e944b91940689b0",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        19520
+      ],
+      "topLabels": [
+        "Curly"
+      ],
+      "scores": {
+        "Afro": 0.03125,
+        "Bald": 0.011719,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.023438,
+        "Curly": 0.34375,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.019531,
+        "Long": 0.015625,
+        "Men's Medium": 0.257813,
+        "Mohawk": 0.007813,
+        "Mullet": 0.136719,
+        "Pig Tails": 0.03125,
+        "Pixie": 0.039063,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-04",
+      "inputSha256": "e575b95f7f40950b7ca9ea59ba467784a3dd6e59db4bacd4ac7bc79d522246eb",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        67048,
+        20898
+      ],
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Afro": 0.066406,
+        "Bald": 0.40625,
+        "Bob": 0.019531,
+        "Braided Pig Tails": 0.019531,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.085938,
+        "Curly": 0.058594,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.105469,
+        "Long": 0.039063,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.011719,
+        "Mullet": 0.023438,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.035156,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.042969
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-01",
+      "inputSha256": "ed86be273d60af215ddf5628efaf7a1a704c585b0225db69a7b893778faf0e3b",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        38080
+      ],
+      "topLabels": [
+        "Mullet"
+      ],
+      "scores": {
+        "Afro": 0.015625,
+        "Bald": 0.011719,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.039063,
+        "Hair Bun": 0.015625,
+        "Head Covered": 0.011719,
+        "Long": 0.242188,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.023438,
+        "Mullet": 0.539063,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.027344
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-02",
+      "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        70599
+      ],
+      "topLabels": [
+        "Head Covered"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.011719,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.003906,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.917969,
+        "Long": 0.003906,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.007813,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "eyebrows/pipeline-03",
+      "inputSha256": "e35e35b880144aa5b8cb16c11539c7406ca07742c1cebccd4d41bfff79c65b9c",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        36686
+      ],
+      "topLabels": [
+        "Afro"
+      ],
+      "scores": {
+        "Afro": 0.671875,
+        "Bald": 0.011719,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.011719,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.042969,
+        "Hair Bun": 0.023438,
+        "Head Covered": 0.007813,
+        "Long": 0.011719,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.007813,
+        "Mullet": 0.011719,
+        "Pig Tails": 0.019531,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.113281
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-01",
+      "inputSha256": "b188a83a66ac60ae1b5009694d4032822f3de20ac58864891065de4a543a2a1e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        14008
+      ],
+      "topLabels": [
+        "Curly"
+      ],
+      "scores": {
+        "Afro": 0.027344,
+        "Bald": 0.011719,
+        "Bob": 0.015625,
+        "Braided Pig Tails": 0.042969,
+        "Braids": 0.023438,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.398438,
+        "Hair Bun": 0.03125,
+        "Head Covered": 0.003906,
+        "Long": 0.015625,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.019531,
+        "Mullet": 0.0625,
+        "Pig Tails": 0.277344,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.03125
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-02",
+      "inputSha256": "4f823935bbe3db2c9b0dde6c5753e138abf4e6a23818205f76f353a101cecfa0",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        17442,
+        192
+      ],
+      "topLabels": [
+        "Pixie"
+      ],
+      "scores": {
+        "Afro": 0.027344,
+        "Bald": 0.027344,
+        "Bob": 0.121094,
+        "Braided Pig Tails": 0.144531,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.015625,
+        "Curly": 0.015625,
+        "Hair Bun": 0.121094,
+        "Head Covered": 0.035156,
+        "Long": 0.046875,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.078125,
+        "Mullet": 0.113281,
+        "Pig Tails": 0.027344,
+        "Pixie": 0.152344,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.035156
+      }
+    },
+    {
+      "fixtureId": "face-shape/pipeline-03",
+      "inputSha256": "5b07d6ec7ad8490a447b7d930f0e415a97bf31cc4eb43fc53b5143bf46cbe875",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        8112
+      ],
+      "topLabels": [
+        "Long"
+      ],
+      "scores": {
+        "Afro": 0.007813,
+        "Bald": 0.007813,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.011719,
+        "Braids": 0.011719,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.15625,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.007813,
+        "Long": 0.722656,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.007813,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-01",
+      "inputSha256": "c4bda9fa6eb69690265cb85a80c782e0b7bb2505cfe9be7cc04dd32c97411398",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        51939
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.042969,
+        "Bald": 0.007813,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.007813,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.011719,
+        "Long": 0.007813,
+        "Men's Medium": 0.808594,
+        "Mohawk": 0.007813,
+        "Mullet": 0.015625,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.015625
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-02",
+      "inputSha256": "936fefd82f0185cc28f68be8bd98c49bcd638dc39ca449926e0049c2592894e3",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        49022
+      ],
+      "topLabels": [
+        "Curly"
+      ],
+      "scores": {
+        "Afro": 0.160156,
+        "Bald": 0.128906,
+        "Bob": 0.03125,
+        "Braided Pig Tails": 0.03125,
+        "Braids": 0.023438,
+        "Buzz Cut": 0.027344,
+        "Curly": 0.179688,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.066406,
+        "Long": 0.042969,
+        "Men's Medium": 0.027344,
+        "Mohawk": 0.152344,
+        "Mullet": 0.023438,
+        "Pig Tails": 0.027344,
+        "Pixie": 0.027344,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "features-face/pipeline-03",
+      "inputSha256": "090a0420ce0d248ed3dd521a7de1cd226d1163b5a87259e23d83c62b7d93eaa0",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        117315
+      ],
+      "topLabels": [
+        "Mohawk"
+      ],
+      "scores": {
+        "Afro": 0.121094,
+        "Bald": 0.019531,
+        "Bob": 0.015625,
+        "Braided Pig Tails": 0.023438,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.136719,
+        "Hair Bun": 0.011719,
+        "Head Covered": 0.011719,
+        "Long": 0.019531,
+        "Men's Medium": 0.023438,
+        "Mohawk": 0.5,
+        "Mullet": 0.039063,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.019531,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.027344
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-01",
+      "inputSha256": "45ecdfdb6d3541dda948787e1ca90d42954857364cf946677e8d8b1a30954cf7",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        16240
+      ],
+      "topLabels": [
+        "Afro"
+      ],
+      "scores": {
+        "Afro": 0.726563,
+        "Bald": 0.015625,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.019531,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.019531,
+        "Long": 0.035156,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.015625,
+        "Mullet": 0.019531,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.058594
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-02",
+      "inputSha256": "5080b14a4510ba6d6f7db93807d23a4c7e0f1718f285eba234232dce59afac4e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        21463
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.015625,
+        "Bald": 0.015625,
+        "Bob": 0.015625,
+        "Braided Pig Tails": 0.179688,
+        "Braids": 0.03125,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.011719,
+        "Hair Bun": 0.035156,
+        "Head Covered": 0.019531,
+        "Long": 0.046875,
+        "Men's Medium": 0.34375,
+        "Mohawk": 0.019531,
+        "Mullet": 0.195313,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.03125
+      }
+    },
+    {
+      "fixtureId": "gender/pipeline-03",
+      "inputSha256": "cd9ae49571a365f5d1e18d1464587153018d9d233dfb4b1e0aef398847b1ebff",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        48260
+      ],
+      "topLabels": [
+        "Pixie"
+      ],
+      "scores": {
+        "Afro": 0.03125,
+        "Bald": 0.019531,
+        "Bob": 0.015625,
+        "Braided Pig Tails": 0.019531,
+        "Braids": 0.019531,
+        "Buzz Cut": 0.023438,
+        "Curly": 0.042969,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.019531,
+        "Long": 0.003906,
+        "Men's Medium": 0.230469,
+        "Mohawk": 0.015625,
+        "Mullet": 0.203125,
+        "Pig Tails": 0.019531,
+        "Pixie": 0.242188,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.054688
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-01",
+      "inputSha256": "69c529f48a174e6be5345255a9b31ee2e031e65dbd54e8ee480046c8b1b86789",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18486
+      ],
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.941406,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.003906,
+        "Buzz Cut": 0,
+        "Curly": 0.003906,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.003906,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-02",
+      "inputSha256": "2d1970146de569ea7a9648abf26d461e056a5f44f739b890c4ee1c142a614f91",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        63580
+      ],
+      "topLabels": [
+        "Bob"
+      ],
+      "scores": {
+        "Afro": 0.015625,
+        "Bald": 0.015625,
+        "Bob": 0.195313,
+        "Braided Pig Tails": 0.042969,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.011719,
+        "Curly": 0.039063,
+        "Hair Bun": 0.039063,
+        "Head Covered": 0.007813,
+        "Long": 0.148438,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.050781,
+        "Mullet": 0.1875,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.167969,
+        "Women's Short": 0.03125
+      }
+    },
+    {
+      "fixtureId": "hair-color/pipeline-03",
+      "inputSha256": "0ad2e1fe4976411230d00858f0a22d3993e1cbc4bcfc77d7d89be1589dcd8de8",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        5655
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.011719,
+        "Bald": 0.023438,
+        "Bob": 0.015625,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.019531,
+        "Hair Bun": 0.019531,
+        "Head Covered": 0.011719,
+        "Long": 0.011719,
+        "Men's Medium": 0.65625,
+        "Mohawk": 0.074219,
+        "Mullet": 0.066406,
+        "Pig Tails": 0.019531,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.015625
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-01",
+      "inputSha256": "c5b003a6467c57d9bcf9b52fa4a78ab3af01cb945c5fea6caf8b23c8ef50f14c",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        46436
+      ],
+      "topLabels": [
+        "Bald"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.910156,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.003906,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.003906,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.003906
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-02",
+      "inputSha256": "675dbfcf65ffba4f8b984e72f29c81fed8a69a250a15cb99542c21a61d53a080",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        17442
+      ],
+      "topLabels": [
+        "Afro"
+      ],
+      "scores": {
+        "Afro": 0.785156,
+        "Bald": 0.007813,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.070313,
+        "Hair Bun": 0.011719,
+        "Head Covered": 0.011719,
+        "Long": 0.015625,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.003906,
+        "Mullet": 0.011719,
+        "Pig Tails": 0.011719,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.007813
+      }
+    },
+    {
+      "fixtureId": "hair-style/pipeline-03",
+      "inputSha256": "e2436f3e5a610d12ade9d499af3228a564b9784a14d80689a2ebe95a09c5308e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        14248
+      ],
+      "topLabels": [
+        "Women's Short"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.007813,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.007813,
+        "Mullet": 0.011719,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.015625,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.898438
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-01",
+      "inputSha256": "2412fdd17b2d077d9fb8fd78e00ced52c5dc3cd60eac5a2fa1cd72fc02990e03",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        82250
+      ],
+      "topLabels": [
+        "Head Covered"
+      ],
+      "scores": {
+        "Afro": 0.011719,
+        "Bald": 0.054688,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.027344,
+        "Braids": 0.007813,
+        "Buzz Cut": 0.027344,
+        "Curly": 0.007813,
+        "Hair Bun": 0.011719,
+        "Head Covered": 0.734375,
+        "Long": 0.011719,
+        "Men's Medium": 0.011719,
+        "Mohawk": 0.023438,
+        "Mullet": 0.011719,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.011719,
+        "Women's Medium": 0.015625,
+        "Women's Short": 0.011719
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-02",
+      "inputSha256": "7b97def1452857b1579a87773ddb86dea1441cdf52bc42a3f5dc02dee9edf545",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        81000
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.007813,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.007813,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.007813,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.007813,
+        "Long": 0.003906,
+        "Men's Medium": 0.859375,
+        "Mohawk": 0.003906,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0.058594
+      }
+    },
+    {
+      "fixtureId": "headwear/pipeline-03",
+      "inputSha256": "a82f0a0ebce1f4040b3ea7ceb1eaecdae1d9e48c186cd070b7385c56c8885fc6",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        9296
+      ],
+      "topLabels": [
+        "Braided Pig Tails"
+      ],
+      "scores": {
+        "Afro": 0.007813,
+        "Bald": 0.015625,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.289063,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.226563,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.210938,
+        "Long": 0.027344,
+        "Men's Medium": 0.003906,
+        "Mohawk": 0.011719,
+        "Mullet": 0.027344,
+        "Pig Tails": 0.078125,
+        "Pixie": 0.007813,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.046875
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-01",
+      "inputSha256": "8feda1ab44537e00a3092441716c6057b9ff137000f0c66d2b8e8148583c7a87",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        53530
+      ],
+      "topLabels": [
+        "Women's Short"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.003906,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0.003906,
+        "Long": 0.003906,
+        "Men's Medium": 0.039063,
+        "Mohawk": 0.003906,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.003906,
+        "Pixie": 0,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.886719
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-02",
+      "inputSha256": "f61b7b4580ff72fa644ed2fa26e370e8615e7d41a2f055e749ab5586cac52516",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        28518
+      ],
+      "topLabels": [
+        "Head Covered"
+      ],
+      "scores": {
+        "Afro": 0.007813,
+        "Bald": 0.011719,
+        "Bob": 0.007813,
+        "Braided Pig Tails": 0.011719,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.027344,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.628906,
+        "Long": 0.011719,
+        "Men's Medium": 0.015625,
+        "Mohawk": 0.007813,
+        "Mullet": 0.015625,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.007813,
+        "Women's Short": 0.21875
+      }
+    },
+    {
+      "fixtureId": "jaw/pipeline-03",
+      "inputSha256": "a891c58e0508e5a7c1cd7d2277a771465c2378c77e3cb23d2a267821caed2d4e",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6912
+      ],
+      "topLabels": [
+        "Mohawk"
+      ],
+      "scores": {
+        "Afro": 0.15625,
+        "Bald": 0.007813,
+        "Bob": 0.011719,
+        "Braided Pig Tails": 0.015625,
+        "Braids": 0.015625,
+        "Buzz Cut": 0.007813,
+        "Curly": 0.007813,
+        "Hair Bun": 0.007813,
+        "Head Covered": 0.148438,
+        "Long": 0.011719,
+        "Men's Medium": 0.007813,
+        "Mohawk": 0.546875,
+        "Mullet": 0.007813,
+        "Pig Tails": 0.007813,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.011719,
+        "Women's Short": 0.011719
+      }
+    }
+  ]
+}

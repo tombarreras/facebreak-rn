@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "model": "EyeColorModel3",
+  "level": "pipeline",
+  "modelSha256": "5ba452eaeb7b3b91282724ea80372b3e55d6d3c818195cb60024c3f29763ffdf",
+  "recordedAt": "2026-12-09T01:48:38Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.23.0",
+  "device": "SM-A546U1 (API 36)",
+  "outputs": [
+    {
+      "fixtureId": "eye-color/pipeline-01",
+      "inputSha256": "79f1bdc08ccb493f57cac4d68a62c34c581b4e9c23a583e207deab57810d4ef2",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        61258
+      ],
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.828125,
+        "Brown Eyes": 0.039063,
+        "Closed Eyes": 0.046875,
+        "Green Eyes": 0.058594,
+        "Grey Eyes": 0.027344
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-02",
+      "inputSha256": "bc73626fde0754d039d43f3c63cba2aee823decedcdba9a4276a6cc07c499ff2",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18960
+      ],
+      "topLabels": [
+        "Green Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.183594,
+        "Brown Eyes": 0.054688,
+        "Closed Eyes": 0.042969,
+        "Green Eyes": 0.445313,
+        "Grey Eyes": 0.273438
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-03",
+      "inputSha256": "e747f16a767275d24b082ced3e5f6375a7ca38c106149b0767abf63ec4fb2d14",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        19520
+      ],
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.800781,
+        "Brown Eyes": 0.03125,
+        "Closed Eyes": 0.03125,
+        "Green Eyes": 0.074219,
+        "Grey Eyes": 0.058594
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-04",
+      "inputSha256": "24a6c586f4ce88011f6e3255d19ea732065abd1a47f6432f2beed6a2429c357c",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        67048,
+        20898
+      ],
+      "topLabels": [
+        "Closed Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.035156,
+        "Brown Eyes": 0.023438,
+        "Closed Eyes": 0.894531,
+        "Green Eyes": 0.019531,
+        "Grey Eyes": 0.027344
+      }
+    }
+  ]
+}

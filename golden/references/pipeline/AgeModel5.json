@@ -3,15 +3,20 @@
   "model": "AgeModel5",
   "level": "pipeline",
   "modelSha256": "b18ab23e97db4220fe31e2d41cc6cd6c6127cb533d44a9059b779fe634ee7302",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "age/pipeline-01",
       "inputSha256": "ef3bcc52d16ab3733c227514fdc83c53d9026501437a449155f1273a391b15ca",
       "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        3136,
+        2714
+      ],
       "topLabels": [
         "1"
       ],
@@ -123,6 +128,10 @@
       "fixtureId": "age/pipeline-02",
       "inputSha256": "de6afb1a331c737d4e0fe8a8fa3e7552bcdd3d4cf9c7286f51a76a0fe512c66d",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6279
+      ],
       "topLabels": [
         "8"
       ],
@@ -234,6 +243,10 @@
       "fixtureId": "age/pipeline-03",
       "inputSha256": "4b895e10153b035a651befe4623621b033cb9e304299013eed37e3a2802bbed0",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        3185
+      ],
       "topLabels": [
         "100"
       ],
