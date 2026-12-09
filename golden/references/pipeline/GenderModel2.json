@@ -3,28 +3,11 @@
   "model": "GenderModel2",
   "level": "pipeline",
   "modelSha256": "405ec14c61aa70c55fcac5787fe59092f49e7e7af162e0afbfd6baac7c5889ed",
-  "recordedAt": "2026-12-09T01:48:38Z",
+  "recordedAt": "2026-12-09T11:40:19Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
-    {
-      "fixtureId": "age/pipeline-01",
-      "inputSha256": "ef3bcc52d16ab3733c227514fdc83c53d9026501437a449155f1273a391b15ca",
-      "faceFound": true,
-      "faceCount": 2,
-      "faceAreas": [
-        3136,
-        2714
-      ],
-      "topLabels": [
-        "Female"
-      ],
-      "scores": {
-        "Female": 0.953125,
-        "Male": 0.046875
-      }
-    },
     {
       "fixtureId": "age/pipeline-02",
       "inputSha256": "de6afb1a331c737d4e0fe8a8fa3e7552bcdd3d4cf9c7286f51a76a0fe512c66d",
@@ -55,6 +38,22 @@
       "scores": {
         "Female": 0.070313,
         "Male": 0.929688
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-04",
+      "inputSha256": "acf4f67e5cbddf0eec7515429644e3cc87f639e2aedfc857e122bca2844fa2cc",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        41241
+      ],
+      "topLabels": [
+        "Male"
+      ],
+      "scores": {
+        "Female": 0.023438,
+        "Male": 0.976563
       }
     },
     {

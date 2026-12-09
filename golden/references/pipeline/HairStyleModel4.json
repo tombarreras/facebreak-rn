@@ -3,43 +3,11 @@
   "model": "HairStyleModel4",
   "level": "pipeline",
   "modelSha256": "822f58f7e484c449ee0a3e9f721e6099f1ee7a9029661c7431a7ae3cb25537da",
-  "recordedAt": "2026-12-09T01:48:38Z",
+  "recordedAt": "2026-12-09T11:40:19Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
-    {
-      "fixtureId": "age/pipeline-01",
-      "inputSha256": "ef3bcc52d16ab3733c227514fdc83c53d9026501437a449155f1273a391b15ca",
-      "faceFound": true,
-      "faceCount": 2,
-      "faceAreas": [
-        3136,
-        2714
-      ],
-      "topLabels": [
-        "Women's Short"
-      ],
-      "scores": {
-        "Afro": 0.011719,
-        "Bald": 0.058594,
-        "Bob": 0.007813,
-        "Braided Pig Tails": 0.089844,
-        "Braids": 0.011719,
-        "Buzz Cut": 0.003906,
-        "Curly": 0.011719,
-        "Hair Bun": 0.007813,
-        "Head Covered": 0.011719,
-        "Long": 0.007813,
-        "Men's Medium": 0.011719,
-        "Mohawk": 0.003906,
-        "Mullet": 0.015625,
-        "Pig Tails": 0.273438,
-        "Pixie": 0.007813,
-        "Women's Medium": 0.003906,
-        "Women's Short": 0.464844
-      }
-    },
     {
       "fixtureId": "age/pipeline-02",
       "inputSha256": "de6afb1a331c737d4e0fe8a8fa3e7552bcdd3d4cf9c7286f51a76a0fe512c66d",
@@ -100,6 +68,37 @@
         "Pixie": 0,
         "Women's Medium": 0,
         "Women's Short": 0.976563
+      }
+    },
+    {
+      "fixtureId": "age/pipeline-04",
+      "inputSha256": "acf4f67e5cbddf0eec7515429644e3cc87f639e2aedfc857e122bca2844fa2cc",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        41241
+      ],
+      "topLabels": [
+        "Men's Medium"
+      ],
+      "scores": {
+        "Afro": 0.003906,
+        "Bald": 0.003906,
+        "Bob": 0.003906,
+        "Braided Pig Tails": 0.003906,
+        "Braids": 0.003906,
+        "Buzz Cut": 0.003906,
+        "Curly": 0.019531,
+        "Hair Bun": 0.003906,
+        "Head Covered": 0,
+        "Long": 0.003906,
+        "Men's Medium": 0.9375,
+        "Mohawk": 0,
+        "Mullet": 0.003906,
+        "Pig Tails": 0.003906,
+        "Pixie": 0.003906,
+        "Women's Medium": 0.003906,
+        "Women's Short": 0
       }
     },
     {

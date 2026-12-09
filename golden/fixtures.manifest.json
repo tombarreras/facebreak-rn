@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dataset": "E:\\mldata",
-  "selectedAt": "2026-12-01T15:54:54Z",
+  "selectedAt": "2026-12-09T03:28:11Z",
   "approvedBy": "tombarreras",
   "privateSource": {
     "repo": "tombarreras/faces-ml-models",
@@ -89,24 +89,6 @@
       "height": 160
     },
     {
-      "id": "age/pipeline-01",
-      "level": "pipeline",
-      "models": [
-        "AgeModel5",
-        "GenderModel2",
-        "HairStyleModel4"
-      ],
-      "origin": {
-        "folder": "ages-fresh",
-        "fileName": "1/13dbccae-180a-4ec8-98ff-d10e84b29f03.jpg",
-        "license": "bing-license-filter-unverified"
-      },
-      "file": "age/pipeline-01.png",
-      "sha256": "20a24c8beb451cd6eacf8a3a914911e28cd6cb870bef21a2c9f18dcd971ec28b",
-      "width": 512,
-      "height": 379
-    },
-    {
       "id": "age/pipeline-02",
       "level": "pipeline",
       "models": [
@@ -141,6 +123,25 @@
       "sha256": "4be6138b0c23616a20aa82cafb71229937bc5c60664ef39078aa3cde49b84406",
       "width": 512,
       "height": 288
+    },
+    {
+      "id": "age/pipeline-04",
+      "level": "pipeline",
+      "models": [
+        "AgeModel5",
+        "GenderModel2",
+        "HairStyleModel4"
+      ],
+      "origin": {
+        "folder": "ages-fresh",
+        "fileName": "35/44facbbe-c109-4541-bc20-1bdf993151b2.jpg",
+        "license": "bing-license-filter-unverified"
+      },
+      "file": "age/pipeline-04.png",
+      "sha256": "2a7dce7b1b4fe31e2ee4ecfbdb277350531d8b8c63e603e060d18012c3cb3ce4",
+      "width": 381,
+      "height": 512,
+      "approvedBy": "claude (delegated by tombarreras)"
     },
     {
       "id": "ancestry/model-01",
