@@ -3,15 +3,19 @@
   "model": "CharacterModel4",
   "level": "pipeline",
   "modelSha256": "1ae3f16fdb05b8ac38a00286dae1d997e9f2f4f8239519cc7fcc2bfdaf959ac1",
-  "recordedAt": "2026-11-26T16:47:23Z",
+  "recordedAt": "2026-12-09T11:48:45Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
-  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "device": "sdk_gphone64_x86_64 (API 35)",
   "outputs": [
     {
       "fixtureId": "character/pipeline-01",
       "inputSha256": "28c57140545ea455c1264f1981ceff723a99e04a5d84d4655d305c32da9f5356",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        3536
+      ],
       "topLabels": [
         "Compassionate"
       ],
@@ -38,6 +42,10 @@
       "fixtureId": "character/pipeline-02",
       "inputSha256": "b0ac8e3b0385134a52dada2ab99a12a8a3b0ff88d319d8d03c2c459ba8ff70fd",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        5808
+      ],
       "topLabels": [
         "Creative"
       ],

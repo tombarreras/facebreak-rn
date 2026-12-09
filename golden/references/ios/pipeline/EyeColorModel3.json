@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "model": "EyeColorModel3",
+  "level": "pipeline",
+  "modelSha256": "5ba452eaeb7b3b91282724ea80372b3e55d6d3c818195cb60024c3f29763ffdf",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
+  "recorder": "scripts/golden/record-from-results.ts",
+  "runtimeVersion": "react-native-fast-tflite 3.0.1",
+  "device": "iPhone 17 Pro (iOS 26.5)",
+  "outputs": [
+    {
+      "fixtureId": "eye-color/pipeline-01",
+      "inputSha256": "ca78904eba886f51ad8d6593ae29779df0054b69c68e56f753119ea5694ded24",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        89670
+      ],
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.914063,
+        "Brown Eyes": 0.019531,
+        "Closed Eyes": 0.019531,
+        "Green Eyes": 0.035156,
+        "Grey Eyes": 0.007813
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-02",
+      "inputSha256": "4cd19f52f8628fbd623b8df76ba0644815147dbad0f991167ee17d94f6a6ff48",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        20164
+      ],
+      "topLabels": [
+        "Green Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.199219,
+        "Brown Eyes": 0.042969,
+        "Closed Eyes": 0.03125,
+        "Green Eyes": 0.492188,
+        "Grey Eyes": 0.234375
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-03",
+      "inputSha256": "2a1c5e0e624a6598a1a144092514da48936a5bd6d693546fdc4eb5c52c00dd92",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        21025
+      ],
+      "topLabels": [
+        "Blue Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.914063,
+        "Brown Eyes": 0.015625,
+        "Closed Eyes": 0.015625,
+        "Green Eyes": 0.039063,
+        "Grey Eyes": 0.015625
+      }
+    },
+    {
+      "fixtureId": "eye-color/pipeline-04",
+      "inputSha256": "14160b64f6f85ed7b394b6534527f3910368903aaa0795324ba19bd5f08b9d02",
+      "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        103648,
+        26080
+      ],
+      "topLabels": [
+        "Closed Eyes"
+      ],
+      "scores": {
+        "Blue Eyes": 0.03125,
+        "Brown Eyes": 0.015625,
+        "Closed Eyes": 0.917969,
+        "Green Eyes": 0.015625,
+        "Grey Eyes": 0.015625
+      }
+    }
+  ]
+}
