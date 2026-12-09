@@ -429,3 +429,25 @@ added here when it happens.
   now run `chmod +x native/gradlew` (only the runner's copy changes; the native repository is untouched).
   The PR gate was already green at aef68a3 (run 46716208584); the x86_64 and iOS census re-recordings of
   T031 are left for the next stage that can dispatch and commit them.
+- **A-34 Full path with the maintainer's phone; census commit a7d072a** (2026-12-08 to 2026-12-09): the
+  maintainer attached SM-A546U1, so A-33's partial path was undone (0af875e) and the default set was recorded
+  locally (009 A-10 option 1, native 1.55 at 21efe0f, runtime 2.23.0). Findings on the way:
+  1. record-references.yml also needed a placeholder `google-services.json` (the native repository does not
+     track it; 0b32454, with a repo test); the next x86_64 attempt failed once on a Maven Central 429 and
+     passed on the retry.
+  2. A-9 did not hold as written: golden-ios checks reference coverage for every set before it runs, so a
+     recording run fails in seconds while the default set lacks a manifest fixture. The default pipeline
+     set therefore went in ahead of the census commit (38c654e, 7f12654) with the flag still false, and the
+     stale x86_64 and iOS AgeModel5 overrides were removed (ed4e854) before the final recording runs.
+  3. With the rules on, the only finding was age/pipeline-01, a near-tie on iOS only (3364/3249 px²;
+     arm64 3136/2714, x86_64 3072/2714). AgeModel5 is at its minimum of 3, so the fixture was replaced
+     (T029): the selector's automatic picks walk the ages-fresh folders in name order (1, 10, 100, 11, 12,
+     ...) and offered minors, which the delegated review rejected; age/pipeline-04 is the adult photo
+     ages-fresh/35/44facbbe-c109-4541-bc20-1bdf993151b2.jpg (faces-ml-models PR #3, f6756c5). The
+     selector also left GenderModel2 and HairStyleModel4 off a fixture chosen by a --models AgeModel5 run
+     (009 FR-024); fixed with a test in d628a6b.
+  4. Drift (origin/main to a7d072a): no existing value moved by more than 0.02 on any set, including the
+     arm64 runtime change 2.7.0 to 2.23.0; the only entries are the three new model files and the
+     age/pipeline-01 to age/pipeline-04 swap.
+  5. Both dispatched iOS recording runs (48213705031, 48293888482) hit the 45-minute job limit in e2e-ios
+     after golden-ios had written complete results; this bears on SC-007 and US4.
