@@ -466,3 +466,10 @@ added here when it happens.
   that run's results through the new comparator: 181 pass, 0 fail, one close call (this one). The same
   run's dispatched iOS job (48303090244) failed on simulator `launch` and `install` timeouts before any
   comparison, which is runner flakiness (US4), not a golden finding.
+  Follow-up the same day: run 49567649941 (437927a) passed every PR job, golden-android included. The
+  dispatched run 49567696698 needed reruns: android-16kb hit the known "device offline" Maestro flake (passed
+  on rerun); iOS twice got no macOS runner (cancelled after 15 minutes in the queue, zero steps); the third
+  attempt built in 21 minutes, then golden-ios crashed when `simctl get_app_container` hung for a minute on
+  the 56th results poll, and e2e-ios ran into the 45-minute limit. The harness now looks the data container
+  up once per install instead of on every poll (scripts/verify/device/ios.ts), so the poll only reads a local
+  file while the simulator runs the models.

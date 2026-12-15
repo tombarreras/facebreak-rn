@@ -50,6 +50,17 @@ describe('IosSimulator', () => {
     expect(calls).toContainEqual(['simctl', 'get_app_container', 'booted', 'com.thomasjbarrerasconsulting.faces.test', 'data']);
   });
 
+  it('asks simctl for the data container once per install, not on every results poll', async () => {
+    const { s, calls } = sim((args) => (args.includes('get_app_container') ? { output: '/data/Containers/X\n' } : {}));
+    const read = () => undefined;
+    await s.install(__filename);
+    for (let i = 0; i < 5; i++) await s.readDocument(TEST_BUNDLE_ID, 'golden-results.json', read);
+    expect(calls.filter((a) => a.includes('get_app_container'))).toHaveLength(1);
+    await s.install(__filename);
+    await s.readDocument(TEST_BUNDLE_ID, 'golden-results.json', read);
+    expect(calls.filter((a) => a.includes('get_app_container'))).toHaveLength(2);
+  });
+
   it('names the step that failed', async () => {
     const { s } = sim(() => ({ exitCode: 1, tail: 'Unable to boot device' }));
     await expect(s.boot()).rejects.toThrow(/simctl list: Unable to boot device/);
