@@ -451,3 +451,18 @@ added here when it happens.
      age/pipeline-01 to age/pipeline-04 swap.
   5. Both dispatched iOS recording runs (48213705031, 48293888482) hit the 45-minute job limit in e2e-ios
      after golden-ios had written complete results; this bears on SC-007 and US4.
+- **A-35 Pipeline close calls pass; a 0.15 pipeline score cap** (2026-12-15, maintainer decision): the
+  first PR run on the census state (48303084409, b9ff39c) failed `golden-android` on one check of 181:
+  HairStyleModel4 on gender/pipeline-02 gave Men's Medium (0.348, Braided Pig Tails 0.262) against the
+  x86_64 reference's Braided Pig Tails (0.316, Men's Medium 0.281). The input hash (8ed4904c) and face area
+  (21463 px²) matched; native 1.55 and this app differ by up to 0.066 on the same emulator, the largest gap
+  of the 111 x86_64 pipeline checks (next 0.04), and the reference margin was 0.035. Re-recording cannot
+  change it (T035's causes, a wrong set or a stale lock, were ruled out). The maintainer judged the exact
+  pipeline top label too strict for a "just for fun" app whose golden tests guard the port, not model
+  accuracy. 001 FR-010 is amended: at pipeline level a different top label passes as a close call when
+  the two labels are within 0.10 of each other in both the reference and the device result, and any score
+  more than 0.15 from the reference fails (`PIPELINE_CLOSE_CALL`, `PIPELINE_MAX_DIFF` in
+  packages/core/src/golden/comparator.ts). Model level keeps FR-009 (exact top label, ±0.02). Replaying
+  that run's results through the new comparator: 181 pass, 0 fail, one close call (this one). The same
+  run's dispatched iOS job (48303090244) failed on simulator `launch` and `install` timeouts before any
+  comparison, which is runner flakiness (US4), not a golden finding.

@@ -244,6 +244,15 @@ downloaded.
     largest faces are within 5% of each other is a near-tie and must be excluded from pipeline
     golden (`pipelineExcluded`), and at least one pipeline fixture must have a largest face at least
     20% larger than the next on every platform; `golden-preflight` checks both.)
+  - (Amended 2026-12-15: the golden tests check that the port matches the native app, not that
+    the models are right, and this is a "just for fun" app. An exact top label at pipeline level
+    turned close calls into coin flips: in CI run 48303084409, HairStyleModel4 on
+    `gender/pipeline-02` led by 0.035 in the x86_64 reference and flipped on the same input.
+    Pipeline level now passes a different top label when the expected and actual labels are
+    within **0.10** of each other in both the reference and the device result (a close call,
+    named in the report). It also fails any score more than **0.15** from the reference, top label
+    or not, so a port bug such as a bad crop, normalization or label order still fails. Model
+    level is unchanged and keeps FR-009 exactly. See 010 research A-35.)
 - **FR-011**: The project MUST include a documented, repeatable way to regenerate the reference
   outputs from the native Android app. The output MUST be text that can be compared line by
   line.

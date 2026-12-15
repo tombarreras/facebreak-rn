@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { compare, SCORE_TOLERANCE } from './comparator.ts';
+import { compare, PIPELINE_CLOSE_CALL, PIPELINE_MAX_DIFF, SCORE_TOLERANCE } from './comparator.ts';
 import { hex, output, reference, resultFor } from './test-data.ts';
 
 const ref = reference('CharacterFlawsModel3', [output('character-flaws/model-01', { A: 0.1, B: 0.5, C: 0.4 })]);
@@ -74,10 +74,52 @@ describe('compare (pipeline level)', () => {
   const pipe = reference('JawModel5', [output('jaw/pipeline-01', { A: 0.1, B: 0.6, C: 0.3 })], 'pipeline');
   const pout = pipe.outputs[0] ?? output('jaw/pipeline-01');
 
-  it('checks the top label only, ignoring scores', () => {
-    const [f] = compare(pipe, [resultFor(pipe, pout, { scores: { A: 0.3, B: 0.4, C: 0.3 } })], 'android');
+  it('tolerates score differences up to PIPELINE_MAX_DIFF when the top label matches', () => {
+    const [f] = compare(pipe, [resultFor(pipe, pout, { scores: { A: 0.25, B: 0.45, C: 0.3 } })], 'android');
     expect(f).toMatchObject({ status: 'pass', level: 'pipeline' });
-    expect(f?.maxAbsDiff).toBeCloseTo(0.2);
+    expect(f?.maxAbsDiff).toBeCloseTo(0.15);
+  });
+
+  it('fails a score further than PIPELINE_MAX_DIFF away even when the top label matches', () => {
+    expect(PIPELINE_MAX_DIFF).toBe(0.15);
+    const [f] = compare(pipe, [resultFor(pipe, pout, { scores: { A: 0.3, B: 0.4, C: 0.3 } })], 'android');
+    expect(f).toMatchObject({ status: 'fail', reason: 'score-out-of-tolerance', worstLabel: 'A' });
+    expect(f?.message).toContain('> 0.15');
+  });
+
+  describe('close calls (001 FR-010, amended 2026-12-15)', () => {
+    // The CI case from run 48303084409: HairStyleModel4 on gender/pipeline-02, x86_64.
+    const close = reference('HairStyleModel4', [output('gender/pipeline-02', { Braided: 0.316406, Medium: 0.28125, Mullet: 0.128906 })], 'pipeline');
+    const cout = close.outputs[0] ?? output('gender/pipeline-02');
+
+    it('passes a flip between labels within PIPELINE_CLOSE_CALL in both reference and device', () => {
+      expect(PIPELINE_CLOSE_CALL).toBe(0.1);
+      const [f] = compare(close, [resultFor(close, cout, { topLabels: ['Medium'], scores: { Braided: 0.261719, Medium: 0.347656, Mullet: 0.125 } })], 'android');
+      expect(f).toMatchObject({ status: 'pass', actualTop: 'Medium', expectedTop: ['Braided'] });
+      expect(f?.message).toContain('close call');
+    });
+
+    it('fails a flip the device makes by more than PIPELINE_CLOSE_CALL', () => {
+      const [f] = compare(close, [resultFor(close, cout, { topLabels: ['Medium'], scores: { Braided: 0.2, Medium: 0.42, Mullet: 0.12 } })], 'android');
+      expect(f).toMatchObject({ status: 'fail', reason: 'top-label-mismatch' });
+    });
+
+    it('fails a flip to a label the reference had far below the top', () => {
+      const [f] = compare(close, [resultFor(close, cout, { topLabels: ['Mullet'], scores: { Braided: 0.25, Medium: 0.24, Mullet: 0.26 } })], 'android');
+      expect(f).toMatchObject({ status: 'fail', reason: 'top-label-mismatch' });
+    });
+
+    it('still fails a close-call flip whose scores moved beyond PIPELINE_MAX_DIFF', () => {
+      const [f] = compare(close, [resultFor(close, cout, { topLabels: ['Medium'], scores: { Braided: 0.25, Medium: 0.33, Mullet: 0.3 } })], 'android');
+      expect(f).toMatchObject({ status: 'fail', reason: 'score-out-of-tolerance', worstLabel: 'Mullet' });
+    });
+
+    it('never applies at model level', () => {
+      const m = reference('HairStyleModel4', [output('hair-style/model-01', { Braided: 0.316406, Medium: 0.28125, Mullet: 0.128906 })]);
+      const mout = m.outputs[0] ?? output('hair-style/model-01');
+      const [f] = compare(m, [resultFor(m, mout, { topLabels: ['Medium'], scores: { Braided: 0.31, Medium: 0.32, Mullet: 0.128906 } })], 'android');
+      expect(f).toMatchObject({ status: 'fail', reason: 'top-label-mismatch' });
+    });
   });
 
   it('fails a different top label', () => {
