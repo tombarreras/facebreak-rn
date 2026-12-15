@@ -574,3 +574,16 @@ Checked once after main's first post-merge run 46678829077 (push of 1dfa5e8, com
   ccache's system config instead (010 research A-21); the next main push saves a real cache.
 - **Total after**: 8 caches, 3.55 GiB. SC-006 (all caches ≤ 8 GB, due on or after 2026-12-08) is
   measured in 010 T071.
+
+## New fixtures in CI (010 T034, 2026-12-15, PR #7)
+
+Dispatched run 49587178640, head ec5a0cb, every gate job green (iOS 38 min 41 s):
+
+- `golden-android` (x86_64 set) and `golden-ios` each pass 181 of 181 checks. Each report lists 39
+  pipeline checks for GenderModel2, 39 for HairStyleModel4 and 4 for EyeColorModel3 (at least 3 each,
+  SC-002). Android passes one close call under the amended 001 FR-010 (HairStyleModel4 on
+  gender/pipeline-02; 010 research A-35).
+- `golden-preflight` passes with the census rules on, which includes `still/two-faces` meeting
+  `faces: 2` (it reports a still fixture only when its property is not met).
+- The first run on the census commit (48303084409, b9ff39c) failed `golden-android` on that close call;
+  010 A-35 records the cause, the decision and the reruns that followed.
