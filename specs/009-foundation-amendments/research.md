@@ -638,3 +638,10 @@ after 9 minutes but left no artifact (010 A-41), so its cause is unknown.
 **Decisions (010 T059 to T061)**: option c is skipped: every iOS attempt was already under 3 minutes in
 both measured runs, the condition for trying it. Option d is skipped: `coldStartMs` was at most 30 s (26.0
 and 29.7 s; the baseline's 35.7 s became 26.0 s). The reductions are final: R-5 options a and b.
+
+## Counted runs (010 T062, T063)
+
+The window starts 2026-12-16 when PR #7 is marked ready; code final at 7cfaa3b (010 A-43).
+
+| # | Run | Date | Head | Event | Counted | Note |
+|---|---|---|---|---|---|---|

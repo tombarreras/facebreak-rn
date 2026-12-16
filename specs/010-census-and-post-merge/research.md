@@ -533,3 +533,9 @@ added here when it happens.
   memory than the 4 KB one and the AVD had the default RAM. The emulator now gets 4 GB on both start paths
   (`ram-size: 4096M` for the emulator-runner step, `-memory 4096` for the sdkmanager fallback); the
   GitHub Linux runners have 16 GB.
+- **A-43 How the counted runs are started** (2026-12-16): `gh run rerun` keeps the run ID and adds an
+  attempt, and scripts/ci/run-metrics.ts reads only a run's latest attempt, so reruns would hide earlier
+  counted runs. Each counted run is therefore a separate PR run: run 1 is the `ready_for_review` run,
+  later ones are started by a push (an empty commit, or a commit carrying only these records). Code is
+  final at 7cfaa3b, whose PR gate was green (49867782287, android re-run after a corrupt system-image
+  download on the runner). A run is skipped with a note only if it is cancelled by a newer push.
