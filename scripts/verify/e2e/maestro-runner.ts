@@ -37,6 +37,8 @@ export interface FlowRunnerDeps {
   readonly now?: () => number;
   /** Maestro's command metadata of an attempt (`commands-*.json`), or undefined (A-12). */
   readonly readCommands?: (attemptDir: string) => unknown;
+  /** Called once before each retry, never before the first attempt (010 A-38). */
+  readonly beforeRetry?: () => Promise<void>;
 }
 
 export interface FlowOutcome {
@@ -94,6 +96,7 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
   const timings: FlowAttemptTiming[] = [];
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const attemptDir = join(dir, `attempt-${attempt}`);
+    if (attempt > 1 && deps.beforeRetry) await deps.beforeRetry();
     const recording = deps.startRecording(attemptDir);
     let result: CommandResult;
     const startedMs = now();

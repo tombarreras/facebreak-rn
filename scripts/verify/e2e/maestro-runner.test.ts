@@ -34,6 +34,24 @@ describe('runFlow', () => {
 
   const platformDir = join('artifacts', 'e2e', 'android');
 
+  it('calls beforeRetry once before the retry, never before the first attempt (010 A-38)', async () => {
+    const events: string[] = [];
+    const { d } = deps([{ exitCode: 1, output: 'device offline' }, {}]);
+    const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, {
+      ...d,
+      run: (c, a, o) => {
+        events.push('maestro');
+        return d.run(c, a, o);
+      },
+      beforeRetry: () => {
+        events.push('beforeRetry');
+        return Promise.resolve();
+      },
+    });
+    expect(outcome.status).toBe('flaky');
+    expect(events).toEqual(['maestro', 'beforeRetry', 'maestro']);
+  });
+
   it('runs maestro test <flow> --test-output-dir artifacts/e2e/<platform>/<flow>/attempt-<n>/ with a 3-minute limit', async () => {
     const { d, calls, recordings } = deps([{}]);
     const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);

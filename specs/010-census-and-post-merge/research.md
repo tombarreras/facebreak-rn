@@ -491,3 +491,11 @@ added here when it happens.
   16 min. In the green run 49587178640 golden-ios took 12.4 minutes, of which the app's golden run was
   5.3 (results.json `startedAt` to `finishedAt`); most of the rest is the simulator boot before install.
   This bears on SC-007 and the R-9 plan B decision (T067).
+- **A-38 Android flow retries wait for the device to recover** (2026-12-16): in PR run 49838524008
+  (a6d5cfa, the install fix working) and plants run 49825393435, `e2e-android-16kb` failed both smoke
+  attempts with Maestro's `DeviceServerDiedException ... device offline` a few seconds into `launchApp`
+  (clear state, then launch). The emulator log shows Google Play services and the keyboard crashing and
+  being rescheduled and adbd dropping its host connection at that moment; the retry started 4 s later and
+  hit the same state. The harness now calls an optional `beforeRetry` before a flow's retry; on Android it
+  waits for the device to be online again and for the package service, then pauses 15 s. The one-retry
+  rule (001 FR-016) is unchanged; a flow that passes on retry is still reported flaky.

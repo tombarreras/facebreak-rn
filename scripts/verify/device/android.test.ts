@@ -5,7 +5,7 @@ import { detectHost, findAndroidSdk } from '../host.ts';
 import type { CommandResult } from '../run-command.ts';
 import { result } from '../test-support/fake-context.ts';
 import type { Runner } from './android.ts';
-import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, PACKAGE_SERVICE_TIMEOUT_MS, parseAdbDevices, resolveJavaHome, sdkTool } from './android.ts';
+import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, PACKAGE_SERVICE_TIMEOUT_MS, parseAdbDevices, resolveJavaHome, RETRY_SETTLE_MS, sdkTool } from './android.ts';
 
 function probe(partial: Partial<HostProbe> & { existing?: string[] }): HostProbe {
   const existing = new Set(partial.existing ?? []);
@@ -119,6 +119,21 @@ describe('AndroidDevice', () => {
     });
     await expect(d.install(__filename)).resolves.toBeUndefined();
     expect(calls.map((c) => (c.includes('install') ? 'install' : c.includes('pm') ? 'pm' : 'other'))).toEqual(['install', 'pm', 'install']);
+  });
+
+  it('recovers before a flow retry: waits for the device online, the package service, then settles (010 A-38)', async () => {
+    let listings = 0;
+    const clock = { t: 0 };
+    const { d, calls } = device((args) => {
+      if (args.includes('devices')) return { output: ++listings < 3 ? 'List of devices attached\nemulator-5554\toffline\n' : 'List of devices attached\nemulator-5554\tdevice\n' };
+      if (args.includes('pm')) return { output: 'package:/system/framework/framework-res.apk\n' };
+      return {};
+    }, clock);
+    d.serial = 'emulator-5554';
+    await d.recover();
+    expect(listings).toBe(3);
+    expect(calls.some((c) => c.includes('pm'))).toBe(true);
+    expect(clock.t).toBeGreaterThanOrEqual(2 * 5_000 + RETRY_SETTLE_MS);
   });
 
   it('boots FACEBREAK_AVD when no device is online and waits for sys.boot_completed', async () => {

@@ -15,6 +15,8 @@ export const TRANSIENT_INSTALL_ERROR = /Broken pipe|device offline|Failure calli
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
 /** How long to wait for the package manager service after boot (run 49825990963: "Can't find service: package"). */
 export const PACKAGE_SERVICE_TIMEOUT_MS = 2 * 60_000;
+/** Pause after the device is back, before a flow retry, while system services restart (010 A-38). */
+export const RETRY_SETTLE_MS = 15_000;
 export const TEST_PACKAGE = 'com.thomasjbarrerasconsulting.faces.test';
 
 export type Runner = (
@@ -156,6 +158,23 @@ export class AndroidDevice {
       if (pm.exitCode === 0 && pm.output.includes('package:')) return;
       await this.sleep(5_000);
     }
+  }
+
+  /**
+   * Before a flow retry: waits (up to 2 minutes each) for the device to be online again and for the
+   * package service, then pauses RETRY_SETTLE_MS. In runs 49838524008 and 49825393435 the emulator
+   * went offline while system services restarted, and a retry 4 s later hit the same state (010 A-38).
+   * Never throws: the retry itself reports what is still wrong.
+   */
+  async recover(): Promise<void> {
+    const deadline = this.now() + PACKAGE_SERVICE_TIMEOUT_MS;
+    while (this.now() < deadline) {
+      const online = await this.onlineDevices();
+      if (this.serial ? online.includes(this.serial) : online.length > 0) break;
+      await this.sleep(5_000);
+    }
+    await this.waitForPackageService();
+    await this.sleep(RETRY_SETTLE_MS);
   }
 
   /** The device's primary ABI (ro.product.cpu.abi), e.g. arm64-v8a or x86_64, or undefined if unreadable. */
