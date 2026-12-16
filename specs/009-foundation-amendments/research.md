@@ -535,6 +535,9 @@ Each plant was made in the working copy, run, and reverted; none was committed (
 | Census (010 T033) | GenderModel2 left in the `models` of only 2 pipeline fixtures (to reach the minimum) | `fail`: `GenderModel2 has 2 pipeline-level fixtures; at least 3 are required: run npm run fixtures:select -- --models GenderModel2` | 2026-12-16 |
 | Census (010 T033) | `faceCount` removed from emotions/pipeline-02 in the x86_64 EmotionsModel1600 set | `fail` with `census-missing`: `golden/references/x86_64/pipeline/EmotionsModel1600.json has no face census for emotions/pipeline-02 (no face census); re-record (README, Golden tests)` | 2026-12-16 |
 | Census (010 T033) | `approvedBy` removed from age/pipeline-04 and the manifest-level approver nulled | `fail` with `unapproved-fixture`: 99 findings including `age/pipeline-04 has no approver`; with the manifest-level approver nulled alone, 98 (the pre-010 fixtures that rely on it) and age/pipeline-04 is not among them | 2026-12-16 |
+| 16 KB (010 T046, real APK) | `p_align` 4096 in libNitroImage.so of a copy of the CI-built app-test.apk | `fail`: `libNitroImage.so (x86_64, built from source): segment alignment 4096 < 16384` (run 49825393435) | 2026-12-16 |
+| 16 KB (010 T046) | The same library re-zipped DEFLATED in a copy | `fail`: `libNitroImage.so (x86_64, built from source): stored compressed in …/planted-2.apk; cannot be loaded in place` (run 49825393435) | 2026-12-16 |
+| 16 KB (010 T046) | A copy with no `lib/` | `fail`: `no native libraries found in …/planted-3.apk` (run 49825393435) | 2026-12-16 |
 
 ## CI validation (2026-12-01, PR #6)
 

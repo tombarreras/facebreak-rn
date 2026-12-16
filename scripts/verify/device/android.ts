@@ -13,6 +13,8 @@ export const BOOT_TIMEOUT_MS = 5 * 60_000;
 /** adb transport failures worth one retry; INSTALL_FAILED_* rejections are not among them. */
 export const TRANSIENT_INSTALL_ERROR = /Broken pipe|device offline|Failure calling service|Can't find service|connection reset/i;
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
+/** How long to wait for the package manager service after boot (run 49825990963: "Can't find service: package"). */
+export const PACKAGE_SERVICE_TIMEOUT_MS = 2 * 60_000;
 export const TEST_PACKAGE = 'com.thomasjbarrerasconsulting.faces.test';
 
 export type Runner = (
@@ -118,6 +120,7 @@ export class AndroidDevice {
     const online = await this.onlineDevices();
     if (online[0]) {
       this.serial = online[0];
+      await this.waitForPackageService();
       return online[0];
     }
     if (!avd) {
@@ -131,11 +134,28 @@ export class AndroidDevice {
       if (serial) {
         this.serial = serial;
         const boot = await this.adbRun(['shell', 'getprop', 'sys.boot_completed'], { timeoutMs: 30_000 });
-        if (boot.exitCode === 0 && boot.output.trim() === '1') return serial;
+        if (boot.exitCode === 0 && boot.output.trim() === '1') {
+          await this.waitForPackageService();
+          return serial;
+        }
       }
       await this.sleep(5_000);
     }
     throw new DeviceStepError('emulator boot', `AVD ${avd} did not finish booting within 5m`);
+  }
+
+  /**
+   * Waits until the package manager answers (`pm path android`), polling every 5 s for up to
+   * PACKAGE_SERVICE_TIMEOUT_MS. An emulator can be online with sys.boot_completed set before the
+   * service is up. Never throws: if it stays down, the install that follows reports adb's own error.
+   */
+  async waitForPackageService(): Promise<void> {
+    const deadline = this.now() + PACKAGE_SERVICE_TIMEOUT_MS;
+    while (this.now() < deadline) {
+      const pm = await this.adbRun(['shell', 'pm', 'path', 'android'], { timeoutMs: 30_000 });
+      if (pm.exitCode === 0 && pm.output.includes('package:')) return;
+      await this.sleep(5_000);
+    }
   }
 
   /** The device's primary ABI (ro.product.cpu.abi), e.g. arm64-v8a or x86_64, or undefined if unreadable. */
@@ -151,6 +171,7 @@ export class AndroidDevice {
     // One retry for adb transport glitches on a busy emulator (PR #6: "Failure calling service
     // package: Broken pipe"). Real package-manager rejections (INSTALL_FAILED_*) are not retried.
     if (!result.timedOut && result.exitCode !== 0 && TRANSIENT_INSTALL_ERROR.test(result.output)) {
+      await this.waitForPackageService();
       result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });
     }
     if (result.timedOut) throw new DeviceStepError('install', 'timed out after 2m');

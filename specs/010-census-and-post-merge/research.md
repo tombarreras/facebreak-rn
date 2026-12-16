@@ -481,3 +481,13 @@ added here when it happens.
   accepts both names, with a test on the 2.12 layout. The run's `maestro test --help` lists
   `--[no-]reinstall-driver` ("On iOS, reinstalls xctestrunner driver ... Set to false to skip"), which
   R-5 option a uses.
+- **A-37 Android emulator readiness; where the iOS job's time goes** (2026-12-16): PR run 49825990963 failed
+  `e2e-android-16kb` in 12 s because both `adb install` attempts got `cmd: Can't find service: package`:
+  CI's emulator step leaves the device online before the package manager is up, and the install retry
+  fired at once. `AndroidDevice` now waits (up to 2 minutes, never failing on its own) for `pm path android`
+  after boot, for an already-online device, and before the install retry. The plants run 49825393435 hit a
+  separate Maestro driver crash in `e2e-android-16kb` (the known "device offline" family). Its iOS job
+  (old code, before R-5 a and b) hit the 45-minute limit 7 minutes into e2e-ios: build 20 min, golden-ios
+  16 min. In the green run 49587178640 golden-ios took 12.4 minutes, of which the app's golden run was
+  5.3 (results.json `startedAt` to `finishedAt`); most of the rest is the simulator boot before install.
+  This bears on SC-007 and the R-9 plan B decision (T067).
