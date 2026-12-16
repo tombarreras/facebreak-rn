@@ -1,0 +1,40 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+
+import { testApkPath } from '../checks/build-android.ts';
+import { fakeContext } from '../test-support/fake-context.ts';
+import { androidE2eDriver, MAESTRO_ANDROID_DRIVER_TIMEOUT_MS } from './android-e2e-driver.ts';
+
+describe('androidE2eDriver (010 A-39)', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-android-e2e-'));
+    const apk = testApkPath(join(root, 'artifacts'));
+    mkdirSync(dirname(apk), { recursive: true });
+    writeFileSync(apk, 'apk');
+  });
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  it('after install, waits for an idle device and logs the load readings; gives Maestro a longer driver start-up', async () => {
+    const ctx = fakeContext({
+      id: 'e2e-android-16kb',
+      repoRoot: root,
+      answer: ({ args }) => {
+        if (args.includes('devices')) return { output: 'List of devices attached\nemulator-5554\tdevice\n' };
+        if (args.includes('pm')) return { output: 'package:/system/framework/framework-res.apk\n' };
+        if (args.includes('nproc')) return { output: '4\n' };
+        if (args.includes('/proc/loadavg')) return { output: '1.50 2.00 2.00 1/800 99\n' };
+        return {};
+      },
+    });
+    const driver = androidE2eDriver(ctx);
+    await driver.prepare();
+    const order = ctx.commands.map((c) => (c.args.includes('install') ? 'install' : c.args.includes('/proc/loadavg') ? 'load' : null)).filter(Boolean);
+    expect(order).toEqual(['install', 'load']);
+    expect(readFileSync(ctx.logPath, 'utf8')).toContain('1-minute load before the first flow: 1.5');
+    expect(driver.maestroEnv).toMatchObject({ ANDROID_SERIAL: 'emulator-5554', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(MAESTRO_ANDROID_DRIVER_TIMEOUT_MS) });
+  });
+});

@@ -17,6 +17,9 @@ export const INSTALL_TIMEOUT_MS = 2 * 60_000;
 export const PACKAGE_SERVICE_TIMEOUT_MS = 2 * 60_000;
 /** Pause after the device is back, before a flow retry, while system services restart (010 A-38). */
 export const RETRY_SETTLE_MS = 15_000;
+/** Before the first flow: wait at most this long for a freshly booted emulator to go idle (010 A-39). */
+export const IDLE_TIMEOUT_MS = 3 * 60_000;
+export const IDLE_POLL_MS = 10_000;
 export const TEST_PACKAGE = 'com.thomasjbarrerasconsulting.faces.test';
 
 export type Runner = (
@@ -175,6 +178,27 @@ export class AndroidDevice {
     }
     await this.waitForPackageService();
     await this.sleep(RETRY_SETTLE_MS);
+  }
+
+  /**
+   * Waits until the device's 1-minute load average is below its core count, polling every
+   * IDLE_POLL_MS for at most IDLE_TIMEOUT_MS, and returns the readings. A freshly booted emulator is
+   * busy with first-boot work (Play services), and Maestro's driver start then times out or adbd drops
+   * the connection (010 A-39). Never throws; returns at once when the load cannot be read.
+   */
+  async waitForIdle(): Promise<number[]> {
+    const nproc = await this.adbRun(['shell', 'nproc'], { timeoutMs: 30_000 });
+    const cores = Number(nproc.output.trim()) > 0 ? Number(nproc.output.trim()) : 2;
+    const readings: number[] = [];
+    const deadline = this.now() + IDLE_TIMEOUT_MS;
+    for (;;) {
+      const load = await this.adbRun(['shell', 'cat', '/proc/loadavg'], { timeoutMs: 30_000 });
+      const value = Number(load.output.trim().split(/\s+/)[0]);
+      if (load.exitCode !== 0 || !Number.isFinite(value) || load.output.trim() === '') return readings;
+      readings.push(value);
+      if (value < cores || this.now() >= deadline) return readings;
+      await this.sleep(IDLE_POLL_MS);
+    }
   }
 
   /** The device's primary ABI (ro.product.cpu.abi), e.g. arm64-v8a or x86_64, or undefined if unreadable. */

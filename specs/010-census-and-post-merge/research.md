@@ -499,3 +499,12 @@ added here when it happens.
   hit the same state. The harness now calls an optional `beforeRetry` before a flow's retry; on Android it
   waits for the device to be online again and for the package service, then pauses 15 s. The one-retry
   rule (001 FR-016) is unchanged; a flow that passes on retry is still reported flaky.
+- **A-39 Let a freshly booted emulator settle before the first flow** (2026-12-16): A-38's recovery did
+  not save PR run 49842689158 (af313d5). Attempt 1 failed with `Maestro Android driver did not start up in
+  time`, attempt 2 with `device offline` half a second into the flow (adbd: `host-17: connection
+  terminated: write failed`); there was no adb server restart. The 16 KB lane has the same emulator
+  configuration as the `android` lane, which passes, but `android` runs golden-android for several minutes
+  first while `android-16kb` starts Maestro about 30 s after boot, while Play services is still doing
+  first-boot work. The Android E2E driver now waits after install until the 1-minute load average is below
+  the core count (polling every 10 s, at most 3 minutes, logging the readings, never failing on its own)
+  and sets `MAESTRO_DRIVER_STARTUP_TIMEOUT` to 60 s.

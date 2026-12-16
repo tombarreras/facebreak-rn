@@ -5,7 +5,7 @@ import { detectHost, findAndroidSdk } from '../host.ts';
 import type { CommandResult } from '../run-command.ts';
 import { result } from '../test-support/fake-context.ts';
 import type { Runner } from './android.ts';
-import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, PACKAGE_SERVICE_TIMEOUT_MS, parseAdbDevices, resolveJavaHome, RETRY_SETTLE_MS, sdkTool } from './android.ts';
+import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, IDLE_POLL_MS, IDLE_TIMEOUT_MS, PACKAGE_SERVICE_TIMEOUT_MS, parseAdbDevices, resolveJavaHome, RETRY_SETTLE_MS, sdkTool } from './android.ts';
 
 function probe(partial: Partial<HostProbe> & { existing?: string[] }): HostProbe {
   const existing = new Set(partial.existing ?? []);
@@ -83,6 +83,24 @@ describe('AndroidDevice', () => {
     });
     return { d, calls, started };
   }
+
+  it('waits until the 1-minute load average is below the core count, polling every 10 s (010 A-39)', async () => {
+    const loads = ['6.10 4.00 2.00 3/900 1234', '4.50 4.00 2.00 3/900 1234', '3.20 3.90 2.00 3/900 1234'];
+    const clock = { t: 0 };
+    const { d } = device((args) => (args.includes('nproc') ? { output: '4\n' } : args.includes('/proc/loadavg') ? { output: `${loads.shift() ?? '0.5 0 0 1/1 1'}\n` } : {}), clock);
+    const readings = await d.waitForIdle();
+    expect(readings).toEqual([6.1, 4.5, 3.2]);
+    expect(clock.t).toBe(2 * IDLE_POLL_MS);
+  });
+
+  it('stops waiting for idle after IDLE_TIMEOUT_MS, and at once when the load is unreadable', async () => {
+    const clock = { t: 0 };
+    const { d } = device((args) => (args.includes('nproc') ? { output: '2\n' } : { output: '9.00 9.00 9.00 9/900 1\n' }), clock);
+    await d.waitForIdle();
+    expect(clock.t).toBeGreaterThanOrEqual(IDLE_TIMEOUT_MS);
+    const unreadable = device(() => ({ exitCode: 1 }));
+    await expect(unreadable.d.waitForIdle()).resolves.toEqual([]);
+  });
 
   it('uses an online device without booting the emulator', async () => {
     const { d, started } = device(() => ({ output: 'List of devices attached\nemulator-5554\tdevice\n' }));
