@@ -50,12 +50,12 @@ export interface FlowOutcome {
   readonly timings: readonly FlowAttemptTiming[];
 }
 
-/** The first `commands-*.json` under the attempt folder, parsed; undefined when absent or unreadable (A-12). */
+/** The first `commands-*.json` (Maestro 2.12: `commands.json`, 010 A-36) under the attempt folder, parsed; undefined when absent or unreadable (A-12). */
 export function readMaestroCommands(attemptDir: string): unknown {
   const find = (dir: string, depth: number): string | undefined => {
     if (!existsSync(dir)) return undefined;
     const names = readdirSync(dir).sort();
-    const own = names.find((n) => /^commands-.*.json$/.test(n));
+    const own = names.find((n) => /^commands(-.*)?\.json$/.test(n));
     if (own) return join(dir, own);
     if (depth === 0) return undefined;
     for (const n of names) {

@@ -473,3 +473,11 @@ added here when it happens.
   the 56th results poll, and e2e-ios ran into the 45-minute limit. The harness now looks the data container
   up once per install instead of on every poll (scripts/verify/device/ios.ts), so the poll only reads a local
   file while the simulator runs the models.
+- **A-36 Maestro 2.12.1 writes `commands.json`, not `commands-*.json`** (2026-12-16, T055): in run
+  49587178640 the command metadata is at `<attempt>/<timestamp>/<flow>/commands.json`; the rows have the
+  A-12 shape (`command.<name>Command`, `metadata.timestamp`, `metadata.duration`, plus `status`,
+  `sequenceNumber`, `depth` and `evaluatedCommand`). The runner matched only `commands-*.json`, so every
+  `phases` was omitted (A-12's fallback held: durations were still recorded). `readMaestroCommands` now
+  accepts both names, with a test on the 2.12 layout. The run's `maestro test --help` lists
+  `--[no-]reinstall-driver` ("On iOS, reinstalls xctestrunner driver ... Set to false to skip"), which
+  R-5 option a uses.

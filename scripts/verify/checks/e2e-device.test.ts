@@ -111,6 +111,16 @@ describe('timings.json (010 contracts/flow-timings.md)', () => {
     }
   });
 
+  it('on iOS passes --no-reinstall-driver to every flow after the first, never on Android (010 R-5 option a)', async () => {
+    const ios = fakeContext({ id: 'e2e-ios', repoRoot: root });
+    await createE2eCheck('ios', () => driver)(ios);
+    const iosTests = ios.commands.filter((c) => c.args[0] === 'test');
+    expect(iosTests.map((c) => c.args.includes('--no-reinstall-driver'))).toEqual([false, true]);
+    const android = fakeContext({ id: 'e2e-android', repoRoot: root });
+    await createE2eCheck('android', () => driver)(android);
+    expect(android.commands.filter((c) => c.args[0] === 'test').some((c) => c.args.includes('--no-reinstall-driver'))).toBe(false);
+  });
+
   it('uses the dirName and the Android ceiling for the 16 KB lane', async () => {
     const ctx = fakeContext({ id: 'e2e-android-16kb', repoRoot: root });
     await createE2e16kbCheck(() => ({ ...driver, pageSize: () => Promise.resolve(16384) }))(ctx);

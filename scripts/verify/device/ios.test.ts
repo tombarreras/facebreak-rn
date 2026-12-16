@@ -61,6 +61,15 @@ describe('IosSimulator', () => {
     expect(calls.filter((a) => a.includes('get_app_container'))).toHaveLength(2);
   });
 
+  it('warms a fresh install up by launching and terminating the app once (010 R-5 option b)', async () => {
+    const { s, calls } = sim();
+    await s.warmUp(TEST_BUNDLE_ID);
+    expect(calls).toEqual([
+      ['simctl', 'launch', 'booted', TEST_BUNDLE_ID],
+      ['simctl', 'terminate', 'booted', TEST_BUNDLE_ID],
+    ]);
+  });
+
   it('names the step that failed', async () => {
     const { s } = sim(() => ({ exitCode: 1, tail: 'Unable to boot device' }));
     await expect(s.boot()).rejects.toThrow(/simctl list: Unable to boot device/);

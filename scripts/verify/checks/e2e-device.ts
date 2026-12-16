@@ -90,14 +90,16 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
     }
     const platformDir = join(ctx.artifactsDir, 'e2e', options.dirName ?? platform);
     const outcomes = [];
-    for (const flow of flows) {
+    for (const [index, flow] of flows.entries()) {
+      // 010 R-5 option a: on iOS the first flow installs Maestro's XCTest driver; later flows keep it.
+      const extraArgs = [...(options.tag ? ['--include-tags', options.tag] : []), ...(platform === 'ios' && index > 0 ? ['--no-reinstall-driver'] : [])];
       outcomes.push(
         await runFlow(flow, platformDir, {
           maestro,
           run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
           startRecording: (dir) => driver.startRecording(dir),
           timeoutMs: flowTimeoutMs(platform),
-          ...(options.tag ? { extraArgs: ['--include-tags', options.tag] } : {}),
+          ...(extraArgs.length > 0 ? { extraArgs } : {}),
         }),
       );
     }

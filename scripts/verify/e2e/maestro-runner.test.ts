@@ -149,6 +149,17 @@ describe('runFlow attempt timings (010 R-5, A-12)', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('reads Maestro 2.12 commands.json at <attempt>/<timestamp>/<flow>/ (010 A-36)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'facebreak-maestro-'));
+    try {
+      mkdirSync(join(dir, '2026-12-15_165338', 'smoke'), { recursive: true });
+      writeFileSync(join(dir, '2026-12-15_165338', 'smoke', 'commands.json'), JSON.stringify(commands));
+      expect(readMaestroCommands(dir)).toEqual(commands);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('combineFlows and failingStep', () => {

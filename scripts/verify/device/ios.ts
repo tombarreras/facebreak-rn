@@ -78,6 +78,15 @@ export class IosSimulator {
   }
 
   /**
+   * Launches and terminates the app once, so a fresh install's first-launch work (dyld, signature
+   * checks) happens before the first flow attempt instead of inside it (010 R-5 option b).
+   */
+  async warmUp(bundleId: string): Promise<void> {
+    await this.xcrun('warm-up launch', ['simctl', 'launch', 'booted', bundleId]);
+    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+  }
+
+  /**
    * The app's data container. Its path stays the same until the app is reinstalled, so it is looked
    * up once per install: polling simctl while the app runs every model can hang the busy simulator
    * (run 49567696698, research A-35).

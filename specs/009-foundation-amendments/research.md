@@ -593,3 +593,27 @@ Dispatched run 49587178640, head ec5a0cb, every gate job green (iOS 38 min 41 s)
   `faces: 2` (it reports a still fixture only when its property is not met).
 - The first run on the census commit (48303084409, b9ff39c) failed `golden-android` on that close call;
   010 A-35 records the cause, the decision and the reruns that followed.
+
+## iOS flow timings (010 US4)
+
+**Baseline (010 T055)**: dispatched run 49587178640, head ec5a0cb, warm iOS job 38 min 41 s. Phases are
+computed from the artifacts' `commands.json` with `flowPhases` (010 A-36: the run itself omitted them).
+Seconds; one attempt per flow, all passed.
+
+| Platform | Flow | Attempt | Status | Total | Driver start | launchApp | Cold start | Rest |
+|---|---|---|---|---|---|---|---|---|
+| ios | fake-sequence | 1 | pass | 130.5 | 61.5 | 15.9 | 35.7 | 17.4 |
+| ios | missing-fixture | 1 | pass | 102.0 | 38.4 | 14.9 | 1.0 | 47.7 |
+| ios | smoke | 1 | pass | 102.0 | 34.1 | 14.8 | 31.0 | 22.3 |
+| android | fake-sequence | 1 | pass | 17.1 | 9.3 | 1.4 | 2.9 | 3.6 |
+| android | missing-fixture | 1 | pass | 15.1 | 7.8 | 1.6 | 0.7 | 5.0 |
+| android | smoke | 1 | pass | 23.0 | 8.6 | 1.7 | 2.6 | 10.1 |
+
+Every iOS attempt was already under 3 minutes in this run; driver start-up (34 to 62 s) and the first
+cold start (31 to 36 s) are the largest phases. missing-fixture's first wait is not `main-screen`, so its
+"cold start" is the first wait of that flow and its launch cost lands in "rest".
+
+**Reductions tried (010 T056, T057)**, pushed together for one comparison run (T058):
+- a. `--no-reinstall-driver` on iOS for every flow after the first (scripts/verify/checks/e2e-device.ts).
+- b. The iOS E2E driver's `prepare` launches and terminates the app once after install
+  (`IosSimulator.warmUp`).
