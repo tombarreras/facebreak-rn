@@ -122,7 +122,11 @@ export function countedRun(inputs: RunInputs): CountedRun {
   const androidJob = run.jobs.find((j) => j.name === 'android-build');
   const iosJob = run.jobs.find((j) => j.name === 'ios');
   const notes: string[] = [];
-  if (run.conclusion === 'cancelled') notes.push('cancelled');
+  // GitHub marks a run cancelled when a job hits its time limit, too; only a newer push also cancels the
+  // gate (010 A-45), so a run whose gate finished is a full run.
+  const gateJob = run.jobs.find((j) => j.name === 'gate');
+  const cancelledByPush = run.conclusion === 'cancelled' && gateJob?.conclusion !== 'success' && gateJob?.conclusion !== 'failure';
+  if (cancelledByPush) notes.push('cancelled by a newer push');
 
   let androidBuild: CountedRun['androidBuild'];
   const androidMinutes = jobMinutes(androidJob);
@@ -151,7 +155,7 @@ export function countedRun(inputs: RunInputs): CountedRun {
     iosFlows = { longestS: Math.round(longest / 1000), allUnder3: allUnder(inputs.iosTimings, FLOW_TARGET_MS), timings: inputs.iosTimings };
   } else notes.push('iOS timings.json unreadable');
 
-  const counted = run.conclusion !== 'cancelled' && androidBuild !== undefined && ios !== undefined;
+  const counted = !cancelledByPush && androidBuild !== undefined && ios !== undefined;
   return {
     ...base,
     ...(androidBuild ? { androidBuild } : {}),

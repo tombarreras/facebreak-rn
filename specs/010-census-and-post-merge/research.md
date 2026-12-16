@@ -546,3 +546,8 @@ added here when it happens.
   driver now sets `settings put global hide_error_dialogs 1` before installing, as test devices usually do.
   This is a harness defect fix for the Android lanes only; it does not touch the iOS job or the flows, so
   the counted window continues (T063).
+- **A-45 A job timeout is not a push cancel** (2026-12-16): counted run 4 (49894713459) ended with run
+  conclusion `cancelled` because its iOS job hit the 45-minute limit (the build alone took 27 minutes on that
+  runner; golden-ios 14). The gate still ran and failed. `countedRun` had treated every cancelled run as
+  "cancelled by a newer push" and dropped it; it now does so only when the gate did not finish, so run 4
+  counts with iOS outcome `timeout`. Metrics code only; the counted window continues.

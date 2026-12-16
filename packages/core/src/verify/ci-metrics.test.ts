@@ -98,6 +98,16 @@ describe('counted runs and verdicts', () => {
     expect(cancelled).toMatchObject({ counted: false, note: expect.stringContaining('cancelled') as unknown });
   });
 
+  it('counts a run GitHub marks cancelled because the iOS job timed out, if the gate still ran (010 A-45)', () => {
+    const iosTimeout = { ...job('ios', 46, [{ name: 'Verify (iOS device checks)', conclusion: 'cancelled' }]), conclusion: 'cancelled' };
+    const gate = (conclusion: string) => ({ ...job('gate', 0.3, [{ name: 'Decide', conclusion }]), conclusion });
+    const timedOut = countedRun({ run: { ...RUN, conclusion: 'cancelled', jobs: [RUN.jobs[0]!, iosTimeout, gate('failure')] }, androidBuildLog: ANDROID_LOG });
+    expect(timedOut).toMatchObject({ counted: true, ios: { outcome: 'timeout' } });
+    // A newer push cancels the gate too: not a full run.
+    const pushed = countedRun({ run: { ...RUN, conclusion: 'cancelled', jobs: [RUN.jobs[0]!, iosTimeout, gate('cancelled')] }, androidBuildLog: ANDROID_LOG });
+    expect(pushed).toMatchObject({ counted: false, note: expect.stringContaining('cancelled by a newer push') as unknown });
+  });
+
   it('SC-005 fails a run with a save step or a miss', () => {
     const saved = countedRun({ run: { ...RUN, jobs: [job('android-build', 20, [{ name: 'Save Gradle cache', conclusion: 'success' }]), job('ios', 20)] }, androidBuildLog: ANDROID_LOG });
     expect(sc005Met(saved)).toBe(false);
