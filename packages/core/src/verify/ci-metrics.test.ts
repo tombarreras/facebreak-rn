@@ -106,15 +106,33 @@ describe('counted runs and verdicts', () => {
     expect(sc005Met(miss)).toBe(false);
   });
 
-  const runWithIos = (minutes: number): CountedRun => ({ runId: minutes, date: '2026-12-02', headSha: 'a', event: 'pull_request', ios: { minutes, under30: minutes < 30 }, counted: true });
+  const runWithIos = (minutes: number, outcome: 'finished' | 'timeout' | 'no-runner' = 'finished'): CountedRun => ({
+    runId: minutes,
+    date: '2026-12-02',
+    headSha: 'a',
+    event: 'pull_request',
+    ios: { minutes, under30: minutes < 30, outcome },
+    counted: true,
+  });
 
-  it('SC-007 is met with 9 of 10 counted iOS jobs under 30 minutes, not with 8', () => {
-    const nine = [...Array.from({ length: 9 }, () => runWithIos(25)), runWithIos(31)];
-    expect(sc007Verdict(nine)).toMatchObject({ under: 9, counted: 10, met: true, text: '9 of 10 under 30 minutes: met' });
-    const eight = [...Array.from({ length: 8 }, () => runWithIos(25)), runWithIos(31), runWithIos(30)];
-    expect(sc007Verdict(eight).met).toBe(false);
+  it('SC-007 (amended 2026-12-16): met when at least 80% of iOS jobs that got a runner finish within the limit', () => {
+    const eight = [...Array.from({ length: 8 }, () => runWithIos(38)), runWithIos(45, 'timeout'), runWithIos(45, 'timeout')];
+    expect(sc007Verdict(eight)).toMatchObject({ within: 8, counted: 10, noRunner: 0, met: true, text: '8 of 10 iOS jobs within the 45-minute limit: met' });
+    const seven = [...Array.from({ length: 7 }, () => runWithIos(38)), ...Array.from({ length: 3 }, () => runWithIos(45, 'timeout'))];
+    expect(sc007Verdict(seven).met).toBe(false);
+    // A job that never got a macOS runner is listed and not counted.
+    const withQueue = [...eight.slice(0, 9), runWithIos(15, 'no-runner')];
+    expect(sc007Verdict(withQueue)).toMatchObject({ within: 8, counted: 9, noRunner: 1, met: true, text: '8 of 9 iOS jobs within the 45-minute limit (1 without a macOS runner, not counted): met' });
     // Unreadable runs are listed but not counted.
-    expect(sc007Verdict([...nine.slice(0, 9), { ...runWithIos(25), counted: false }]).counted).toBe(9);
+    expect(sc007Verdict([...eight.slice(0, 9), { ...runWithIos(25), counted: false }]).counted).toBe(9);
+  });
+
+  it('tells a finished iOS job from a timeout and from one that never got a runner', () => {
+    const ios = (conclusion: string, steps: { name: string; conclusion: string }[]) => ({ ...job('ios', 15, steps), conclusion });
+    const outcome = (j: ReturnType<typeof ios>) => countedRun({ run: { ...RUN, jobs: [RUN.jobs[0]!, j] }, androidBuildLog: ANDROID_LOG }).ios?.outcome;
+    expect(outcome(ios('failure', [{ name: 'Verify', conclusion: 'failure' }]))).toBe('finished');
+    expect(outcome(ios('cancelled', [{ name: 'Verify', conclusion: 'cancelled' }]))).toBe('timeout');
+    expect(outcome(ios('cancelled', []))).toBe('no-runner');
   });
 
   it('renders the SC-005, SC-007 and US4 tables', () => {
@@ -123,8 +141,8 @@ describe('counted runs and verdicts', () => {
     expect(sc005Table([r, bad])).toContain('| 4242 | 2026-12-02 | exact | prefix | yes | 21.5 | yes |');
     expect(sc005Table([r, bad])).toContain('| 7 | 2026-12-02 | unreadable |');
     expect(sc005Table([r])).toContain('SC-005: 1 of 1 counted runs restored both caches from main with no save step: met');
-    expect(sc007Table([r])).toContain('| 4242 | 2026-12-02 | 27 | 90% | yes |');
-    expect(sc007Table([r])).toContain('SC-007: 1 of 1 under 30 minutes: not met');
+    expect(sc007Table([r])).toContain('| 4242 | 2026-12-02 | 27 | 90% | yes | finished |');
+    expect(sc007Table([r])).toContain('SC-007: 1 of 1 iOS jobs within the 45-minute limit: met');
     expect(us4Table([r])).toContain('| 4242 | flow-0 | 1 | 142 | driver 60 s, launch 30 s, cold start 40 s, rest 12 s |');
     expect(us4Table([r])).toContain('US4 over 1 counted runs: every attempt under 3 minutes: yes');
   });

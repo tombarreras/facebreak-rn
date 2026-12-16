@@ -110,7 +110,9 @@ at 6 minutes.
 - **A new fixture is a near-tie or has no face**: it is re-selected with `--census`, never kept with the
   rule weakened.
 - **SC-007 is not met after 10 warm runs**: apply 009 research R-9 plan B and record the numbers. 001
-  SC-003 keeps 45 minutes for iOS.
+  SC-003 keeps 45 minutes for iOS. (Amended 2026-12-16: SC-007 is now "at least 80% of the counted iOS
+  jobs that got a macOS runner finish within the 45-minute limit"; plan B and a second set of runs are
+  dropped, and a miss is recorded with its cause. Research A-40.)
 
 ## Requirements *(mandatory)*
 
@@ -149,7 +151,8 @@ at 6 minutes.
 - **SC-003**: Every planted census and 16 KB defect listed in 009 SC-001 is caught, with the outcomes
   recorded.
 - **SC-004**: 009 SC-005, SC-006 and SC-007 are measured and recorded. 001 SC-003 is amended back to 30
-  minutes if SC-007 is met, and otherwise left at 45 minutes with the reason recorded.
+  minutes if SC-007 is met, and otherwise left at 45 minutes with the reason recorded. (Amended
+  2026-12-16: 001 SC-003 stays at 45 minutes for iOS either way; research A-40.)
 - **SC-005**: Per-attempt iOS flow timings over 10 runs are recorded, and 001 FR-016 states the iOS
   ceiling the timings support (3 minutes if every attempt is under 3 minutes, otherwise 6).
 

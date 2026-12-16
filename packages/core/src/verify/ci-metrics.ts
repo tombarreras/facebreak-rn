@@ -44,6 +44,11 @@ export interface CountedRun {
     /** Percent, from the `iOS ccache:` summary line; undefined when the line is missing. */
     readonly hitRate?: number;
     readonly under30: boolean;
+    /**
+     * `finished` (success or failure inside the limit), `timeout` (cancelled after steps ran: the job
+     * limit), `no-runner` (cancelled with no step: no macOS runner was assigned). SC-007, amended 2026-12-16.
+     */
+    readonly outcome: 'finished' | 'timeout' | 'no-runner';
   };
   readonly iosFlows?: {
     readonly longestS: number;
@@ -136,7 +141,8 @@ export function countedRun(inputs: RunInputs): CountedRun {
   const iosMinutes = jobMinutes(iosJob);
   if (iosJob && iosMinutes !== undefined) {
     const rate = inputs.iosLog !== undefined ? ccacheHitRate(inputs.iosLog)?.rate : undefined;
-    ios = { minutes: iosMinutes, ...(rate !== undefined ? { hitRate: rate } : {}), under30: iosMinutes < 30 };
+    const outcome = iosJob.conclusion !== 'cancelled' ? 'finished' : (iosJob.steps ?? []).length > 0 ? 'timeout' : 'no-runner';
+    ios = { minutes: iosMinutes, ...(rate !== undefined ? { hitRate: rate } : {}), under30: iosMinutes < 30, outcome };
   } else notes.push('ios unreadable');
 
   let iosFlows: CountedRun['iosFlows'];
@@ -163,12 +169,21 @@ export function sc005Met(run: CountedRun): boolean {
   return a !== undefined && hit(a.gradle) && hit(a.ccache) && a.savesSkipped;
 }
 
-/** SC-007: met when at least 9 of 10 counted iOS jobs finish under 30 minutes. */
-export function sc007Verdict(runs: readonly CountedRun[]): { under: number; counted: number; met: boolean; text: string } {
-  const counted = runs.filter((r) => r.counted && r.ios);
-  const under = counted.filter((r) => r.ios?.under30).length;
-  const met = counted.length >= 10 && under >= 9;
-  return { under, counted: counted.length, met, text: `${under} of ${counted.length} under 30 minutes: ${met ? 'met' : 'not met'}` };
+/** The share of counted iOS jobs that must finish within the job limit (009 SC-007, amended 2026-12-16). */
+export const SC007_SHARE = 0.8;
+
+/**
+ * 009 SC-007 (amended 2026-12-16): met when at least 80% of the counted iOS jobs that got a macOS runner
+ * finished within the iOS job's 45-minute limit. A job that never got a runner is listed, not counted.
+ */
+export function sc007Verdict(runs: readonly CountedRun[]): { within: number; counted: number; noRunner: number; met: boolean; text: string } {
+  const withIos = runs.filter((r) => r.counted && r.ios);
+  const noRunner = withIos.filter((r) => r.ios?.outcome === 'no-runner').length;
+  const counted = withIos.filter((r) => r.ios?.outcome !== 'no-runner');
+  const within = counted.filter((r) => r.ios?.outcome === 'finished').length;
+  const met = counted.length > 0 && within >= SC007_SHARE * counted.length;
+  const queue = noRunner > 0 ? ` (${noRunner} without a macOS runner, not counted)` : '';
+  return { within, counted: counted.length, noRunner, met, text: `${within} of ${counted.length} iOS jobs within the 45-minute limit${queue}: ${met ? 'met' : 'not met'}` };
 }
 
 const yesNo = (b: boolean) => (b ? 'yes' : 'no');
@@ -192,10 +207,12 @@ export function sc005Table(runs: readonly CountedRun[]): string {
 }
 
 export function sc007Table(runs: readonly CountedRun[]): string {
-  const rows = runs.map((r) => (r.ios ? `| ${r.runId} | ${r.date} | ${r.ios.minutes} | ${r.ios.hitRate !== undefined ? `${r.ios.hitRate}%` : 'n/a'} | ${yesNo(r.ios.under30)} |` : `| ${r.runId} | ${r.date} | unreadable | | |`));
+  const rows = runs.map((r) =>
+    r.ios ? `| ${r.runId} | ${r.date} | ${r.ios.minutes} | ${r.ios.hitRate !== undefined ? `${r.ios.hitRate}%` : 'n/a'} | ${yesNo(r.ios.under30)} | ${r.ios.outcome} |` : `| ${r.runId} | ${r.date} | unreadable | | | |`,
+  );
   return [
-    '| Run | Date | iOS minutes | ccache hit rate | Under 30 |',
-    '|-----|------|-------------|-----------------|----------|',
+    '| Run | Date | iOS minutes | ccache hit rate | Under 30 | Outcome |',
+    '|-----|------|-------------|-----------------|----------|---------|',
     ...rows,
     '',
     `SC-007: ${sc007Verdict(runs).text}`,

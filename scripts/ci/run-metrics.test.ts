@@ -55,7 +55,7 @@ describe('run-metrics (010 R-7, contracts/ci-validation.md)', () => {
     expect(markdown).toContain('| 4242 | 2026-12-02 | exact | prefix | yes | 21.5 | yes |');
     expect(markdown).toContain('| 4242 | 2026-12-02 | 27 | 90% | yes |');
     expect(markdown).toContain('| 4242 | smoke | 1 | 142 | driver 61 s, launch 38 s, cold start 40 s, rest 3 s |');
-    expect(markdown).toContain('SC-007: 1 of 1 under 30 minutes: not met');
+    expect(markdown).toContain('SC-007: 1 of 1 iOS jobs within the 45-minute limit: met');
   });
 
   it('lists an unreadable run without counting it, and a run without timings with a note', () => {

@@ -337,6 +337,9 @@ downloaded.
   (Amended 2026-11-30: the iOS job builds cold on every run, because `expo prebuild --clean`
   discards the restored Pods. Slow macOS runners pushed it past 30 minutes three times on PR #5.
   Caching the iOS build properly is follow-up work.)
+  (Amended 2026-12-16: the iOS job keeps its 45-minute limit for good. 009 SC-007 now asks only that at
+  least 80% of iOS jobs that get a macOS runner finish within it; the 30-minute iOS target is dropped
+  for this "just for fun" app. 010 research A-40.)
 - **SC-004**: The maintainer can spot-check a pull request's end-to-end results from CI
   artifacts in under **5 minutes**, without building the app.
 - **SC-005**: Over 20 consecutive CI runs of an unchanged main branch, the smoke flow fails

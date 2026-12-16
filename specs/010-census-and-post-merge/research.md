@@ -508,3 +508,12 @@ added here when it happens.
   first-boot work. The Android E2E driver now waits after install until the 1-minute load average is below
   the core count (polling every 10 s, at most 3 minutes, logging the readings, never failing on its own)
   and sets `MAESTRO_DRIVER_STARTUP_TIMEOUT` to 60 s.
+- **A-40 SC-007 loosened** (2026-12-16, maintainer decision): the iOS job sits at its 45-minute limit
+  (build about 20 minutes, golden-ios 12 to 16, e2e-ios about 6) and shared macOS runners were not assigned
+  at all four times in two days. The 30-minute warm target would very likely miss and trigger research
+  R-9 plan B and a second set of 10 counted runs. For a "just for fun" app the maintainer chose to loosen
+  it: 009 SC-007 is met when at least 80% of the counted iOS jobs that got a macOS runner finish within the
+  45-minute limit; a job with no runner (cancelled with no step) is listed and not counted. Plan B and the
+  second set are dropped, FR-041's amendment of 001 SC-003 is not made, and 001 SC-003 carries a dated note
+  that iOS keeps 45 minutes. `sc007Verdict` and the SC-007 table now report each iOS job's outcome
+  (`finished`, `timeout`, `no-runner`); tasks T067, T068, T075 and T076 are updated to match.
