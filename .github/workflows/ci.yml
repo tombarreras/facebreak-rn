@@ -567,6 +567,13 @@ jobs:
           CCACHE_RESTORED: ${{ steps.ios-ccache.outputs.cache-hit }}
         run: |
           if [ "$BUILT" = true ]; then node scripts/ci/step-summary.ts ios; else echo "warm mode: main already has both iOS caches; nothing built"; fi
+      # A timeout cancels verify mid-flow; a screen recording still being written broke the artifact zip
+      # (run 49846968715, 010 A-41). Stop it so the upload has the timings and logs.
+      - name: Stop simulator recordings
+        if: always()
+        run: |
+          pkill -INT -f 'simctl io' || true
+          sleep 3
       - name: Upload verify-ios
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

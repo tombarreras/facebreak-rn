@@ -517,3 +517,11 @@ added here when it happens.
   second set are dropped, FR-041's amendment of 001 SC-003 is not made, and 001 SC-003 carries a dated note
   that iOS keeps 45 minutes. `sc007Verdict` and the SC-007 table now report each iOS job's outcome
   (`finished`, `timeout`, `no-runner`); tasks T067, T068, T075 and T076 are updated to match.
+- **A-41 Android fixes hold; the iOS artifact must survive a timeout** (2026-12-16): run 49846968715 and
+  PR run 49847006193 (d3bfed9) passed every Android job, the 16 KB lane included (A-37 to A-39). The
+  dispatched iOS job hit the 45-minute limit: build 18 min, golden-ios 16.5 min, e2e-ios still running
+  after 9 min (the T055 baseline took about 6). `Upload verify-ios` then failed with `An error has occurred
+  during zip creation`, most likely because a simulator screen recording was still being written, so the
+  run left no timings for T058. The iOS job now stops `simctl io` recordings in an `always()` step before
+  the upload. T058 is repeated; if e2e-ios is again slower than the baseline, R-5 options a and b are
+  reverted.

@@ -422,3 +422,13 @@ describe('iOS caches', () => {
     expect(summary?.env?.CCACHE_STATS_FILE).toBe('${{ runner.temp }}/ccache-stats.txt');
   });
 });
+
+describe('iOS artifact on a timeout (010 A-41)', () => {
+  const steps = workflow.jobs.ios?.steps ?? [];
+  it('stops simulator screen recordings with if: always() before uploading verify-ios', () => {
+    const stop = steps.findIndex((s) => s.run?.includes('simctl io') && s.if === 'always()');
+    const upload = steps.findIndex((s) => s.with?.name === 'verify-ios');
+    expect(stop).toBeGreaterThan(-1);
+    expect(stop).toBeLessThan(upload);
+  });
+});
