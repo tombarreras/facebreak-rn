@@ -367,6 +367,7 @@ jobs:
           target: google_apis_ps16k
           disable-animations: true
           disk-size: 4096M
+          ram-size: 4096M
           emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: |
@@ -386,7 +387,7 @@ jobs:
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null
           echo no | "$tools/avdmanager" create avd --force -n ps16k -k "$image"
-          "$ANDROID_HOME/emulator/emulator" -avd ps16k -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save &
+          "$ANDROID_HOME/emulator/emulator" -avd ps16k -memory 4096 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save &
           adb="$ANDROID_HOME/platform-tools/adb"
           timeout 120 "$adb" wait-for-device
           timeout 240 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 5; done"

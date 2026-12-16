@@ -620,3 +620,21 @@ cold start (31 to 36 s) are the largest phases. missing-fixture's first wait is 
 - a. `--no-reinstall-driver` on iOS for every flow after the first (scripts/verify/checks/e2e-device.ts).
 - b. The iOS E2E driver's `prepare` launches and terminates the app once after install
   (`IosSimulator.warmUp`).
+
+**After a and b (010 T058)**: dispatched run 49858430327, head 333860e, iOS job 26.8 minutes (build 11,
+golden-ios 7, e2e-ios 5.4; a faster runner than the baseline's). Seconds:
+
+| Flow | Baseline total | a+b total | Driver start | launchApp | Cold start | Rest |
+|---|---|---|---|---|---|---|
+| fake-sequence | 130.5 | 126.2 | 38.9 (was 61.5) | 48.7 (was 15.9) | 26.0 | 12.6 |
+| missing-fixture | 102.0 | 85.3 | 35.3 (was 38.4) | 12.4 | 0.9 | 36.8 |
+| smoke | 102.0 | 86.4 | 23.1 (was 34.1) | 12.9 | 29.7 | 20.6 |
+
+Total e2e flow time fell from 334.5 s to 297.9 s (11%). Runner speed varies widely between runs (golden-ios
+took 7 minutes here and 12 to 16 before), so the gain is not attributable to one option; neither made a
+flow slower, so both are kept (T058). The run before it (49846968715) timed out with e2e-ios still running
+after 9 minutes but left no artifact (010 A-41), so its cause is unknown.
+
+**Decisions (010 T059 to T061)**: option c is skipped: every iOS attempt was already under 3 minutes in
+both measured runs, the condition for trying it. Option d is skipped: `coldStartMs` was at most 30 s (26.0
+and 29.7 s; the baseline's 35.7 s became 26.0 s). The reductions are final: R-5 options a and b.

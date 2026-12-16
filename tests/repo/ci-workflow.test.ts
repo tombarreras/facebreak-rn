@@ -257,6 +257,13 @@ describe('android-16kb job', () => {
     expect(String(emulator?.with?.script)).toContain('npm run verify -- --job android-16kb');
   });
 
+  it('gives the 16 KB emulator 4 GB of RAM on both start paths (010 A-42: low-memory kills dropped adb)', () => {
+    const emulator = steps.find((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
+    expect(emulator?.with?.['ram-size']).toBe('4096M');
+    const fallback = steps.find((s) => s.run?.includes('"$ANDROID_HOME/emulator/emulator" -avd ps16k'));
+    expect(fallback?.run).toContain('-memory 4096');
+  });
+
   it('installs the encrypted test APK like the android job', () => {
     const download = steps.findIndex((s) => s.uses?.startsWith('actions/download-artifact@'));
     const decrypt = steps.findIndex((s) => s.run?.includes('openssl enc -d -aes-256-cbc'));

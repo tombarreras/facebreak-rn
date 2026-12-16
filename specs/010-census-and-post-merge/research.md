@@ -525,3 +525,11 @@ added here when it happens.
   run left no timings for T058. The iOS job now stops `simctl io` recordings in an `always()` step before
   the upload. T058 is repeated; if e2e-ios is again slower than the baseline, R-5 options a and b are
   reverted.
+- **A-42 The 16 KB emulator ran out of memory** (2026-12-16): with A-39's idle wait the load fell from 13.4
+  to 1.9 before the first flow, yet run 49858430327 and PR run 49858448519 (333860e) still failed both smoke
+  attempts on `device offline` during `launchApp`. The device log at that moment shows the low-memory
+  killer (`min watermark is breached`) killing Chrome and Settings and services rescheduled "for
+  mem-pressure", and adbd dropping its host connection in the same burst. The 16 KB-page image uses more
+  memory than the 4 KB one and the AVD had the default RAM. The emulator now gets 4 GB on both start paths
+  (`ram-size: 4096M` for the emulator-runner step, `-memory 4096` for the sdkmanager fallback); the
+  GitHub Linux runners have 16 GB.
