@@ -35,6 +35,10 @@ describe('androidE2eDriver (010 A-39)', () => {
     const order = ctx.commands.map((c) => (c.args.includes('install') ? 'install' : c.args.includes('/proc/loadavg') ? 'load' : null)).filter(Boolean);
     expect(order).toEqual(['install', 'load']);
     expect(readFileSync(ctx.logPath, 'utf8')).toContain('1-minute load before the first flow: 1.5');
+    // 010 A-44: a system "isn't responding" dialog covered the app on a slow emulator.
+    const hide = ctx.commands.findIndex((c) => c.args.join(' ').includes('settings put global hide_error_dialogs 1'));
+    expect(hide).toBeGreaterThan(-1);
+    expect(hide).toBeLessThan(ctx.commands.findIndex((c) => c.args.includes('install')));
     expect(driver.maestroEnv).toMatchObject({ ANDROID_SERIAL: 'emulator-5554', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(MAESTRO_ANDROID_DRIVER_TIMEOUT_MS) });
   });
 });

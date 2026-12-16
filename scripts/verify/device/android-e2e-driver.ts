@@ -22,6 +22,9 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
     prepare: async () => {
       const serial = await device.ensureDevice(ctx.env.FACEBREAK_AVD);
       env.ANDROID_SERIAL = serial;
+      // A slow emulator's launcher can stop responding, and its "isn't responding" dialog then covers
+      // the app (counted run 49885561106, 010 A-44). Test devices hide system error dialogs.
+      await device.adbRun(['shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'], { timeoutMs: 30_000 });
       await device.install(testApkPath(ctx.artifactsDir));
       // A freshly booted emulator is still busy with first-boot work; let it settle (010 A-39).
       const readings = await device.waitForIdle();

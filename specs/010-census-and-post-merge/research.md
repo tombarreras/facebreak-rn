@@ -539,3 +539,10 @@ added here when it happens.
   later ones are started by a push (an empty commit, or a commit carrying only these records). Code is
   final at 7cfaa3b, whose PR gate was green (49867782287, android re-run after a corrupt system-image
   download on the runner). A run is skipped with a note only if it is cancelled by a newer push.
+- **A-44 A system "isn't responding" dialog covered the app** (2026-12-16): counted run 3 (49885561106)
+  failed `e2e-android-16kb` on `Assert that id: main-screen is visible` in both attempts. The app had
+  started (`Running "main"`) and memory was fine (no low-memory kills, 4 GB, A-42), but the screenshot shows
+  "Pixel Launcher isn't responding" over it: the busy emulator's launcher hit an ANR. The Android E2E
+  driver now sets `settings put global hide_error_dialogs 1` before installing, as test devices usually do.
+  This is a harness defect fix for the Android lanes only; it does not touch the iOS job or the flows, so
+  the counted window continues (T063).
