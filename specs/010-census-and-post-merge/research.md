@@ -551,3 +551,10 @@ added here when it happens.
   runner; golden-ios 14). The gate still ran and failed. `countedRun` had treated every cancelled run as
   "cancelled by a newer push" and dropped it; it now does so only when the gate did not finish, so run 4
   counts with iOS outcome `timeout`. Metrics code only; the counted window continues.
+- **A-46 Golden results read while still being written** (2026-12-16): counted run 6 (49910562128) failed
+  `golden-android` with `golden-results.json is invalid: Unterminated string in JSON at position 46592`:
+  the poll took any non-empty file as finished while the app was still writing it. The poll now keeps
+  going until the file parses as JSON, and reports it invalid only if it still does not parse at the
+  10-minute deadline. The change is in the golden check that both platforms use; it alters neither timing
+  nor what is compared, only how a half-written file is treated, so it is not taken to restart the
+  window (T063). The same run's iOS job timed out (build 19 min, golden-ios 15.5, e2e-ios cut off).

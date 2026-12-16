@@ -232,6 +232,20 @@ describe('golden-android check', () => {
     });
   });
 
+  it('keeps polling while golden-results.json is still being written (counted run 49910562128, 010 A-46)', async () => {
+    const full = JSON.stringify(results(lock));
+    const outcome = await check(driver([full.slice(0, 200), full.slice(0, 4000), full]))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('pass');
+  });
+
+  it('fails as invalid when the file still does not parse at the deadline', async () => {
+    const clock = { t: 0 };
+    const outcome = await check(driver(['{"platform": "andr']), clock)(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('golden-results.json is invalid');
+    expect(clock.t).toBeGreaterThanOrEqual(GOLDEN_BUDGET_MS);
+  });
+
   it('fails when the results do not arrive within the 10-minute budget', async () => {
     const clock = { t: 0 };
     const outcome = await check(driver([undefined]), clock)(fakeContext({ id: 'golden-android', repoRoot: root }));
