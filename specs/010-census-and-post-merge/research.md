@@ -558,3 +558,8 @@ added here when it happens.
   10-minute deadline. The change is in the golden check that both platforms use; it alters neither timing
   nor what is compared, only how a half-written file is treated, so it is not taken to restart the
   window (T063). The same run's iOS job timed out (build 19 min, golden-ios 15.5, e2e-ios cut off).
+- **A-47 `gh run view --log` can label every step UNKNOWN STEP** (2026-12-17): for counted runs 1 to 8,
+  run-metrics reported both Android cache restores as `unknown` because every log line carried the step
+  name `UNKNOWN STEP`; the raw job log showed exact hits. `countedRun` now falls back to the log lines that
+  name the cache's key prefix (`gradle-Linux-`, `ccache-Linux-`) when no step name matches, and SC-005
+  reads 10 of 10. Metrics code only.

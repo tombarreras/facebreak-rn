@@ -105,6 +105,15 @@ export function jobMinutes(job: Pick<GhJob, 'startedAt' | 'completedAt'> | undef
 
 const stepLines = (steps: Map<string, string[]>, pattern: RegExp) => [...steps.entries()].filter(([name]) => pattern.test(name)).flatMap(([, lines]) => lines);
 
+/**
+ * A restore step's lines; when `gh run view --log` labels every step `UNKNOWN STEP` (010 A-47), the lines
+ * of the whole log that name the cache's key prefix instead.
+ */
+function restoreLines(steps: Map<string, string[]>, pattern: RegExp, keyPrefix: string): string[] {
+  const own = stepLines(steps, pattern);
+  return own.length > 0 ? own : [...steps.values()].flat().filter((l) => l.includes(keyPrefix));
+}
+
 export interface RunInputs {
   readonly run: GhRun;
   /** `gh run view <id> --log --job <android-build job>`; undefined when unreadable. */
@@ -134,8 +143,8 @@ export function countedRun(inputs: RunInputs): CountedRun {
     const steps = logSteps(inputs.androidBuildLog);
     const saves = (androidJob.steps ?? []).filter((s) => /^Save /.test(s.name));
     androidBuild = {
-      gradle: cacheRestore(stepLines(steps, /Restore Gradle cache/)),
-      ccache: cacheRestore(stepLines(steps, /Restore ccache/)),
+      gradle: cacheRestore(restoreLines(steps, /Restore Gradle cache/, 'gradle-Linux-')),
+      ccache: cacheRestore(restoreLines(steps, /Restore ccache/, 'ccache-Linux-')),
       savesSkipped: saves.every((s) => s.conclusion === 'skipped'),
       minutes: androidMinutes,
     };

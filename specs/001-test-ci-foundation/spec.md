@@ -273,6 +273,8 @@ downloaded.
   (Amended 2026-12-01: on iOS the harness ceiling per flow attempt is **6 minutes**, because Maestro's
   XCTest driver start-up and the clearState reinstall add 2 to 3 minutes on slow macOS runners. The
   flows' own waits still fail a stuck app within 3 minutes of launch. Android keeps 3 minutes.)
+  (2026-12-17, 010 T069: the iOS ceiling stays at 6 minutes. Over the 10 counted runs of PR #7, iOS
+  attempts took up to 231 s, above 3 minutes; 009 research "Counted-run metrics".)
 
 **Verify gate**
 

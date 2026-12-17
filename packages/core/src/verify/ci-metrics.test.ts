@@ -108,6 +108,14 @@ describe('counted runs and verdicts', () => {
     expect(pushed).toMatchObject({ counted: false, note: expect.stringContaining('cancelled by a newer push') as unknown });
   });
 
+  it('reads the restores from the key lines when gh labels every step UNKNOWN STEP (010 A-47)', () => {
+    const unknown = ANDROID_LOG.split('\n')
+      .map((l) => l.replace(/\t(Restore Gradle cache|Restore ccache|Verify \(Android build\))\t/, '\tUNKNOWN STEP\t'))
+      .join('\n');
+    const run = countedRun({ run: RUN, androidBuildLog: unknown });
+    expect(run.androidBuild).toMatchObject({ gradle: 'exact', ccache: 'prefix' });
+  });
+
   it('SC-005 fails a run with a save step or a miss', () => {
     const saved = countedRun({ run: { ...RUN, jobs: [job('android-build', 20, [{ name: 'Save Gradle cache', conclusion: 'success' }]), job('ios', 20)] }, androidBuildLog: ANDROID_LOG });
     expect(sc005Met(saved)).toBe(false);

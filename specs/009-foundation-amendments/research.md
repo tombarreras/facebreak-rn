@@ -645,3 +645,92 @@ The window starts 2026-12-16 when PR #7 is marked ready; code final at 7cfaa3b (
 
 | # | Run | Date | Head | Event | Counted | Note |
 |---|---|---|---|---|---|---|
+| 1 | 49873503840 | 2026-12-16 | 7cfaa3b | pull_request | yes | ready_for_review run. Android green; iOS no macOS runner |
+| 2 | 49877615532 | 2026-12-16 | b0a6981 | pull_request | yes | all green; iOS 36.4 min |
+| 3 | 49885561106 | 2026-12-16 | d180d6f | pull_request | yes | android-16kb: launcher ANR dialog over the app (fixed, 010 A-44); iOS 40.2 min |
+| 4 | 49894713459 | 2026-12-16 | 2b97ef5 | pull_request | yes | iOS timeout (build 27 min); GitHub marks the run cancelled, the gate ran (010 A-45) |
+| 5 | 49906612117 | 2026-12-16 | 6bc59dc | pull_request | yes | Android green; iOS no macOS runner |
+| 6 | 49910562128 | 2026-12-16 | efa3e74 | pull_request | yes | golden-android read a half-written results file (fixed, 010 A-46); iOS timeout |
+| 7 | 49919784112 | 2026-12-16 | 7b7f3a2 | pull_request | yes | Android green; iOS no macOS runner |
+| 8 | 49923482527 | 2026-12-16 | af3f296 | pull_request | yes | Android green; iOS timeout (build 20, golden 15, e2e cut off) |
+| 9 | 49932875529 | 2026-12-16 | dc698c9 | pull_request | yes | Android green; iOS simulator hang: `launch` and `install` timed out (27 min) |
+| 10 | 49937538983 | 2026-12-17 | 5c5b599 | pull_request | yes | Android green; iOS simulator hang again (36.2 min) |
+
+## Counted-run metrics (010 T064 to T073, 2026-12-17)
+
+From `node scripts/ci/run-metrics.ts` over the 10 runs above. Runs 1 to 8 had their restore steps labelled
+`UNKNOWN STEP` by `gh run view --log`; the restores were read from the key lines (010 A-47).
+
+### SC-005 (Android caches)
+
+| Run | Date | Gradle restore | ccache restore | Saves skipped | android-build minutes | SC-005 |
+|-----|------|----------------|----------------|---------------|-----------------------|--------|
+| 49873503840 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49877615532 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49885561106 | 2026-12-16 | exact | exact | yes | 8.5 | yes |
+| 49894713459 | 2026-12-16 | exact | exact | yes | 8.9 | yes |
+| 49906612117 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49910562128 | 2026-12-16 | exact | exact | yes | 8.3 | yes |
+| 49919784112 | 2026-12-16 | exact | exact | yes | 8.7 | yes |
+| 49923482527 | 2026-12-16 | exact | exact | yes | 8.1 | yes |
+| 49932875529 | 2026-12-16 | exact | exact | yes | 7.8 | yes |
+| 49937538983 | 2026-12-17 | exact | exact | yes | 7.9 | yes |
+
+SC-005: 10 of 10 counted runs restored both caches from main with no save step: met
+
+### SC-007 (iOS job)
+
+| Run | Date | iOS minutes | ccache hit rate | Under 30 | Outcome |
+|-----|------|-------------|-----------------|----------|---------|
+| 49873503840 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49877615532 | 2026-12-16 | 36.4 | 0% | no | finished |
+| 49885561106 | 2026-12-16 | 40.2 | 0% | no | finished |
+| 49894713459 | 2026-12-16 | 46.1 | n/a | no | timeout |
+| 49906612117 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49910562128 | 2026-12-16 | 45.5 | 0% | no | timeout |
+| 49919784112 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49923482527 | 2026-12-16 | 47.2 | n/a | no | timeout |
+| 49932875529 | 2026-12-16 | 27 | 0% | yes | finished |
+| 49937538983 | 2026-12-17 | 36.2 | 0% | no | finished |
+
+SC-007: 4 of 7 iOS jobs within the 45-minute limit (3 without a macOS runner, not counted): not met
+
+### US4 (iOS flow attempts)
+
+| Run | Flow | Attempt | Seconds | Phases |
+|-----|------|---------|---------|--------|
+| 49873503840 | unreadable | | | |
+| 49877615532 | fake-sequence | 1 | 231 | driver 113 s, launch 33 s, cold start 56 s, rest 29 s |
+| 49877615532 | missing-fixture | 1 | 156 | driver 74 s, launch 28 s, cold start 1 s, rest 53 s |
+| 49877615532 | smoke | 1 | 167 | driver 56 s, launch 55 s, cold start 34 s, rest 22 s |
+| 49885561106 | fake-sequence | 1 | 205 | driver 70 s, launch 53 s, cold start 38 s, rest 44 s |
+| 49885561106 | missing-fixture | 1 | 108 | driver 40 s, launch 16 s, cold start 1 s, rest 52 s |
+| 49885561106 | smoke | 1 | 202 | driver 75 s, launch 21 s, cold start 45 s, rest 62 s |
+| 49894713459 | unreadable | | | |
+| 49906612117 | unreadable | | | |
+| 49910562128 | fake-sequence | 1 | 183 | driver 68 s, launch 56 s, cold start 39 s, rest 19 s |
+| 49910562128 | missing-fixture | 1 | 138 | driver 65 s, launch 14 s, cold start 2 s, rest 57 s |
+| 49910562128 | smoke | 1 | 162 | driver 49 s, launch 20 s, cold start 36 s, rest 57 s |
+| 49919784112 | unreadable | | | |
+| 49923482527 | unreadable | | | |
+| 49932875529 | unreadable | | | |
+| 49937538983 | unreadable | | | |
+
+US4 over 3 counted runs: every attempt under 3 minutes: no
+
+The US4 table has three readable runs: the other seven iOS jobs had no runner, timed out (their
+artifact zip predates A-41 or was cut off) or hung before e2e-ios.
+
+**Verdicts**
+- **SC-005 (T065): met.** All 10 android-build jobs restored Gradle and ccache with an exact hit on
+  main's keys and skipped every save step; android-build took 7.8 to 9 minutes.
+- **SC-006 (T071): met.** `gh cache list` on 2026-12-17: 5 caches, 3.08 GiB, all on refs/heads/main
+  (Gradle 2,377 MiB, ccache 186, ios-pods 266, two setup-node npm caches 170 and 160).
+- **SC-007 (T067, amended 2026-12-16): not met.** 4 of the 7 iOS jobs that got a runner finished within
+  45 minutes (57%, the bar is 80%); 3 timed out and 3 had no runner. Causes: slow macOS runners (builds of
+  15 to 27 minutes, golden-ios 7 to 16), and twice the simulator stopped answering `simctl launch` and
+  `install` (runs 9 and 10, also seen in 48303090244). Per the amendment there is no plan B and no second
+  set; the iOS cache does not help yet: ccache counted 0 hits in every run (T073), and main holds no
+  iOS ccache key, only ios-pods.
+- **FR-007 ceiling (T068): stays 6 minutes on iOS.** Attempts reached 231 s (runs 2, 3 and 6), above 3
+  minutes; `IOS_FLOW_TIMEOUT_MS` is unchanged. T070 does not apply.
