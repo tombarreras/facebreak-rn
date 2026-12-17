@@ -39,4 +39,30 @@ describe('ResultText', () => {
     await fireEvent(screen.getByTestId('live-result-line-0'), 'textLayout', { nativeEvent: { lines: [{ text: 'Short' }] } });
     expect(screen.queryByTestId('live-result-line-0-rest')).toBeNull();
   });
+
+  it('re-measures the wrapping when the available width changes (FR-024, FR-035, US6 AC1)', async () => {
+    const text = 'Apparent age: 30 to 40 years';
+    const props = { lines: [text], accessibleText: text, textColor: '#FFFFFF', fontScale: 1, availableHeight: 500 };
+    const view = await render(<ResultText {...props} availableWidth={300} />);
+    await fireEvent(screen.getByTestId('live-result-line-0'), 'textLayout', {
+      nativeEvent: { lines: [{ text: 'Apparent age: 30 to ' }, { text: '40 years' }] },
+    });
+    expect(screen.getByTestId('live-result-line-0-rest')).toHaveTextContent('40 years');
+
+    // Rotated to a wider layout: the same text is measured again and now fits on one visual line.
+    await view.rerender(<ResultText {...props} availableWidth={700} />);
+    expect(screen.queryByTestId('live-result-line-0-rest')).toBeNull();
+    await fireEvent(screen.getByTestId('live-result-line-0'), 'textLayout', { nativeEvent: { lines: [{ text }] } });
+    expect(screen.queryByTestId('live-result-line-0-rest')).toBeNull();
+    expect(screen.getByTestId('live-result-line-0')).toHaveTextContent(text);
+
+    // Back to a narrower layout: it splits again, indented after the first visual line.
+    await view.rerender(<ResultText {...props} availableWidth={200} />);
+    await fireEvent(screen.getByTestId('live-result-line-0'), 'textLayout', {
+      nativeEvent: { lines: [{ text: 'Apparent age: ' }, { text: '30 to 40 ' }, { text: 'years' }] },
+    });
+    expect(screen.getByTestId('live-result-line-0')).toHaveTextContent('Apparent age:30 to 40 years');
+    const rest = StyleSheet.flatten(screen.getByTestId('live-result-line-0-rest').props.style as object) as { marginStart: number };
+    expect(rest.marginStart).toBe(resultFontSize(1, 500, 1));
+  });
 });

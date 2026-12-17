@@ -81,6 +81,7 @@ export function LiveScreen({ env, focused = true }: LiveScreenProps) {
             accessibleText={view.accessibleText}
             textColor={settings.textColor}
             fontScale={settings.fontScale}
+            availableWidth={previewSize?.width ?? 0}
             availableHeight={previewSize?.height ?? 0}
           />
         )}

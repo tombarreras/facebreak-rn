@@ -11,6 +11,8 @@ export interface ResultTextProps {
   readonly accessibleText: string;
   readonly textColor: string;
   readonly fontScale: number;
+  /** Width available for the result, in dp; a change re-measures the wrapping (FR-024, FR-035). */
+  readonly availableWidth?: number;
   /** Height available for the result, in dp (A-9). */
   readonly availableHeight: number;
 }
@@ -41,15 +43,15 @@ function ResultLine({ text, index, style, indent }: { text: string; index: numbe
   );
 }
 
-export function ResultText({ lines, accessibleText, textColor, fontScale, availableHeight }: ResultTextProps) {
+export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight }: ResultTextProps) {
   if (lines.length === 0) return null;
   const fontSize = resultFontSize(lines.length, availableHeight, fontScale);
   const style = [styles.line, { color: textColor, fontSize, lineHeight: Math.round(fontSize * 1.25) }];
   return (
     <View testID="live-result" accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack} pointerEvents="none">
       {lines.map((line, index) => (
-        // Keyed by text, so a new result measures its own wrapping.
-        <ResultLine key={`${index}:${line}`} text={line} index={index} style={style} indent={fontSize} />
+        // Keyed by text, width and size, so a new result or a new layout (rotation) re-measures its wrapping.
+        <ResultLine key={`${availableWidth}:${fontSize}:${index}:${line}`} text={line} index={index} style={style} indent={fontSize} />
       ))}
     </View>
   );
