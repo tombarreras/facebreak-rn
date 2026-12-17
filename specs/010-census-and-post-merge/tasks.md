@@ -49,7 +49,7 @@ Expo app at the repo root, pure logic in `packages/core/src/` (Node Jest project
 
 **Purpose**: the pull request every counted run and every dispatched run is measured against.
 
-- [ ] T003 Push the branch and open a **draft** pull request against main (`gh pr create --draft`, no attribution lines); note its number in specs/010-census-and-post-merge/research.md under a new "Runs" section (research A-6, A-13) (Deferred: this implement stage may not push; the pipeline's PR stage opens the pull request, research A-20)
+- [X] T003 Push the branch and open a **draft** pull request against main (`gh pr create --draft`, no attribution lines); note its number in specs/010-census-and-post-merge/research.md under a new "Runs" section (research A-6, A-13) (Deferred: this implement stage may not push; the pipeline's PR stage opens the pull request, research A-20) (Done: PR #7)
 - [X] T004 Check once (`gh run view 46678829077 --json status,conclusion`) whether main's first post-merge run has finished; it saves the warm caches and runs the first prune, and T040 and every counted run (Phase 8) wait for it (research A-5, A-14). Start one CI watcher only if needed, polling no more often than every 2 minutes
 
 **Checkpoint**: tooling work (Phases 3, 6, 7 tests and code) can start; CI measurement waits for T004.
