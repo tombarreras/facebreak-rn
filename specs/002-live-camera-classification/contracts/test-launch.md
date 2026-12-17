@@ -51,8 +51,11 @@ All launch the `.test` app with `frameSource: fake`. Waits ≤ 60 s each; the ha
 3. Copy `live-result` text; assert the accessibility label of `live-result` contains it (US5).
 4. `setOrientation: LANDSCAPE_LEFT` → assert `live-result` and `face-box` visible within 1 s → back to
    `PORTRAIT` → same (US6).
-5. `launchApp` (no clearState) with `fixture: age/pipeline-03,synthetic/gradient`, `loop: "false"`,
-   `fps: "2"` → wait for `no-face` → assert `face-box` and `live-result` not visible (US1 AC3, US5 AC3).
+5. `launchApp` (no clearState) with `fixture: age/pipeline-03` followed by `synthetic/gradient` ten
+   times (5 s of no-face frames), `loop: "false"`, `fps: "2"` → wait for `no-face` → assert
+   `face-box` and `live-result` not visible (US1 AC3, US5 AC3). The no-face frame is repeated because
+   the first face frame (cold model load) can outlast one 500 ms interval and frames arriving
+   meanwhile are dropped (FR-015); a single trailing no-face frame was dropped in CI.
 
 ### `live-permission.yaml` (US2, US4 AC4)
 

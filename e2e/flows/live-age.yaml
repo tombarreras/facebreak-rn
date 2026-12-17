@@ -53,11 +53,15 @@ tags:
     visible:
       id: face-box
     timeout: 1000
-# Step 5 (US1 AC3, US5 AC3): a frame without a face clears the box and the result.
+# Step 5 (US1 AC3, US5 AC3): a frame without a face clears the box and the result. The no-face
+# frame is repeated for 5 s: the first face frame (cold model load and classification) can take
+# longer than one 500 ms frame interval on an emulator, and frames that arrive while a frame is
+# being processed are dropped (FR-015), so a single trailing no-face frame could be dropped and
+# never processed.
 - launchApp:
     arguments:
       frameSource: fake
-      fixture: age/pipeline-03,synthetic/gradient
+      fixture: age/pipeline-03,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient
       loop: "false"
       fps: "2"
 - extendedWaitUntil:

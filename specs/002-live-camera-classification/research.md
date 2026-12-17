@@ -450,6 +450,16 @@ Added during implementation (iteration 1):
   `XMLHttpRequest`, `WebSocket` and `EventSource` with throwing spies and asserts none is used while a
   result is produced. Native-module traffic on iOS is not observed in automation; the
   reference-device run (A-17) is on Android. The flow adds one more iOS driver start-up (A-18).
+- **A-43 Android detector takes the frame as a ByteArray** (CI finding). The Expo module's
+  `detectFaces` received a `Uint8Array` and read it on Expo's async-function queue, touching the
+  Hermes heap off the JS thread; every live flow crashed with SIGSEGV on both Android lanes. A
+  `ByteArray` argument is copied out of the typed array on the JS thread by Expo before dispatch, so
+  the native side never touches JS objects. The JS API is unchanged.
+- **A-44 live-age step 5 repeats the no-face frame** (CI finding). With `loop: "false"` and one
+  trailing `synthetic/gradient` frame, the first face frame after a cold relaunch (model load plus
+  classification) outlasted the 500 ms frame interval, the gradient frame was dropped (FR-015, no
+  queueing) and no-face never appeared. The flow now replays the gradient ten times (5 s); its
+  assertions are unchanged.
 
 ## Delegated reviews
 
