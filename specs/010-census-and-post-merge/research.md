@@ -302,9 +302,19 @@ added here when it happens.
 
 - **2026-12-01**: main's first post-merge run 46678829077 was still `in_progress` when checked (T004),
   so the cache cleanup check (T040) waits for it.
-- Draft pull request: not opened yet (T003, A-20).
+- Draft pull request: PR #7, opened when the branch was pushed (T003); marked ready for review for the
+  counted runs.
 - **2026-12-01**: run 46678829077 completed (success, 15:53 UTC); cache cleanup checked (T040, recorded in
   009 research "Cache cleanup").
+- **2026-12-09**: recording round and census commit a7d072a (T024 to T031, A-34).
+- **2026-12-15/16**: new fixtures in CI (T034) and the pipeline close call (A-35): 009 research "New fixtures
+  in CI".
+- **2026-12-16**: APK plants run 49825393435 (`plants_16kb`, T046): 009 research "Planted failures".
+- **2026-12-16/17**: counted runs 49873503840, 49877615532, 49885561106, 49894713459, 49906612117,
+  49910562128, 49919784112, 49923482527, 49932875529, 49937538983 (T062, T063): 009 research "Counted
+  runs" and "Counted-run metrics".
+- **2026-12-17**: `ios_cache=skip` run 49945808652 against PR run 49945817601, both on eb39adf (T066): 009
+  research "iOS cache comparison".
 
 ## Implementation assumptions (continued)
 

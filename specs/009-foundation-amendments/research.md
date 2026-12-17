@@ -751,3 +751,22 @@ caches restored) both ran commit eb39adf.
   results. Under the gate amendment (001 FR-020, 2026-12-17; 010 A-48) a timeout only warns, and no
   extra counted run is spent on this. The restored cache saved about 2.5 minutes of build time;
   ccache still counted no hits (see SC-007 above).
+
+## CI validation (010 T082, 2026-12-17, PR #7)
+
+The quickstart walk on the 010 branch. Each line gives the section, the runs that show it and the outcome.
+
+| Section | Runs | Outcome |
+|---------|------|---------|
+| 009 §3, 16 KB check | every counted run's `android-build`; plants run 49825393435 | `native-16kb` passed on the CI-built APK each time. All three plants on a copy of the real APK failed with the expected text (see "Planted failures"). |
+| 009 §4, 16 KB emulator lane | 12 runs: the 10 counted runs, 49945808652 and 49945817601 | 11 of 12 passed. Run 49885561106 failed on a launcher ANR dialog over the app, fixed by `hide_error_dialogs` (010 A-44); every run after the fix passed. The A-42 RAM change came before the window. SC-002 counts runs on main after the merge, so it is measured there; main has 6 push runs so far. |
+| 009 §6 and 010 §5, Android caches | the 10 counted runs; `gh cache list` | SC-005 met: 10 of 10 exact hits and no save. SC-006 met: 5 caches, 3.08 GiB, all on refs/heads/main, checked again on 2026-12-17. The cleanup is recorded in "Cache cleanup". |
+| 009 §7 and 010 §6, iOS cache | the 10 counted runs; 49945808652 against 49945817601 | SC-007 (amended) not met: 4 of 7 jobs that got a runner finished in time. ccache got 0 hits. golden-ios is identical with and without the cache (see "iOS cache comparison"). Under 001 FR-020 (amended 2026-12-17), an iOS timeout now warns instead of failing the gate. |
+| 010 §1, local checks | each commit | `npm run verify:fast` passes, except `secrets`, which is `not-run` locally because gitleaks is not installed. |
+| 010 §2, census | census commit a7d072a | `CENSUS_RULES_ENABLED = true`. Preflight passes. The plants are in "Planted failures" (010 T033). |
+| 010 §3, new fixtures in CI | see "New fixtures in CI" | golden-android and golden-ios pass with the new pipeline fixtures; Android has one close call (001 FR-010, amended 2026-12-15). `git ls-files` lists no fixture image: the 15 tracked images are app assets and synthetic stills. |
+| 010 §4, 16 KB plants | 49825393435 | All three plants failed as expected. |
+| 010 §7, iOS flow timings | the 10 counted runs | The longest attempt took 231 s, so `IOS_FLOW_TIMEOUT_MS` stays at 6 minutes (001 FR-016 note). |
+| 010 §8, documentation | this branch | 001 has dated notes on FR-007, FR-010, FR-016, FR-020 and SC-003. Each moved 009 task points to its outcome. |
+
+Planted failures: every plant in 009 SC-001 that this branch ran is in "Planted failures", and none was missed.
