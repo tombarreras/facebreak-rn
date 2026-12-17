@@ -1,74 +1,36 @@
-import type { Frame, FrameSource, FrameSourceError, FrameSourceState } from '@facebreak/core';
-import { FrameSourceFailure } from '@facebreak/core';
-import { act, render, screen } from '@testing-library/react-native';
+// 001's main-screen contract (contracts/test-build-launch.md) on the live screen that replaced the
+// placeholder (002 research A-20): main-screen is the root, frame-source-id and frame-count are in
+// the test-only diagnostics strip, and fixture errors still show frame-source-error.
+import { render, screen } from '@testing-library/react-native';
 
-import { MainScreen } from './MainScreen';
+import { LiveScreen } from './live/LiveScreen';
+import { emitFrame, liveHarness, settle } from './live/test-support/live-env';
 
-/** A frame source driven by the test. */
-class TestSource implements FrameSource {
-  state: FrameSourceState = 'idle';
-  private frameListeners = new Set<(f: Frame) => void>();
-  private errorListeners = new Set<(e: FrameSourceError) => void>();
-  private sequence = 0;
-  constructor(
-    readonly id: string,
-    private readonly startError?: FrameSourceError,
-  ) {}
-  start() {
-    if (this.startError) {
-      this.state = 'failed';
-      for (const l of this.errorListeners) l(this.startError);
-      return Promise.reject(new FrameSourceFailure(this.startError));
-    }
-    this.state = 'running';
-    return Promise.resolve();
-  }
-  stop() {
-    this.state = 'stopped';
-    return Promise.resolve();
-  }
-  subscribe(listener: (f: Frame) => void) {
-    this.frameListeners.add(listener);
-    return () => this.frameListeners.delete(listener);
-  }
-  onError(listener: (e: FrameSourceError) => void) {
-    this.errorListeners.add(listener);
-    return () => this.errorListeners.delete(listener);
-  }
-  emit() {
-    const frame: Frame = { width: 1, height: 1, data: new Uint8Array(4), sequence: this.sequence++, timestampMs: 0, sourceId: this.id };
-    for (const l of this.frameListeners) l(frame);
-  }
-}
-
-describe('MainScreen', () => {
-  it('renders main-screen with the fixture ID', async () => {
-    await render(<MainScreen source={new TestSource('synthetic/gradient')} />);
-    expect(await screen.findByTestId('main-screen')).toBeTruthy();
-    expect(screen.getByTestId('frame-source-id')).toHaveTextContent('synthetic/gradient');
+describe('LiveScreen keeps the 001 main-screen contract', () => {
+  it('renders main-screen with the source ID and a frame count of 0', async () => {
+    const h = liveHarness({ sourceId: 'synthetic/gradient' });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    expect(screen.getByTestId('main-screen')).toBeTruthy();
+    expect(screen.getByTestId('frame-source-id')).toHaveTextContent('test-source');
     expect(screen.getByTestId('frame-count')).toHaveTextContent('0');
   });
 
   it('counts frames as they arrive', async () => {
-    const source = new TestSource('synthetic/sequence-3');
-    await render(<MainScreen source={source} />);
-    await screen.findByTestId('main-screen');
-    await act(async () => {
-      source.emit();
-      source.emit();
-      source.emit();
-      await Promise.resolve();
-    });
+    const h = liveHarness();
+    h.detect.mockResolvedValue([]);
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    for (const t of [0, 200, 400]) await emitFrame(h.latest(), t);
     expect(screen.getByTestId('frame-count')).toHaveTextContent('3');
   });
 
   it('shows frame-source-error with the code and the fixture ID instead of a blank screen', async () => {
-    const error: FrameSourceError = {
-      code: 'fixture-not-found',
-      message: 'Fixture not found: synthetic/does-not-exist.',
-      fixtureId: 'synthetic/does-not-exist',
-    };
-    await render(<MainScreen source={new TestSource('synthetic/does-not-exist', error)} />);
+    const h = liveHarness({
+      startError: { code: 'fixture-not-found', message: 'Fixture not found: synthetic/does-not-exist.', fixtureId: 'synthetic/does-not-exist' },
+    });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
     const node = await screen.findByTestId('frame-source-error');
     expect(node).toHaveTextContent(/fixture-not-found/);
     expect(node).toHaveTextContent(/synthetic\/does-not-exist/);
@@ -76,9 +38,11 @@ describe('MainScreen', () => {
   });
 
   it('stops the source when unmounted', async () => {
-    const source = new TestSource('camera');
-    const view = await render(<MainScreen source={source} />);
-    await screen.findByTestId('main-screen');
+    const h = liveHarness();
+    const view = await render(<LiveScreen env={h.env} />);
+    await settle();
+    const source = h.latest();
+    expect(source.state).toBe('running');
     await view.unmount();
     expect(source.state).toBe('stopped');
   });

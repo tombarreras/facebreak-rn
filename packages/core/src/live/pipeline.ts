@@ -1,0 +1,250 @@
+// The live classification pipeline (contracts/live-pipeline.md; data-model.md LivePipeline).
+// Platform-free: camera and fake frames both enter here, and the ports do the native work.
+import type { ClassifierDefinition, Scores } from '../classifiers/definition.ts';
+import { classifierName } from '../classifiers/definition.ts';
+import type { Frame } from '../frames/frame-source.ts';
+import { cropFace } from '../geometry/bitmap-cropper.ts';
+import type { Rect } from '../geometry/face-box-expander.ts';
+import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
+import type { Messages } from '../i18n/messages.ts';
+import { buildInputTensor } from '../models/input-tensor.ts';
+import type { ModelName } from '../models/model-names.ts';
+import { AveragingWindow } from './averaging.ts';
+import type { LiveMetricsSnapshot } from './metrics.ts';
+import { LiveMetrics } from './metrics.ts';
+import type { ResetReason } from './reset.ts';
+import { MIN_FACE_RATIO, selectFace } from './select-face.ts';
+import type { LiveSettings } from './settings.ts';
+import { analysisWindowMs } from './settings.ts';
+
+export interface LivePipelinePorts {
+  /** Every face in the frame, frame pixel coordinates, detector order. May reject. */
+  detectFaces(frame: Frame): Promise<Rect[]>;
+  /** Scores per label (0..1), model label order. May reject. */
+  classify(model: ModelName, tensor: Uint8Array): Promise<Scores>;
+}
+
+export interface LivePipelineOptions {
+  readonly classifier: ClassifierDefinition;
+  /** analysisTimeS is used here. */
+  readonly settings: LiveSettings;
+  /** Localized fragments for the display rule. */
+  readonly messages: Messages;
+  /** Default 100 (FR-016). */
+  readonly throttleMs?: number;
+  /** Default 0.1 (FR-012). */
+  readonly minFaceRatio?: number;
+}
+
+export type FrameOutcome = 'dropped' | 'no-face' | 'tracked' | 'classified' | 'failed';
+
+export interface LiveViewState {
+  /** For coordinate mapping; null before the first processed frame. */
+  readonly frameSize: { readonly width: number; readonly height: number } | null;
+  /** The crop rectangle in frame coordinates; null when no face (FR-025). */
+  readonly box: Rect | null;
+  /** Display-rule output; empty when no face. */
+  readonly lines: readonly string[];
+  /** The last processed frame had no face. */
+  readonly noFace: boolean;
+  /** "<classifier name>. <lines>", "No face detected" or "" (FR-030). */
+  readonly accessibleText: string;
+  /** Classification has failed for a whole analysis window (A-3) or the model failed to load (A-24). */
+  readonly analysisError: boolean;
+  readonly metrics: LiveMetricsSnapshot;
+}
+
+export const DEFAULT_THROTTLE_MS = 100;
+
+/** Keeps the `count` highest-scoring labels (FR-039), in their original order. */
+export function keepTopLabels(scores: Scores, count: number): Record<string, number> {
+  const keep = new Set(
+    Object.entries(scores)
+      .map(([label, score], index) => ({ label, score, index }))
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .slice(0, Math.max(0, count))
+      .map((e) => e.label),
+  );
+  const out: Record<string, number> = {};
+  for (const [label, score] of Object.entries(scores)) if (keep.has(label)) out[label] = score;
+  return out;
+}
+
+export class LivePipeline {
+  private readonly ports: LivePipelinePorts;
+  private classifier: ClassifierDefinition;
+  private settings: LiveSettings;
+  private readonly messages: Messages;
+  private readonly throttleMs: number;
+  private readonly minFaceRatio: number;
+  private readonly window = new AveragingWindow();
+  private readonly metrics = new LiveMetrics();
+  private readonly listeners = new Set<(state: LiveViewState) => void>();
+  private busy = false;
+  /** Incremented by every reset; a frame started before a reset never publishes after it. */
+  private generation = 0;
+  private lastClassifiedAtMs = Number.NEGATIVE_INFINITY;
+  private firstFailureAtMs: number | null = null;
+  private hadFace = false;
+  private modelError = false;
+  private current: LiveViewState;
+
+  constructor(ports: LivePipelinePorts, options: LivePipelineOptions) {
+    this.ports = ports;
+    this.classifier = options.classifier;
+    this.settings = options.settings;
+    this.messages = options.messages;
+    this.throttleMs = options.throttleMs ?? DEFAULT_THROTTLE_MS;
+    this.minFaceRatio = options.minFaceRatio ?? MIN_FACE_RATIO;
+    this.current = this.compose({ frameSize: null, box: null, lines: [], noFace: false, analysisError: false });
+  }
+
+  get state(): LiveViewState {
+    return this.current;
+  }
+
+  get currentClassifier(): ClassifierDefinition {
+    return this.classifier;
+  }
+
+  subscribe(listener: (state: LiveViewState) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  /** Never rejects. Resolves after the frame is fully handled, or immediately when dropped (FR-015). */
+  async process(frame: Frame): Promise<FrameOutcome> {
+    if (this.busy) {
+      this.metrics.frameDropped();
+      this.publish({});
+      return 'dropped';
+    }
+    this.busy = true;
+    const generation = this.generation;
+    try {
+      return await this.handle(frame, generation);
+    } catch {
+      // Defensive: a bug in a display rule must not break the frame loop.
+      return generation === this.generation ? this.fail(frame) : 'dropped';
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  /** Clears the window, the lines, the throttle and the failure tracker (FR-018, SC-005). */
+  reset(reason: ResetReason): void {
+    this.generation += 1;
+    this.window.clear();
+    this.lastClassifiedAtMs = Number.NEGATIVE_INFINITY;
+    this.firstFailureAtMs = null;
+    this.hadFace = false;
+    if (reason === 'camera-restarted') this.metrics.reset();
+    if (reason === 'retry') this.modelError = false;
+    this.publish({ box: null, lines: [], noFace: reason === 'no-face', analysisError: this.modelError });
+  }
+
+  /** Switches the classifier; a different one resets the result (US3 AC2). */
+  setClassifier(classifier: ClassifierDefinition): void {
+    const changed = classifier.id !== this.classifier.id;
+    this.classifier = classifier;
+    if (changed) this.reset('classifier-changed');
+  }
+
+  /** New settings; a change of the analysis time resets the result. */
+  setSettings(settings: LiveSettings): void {
+    const changed = settings.analysisTimeS !== this.settings.analysisTimeS;
+    this.settings = settings;
+    if (changed) this.reset('analysis-time-changed');
+  }
+
+  /** The model could not be loaded (A-24): show "Analysis unavailable" at once. */
+  setModelError(failed: boolean): void {
+    this.modelError = failed;
+    this.publish({ analysisError: failed || this.current.analysisError });
+  }
+
+  private async handle(frame: Frame, generation: number): Promise<FrameOutcome> {
+    const frameSize = { width: frame.width, height: frame.height };
+    let faces: Rect[];
+    try {
+      faces = await this.ports.detectFaces(frame);
+    } catch {
+      if (generation !== this.generation) return 'dropped';
+      return this.fail(frame);
+    }
+    if (generation !== this.generation) return 'dropped';
+    this.metrics.frameProcessed(frame.timestampMs);
+
+    const face = selectFace(faces, frame.width, frame.height, this.minFaceRatio);
+    if (face === null) {
+      this.reset('no-face');
+      this.publish({ frameSize });
+      return 'no-face';
+    }
+
+    const classifier = this.classifier;
+    const box = expandedBoundingBox(face, frame.width, frame.height, classifier.primaryCropMode);
+    this.hadFace = true;
+    this.metrics.boxUpdated(frame.timestampMs);
+    this.publish({ frameSize, box, noFace: false });
+
+    if (frame.timestampMs < this.lastClassifiedAtMs + this.throttleMs) return 'tracked';
+    if (this.modelError) return 'failed';
+
+    const averaged = new Map<ModelName, Scores>();
+    const windowMs = analysisWindowMs(this.settings);
+    const merged: { model: ModelName; scores: Scores }[] = [];
+    for (const { model, cropMode } of classifier.models) {
+      let scores: Scores;
+      try {
+        scores = await this.ports.classify(model, buildInputTensor(cropFace(frame, face, cropMode)));
+      } catch {
+        if (generation !== this.generation) return 'dropped';
+        return this.fail(frame);
+      }
+      if (generation !== this.generation) return 'dropped';
+      merged.push({ model, scores: classifier.topLabels !== undefined ? keepTopLabels(scores, classifier.topLabels) : scores });
+    }
+    // Merge only after every model succeeded, so a failed frame adds no partial sample.
+    for (const { model, scores } of merged) averaged.set(model, this.window.merge(model, scores, frame.timestampMs, windowMs));
+
+    const lines = classifier.display(averaged, this.messages);
+    this.lastClassifiedAtMs = frame.timestampMs;
+    this.firstFailureAtMs = null;
+    this.metrics.resultPublished(frame.timestampMs);
+    this.publish({ lines, analysisError: false });
+    return 'classified';
+  }
+
+  /** A failed frame is dropped and the last lines stay; a long run of failures sets analysisError (A-3). */
+  private fail(frame: Frame): FrameOutcome {
+    if (this.hadFace) {
+      if (this.firstFailureAtMs === null) this.firstFailureAtMs = frame.timestampMs;
+      if (frame.timestampMs - this.firstFailureAtMs >= analysisWindowMs(this.settings)) {
+        this.publish({ analysisError: true });
+        return 'failed';
+      }
+    }
+    this.publish({});
+    return 'failed';
+  }
+
+  private publish(patch: Partial<Omit<LiveViewState, 'accessibleText' | 'metrics'>>): void {
+    const next = this.compose({
+      frameSize: patch.frameSize !== undefined ? patch.frameSize : this.current.frameSize,
+      box: patch.box !== undefined ? patch.box : this.current.box,
+      lines: patch.lines ?? this.current.lines,
+      noFace: patch.noFace ?? this.current.noFace,
+      analysisError: (patch.analysisError ?? this.current.analysisError) || this.modelError,
+    });
+    this.current = next;
+    for (const listener of [...this.listeners]) listener(next);
+  }
+
+  private compose(base: Omit<LiveViewState, 'accessibleText' | 'metrics'>): LiveViewState {
+    let accessibleText = '';
+    if (base.lines.length > 0) accessibleText = `${classifierName(this.classifier, this.messages)}. ${base.lines.join('. ')}`;
+    else if (base.noFace) accessibleText = this.messages('live.noFace');
+    return { ...base, accessibleText, metrics: this.metrics.snapshot() };
+  }
+}

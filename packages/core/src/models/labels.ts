@@ -120,3 +120,9 @@ export function extractLabels(modelBytes: Uint8Array): string[] {
     .map((line) => line.replace(/\r$/, ''))
     .filter((line) => line.trim() !== '');
 }
+
+/**
+ * AgeModel5's labels in output-tensor order (golden/models.lock.json): "1" to "100" and "Infant",
+ * sorted as strings. The Age display rule breaks score ties in this order (002 research A-8).
+ */
+export const AGE_MODEL5_LABELS: readonly string[] = ['Infant', ...Array.from({ length: 100 }, (_, i) => String(i + 1))].sort();

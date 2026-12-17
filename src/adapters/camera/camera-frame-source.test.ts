@@ -2,7 +2,7 @@ import type { Frame } from '@facebreak/core';
 import { validateFrameSequence } from '@facebreak/core';
 
 import type { CameraBackend, CameraFrameInput } from './camera-frame-source';
-import { CameraFrameSource, cameraFrameToRgba, visionCameraBackend } from './camera-frame-source';
+import { CameraFrameSource, cameraFrameToRgba, DEFAULT_MAX_SIZE, MAX_CAMERA_FPS, visionCameraBackend } from './camera-frame-source';
 
 // VisionCamera is mocked (research A-2): the real camera never runs in automation.
 jest.mock('react-native-vision-camera', () => ({
@@ -45,9 +45,11 @@ describe('CameraFrameSource', () => {
     expect(source.state).toBe('running');
   });
 
-  it('throttles to at most 5 fps, even when asked for more', async () => {
+  it('caps the rate at MAX_CAMERA_FPS = 15, even when asked for more (002 A-13)', async () => {
+    expect(MAX_CAMERA_FPS).toBe(15);
     let now = 0;
     const source = new CameraFrameSource({ backend: backend(), fps: 30, now: () => now });
+    expect(source.fps).toBe(15);
     const frames: Frame[] = [];
     source.subscribe((f) => frames.push(f));
     await source.start();
@@ -55,8 +57,12 @@ describe('CameraFrameSource', () => {
       source.pushFrame(bgraFrame(2, 2, [0, 0, 0, 255]));
       now += 1000 / 60;
     }
-    expect(frames.length).toBeLessThanOrEqual(5);
-    expect(frames.length).toBeGreaterThanOrEqual(4);
+    expect(frames.length).toBeLessThanOrEqual(15);
+    expect(frames.length).toBeGreaterThanOrEqual(14);
+  });
+
+  it('defaults to 15 fps', () => {
+    expect(new CameraFrameSource({ backend: backend() }).fps).toBe(15);
   });
 
   it('downscales large frames to the maximum size', () => {
@@ -64,6 +70,48 @@ describe('CameraFrameSource', () => {
     expect(out.width).toBe(360);
     expect(out.height).toBe(203);
     expect(out.data.length).toBe(360 * 203 * 4);
+  });
+
+  it('emits frames whose longest side is 480 by default (002 A-12)', async () => {
+    expect(DEFAULT_MAX_SIZE).toBe(480);
+    const source = new CameraFrameSource({ backend: backend() });
+    const frames: Frame[] = [];
+    source.subscribe((f) => frames.push(f));
+    await source.start();
+    source.pushFrame(bgraFrame(640, 480, [1, 2, 3, 255]));
+    expect(frames[0]).toMatchObject({ width: 480, height: 360 });
+  });
+
+  it('un-mirrors a mirrored buffer when asked', () => {
+    const rgba = new Uint8Array([1, 1, 1, 255, 2, 2, 2, 255]);
+    const input = { width: 2, height: 1, bytesPerRow: 8, pixelFormat: 'rgb-rgba-8-bit', getPixelBuffer: () => rgba.buffer };
+    expect([...cameraFrameToRgba(input, 10, true).data]).toEqual([2, 2, 2, 255, 1, 1, 1, 255]);
+    expect([...cameraFrameToRgba(input, 10, false).data]).toEqual([1, 1, 1, 255, 2, 2, 2, 255]);
+  });
+
+  it('pushRgba emits frames converted on the frame thread, with the same throttle', async () => {
+    let now = 0;
+    const source = new CameraFrameSource({ backend: backend(), now: () => now });
+    const frames: Frame[] = [];
+    source.subscribe((f) => frames.push(f));
+    await source.start();
+    const pixels = { width: 1, height: 1, data: new Uint8Array([1, 2, 3, 255]) };
+    source.pushRgba(pixels);
+    now += 10;
+    expect(source.pushRgba(pixels)).toBeUndefined();
+    now += 100;
+    source.pushRgba(pixels);
+    expect(frames).toHaveLength(2);
+  });
+
+  it('fail() reports a device error as camera-unavailable', async () => {
+    const source = new CameraFrameSource({ backend: backend() });
+    const errors: unknown[] = [];
+    source.onError((e) => errors.push(e));
+    await source.start();
+    source.fail('camera in use');
+    expect(errors).toEqual([{ code: 'camera-unavailable', message: 'camera in use' }]);
+    expect(source.state).toBe('failed');
   });
 
   it('reads RGBA and RGB pixel formats and rejects YUV', () => {
@@ -82,11 +130,12 @@ describe('CameraFrameSource', () => {
     expect(source.state).toBe('failed');
   });
 
-  it('asks for the permission when not determined, and fails when refused', async () => {
-    const requestPermission = jest.fn(() => Promise.resolve(false));
-    const source = new CameraFrameSource({ backend: backend({ permissionStatus: () => 'not-determined', requestPermission }) });
+  // 002 research §3: the screen owns the prompt (FR-001, FR-002); start() never asks.
+  it.each(['not-determined', 'restricted'] as const)('never asks for the permission and fails with permission-denied when %s', async (status) => {
+    const requestPermission = jest.fn(() => Promise.resolve(true));
+    const source = new CameraFrameSource({ backend: backend({ permissionStatus: () => status, requestPermission }) });
     await expect(source.start()).rejects.toMatchObject({ code: 'permission-denied' });
-    expect(requestPermission).toHaveBeenCalled();
+    expect(requestPermission).not.toHaveBeenCalled();
   });
 
   it('fails with camera-unavailable when there is no device', async () => {

@@ -1,24 +1,29 @@
-import { LaunchArgumentsError, parseLaunchArgs, readLaunchConfig } from './launch-args';
+import { LaunchArgumentsError, parseLaunchArgs, PRODUCTION_LIVE_OPTIONS, readLaunchConfig } from './launch-args';
+
+// 002 contracts/test-launch.md defaults.
+const CAMERA_LIVE = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default' };
+const FAKE_LIVE = { cameraPermission: 'granted', permissionAnswer: 'grant', cameras: { front: true, back: true }, catalogue: 'default' };
 
 const mockValue = jest.fn((): Record<string, unknown> => ({}));
 jest.mock('react-native-launch-arguments', () => ({ LaunchArguments: { value: () => mockValue() } }));
 const mockedValue = mockValue;
 
 describe('parseLaunchArgs', () => {
-  it('uses the contract defaults: mode app, the camera, fps 5', () => {
-    expect(parseLaunchArgs({}, 'test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 5 } });
+  it('uses the contract defaults: mode app, the camera at 15 fps (002 A-13), the real permission and cameras', () => {
+    expect(parseLaunchArgs({}, 'test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 15 }, live: CAMERA_LIVE });
   });
 
   it('parses the fake source with its fixture, loop and fps', () => {
     expect(
       parseLaunchArgs({ frameSource: 'fake', fixture: 'synthetic/sequence-3', loop: 'false', fps: '2' }, 'test'),
-    ).toEqual({ mode: 'app', frameSource: { kind: 'fake', fixtureId: 'synthetic/sequence-3', loop: false, fps: 2 } });
+    ).toEqual({ mode: 'app', frameSource: { kind: 'fake', fixtureId: 'synthetic/sequence-3', loop: false, fps: 2 }, live: FAKE_LIVE });
   });
 
   it('accepts booleans and numbers as the native module may parse them', () => {
     expect(parseLaunchArgs({ frameSource: 'fake', fixture: 'synthetic/gradient', loop: true, fps: 10 }, 'development')).toEqual({
       mode: 'app',
       frameSource: { kind: 'fake', fixtureId: 'synthetic/gradient', loop: true, fps: 10 },
+      live: FAKE_LIVE,
     });
   });
 
@@ -29,7 +34,8 @@ describe('parseLaunchArgs', () => {
   it('parses golden mode with its level and model list', () => {
     expect(parseLaunchArgs({ mode: 'golden', goldenLevel: 'model', goldenModels: 'JawModel5, AgeModel5' }, 'test')).toEqual({
       mode: 'golden',
-      frameSource: { kind: 'camera', fps: 5 },
+      frameSource: { kind: 'camera', fps: 15 },
+      live: CAMERA_LIVE,
       golden: { level: 'model', models: ['JawModel5', 'AgeModel5'] },
     });
     expect(parseLaunchArgs({ mode: 'golden' }, 'test').golden).toEqual({ level: 'all' });
@@ -43,6 +49,11 @@ describe('parseLaunchArgs', () => {
     [{ frameSource: 'fake', fixture: 'x', loop: 'maybe' }, 'loop'],
     [{ mode: 'golden', goldenLevel: 'everything' }, 'goldenLevel'],
     [{ fixture: { nested: true } }, 'fixture'],
+    [{ frameSource: 'fake', fixture: 'synthetic/gradient,,age/pipeline-03' }, 'fixture'],
+    [{ frameSource: 'fake', fixture: 'x', cameraPermission: 'maybe' }, 'cameraPermission'],
+    [{ frameSource: 'fake', fixture: 'x', permissionAnswer: 'later' }, 'permissionAnswer'],
+    [{ frameSource: 'fake', fixture: 'x', cameras: 'side' }, 'cameras'],
+    [{ frameSource: 'fake', fixture: 'x', catalogue: 'premium' }, 'catalogue'],
   ])('rejects %j with a typed error naming %s', (raw, argument) => {
     expect(() => parseLaunchArgs(raw, 'test')).toThrow(LaunchArgumentsError);
     try {
@@ -52,12 +63,40 @@ describe('parseLaunchArgs', () => {
     }
   });
 
+  // 002 A-16: a comma-separated fixture list is one sequence.
+  it('accepts a comma-separated fixture list', () => {
+    expect(parseLaunchArgs({ frameSource: 'fake', fixture: 'age/pipeline-03,synthetic/gradient', loop: 'false' }, 'test').frameSource).toEqual({
+      kind: 'fake',
+      fixtureId: 'age/pipeline-03,synthetic/gradient',
+      fps: 5,
+      loop: false,
+    });
+  });
+
+  it('parses the live arguments (002 contracts/test-launch.md)', () => {
+    const live = (args: Record<string, string>) => parseLaunchArgs({ frameSource: 'fake', fixture: 'x', ...args }, 'test').live;
+    expect(live({ cameraPermission: 'not-asked', permissionAnswer: 'deny-permanently', cameras: 'none', catalogue: 'test' })).toEqual({
+      cameraPermission: 'not-asked',
+      permissionAnswer: 'deny-permanently',
+      cameras: { front: false, back: false },
+      catalogue: 'test',
+    });
+    expect(live({ cameras: 'front' }).cameras).toEqual({ front: true, back: false });
+    expect(live({ cameras: 'back' }).cameras).toEqual({ front: false, back: true });
+    expect(live({ cameras: 'front, back' }).cameras).toEqual({ front: true, back: true });
+    expect(live({ cameraPermission: 'real' }).cameraPermission).toBe('real');
+    for (const state of ['granted', 'denied', 'permanently-denied'] as const) expect(live({ cameraPermission: state }).cameraPermission).toBe(state);
+    expect(live({ permissionAnswer: 'deny' }).permissionAnswer).toBe('deny');
+    expect(parseLaunchArgs({ cameraPermission: 'denied' }, 'test').live.cameraPermission).toBe('denied');
+  });
+
   it('ignores every argument in production', () => {
-    expect(parseLaunchArgs({ mode: 'golden', frameSource: 'fake', fixture: 'synthetic/gradient' }, 'production')).toEqual({
+    expect(parseLaunchArgs({ mode: 'golden', frameSource: 'fake', fixture: 'synthetic/gradient', cameraPermission: 'denied', catalogue: 'test' }, 'production')).toEqual({
       mode: 'app',
       frameSource: { kind: 'camera' },
+      live: PRODUCTION_LIVE_OPTIONS,
     });
-    expect(parseLaunchArgs({ mode: 'nonsense' }, 'production')).toEqual({ mode: 'app', frameSource: { kind: 'camera' } });
+    expect(parseLaunchArgs({ mode: 'nonsense' }, 'production')).toEqual({ mode: 'app', frameSource: { kind: 'camera' }, live: PRODUCTION_LIVE_OPTIONS });
   });
 });
 
@@ -70,7 +109,7 @@ describe('readLaunchConfig', () => {
   it('does not read them in production', () => {
     mockedValue.mockClear();
     mockedValue.mockReturnValue({ frameSource: 'fake', fixture: 'synthetic/gradient' });
-    expect(readLaunchConfig('production')).toEqual({ mode: 'app', frameSource: { kind: 'camera' } });
+    expect(readLaunchConfig('production')).toEqual({ mode: 'app', frameSource: { kind: 'camera' }, live: PRODUCTION_LIVE_OPTIONS });
     expect(mockedValue).not.toHaveBeenCalled();
   });
 
@@ -78,6 +117,6 @@ describe('readLaunchConfig', () => {
     mockedValue.mockImplementation(() => {
       throw new Error('not linked');
     });
-    expect(readLaunchConfig('test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 5 } });
+    expect(readLaunchConfig('test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 15 }, live: CAMERA_LIVE });
   });
 });

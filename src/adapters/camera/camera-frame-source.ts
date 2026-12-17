@@ -1,9 +1,10 @@
-// CameraFrameSource: VisionCamera 5 frames -> downscaled RGBA `Frame`s at no more than 5 fps
-// (research §4, A-2, A-3). The adapter only moves data: permission and device checks come from
-// the VisionCamera factory, and the camera view's frame output calls `pushFrame` for each camera
-// frame. It is never run in automation; Jest covers it with VisionCamera mocked.
-import type { Frame, FrameSource, FrameSourceError, FrameSourceState } from '@facebreak/core';
-import { CAMERA_SOURCE_ID, DEFAULT_FPS, FrameSourceController, FrameSourceFailure } from '@facebreak/core';
+// CameraFrameSource: VisionCamera 5 frames -> downscaled RGBA `Frame`s at no more than 15 fps
+// (002 research §3, A-12, A-13). The adapter only moves data: the live screen owns the permission
+// prompt (FR-001, FR-002), so start() never asks; the camera view's frame output converts each
+// camera frame (on the frame thread) and hands the copy to `pushRgba`. It is never run in
+// automation; Jest covers it with VisionCamera mocked.
+import type { Frame, FrameSource, FrameSourceError, FrameSourceState, Lens } from '@facebreak/core';
+import { CAMERA_SOURCE_ID, DEFAULT_CAMERA_FPS, FrameSourceController, FrameSourceFailure } from '@facebreak/core';
 import { VisionCamera } from 'react-native-vision-camera';
 
 /** The parts of VisionCamera's CameraFactory this adapter uses. */
@@ -22,6 +23,12 @@ export interface CameraFrameInput {
   getPixelBuffer(): ArrayBuffer;
 }
 
+export interface RgbaPixels {
+  readonly width: number;
+  readonly height: number;
+  readonly data: Uint8Array;
+}
+
 export const visionCameraBackend: CameraBackend = {
   permissionStatus: () => VisionCamera.cameraPermissionStatus,
   requestPermission: () => VisionCamera.requestCameraPermission(),
@@ -37,21 +44,30 @@ export interface CameraFrameSourceOptions {
   readonly maxSize?: number;
   readonly backend?: CameraBackend;
   readonly now?: () => number;
+  /** The camera this source streams from; the camera view selects the device by it. */
+  readonly lens?: Lens;
 }
 
-export const MAX_CAMERA_FPS = 5;
-export const DEFAULT_MAX_SIZE = 360;
+/** At most 15 frames a second reach JavaScript (A-13); the pipeline drops frames while busy. */
+export const MAX_CAMERA_FPS = 15;
+/** Native analysed 480x360 frames (inventory §2, A-12). */
+export const DEFAULT_MAX_SIZE = 480;
 
-/** Converts an 8-bit RGB camera buffer to RGBA8, scaled with nearest-neighbour sampling. */
-export function cameraFrameToRgba(input: CameraFrameInput, maxSize: number): { width: number; height: number; data: Uint8Array } {
-  const order: Record<string, [number, number, number, number] | undefined> = {
-    'rgb-rgba-8-bit': [0, 1, 2, 4],
-    'rgb-bgra-8-bit': [2, 1, 0, 4],
-    'rgb-rgb-8-bit': [0, 1, 2, 3],
-  };
-  const layout = order[input.pixelFormat];
-  if (!layout) throw new Error(`unsupported camera pixel format ${input.pixelFormat}; request an RGB frame output`);
-  const [r, g, b, step] = layout;
+/**
+ * Converts an 8-bit RGB camera buffer to RGBA8, scaled with nearest-neighbour sampling.
+ * `flipHorizontal` un-mirrors a buffer the camera mirrored, so frames are always unmirrored.
+ * A worklet: it runs on the camera's frame thread.
+ */
+export function cameraFrameToRgba(input: CameraFrameInput, maxSize: number, flipHorizontal = false): RgbaPixels {
+  'worklet';
+  let r: number;
+  let g: number;
+  let b: number;
+  let step: number;
+  if (input.pixelFormat === 'rgb-rgba-8-bit') [r, g, b, step] = [0, 1, 2, 4];
+  else if (input.pixelFormat === 'rgb-bgra-8-bit') [r, g, b, step] = [2, 1, 0, 4];
+  else if (input.pixelFormat === 'rgb-rgb-8-bit') [r, g, b, step] = [0, 1, 2, 3];
+  else throw new Error(`unsupported camera pixel format ${input.pixelFormat}; request an RGB frame output`);
   const source = new Uint8Array(input.getPixelBuffer());
   const scale = Math.min(1, maxSize / Math.max(input.width, input.height));
   const width = Math.max(1, Math.round(input.width * scale));
@@ -61,7 +77,7 @@ export function cameraFrameToRgba(input: CameraFrameInput, maxSize: number): { w
     const sy = Math.min(input.height - 1, Math.floor((y * input.height) / height));
     for (let x = 0; x < width; x++) {
       const sx = Math.min(input.width - 1, Math.floor((x * input.width) / width));
-      const i = sy * input.bytesPerRow + sx * step;
+      const i = sy * input.bytesPerRow + (flipHorizontal ? input.width - 1 - sx : sx) * step;
       const o = (y * width + x) * 4;
       data[o] = source[i + r] ?? 0;
       data[o + 1] = source[i + g] ?? 0;
@@ -74,17 +90,21 @@ export function cameraFrameToRgba(input: CameraFrameInput, maxSize: number): { w
 
 export class CameraFrameSource implements FrameSource {
   readonly id = CAMERA_SOURCE_ID;
+  /** Frames per second delivered to JavaScript. */
+  readonly fps: number;
+  readonly maxSize: number;
+  readonly lens: Lens | undefined;
   private readonly controller: FrameSourceController;
   private readonly backend: CameraBackend;
   private readonly intervalMs: number;
-  private readonly maxSize: number;
   private readonly now: () => number;
   private lastEmit = Number.NEGATIVE_INFINITY;
 
   constructor(options: CameraFrameSourceOptions = {}) {
-    const fps = Math.min(options.fps ?? DEFAULT_FPS, MAX_CAMERA_FPS);
-    this.intervalMs = 1000 / fps;
+    this.fps = Math.min(options.fps ?? DEFAULT_CAMERA_FPS, MAX_CAMERA_FPS);
+    this.intervalMs = 1000 / this.fps;
     this.maxSize = options.maxSize ?? DEFAULT_MAX_SIZE;
+    this.lens = options.lens;
     this.backend = options.backend ?? visionCameraBackend;
     this.now = options.now ?? (() => Date.now());
     this.controller = new FrameSourceController({ sourceId: CAMERA_SOURCE_ID, now: this.now });
@@ -102,13 +122,13 @@ export class CameraFrameSource implements FrameSource {
     return this.controller.onError(listener);
   }
 
+  /** Never asks for the permission (the screen does, FR-001): fails with permission-denied unless it is granted. */
   async start(): Promise<void> {
     const state = this.controller.state;
     if (state === 'running' || state === 'starting') return;
     if (state === 'failed') throw new FrameSourceFailure(this.controller.error ?? { code: 'camera-unavailable', message: 'failed' });
     this.controller.apply('start');
-    let status = this.backend.permissionStatus();
-    if (status === 'not-determined') status = (await this.backend.requestPermission()) ? 'authorized' : 'denied';
+    const status = this.backend.permissionStatus();
     if (status !== 'authorized') {
       return this.failWith({ code: 'permission-denied', message: `Camera permission ${status}.` });
     }
@@ -122,18 +142,33 @@ export class CameraFrameSource implements FrameSource {
     return Promise.resolve();
   }
 
+  /** The camera view reports a device error (camera busy, hardware error). */
+  fail(message: string): void {
+    this.controller.fail({ code: 'camera-unavailable', message });
+  }
+
   /**
-   * Called by the camera view for each camera frame. Emits at most one frame per 1/fps seconds;
-   * returns the emitted frame, or undefined when the frame was throttled or the source is not
-   * running.
+   * Called for each camera frame when the conversion runs on JavaScript. Emits at most one frame
+   * per 1/fps seconds; returns the emitted frame, or undefined when throttled or not running.
    */
   pushFrame(input: CameraFrameInput): Frame | undefined {
-    const state = this.controller.state;
-    if (state !== 'starting' && state !== 'running') return undefined;
-    const now = this.now();
-    if (now - this.lastEmit < this.intervalMs) return undefined;
-    this.lastEmit = now;
+    if (!this.accepts()) return undefined;
     return this.controller.emit(cameraFrameToRgba(input, this.maxSize));
+  }
+
+  /** Called with a frame the frame thread already converted (cameraFrameToRgba); same throttle. */
+  pushRgba(pixels: RgbaPixels): Frame | undefined {
+    if (!this.accepts()) return undefined;
+    return this.controller.emit(pixels);
+  }
+
+  private accepts(): boolean {
+    const state = this.controller.state;
+    if (state !== 'starting' && state !== 'running') return false;
+    const now = this.now();
+    if (now - this.lastEmit < this.intervalMs) return false;
+    this.lastEmit = now;
+    return true;
   }
 
   private failWith(error: FrameSourceError): Promise<never> {

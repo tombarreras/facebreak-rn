@@ -1,33 +1,45 @@
-import type { FrameSourceError } from '@facebreak/core';
-import { Redirect } from 'expo-router';
-import { useMemo } from 'react';
+// The launcher screen: FaceBreak's live camera screen (002), or the golden runner in test builds.
+import { Redirect, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
 
-import { createFrameSource } from '../src/adapters/frame-source-factory';
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
 import { FrameSourceErrorScreen } from '../src/ui/FrameSourceErrorScreen';
-import { MainScreen } from '../src/ui/MainScreen';
+import { createLiveEnvironment } from '../src/ui/live/live-environment';
+import { LiveScreen } from '../src/ui/live/LiveScreen';
+import type { LiveEnvironment } from '../src/ui/live/use-live-session';
 
 type Startup =
-  | { readonly kind: 'main'; readonly source: ReturnType<typeof createFrameSource> }
+  | { readonly kind: 'live'; readonly env: LiveEnvironment }
   | { readonly kind: 'golden' }
-  | { readonly kind: 'error'; readonly error: FrameSourceError };
+  | { readonly kind: 'error'; readonly message: string };
 
 function startup(): Startup {
   const variant = appVariant();
   try {
     const config = readLaunchConfig(variant);
     if (config.mode === 'golden') return { kind: 'golden' };
-    return { kind: 'main', source: createFrameSource(config.frameSource, variant) };
+    return { kind: 'live', env: createLiveEnvironment(config, variant) };
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return { kind: 'error', error: { code: 'camera-unavailable', message } };
+    return { kind: 'error', message: error instanceof Error ? error.message : String(error) };
   }
+}
+
+function FocusedLiveScreen({ env }: { readonly env: LiveEnvironment }) {
+  // FR-036: the camera is released while another screen covers this one.
+  const [focused, setFocused] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+  return <LiveScreen env={env} focused={focused} />;
 }
 
 export default function Index() {
   const state = useMemo(() => startup(), []);
   if (state.kind === 'golden') return <Redirect href="/golden" />;
-  if (state.kind === 'error') return <FrameSourceErrorScreen error={state.error} />;
-  return <MainScreen source={state.source} />;
+  if (state.kind === 'error') return <FrameSourceErrorScreen error={{ code: 'camera-unavailable', message: state.message }} />;
+  return <FocusedLiveScreen env={state.env} />;
 }

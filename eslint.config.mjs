@@ -21,6 +21,10 @@ export default tseslint.config(
     ignores: [
       'android/**',
       'ios/**',
+      // Native sources and build output of local Expo modules; their TypeScript (modules/*/index.ts)
+      // is linted with the app project (tsconfig.json includes modules/).
+      'modules/*/android/**',
+      'modules/*/ios/**',
       'artifacts/**',
       'node_modules/**',
       '**/*.generated.ts',

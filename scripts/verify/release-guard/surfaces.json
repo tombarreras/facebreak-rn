@@ -2,12 +2,28 @@
   "version": 1,
   "surfaces": [
     {
+      "name": "fake-camera-environment",
+      "spec": "002-live-camera-classification",
+      "requirement": "FR-040",
+      "kind": "code",
+      "markers": ["FACEBREAK_FAKE_CAMERA_ENV"],
+      "modules": ["fake-camera-environment.ts"]
+    },
+    {
       "name": "fake-frame-source",
       "spec": "001-test-ci-foundation",
       "requirement": "FR-006",
       "kind": "code",
       "markers": ["FACEBREAK_FAKE_FRAME_SOURCE"],
       "modules": ["fake-frame-source.ts", "fixture-assets.ts"]
+    },
+    {
+      "name": "fake-preview",
+      "spec": "002-live-camera-classification",
+      "requirement": "FR-040",
+      "kind": "code",
+      "markers": ["FACEBREAK_FAKE_PREVIEW"],
+      "modules": ["fake-preview.tsx"]
     },
     {
       "name": "golden-runner",
@@ -24,6 +40,22 @@
       "kind": "code",
       "markers": ["FACEBREAK_TEST_ASSET_MAP"],
       "modules": ["fixtures.generated.ts", "models.generated.ts"]
+    },
+    {
+      "name": "test-catalogue",
+      "spec": "002-live-camera-classification",
+      "requirement": "FR-040",
+      "kind": "code",
+      "markers": ["FACEBREAK_TEST_CATALOGUE"],
+      "modules": ["test-catalogue.ts"]
+    },
+    {
+      "name": "test-diagnostics",
+      "spec": "002-live-camera-classification",
+      "requirement": "FR-040",
+      "kind": "code",
+      "markers": ["FACEBREAK_TEST_DIAGNOSTICS"],
+      "modules": ["test-diagnostics.tsx"]
     }
   ]
 }

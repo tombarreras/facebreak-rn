@@ -1,7 +1,7 @@
 // Face detection on still images with ML Kit (research §5.7), using the native app's options:
 // minFaceSize 0.1, no landmarks, contours or classification, accurate mode for stills.
 import type { Rect } from '@facebreak/core';
-import { largestFace } from '@facebreak/core';
+import { selectFace } from '@facebreak/core';
 import FaceDetection from '@react-native-ml-kit/face-detection';
 
 export const DETECTOR_OPTIONS = {
@@ -24,7 +24,10 @@ export async function detectFaces(imageUri: string): Promise<Rect[]> {
   }));
 }
 
-/** The bounding box of the largest face in the image at `imageUri`, or null when there is none. */
-export async function detectLargestFace(imageUri: string): Promise<Rect | null> {
-  return largestFace(await detectFaces(imageUri));
+/**
+ * The face the live screen would classify in the `width` x `height` image at `imageUri` (002
+ * FR-041: selectFace), or null when there is none.
+ */
+export async function detectSelectedFace(imageUri: string, width: number, height: number): Promise<Rect | null> {
+  return selectFace(await detectFaces(imageUri), width, height);
 }

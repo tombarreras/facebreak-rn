@@ -3,7 +3,7 @@
 // golden-results.json (contracts/golden-formats.md) to the documents directory. Test-only: in
 // production builds this module is replaced by src/testing-stub/golden-runner.ts.
 import type { FaceCensus, FixtureManifest, GoldenLevel, GoldenPlatform, GoldenResult, GoldenResults, ModelsLock, Rect } from '@facebreak/core';
-import { buildInputTensor, cropFace, decodePngToRgba, faceCensus, inputSha256, largestFace, parseFixtureManifest, parseModelsLock, topLabelsOf } from '@facebreak/core';
+import { buildInputTensor, cropFace, decodePngToRgba, faceCensus, inputSha256, parseFixtureManifest, parseModelsLock, selectFace, topLabelsOf } from '@facebreak/core';
 
 import type { ModelRunner } from '../adapters/tflite/tflite-runner';
 
@@ -29,7 +29,7 @@ export interface GoldenRunnerDeps {
   readonly modelSha256: (name: string) => Promise<string>;
   /** The fixture PNG bytes and a file URI for the face detector. */
   readonly readFixture: (fixtureId: string) => Promise<{ readonly png: Uint8Array; readonly uri: string }>;
-  readonly detectFace: (uri: string) => Promise<Rect | null>;
+  readonly detectFace: (uri: string, width: number, height: number) => Promise<Rect | null>;
   /** Every face in the image (009 FR-017); when present it is used instead of detectFace. */
   readonly detectFaces?: (uri: string) => Promise<Rect[]>;
   readonly writeResults: (json: string) => Promise<void>;
@@ -92,14 +92,17 @@ export async function runGolden(options: GoldenRunOptions, deps: GoldenRunnerDep
         if (detectorUnavailable !== null) continue;
         let face: Rect | null;
         try {
-          // 009 FR-017: classify the largest face, and record the census from every face found.
+          // 009 FR-017: record the census from every face found. 002 FR-041: classify the face the
+          // live screen would pick (selectFace), in both branches.
           if (deps.detectFaces) {
             const faces = await deps.detectFaces(uri);
-            face = largestFace(faces);
+            face = selectFace(faces, image.width, image.height);
             census = faceCensus(faces);
           } else {
-            face = await deps.detectFace(uri);
-            census = faceCensus(face ? [face] : []);
+            const single = await deps.detectFace(uri, image.width, image.height);
+            const faces = single ? [single] : [];
+            face = selectFace(faces, image.width, image.height);
+            census = faceCensus(faces);
           }
         } catch (e) {
           // Research A-13: ML Kit may be unavailable on the iOS simulator. The pipeline level is
@@ -182,7 +185,7 @@ export async function createDeviceGoldenDeps(): Promise<Omit<GoldenRunnerDeps, '
       const { bytes, uri } = await assets.readAssetWithUri(id);
       return { png: bytes, uri };
     },
-    detectFace: (uri) => detector.detectLargestFace(uri),
+    detectFace: (uri, width, height) => detector.detectSelectedFace(uri, width, height),
     detectFaces: (uri) => detector.detectFaces(uri),
     writeResults: async (json) => {
       const file = new File(Paths.document, RESULTS_FILE);

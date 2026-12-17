@@ -81,6 +81,7 @@ describe('src/testing/models.generated.ts', () => {
     rmSync(root, { recursive: true, force: true });
   });
   const models = () => readFileSync(join(root, 'src', 'testing', 'models.generated.ts'), 'utf8');
+  const appModels = () => readFileSync(join(root, 'src', 'adapters', 'models', 'bundled-models.generated.ts'), 'utf8');
 
   it('writes one require() per assets/models/*.tflite, keyed by model name', () => {
     mkdirSync(join(root, 'assets', 'models'), { recursive: true });
@@ -97,5 +98,16 @@ describe('src/testing/models.generated.ts', () => {
     expect(() => generateFixtureMap(root)).not.toThrow();
     expect(models()).toContain('export const MODEL_ASSETS');
     expect(models()).not.toContain('require(');
+    expect(appModels()).toContain('export const BUNDLED_MODELS');
+    expect(appModels()).not.toContain('require(');
+  });
+
+  // 002 research A-26: the live screen loads its models from a map every variant bundles.
+  it('writes the app model map with the same models and no test-only marker', () => {
+    mkdirSync(join(root, 'assets', 'models'), { recursive: true });
+    writeFileSync(join(root, 'assets', 'models', 'AgeModel5.tflite'), 'x');
+    generateFixtureMap(root);
+    expect(appModels()).toContain('"AgeModel5": require("../../../assets/models/AgeModel5.tflite") as number,');
+    expect(appModels()).not.toContain('FACEBREAK_');
   });
 });

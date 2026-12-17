@@ -1,14 +1,33 @@
 // Launch arguments of the test and development builds (contracts/test-build-launch.md), read with
 // react-native-launch-arguments. The production variant ignores all of them.
-import type { AppVariant, FrameSourceConfig } from '@facebreak/core';
+import type { AppVariant, CameraSet, FrameSourceConfig } from '@facebreak/core';
 import { FrameSourceConfigError, parseFrameSourceConfig } from '@facebreak/core';
 import { LaunchArguments } from 'react-native-launch-arguments';
 
 export type GoldenLevel = 'model' | 'pipeline' | 'all';
 
+/** Injected camera permission (002 contracts/test-launch.md, A-19); `real` uses the OS permission. */
+export type InjectedPermission = 'real' | 'not-asked' | 'granted' | 'denied' | 'permanently-denied';
+/** What the fake system prompt answers. */
+export type PermissionAnswerArgument = 'grant' | 'deny' | 'deny-permanently';
+/** Injected cameras, or `real` for the device's cameras. */
+export type CamerasArgument = 'real' | CameraSet;
+export type CatalogueArgument = 'default' | 'test';
+
+/** The live screen's test-only launch arguments (002 contracts/test-launch.md). */
+export interface LiveLaunchOptions {
+  readonly cameraPermission: InjectedPermission;
+  readonly permissionAnswer: PermissionAnswerArgument;
+  readonly cameras: CamerasArgument;
+  readonly catalogue: CatalogueArgument;
+}
+
+export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default' };
+
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
   readonly frameSource: FrameSourceConfig;
+  readonly live: LiveLaunchOptions;
   /** Set when mode is golden. */
   readonly golden?: { readonly level: GoldenLevel; readonly models?: readonly string[] };
 }
@@ -22,7 +41,7 @@ export class LaunchArgumentsError extends Error {
   }
 }
 
-export const PRODUCTION_LAUNCH_CONFIG: LaunchConfig = { mode: 'app', frameSource: { kind: 'camera' } };
+export const PRODUCTION_LAUNCH_CONFIG: LaunchConfig = { mode: 'app', frameSource: { kind: 'camera' }, live: PRODUCTION_LIVE_OPTIONS };
 
 type RawArgs = Readonly<Record<string, unknown>>;
 
@@ -32,6 +51,41 @@ function text(raw: RawArgs, name: string): string | undefined {
   if (typeof value === 'string') return value.trim();
   if (typeof value === 'number' || typeof value === 'boolean') return String(value);
   throw new LaunchArgumentsError(name, `expected a string (got ${typeof value})`);
+}
+
+function oneOf<T extends string>(raw: RawArgs, name: string, allowed: readonly T[], fallback: T): T {
+  const value = text(raw, name);
+  if (value === undefined || value === '') return fallback;
+  if (!(allowed as readonly string[]).includes(value)) {
+    throw new LaunchArgumentsError(name, `expected ${allowed.join(', ')} (got "${value}")`);
+  }
+  return value as T;
+}
+
+const CAMERA_SETS: Readonly<Record<string, CameraSet>> = {
+  'front,back': { front: true, back: true },
+  front: { front: true, back: false },
+  back: { front: false, back: true },
+  none: { front: false, back: false },
+};
+
+function parseCameras(raw: RawArgs, fake: boolean): CamerasArgument {
+  const value = text(raw, 'cameras')?.replace(/\s+/g, '');
+  if (value === undefined || value === '') return fake ? { front: true, back: true } : 'real';
+  if (value === 'real') return 'real';
+  const set = CAMERA_SETS[value];
+  if (!set) throw new LaunchArgumentsError('cameras', `expected front,back, front, back or none (got "${value}")`);
+  return set;
+}
+
+/** The live screen's arguments, with the contract defaults for the fake source and the camera. */
+export function parseLiveOptions(raw: RawArgs, fake: boolean): LiveLaunchOptions {
+  return {
+    cameraPermission: oneOf<InjectedPermission>(raw, 'cameraPermission', ['real', 'not-asked', 'granted', 'denied', 'permanently-denied'], fake ? 'granted' : 'real'),
+    permissionAnswer: oneOf<PermissionAnswerArgument>(raw, 'permissionAnswer', ['grant', 'deny', 'deny-permanently'], 'grant'),
+    cameras: parseCameras(raw, fake),
+    catalogue: oneOf<CatalogueArgument>(raw, 'catalogue', ['default', 'test'], 'default'),
+  };
 }
 
 /** Parses raw launch arguments into a typed configuration, with the contract defaults. */
@@ -56,7 +110,12 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
     throw error;
   }
 
-  if (mode === 'app') return { mode, frameSource };
+  if (frameSource.kind === 'fake' && frameSource.fixtureId.split(',').some((id) => id.trim() === '')) {
+    throw new LaunchArgumentsError('fixture', `a fixture list must not have empty IDs (got "${frameSource.fixtureId}")`);
+  }
+  const live = parseLiveOptions(raw, frameSource.kind === 'fake');
+
+  if (mode === 'app') return { mode, frameSource, live };
 
   const level = text(raw, 'goldenLevel') ?? 'all';
   if (level !== 'model' && level !== 'pipeline' && level !== 'all') {
@@ -66,7 +125,7 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
     ?.split(',')
     .map((m) => m.trim())
     .filter((m) => m !== '');
-  return { mode, frameSource, golden: { level, ...(models && models.length > 0 ? { models } : {}) } };
+  return { mode, frameSource, live, golden: { level, ...(models && models.length > 0 ? { models } : {}) } };
 }
 
 /** Reads the launch arguments of this process. A missing native module gives no arguments. */

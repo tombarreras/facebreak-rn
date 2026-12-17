@@ -162,6 +162,38 @@ describe('runGolden face census (009 FR-014, FR-017)', () => {
     expect(parseGoldenResults(JSON.parse(JSON.stringify(viaFaces)))).toEqual(viaFaces);
   });
 
+  it('classifies the face selectFace picks: the nearer the centre of two equal faces (002 FR-041)', async () => {
+    const { width, height } = decodePngToRgba(new Uint8Array(png));
+    const side = Math.ceil(width / 4);
+    const corner = { left: 0, top: 0, right: side, bottom: side };
+    const left = Math.floor((width - side) / 2);
+    const top = Math.floor((height - side) / 2);
+    const centre = { left, top, right: left + side, bottom: top + side };
+    const both = await runGolden({ ...options, level: 'pipeline' }, deps({ detectFaces: () => Promise.resolve([corner, centre]) }).d);
+    const onlyCentre = await runGolden({ ...options, level: 'pipeline' }, deps({ detectFaces: () => Promise.resolve([centre]) }).d);
+    expect(both.results[0]?.inputSha256).toBe(onlyCentre.results[0]?.inputSha256);
+    expect(both.results[0]).toMatchObject({ faceFound: true, faceCount: 2 });
+  });
+
+  it('does not classify a face narrower than 10% of the image width, in either detector branch (002 FR-041)', async () => {
+    const { width, height } = decodePngToRgba(new Uint8Array(png));
+    const narrow = { left: 0, top: 0, right: Math.max(1, Math.floor(width / 10) - 1), bottom: height };
+    const viaFaces = await runGolden({ ...options, level: 'pipeline' }, deps({ detectFaces: () => Promise.resolve([narrow]) }).d);
+    expect(viaFaces.results[0]).toMatchObject({ faceFound: false, faceCount: 1, inputSha256: null });
+    const seen: number[][] = [];
+    const viaFace = await runGolden(
+      { ...options, level: 'pipeline' },
+      deps({
+        detectFace: (_uri, w, h) => {
+          seen.push([w, h]);
+          return Promise.resolve(narrow);
+        },
+      }).d,
+    );
+    expect(viaFace.results[0]).toMatchObject({ faceFound: false, faceCount: 1 });
+    expect(seen[0]).toEqual([width, height]);
+  });
+
   it('records faceCount 0 and no areas when no face is found, and no census at model level', async () => {
     const results = await runGolden({ ...options, level: 'all' }, deps({ detectFaces: () => Promise.resolve([]) }).d);
     expect(results.results.find((r) => r.fixtureId === 'gender/pipeline-01')).toMatchObject({ faceFound: false, faceCount: 0, faceAreas: [] });

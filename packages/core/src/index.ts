@@ -8,3 +8,6 @@ export * from './geometry/index.ts';
 export * from './golden/index.ts';
 export * from './release-guard/index.ts';
 export * from './native/index.ts';
+export * from './i18n/index.ts';
+export * from './classifiers/index.ts';
+export * from './live/index.ts';

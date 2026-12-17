@@ -27,6 +27,9 @@ export const ANDROID_PROGUARD_RULES = [
   '-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }',
 ].join('\n');
 
+/** iOS camera usage text (002 contracts/live-screen.md § Strings, reviewed under Delegated reviews). */
+export const CAMERA_USAGE_DESCRIPTION = 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.';
+
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
   if (value === 'development' || value === 'test' || value === 'production') return value;
@@ -85,7 +88,8 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     slug: 'facebreak',
     scheme: 'facebreak',
     version: '1.55.0',
-    orientation: 'portrait',
+    // 002 A-21: the live screen follows the device in portrait and landscape, as the native app.
+    orientation: 'default',
     userInterfaceStyle: 'automatic',
     android: {
       package: appId,
@@ -96,7 +100,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       bundleIdentifier: appId,
       supportsTablet: false,
       infoPlist: {
-        NSCameraUsageDescription: 'FaceBreak uses the camera to analyse faces on this device.',
+        NSCameraUsageDescription: CAMERA_USAGE_DESCRIPTION,
       },
     },
     plugins,

@@ -333,6 +333,59 @@ Recorded under the constitution's Autopilot rule (no human available). A-1 to A-
   camera-devices adapter are built in the foundational phase rather than with US4; US4 adds only the
   lens switch, the `no-camera` mode and the injected camera set.
 
+Added during implementation (iteration 1):
+
+- **A-26 The Age model is bundled in every variant.** The live screen needs `AgeModel5.tflite` in
+  production, while 001's model map (`src/testing/models.generated.ts`) is test-only. `npm run
+  fixtures:map` now also writes `src/adapters/models/bundled-models.generated.ts` (gitignored, no
+  test marker) and `src/adapters/models/bundled-models.ts` loads from it. Labels come from the model
+  file's metadata (`extractLabels`), as the native app reads them, so the app does not depend on
+  `golden/models.lock.json` at run time; `tests/repo/model-labels.test.ts` checks that core's
+  `AGE_MODEL5_LABELS` equals the lock file's labels.
+- **A-27 `expo-font` added.** `@expo/vector-icons` 15.1.1 (picker and bar icons, Material icons as in
+  the native app) has `expo-font` as a peer dependency; `expo-font` 58.0.12 is the SDK 58 version.
+  It is a project-local dependency pinned exactly; the plan did not list it.
+- **A-28 Camera default frame rate lives in the core config.** `DEFAULT_CAMERA_FPS = 15` in
+  `packages/core/src/frames/config.ts`, so `frameSource=camera` without `fps` delivers 15 fps (A-13);
+  the fake source keeps 001's default of 5 fps. 001's config test was updated to the new default,
+  which is a spec change (A-13), not a weakened check.
+- **A-29 Frames are un-mirrored in the worklet.** The camera uses `mirrorMode="auto"` (mirrored on
+  the front lens). With `enablePhysicalBufferRotation` VisionCamera 5 mirrors the front buffer itself
+  and reports `frame.isMirrored = false` (its documented rule: `isMirrored` is true only when the
+  output is mirrored but the buffer is not). The worklet therefore flips the RGBA copy when the lens
+  is front and `isMirrored` is false, so the pipeline always works on the real (unmirrored) image and
+  only the overlay mirrors, as the native app does. This cannot run in CI (Principle V); the
+  reference-device check (A-17) confirms the box sits on the face with the front lens.
+- **A-30 Ties in the Age display follow the model's label order.** `AGE_MODEL5_LABELS` is the
+  model's own order ("1" to "100" sorted as strings, then "Infant"), and the stable sort keeps that
+  order for equal scores, like native's stable `sortedByDescending`.
+- **A-31 Fixture errors keep 001's error screen.** A launch-argument or fixture error renders
+  `frame-source-error` without `main-screen` (001's `missing-fixture.yaml` asserts this), not the
+  live screen's camera-unavailable message.
+- **A-32 Injected "denied" uses a refused-before flag.** VisionCamera reports a once-refused iOS
+  permission as `denied` but a once-refused Android permission as `not-determined`. The fake
+  `cameraPermission=denied` therefore reports `not-determined` with `previouslyRefused`, which the
+  mapping turns into `denied` (the "Ask again" screen), while `permanently-denied` reports `denied`
+  (the "Open settings" screen), so both platforms' real behaviour is covered.
+- **A-33 Camera detection function name.** The tasks name the camera-devices adapter
+  `createDeviceFactory()`; the module exports `detectCameraSet()` and keeps `createDeviceFactory` as
+  an alias so both names in the documents resolve.
+- **A-34 Live screen test helpers.** The Jest harness for the live screen (`TestSource`, fake
+  detector, model and permission) lives in `src/ui/live/test-support/live-env.tsx`, next to the
+  tests; it is never imported by app code, so it needs no release-guard entry or stub.
+- **A-35 Golden runner uses `selectFace`.** `detectLargestFace` in `ml-kit-detector.ts` was replaced
+  by `detectSelectedFace(uri, width, height)`, and both golden-runner branches pick the face with
+  `selectFace` (FR-041). With ML Kit's `minFaceSize 0.1` no face narrower than 10% is reported, and
+  equal areas are rare, so no golden reference is expected to change; the golden CI lanes confirm it.
+- **A-36 Picker hint wording.** The picker button needs an accessibility hint (FR-031); the contract
+  lists no string for it, so `picker.hint` = "Opens the list of classifiers" was added (reviewed
+  below).
+- **A-37 Maestro reads the accessible result.** `live-result` is a single accessible element whose
+  label is the accessible text, so on iOS its line elements are hidden from the accessibility tree.
+  `live-age.yaml` step 3 therefore reads `live-result` itself and checks it starts with the
+  classifier name and contains "Apparent age"; the Jest test checks the label equals "Age. " plus
+  the drawn lines (SC-006).
+
 ## Delegated reviews
 
 ### User-facing wording (spec Assumptions: "the explanation screen's wording … set in its plan")
@@ -348,9 +401,40 @@ Checked:
 - Messages are plain, without raw errors (Edge Cases), and short enough for 008's expansion
   pseudo-locale.
 - Gallery sentences only appear when the Gallery entry point is available (A-14).
+- Added during implementation: `picker.hint` "Opens the list of classifiers" (A-36): plain, says
+  what the button does, no jargon.
 
 Decision: approved as written. reviewed by claude (delegated by tombarreras), 2026-12-17.
 
 ### Fixtures
 
 No new fixture is selected by this feature (A-16), so there is no fixture approval to record.
+
+## Validation log
+
+Implementation iteration 1, 2026-12-17.
+
+Local (Windows host, no device):
+- `npm run verify:fast`: pass (typecheck, lint, core-boundary, unit, release-guard listing the four
+  new surfaces, golden-preflight); `secrets` not run (gitleaks is not installed on this host; CI runs
+  it).
+- `npm test -- -t "reset"`: one passing test per `ResetReason` (`reset classifier-changed`,
+  `reset no-face`, `reset lens-switched`, `reset camera-restarted`, `reset analysis-time-changed`,
+  `reset retry`), SC-005.
+- Quickstart §3: every scenario row maps to a passing Jest test or to a Maestro flow step
+  (`live-age`, `live-permission`, `live-controls`); the resume-after-settings row is covered by
+  `src/ui/live/permission-screens.test.tsx`.
+
+Reference device (A-17), not measured yet; pending the maintainer's run on the Samsung Galaxy A54
+with a development build:
+- SC-001 (first result within 1 s): not measured.
+- SC-002 (at least 8 results/s and 10 box updates/s): not measured.
+- SC-003 (60 s without a visible stall): not measured.
+- SC-004 (live preview within 2 s after granting in Settings): not measured.
+- SC-007 (box back on the face within 1 s after rotation): not measured.
+
+CI (T093): the branch is pushed and the draft pull request opened by the pipeline's PR and CI
+stages, not by this implementation step. Pending: `build-android`, `build-ios`, `native-16kb`
+(FR-037), `golden-android` and `golden-ios` (no reference change, FR-041), `e2e-android` and
+`e2e-ios` (all six flows, SC-010, SC-001 CI bound), `e2e-android-16kb` (`smoke` and `live-age`,
+SC-008).
