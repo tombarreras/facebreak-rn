@@ -386,3 +386,10 @@ granted, a green gate and the `live-age` flow (also on the 16 KB lane). Stop and
 - [X] T101 Classify on a 100 ms schedule with 15 ms tolerance (`ScheduleThrottle` in `packages/core/src/live/throttle.ts`, used by `LivePipeline`) so 30 fps frames give 8 to 10 results a second (SC-002, FR-016, research A-40); tests in `throttle.test.ts` and `pipeline.test.ts`.
 - [X] T102 Raise the camera rate to 30 fps, throttle camera frames once on the frame thread (`nextCameraFrameDue`), drop the second JS-side check in `CameraFrameSource.pushRgba` and stamp frames with their capture time (research A-41); tests in `camera-frame-source.test.ts`, `live-camera-view.test.tsx`, `state-machine.test.ts`, `config.test.ts`.
 - [X] T103 Check SC-009 offline: `e2e/flows/live-offline.yaml` (airplane mode on Android, restored in `onFlowComplete`) and a Jest check of `fetch`, `XMLHttpRequest`, `WebSocket` and `EventSource` in `src/ui/live/live-screen.test.tsx` (research A-42).
+
+## Phase 14: Reference-device findings (2026-12-17, research A-47, A-48)
+
+- [X] T106 Raise Android minSdkVersion to 26 through expo-build-properties (`ANDROID_MIN_SDK` in app.config.ts; test in src/app-config.test.ts): with 24 every real-camera frame threw in `Frame.getPixelBuffer()` (A-47)
+- [X] T107 Convert camera frames through 32-bit views with a per-frame column map (`cameraFrameToRgba`); byte-for-byte equivalence test against the old conversion in camera-frame-source.test.ts (A-48)
+- [ ] T104 Fix the first-result metric: the diagnostics strip showed `first-result-ms` 0 on the A54 while a real result took longer; add a failing test, fix, and record SC-001 on the A54
+- [ ] T105 Reach SC-002 on the A54: overlap ML Kit detection of the next frame with classification of the current one in `LivePipeline` (still dropping frames while each stage is busy, FR-015), then measure results and box updates a second on the A54 and record them in the validation log

@@ -185,3 +185,58 @@ describe('CameraFrameSource', () => {
     await expect(visionCameraBackend.requestPermission()).resolves.toBe(true);
   });
 });
+
+// The per-pixel conversion this replaced took about 640 ms a frame on the Galaxy A54 (research A-48);
+// the fast one must give exactly the same pixels.
+function referenceToRgba(input: CameraFrameInput, maxSize: number, flipHorizontal = false) {
+  const [r, g, b, step] =
+    input.pixelFormat === 'rgb-rgba-8-bit' ? [0, 1, 2, 4] : input.pixelFormat === 'rgb-bgra-8-bit' ? [2, 1, 0, 4] : [0, 1, 2, 3];
+  const source = new Uint8Array(input.getPixelBuffer());
+  const scale = Math.min(1, maxSize / Math.max(input.width, input.height));
+  const width = Math.max(1, Math.round(input.width * scale));
+  const height = Math.max(1, Math.round(input.height * scale));
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    const sy = Math.min(input.height - 1, Math.floor((y * input.height) / height));
+    for (let x = 0; x < width; x++) {
+      const sx = Math.min(input.width - 1, Math.floor((x * input.width) / width));
+      const i = sy * input.bytesPerRow + (flipHorizontal ? input.width - 1 - sx : sx) * step;
+      const o = (y * width + x) * 4;
+      data[o] = source[i + r] ?? 0;
+      data[o + 1] = source[i + g] ?? 0;
+      data[o + 2] = source[i + b] ?? 0;
+      data[o + 3] = 255;
+    }
+  }
+  return { width, height, data };
+}
+
+describe('cameraFrameToRgba matches the per-pixel reference (A-48)', () => {
+  let seed = 7;
+  const random = () => {
+    seed = (seed * 1103515245 + 12345) % 2 ** 31;
+    return seed / 2 ** 31;
+  };
+  const cases: [string, number, number, number, number][] = [
+    // format, width, height, row padding (bytes), maxSize
+    ['rgb-rgba-8-bit', 480, 640, 0, 480],
+    ['rgb-bgra-8-bit', 480, 640, 0, 480],
+    ['rgb-rgba-8-bit', 360, 480, 0, 480],
+    ['rgb-bgra-8-bit', 37, 23, 12, 16],
+    ['rgb-rgba-8-bit', 5, 9, 4, 100],
+    ['rgb-rgb-8-bit', 33, 17, 3, 20],
+    ['rgb-rgb-8-bit', 8, 8, 0, 8],
+  ];
+  it.each(cases)('%s %dx%d, padding %d, max %d', (pixelFormat, width, height, padding, maxSize) => {
+    const step = pixelFormat === 'rgb-rgb-8-bit' ? 3 : 4;
+    const bytesPerRow = width * step + padding;
+    const bytes = new Uint8Array(bytesPerRow * height).map(() => Math.floor(random() * 256));
+    const input = { width, height, bytesPerRow, pixelFormat, getPixelBuffer: () => bytes.buffer };
+    for (const flip of [false, true]) {
+      const fast = cameraFrameToRgba(input, maxSize, flip);
+      const reference = referenceToRgba(input, maxSize, flip);
+      expect({ width: fast.width, height: fast.height }).toEqual({ width: reference.width, height: reference.height });
+      expect(Buffer.from(fast.data).equals(Buffer.from(reference.data))).toBe(true);
+    }
+  });
+});

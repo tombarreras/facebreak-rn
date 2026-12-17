@@ -467,6 +467,25 @@ Added during implementation (iteration 1):
 - **A-46 A model-load failure belongs to its classifier** (T100, converge finding). `LivePipeline`
   clears the model error on a classifier change as well as on a retry; the session sets it again if
   the new classifier's models fail to load.
+- **A-47 Android minimum raised to API 26** (reference-device finding, 2026-12-17). On the Galaxy
+  A54 (arm64 test build, real front camera) no frame reached the pipeline: every
+  `Frame.getPixelBuffer()` threw "ArrayBuffer(HardwareBuffer) requires NDK API 26 or above! (minSdk >=
+  26)". On Android 9 and later VisionCamera hands CPU-readable RGB frames to JS as HardwareBuffer-backed
+  Nitro ArrayBuffers, and Nitro compiles that path only when built for API 26 or higher; the app used
+  Expo's default minSdk 24. CI never sees it because every flow uses the fake frame source. The app now
+  sets `minSdkVersion: 26` (Android 8.0) through expo-build-properties (`ANDROID_MIN_SDK` in
+  app.config.ts). This departs from the constitution's "whatever the chosen Expo SDK supports" because
+  a chosen dependency needs more; Android 7.x users keep the native release, and the Play Console
+  check before the first release covers how many there are.
+- **A-48 Camera frames are converted a 32-bit word at a time** (reference-device finding, 2026-12-17).
+  Timing logs in an instrumented A54 build showed `cameraFrameToRgba` taking about 640 ms for each
+  480x640 RGBA frame: the worklet runtime interprets JavaScript, and the loop handled every byte with
+  destructuring, `??` and a division per pixel. Only about 1.5 frames a second reached the pipeline.
+  Four-byte formats are now copied as whole pixels through `Uint32Array` views (BGRA swaps R and B
+  with bit operations) with each output column's source column computed once per frame; RGB and
+  unaligned rows keep a byte path. A Jest test checks the output byte for byte against the old
+  conversion over both four-byte formats, RGB, scaling, mirroring and padded rows. On the A54 the
+  conversion now takes 19 ms.
 
 ## Delegated reviews
 
@@ -507,8 +526,28 @@ Local (Windows host, no device):
   (`live-age`, `live-permission`, `live-controls`); the resume-after-settings row is covered by
   `src/ui/live/permission-screens.test.tsx`.
 
-Reference device (A-17), not measured yet; pending the maintainer's run on the Samsung Galaxy A54
-with a development build:
+Reference device (A-17), 2026-12-17: Samsung Galaxy A54 (SM-A546U1), arm64 test build of 8f19f3c plus
+the A-47 and A-48 fixes, real back camera pointed at a face photo on a monitor, 'Fast and accurate'
+mode, Age classifier. Median per-frame times from timing logs (about 130 samples over 30 s):
+
+| Step | Before A-47/A-48 | After |
+|------|------------------|-------|
+| Frames reaching JS | none (minSdk 24: every frame threw) | about 24 a second |
+| `cameraFrameToRgba` (480x640 to 360x480) | about 640 ms (measured with A-47 only) | 19 ms |
+| ML Kit detection (inside the Kotlin module) | 95 ms | 94 ms |
+| AgeModel5 inference | 54 ms | 57 ms |
+| Results a second (diagnostics strip) | 1.5 to 2.0 | about 4.2 to 4.5 |
+
+Detection plus classification run one after the other, so one result takes about 150 ms of the
+required 125. A 15 fps camera changed nothing (detection 94 ms), so CPU contention from conversion
+is not the cause. The diagnostics strip showed a first-result time of 0 ms, which cannot be right.
+Until T104 and T105 land:
+- SC-001: not measured (the 0 ms reading is suspect, T104). The result was on screen within the
+  first seconds.
+- SC-002: **not met** on the A54: about 4.5 results a second and box updates no faster (both wait
+  for detection). T105 overlaps detection of the next frame with classification of the current one.
+
+Still to do on the reference device:
 - SC-001 (first result within 1 s): not measured.
 - SC-002 (at least 8 results/s and 10 box updates/s): not measured. Design check after review (A-40,
   A-41): 30 fps frames on the 100 ms schedule give 10 results a second in the pipeline tests, with

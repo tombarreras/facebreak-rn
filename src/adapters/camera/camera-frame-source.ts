@@ -59,33 +59,66 @@ export const DEFAULT_MAX_SIZE = 480;
 /**
  * Converts an 8-bit RGB camera buffer to RGBA8, scaled with nearest-neighbour sampling.
  * `flipHorizontal` un-mirrors a buffer the camera mirrored, so frames are always unmirrored.
- * A worklet: it runs on the camera's frame thread.
+ * A worklet: it runs on the camera's frame thread, where the worklet runtime interprets JavaScript.
+ * Four-byte formats are copied a whole pixel at a time through 32-bit views, with the source column
+ * of each output column worked out once per frame: a per-byte loop took about 640 ms for a 480x640
+ * frame on the Galaxy A54 and capped the live screen at under 2 results a second (research A-48).
  */
 export function cameraFrameToRgba(input: CameraFrameInput, maxSize: number, flipHorizontal = false): RgbaPixels {
   'worklet';
-  let r: number;
-  let g: number;
-  let b: number;
-  let step: number;
-  if (input.pixelFormat === 'rgb-rgba-8-bit') [r, g, b, step] = [0, 1, 2, 4];
-  else if (input.pixelFormat === 'rgb-bgra-8-bit') [r, g, b, step] = [2, 1, 0, 4];
-  else if (input.pixelFormat === 'rgb-rgb-8-bit') [r, g, b, step] = [0, 1, 2, 3];
-  else throw new Error(`unsupported camera pixel format ${input.pixelFormat}; request an RGB frame output`);
-  const source = new Uint8Array(input.getPixelBuffer());
+  const format = input.pixelFormat;
+  if (format !== 'rgb-rgba-8-bit' && format !== 'rgb-bgra-8-bit' && format !== 'rgb-rgb-8-bit') {
+    throw new Error(`unsupported camera pixel format ${format}; request an RGB frame output`);
+  }
+  const buffer = input.getPixelBuffer();
   const scale = Math.min(1, maxSize / Math.max(input.width, input.height));
   const width = Math.max(1, Math.round(input.width * scale));
   const height = Math.max(1, Math.round(input.height * scale));
-  const data = new Uint8Array(width * height * 4);
+  const step = format === 'rgb-rgb-8-bit' ? 3 : 4;
+
+  // Source column of each output column, already mirrored when asked.
+  const columns = new Int32Array(width);
+  for (let x = 0; x < width; x++) {
+    const sx = Math.min(input.width - 1, Math.floor((x * input.width) / width));
+    columns[x] = flipHorizontal ? input.width - 1 - sx : sx;
+  }
+  const out = new ArrayBuffer(width * height * 4);
+
+  if (step === 4 && input.bytesPerRow % 4 === 0 && buffer.byteLength >= input.bytesPerRow * input.height) {
+    const source = new Uint32Array(buffer, 0, (input.bytesPerRow / 4) * input.height);
+    const target = new Uint32Array(out);
+    const rowWords = input.bytesPerRow / 4;
+    const bgra = format === 'rgb-bgra-8-bit';
+    let o = 0;
+    for (let y = 0; y < height; y++) {
+      const base = Math.min(input.height - 1, Math.floor((y * input.height) / height)) * rowWords;
+      if (bgra) {
+        for (let x = 0; x < width; x++) {
+          // Little-endian words: BGRA bytes read as 0xAARRGGBB; swap R and B, force alpha.
+          const v = source[base + (columns[x] ?? 0)] ?? 0;
+          target[o++] = (v & 0x0000ff00) | ((v >>> 16) & 0xff) | ((v & 0xff) << 16) | 0xff000000;
+        }
+      } else {
+        for (let x = 0; x < width; x++) target[o++] = (source[base + (columns[x] ?? 0)] ?? 0) | 0xff000000;
+      }
+    }
+    return { width, height, data: new Uint8Array(out) };
+  }
+
+  // RGB, or a buffer whose rows are not whole 32-bit words: byte by byte.
+  const source = new Uint8Array(buffer);
+  const data = new Uint8Array(out);
+  const [r, g, b] = format === 'rgb-bgra-8-bit' ? [2, 1, 0] : [0, 1, 2];
+  let o = 0;
   for (let y = 0; y < height; y++) {
-    const sy = Math.min(input.height - 1, Math.floor((y * input.height) / height));
+    const base = Math.min(input.height - 1, Math.floor((y * input.height) / height)) * input.bytesPerRow;
     for (let x = 0; x < width; x++) {
-      const sx = Math.min(input.width - 1, Math.floor((x * input.width) / width));
-      const i = sy * input.bytesPerRow + (flipHorizontal ? input.width - 1 - sx : sx) * step;
-      const o = (y * width + x) * 4;
+      const i = base + (columns[x] ?? 0) * step;
       data[o] = source[i + r] ?? 0;
       data[o + 1] = source[i + g] ?? 0;
       data[o + 2] = source[i + b] ?? 0;
       data[o + 3] = 255;
+      o += 4;
     }
   }
   return { width, height, data };
