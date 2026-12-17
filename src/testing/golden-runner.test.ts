@@ -175,11 +175,12 @@ describe('runGolden face census (009 FR-014, FR-017)', () => {
     expect(both.results[0]).toMatchObject({ faceFound: true, faceCount: 2 });
   });
 
-  it('does not classify a face narrower than 10% of the image width, in either detector branch (002 FR-041)', async () => {
+  it('classifies a face ML Kit returned even when its box is narrower than 10% of the image width, as native does, in either detector branch (002 FR-041, research A-1)', async () => {
     const { width, height } = decodePngToRgba(new Uint8Array(png));
     const narrow = { left: 0, top: 0, right: Math.max(1, Math.floor(width / 10) - 1), bottom: height };
     const viaFaces = await runGolden({ ...options, level: 'pipeline' }, deps({ detectFaces: () => Promise.resolve([narrow]) }).d);
-    expect(viaFaces.results[0]).toMatchObject({ faceFound: false, faceCount: 1, inputSha256: null });
+    expect(viaFaces.results[0]).toMatchObject({ faceFound: true, faceCount: 1 });
+    expect(viaFaces.results[0]?.inputSha256).toEqual(expect.any(String));
     const seen: number[][] = [];
     const viaFace = await runGolden(
       { ...options, level: 'pipeline' },
@@ -190,7 +191,7 @@ describe('runGolden face census (009 FR-014, FR-017)', () => {
         },
       }).d,
     );
-    expect(viaFace.results[0]).toMatchObject({ faceFound: false, faceCount: 1 });
+    expect(viaFace.results[0]).toMatchObject({ faceFound: true, faceCount: 1 });
     expect(seen[0]).toEqual([width, height]);
   });
 

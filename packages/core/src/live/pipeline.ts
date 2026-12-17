@@ -13,7 +13,7 @@ import { AveragingWindow } from './averaging.ts';
 import type { LiveMetricsSnapshot } from './metrics.ts';
 import { LiveMetrics } from './metrics.ts';
 import type { ResetReason } from './reset.ts';
-import { MIN_FACE_RATIO, selectFace } from './select-face.ts';
+import { selectFace } from './select-face.ts';
 import type { LiveSettings } from './settings.ts';
 import { analysisWindowMs } from './settings.ts';
 import { DEFAULT_THROTTLE_TOLERANCE_MS, ScheduleThrottle } from './throttle.ts';
@@ -35,7 +35,10 @@ export interface LivePipelineOptions {
   readonly throttleMs?: number;
   /** Frame-timing jitter the throttle absorbs; default 15 (research A-40). */
   readonly throttleToleranceMs?: number;
-  /** Default 0.1 (FR-012). */
+  /**
+   * Box-width filter applied after detection; default 0, because the detector already applies
+   * FR-012's minimum face size (ML Kit minFaceSize 0.1), as native does (research A-1).
+   */
   readonly minFaceRatio?: number;
 }
 
@@ -97,7 +100,7 @@ export class LivePipeline {
     this.settings = options.settings;
     this.messages = options.messages;
     this.throttle = new ScheduleThrottle(options.throttleMs ?? DEFAULT_THROTTLE_MS, options.throttleToleranceMs ?? DEFAULT_THROTTLE_TOLERANCE_MS);
-    this.minFaceRatio = options.minFaceRatio ?? MIN_FACE_RATIO;
+    this.minFaceRatio = options.minFaceRatio ?? 0;
     this.current = this.compose({ frameSize: null, box: null, lines: [], noFace: false, analysisError: false });
   }
 

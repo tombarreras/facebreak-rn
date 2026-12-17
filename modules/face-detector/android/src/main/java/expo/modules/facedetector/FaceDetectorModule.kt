@@ -14,7 +14,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
-import expo.modules.kotlin.typedarray.Uint8Array
+import java.nio.ByteBuffer
 
 class DetectOptions : Record {
   @Field
@@ -50,16 +50,20 @@ class FaceDetectorModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("FaceDetector")
 
-    AsyncFunction("detectFaces") { rgba: Uint8Array, width: Int, height: Int, options: DetectOptions, promise: Promise ->
-      if (width <= 0 || height <= 0 || rgba.byteLength != width * height * 4) {
-        promise.reject(FaceDetectionException("Expected ${width * height * 4} RGBA bytes for ${width}x$height, got ${rgba.byteLength}"))
+    // The frame arrives as a ByteArray, not a Uint8Array: expo copies a ByteArray argument out of the
+    // JS typed array on the JS thread, while a Uint8Array argument is read on the module queue and
+    // touches the Hermes heap off the JS thread, which crashed the app (SIGSEGV in
+    // TypedArray::byteOffset on the ExpoAsyncFunctionQueue thread).
+    AsyncFunction("detectFaces") { rgba: ByteArray, width: Int, height: Int, options: DetectOptions, promise: Promise ->
+      if (width <= 0 || height <= 0 || rgba.size != width * height * 4) {
+        promise.reject(FaceDetectionException("Expected ${width * height * 4} RGBA bytes for ${width}x$height, got ${rgba.size}"))
         return@AsyncFunction
       }
       val bitmap: Bitmap
       try {
         bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         // ARGB_8888 stores its pixels as R, G, B, A bytes in memory: the RGBA frame copies as is.
-        bitmap.copyPixelsFromBuffer(rgba.toDirectBuffer())
+        bitmap.copyPixelsFromBuffer(ByteBuffer.wrap(rgba))
       } catch (e: Throwable) {
         promise.reject(FaceDetectionException(e.message, e))
         return@AsyncFunction

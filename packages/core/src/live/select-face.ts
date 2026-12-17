@@ -3,6 +3,7 @@
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { faceArea } from '../golden/census.ts';
 
+/** ML Kit's minFaceSize (FR-012): passed to the detector, as native does. */
 export const MIN_FACE_RATIO = 0.1;
 
 function centreDistanceSquared(rect: Rect, frameWidth: number, frameHeight: number): number {
@@ -14,8 +15,14 @@ function centreDistanceSquared(rect: Rect, frameWidth: number, frameHeight: numb
 /**
  * The face to analyse: faces narrower than `minFaceRatio × frameWidth` are dropped, the largest
  * area wins, an exact tie goes to the box centre nearest the frame centre, then to detector order.
+ *
+ * `minFaceRatio` defaults to 0: FR-012's minimum face size is ML Kit's own `minFaceSize` option
+ * (head width / image width), which the detectors are given, exactly as native does. ML Kit can
+ * return a face whose box is a little narrower than that ratio and native classifies it, so a box
+ * filter here would drop faces native analyses (research A-1). Pass a ratio only for a detector
+ * that has no such option.
  */
-export function selectFace(faces: readonly Rect[], frameWidth: number, frameHeight: number, minFaceRatio: number = MIN_FACE_RATIO): Rect | null {
+export function selectFace(faces: readonly Rect[], frameWidth: number, frameHeight: number, minFaceRatio: number = 0): Rect | null {
   const minWidth = minFaceRatio * frameWidth;
   let best: Rect | null = null;
   let bestArea = -1;

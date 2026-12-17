@@ -105,9 +105,10 @@ FR-034). In 002 the `built` set is empty (research A-14).
 `Rect` in frame pixel coordinates (from the face-detector module, rounded to integers like
 `android.graphics.Rect`).
 
-### selectFace(faces, frameWidth, frameHeight, minFaceRatio = 0.1) → `Rect | null`
+### selectFace(faces, frameWidth, frameHeight, minFaceRatio = 0) → `Rect | null`
 
-1. Drop faces with `width < minFaceRatio × frameWidth` (FR-012, A-1).
+1. Drop faces with `width < minFaceRatio × frameWidth`. The default 0 drops nothing: FR-012 is
+   applied by the detector's ML Kit `minFaceSize` 0.1, as native does (A-1).
 2. Largest `faceArea` wins (FR-013).
 3. Exactly equal area: smallest squared distance from box centre to frame centre.
 4. Still equal: first in detector order.

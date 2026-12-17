@@ -31,10 +31,11 @@ describe('ml-kit-detector', () => {
     await expect(detectSelectedFace('file:///x.png', 400, 400)).resolves.toBeNull();
   });
 
-  it('applies the live rule (002 FR-041): narrow faces are ignored, ties go to the face nearest the centre', async () => {
-    // 30 px is under 10% of 400 px: ignored even though it is the only face.
+  it('applies the live rule (002 FR-041): every face ML Kit returns counts, ties go to the face nearest the centre', async () => {
+    // 30 px is under 10% of 400 px, but ML Kit (given minFaceSize 0.1) returned it, so native would
+    // classify it: it is kept (research A-1).
     mockDetect.mockResolvedValue([face(0, 0, 30, 200)]);
-    await expect(detectSelectedFace('file:///x.png', 400, 400)).resolves.toBeNull();
+    await expect(detectSelectedFace('file:///x.png', 400, 400)).resolves.toEqual({ left: 0, top: 0, right: 30, bottom: 200 });
     mockDetect.mockResolvedValue([face(0, 0, 100, 100), face(150, 150, 100, 100)]);
     await expect(detectSelectedFace('file:///x.png', 400, 400)).resolves.toEqual({ left: 150, top: 150, right: 250, bottom: 250 });
   });

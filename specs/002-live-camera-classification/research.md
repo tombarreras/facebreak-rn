@@ -120,6 +120,11 @@ output changes.
 **Rationale**: FR-013 and FR-041 require one function for both. The width filter repeats ML Kit's
 own filter so that a detector without that option (or a test double) behaves the same.
 
+**Amended in the CI stage**: the default `minFaceRatio` is now 0 (no box filter of its own). CI's
+golden run showed ML Kit, given `minFaceSize` 0.1, returns faces whose box is slightly narrower than
+10% of the image (age/pipeline-03, ancestry/pipeline-01); native classifies those, so the extra box
+filter turned them into "no face" and broke pipeline parity. See A-1.
+
 ## 6. Throttling, averaging and resets
 
 **Decision** (all in `packages/core/src/live/`):
@@ -231,7 +236,9 @@ Recorded under the constitution's Autopilot rule (no human available). A-1 to A-
 - **A-1 Minimum face size is a width ratio** (FR-012). Native passes `setMinFaceSize(0.1f)` to ML Kit
   (`FaceDetectorProcessor.kt`), whose option is the ratio of head width to image width. The rewrite
   keeps that meaning; an adapter for a detector without that option must filter by box width / frame
-  width.
+  width. The ML Kit detectors (live and stills) get `minFaceSize` 0.1 and `selectFace` adds no box
+  filter of its own (default ratio 0): ML Kit's head-width test is not the same as box width / frame
+  width, and native classifies every face ML Kit returns, as the golden pipeline references show.
 - **A-2 Face-selection ties are exact** (FR-013). Only exactly equal box areas tie; then nearest box
   centre to the frame centre; then detector order. No tolerance band live: near-ties matter only for
   golden comparability, which 001/009 already handle by excluding near-tie pipeline fixtures. Native

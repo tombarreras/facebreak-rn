@@ -10,9 +10,13 @@ describe('selectFace (FR-012, FR-013, A-1, A-2)', () => {
     expect(selectFace([], 100, 100)).toBeNull();
   });
 
-  it('drops faces narrower than 10% of the frame width, keeping exactly 10%, ignoring height', () => {
-    expect(selectFace([r(0, 0, 9, 90)], 100, 100)).toBeNull();
-    expect(selectFace([r(0, 0, 10, 2)], 100, 100)).toEqual(r(0, 0, 10, 2));
+  it('keeps every face the detector returned by default: ML Kit minFaceSize is the FR-012 filter, as in native (A-1)', () => {
+    expect(selectFace([r(0, 0, 9, 90)], 100, 100)).toEqual(r(0, 0, 9, 90));
+  });
+
+  it('with a 0.1 ratio, drops faces narrower than 10% of the frame width, keeping exactly 10%, ignoring height', () => {
+    expect(selectFace([r(0, 0, 9, 90)], 100, 100, 0.1)).toBeNull();
+    expect(selectFace([r(0, 0, 10, 2)], 100, 100, 0.1)).toEqual(r(0, 0, 10, 2));
   });
 
   it('picks the largest area', () => {
