@@ -1,9 +1,230 @@
 # Research: Live Camera Classification
 
+Phase 0 of the plan. Sections 1 to 12 record the technical decisions (Decision, Rationale,
+Alternatives considered). The Assumptions section records every non-obvious choice made without a
+human, under the constitution's Autopilot rule. Delegated reviews are at the end.
+
+What earlier features already built, and this plan reuses rather than re-plans:
+- 001: the `FrameSource` interface and `Frame` type (`packages/core/src/frames/`), `FakeFrameSource`
+  (`src/testing/`), `CameraFrameSource` (`src/adapters/camera/`), launch arguments
+  (`src/adapters/launch-args.ts`), the TFLite adapter (`src/adapters/tflite/`), the ML Kit still-image
+  detector (`src/adapters/face-detection/`), the native crop geometry and model input
+  (`packages/core/src/geometry/`, `packages/core/src/models/`), the verify command, the Maestro harness
+  and the CI gate.
+- 009: the 16 KB page-size check and 16 KB emulator lane, the release-guard registry
+  (`scripts/verify/release-guard/surfaces.json`), the face census and `largestFace`.
+- 010: census switch-on and post-merge housekeeping (no change needed here).
+
+---
+
+## 1. Where the live pipeline runs
+
+**Decision**: the per-frame pipeline is a pure TypeScript class in the core,
+`LivePipeline` (`packages/core/src/live/`). It receives `Frame`s from any `FrameSource` and calls
+three injected ports: `detectFaces(frame)`, `classify(modelName, tensor)` and `now()`. It does the
+frame dropping, face selection, crop, throttling, averaging, display rule, error state and
+announcement policy, and emits a `LiveViewState`. The React layer only subscribes and renders.
+
+**Rationale**: FR-020 and Principle II put throttling, averaging, reset, face selection and result
+composition in the core. Async functions with injected ports run in Node under Jest with synthetic
+detections and scores, so SC-005 (no sample crosses a reset) is provable by unit tests. The same class
+processes fake and camera frames (Principle III).
+
+**Alternatives considered**: running detection and inference inside a VisionCamera frame-processor
+worklet (faster, but the fake source could not use the same path and the logic would sit in an
+adapter); a React hook holding the logic (not testable in Node, breaks Principle II).
+
+## 2. Face detection on live frames
+
+**Decision**: a small local Expo module, `modules/face-detector` (Kotlin and Swift, Expo Modules API),
+exposing `detectFaces(rgba: Uint8Array, width, height, options): Promise<FaceBox[]>`. It wraps
+Google ML Kit face detection (Android `com.google.mlkit:face-detection`, iOS `GoogleMLKit/FaceDetection`),
+which the app already links through `@react-native-ml-kit/face-detection` 2.0.1. Options match native:
+landmarks, contours and classification off, `minFaceSize` 0.1, performance mode from settings
+(default fast, research A-11). One detector instance is kept per performance mode and closed when the
+module is released. The module receives the same RGBA `Frame` the classifier crops from, so the box
+and the crop share one coordinate space (FR-014).
+
+**Rationale**:
+- The existing `@react-native-ml-kit/face-detection` takes only an image URI. Writing 10+ frames a
+  second to files is too slow, and FR-021 forbids storing camera frames.
+- Detecting on the `Frame` (not on the native camera buffer) means fake and real frames take exactly
+  the same path, which is what Principle III asks for.
+- ML Kit keeps parity with native (same detector family, same options) and with 001's pipeline-level
+  golden tests.
+- No new native binary is added: the module is Kotlin/Swift only and reuses ML Kit already shipped,
+  which 009's 16 KB check already covers.
+
+**Alternatives considered**:
+- Third-party VisionCamera face-detector plugins (`react-native-vision-camera-face-detector` 2.1.0 and
+  others): they work only on camera frames inside a worklet, not on injected frames, and their
+  VisionCamera 5 support is unproven.
+- A TFLite face detector (BlazeFace) run through `react-native-fast-tflite`: different boxes from ML
+  Kit, so pipeline parity with native would be lost.
+- Encoding frames to PNG files and calling `FaceDetection.detect(uri)`: too slow, and writes frames
+  to storage.
+
+## 3. Getting camera frames into the pipeline
+
+**Decision**:
+- Upgrade `react-native-vision-camera` 5.2.4 → **5.2.5** (current stable, patch) and add
+  **`react-native-vision-camera-worklets` 5.2.5** (lockstep release, required for `useFrameOutput`)
+  and **`react-native-worklets` 0.14.0** as a direct dependency (already in the lockfile through
+  `react-native-reanimated` 4.8.0, whose peer range is 0.14.x; making it direct keeps one copy).
+  `babel-preset-expo` adds the worklets Babel plugin when the package is installed.
+- The live screen renders VisionCamera's `<Camera>` with a preview output and a frame output:
+  `pixelFormat: 'rgb'`, `targetResolution` 640x480, `enablePhysicalBufferRotation: true` (frames
+  arrive upright), `enablePreviewSizedOutputBuffers: true`.
+- The `onFrame` worklet throttles to the frame source's rate, converts the buffer to an RGBA8 image
+  whose longest side is **480** (native analysed 480x360 frames, inventory §2) with the existing
+  `cameraFrameToRgba`, disposes the native frame, and hands the RGBA copy to the JS thread
+  (`scheduleOnRN`), where `CameraFrameSource.pushFrame` emits it as a `Frame`.
+- `CameraFrameSource`'s cap rises from 5 fps to **15 fps** (`MAX_CAMERA_FPS`), default 15 for the live
+  screen. The 5 fps default of 001 stays for the smoke flows' fake source unless a flow sets `fps`.
+- `CameraFrameSource.start()` no longer requests permission: the screen controller owns the prompt
+  (FR-001, FR-002). `start()` fails with `permission-denied` when not authorized.
+
+**Rationale**: SC-002 needs at least 10 box updates and 8 result refreshes a second, which 5 fps
+cannot deliver; 15 fps leaves room for dropped frames (FR-015). 480 px matches what native classified,
+so crops have comparable detail. The preview itself is native and runs at the camera's rate whatever
+the JS thread does (SC-003). Physical rotation removes orientation handling from JS.
+
+**Alternatives considered**: YUV frames converted in JS (2.6x less bandwidth, but a YUV→RGB converter
+in JS costs more than VisionCamera's native conversion at this size); keeping 5 fps (fails SC-002).
+
+## 4. Inference
+
+**Decision**: reuse `loadModelRunner` / `ModelRunner` from 001 (`react-native-fast-tflite` 3.0.1, CPU,
+no delegate). The live screen loads the Age model once when it mounts and keeps it for the session.
+The core's `classify` port is `(model, tensor) => Promise<Scores>`; the crop and the 224x224 tensor are
+built in the core with `cropFace` and `buildInputTensor` (the same functions the golden runner uses,
+so live preprocessing equals golden preprocessing).
+
+**Rationale**: one inference path for golden tests and the live screen (Principle IV). Native ran
+about 20 ms per inference on the reference device; with 100 ms throttling (FR-016) the JS thread has
+ample headroom.
+
+**Alternatives considered**: `runSync` inside a worklet (see §1).
+
+## 5. Face selection and parity with golden tests
+
+**Decision**: a new core function `selectFace(faces, frameWidth, frameHeight, minFaceRatio = 0.1)`:
+drops faces narrower than 10% of the frame width (A-1), then picks the largest `faceArea` (009's area
+function, detector coordinates); exact ties go to the box centre nearest the frame centre (squared
+Euclidean distance), then to detector order. 001's golden runner switches from `largestFace` to
+`selectFace` (FR-041); `largestFace` stays as a thin wrapper used by the census code. Existing
+references all have one face (checked: no pipeline reference has `faceCount > 1`), so no golden
+output changes.
+
+**Rationale**: FR-013 and FR-041 require one function for both. The width filter repeats ML Kit's
+own filter so that a detector without that option (or a test double) behaves the same.
+
+## 6. Throttling, averaging and resets
+
+**Decision** (all in `packages/core/src/live/`):
+- **Frame dropping** (FR-015): `LivePipeline.process(frame)` returns immediately with `dropped` while
+  a previous frame is still in progress. Nothing is queued.
+- **Throttle** (FR-016): classification runs when `frame.timestampMs >= lastClassifiedAt + 100`.
+  Between runs the box still follows the latest selected face, and the last lines stay.
+- **Averaging window** (FR-017, FR-039): `AveragingWindow` keeps, per model and per label, a list of
+  `(timestampMs, score)`. Native parity: on each merge, samples with
+  `timestamp < now - round(analysisTimeS) * 1000` are dropped for the labels being merged, the new
+  sample is added, and each merged label's mean is returned (`ClassificationTracker.merge`). Labels not
+  in the new classification are not returned, which gives the Emotions top-two rule of FR-039 for
+  free. Timestamps are frame timestamps, so tests are deterministic.
+- **Resets** (FR-018): one `reset(reason)` method, called on classifier change, a processed no-face
+  frame, lens switch, camera restart and analysis-time change. It also clears the throttle so the
+  next face is classified on its first frame (SC-001).
+- **Display rule**: Age is ported from `AgeClassifierProcessor` (A-8).
+
+## 7. Screen state, permission and cameras
+
+**Decision**: a pure reducer `liveScreenReducer` in the core (`packages/core/src/live/screen-state.ts`)
+holds permission status, cameras present, active lens, app foreground state, whether another screen
+covers this one, and pipeline errors, and derives the screen mode and the bottom-bar entries
+(contracts/live-screen.md). Adapters only feed events in:
+- **Permission adapter** (`src/adapters/camera/permissions.ts`): VisionCamera
+  `cameraPermissionStatus` / `requestCameraPermission`, `Linking.openSettings()`. Mapping in A-6.
+- **Camera list adapter**: `VisionCamera.createDeviceFactory()` → positions present (`front`, `back`;
+  `external` counts as back, A-15).
+- **Lifecycle**: React Native `AppState` (foreground/background) and expo-router focus
+  (`useFocusEffect`) for "covered by another screen" (FR-036).
+
+**Rationale**: every branch of US2 and US4 is a reducer transition that Jest can walk without a device;
+the UI and Maestro only need to confirm the wiring.
+
+## 8. Rendering the overlay
+
+**Decision**:
+- Preview: VisionCamera preview with `resizeMode: 'cover'` for the camera; for the fake source, a
+  test-only `FakePreview` that draws the current fixture frame with `<Image resizeMode="cover">`.
+- Box: two absolutely positioned `View`s with `borderRadius` and `borderWidth` (a black shadow copy
+  offset like native's `setShadowLayer(5, -5, 5)`, then the coloured box). No new drawing library.
+  The rectangle is mapped from frame coordinates to view coordinates by a core function
+  `frameRectToView(rect, frame, view, { fit: 'cover', mirrored })`, which also clips it to the
+  visible preview (Edge Cases).
+- Mirroring (FR-008): for the front lens the preview is mirrored by VisionCamera, and the mapped box
+  is mirrored by `frameRectToView`. Text is never mirrored.
+- Result text: a bottom-start stack of `Text` lines above the bottom bar, inside the safe area, with a
+  text shadow for legibility (FR-024). Size: native rule ported (A-9).
+- Hanging indent (FR-024): each result line renders its first visual line, then the rest with an
+  indent, using `onTextLayout` to find the first line break.
+
+**Alternatives considered**: `react-native-svg` or Skia for the box (new native dependency for a
+rectangle); drawing results on the frame (inaccessible, FR-030).
+
+## 9. Classifier picker, catalogue, entitlements and settings contracts
+
+**Decision**: the core defines the interfaces later features plug into (contracts/catalogue.md):
+- `ClassifierDefinition` (id, name key, models with crop modes, display rule) and a catalogue array.
+  002 ships one entry, Age. 003 adds the rest.
+- `Entitlements` (`isLocked(classifierId)`): 002 ships "nothing locked". 006 replaces it.
+- `openPremium()` entry point: absent until 006 (premium icon hidden, FR-034); tests inject a double.
+- `LiveSettings` with native defaults; 002 reads a constant provider; 007 replaces it with stored
+  settings and fires change events.
+- The picker is a button showing the current classifier that opens an accessible list (modal). No
+  new dependency.
+
+## 10. Accessibility and announcements
+
+**Decision**: a pure `AnnouncementGate` in the core implements FR-030/FR-042 (5 s live limit, no
+repeats, one-off messages exempt). The UI layer calls
+`AccessibilityInfo.announceForAccessibilityWithOptions(text, { queue: true })`, which queues behind
+the user's current speech on iOS (polite) and is polite on Android. The result container also has
+`accessibilityLiveRegion="none"` so Android does not double-announce, and an `accessibilityLabel`
+equal to the classifier name plus the drawn text.
+
+## 11. Testing strategy
+
+- **Core Jest** (`packages/core/src/live/*.test.ts`): selection, throttle, averaging, resets (every
+  FR-018 event), Age display rule (including Infant and the 33% boundary), error state, announcement
+  gate, screen reducer, bottom-bar entries, coordinate mapping and mirroring.
+- **App Jest** (`jest-expo`): `LiveScreen` with a fake frame source, fake detector and fake model
+  runner; picker; permission screens; camera switch; AppState transitions; the face-detector module
+  wrapper with the native module mocked.
+- **Maestro**: three flow files covering every user story's primary scenario, to keep the iOS job inside
+  its time budget (A-18): `live-age.yaml` (US1, US5, US6; tagged `16kb`), `live-permission.yaml` (US2,
+  US4 AC4), `live-controls.yaml` (US3, US4).
+- **Golden**: unchanged references; the pipeline golden runner switches to `selectFace` and must stay
+  green on Android and iOS.
+- **Release guard**: new test-only surfaces registered (contracts/test-launch.md).
+- **16 KB**: the new native libraries (VisionCamera worklets, react-native-worklets) are covered by
+  the existing check; `live-age.yaml` runs on the 16 KB emulator lane (FR-038, SC-008).
+
+## 12. Performance measurement
+
+**Decision**: the pipeline records time to first result, refresh and box-update rates, and dropped
+frames (`LiveMetrics`, in memory only, never logged with images or results, FR-021). Test builds show
+them in the diagnostics strip so a Maestro flow can assert the CI bound of SC-001 (5 s). The reference
+device bounds (SC-001 1 s, SC-002, SC-003, SC-007) are checked by a recorded manual run on the
+maintainer's Samsung Galaxy A54, as 001 did for the real camera (001 A-2). See A-17.
+
+---
+
 ## Assumptions
 
-Recorded under the constitution's Autopilot rule (no human available). Each was answered in
-`spec.md` → Clarifications → Session 2026-12-17.
+Recorded under the constitution's Autopilot rule (no human available). A-1 to A-5 were answered in
+`spec.md` → Clarifications → Session 2026-12-17; A-6 onward were decided while planning.
 
 - **A-1 Minimum face size is a width ratio** (FR-012). Native passes `setMinFaceSize(0.1f)` to ML Kit
   (`FaceDetectorProcessor.kt`), whose option is the ratio of head width to image width. The rewrite
@@ -25,3 +246,105 @@ Recorded under the constitution's Autopilot rule (no human available). Each was 
   preview first starts with no face, then only on a face-to-no-face change and never more than once
   every 5 seconds counting result announcements, so flickering faces cannot flood a screen reader.
   Native has no announcements.
+- **A-6 Permission status mapping.** VisionCamera reports `not-determined`, `authorized`, `denied`,
+  `restricted`. On Android it reports `not-determined` again after a soft denial (it can still ask) and
+  `denied` only when permanently denied; on iOS a refusal is always permanent. The core maps:
+  `authorized` → granted; `denied` or `restricted` → permanently denied; `not-determined` → not asked,
+  unless the app already asked in this session and the answer was no, then denied (can ask again).
+  The "asked this session" flag is not persisted: after a relaunch, a soft-denied Android user sees
+  the explanation again before the next prompt, which is acceptable (and more polite) than persisting
+  state for it.
+- **A-7 Explanation only before the first prompt of a session.** "Ask again" from the denied state
+  goes straight to the system prompt (the user has already read the explanation).
+- **A-8 Age display rule details.** Labels are sorted by averaged score, descending, with a stable sort
+  (ties keep model label order), as Kotlin's `sortByDescending`. The 33% walk accumulates in float32
+  (`Math.fround`) and stops when the running total is strictly greater than 0.33, as native. "Infant"
+  is 0 in both the headline age and the range. The English fragments are native's: "Apparent age:",
+  "years", "to". The core builds lines from message keys; 008 translates them.
+- **A-9 Text size and units.** Native draws 60 px text (50 px fallback) on a canvas in device pixels;
+  on the reference device (density 2.625) that is about 23 dp. The rewrite uses a base of **22 dp**
+  and a fallback of **18 dp** (native's 50/60 ratio), times the font-size setting. Native's fallback
+  rule is kept: use the fallback when `3 × base × lineCount ≥ available height`. Box width and corner
+  radius settings (default 5, radius 10) stay in device pixels as native and are converted with
+  `PixelRatio`. 007 owns the settings and may restate the units.
+- **A-10 Result text shadow.** Text gets a black shadow offset (-2 dp, 2 dp) with radius 3 dp,
+  matching native's `setShadowLayer(5, -5, 5, BLACK)` in px, so white text stays readable on white
+  backgrounds (FR-024).
+- **A-11 Detection performance mode.** Native's default "Fast and accurate" is ML Kit
+  `PERFORMANCE_MODE_FAST`; "Slow and even more accurate" is `ACCURATE`. Live detection uses fast until
+  007 adds the setting. Still images (004 and the golden runner) keep accurate, as 001 decided.
+- **A-12 Frame size 480.** Live frames are scaled to 480 px on the longest side (native analysed
+  480x360). The fake source replays fixtures at their stored size (pipeline fixtures are at most
+  512 px), so both are in the same range.
+- **A-13 Frame rate 15 fps.** The camera frame source delivers at most 15 frames a second to JS; the
+  pipeline drops frames while busy. This is enough for SC-002 (10 box updates, 8 results a second)
+  with margin. Maestro flows that need results set the fake source to `fps: 15`.
+- **A-14 Entry points not yet built are hidden, including Gallery.** FR-006 and FR-011 say Gallery is
+  offered when permission is denied or there is no camera, but FR-034 hides entry points whose feature
+  is not built. Until 004 merges, Gallery is hidden everywhere, and the denied and no-camera messages
+  leave out the sentence about the gallery (the message has a variant with and without it). The same
+  applies to Take Picture (004), Share (005), the premium icon (006) and the settings gear (007). The
+  bottom-bar logic is written and tested with all entries so that each feature only switches its
+  entry on.
+- **A-15 External cameras count as back cameras.** VisionCamera reports `external` (for example a USB
+  camera); it is treated as a back camera (not mirrored) and is used only when no built-in camera of
+  that position exists.
+- **A-16 Composite fake fixtures instead of new private images.** Face-then-no-face sequences are
+  built from existing fixtures: the `fixture` launch argument accepts a comma-separated list of
+  fixture IDs (for example `age/pipeline-03,synthetic/gradient`) replayed in order. No new private
+  image is needed for 002, so no fixture approval or push to `faces-ml-models` is needed.
+  Multi-face behaviour (US1 AC4) is covered by core and app Jest tests with a fake detector, because
+  no approved fixture has more than one face (checked: every pipeline reference has `faceCount` 1);
+  this is allowed since it is not a Maestro primary scenario.
+- **A-17 Reference-device performance is a manual, recorded check.** CI emulators cannot measure the
+  reference-device bounds. Maestro asserts the CI bound (first result within 5 s); unit tests prove the
+  throttle and drop rules; the maintainer's A54 run records SC-001 to SC-003 and SC-007 in this file's
+  validation log after merge. This needs no money or credentials, so it is not a blocker; until it is
+  recorded, those criteria are reported as "not measured", never as passed.
+- **A-18 Three Maestro flow files.** Each iOS flow pays 1 to 2 minutes of driver start-up (001 research
+  §11), and the iOS job has a 45-minute ceiling. Grouping the six primary scenarios into three files
+  (several `launchApp` steps each, `clearState` only where permission state matters) keeps the job
+  inside its budget while still covering every story on both platforms (SC-010).
+- **A-19 Injected permission uses a fake prompt.** In test builds, `cameraPermission=<state>` replaces
+  the OS permission with a fake whose "system prompt" answer comes from `permissionAnswer=grant|deny|
+  deny-permanently` (default `grant`). Real system dialogs differ by OS version and language and would
+  make flows flaky; the spec allows injecting the state change. When `cameraPermission` is absent and
+  the source is fake, the permission is injected as granted, so 001's flows keep working.
+- **A-20 001 testIDs kept.** `main-screen`, `frame-source-id` and `frame-count` are a contract
+  (001 contracts/test-build-launch.md). The live screen's root keeps `main-screen`; the other two move
+  into a test-only diagnostics strip (also showing `active-lens`, `premium-requests` and metrics),
+  which production builds replace with an empty stub.
+- **A-21 Orientation.** `app.config.ts` changes `orientation` from `portrait` to `default`. Android's
+  activity already handles orientation changes without restart (Expo's default `configChanges`), so the
+  camera session, classifier and lens survive rotation; the averaging window is reset only if the camera
+  restarts (FR-018).
+- **A-22 Wording language.** English copy follows the spec's spelling ("analyse"). 008 owns
+  translations and may normalise spelling per locale.
+- **A-23 Retry restarts the pipeline.** "Try again" (camera or analysis unavailable) stops the frame
+  source, resets the pipeline and starts the source again; it does not reload models unless loading
+  failed.
+- **A-24 Model loading failure.** If the Age model cannot be loaded, the screen shows "Analysis
+  unavailable" immediately (not after a window), with retry. This cannot happen in a correct build but
+  must not crash.
+
+## Delegated reviews
+
+### User-facing wording (spec Assumptions: "the explanation screen's wording … set in its plan")
+
+Reviewed: the English copy in [contracts/live-screen.md](contracts/live-screen.md) § Strings.
+
+Checked:
+- FR-002: the explanation says the camera analyses faces live, on the device, and that images are not
+  uploaded or stored; its only action is a neutral "Continue" (no "Allow").
+- Platform guidance: no wording imitates the system dialog; the iOS `NSCameraUsageDescription` states
+  the purpose and that nothing leaves the device.
+- No result is called a measurement (FR-026): the Age line says "Apparent age".
+- Messages are plain, without raw errors (Edge Cases), and short enough for 008's expansion
+  pseudo-locale.
+- Gallery sentences only appear when the Gallery entry point is available (A-14).
+
+Decision: approved as written. reviewed by claude (delegated by tombarreras), 2026-12-17.
+
+### Fixtures
+
+No new fixture is selected by this feature (A-16), so there is no fixture approval to record.
