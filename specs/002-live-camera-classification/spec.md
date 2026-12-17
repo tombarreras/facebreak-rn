@@ -36,6 +36,37 @@ The native reference is Android FaceBreak 1.54 (`specs/native-app-inventory.md`,
 and §1 "Age"). The verification gate, the fake frame source and golden tests come from
 `001-test-ci-foundation`. Jest and Maestro are named because the constitution requires them.
 
+## Clarifications
+
+### Session 2026-12-17
+
+Answered non-interactively under the constitution's Autopilot rule; each answer names its source.
+
+- Q: What does "smaller than 10% of the frame" measure for the minimum face size (FR-012)? → A: The
+  face's width as a fraction of the frame's width, as ML Kit's `minFaceSize` defines it; native passes
+  0.1 to that option. Not area, not height. (answered from the native app, `FaceDetectorProcessor.kt`)
+- Q: When is a multi-face "tie" in FR-013 a tie, and what happens if the centre distance also ties? →
+  A: A tie is exactly equal box area in detector coordinates; then the face whose box centre is nearest
+  the frame centre wins; if that also ties, the face the detector returned first wins. No tolerance band
+  is applied live (near-ties are handled for golden fixtures by 001/009). (answered from the skill's
+  recommended option; native has no tie-break)
+- Q: When do repeated inference failures switch the screen to the classification error state, and how
+  does it recover? → A: When a face has been in view and every classification attempt over one full
+  analysis window has failed (no successful sample in the window). The result is replaced by a plain,
+  localized "Analysis unavailable" message with a retry button that restarts the camera pipeline; the
+  state also clears by itself on the next successful classification. Single failures are dropped
+  silently and the last good result stays until its samples age out of the window. (answered from the
+  skill's recommended option; native only logs and toasts each failure)
+- Q: Where do the bottom bar and result text go in landscape? → A: The landscape layout is the same as
+  portrait: the bottom bar stays along the bottom edge of the screen, the top-bar icons stay in the top
+  corners, and results stay in the bottom start corner above the bar. (answered from the native app,
+  inventory §2 "Orientation" and `layout-land/activity_vision_live_preview.xml`)
+- Q: How often may the "No face detected" state be announced when faces flicker in and out? → A: It is
+  a live announcement and shares the live 5-second limit with result announcements: announced once when
+  the live preview first starts with no face, and afterwards at most once per 5 seconds and only when the
+  state changes from face to no face. (answered from the constitution's accessibility principle and the
+  skill's recommended option; native has no announcements)
+
 ## User Scenarios & Testing *(mandatory)*
 
 All stories are tested with the **fake (injected) frame source** from 001 (Principle III): test
@@ -245,9 +276,11 @@ result and box are visible → rotate back → assert the same.
 - **Camera busy or failing** (another app holds it, hardware error): the screen shows a plain,
   localized "Camera unavailable" message with a retry button, not a raw error string (native shows
   "<message>: <exception>" toasts).
-- **Inference fails on one frame**: that frame is dropped silently and the last good result stays;
-  repeated failures over the whole analysis window show the "Camera unavailable"-style error state
-  for classification.
+- **Inference fails on one frame**: that frame is dropped silently and the last good result stays
+  until its samples age out of the window. When a face has been in view and every classification
+  attempt over one full analysis window has failed, the result is replaced by a plain, localized
+  "Analysis unavailable" message with a retry button that restarts the camera pipeline; the state
+  clears by itself on the next successful classification.
 - **Slow device**: frames that arrive while one is being processed are dropped, so latency never
   builds up into a queue.
 - **Very long result text** (larger font setting, long translations from 008): wraps with an
@@ -292,10 +325,13 @@ result and box are visible → rotate back → assert the same.
 **Face detection**
 
 - **FR-012**: Each processed frame MUST be run through on-device face detection that ignores faces
-  smaller than 10% of the frame (native minimum face size 0.1). The detection mode follows the
+  whose width is less than 10% of the frame's width (native minimum face size 0.1, ML Kit's
+  head-width-to-image-width ratio). The detection mode follows the
   performance-mode setting from 007; until 007 exists, the default "Fast and accurate" mode is used.
 - **FR-013**: When several faces are detected, only the **largest** MUST be boxed and classified.
-  Ties are broken by the face closest to the frame centre.
+  "Largest" means largest box area in detector coordinates. Only exactly equal areas tie; a tie is
+  broken by the face whose box centre is closest to the frame centre, then by detector order (first
+  returned wins).
 - **FR-014**: The face's crop for classification and the drawn box MUST be the same rectangle: the
   classifier's crop expansion applied to the detected face (for Age, the shoulder-width square,
   inventory §1). The crop expansion per classifier is part of the classifier definition owned by 003.
@@ -353,7 +389,9 @@ result and box are visible → rotate back → assert the same.
 - **FR-030**: The current result MUST be exposed to screen readers as text identical to what is
   drawn, prefixed with the classifier name. Changes MUST be announced politely, no more than once
   every 5 seconds and only when the displayed text changes. The no-face state MUST be exposed as
-  "No face detected" and announced once when entered.
+  "No face detected". It is a live announcement and shares the same 5-second limit: it is announced
+  once when the live preview first starts with no face, and afterwards only on a change from face to
+  no face, never more than once every 5 seconds counting result announcements.
 - **FR-031**: Every bottom-bar and top-bar control MUST have an accessible label and role, and
   touch targets of at least 44×44 points.
 - **FR-032**: Stable identifiers MUST exist for the result, the face box, the no-face state, the
@@ -371,7 +409,9 @@ result and box are visible → rotate back → assert the same.
 **Orientation and lifecycle**
 
 - **FR-035**: The screen MUST support portrait and landscape. Rotation MUST keep the overlay aligned
-  with the face and MUST NOT change the selected classifier, lens or permission state.
+  with the face and MUST NOT change the selected classifier, lens or permission state. The landscape
+  layout is the same as portrait (native parity): the bottom bar stays along the bottom edge, the
+  top-bar icons stay in the top corners, and results stay in the bottom start corner above the bar.
 - **FR-036**: The camera MUST be released when the app leaves the foreground or the screen is
   covered by another screen (still image, settings, premium), and restarted on return.
 
