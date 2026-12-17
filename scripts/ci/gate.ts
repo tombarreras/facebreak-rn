@@ -66,10 +66,15 @@ export function decideGate(input: GateInput): GateDecision {
   return { ok: true, message: note ? `gate: PASS; ${note}` : 'gate: PASS' };
 }
 
-type Needs = Record<string, { result?: string; outputs?: Record<string, string> } | undefined>;
+export type Needs = Record<string, { result?: string; outputs?: Record<string, string> } | undefined>;
 
-function jobResult(needs: Needs, name: string): JobResult {
+/**
+ * A job's result from `needs`. GitHub reports `abandoned` for a job that never got a runner (run
+ * 50074150401: iOS queued 15 minutes on macos-26); it counts as `cancelled`. Anything else unknown fails.
+ */
+export function jobResult(needs: Needs, name: string): JobResult {
   const r = needs[name]?.result;
+  if (r === 'abandoned') return 'cancelled';
   return r === 'success' || r === 'failure' || r === 'cancelled' || r === 'skipped' ? r : 'failure';
 }
 

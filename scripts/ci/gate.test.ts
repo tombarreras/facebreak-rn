@@ -1,4 +1,4 @@
-import { decideGate, DOCS_ONLY, IOS_INFRA, IOS_PENDING } from './gate.ts';
+import { decideGate, DOCS_ONLY, IOS_INFRA, IOS_PENDING, jobResult } from './gate.ts';
 
 const ok = { changes: 'success', docsOnly: false, static: 'success', 'android-build': 'success', android: 'success', 'android-16kb': 'success', ios: 'success' } as const;
 
@@ -86,5 +86,15 @@ describe('decideGate: android-16kb (009 contracts/ci-amendments.md)', () => {
     const skipped = { 'android-build': 'skipped', android: 'skipped', 'android-16kb': 'skipped', ios: 'skipped' } as const;
     expect(decideGate({ ...ok, ...skipped, docsOnly: true, event: 'pull_request', draft: false }).ok).toBe(true);
     expect(decideGate({ ...ok, ...skipped, 'android-16kb': 'failure', docsOnly: true, event: 'pull_request', draft: false }).ok).toBe(false);
+  });
+});
+
+describe('jobResult', () => {
+  it('reads an abandoned job (no runner, run 50074150401) as cancelled and anything unknown as failure', () => {
+    const needs = { ios: { result: 'abandoned', outputs: {} }, android: { result: 'weird' }, static: { result: 'success' } };
+    expect(jobResult(needs, 'ios')).toBe('cancelled');
+    expect(jobResult(needs, 'android')).toBe('failure');
+    expect(jobResult(needs, 'missing')).toBe('failure');
+    expect(jobResult(needs, 'static')).toBe('success');
   });
 });

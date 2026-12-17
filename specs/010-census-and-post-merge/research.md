@@ -584,3 +584,6 @@ added here when it happens.
   (`none`, `infra`, `test`) from artifacts/verify/summary.json (scripts/ci/ios-failure-kind.ts); the gate
   reads it from `needs` (scripts/ci/gate.ts). The simulator step list is checked against
   scripts/verify/device/ios.ts by a test, so a renamed step cannot silently become a warning.
+  Follow-up the same day: the first run with the rule (50074150401) got no macOS runner, and `needs`
+  reported the iOS result as `abandoned`, not `cancelled`, so the gate read it as a failure. The gate now
+  reads `abandoned` as `cancelled`; any other unknown result still fails.
