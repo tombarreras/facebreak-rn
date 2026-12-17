@@ -328,6 +328,15 @@ describe('LivePipeline analysis errors (A-3, A-24)', () => {
     expect(h.pipeline.state.analysisError).toBe(false);
   });
 
+  it('a model-load failure belongs to its classifier: switching classifier clears it (T100, A-24)', async () => {
+    const h = harness();
+    h.pipeline.setModelError(true);
+    h.pipeline.setClassifier({ ...ECHO, id: 'other' });
+    expect(h.pipeline.state.analysisError).toBe(false);
+    await h.pipeline.process(frame(0));
+    expect(h.pipeline.state.lines).toEqual(['a=1']);
+  });
+
   it('process never rejects, even when a display rule throws', async () => {
     const h = harness({
       classifier: {

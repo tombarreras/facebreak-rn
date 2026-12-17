@@ -460,6 +460,13 @@ Added during implementation (iteration 1):
   classification) outlasted the 500 ms frame interval, the gradient frame was dropped (FR-015, no
   queueing) and no-face never appeared. The flow now replays the gradient ten times (5 s); its
   assertions are unchanged.
+- **A-45 iOS detector takes the frame as Data** (follow-up to A-43, before the first iOS run). The
+  Swift module read the `Uint8Array`'s memory (`rawPointer`) on the async queue, the same pattern
+  that crashed Android. A `Data` argument is copied out of the typed array during argument conversion
+  on the JS thread (expo-modules-core `DynamicDataType`), so the native side never touches JS memory.
+- **A-46 A model-load failure belongs to its classifier** (T100, converge finding). `LivePipeline`
+  clears the model error on a classifier change as well as on a retry; the session sets it again if
+  the new classifier's models fail to load.
 
 ## Delegated reviews
 

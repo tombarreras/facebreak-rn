@@ -60,12 +60,14 @@ public final class FaceDetectorModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FaceDetector")
 
-    AsyncFunction("detectFaces") { (rgba: Uint8Array, width: Int, height: Int, options: DetectOptions, promise: Promise) in
-      guard width > 0, height > 0, rgba.byteLength == width * height * 4 else {
-        promise.reject(FaceDetectionException("Expected \(width * height * 4) RGBA bytes for \(width)x\(height), got \(rgba.byteLength)"))
+    // The frame arrives as Data, not a Uint8Array: expo copies a Data argument out of the JS heap on the
+    // JS thread, while a Uint8Array's memory would be read on the async queue (the Android crash of run
+    // 50140798225, research A-43).
+    AsyncFunction("detectFaces") { (bytes: Data, width: Int, height: Int, options: DetectOptions, promise: Promise) in
+      guard width > 0, height > 0, bytes.count == width * height * 4 else {
+        promise.reject(FaceDetectionException("Expected \(width * height * 4) RGBA bytes for \(width)x\(height), got \(bytes.count)"))
         return
       }
-      let bytes = Data(bytes: rgba.rawPointer, count: rgba.byteLength)
       guard let image = Self.makeImage(bytes, width: width, height: height) else {
         promise.reject(FaceDetectionException("Could not build an image from the frame"))
         return

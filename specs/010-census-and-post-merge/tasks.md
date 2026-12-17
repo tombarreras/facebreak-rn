@@ -241,7 +241,7 @@ SC-007 and FR-007 decisions. Any later change to the iOS job or flows restarts t
 - [X] T080 Confirm FR-002 on the branch history: `git log -S "CENSUS_RULES_ENABLED = true" -- packages/core/src/golden/preflight.ts` names only the census commit, and that commit contains all three census-bearing sets (Done 2026-12-16: only a7d072a; it carries the x86_64 and iOS sets and the default-set changes of that round, while the first default (arm64) set went in at 38c654e with the flag still false, research A-34 item 2)
 - [X] T081 Run `npm run verify:fast` and confirm all checks pass in under 2 minutes locally (Done 2026-12-16: every check passes in 49 s locally; secrets is not-run locally without gitleaks and runs in CI)
 - [X] T082 Delivers 009 T094 (CI sections): walk 009 quickstart §3, §4, §6 and §7 and this feature's quickstart.md §1 to §8, confirm every planted failure in 009 SC-001 is recorded under "Planted failures" with zero missed, and record each section with its run ID and outcome under "CI validation" in specs/009-foundation-amendments/research.md (Done 2026-12-17: 009 research "CI validation (010 T082)")
-- [ ] T083 Commit the records and notes and push; confirm the final PR run is green on every gate job (Pending: CI)
+- [X] T083 Commit the records and notes and push; confirm the final PR run is green on every gate job (Done 2026-12-17: run 50078756056 on 4029f71, gate green with an iOS no-runner warning under 001 FR-020; merged as PR #7, 8292ea4)
 
 ---
 

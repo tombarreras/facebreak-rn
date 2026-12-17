@@ -144,7 +144,9 @@ export class LivePipeline {
     this.firstFailureAtMs = null;
     this.hadFace = false;
     if (reason === 'camera-restarted') this.metrics.reset();
-    if (reason === 'retry') this.modelError = false;
+    // A model-load failure belongs to the classifier that failed (T100): a retry or a switch clears
+    // it, and the session sets it again if the new classifier's models fail to load too.
+    if (reason === 'retry' || reason === 'classifier-changed') this.modelError = false;
     this.publish({ box: null, lines: [], noFace: reason === 'no-face', analysisError: this.modelError });
   }
 
