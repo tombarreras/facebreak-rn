@@ -13,6 +13,17 @@ describe('LiveMetrics (FR-021, research §12)', () => {
     expect(m.snapshot().firstResultMs).toBe(300);
   });
 
+  // T104: the first result usually comes from the first face frame itself, so measuring between frame
+  // timestamps gave 0 ms on the A54. The latency is the clock time at publication minus the capture
+  // time of the first face frame.
+  it('measures the first result at its publication time, not its frame time (T104)', () => {
+    const m = new LiveMetrics();
+    m.boxUpdated(1000);
+    m.resultPublished(1000, 1420);
+    m.resultPublished(1100, 1500);
+    expect(m.snapshot().firstResultMs).toBe(420);
+  });
+
   it('gives rolling 2 s rates, dropped and processed counts', () => {
     const m = new LiveMetrics();
     for (let t = 0; t <= 3000; t += 100) {

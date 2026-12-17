@@ -2,7 +2,10 @@
 // crop or result is stored (FR-021).
 
 export interface LiveMetricsSnapshot {
-  /** From the first face frame to the first result lines, or null before the first result. */
+  /**
+   * From the capture of the first face frame to the publication of the first result lines (clock
+   * time, T104), or null before the first result.
+   */
   readonly firstResultMs: number | null;
   /** Results in the last 2 s, per second. */
   readonly resultsPerSecond: number;
@@ -48,9 +51,13 @@ export class LiveMetrics {
     this.see(timestampMs);
   }
 
-  /** New result lines were published. */
-  resultPublished(timestampMs: number): void {
-    if (this.firstResultMs === null && this.firstFaceAtMs !== null) this.firstResultMs = timestampMs - this.firstFaceAtMs;
+  /**
+   * New result lines were published for the frame captured at `timestampMs`, at clock time
+   * `publishedAtMs` (same clock as frame timestamps). The first result usually comes from the first
+   * face frame itself, so the latency must use the publication time (T104).
+   */
+  resultPublished(timestampMs: number, publishedAtMs = timestampMs): void {
+    if (this.firstResultMs === null && this.firstFaceAtMs !== null) this.firstResultMs = publishedAtMs - this.firstFaceAtMs;
     this.results.push(timestampMs);
     this.see(timestampMs);
   }

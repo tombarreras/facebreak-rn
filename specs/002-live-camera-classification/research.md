@@ -486,6 +486,18 @@ Added during implementation (iteration 1):
   unaligned rows keep a byte path. A Jest test checks the output byte for byte against the old
   conversion over both four-byte formats, RGB, scaling, mirroring and padded rows. On the A54 the
   conversion now takes 19 ms.
+- **A-49 Detection and classification overlap** (T105, after the A54 measurements). With the frame
+  conversion fixed, one result took ML Kit detection (94 ms) plus Age inference (57 ms), one after the
+  other: about 4.5 results a second against SC-002's 8. ML Kit and TFLite run natively on their own
+  threads, so `LivePipeline` now has two stages, each holding at most one frame: the next frame is
+  detected while the current face is classified. The result rate is then bounded by the slower stage
+  (detection) and the 100 ms schedule instead of their sum. FR-015 is amended to match (no queueing in
+  either stage). Lowering the camera rate to 15 fps did not shorten detection (94 ms), so the frame
+  thread is not what slows ML Kit.
+- **A-50 First-result latency uses clock time** (T104). `LiveMetrics` measured from the first face
+  frame's timestamp to the timestamp of the frame whose result was published; the first result
+  normally comes from that same frame, so the strip showed 0 ms. The pipeline now records the clock
+  time at publication (`now`, default `Date.now`, the clock frame timestamps use).
 
 ## Delegated reviews
 

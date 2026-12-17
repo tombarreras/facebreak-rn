@@ -46,22 +46,27 @@ export function resultFontSize(lineCount: number, availableHeight: number, fontS
 ## Behaviour per frame
 
 `process(frame)`:
-1. If busy → `'dropped'` (FR-015). Otherwise mark busy until step 6.
+Two stages (FR-015 as amended 2026-12-17, research A-49): **detection** (steps 1 to 4) holds at most
+one frame and **classification** (step 5) at most one face. Detection of the next frame runs while
+the current face is classified; nothing is queued.
+
+1. If detection is busy → `'dropped'` (FR-015). Otherwise mark detection busy until step 4 ends.
 2. `faces = await detectFaces(frame)`; on rejection → failure handling, `'failed'`.
 3. `face = selectFace(faces, frame.width, frame.height)`. If null → `reset('no-face')`, publish state
    with `box: null, lines: [], noFace: true` → `'no-face'`.
 4. `crop = expandedBoundingBox(face, frame.width, frame.height, classifier.primaryCropMode)`; publish
    `box = crop` (box and crop are the same rectangle, FR-014).
-5. If the classification throttle is not due at `frame.timestampMs` → `'tracked'` (lines unchanged,
-   FR-016). The throttle is a 100 ms schedule with a 15 ms tolerance (`ScheduleThrottle`,
+5. If the classification throttle is not due at `frame.timestampMs`, or classification is busy with an
+   earlier frame → `'tracked'` (lines unchanged, FR-016). Otherwise mark classification busy until
+   this step ends. The throttle is a 100 ms schedule with a 15 ms tolerance (`ScheduleThrottle`,
    `throttleToleranceMs`, research A-40): due at once after a reset, then from
    `max(due + throttleMs, t + throttleMs - tolerance)` after a classification at `t`.
    Else, for each of the classifier's models: `tensor = buildInputTensor(cropFace(frame, face, cropMode))`,
    `scores = await classify(model, tensor)`; keep the top `topLabels` labels if set (FR-039);
    `averaged = window.merge(model, scores, frame.timestampMs, round(analysisTimeS) * 1000)`.
    `lines = classifier.display(averaged, messages)`; the throttle records `frame.timestampMs`;
-   clear failure tracking; publish → `'classified'`.
-6. Clear busy.
+   clear failure tracking; record the first-result latency as clock time (`now()`) minus the first face
+   frame's timestamp (T104); publish → `'classified'`.
 
 Failure handling: the frame is dropped, the last lines stay. If `firstFailureAtMs` is null it is set to
 the frame timestamp. When a face has been seen since the last reset and
@@ -90,7 +95,8 @@ Input: averaged scores for all 101 labels. Sort descending by score (stable; tie
 - No sample before any `reset(reason)` affects a later result, for every `ResetReason` (SC-005).
 - A static input sequence gives an identical `lines` value once the window is full (US1 AC5).
 - At most one `classify` call per 100 ms of frame time; box updates on every non-dropped face frame.
-- Concurrent `process` calls: only the first runs; the others resolve `'dropped'` without calling ports.
+- Concurrent `process` calls while a frame is in detection: only that one runs; the others resolve
+  `'dropped'` without calling ports. A frame detected while classification is busy resolves `'tracked'`.
 - Emotions-style `topLabels: 2` returns only the current top two labels, each averaged over the
   samples where it appeared (FR-039).
 - `selectFace` tie-breaks, width filter, empty input.

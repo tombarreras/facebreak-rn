@@ -40,6 +40,8 @@ export interface LivePipelineOptions {
    * FR-012's minimum face size (ML Kit minFaceSize 0.1), as native does (research A-1).
    */
   readonly minFaceRatio?: number;
+  /** Clock for the first-result latency, on the same clock as frame timestamps; default Date.now (T104). */
+  readonly now?: () => number;
 }
 
 export type FrameOutcome = 'dropped' | 'no-face' | 'tracked' | 'classified' | 'failed';
@@ -86,7 +88,14 @@ export class LivePipeline {
   private readonly window = new AveragingWindow();
   private readonly metrics = new LiveMetrics();
   private readonly listeners = new Set<(state: LiveViewState) => void>();
-  private busy = false;
+  /**
+   * The two stages (FR-015 as amended 2026-12-17, research A-49): one frame in detection and one face
+   * in classification at most. A frame that finds detection busy is dropped; a frame whose detection
+   * finishes while classification is busy keeps its box but is not classified. Nothing is queued.
+   */
+  private detecting = false;
+  private classifying = false;
+  private readonly now: () => number;
   /** Incremented by every reset; a frame started before a reset never publishes after it. */
   private generation = 0;
   private firstFailureAtMs: number | null = null;
@@ -101,6 +110,7 @@ export class LivePipeline {
     this.messages = options.messages;
     this.throttle = new ScheduleThrottle(options.throttleMs ?? DEFAULT_THROTTLE_MS, options.throttleToleranceMs ?? DEFAULT_THROTTLE_TOLERANCE_MS);
     this.minFaceRatio = options.minFaceRatio ?? 0;
+    this.now = options.now ?? (() => Date.now());
     this.current = this.compose({ frameSize: null, box: null, lines: [], noFace: false, analysisError: false });
   }
 
@@ -119,20 +129,33 @@ export class LivePipeline {
 
   /** Never rejects. Resolves after the frame is fully handled, or immediately when dropped (FR-015). */
   async process(frame: Frame): Promise<FrameOutcome> {
-    if (this.busy) {
+    if (this.detecting) {
       this.metrics.frameDropped();
       this.publish({});
       return 'dropped';
     }
-    this.busy = true;
+    this.detecting = true;
     const generation = this.generation;
+    let detected: FrameOutcome | { readonly face: Rect; readonly classifier: ClassifierDefinition };
     try {
-      return await this.handle(frame, generation);
+      detected = await this.detect(frame, generation);
+    } catch {
+      detected = generation === this.generation ? this.fail(frame) : 'dropped';
+    } finally {
+      this.detecting = false;
+    }
+    if (typeof detected === 'string') return detected;
+    // A classification is due on a 100 ms schedule (FR-016, A-40) and runs only when the stage is free.
+    if (!this.throttle.isDue(frame.timestampMs) || this.classifying) return 'tracked';
+    if (this.modelError) return 'failed';
+    this.classifying = true;
+    try {
+      return await this.classifyFace(frame, detected.face, detected.classifier, generation);
     } catch {
       // Defensive: a bug in a display rule must not break the frame loop.
       return generation === this.generation ? this.fail(frame) : 'dropped';
     } finally {
-      this.busy = false;
+      this.classifying = false;
     }
   }
 
@@ -170,7 +193,8 @@ export class LivePipeline {
     this.publish({ analysisError: failed || this.current.analysisError });
   }
 
-  private async handle(frame: Frame, generation: number): Promise<FrameOutcome> {
+  /** Detection stage: finds the face and publishes its box, or the no-face state. */
+  private async detect(frame: Frame, generation: number): Promise<FrameOutcome | { readonly face: Rect; readonly classifier: ClassifierDefinition }> {
     const frameSize = { width: frame.width, height: frame.height };
     let faces: Rect[];
     try {
@@ -194,11 +218,11 @@ export class LivePipeline {
     this.hadFace = true;
     this.metrics.boxUpdated(frame.timestampMs);
     this.publish({ frameSize, box, noFace: false });
+    return { face, classifier };
+  }
 
-    // A run is due every throttleMs; a frame up to the tolerance early still counts (FR-016, A-40).
-    if (!this.throttle.isDue(frame.timestampMs)) return 'tracked';
-    if (this.modelError) return 'failed';
-
+  /** Classification stage: runs every model on the face's crops and publishes the averaged lines. */
+  private async classifyFace(frame: Frame, face: Rect, classifier: ClassifierDefinition, generation: number): Promise<FrameOutcome> {
     const averaged = new Map<ModelName, Scores>();
     const windowMs = analysisWindowMs(this.settings);
     const merged: { model: ModelName; scores: Scores }[] = [];
@@ -219,7 +243,7 @@ export class LivePipeline {
     const lines = classifier.display(averaged, this.messages);
     this.throttle.record(frame.timestampMs);
     this.firstFailureAtMs = null;
-    this.metrics.resultPublished(frame.timestampMs);
+    this.metrics.resultPublished(frame.timestampMs, this.now());
     this.publish({ lines, analysisError: false });
     return 'classified';
   }

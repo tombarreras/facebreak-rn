@@ -339,7 +339,11 @@ result and box are visible → rotate back → assert the same.
 **Classification, throttling and averaging**
 
 - **FR-015**: Only one frame MAY be in processing at a time; frames that arrive meanwhile MUST be
-  dropped, not queued.
+  dropped, not queued. (Amended 2026-12-17, research A-49: processing has two stages, face detection
+  and classification, and each holds at most one frame. A frame that finds detection busy is
+  dropped; a frame detected while classification is busy updates the box but is not classified.
+  Nothing is queued, so latency still cannot build up. On the reference device detection and
+  classification one after the other took about 150 ms, short of SC-002.)
 - **FR-016**: The active classifier MUST run at most once every 100 ms (native parity). Between runs,
   the box MUST still follow the latest detected face and the last result MUST stay displayed.
 - **FR-017**: The displayed result MUST be computed from the mean of each label's score over all

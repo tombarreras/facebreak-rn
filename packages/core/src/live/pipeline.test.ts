@@ -43,7 +43,7 @@ interface Harness {
   states: LiveViewState[];
 }
 
-function harness(options: { classifier?: ClassifierDefinition; faces?: Rect[]; scores?: Scores; analysisTimeS?: number } = {}): Harness {
+function harness(options: { classifier?: ClassifierDefinition; faces?: Rect[]; scores?: Scores; analysisTimeS?: number; now?: () => number } = {}): Harness {
   const detect = jest.fn<(frame: Frame) => Promise<Rect[]>>(() => Promise.resolve(options.faces ?? [FACE]));
   const classify = jest.fn<(model: ModelName, tensor: Uint8Array) => Promise<Scores>>(() => Promise.resolve(options.scores ?? { a: 1 }));
   const ports: LivePipelinePorts = { detectFaces: detect, classify };
@@ -51,6 +51,7 @@ function harness(options: { classifier?: ClassifierDefinition; faces?: Rect[]; s
     classifier: options.classifier ?? ECHO,
     settings: { ...DEFAULT_LIVE_SETTINGS, analysisTimeS: options.analysisTimeS ?? 5 },
     messages: EN,
+    ...(options.now ? { now: options.now } : {}),
   });
   const states: LiveViewState[] = [];
   pipeline.subscribe((s) => states.push(s));
@@ -133,6 +134,48 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
     expect(h.detect).toHaveBeenCalledTimes(1);
     expect(h.classify).toHaveBeenCalledTimes(1);
     expect(h.pipeline.state.metrics.droppedFrames).toBe(2);
+  });
+
+  // T105: detection and classification are separate stages, each taking one frame at a time, so
+  // ML Kit can detect the next frame while the models classify the current one (research A-49).
+  it('detects the next frame while the current one is classified, without queueing (FR-015 amended, T105)', async () => {
+    const h = harness();
+    let release: (s: Scores) => void = () => undefined;
+    h.classify.mockImplementationOnce(() => new Promise<Scores>((resolve) => (release = resolve)));
+    const first = h.pipeline.process(frame(0));
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(h.classify).toHaveBeenCalledTimes(1);
+    // The classifier is busy: the next frame is still detected and boxed, but not classified or queued.
+    const second = h.pipeline.process(frame(120, 1));
+    await expect(second).resolves.toBe('tracked');
+    expect(h.detect).toHaveBeenCalledTimes(2);
+    expect(h.classify).toHaveBeenCalledTimes(1);
+    expect(h.pipeline.state.metrics.boxUpdatesPerSecond).toBeGreaterThan(0);
+    // A third frame while the second is being detected is dropped as before.
+    let releaseDetect: (faces: Rect[]) => void = () => undefined;
+    h.detect.mockImplementationOnce(() => new Promise<Rect[]>((resolve) => (releaseDetect = resolve)));
+    const third = h.pipeline.process(frame(130, 2));
+    await expect(h.pipeline.process(frame(140, 3))).resolves.toBe('dropped');
+    release({ a: 1 });
+    await expect(first).resolves.toBe('classified');
+    expect(h.pipeline.state.lines).toEqual(['a=1']);
+    releaseDetect([FACE]);
+    // Due (120 ms after the first run) and the classifier is free again: it classifies.
+    await expect(third).resolves.toBe('classified');
+    expect(h.classify).toHaveBeenCalledTimes(2);
+  });
+
+  it('a reset while one frame is classified and the next is detected publishes neither stale result (T105)', async () => {
+    const h = harness();
+    let release: (s: Scores) => void = () => undefined;
+    h.classify.mockImplementationOnce(() => new Promise<Scores>((resolve) => (release = resolve)));
+    const first = h.pipeline.process(frame(0));
+    await new Promise((resolve) => setImmediate(resolve));
+    h.detect.mockResolvedValueOnce([]);
+    await expect(h.pipeline.process(frame(120, 1))).resolves.toBe('no-face');
+    release({ a: 1 });
+    await expect(first).resolves.toBe('dropped');
+    expect(h.pipeline.state).toMatchObject({ lines: [], noFace: true, box: null });
   });
 
   it('boxes and classifies only the largest of several faces (US1 AC4)', async () => {
@@ -237,6 +280,17 @@ describe('LivePipeline resets (FR-018, SC-005)', () => {
     h.classify.mockResolvedValue({ a: 0 });
     await h.pipeline.process(frame(10));
     expect(h.pipeline.state.lines).toEqual(['a=0']);
+  });
+
+  it('reports the first-result latency from the first face frame to publication on the clock (T104)', async () => {
+    let clock = 0;
+    const h = harness({ now: () => clock });
+    h.classify.mockImplementationOnce(() => {
+      clock = 380;
+      return Promise.resolve({ a: 1 });
+    });
+    await h.pipeline.process(frame(0));
+    expect(h.pipeline.state.metrics.firstResultMs).toBe(380);
   });
 
   it('camera-restarted also resets the metrics', async () => {
