@@ -429,6 +429,10 @@ jobs:
     # Cold runs (first run, dependency change, eviction) take up to 45 minutes (001 SC-003, amended
     # 2026-11-30); 009 SC-007 targets 30 minutes for warm runs.
     timeout-minutes: 45
+    # The gate blocks on a real iOS test failure and only warns when the failure is the runner's
+    # (001 FR-020, amended 2026-12-17): see the Classify iOS failure step.
+    outputs:
+      failure_kind: ${{ steps.failure-kind.outputs.kind }}
     # actions: write lets the main-only prune step delete superseded iOS caches.
     permissions:
       contents: read
@@ -560,6 +564,10 @@ jobs:
           node scripts/ci/prune-caches.ts
           --keep "ios-ccache-${{ env.XCODE_VERSION }}-${{ env.IOS_SIM_ARCH }}-${{ hashFiles('package-lock.json', 'app.config.ts') }},ios-pods-${{ env.XCODE_VERSION }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}"
           --prefixes "ios-ccache-,ios-pods-"
+      - name: Classify iOS failure
+        id: failure-kind
+        if: always() && steps.mode.outputs.mode == 'full'
+        run: node scripts/ci/ios-failure-kind.ts
       - name: Step summary
         if: always()
         env:

@@ -296,6 +296,10 @@ downloaded.
   request is marked ready for review, to limit macOS runner cost. A change in which every file is
   documentation (Markdown) skips the Android and iOS device jobs; the static checks still run, and
   the gate passes on them (amended 2026-11-29). Anything CI cannot classify runs the full gate.
+  Amended 2026-12-17 (010 A-48): the gate blocks on real iOS results only. An iOS job cancelled by
+  its time limit or for want of a macOS runner, or one whose only failures are simulator commands
+  timing out, passes the gate with a warning. A golden mismatch, a failing e2e flow, a build failure
+  or any failure CI cannot classify still fails it.
 - **FR-021**: Changes reach main only through pull requests with green CI. The hosting plan
   doesn't enforce this on a private repository, so it MUST be enforced on the agent side:
   - the coding agent's permission rules deny pushing to main, force-pushing, and merging with

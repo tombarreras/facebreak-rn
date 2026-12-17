@@ -563,3 +563,14 @@ added here when it happens.
   name `UNKNOWN STEP`; the raw job log showed exact hits. `countedRun` now falls back to the log lines that
   name the cache's key prefix (`gradle-Linux-`, `ccache-Linux-`) when no step name matches, and SC-005
   reads 10 of 10. Metrics code only.
+- **A-48 The gate warns on iOS runner problems instead of failing** (2026-12-17): after the counted runs
+  (SC-007 not met: 3 of 7 iOS jobs with a runner hit the 45-minute limit, 3 more got no runner) and the
+  two runs on eb39adf (49945808652, 49945817601: every Android job passed, iOS cancelled at the limit),
+  the maintainer chose to block on real iOS results only. 001 FR-020 is amended: a cancelled iOS job (job
+  timeout or no macOS runner) and an iOS job whose every failed check is a simulator command timing out
+  (`launch: timed out after 1m`, `install: timed out after 2m`, as in 48303090244) pass the gate with a
+  warning. A golden mismatch, a failing or timed-out e2e flow, a golden run that times out, a build
+  failure, and any failure the classifier cannot read still fail it. The iOS job writes `failure_kind`
+  (`none`, `infra`, `test`) from artifacts/verify/summary.json (scripts/ci/ios-failure-kind.ts); the gate
+  reads it from `needs` (scripts/ci/gate.ts). The simulator step list is checked against
+  scripts/verify/device/ios.ts by a test, so a renamed step cannot silently become a warning.

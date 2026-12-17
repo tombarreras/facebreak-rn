@@ -6,6 +6,7 @@ import { checksForJob } from '@facebreak/core';
 import { parse } from 'yaml';
 
 interface Step {
+  name?: string;
   id?: string;
   'timeout-minutes'?: number;
   uses?: string;
@@ -92,6 +93,16 @@ describe('.github/workflows/ci.yml', () => {
     expect(workflow.jobs.gate?.needs).toEqual(['changes', 'static', 'android-build', 'android', 'android-16kb', 'ios']);
     expect(workflow.jobs.gate?.if).toBe('always()');
     expect(workflow.jobs.gate?.steps.some((s) => s.run?.includes('scripts/ci/gate.ts'))).toBe(true);
+  });
+
+  it('has the iOS job tell the gate whether a failure was the runner\'s (001 FR-020, amended 2026-12-17)', () => {
+    const ios = workflow.jobs.ios as unknown as Job & { outputs?: Record<string, string> };
+    expect(ios.outputs).toEqual({ failure_kind: '${{ steps.failure-kind.outputs.kind }}' });
+    const names = ios.steps.map((s) => s.name);
+    const classify = ios.steps.find((s) => s.id === 'failure-kind');
+    expect(classify?.run).toBe('node scripts/ci/ios-failure-kind.ts');
+    expect(classify?.if).toBe("always() && steps.mode.outputs.mode == 'full'");
+    expect(names.indexOf(classify?.name)).toBeGreaterThan(names.indexOf('Verify (iOS device checks)'));
   });
 
   it('uploads verify artifacts with if: always() and retention-days: 14 in every verify job (FR-022)', () => {

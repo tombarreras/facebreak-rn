@@ -16,6 +16,8 @@ export interface GateInput {
   /** The 16 KB-page emulator lane (009 FR-004 - FR-006). */
   readonly 'android-16kb': JobResult;
   readonly ios: JobResult;
+  /** The iOS job's `failure_kind` output (scripts/ci/ios-failure-kind.ts); unset when it did not run. */
+  readonly iosFailureKind?: string;
   readonly event: string;
   readonly draft: boolean;
 }
@@ -27,6 +29,8 @@ export interface GateDecision {
 
 export const IOS_PENDING = 'iOS pending: mark ready for review';
 export const DOCS_ONLY = 'documentation only; device checks skipped';
+/** iOS failed on the hosted macOS runner, not on a test: a warning (001 FR-020, amended 2026-12-17). */
+export const IOS_INFRA = 'iOS infrastructure problem, not blocking';
 
 export function decideGate(input: GateInput): GateDecision {
   const problems: string[] = [];
@@ -49,11 +53,17 @@ export function decideGate(input: GateInput): GateDecision {
   if (input.ios === 'skipped') {
     if (iosRequired || !iosMayBeSkipped) problems.push('ios skipped, but it is required on a ready pull request and on manual runs');
     else note = IOS_PENDING;
+  } else if (input.ios === 'cancelled') {
+    // A job timeout or no macOS runner: GitHub cancels the job either way (010 A-45).
+    note = `${IOS_INFRA}: ios cancelled (job timeout or no macOS runner)`;
+  } else if (input.ios === 'failure' && input.iosFailureKind === 'infra') {
+    note = `${IOS_INFRA}: ios failed only on simulator commands timing out`;
   } else if (input.ios !== 'success') {
     problems.push(`ios ${input.ios}`);
   }
   if (problems.length > 0) return { ok: false, message: `gate: FAIL (${problems.join('; ')})` };
-  return { ok: true, message: note ? `gate: PASS for Android only; ${note}` : 'gate: PASS' };
+  if (note === IOS_PENDING) return { ok: true, message: `gate: PASS for Android only; ${note}` };
+  return { ok: true, message: note ? `gate: PASS; ${note}` : 'gate: PASS' };
 }
 
 type Needs = Record<string, { result?: string; outputs?: Record<string, string> } | undefined>;
@@ -73,6 +83,7 @@ if (import.meta.main) {
     android: jobResult(needs, 'android'),
     'android-16kb': jobResult(needs, 'android-16kb'),
     ios: jobResult(needs, 'ios'),
+    iosFailureKind: needs.ios?.outputs?.failure_kind,
     event: process.env.GITHUB_EVENT_NAME ?? '',
     draft: process.env.PR_DRAFT === 'true',
   });
@@ -83,5 +94,7 @@ if (import.meta.main) {
     process.exitCode = 1;
   } else if (decision.message.includes(IOS_PENDING)) {
     console.log(`::notice title=gate::${IOS_PENDING}`);
+  } else if (decision.message.includes(IOS_INFRA)) {
+    console.log(`::warning title=gate::${decision.message.replace('gate: PASS; ', '')}`);
   }
 }

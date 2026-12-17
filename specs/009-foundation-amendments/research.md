@@ -734,3 +734,20 @@ artifact zip predates A-41 or was cut off) or hung before e2e-ios.
   iOS ccache key, only ios-pods.
 - **FR-007 ceiling (T068): stays 6 minutes on iOS.** Attempts reached 231 s (runs 2, 3 and 6), above 3
   minutes; `IOS_FLOW_TIMEOUT_MS` is unchanged. T070 does not apply.
+
+## iOS cache comparison (010 T066, T074, 2026-12-17)
+
+Run 49945808652 (`workflow_dispatch`, `ios_cache=skip`) and run 49945817601 (the pull request run,
+caches restored) both ran commit eb39adf.
+
+| Run | Caches | build-ios | golden-ios | e2e-ios |
+|-----|--------|-----------|------------|---------|
+| 49945808652 | skipped | 24m 29s | 181 of 181 pass (70 model, 111 pipeline) | cancelled at the 45-minute limit |
+| 49945817601 | restored | 22m 2s | 181 of 181 pass (70 model, 111 pipeline) | cancelled at the 45-minute limit |
+
+- **golden-ios: identical.** artifacts/golden/ios/report.json and results.json match exactly with
+  the start and finish times left out. The cache does not change any model output.
+- **e2e-ios: not compared.** Both jobs hit the 45-minute limit during e2e-ios, so neither has e2e
+  results. Under the gate amendment (001 FR-020, 2026-12-17; 010 A-48) a timeout only warns, and no
+  extra counted run is spent on this. The restored cache saved about 2.5 minutes of build time;
+  ccache still counted no hits (see SC-007 above).

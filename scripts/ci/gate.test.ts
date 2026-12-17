@@ -1,4 +1,4 @@
-import { decideGate, DOCS_ONLY, IOS_PENDING } from './gate.ts';
+import { decideGate, DOCS_ONLY, IOS_INFRA, IOS_PENDING } from './gate.ts';
 
 const ok = { changes: 'success', docsOnly: false, static: 'success', 'android-build': 'success', android: 'success', 'android-16kb': 'success', ios: 'success' } as const;
 
@@ -55,9 +55,23 @@ describe('decideGate', () => {
     expect(decision.ok).toBe(false);
   });
 
-  it('is red on any ios failure or cancellation, even on a draft', () => {
-    expect(decideGate({ ...ok, ios: 'failure', event: 'pull_request', draft: true }).ok).toBe(false);
-    expect(decideGate({ ...ok, ios: 'cancelled', event: 'push', draft: false }).ok).toBe(false);
+  it('is red on a real ios test failure, even on a draft', () => {
+    expect(decideGate({ ...ok, ios: 'failure', iosFailureKind: 'test', event: 'pull_request', draft: true }).ok).toBe(false);
+    // An unknown kind (no output: the classifier did not run) blocks too.
+    expect(decideGate({ ...ok, ios: 'failure', event: 'pull_request', draft: false })).toEqual({ ok: false, message: 'gate: FAIL (ios failure)' });
+  });
+
+  it('only warns on ios infrastructure outcomes (001 FR-020, amended 2026-12-17)', () => {
+    const cancelled = decideGate({ ...ok, ios: 'cancelled', event: 'pull_request', draft: false });
+    expect(cancelled).toEqual({ ok: true, message: `gate: PASS; ${IOS_INFRA}: ios cancelled (job timeout or no macOS runner)` });
+    const simctl = decideGate({ ...ok, ios: 'failure', iosFailureKind: 'infra', event: 'workflow_dispatch', draft: false });
+    expect(simctl).toEqual({ ok: true, message: `gate: PASS; ${IOS_INFRA}: ios failed only on simulator commands timing out` });
+  });
+
+  it('still fails on an Android failure when ios only warns', () => {
+    const decision = decideGate({ ...ok, android: 'failure', ios: 'cancelled', event: 'pull_request', draft: false });
+    expect(decision.ok).toBe(false);
+    expect(decision.message).toBe('gate: FAIL (android failure)');
   });
 });
 
