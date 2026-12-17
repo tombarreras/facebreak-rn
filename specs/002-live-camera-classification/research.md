@@ -326,6 +326,12 @@ Recorded under the constitution's Autopilot rule (no human available). A-1 to A-
 - **A-24 Model loading failure.** If the Age model cannot be loaded, the screen shows "Analysis
   unavailable" immediately (not after a window), with retry. This cannot happen in a correct build but
   must not crash.
+- **A-25 Initial screen state and early camera detection** (analysis finding). The reducer starts
+  with `permission: 'not-asked'`, `cameras: 'unknown'`, `lens: null`, `explanationAcknowledged` and
+  `requesting` false, `foreground` and `focused` true, no errors and `classifierId` the default. The
+  screen leaves `checking` only on `cameras-detected`, so that event, `defaultLens` and the
+  camera-devices adapter are built in the foundational phase rather than with US4; US4 adds only the
+  lens switch, the `no-camera` mode and the injected camera set.
 
 ## Delegated reviews
 

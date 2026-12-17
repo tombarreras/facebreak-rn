@@ -53,6 +53,10 @@ Derived from the platform status by `mapPermission(platform, askedThisSession, l
 | `analysisError` | `boolean` | from the pipeline (A-3, A-24) |
 | `classifierId` | `string` | current selection; default `'age'` |
 
+**Initial state** (research A-25): `permission: 'not-asked'`, `cameras: 'unknown'`, `lens: null`,
+`explanationAcknowledged: false`, `requesting: false`, `foreground: true`, `focused: true`,
+`sourceError: null`, `analysisError: false`, `classifierId: DEFAULT_CLASSIFIER_ID`.
+
 **Events**: `cameras-detected`, `permission-checked`, `continue-tapped`, `permission-answered`,
 `ask-again-tapped`, `open-settings-tapped`, `app-foreground`, `app-background`, `focus`, `blur`,
 `switch-lens`, `source-error`, `analysis-error`, `analysis-recovered`, `retry-tapped`,

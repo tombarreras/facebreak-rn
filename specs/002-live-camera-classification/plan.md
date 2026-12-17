@@ -64,7 +64,7 @@ flight, no queue (FR-015); classify at most every 100 ms (FR-016); no test-only 
 test-only surfaces.
 
 No NEEDS CLARIFICATION remains: every open point is settled in [research.md](research.md)
-(A-1 to A-24).
+(A-1 to A-25).
 
 ## Constitution Check
 
@@ -99,7 +99,7 @@ Still PASS. Known risks, tracked and not exceptions:
 - **JS-thread load** (research §1, §3): crop and tensor building run on the JS thread at ≤ 10/s. If
   the reference-device check (A-17) misses SC-002, the fallback is to move the crop and tensor into the
   frame-output worklet behind the same ports; the core contract does not change.
-- **Reference-device criteria** (SC-001 to SC-003, SC-007) are measured manually after merge (A-17)
+- **Reference-device criteria** (SC-001 to SC-003, the 2 s part of SC-004, SC-007) are measured manually after merge (A-17)
   and reported as not measured until then, never as passed.
 
 ## Project Structure
@@ -110,7 +110,7 @@ Still PASS. Known risks, tracked and not exceptions:
 specs/002-live-camera-classification/
 ├── spec.md
 ├── plan.md              # this file
-├── research.md          # decisions, assumptions A-1..A-24, delegated reviews
+├── research.md          # decisions, assumptions A-1..A-25, delegated reviews
 ├── data-model.md        # entities, state, derived rules
 ├── quickstart.md        # validation scenarios
 ├── contracts/
@@ -146,7 +146,7 @@ modules/face-detector/              + local Expo module (contracts/face-detector
 packages/core/src/
 ├── live/                           + pipeline.ts, select-face.ts, averaging.ts, announcements.ts,
 │                                     screen-state.ts (reducer, modes, bottom/top bar), permission.ts,
-│                                     lens.ts, mapping.ts (frameRectToView, resultFontSize),
+│                                     lens.ts, reset.ts (ResetReason type), mapping.ts (frameRectToView, resultFontSize),
 │                                     settings.ts, metrics.ts, index.ts  (+ *.test.ts each)
 ├── classifiers/                    + definition.ts, age.ts (display rule), catalogue.ts,
 │                                     entitlements.ts, picker.ts, index.ts  (+ *.test.ts each)
@@ -190,7 +190,8 @@ prebuild, so `android/` and `ios/` stay generated and gitignored). Test-only cod
 ## Implementation notes for tasks
 
 Order that keeps the gate green at each step:
-1. Core: `selectFace` (and golden runner switch), `AveragingWindow`, Age display rule, messages,
+1. Core: lens/camera-set rules and the screen reducer's `cameras-detected` (needed by US1, A-25),
+   `selectFace` (and golden runner switch), `AveragingWindow`, Age display rule, messages,
    `LivePipeline`, announcement gate, mapping, screen reducer, bottom bar, catalogue/entitlements/
    settings contracts, with tests.
 2. Dependencies and `modules/face-detector` (Android first; iOS in CI), Jest mock, typecheck/lint
