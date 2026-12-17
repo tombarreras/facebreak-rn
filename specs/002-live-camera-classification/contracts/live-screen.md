@@ -94,7 +94,7 @@ Images never leave your phone."
   ("Age. Apparent age: 8 years (5 to 12)").
 - `no-face`: an accessible, visually empty element labelled "No face detected" (nothing is drawn,
   FR-025).
-- Announcements: when `AnnouncementGate.offerLive` returns text, call
+- Announcements: when `AnnouncementGate.offerLive` (or, from a timer at `pendingDueAtMs()`, `pendingLive`; research A-38) returns text, call
   `AccessibilityInfo.announceForAccessibilityWithOptions(text, { queue: true })`. No
   `accessibilityLiveRegion` on the result (avoids double announcements on Android).
 - Picker: role `button`, label "Classifier, Age", hint opens the list; list items role `menuitem`

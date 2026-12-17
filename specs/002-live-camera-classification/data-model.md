@@ -241,8 +241,11 @@ changes apply on return to the screen (Edge Cases).
 | `lastAnnouncedText` | never re-announce identical text |
 | `lastLiveAnnouncementMs` | 5 s limit for live announcements (results and no-face share it) |
 | `announcedInitialNoFace` | the first no-face after the preview starts is announced once |
+| `pending` | the latest change refused only by the 5 s limit (research A-38) |
 
 `offerLive(text, kind: 'result' | 'no-face', nowMs) → string | null` returns the text to announce or
-null. `offerOneOff(text) → string` (always announces; for 004/006/007 messages). A no-face
+null. `pendingDueAtMs() → number | null` and `pendingLive(nowMs) → string | null` announce a held-back
+change once the limit passes, if it is still current and not the last announced text (A-38).
+`offerOneOff(text) → string` (always announces; for 004/006/007 messages). A no-face
 announcement is only offered on a face → no-face change, or for the first no-face state after start.
 The entertainment line (003) is never part of `text`.

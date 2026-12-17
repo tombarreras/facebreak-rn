@@ -150,10 +150,14 @@ describe('LiveScreen: live result (US1)', () => {
     const h = liveHarness();
     await render(<LiveScreen env={h.env} />);
     await settle();
+    await layout(FRAME_W, FRAME_H);
     await emitFrame(h.latest(), 0);
     h.run.mockRejectedValue(new Error('tflite'));
     for (const t of [200, 2000, 5300]) await emitFrame(h.latest(), t);
     expect(screen.getByTestId('analysis-unavailable')).toHaveTextContent('Analysis unavailable');
+    // The message replaces the result; the box keeps tracking the face.
+    expect(screen.queryByTestId('live-result')).toBeNull();
+    expect(screen.getByTestId('face-box')).toBeTruthy();
     expect(h.latest().state).toBe('running');
     h.run.mockResolvedValue(ageScores('8'));
     await act(async () => {
@@ -165,6 +169,22 @@ describe('LiveScreen: live result (US1)', () => {
     expect(h.sources).toHaveLength(2);
     await emitFrame(h.latest(), 6000);
     expect(screen.getByTestId('live-result')).toBeTruthy();
+  });
+
+  it('replaces the result with analysis-unavailable and brings it back on the next successful classification (Edge Cases "Inference fails")', async () => {
+    const h = liveHarness();
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('live-result')).toBeTruthy();
+    h.run.mockRejectedValue(new Error('tflite'));
+    for (const t of [200, 2000, 5300]) await emitFrame(h.latest(), t);
+    expect(screen.getByTestId('analysis-unavailable')).toBeTruthy();
+    expect(screen.queryByTestId('live-result')).toBeNull();
+    h.run.mockResolvedValue(ageScores('8'));
+    await emitFrame(h.latest(), 5500);
+    expect(screen.queryByTestId('analysis-unavailable')).toBeNull();
+    expect(screen.getByTestId('live-result-line-0')).toHaveTextContent('Apparent age: 8');
   });
 
   it('shows analysis-unavailable at once when the model cannot be loaded, and retry loads it again (A-24)', async () => {

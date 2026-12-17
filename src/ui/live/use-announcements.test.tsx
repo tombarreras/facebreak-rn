@@ -1,5 +1,5 @@
-// Screen-reader announcements on the live screen (002 task T083; FR-030, FR-042; A-5).
-import { render, renderHook, screen } from '@testing-library/react-native';
+// Screen-reader announcements on the live screen (002 tasks T083, T098; FR-030, FR-042; A-5, A-38).
+import { act, render, renderHook, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 
 import { LiveScreen } from './LiveScreen';
@@ -61,6 +61,69 @@ describe('useAnnouncements', () => {
     await setup(result('Apparent age: 30'), false);
     await setup(EMPTY);
     expect(announce).not.toHaveBeenCalled();
+  });
+
+  describe('catch-up of changes held back by the 5 s limit (A-38)', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    async function wait(h: Awaited<ReturnType<typeof setup>>, ms: number) {
+      h.advance(ms);
+      await act(async () => {
+        jest.advanceTimersByTime(ms);
+        await Promise.resolve();
+      });
+    }
+
+    it('announces a result that settled 2 s after the previous announcement at 5 s', async () => {
+      const h = await setup(result('Apparent age: 30'));
+      await wait(h, 2000);
+      await h.rerender({ view: result('Apparent age: 31'), sessionKey: 0, enabled: true });
+      expect(announce).toHaveBeenCalledTimes(1);
+      await wait(h, 2999);
+      expect(announce).toHaveBeenCalledTimes(1);
+      await wait(h, 1);
+      expect(announce).toHaveBeenCalledTimes(2);
+      expect(announce).toHaveBeenLastCalledWith('Age. Apparent age: 31', { queue: true });
+      await wait(h, 10_000);
+      expect(announce).toHaveBeenCalledTimes(2);
+    });
+
+    it('announces a face lost 1 s after a result at 5 s, if there is still no face', async () => {
+      const h = await setup(result('Apparent age: 30'));
+      await wait(h, 1000);
+      await h.rerender({ view: NO_FACE, sessionKey: 0, enabled: true });
+      await wait(h, 4000);
+      expect(announce).toHaveBeenLastCalledWith('No face detected', { queue: true });
+      expect(announce).toHaveBeenCalledTimes(2);
+    });
+
+    it('announces nothing when the state went back to the announced text', async () => {
+      const h = await setup(result('Apparent age: 30'));
+      await wait(h, 1000);
+      await h.rerender({ view: result('Apparent age: 31'), sessionKey: 0, enabled: true });
+      await wait(h, 1000);
+      await h.rerender({ view: result('Apparent age: 30'), sessionKey: 0, enabled: true });
+      await wait(h, 10_000);
+      expect(announce).toHaveBeenCalledTimes(1);
+    });
+
+    it('drops the pending text on unmount and on a new session', async () => {
+      const h = await setup(result('Apparent age: 30'));
+      await wait(h, 1000);
+      await h.rerender({ view: result('Apparent age: 31'), sessionKey: 0, enabled: true });
+      await h.rerender({ view: EMPTY, sessionKey: 1, enabled: true });
+      await wait(h, 10_000);
+      expect(announce).toHaveBeenCalledTimes(1);
+
+      const u = await setup(result('Apparent age: 40'));
+      await wait(u, 1000);
+      await u.rerender({ view: result('Apparent age: 41'), sessionKey: 0, enabled: true });
+      await u.unmount();
+      await wait(u, 10_000);
+      expect(announce).toHaveBeenCalledTimes(2);
+      expect(announce).toHaveBeenLastCalledWith('Age. Apparent age: 40', { queue: true });
+    });
   });
 
   it('starts a new session on a new preview start', async () => {

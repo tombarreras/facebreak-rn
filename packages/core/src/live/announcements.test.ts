@@ -53,3 +53,79 @@ describe('AnnouncementGate (FR-030, FR-042, SC-006, A-5)', () => {
     expect(new AnnouncementGate().offerLive('', 'result', 0)).toBeNull();
   });
 });
+
+describe('AnnouncementGate catch-up of rate-limited changes (FR-030, US5 AC2, SC-006, A-38)', () => {
+  it('a result change 2 s after an announcement is announced at 5 s', () => {
+    const g = new AnnouncementGate();
+    g.startSession();
+    expect(g.offerLive('Age. A', 'result', 0)).toBe('Age. A');
+    expect(g.offerLive('Age. B', 'result', 2000)).toBeNull();
+    expect(g.pendingDueAtMs()).toBe(5000);
+    expect(g.pendingLive(4999)).toBeNull();
+    expect(g.pendingLive(5000)).toBe('Age. B');
+    expect(g.pendingDueAtMs()).toBeNull();
+    expect(g.pendingLive(6000)).toBeNull();
+  });
+
+  it('announces only the latest pending text, once (never a queue)', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('Age. B', 'result', 1000);
+    g.offerLive('Age. C', 'result', 2000);
+    expect(g.pendingLive(5000)).toBe('Age. C');
+    expect(g.pendingLive(10_000)).toBeNull();
+  });
+
+  it('a no-face 1 s after a result is announced at 5 s if there is still no face', () => {
+    const g = new AnnouncementGate();
+    g.startSession();
+    expect(g.offerLive('Age. A', 'result', 0)).toBe('Age. A');
+    expect(g.offerLive('No face detected', 'no-face', 1000)).toBeNull();
+    expect(g.pendingLive(5000)).toBe('No face detected');
+  });
+
+  it('a lost face that comes back before the limit is not announced as no-face', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('No face detected', 'no-face', 1000);
+    g.offerLive('Age. B', 'result', 2000);
+    expect(g.pendingLive(5000)).toBe('Age. B');
+  });
+
+  it('nothing is announced if the state went back to the last announced text', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('Age. B', 'result', 2000);
+    g.offerLive('Age. A', 'result', 3000);
+    expect(g.pendingDueAtMs()).toBeNull();
+    expect(g.pendingLive(5000)).toBeNull();
+  });
+
+  it('nothing is announced when the state became empty meanwhile', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('Age. B', 'result', 2000);
+    g.offerLive('', 'result', 3000);
+    expect(g.pendingLive(5000)).toBeNull();
+  });
+
+  it('the shared 5 s limit still holds after a catch-up announcement', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('Age. B', 'result', 2000);
+    expect(g.pendingLive(5000)).toBe('Age. B');
+    expect(g.offerLive('No face detected', 'no-face', 6000)).toBeNull();
+    expect(g.pendingDueAtMs()).toBe(10_000);
+    expect(g.pendingLive(9999)).toBeNull();
+    expect(g.pendingLive(10_000)).toBe('No face detected');
+  });
+
+  it('a new session drops the pending text', () => {
+    const g = new AnnouncementGate();
+    g.offerLive('Age. A', 'result', 0);
+    g.offerLive('Age. B', 'result', 2000);
+    g.startSession();
+    expect(g.pendingDueAtMs()).toBeNull();
+    expect(g.pendingLive(5000)).toBeNull();
+  });
+});

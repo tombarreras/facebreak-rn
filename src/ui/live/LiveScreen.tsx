@@ -74,13 +74,16 @@ export function LiveScreen({ env, focused = true }: LiveScreenProps) {
           color={settings.boxColor}
           widthPx={settings.boxWidthPx}
         />
-        <ResultText
-          lines={view.lines}
-          accessibleText={view.accessibleText}
-          textColor={settings.textColor}
-          fontScale={settings.fontScale}
-          availableHeight={previewSize?.height ?? 0}
-        />
+        {mode !== 'analysis-unavailable' && (
+          // "Analysis unavailable" replaces the result (spec Edge Cases "Inference fails").
+          <ResultText
+            lines={view.lines}
+            accessibleText={view.accessibleText}
+            textColor={settings.textColor}
+            fontScale={settings.fontScale}
+            availableHeight={previewSize?.height ?? 0}
+          />
+        )}
         {view.noFace && (
           // FR-025: nothing is drawn for no face; screen readers get this visually empty element.
           <View testID="no-face" accessible accessibilityLabel={view.accessibleText} style={styles.noFace} />

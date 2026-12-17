@@ -38,7 +38,7 @@ export class LivePipeline {
 export function selectFace(faces: readonly Rect[], frameWidth: number, frameHeight: number, minFaceRatio?: number): Rect | null;
 export class AveragingWindow { merge(model: string, scores: Readonly<Record<string, number>>, nowMs: number, windowMs: number): Record<string, number>; clear(): void; }
 export function ageLines(averaged: Readonly<Record<string, number>>, labels: readonly string[], messages: Messages): string[];
-export class AnnouncementGate { offerLive(text: string, kind: 'result' | 'no-face', nowMs: number): string | null; offerOneOff(text: string): string; startSession(): void; }
+export class AnnouncementGate { offerLive(text: string, kind: 'result' | 'no-face', nowMs: number): string | null; pendingDueAtMs(): number | null; pendingLive(nowMs: number): string | null; offerOneOff(text: string): string; startSession(): void; }
 export function frameRectToView(rect: Rect, frame: Size, view: Size, options: { fit: 'cover'; mirrored: boolean }): Rect | null;
 export function resultFontSize(lineCount: number, availableHeight: number, fontScale: number): number;
 ```

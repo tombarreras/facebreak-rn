@@ -252,10 +252,42 @@ describe('LivePipeline analysis errors (A-3, A-24)', () => {
     expect(h.pipeline.state.analysisError).toBe(false);
     await h.pipeline.process(frame(5100));
     expect(h.pipeline.state.analysisError).toBe(true);
-    expect(h.pipeline.state.lines).toEqual(['a=1']);
     h.classify.mockResolvedValue({ a: 1 });
     await h.pipeline.process(frame(5200));
     expect(h.pipeline.state.analysisError).toBe(false);
+  });
+
+  it('replaces the result with the error: lines and accessible text empty, the box keeps tracking (Edge Cases "Inference fails")', async () => {
+    const h = harness();
+    await h.pipeline.process(frame(0));
+    expect(h.pipeline.state.accessibleText).toBe('Echo. a=1');
+    h.classify.mockRejectedValue(new Error('tflite'));
+    for (const t of [100, 2000, 5100]) await h.pipeline.process(frame(t));
+    expect(h.pipeline.state.analysisError).toBe(true);
+    expect(h.pipeline.state.lines).toEqual([]);
+    expect(h.pipeline.state.accessibleText).toBe('');
+    expect(h.pipeline.state.noFace).toBe(false);
+    expect(h.pipeline.state.box).toEqual(expandedBoundingBox(FACE, W, H, 'shoulders'));
+    // Further failed frames keep the result hidden and the box tracking.
+    await h.pipeline.process(frame(5300));
+    expect(h.pipeline.state.lines).toEqual([]);
+    expect(h.pipeline.state.box).not.toBeNull();
+    // The next successful classification restores the result.
+    h.classify.mockResolvedValue({ a: 1 });
+    await h.pipeline.process(frame(5400));
+    expect(h.pipeline.state.analysisError).toBe(false);
+    expect(h.pipeline.state.lines).toEqual(['a=1']);
+    expect(h.pipeline.state.accessibleText).toBe('Echo. a=1');
+  });
+
+  it('a model-load failure after a result clears the lines and the accessible text (A-24)', async () => {
+    const h = harness();
+    await h.pipeline.process(frame(0));
+    expect(h.pipeline.state.lines).toEqual(['a=1']);
+    h.pipeline.setModelError(true);
+    expect(h.pipeline.state.analysisError).toBe(true);
+    expect(h.pipeline.state.lines).toEqual([]);
+    expect(h.pipeline.state.accessibleText).toBe('');
   });
 
   it('never sets analysisError for failures before any face', async () => {

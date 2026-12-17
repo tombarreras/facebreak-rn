@@ -216,7 +216,10 @@ export class LivePipeline {
     return 'classified';
   }
 
-  /** A failed frame is dropped and the last lines stay; a long run of failures sets analysisError (A-3). */
+  /**
+   * A failed frame is dropped and the last lines stay; a long run of failures sets analysisError
+   * (A-3), which replaces the lines with the error until the next successful classification.
+   */
   private fail(frame: Frame): FrameOutcome {
     if (this.hadFace) {
       if (this.firstFailureAtMs === null) this.firstFailureAtMs = frame.timestampMs;
@@ -230,12 +233,14 @@ export class LivePipeline {
   }
 
   private publish(patch: Partial<Omit<LiveViewState, 'accessibleText' | 'metrics'>>): void {
+    const analysisError = (patch.analysisError ?? this.current.analysisError) || this.modelError;
     const next = this.compose({
       frameSize: patch.frameSize !== undefined ? patch.frameSize : this.current.frameSize,
       box: patch.box !== undefined ? patch.box : this.current.box,
-      lines: patch.lines ?? this.current.lines,
+      // "Analysis unavailable" replaces the result (spec Edge Cases "Inference fails"); the box keeps tracking.
+      lines: analysisError ? [] : (patch.lines ?? this.current.lines),
       noFace: patch.noFace ?? this.current.noFace,
-      analysisError: (patch.analysisError ?? this.current.analysisError) || this.modelError,
+      analysisError,
     });
     this.current = next;
     for (const listener of [...this.listeners]) listener(next);

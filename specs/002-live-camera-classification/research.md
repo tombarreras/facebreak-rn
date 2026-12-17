@@ -385,6 +385,22 @@ Added during implementation (iteration 1):
   `live-age.yaml` step 3 therefore reads `live-result` itself and checks it starts with the
   classifier name and contains "Apparent age"; the Jest test checks the label equals "Age. " plus
   the drawn lines (SC-006).
+- **A-38 Rate-limited announcements catch up** (convergence, T098). FR-030 limits how often live
+  announcements are made; it does not let the settled result or a lost face go unannounced. When
+  `AnnouncementGate.offerLive` refuses a change only because of the 5 s limit, the gate keeps it
+  pending (the latest one only, never a queue). `pendingDueAtMs()` says when the limit passes and
+  `pendingLive(nowMs)` then returns it if it is still the current state and differs from the last
+  announced text; any other state offered meanwhile replaces or drops it, and a new session drops
+  it. `useAnnouncements` schedules one timer for it, cleared on every state change, on a new
+  session and on unmount. Re-offering the same pending state never announces it early.
+- **A-39 "Analysis unavailable" replaces the result** (convergence, T097). While `analysisError` is
+  set (A-3 or A-24), `LivePipeline` publishes empty `lines` (so `accessibleText` is empty and the
+  stale result is neither shown nor read out) and keeps the box tracking the face; `LiveScreen`
+  does not render `ResultText` in the `analysis-unavailable` mode. The next successful
+  classification restores the result. The averaging window is not cleared by the error, so the
+  restored result still averages over the analysis time. The 002 pipeline test that expected the
+  last lines to stay under the error contradicted the spec (Edge Cases "Inference fails",
+  Clarifications 2026-12-17) and was changed to expect empty lines.
 
 ## Delegated reviews
 
