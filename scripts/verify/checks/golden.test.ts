@@ -85,7 +85,8 @@ describe('golden-preflight check', () => {
 
   it('passes when everything is present and current', async () => {
     const ctx = fakeContext({ id: 'golden-preflight', repoRoot: root });
-    expect(await goldenPreflight(ctx, { runParity: false })).toEqual({ status: 'pass' });
+    // The fake repo has model-level fixtures only; the census rules are covered by the next test.
+    expect(await goldenPreflight(ctx, { runParity: false, censusRules: false })).toEqual({ status: 'pass' });
   });
 
   // 009 FR-022 and the census rules (contracts/golden-amendments.md).
@@ -124,7 +125,7 @@ describe('golden-preflight check', () => {
         return { exitCode: 1 };
       },
     });
-    const outcome = await goldenPreflight(ctx);
+    const outcome = await goldenPreflight(ctx, { censusRules: false });
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toContain('input parity: input tensor parity > jaw/model-01 matches');
   });
@@ -229,6 +230,20 @@ describe('golden-android check', () => {
       expect(outcome.status).toBe('fail');
       expect(readFileSync(join(root, 'artifacts', 'verify', 'golden-preflight.log'), 'utf8')).toContain('[x86_64 references]');
     });
+  });
+
+  it('keeps polling while golden-results.json is still being written (counted run 49910562128, 010 A-46)', async () => {
+    const full = JSON.stringify(results(lock));
+    const outcome = await check(driver([full.slice(0, 200), full.slice(0, 4000), full]))(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('pass');
+  });
+
+  it('fails as invalid when the file still does not parse at the deadline', async () => {
+    const clock = { t: 0 };
+    const outcome = await check(driver(['{"platform": "andr']), clock)(fakeContext({ id: 'golden-android', repoRoot: root }));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toContain('golden-results.json is invalid');
+    expect(clock.t).toBeGreaterThanOrEqual(GOLDEN_BUDGET_MS);
   });
 
   it('fails when the results do not arrive within the 10-minute budget', async () => {

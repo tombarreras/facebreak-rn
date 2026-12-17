@@ -3,15 +3,19 @@
   "model": "HairColorModel8",
   "level": "pipeline",
   "modelSha256": "050a31e4f41f5df2e03afefef2a3087abfdd43e68c2d8fd61a6476a3010e8f2a",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "hair-color/pipeline-01",
       "inputSha256": "69c529f48a174e6be5345255a9b31ee2e031e65dbd54e8ee480046c8b1b86789",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        18486
+      ],
       "topLabels": [
         "Bald"
       ],
@@ -36,6 +40,10 @@
       "fixtureId": "hair-color/pipeline-02",
       "inputSha256": "2d1970146de569ea7a9648abf26d461e056a5f44f739b890c4ee1c142a614f91",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        63580
+      ],
       "topLabels": [
         "Black"
       ],
@@ -60,6 +68,10 @@
       "fixtureId": "hair-color/pipeline-03",
       "inputSha256": "0ad2e1fe4976411230d00858f0a22d3993e1cbc4bcfc77d7d89be1589dcd8de8",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        5655
+      ],
       "topLabels": [
         "Blond"
       ],

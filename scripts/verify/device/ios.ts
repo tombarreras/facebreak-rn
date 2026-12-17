@@ -41,6 +41,7 @@ export function pickSimulator(listJson: string, preferredName?: string): SimDevi
 export class IosSimulator {
   private readonly run: IosRunner;
   udid: string | undefined;
+  private readonly containers = new Map<string, string>();
 
   constructor(run: IosRunner) {
     this.run = run;
@@ -65,6 +66,7 @@ export class IosSimulator {
 
   async install(appPath: string): Promise<void> {
     if (!existsSync(appPath)) throw new DeviceStepError('install', `app not found: ${appPath}`);
+    this.containers.clear();
     await this.xcrun('install', ['simctl', 'install', 'booted', appPath], INSTALL_TIMEOUT_MS);
   }
 
@@ -75,9 +77,27 @@ export class IosSimulator {
     await this.xcrun('launch', ['simctl', 'launch', 'booted', bundleId, ...extras]);
   }
 
+  /**
+   * Launches and terminates the app once, so a fresh install's first-launch work (dyld, signature
+   * checks) happens before the first flow attempt instead of inside it (010 R-5 option b).
+   */
+  async warmUp(bundleId: string): Promise<void> {
+    await this.xcrun('warm-up launch', ['simctl', 'launch', 'booted', bundleId]);
+    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+  }
+
+  /**
+   * The app's data container. Its path stays the same until the app is reinstalled, so it is looked
+   * up once per install: polling simctl while the app runs every model can hang the busy simulator
+   * (run 49567696698, research A-35).
+   */
   async dataContainer(bundleId: string): Promise<string> {
+    const cached = this.containers.get(bundleId);
+    if (cached !== undefined) return cached;
     const result = await this.xcrun('get_app_container', ['simctl', 'get_app_container', 'booted', bundleId, 'data']);
-    return result.output.trim();
+    const path = result.output.trim();
+    this.containers.set(bundleId, path);
+    return path;
   }
 
   /** Documents/<file> in the app's data container, or undefined while it does not exist. */

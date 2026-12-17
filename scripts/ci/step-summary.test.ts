@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { VerifyRun } from '@facebreak/core';
 
-import { annotations, ccacheLine, nativeLine, parseCcacheStats, summaryMarkdown } from './step-summary.ts';
+import { annotations, ccacheLine, flowTimingsLines, nativeLine, parseCcacheStats, summaryMarkdown } from './step-summary.ts';
 
 const run: VerifyRun = {
   mode: 'fast',
@@ -66,5 +67,31 @@ describe('iOS ccache line (009 FR-040)', () => {
 
   it('returns undefined for output without statistics', () => {
     expect(parseCcacheStats('ccache: command not found')).toBeUndefined();
+  });
+});
+
+describe('flow timings line (010 contracts/flow-timings.md)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'facebreak-summary-'));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  const timings = (platform: 'android' | 'ios', durations: number[][]) => ({
+    platform,
+    limitMs: platform === 'ios' ? 360_000 : 180_000,
+    flows: durations.map((ds, i) => ({ flow: `f${i}`, attempts: ds.map((durationMs, j) => ({ attempt: j + 1, startedAt: '2026-12-01T00:00:00Z', durationMs, status: 'pass' })) })),
+  });
+
+  it('prints no line when no timings.json exists', () => {
+    expect(flowTimingsLines(dir)).toEqual([]);
+  });
+
+  it('prints one line per E2E folder with a timings.json', () => {
+    mkdirSync(join(dir, 'e2e', 'ios'), { recursive: true });
+    writeFileSync(join(dir, 'e2e', 'ios', 'timings.json'), JSON.stringify(timings('ios', [[142_000], [100_000], [90_000]])));
+    mkdirSync(join(dir, 'e2e', 'android'), { recursive: true });
+    writeFileSync(join(dir, 'e2e', 'android', 'timings.json'), JSON.stringify(timings('android', [[200_000, 60_000]])));
+    expect(flowTimingsLines(dir)).toEqual([
+      'Android flows: 1 flow, 2 attempts, longest 3 min 20 s, all under 3 min: no',
+      'iOS flows: 3 flows, 3 attempts, longest 2 min 22 s, all under 3 min: yes',
+    ]);
   });
 });

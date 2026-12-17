@@ -463,7 +463,8 @@ deliberately missing.
   served (for example hit statistics), so the maintainer can tell a warm run from a cold one.
 - **FR-041**: When SC-007 is met, this feature MUST amend 001 SC-003 to "every CI job finishes in under
   30 minutes with a warm cache; a cold iOS run finishes in under 45 minutes". The iOS job's time limit
-  stays at 45 minutes so a cold run can still finish.
+  stays at 45 minutes so a cold run can still finish. (Amended 2026-12-16: SC-007 no longer has a
+  30-minute target, so this amendment of 001 SC-003 is not made; iOS stays at 45 minutes. 010 A-40.)
 - **FR-042**: The cache MUST NOT change any result: golden and end-to-end results with a warm cache MUST
   equal those of a cold build of the same commit.
 
@@ -509,6 +510,10 @@ deliberately missing.
   **8 GB** of the 10 GB limit, and main's Android and iOS caches are present.
 - **SC-007**: With a warm cache, the iOS job finishes in under **30 minutes** in at least 9 of 10
   consecutive pull request runs, and a cold iOS run still finishes in under 45 minutes.
+  (Amended 2026-12-16 by the maintainer, for a "just for fun" app on shared macOS runners: met when at
+  least 80% of the counted iOS jobs that got a macOS runner finish within the iOS job's 45-minute limit.
+  An iOS job that never got a runner is listed and not counted. The 30-minute warm target and research
+  R-9 plan B's second set of runs are dropped; 001 SC-003 keeps 45 minutes for iOS. 010 research A-40.)
 - **SC-008**: The full CI gate per pull request still finishes in under **45 minutes**, and no Android job
   exceeds 30 minutes, with the 16 KB lane included.
 - **SC-009**: A later feature can add a test-only surface to the release guard, or a check to the gate, by

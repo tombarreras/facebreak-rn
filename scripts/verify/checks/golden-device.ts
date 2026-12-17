@@ -32,6 +32,15 @@ export interface GoldenDeviceDeps {
   readonly now?: () => number;
 }
 
+function parsesAsJson(text: string): boolean {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Findings for the pipeline level that could not run (research A-13), reported as not run. */
 export function pipelineUnavailable(results: GoldenResults): boolean {
   return results.error?.startsWith('detector unavailable') ?? false;
@@ -74,12 +83,21 @@ export function createGoldenDeviceCheck(
 
     const deadline = now() + GOLDEN_BUDGET_MS;
     let text: string | undefined;
+    let partial: string | undefined;
     while (now() < deadline) {
-      text = await driver.readResults();
-      if (text !== undefined && text.trim() !== '') break;
-      text = undefined;
+      const read = await driver.readResults();
+      // The app may still be writing the file: keep polling until it parses (010 A-46).
+      if (read !== undefined && read.trim() !== '') {
+        if (parsesAsJson(read)) {
+          text = read;
+          break;
+        }
+        partial = read;
+      }
       await sleep(POLL_INTERVAL_MS);
     }
+    // Still unparseable at the deadline: report it as invalid below, with the file kept.
+    text ??= partial;
     if (text === undefined) return { status: 'fail', reason: `golden run timed out after 10m (no golden-results.json on ${platform})` };
 
     writeFileSync(join(outDir, 'results.json'), text);

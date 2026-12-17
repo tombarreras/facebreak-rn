@@ -3,7 +3,7 @@
   "model": "EmotionsModel1600",
   "level": "pipeline",
   "modelSha256": "5832e54c90af2d17ab962a877303264e3322df82930f76cc502abcb0408437ce",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,11 @@
       "fixtureId": "emotions/pipeline-01",
       "inputSha256": "ed0fd5fcbadadf1a97b47928077b66116fce06bbfa41676d608d256b36f36e58",
       "faceFound": true,
+      "faceCount": 2,
+      "faceAreas": [
+        85849,
+        48510
+      ],
       "topLabels": [
         "Angry"
       ],
@@ -32,6 +37,10 @@
       "fixtureId": "emotions/pipeline-02",
       "inputSha256": "78f47b6fd3aed19a645b8fa64f6c95628403c75b408e9c74c0e692706f7ccd0c",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        30976
+      ],
       "topLabels": [
         "Scared"
       ],
@@ -52,6 +61,10 @@
       "fixtureId": "emotions/pipeline-03",
       "inputSha256": "095276f44d6c0f2e115fe2dc1671e1ae5ff7db2d5e2a928c2b7948c63410c573",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        34965
+      ],
       "topLabels": [
         "Happy"
       ],

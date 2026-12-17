@@ -3,37 +3,45 @@
   "model": "FeaturesFaceModel5",
   "level": "pipeline",
   "modelSha256": "eaf333a89c93a5aa339c2a40738c6700d57edb2480b9f5e5d2fbcd46f387396f",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "features-face/pipeline-01",
       "inputSha256": "c4bda9fa6eb69690265cb85a80c782e0b7bb2505cfe9be7cc04dd32c97411398",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        51939
+      ],
       "topLabels": [
         "Clear"
       ],
       "scores": {
         "Bindi": 0.222656,
-        "Clear": 0.667969,
+        "Clear": 0.671875,
         "Earrings": 0.03125,
         "Glasses": 0.035156,
-        "Sunglasses": 0.042969
+        "Sunglasses": 0.039063
       }
     },
     {
       "fixtureId": "features-face/pipeline-02",
       "inputSha256": "936fefd82f0185cc28f68be8bd98c49bcd638dc39ca449926e0049c2592894e3",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        49022
+      ],
       "topLabels": [
         "Clear"
       ],
       "scores": {
         "Bindi": 0.015625,
-        "Clear": 0.898438,
-        "Earrings": 0.039063,
+        "Clear": 0.902344,
+        "Earrings": 0.035156,
         "Glasses": 0.023438,
         "Sunglasses": 0.027344
       }
@@ -42,6 +50,10 @@
       "fixtureId": "features-face/pipeline-03",
       "inputSha256": "090a0420ce0d248ed3dd521a7de1cd226d1163b5a87259e23d83c62b7d93eaa0",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        117315
+      ],
       "topLabels": [
         "Earrings"
       ],

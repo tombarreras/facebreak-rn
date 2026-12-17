@@ -13,6 +13,13 @@ export const BOOT_TIMEOUT_MS = 5 * 60_000;
 /** adb transport failures worth one retry; INSTALL_FAILED_* rejections are not among them. */
 export const TRANSIENT_INSTALL_ERROR = /Broken pipe|device offline|Failure calling service|Can't find service|connection reset/i;
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
+/** How long to wait for the package manager service after boot (run 49825990963: "Can't find service: package"). */
+export const PACKAGE_SERVICE_TIMEOUT_MS = 2 * 60_000;
+/** Pause after the device is back, before a flow retry, while system services restart (010 A-38). */
+export const RETRY_SETTLE_MS = 15_000;
+/** Before the first flow: wait at most this long for a freshly booted emulator to go idle (010 A-39). */
+export const IDLE_TIMEOUT_MS = 3 * 60_000;
+export const IDLE_POLL_MS = 10_000;
 export const TEST_PACKAGE = 'com.thomasjbarrerasconsulting.faces.test';
 
 export type Runner = (
@@ -118,6 +125,7 @@ export class AndroidDevice {
     const online = await this.onlineDevices();
     if (online[0]) {
       this.serial = online[0];
+      await this.waitForPackageService();
       return online[0];
     }
     if (!avd) {
@@ -131,11 +139,66 @@ export class AndroidDevice {
       if (serial) {
         this.serial = serial;
         const boot = await this.adbRun(['shell', 'getprop', 'sys.boot_completed'], { timeoutMs: 30_000 });
-        if (boot.exitCode === 0 && boot.output.trim() === '1') return serial;
+        if (boot.exitCode === 0 && boot.output.trim() === '1') {
+          await this.waitForPackageService();
+          return serial;
+        }
       }
       await this.sleep(5_000);
     }
     throw new DeviceStepError('emulator boot', `AVD ${avd} did not finish booting within 5m`);
+  }
+
+  /**
+   * Waits until the package manager answers (`pm path android`), polling every 5 s for up to
+   * PACKAGE_SERVICE_TIMEOUT_MS. An emulator can be online with sys.boot_completed set before the
+   * service is up. Never throws: if it stays down, the install that follows reports adb's own error.
+   */
+  async waitForPackageService(): Promise<void> {
+    const deadline = this.now() + PACKAGE_SERVICE_TIMEOUT_MS;
+    while (this.now() < deadline) {
+      const pm = await this.adbRun(['shell', 'pm', 'path', 'android'], { timeoutMs: 30_000 });
+      if (pm.exitCode === 0 && pm.output.includes('package:')) return;
+      await this.sleep(5_000);
+    }
+  }
+
+  /**
+   * Before a flow retry: waits (up to 2 minutes each) for the device to be online again and for the
+   * package service, then pauses RETRY_SETTLE_MS. In runs 49838524008 and 49825393435 the emulator
+   * went offline while system services restarted, and a retry 4 s later hit the same state (010 A-38).
+   * Never throws: the retry itself reports what is still wrong.
+   */
+  async recover(): Promise<void> {
+    const deadline = this.now() + PACKAGE_SERVICE_TIMEOUT_MS;
+    while (this.now() < deadline) {
+      const online = await this.onlineDevices();
+      if (this.serial ? online.includes(this.serial) : online.length > 0) break;
+      await this.sleep(5_000);
+    }
+    await this.waitForPackageService();
+    await this.sleep(RETRY_SETTLE_MS);
+  }
+
+  /**
+   * Waits until the device's 1-minute load average is below its core count, polling every
+   * IDLE_POLL_MS for at most IDLE_TIMEOUT_MS, and returns the readings. A freshly booted emulator is
+   * busy with first-boot work (Play services), and Maestro's driver start then times out or adbd drops
+   * the connection (010 A-39). Never throws; returns at once when the load cannot be read.
+   */
+  async waitForIdle(): Promise<number[]> {
+    const nproc = await this.adbRun(['shell', 'nproc'], { timeoutMs: 30_000 });
+    const cores = Number(nproc.output.trim()) > 0 ? Number(nproc.output.trim()) : 2;
+    const readings: number[] = [];
+    const deadline = this.now() + IDLE_TIMEOUT_MS;
+    for (;;) {
+      const load = await this.adbRun(['shell', 'cat', '/proc/loadavg'], { timeoutMs: 30_000 });
+      const value = Number(load.output.trim().split(/\s+/)[0]);
+      if (load.exitCode !== 0 || !Number.isFinite(value) || load.output.trim() === '') return readings;
+      readings.push(value);
+      if (value < cores || this.now() >= deadline) return readings;
+      await this.sleep(IDLE_POLL_MS);
+    }
   }
 
   /** The device's primary ABI (ro.product.cpu.abi), e.g. arm64-v8a or x86_64, or undefined if unreadable. */
@@ -151,6 +214,7 @@ export class AndroidDevice {
     // One retry for adb transport glitches on a busy emulator (PR #6: "Failure calling service
     // package: Broken pipe"). Real package-manager rejections (INSTALL_FAILED_*) are not retried.
     if (!result.timedOut && result.exitCode !== 0 && TRANSIENT_INSTALL_ERROR.test(result.output)) {
+      await this.waitForPackageService();
       result = await this.adbRun(['install', '-r', '-t', apk], { timeoutMs: INSTALL_TIMEOUT_MS });
     }
     if (result.timedOut) throw new DeviceStepError('install', 'timed out after 2m');

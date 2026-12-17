@@ -3,7 +3,7 @@
   "model": "EyebrowsModel",
   "level": "pipeline",
   "modelSha256": "00c13501a15d18e06f167a3d5cd39ad1bde19e24002d9029b245cd7559cee368",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "eyebrows/pipeline-01",
       "inputSha256": "14fd276bf61099901d632c68bd9082b5e63965a97578d089c98bcb243ded1744",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        43681
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],
@@ -26,6 +30,10 @@
       "fixtureId": "eyebrows/pipeline-02",
       "inputSha256": "6078442e7efe49eb148010bc09242e9a09850ccc5119a21874313aeb1e87398a",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        81225
+      ],
       "topLabels": [
         "No Eyebrows"
       ],
@@ -40,6 +48,10 @@
       "fixtureId": "eyebrows/pipeline-03",
       "inputSha256": "acbeaed98bce53163a2d7d9676302fe4f1de6811606af904466ea1d4f33a780f",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        42025
+      ],
       "topLabels": [
         "Thick Eyebrows"
       ],

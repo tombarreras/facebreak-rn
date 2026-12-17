@@ -3,7 +3,7 @@
   "model": "AncestryModel9",
   "level": "pipeline",
   "modelSha256": "939bd22d5f7c3c63c96ddfa66706f8844bd24c9282476ba35f098a1a917ecf09",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,11 @@
       "fixtureId": "ancestry/pipeline-01",
       "inputSha256": "faf3abc6cd08b1f1c82228d57aae5811a199980b5c42c56dc5ab326da13f1636",
       "faceFound": true,
+      "faceCount": 3,
+      "faceAreas": [
+        2256,
+        1681
+      ],
       "topLabels": [
         "Southern Europe (Spain, Italy, Greece and the Balkans)"
       ],
@@ -39,6 +44,10 @@
       "fixtureId": "ancestry/pipeline-02",
       "inputSha256": "cd34050bbf70c5e59fe5433aa11cb746786327a80c4335efc745bbb02a5a9a09",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        126736
+      ],
       "topLabels": [
         "England"
       ],

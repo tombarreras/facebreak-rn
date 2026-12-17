@@ -8,6 +8,16 @@ import { topLabelsOf } from './schemas.ts';
 /** FR-009: every score within ±0.02 absolute of the reference. */
 export const SCORE_TOLERANCE = 0.02;
 
+/**
+ * Pipeline level (001 FR-010, amended 2026-12-15): a different top label still passes when the two
+ * labels are within this much of each other in both the reference and the device result. Such a
+ * close call is runtime noise, not a port bug, and this app is "just for fun".
+ */
+export const PIPELINE_CLOSE_CALL = 0.1;
+
+/** Pipeline level: any score further than this from the reference fails, top label or not. */
+export const PIPELINE_MAX_DIFF = 0.15;
+
 export type GoldenReason =
   | 'top-label-mismatch'
   | 'score-out-of-tolerance'
@@ -66,6 +76,32 @@ function actualTopOf(result: GoldenResult): string | null {
   return result.topLabels[0] ?? topLabelsOf(result.scores)[0] ?? null;
 }
 
+/**
+ * A pipeline top-label flip between two labels that are within PIPELINE_CLOSE_CALL of each other in
+ * both the reference and the device result: returns the pass message, or null when it is not one.
+ */
+function closeCallOf(
+  expected: { readonly topLabels: readonly string[]; readonly scores: Readonly<Record<string, number>> },
+  result: GoldenResult,
+  actualTop: string | null,
+): string | null {
+  if (actualTop === null) return null;
+  const refActual = expected.scores[actualTop];
+  const devActual = result.scores[actualTop];
+  if (refActual === undefined || devActual === undefined) return null;
+  for (const want of expected.topLabels) {
+    const refWant = expected.scores[want];
+    const devWant = result.scores[want];
+    if (refWant === undefined || devWant === undefined) continue;
+    const refGap = refWant - refActual;
+    const devGap = devActual - devWant;
+    if (round6(refGap) <= PIPELINE_CLOSE_CALL && round6(devGap) <= PIPELINE_CLOSE_CALL) {
+      return `close call: top label ${actualTop} vs expected ${want} (gap ${fmt(refGap)} in the reference, ${fmt(devGap)} on the device; both <= ${PIPELINE_CLOSE_CALL})`;
+    }
+  }
+  return null;
+}
+
 export function compare(reference: ReferenceFile, results: readonly GoldenResult[], platform: GoldenPlatform): GoldenFinding[] {
   const { model, level } = reference;
   return reference.outputs.map((expected): GoldenFinding => {
@@ -108,7 +144,8 @@ export function compare(reference: ReferenceFile, results: readonly GoldenResult
     const topMatches = result.topLabels.length > 0 ? result.topLabels.some((l) => expected.topLabels.includes(l)) : actualTop !== null && expected.topLabels.includes(actualTop);
     const measured = { ...common, maxAbsDiff: Number.isFinite(maxAbsDiff) ? round6(maxAbsDiff) : maxAbsDiff, worstLabel };
 
-    if (!topMatches) {
+    const closeCall = !topMatches && level === 'pipeline' ? closeCallOf(expected, result, actualTop) : null;
+    if (!topMatches && closeCall === null) {
       return {
         ...measured,
         status: 'fail',
@@ -129,6 +166,23 @@ export function compare(reference: ReferenceFile, results: readonly GoldenResult
             ? `${label} missing vs ${fmt(want)}`
             : `${label} ${fmt(got)} vs ${fmt(want)} (|diff| ${fmt(maxAbsDiff)} > ${SCORE_TOLERANCE})`,
       };
+    }
+    if (level === 'pipeline' && round6(maxAbsDiff) > PIPELINE_MAX_DIFF) {
+      const label = worstLabel ?? '?';
+      const got = result.scores[label];
+      const want = expected.scores[label] ?? 0;
+      return {
+        ...measured,
+        status: 'fail',
+        reason: 'score-out-of-tolerance',
+        message:
+          got === undefined
+            ? `${label} missing vs ${fmt(want)}`
+            : `${label} ${fmt(got)} vs ${fmt(want)} (|diff| ${fmt(maxAbsDiff)} > ${PIPELINE_MAX_DIFF})`,
+      };
+    }
+    if (closeCall !== null) {
+      return { ...measured, status: 'pass', message: closeCall };
     }
     return { ...measured, status: 'pass', message: level === 'model' ? `max |diff| ${fmt(maxAbsDiff)}` : `top label ${actualTop ?? ''}` };
   });

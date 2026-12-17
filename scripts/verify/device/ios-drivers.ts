@@ -34,7 +34,10 @@ export function iosGoldenDriver(ctx: CheckContext): GoldenDriver {
 export function iosE2eDriver(ctx: CheckContext): E2eDriver {
   const sim = simulator(ctx);
   return {
-    prepare: () => bootAndInstall(ctx, sim),
+    prepare: async () => {
+      await bootAndInstall(ctx, sim);
+      await sim.warmUp(TEST_BUNDLE_ID);
+    },
     startRecording: (dir) => startIosRecording(dir, { run: (c, a, o) => ctx.run(c, a, o) }),
   };
 }

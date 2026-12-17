@@ -57,6 +57,19 @@ describe('.github/workflows/record-references.yml', () => {
     expect(text).not.toMatch(/git (commit|push)/);
   });
 
+  it('gives the native copy a placeholder google-services.json, since the native repo does not track one', () => {
+    // The Google Services Gradle plugin fails the build without the file; the recorder never uses Firebase.
+    for (const job of Object.values(workflow.jobs)) {
+      const recordIndex = job.steps.findIndex((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
+      const prepareIndex = job.steps.findIndex((s) => s.run?.includes('native/app/google-services.json'));
+      expect(prepareIndex).toBeGreaterThan(-1);
+      expect(prepareIndex).toBeLessThan(recordIndex);
+      const run = String(job.steps[prepareIndex]?.run);
+      expect(run).toContain('"package_name": "com.thomasjbarrerasconsulting.faces"');
+      expect(run).not.toMatch(/AIza[0-9A-Za-z_-]{35}/);
+    }
+  });
+
   it('uploads only golden/references/** and golden/models.lock.json', () => {
     const uploads = Object.values(workflow.jobs).flatMap((job) => job.steps.filter((s) => s.uses?.startsWith('actions/upload-artifact@')));
     expect(uploads.map((s) => s.with?.name)).toEqual(['references-x86_64', 'references-arm64']);

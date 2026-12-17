@@ -3,15 +3,19 @@
   "model": "HeadwearModel3",
   "level": "pipeline",
   "modelSha256": "ff3a65a0ab751edc160013d18847ee2555f8b323ad39f8f16c218528b2611bc2",
-  "recordedAt": "2026-11-26T16:47:23Z",
+  "recordedAt": "2026-12-09T11:48:45Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
-  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "device": "sdk_gphone64_x86_64 (API 35)",
   "outputs": [
     {
       "fixtureId": "headwear/pipeline-01",
       "inputSha256": "2412fdd17b2d077d9fb8fd78e00ced52c5dc3cd60eac5a2fa1cd72fc02990e03",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        82500
+      ],
       "topLabels": [
         "Baseball Cap"
       ],
@@ -27,6 +31,10 @@
       "fixtureId": "headwear/pipeline-02",
       "inputSha256": "3b32175f2faa807fa288361681ccb551e66acd5f38b826e71fc10670daca31b6",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        81250
+      ],
       "topLabels": [
         "Clear"
       ],
@@ -42,6 +50,10 @@
       "fixtureId": "headwear/pipeline-03",
       "inputSha256": "a82f0a0ebce1f4040b3ea7ceb1eaecdae1d9e48c186cd070b7385c56c8885fc6",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        9296
+      ],
       "topLabels": [
         "Cowboy Hat"
       ],

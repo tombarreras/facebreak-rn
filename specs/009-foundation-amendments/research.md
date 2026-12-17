@@ -444,6 +444,75 @@ one entry per photo: fixture id, dataset folder and file, licence field, why cho
 (a single clear face or a clear largest face; face detected on every platform per the census; no
 near-tie; licence field noted; nothing offensive in the labels it would receive) and the decision.
 
+### Pipeline fixtures for GenderModel2, HairStyleModel4 and EyeColorModel3 (010 T010 to T018, 2026-12-01)
+
+Selected with `npm run fixtures:select -- --dataset E:\mldata --models
+GenderModel2,HairStyleModel4,EyeColorModel3 --exclude <rejects> --include <two-face photo>` (the
+`--exclude` and `--include` options were added in 010 for this round). Every candidate is the
+uncropped original of an image in the model's held-out test split (FR-020; A-8, A-9). The agent viewed
+the candidates in the selector's order as numbered contact sheets (the first 27 per model, plus about
+640 gender, 216 hair and 162 eye originals searched for a two-face photo), then each chosen fixture at
+its stored 512-pixel size. The licence field of every photo is `bing-license-filter-unverified`, the
+dataset's only value, recorded in the manifest. The census of the recording round is the final face
+check (A-16); until then "face detected on every platform" is pending.
+
+Rejected in review (never picked; listed in the `--exclude` file kept outside the repository):
+- gender, candidates 1 to 10 in selector order: stock watermarks with image IDs (shutterstock,
+  getty, iStock, depositphotos), a TV channel logo over a film still, a URL overlay on a lingerie photo,
+  a CGI render, a small full-body face, children, and partial nudity.
+- features-hair, candidates 1 to 5 and 8 to 16: a child, a probable TV still, recognisable public
+  figures (four), a selfie of a possible minor, a private social-media selfie, a social-media handle
+  overlay, a face turned down under
+  a head covering, a revealing outfit, an iStock watermark over a minor, an alamy watermark over a child,
+  and a probable TV presenter (Mullet).
+- features (eye colour), candidates 1, 2, 4 and 6: children (one with a getty watermark, one with a
+  dreamstime watermark, one with visible skin injuries) and a face cropped at every edge under a
+  heavy colour filter.
+
+Approved (each: one clear adult face, no watermark, logo or handle overlay, not a recognised public
+figure, nothing offensive in the labels it would receive; manifest `approvedBy: "claude (delegated
+by tombarreras)"`):
+- **gender/pipeline-01**: `gender/Female/6fa4d934-ece6-4f97-bdd2-93c7efddac4f.jpg`, 512x352. Studio
+  head-and-shoulders portrait of a woman on white. Approved.
+- **gender/pipeline-02**: `gender/Male/1a0e711b-507e-4be6-9390-00e8070cca95.jpg`, 512x512. Man
+  outdoors, face in three-quarter view, open shirt (no nudity beyond the chest). Approved.
+- **gender/pipeline-03**: `gender/Female/17463e67-3544-4151-8b21-dee86d774ca2.jpg`, 377x512. Older
+  woman, frontal, smiling, studio background. Approved.
+- **hair-style/pipeline-01**: `features-hair/Buzz Cut/db988778-b058-46dd-bf7b-7c534aee8a62.jpg`,
+  410x512. Woman with a shaved head, frontal. Approved.
+- **hair-style/pipeline-02**: `features-hair/Curly/a5c17316-dea8-4b3b-9bb5-9f6b834a6707.jpg`,
+  512x269. Woman with curly hair holding a hair dryer, frontal face. Approved.
+- **hair-style/pipeline-03**: `features-hair/Women's Short/56819c9b-d17f-41de-bbc2-c9d7be245cd4.jpg`,
+  512x341. Older woman with short grey hair, studio background. Approved.
+- **eye-color/pipeline-01**: `features/Blue Eyes/d1de1b49-7b71-48fa-b7a7-4c7430f89786.jpg`, 512x288.
+  Close portrait of a woman, frontal. Approved.
+- **eye-color/pipeline-02**: `features/Grey Eyes/0cd0e5f5-7db0-4f96-b24a-4cb732195906.jpg`, 512x288.
+  Woman with glasses, hands raised beside the face, frontal. Approved.
+- **eye-color/pipeline-03**: `features/Grey Eyes/2a320852-67f9-44ef-a490-d9edd02670ce.jpg`, 200x300
+  (the original is small). Head-and-shoulders portrait of a man. Approved.
+- **eye-color/pipeline-04** (the two-face fixture, A-15, 010 R-6):
+  `features/Closed Eyes/4fb293ce-93fd-4720-b7bd-545cbc4ca4b1.jpg`, 512x288. A make-up collage of one
+  woman: a large frontal face with closed eyes (about 3 times the area of the second), a smaller
+  three-quarter face in the lower right, and an eye close-up (no full face). Why chosen: across the
+  searched originals of the three models no natural photo had two frontal faces with the second
+  clearly smaller; candidates passed over were a second face turned away (gender, Female/aa7ac6ce),
+  three similar-sized faces cut at the edges (Female/86d3eb4f), and profile second faces
+  (Male/56eaaab9, Female/34d907a6, Male/71e9cbe4). Male/56eaaab9 (frontal man, woman in profile) is
+  the fallback if the census does not find two clear faces here. Approved, pending the census
+  (`faces: 2` and largest >= 1.2 x second on all three sets).
+- **still/two-faces**: the same original at 1280x720 (under the 4096-pixel cap), JPEG, written by
+  `npm run fixtures:still` with `sharesFileWith: eye-color/pipeline-04` and `property: { faces: 2 }`;
+  `still/50mp` regenerated byte-identical (sha256 `90b0a707…`). Approved, pending the same census.
+
+Existing pipeline fixtures: the selector added GenderModel2 and HairStyleModel4 to all 29 existing
+pipeline fixtures (009 FR-024); their images and approvals are unchanged.
+
+Published to `tombarreras/faces-ml-models` by pull request #2 (branch
+`facebreak-rn-010-pipeline-fixtures`), merged as `5b6aec4924ce6a0e59d7edb711cc5f395b55aa02`, which is
+now `source.commit` in `golden/models.lock.json`; all 111 manifest images in that commit match their
+checksums. `eye-color/pipeline-01..03.png` replaced the eye strips 001 dropped under the same names;
+earlier commits keep the old files.
+
 ## Planted failures
 
 Each plant was made in the working copy, run, and reverted; none was committed (SC-001).
@@ -460,6 +529,15 @@ Each plant was made in the working copy, run, and reverted; none was committed (
 | Still images (§5) | `fixtures/synthetic/still/transparent.png` replaced by an opaque PNG, checksum updated in `synthetic.json` | `golden-preflight` `fail`: `still/transparent: expected alpha, found no alpha channel` | 2026-11-30 |
 | 16 KB (§3, unit level) | Synthetic `.so` with `p_align` 4096; the same library DEFLATED in an APK; an APK with no `lib/` (built in `packages/core/src/native/*.test.ts` and `scripts/verify/checks/native-16kb.test.ts`) | `segment alignment 4096 < 16384`, `stored compressed in <package>; cannot be loaded in place`, `no native libraries found in <package>`, each asserted by a unit test. The repeat on a copy of the real APK (T040) needs the CI-built APK | 2026-11-30 |
 | Census (§5, unit level) | Areas `[1000, 970]` and `[1000, 800]`; a pipeline output without `faceCount`; manifest approver null | `near-tie` naming fixture, set and both areas; `[1000, 800]` passes; `census-missing` naming file and fixture; `<fixture> has no approver` (unit tests in `packages/core/src/golden/preflight.test.ts`). The repeat on committed references waits for the recording round (A-26) | 2026-11-30 |
+| Census (010 T033, committed references) | `faceAreas` of emotions/pipeline-01 in the x86_64 EmotionsModel1600 set set to `[1000, 970]` | `fail`: `emotions/pipeline-01 is a near-tie on x86_64: faces 1000 and 970 px² are within 5%; exclude it or select another photo` | 2026-12-16 |
+| Census (010 T033) | Same with `[1000, 800]` | `golden-preflight` `pass` | 2026-12-16 |
+| Census (010 T033) | `gender/pipeline-01` removed from the manifest | `fail` with `unknown-fixture`: `golden/references/pipeline/GenderModel2.json refers to gender/pipeline-01, which is not in the fixture manifest (+5 more)`. Not the minimum text: since 009 FR-024 all 39 active pipeline fixtures cover GenderModel2, so one removal leaves 38 | 2026-12-16 |
+| Census (010 T033) | GenderModel2 left in the `models` of only 2 pipeline fixtures (to reach the minimum) | `fail`: `GenderModel2 has 2 pipeline-level fixtures; at least 3 are required: run npm run fixtures:select -- --models GenderModel2` | 2026-12-16 |
+| Census (010 T033) | `faceCount` removed from emotions/pipeline-02 in the x86_64 EmotionsModel1600 set | `fail` with `census-missing`: `golden/references/x86_64/pipeline/EmotionsModel1600.json has no face census for emotions/pipeline-02 (no face census); re-record (README, Golden tests)` | 2026-12-16 |
+| Census (010 T033) | `approvedBy` removed from age/pipeline-04 and the manifest-level approver nulled | `fail` with `unapproved-fixture`: 99 findings including `age/pipeline-04 has no approver`; with the manifest-level approver nulled alone, 98 (the pre-010 fixtures that rely on it) and age/pipeline-04 is not among them | 2026-12-16 |
+| 16 KB (010 T046, real APK) | `p_align` 4096 in libNitroImage.so of a copy of the CI-built app-test.apk | `fail`: `libNitroImage.so (x86_64, built from source): segment alignment 4096 < 16384` (run 49825393435) | 2026-12-16 |
+| 16 KB (010 T046) | The same library re-zipped DEFLATED in a copy | `fail`: `libNitroImage.so (x86_64, built from source): stored compressed in …/planted-2.apk; cannot be loaded in place` (run 49825393435) | 2026-12-16 |
+| 16 KB (010 T046) | A copy with no `lib/` | `fail`: `no native libraries found in …/planted-3.apk` (run 49825393435) | 2026-12-16 |
 
 ## CI validation (2026-12-01, PR #6)
 
@@ -479,3 +557,216 @@ Run 46656939216, head 86f6cbf, full gate green:
 
   The whole gate took 44 min 53 s, just under the 45-minute limit.
 - **iOS margin:** the iOS job ran cold every time on this PR, because the iOS ccache saves only from main. It got past the slow macOS runners only after these 001 amendments: the 6-minute iOS flow ceiling (FR-016), the 10-minute iOS boot limit (A-20) and the adb install retry. 010 measures the warm times (SC-007) after this merges.
+
+## Cache cleanup (010 T040, 2026-12-01)
+
+Checked once after main's first post-merge run 46678829077 (push of 1dfa5e8, completed 2026-12-01
+15:53 UTC, all jobs green), which saved the warm caches and ran the first prune (A-24, 010 A-14).
+
+- **Before** (010 A-14 snapshot at plan time, before the first prune): 20 caches, including 9 per-run
+  `ccache-Linux-<run id>` keys (about 186 MiB each), 3 `gradle-Linux-…` (2.02 GiB each) and 2
+  `pods-macOS-…` (425 MiB each), most of them from feature branches.
+- **Deleted by the prune step** of run 46678829077: every Gradle, ccache and iOS cache not on
+  `refs/heads/main` and every superseded key: all the snapshot's per-run ccache keys, feature-branch
+  Gradle caches and old `pods-macOS-…` keys are gone (the exact list is not in the run log; the count
+  fell from 20 to 9 although the run itself saved five new main caches).
+- **After the prune**: 9 caches, 3.55 GiB: on main `gradle-Linux-cfb3d30d…` (2,377 MiB),
+  `ccache-Linux-cfb3d30d…` (186 MiB), `ios-pods-26.6-cfb3d30d…` (266 MiB),
+  `ios-ccache-26.6-x86_64-cfb3d30d…` (0 MiB) and two setup-node npm caches (170 and 160 MiB); on
+  `refs/pull/3`, `/5` and `/6` one setup-node npm cache each (160 MiB), which A-14 excepts.
+- **Deleted by hand**: no feature-branch cache was left to delete. One main cache was deleted:
+  `ios-ccache-26.6-x86_64-cfb3d30d…` (id 11390737151, 0 MiB). The warm build of run 46678829077
+  compiled 668 files through React Native's `ccache-clang.sh` wrapper, yet ccache counted 0 calls in
+  `$CCACHE_DIR` (`iOS ccache: 0 hits, 0 misses`): Xcode starts the compiler without the job's
+  `CCACHE_*` variables, so the saved cache was empty. Kept, it would have been an exact hit for every
+  later main run (same key), so main would never have saved a real one. 010 writes the settings into
+  ccache's system config instead (010 research A-21); the next main push saves a real cache.
+- **Total after**: 8 caches, 3.55 GiB. SC-006 (all caches ≤ 8 GB, due on or after 2026-12-08) is
+  measured in 010 T071.
+
+## New fixtures in CI (010 T034, 2026-12-15, PR #7)
+
+Dispatched run 49587178640, head ec5a0cb, every gate job green (iOS 38 min 41 s):
+
+- `golden-android` (x86_64 set) and `golden-ios` each pass 181 of 181 checks. Each report lists 39
+  pipeline checks for GenderModel2, 39 for HairStyleModel4 and 4 for EyeColorModel3 (at least 3 each,
+  SC-002). Android passes one close call under the amended 001 FR-010 (HairStyleModel4 on
+  gender/pipeline-02; 010 research A-35).
+- `golden-preflight` passes with the census rules on, which includes `still/two-faces` meeting
+  `faces: 2` (it reports a still fixture only when its property is not met).
+- The first run on the census commit (48303084409, b9ff39c) failed `golden-android` on that close call;
+  010 A-35 records the cause, the decision and the reruns that followed.
+
+## iOS flow timings (010 US4)
+
+**Baseline (010 T055)**: dispatched run 49587178640, head ec5a0cb, warm iOS job 38 min 41 s. Phases are
+computed from the artifacts' `commands.json` with `flowPhases` (010 A-36: the run itself omitted them).
+Seconds; one attempt per flow, all passed.
+
+| Platform | Flow | Attempt | Status | Total | Driver start | launchApp | Cold start | Rest |
+|---|---|---|---|---|---|---|---|---|
+| ios | fake-sequence | 1 | pass | 130.5 | 61.5 | 15.9 | 35.7 | 17.4 |
+| ios | missing-fixture | 1 | pass | 102.0 | 38.4 | 14.9 | 1.0 | 47.7 |
+| ios | smoke | 1 | pass | 102.0 | 34.1 | 14.8 | 31.0 | 22.3 |
+| android | fake-sequence | 1 | pass | 17.1 | 9.3 | 1.4 | 2.9 | 3.6 |
+| android | missing-fixture | 1 | pass | 15.1 | 7.8 | 1.6 | 0.7 | 5.0 |
+| android | smoke | 1 | pass | 23.0 | 8.6 | 1.7 | 2.6 | 10.1 |
+
+Every iOS attempt was already under 3 minutes in this run; driver start-up (34 to 62 s) and the first
+cold start (31 to 36 s) are the largest phases. missing-fixture's first wait is not `main-screen`, so its
+"cold start" is the first wait of that flow and its launch cost lands in "rest".
+
+**Reductions tried (010 T056, T057)**, pushed together for one comparison run (T058):
+- a. `--no-reinstall-driver` on iOS for every flow after the first (scripts/verify/checks/e2e-device.ts).
+- b. The iOS E2E driver's `prepare` launches and terminates the app once after install
+  (`IosSimulator.warmUp`).
+
+**After a and b (010 T058)**: dispatched run 49858430327, head 333860e, iOS job 26.8 minutes (build 11,
+golden-ios 7, e2e-ios 5.4; a faster runner than the baseline's). Seconds:
+
+| Flow | Baseline total | a+b total | Driver start | launchApp | Cold start | Rest |
+|---|---|---|---|---|---|---|
+| fake-sequence | 130.5 | 126.2 | 38.9 (was 61.5) | 48.7 (was 15.9) | 26.0 | 12.6 |
+| missing-fixture | 102.0 | 85.3 | 35.3 (was 38.4) | 12.4 | 0.9 | 36.8 |
+| smoke | 102.0 | 86.4 | 23.1 (was 34.1) | 12.9 | 29.7 | 20.6 |
+
+Total e2e flow time fell from 334.5 s to 297.9 s (11%). Runner speed varies widely between runs (golden-ios
+took 7 minutes here and 12 to 16 before), so the gain is not attributable to one option; neither made a
+flow slower, so both are kept (T058). The run before it (49846968715) timed out with e2e-ios still running
+after 9 minutes but left no artifact (010 A-41), so its cause is unknown.
+
+**Decisions (010 T059 to T061)**: option c is skipped: every iOS attempt was already under 3 minutes in
+both measured runs, the condition for trying it. Option d is skipped: `coldStartMs` was at most 30 s (26.0
+and 29.7 s; the baseline's 35.7 s became 26.0 s). The reductions are final: R-5 options a and b.
+
+## Counted runs (010 T062, T063)
+
+The window starts 2026-12-16 when PR #7 is marked ready; code final at 7cfaa3b (010 A-43).
+
+| # | Run | Date | Head | Event | Counted | Note |
+|---|---|---|---|---|---|---|
+| 1 | 49873503840 | 2026-12-16 | 7cfaa3b | pull_request | yes | ready_for_review run. Android green; iOS no macOS runner |
+| 2 | 49877615532 | 2026-12-16 | b0a6981 | pull_request | yes | all green; iOS 36.4 min |
+| 3 | 49885561106 | 2026-12-16 | d180d6f | pull_request | yes | android-16kb: launcher ANR dialog over the app (fixed, 010 A-44); iOS 40.2 min |
+| 4 | 49894713459 | 2026-12-16 | 2b97ef5 | pull_request | yes | iOS timeout (build 27 min); GitHub marks the run cancelled, the gate ran (010 A-45) |
+| 5 | 49906612117 | 2026-12-16 | 6bc59dc | pull_request | yes | Android green; iOS no macOS runner |
+| 6 | 49910562128 | 2026-12-16 | efa3e74 | pull_request | yes | golden-android read a half-written results file (fixed, 010 A-46); iOS timeout |
+| 7 | 49919784112 | 2026-12-16 | 7b7f3a2 | pull_request | yes | Android green; iOS no macOS runner |
+| 8 | 49923482527 | 2026-12-16 | af3f296 | pull_request | yes | Android green; iOS timeout (build 20, golden 15, e2e cut off) |
+| 9 | 49932875529 | 2026-12-16 | dc698c9 | pull_request | yes | Android green; iOS simulator hang: `launch` and `install` timed out (27 min) |
+| 10 | 49937538983 | 2026-12-17 | 5c5b599 | pull_request | yes | Android green; iOS simulator hang again (36.2 min) |
+
+## Counted-run metrics (010 T064 to T073, 2026-12-17)
+
+From `node scripts/ci/run-metrics.ts` over the 10 runs above. Runs 1 to 8 had their restore steps labelled
+`UNKNOWN STEP` by `gh run view --log`; the restores were read from the key lines (010 A-47).
+
+### SC-005 (Android caches)
+
+| Run | Date | Gradle restore | ccache restore | Saves skipped | android-build minutes | SC-005 |
+|-----|------|----------------|----------------|---------------|-----------------------|--------|
+| 49873503840 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49877615532 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49885561106 | 2026-12-16 | exact | exact | yes | 8.5 | yes |
+| 49894713459 | 2026-12-16 | exact | exact | yes | 8.9 | yes |
+| 49906612117 | 2026-12-16 | exact | exact | yes | 9 | yes |
+| 49910562128 | 2026-12-16 | exact | exact | yes | 8.3 | yes |
+| 49919784112 | 2026-12-16 | exact | exact | yes | 8.7 | yes |
+| 49923482527 | 2026-12-16 | exact | exact | yes | 8.1 | yes |
+| 49932875529 | 2026-12-16 | exact | exact | yes | 7.8 | yes |
+| 49937538983 | 2026-12-17 | exact | exact | yes | 7.9 | yes |
+
+SC-005: 10 of 10 counted runs restored both caches from main with no save step: met
+
+### SC-007 (iOS job)
+
+| Run | Date | iOS minutes | ccache hit rate | Under 30 | Outcome |
+|-----|------|-------------|-----------------|----------|---------|
+| 49873503840 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49877615532 | 2026-12-16 | 36.4 | 0% | no | finished |
+| 49885561106 | 2026-12-16 | 40.2 | 0% | no | finished |
+| 49894713459 | 2026-12-16 | 46.1 | n/a | no | timeout |
+| 49906612117 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49910562128 | 2026-12-16 | 45.5 | 0% | no | timeout |
+| 49919784112 | 2026-12-16 | 15 | n/a | yes | no-runner |
+| 49923482527 | 2026-12-16 | 47.2 | n/a | no | timeout |
+| 49932875529 | 2026-12-16 | 27 | 0% | yes | finished |
+| 49937538983 | 2026-12-17 | 36.2 | 0% | no | finished |
+
+SC-007: 4 of 7 iOS jobs within the 45-minute limit (3 without a macOS runner, not counted): not met
+
+### US4 (iOS flow attempts)
+
+| Run | Flow | Attempt | Seconds | Phases |
+|-----|------|---------|---------|--------|
+| 49873503840 | unreadable | | | |
+| 49877615532 | fake-sequence | 1 | 231 | driver 113 s, launch 33 s, cold start 56 s, rest 29 s |
+| 49877615532 | missing-fixture | 1 | 156 | driver 74 s, launch 28 s, cold start 1 s, rest 53 s |
+| 49877615532 | smoke | 1 | 167 | driver 56 s, launch 55 s, cold start 34 s, rest 22 s |
+| 49885561106 | fake-sequence | 1 | 205 | driver 70 s, launch 53 s, cold start 38 s, rest 44 s |
+| 49885561106 | missing-fixture | 1 | 108 | driver 40 s, launch 16 s, cold start 1 s, rest 52 s |
+| 49885561106 | smoke | 1 | 202 | driver 75 s, launch 21 s, cold start 45 s, rest 62 s |
+| 49894713459 | unreadable | | | |
+| 49906612117 | unreadable | | | |
+| 49910562128 | fake-sequence | 1 | 183 | driver 68 s, launch 56 s, cold start 39 s, rest 19 s |
+| 49910562128 | missing-fixture | 1 | 138 | driver 65 s, launch 14 s, cold start 2 s, rest 57 s |
+| 49910562128 | smoke | 1 | 162 | driver 49 s, launch 20 s, cold start 36 s, rest 57 s |
+| 49919784112 | unreadable | | | |
+| 49923482527 | unreadable | | | |
+| 49932875529 | unreadable | | | |
+| 49937538983 | unreadable | | | |
+
+US4 over 3 counted runs: every attempt under 3 minutes: no
+
+The US4 table has three readable runs: the other seven iOS jobs had no runner, timed out (their
+artifact zip predates A-41 or was cut off) or hung before e2e-ios.
+
+**Verdicts**
+- **SC-005 (T065): met.** All 10 android-build jobs restored Gradle and ccache with an exact hit on
+  main's keys and skipped every save step; android-build took 7.8 to 9 minutes.
+- **SC-006 (T071): met.** `gh cache list` on 2026-12-17: 5 caches, 3.08 GiB, all on refs/heads/main
+  (Gradle 2,377 MiB, ccache 186, ios-pods 266, two setup-node npm caches 170 and 160).
+- **SC-007 (T067, amended 2026-12-16): not met.** 4 of the 7 iOS jobs that got a runner finished within
+  45 minutes (57%, the bar is 80%); 3 timed out and 3 had no runner. Causes: slow macOS runners (builds of
+  15 to 27 minutes, golden-ios 7 to 16), and twice the simulator stopped answering `simctl launch` and
+  `install` (runs 9 and 10, also seen in 48303090244). Per the amendment there is no plan B and no second
+  set; the iOS cache does not help yet: ccache counted 0 hits in every run (T073), and main holds no
+  iOS ccache key, only ios-pods.
+- **FR-007 ceiling (T068): stays 6 minutes on iOS.** Attempts reached 231 s (runs 2, 3 and 6), above 3
+  minutes; `IOS_FLOW_TIMEOUT_MS` is unchanged. T070 does not apply.
+
+## iOS cache comparison (010 T066, T074, 2026-12-17)
+
+Run 49945808652 (`workflow_dispatch`, `ios_cache=skip`) and run 49945817601 (the pull request run,
+caches restored) both ran commit eb39adf.
+
+| Run | Caches | build-ios | golden-ios | e2e-ios |
+|-----|--------|-----------|------------|---------|
+| 49945808652 | skipped | 24m 29s | 181 of 181 pass (70 model, 111 pipeline) | cancelled at the 45-minute limit |
+| 49945817601 | restored | 22m 2s | 181 of 181 pass (70 model, 111 pipeline) | cancelled at the 45-minute limit |
+
+- **golden-ios: identical.** artifacts/golden/ios/report.json and results.json match exactly with
+  the start and finish times left out. The cache does not change any model output.
+- **e2e-ios: not compared.** Both jobs hit the 45-minute limit during e2e-ios, so neither has e2e
+  results. Under the gate amendment (001 FR-020, 2026-12-17; 010 A-48) a timeout only warns, and no
+  extra counted run is spent on this. The restored cache saved about 2.5 minutes of build time;
+  ccache still counted no hits (see SC-007 above).
+
+## CI validation (010 T082, 2026-12-17, PR #7)
+
+The quickstart walk on the 010 branch. Each line gives the section, the runs that show it and the outcome.
+
+| Section | Runs | Outcome |
+|---------|------|---------|
+| 009 §3, 16 KB check | every counted run's `android-build`; plants run 49825393435 | `native-16kb` passed on the CI-built APK each time. All three plants on a copy of the real APK failed with the expected text (see "Planted failures"). |
+| 009 §4, 16 KB emulator lane | 12 runs: the 10 counted runs, 49945808652 and 49945817601 | 11 of 12 passed. Run 49885561106 failed on a launcher ANR dialog over the app, fixed by `hide_error_dialogs` (010 A-44); every run after the fix passed. The A-42 RAM change came before the window. SC-002 counts runs on main after the merge, so it is measured there; main has 6 push runs so far. |
+| 009 §6 and 010 §5, Android caches | the 10 counted runs; `gh cache list` | SC-005 met: 10 of 10 exact hits and no save. SC-006 met: 5 caches, 3.08 GiB, all on refs/heads/main, checked again on 2026-12-17. The cleanup is recorded in "Cache cleanup". |
+| 009 §7 and 010 §6, iOS cache | the 10 counted runs; 49945808652 against 49945817601 | SC-007 (amended) not met: 4 of 7 jobs that got a runner finished in time. ccache got 0 hits. golden-ios is identical with and without the cache (see "iOS cache comparison"). Under 001 FR-020 (amended 2026-12-17), an iOS timeout now warns instead of failing the gate. |
+| 010 §1, local checks | each commit | `npm run verify:fast` passes, except `secrets`, which is `not-run` locally because gitleaks is not installed. |
+| 010 §2, census | census commit a7d072a | `CENSUS_RULES_ENABLED = true`. Preflight passes. The plants are in "Planted failures" (010 T033). |
+| 010 §3, new fixtures in CI | see "New fixtures in CI" | golden-android and golden-ios pass with the new pipeline fixtures; Android has one close call (001 FR-010, amended 2026-12-15). `git ls-files` lists no fixture image: the 15 tracked images are app assets and synthetic stills. |
+| 010 §4, 16 KB plants | 49825393435 | All three plants failed as expected. |
+| 010 §7, iOS flow timings | the 10 counted runs | The longest attempt took 231 s, so `IOS_FLOW_TIMEOUT_MS` stays at 6 minutes (001 FR-016 note). |
+| 010 §8, documentation | this branch | 001 has dated notes on FR-007, FR-010, FR-016, FR-020 and SC-003. Each moved 009 task points to its outcome. |
+
+Planted failures: every plant in 009 SC-001 that this branch ran is in "Planted failures", and none was missed.

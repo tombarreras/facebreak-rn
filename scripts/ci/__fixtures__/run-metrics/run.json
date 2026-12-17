@@ -1,0 +1,31 @@
+{
+  "databaseId": 4242,
+  "createdAt": "2026-12-02T09:59:00Z",
+  "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "databaseId": 101,
+      "name": "android-build",
+      "startedAt": "2026-12-02T10:00:00Z",
+      "completedAt": "2026-12-02T10:21:30Z",
+      "conclusion": "success",
+      "steps": [
+        { "name": "Restore Gradle cache", "conclusion": "success" },
+        { "name": "Restore ccache", "conclusion": "success" },
+        { "name": "Save Gradle cache", "conclusion": "skipped" },
+        { "name": "Save ccache", "conclusion": "skipped" }
+      ]
+    },
+    {
+      "databaseId": 202,
+      "name": "ios",
+      "startedAt": "2026-12-02T10:00:00Z",
+      "completedAt": "2026-12-02T10:27:00Z",
+      "conclusion": "success",
+      "steps": []
+    }
+  ]
+}

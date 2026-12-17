@@ -129,7 +129,7 @@ export function referenceCoverage(manifest: FixtureManifest, references: readonl
  * switched on in the same commit that adds the re-recorded references with a census and the new
  * pipeline fixtures (tasks T057, T074, T079), so main never sees a failing preflight.
  */
-export const CENSUS_RULES_ENABLED = false;
+export const CENSUS_RULES_ENABLED = true;
 
 export const RERECORD_HINT = 're-record (README, Golden tests)';
 

@@ -3,15 +3,19 @@
   "model": "JawModel5",
   "level": "pipeline",
   "modelSha256": "2fa185546cf3d6cf61f0394ec91ee6be44b11f4bbb9f8fc92aa679e4af107c7f",
-  "recordedAt": "2026-11-26T16:47:23Z",
+  "recordedAt": "2026-12-09T11:48:45Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
   "runtimeVersion": "2.23.0",
-  "device": "sdk_gphone16k_x86_64 (API 37)",
+  "device": "sdk_gphone64_x86_64 (API 35)",
   "outputs": [
     {
       "fixtureId": "jaw/pipeline-01",
       "inputSha256": "e88f55c2a828b637270c615bf1b8e21eee278f7e6c15e6ab709eafe599ef3862",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        53732
+      ],
       "topLabels": [
         "Acne"
       ],
@@ -35,6 +39,10 @@
       "fixtureId": "jaw/pipeline-02",
       "inputSha256": "f61b7b4580ff72fa644ed2fa26e370e8615e7d41a2f055e749ab5586cac52516",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        27695
+      ],
       "topLabels": [
         "Beard"
       ],
@@ -58,6 +66,10 @@
       "fixtureId": "jaw/pipeline-03",
       "inputSha256": "0517dc02100db9e06e1769d0e1b75168f3f5ddb82a4c5c175cff6545d3ac3d87",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        6840
+      ],
       "topLabels": [
         "Mask"
       ],

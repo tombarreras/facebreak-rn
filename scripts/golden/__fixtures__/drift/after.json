@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "model": "JawModel5",
+  "level": "pipeline",
+  "modelSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "recordedAt": "2026-12-02T10:00:00Z",
+  "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
+  "runtimeVersion": "2.7.0",
+  "device": "sdk_gphone64_arm64 (API 35)",
+  "outputs": [
+    {
+      "fixtureId": "jaw/pipeline-01",
+      "inputSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [52000],
+      "topLabels": ["Square"],
+      "scores": { "Round": 0.25, "Square": 0.75 }
+    },
+    {
+      "fixtureId": "jaw/pipeline-02",
+      "inputSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [48000],
+      "topLabels": ["Round"],
+      "scores": { "Round": 0.61, "Square": 0.39 }
+    }
+  ]
+}

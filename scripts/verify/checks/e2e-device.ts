@@ -2,10 +2,10 @@
 // test build. Maestro missing in full mode is a failure with install instructions (A-19).
 // e2e-android-16kb (009 FR-004 - FR-006, contracts/native-16kb.md): the flows tagged `16kb`, on a
 // device whose page size is 16384.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { GoldenPlatform } from '@facebreak/core';
+import type { GoldenPlatform, TimingsFile } from '@facebreak/core';
 import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
@@ -16,6 +16,8 @@ export interface E2eDriver {
   /** Boots or finds the device and installs the test build. */
   prepare(): Promise<void>;
   startRecording(attemptDir: string): Recording;
+  /** Called once before a flow's retry, e.g. to wait for a device that went offline (010 A-38). */
+  beforeRetry?(): Promise<void>;
   /** Environment for maestro (for example ANDROID_SERIAL). */
   readonly maestroEnv?: NodeJS.ProcessEnv;
   /** The device's memory page size in bytes (`getconf PAGE_SIZE`), or undefined if unreadable. */
@@ -37,6 +39,8 @@ export interface E2eCheckOptions {
 export const DOCUMENTED_TAGS = ['16kb'] as const;
 export const TAG_16KB = '16kb';
 export const PAGE_SIZE_16KB = 16384;
+/** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
+export const TIMINGS_FILE = 'timings.json';
 
 export function listFlows(repoRoot: string): string[] {
   const dir = join(repoRoot, 'e2e', 'flows');
@@ -88,18 +92,26 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
     }
     const platformDir = join(ctx.artifactsDir, 'e2e', options.dirName ?? platform);
     const outcomes = [];
-    for (const flow of flows) {
+    for (const [index, flow] of flows.entries()) {
+      // 010 R-5 option a: on iOS the first flow installs Maestro's XCTest driver; later flows keep it.
+      const extraArgs = [...(options.tag ? ['--include-tags', options.tag] : []), ...(platform === 'ios' && index > 0 ? ['--no-reinstall-driver'] : [])];
       outcomes.push(
         await runFlow(flow, platformDir, {
           maestro,
           run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
           startRecording: (dir) => driver.startRecording(dir),
+          ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
           timeoutMs: flowTimeoutMs(platform),
-          ...(options.tag ? { extraArgs: ['--include-tags', options.tag] } : {}),
+          ...(extraArgs.length > 0 ? { extraArgs } : {}),
         }),
       );
     }
     const name = options.dirName ?? platform;
+    // 010 R-5, contracts/flow-timings.md: per-attempt timings, inside the existing verify artifact.
+    const timings: TimingsFile = { platform, limitMs: flowTimeoutMs(platform), flows: outcomes.map((o) => ({ flow: o.flow, attempts: o.timings })) };
+    mkdirSync(platformDir, { recursive: true });
+    writeFileSync(join(platformDir, TIMINGS_FILE), `${JSON.stringify(timings, null, 2)}
+`);
     for (const o of outcomes) ctx.log(`[e2e-${name}] ${o.flow}: ${o.status}${o.reason ? ` (${o.reason})` : ''}, ${o.attempts} attempt(s)\n`);
     const combined = combineFlows(outcomes);
     return {

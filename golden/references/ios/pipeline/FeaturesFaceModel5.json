@@ -3,7 +3,7 @@
   "model": "FeaturesFaceModel5",
   "level": "pipeline",
   "modelSha256": "eaf333a89c93a5aa339c2a40738c6700d57edb2480b9f5e5d2fbcd46f387396f",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "features-face/pipeline-01",
       "inputSha256": "41aa69140fcec24f0324aab5ae6c72e90dd6d3b9cf96c62197ee498f991935c1",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        57600
+      ],
       "topLabels": [
         "Clear"
       ],
@@ -27,6 +31,10 @@
       "fixtureId": "features-face/pipeline-02",
       "inputSha256": "936fefd82f0185cc28f68be8bd98c49bcd638dc39ca449926e0049c2592894e3",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        56644
+      ],
       "topLabels": [
         "Clear"
       ],
@@ -42,6 +50,10 @@
       "fixtureId": "features-face/pipeline-03",
       "inputSha256": "090a0420ce0d248ed3dd521a7de1cd226d1163b5a87259e23d83c62b7d93eaa0",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        119358
+      ],
       "topLabels": [
         "Earrings"
       ],

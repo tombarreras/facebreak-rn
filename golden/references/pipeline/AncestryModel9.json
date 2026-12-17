@@ -3,15 +3,20 @@
   "model": "AncestryModel9",
   "level": "pipeline",
   "modelSha256": "939bd22d5f7c3c63c96ddfa66706f8844bd24c9282476ba35f098a1a917ecf09",
-  "recordedAt": "2026-11-26T16:42:12Z",
+  "recordedAt": "2026-12-09T01:48:38Z",
   "recorder": "tools/golden-recorder/GoldenReferenceRecorderTest.kt",
-  "runtimeVersion": "2.7.0",
+  "runtimeVersion": "2.23.0",
   "device": "SM-A546U1 (API 36)",
   "outputs": [
     {
       "fixtureId": "ancestry/pipeline-01",
       "inputSha256": "0abe3db5fcd076e064e803357de76f32f5c5d4c19703aecb5bbb61f12048ddcf",
       "faceFound": true,
+      "faceCount": 3,
+      "faceAreas": [
+        1728,
+        1376
+      ],
       "topLabels": [
         "Southern Europe (Spain, Italy, Greece and the Balkans)"
       ],
@@ -39,6 +44,10 @@
       "fixtureId": "ancestry/pipeline-02",
       "inputSha256": "7676f4e5a2307374dd70813746d36eb8b9c939abe2b7e2482d7ddfa228db5e02",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        103944
+      ],
       "topLabels": [
         "England"
       ],

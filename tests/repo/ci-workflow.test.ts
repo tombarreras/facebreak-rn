@@ -6,6 +6,7 @@ import { checksForJob } from '@facebreak/core';
 import { parse } from 'yaml';
 
 interface Step {
+  name?: string;
   id?: string;
   'timeout-minutes'?: number;
   uses?: string;
@@ -36,7 +37,13 @@ describe('.github/workflows/ci.yml', () => {
       pull_request: { branches: ['main'], types: ['opened', 'synchronize', 'reopened', 'ready_for_review'] },
       push: { branches: ['main'] },
       // 009 FR-042: a manual run can build iOS without its caches, for the cold-vs-warm comparison.
-      workflow_dispatch: { inputs: { ios_cache: { description: expect.any(String) as unknown, type: 'choice', options: ['use', 'skip'], default: 'use' } } },
+      // 010 R-3: a manual run can plant 16 KB defects in copies of the APK (009 SC-001).
+      workflow_dispatch: {
+        inputs: {
+          ios_cache: { description: expect.any(String) as unknown, type: 'choice', options: ['use', 'skip'], default: 'use' },
+          plants_16kb: { description: expect.any(String) as unknown, type: 'boolean', default: false },
+        },
+      },
     });
     expect(workflow.concurrency).toEqual({ group: 'ci-${{ github.ref }}', 'cancel-in-progress': true });
   });
@@ -86,6 +93,16 @@ describe('.github/workflows/ci.yml', () => {
     expect(workflow.jobs.gate?.needs).toEqual(['changes', 'static', 'android-build', 'android', 'android-16kb', 'ios']);
     expect(workflow.jobs.gate?.if).toBe('always()');
     expect(workflow.jobs.gate?.steps.some((s) => s.run?.includes('scripts/ci/gate.ts'))).toBe(true);
+  });
+
+  it('has the iOS job tell the gate whether a failure was the runner\'s (001 FR-020, amended 2026-12-17)', () => {
+    const ios = workflow.jobs.ios as unknown as Job & { outputs?: Record<string, string> };
+    expect(ios.outputs).toEqual({ failure_kind: '${{ steps.failure-kind.outputs.kind }}' });
+    const names = ios.steps.map((s) => s.name);
+    const classify = ios.steps.find((s) => s.id === 'failure-kind');
+    expect(classify?.run).toBe('node scripts/ci/ios-failure-kind.ts');
+    expect(classify?.if).toBe("always() && steps.mode.outputs.mode == 'full'");
+    expect(names.indexOf(classify?.name)).toBeGreaterThan(names.indexOf('Verify (iOS device checks)'));
   });
 
   it('uploads verify artifacts with if: always() and retention-days: 14 in every verify job (FR-022)', () => {
@@ -213,6 +230,27 @@ describe('.github/workflows/ci.yml', () => {
 });
 
 // 009 FR-004 - FR-006, contracts/ci-amendments.md "Jobs".
+describe('16 KB planted failures (010 R-3, contracts/ci-validation.md)', () => {
+  const steps = workflow.jobs['android-build']?.steps ?? [];
+  const plantIndex = steps.findIndex((s) => s.run?.includes('scripts/verify/native-16kb-plants.ts'));
+  const plant = steps[plantIndex];
+
+  it('runs the plant script in android-build only on a manual run with plants_16kb, after verify --job android-build', () => {
+    expect(plant?.if).toBe("github.event_name == 'workflow_dispatch' && inputs.plants_16kb");
+    const verifyIndex = steps.findIndex((s) => s.run?.includes('npm run verify -- --job android-build'));
+    expect(verifyIndex).toBeGreaterThanOrEqual(0);
+    expect(plantIndex).toBeGreaterThan(verifyIndex);
+    // plants.md goes into the verify-android-build artifact, so the plants run before its upload.
+    const uploadIndex = steps.findIndex((s) => (s.with as { name?: string } | undefined)?.name === 'verify-android-build');
+    expect(plantIndex).toBeLessThan(uploadIndex);
+  });
+
+  it('never runs the plants on pull request or push runs, and needs no secret', () => {
+    expect(steps.filter((s) => s.run?.includes('native-16kb-plants'))).toHaveLength(1);
+    expect(plant?.env).toBeUndefined();
+  });
+});
+
 describe('android-16kb job', () => {
   const job = workflow.jobs['android-16kb'];
   const steps = job?.steps ?? [];
@@ -228,6 +266,13 @@ describe('android-16kb job', () => {
     expect(emulator?.with).toMatchObject({ 'api-level': 35, target: 'google_apis_ps16k', arch: 'x86_64' });
     expect(String(emulator?.with?.script)).toContain('getconf PAGE_SIZE');
     expect(String(emulator?.with?.script)).toContain('npm run verify -- --job android-16kb');
+  });
+
+  it('gives the 16 KB emulator 4 GB of RAM on both start paths (010 A-42: low-memory kills dropped adb)', () => {
+    const emulator = steps.find((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
+    expect(emulator?.with?.['ram-size']).toBe('4096M');
+    const fallback = steps.find((s) => s.run?.includes('"$ANDROID_HOME/emulator/emulator" -avd ps16k'));
+    expect(fallback?.run).toContain('-memory 4096');
   });
 
   it('installs the encrypted test APK like the android job', () => {
@@ -376,6 +421,15 @@ describe('iOS caches', () => {
     expect(steps.some((s) => s.run?.includes('brew install ccache'))).toBe(true);
   });
 
+  it('puts the cache settings in ccache\'s system config, which Xcode\'s compiler processes read without the job env (010 A-21)', () => {
+    const install = steps.find((s) => s.run?.includes('brew install ccache'))?.run ?? '';
+    expect(install).toContain('$(brew --prefix)/etc/ccache.conf');
+    expect(install).toContain('cache_dir = %s');
+    expect(install).toContain('"$CCACHE_DIR"');
+    expect(install).toContain('compiler_check = content');
+    expect(install).toContain('CCACHE_BINARY=');
+  });
+
   it('logs ccache statistics around the full verify run, and the warm step only builds', () => {
     const full = steps.find((s) => s.run?.includes('npm run verify -- --job ios'));
     expect(full?.run).toContain('ccache --zero-stats');
@@ -384,5 +438,15 @@ describe('iOS caches', () => {
     expect(warm?.if).toContain("steps.mode.outputs.mode == 'warm'");
     const summary = steps.find((s) => s.run?.includes('scripts/ci/step-summary.ts'));
     expect(summary?.env?.CCACHE_STATS_FILE).toBe('${{ runner.temp }}/ccache-stats.txt');
+  });
+});
+
+describe('iOS artifact on a timeout (010 A-41)', () => {
+  const steps = workflow.jobs.ios?.steps ?? [];
+  it('stops simulator screen recordings with if: always() before uploading verify-ios', () => {
+    const stop = steps.findIndex((s) => s.run?.includes('simctl io') && s.if === 'always()');
+    const upload = steps.findIndex((s) => s.with?.name === 'verify-ios');
+    expect(stop).toBeGreaterThan(-1);
+    expect(stop).toBeLessThan(upload);
   });
 });

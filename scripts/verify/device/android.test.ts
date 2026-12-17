@@ -5,7 +5,7 @@ import { detectHost, findAndroidSdk } from '../host.ts';
 import type { CommandResult } from '../run-command.ts';
 import { result } from '../test-support/fake-context.ts';
 import type { Runner } from './android.ts';
-import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, parseAdbDevices, resolveJavaHome, sdkTool } from './android.ts';
+import { AndroidDevice, BOOT_TIMEOUT_MS, DeviceStepError, IDLE_POLL_MS, IDLE_TIMEOUT_MS, PACKAGE_SERVICE_TIMEOUT_MS, parseAdbDevices, resolveJavaHome, RETRY_SETTLE_MS, sdkTool } from './android.ts';
 
 function probe(partial: Partial<HostProbe> & { existing?: string[] }): HostProbe {
   const existing = new Set(partial.existing ?? []);
@@ -84,10 +84,74 @@ describe('AndroidDevice', () => {
     return { d, calls, started };
   }
 
+  it('waits until the 1-minute load average is below the core count, polling every 10 s (010 A-39)', async () => {
+    const loads = ['6.10 4.00 2.00 3/900 1234', '4.50 4.00 2.00 3/900 1234', '3.20 3.90 2.00 3/900 1234'];
+    const clock = { t: 0 };
+    const { d } = device((args) => (args.includes('nproc') ? { output: '4\n' } : args.includes('/proc/loadavg') ? { output: `${loads.shift() ?? '0.5 0 0 1/1 1'}\n` } : {}), clock);
+    const readings = await d.waitForIdle();
+    expect(readings).toEqual([6.1, 4.5, 3.2]);
+    expect(clock.t).toBe(2 * IDLE_POLL_MS);
+  });
+
+  it('stops waiting for idle after IDLE_TIMEOUT_MS, and at once when the load is unreadable', async () => {
+    const clock = { t: 0 };
+    const { d } = device((args) => (args.includes('nproc') ? { output: '2\n' } : { output: '9.00 9.00 9.00 9/900 1\n' }), clock);
+    await d.waitForIdle();
+    expect(clock.t).toBeGreaterThanOrEqual(IDLE_TIMEOUT_MS);
+    const unreadable = device(() => ({ exitCode: 1 }));
+    await expect(unreadable.d.waitForIdle()).resolves.toEqual([]);
+  });
+
   it('uses an online device without booting the emulator', async () => {
     const { d, started } = device(() => ({ output: 'List of devices attached\nemulator-5554\tdevice\n' }));
     await expect(d.ensureDevice('Pixel')).resolves.toBe('emulator-5554');
     expect(started).toEqual([]);
+  });
+
+  it('waits for the package service on an online device before returning (run 49825990963)', async () => {
+    let pm = 0;
+    const { d, calls } = device((args) => {
+      if (args.includes('devices')) return { output: 'List of devices attached\nemulator-5554\tdevice\n' };
+      if (args.includes('pm')) return ++pm < 3 ? { exitCode: 20, output: "cmd: Can't find service: package" } : { output: 'package:/system/framework/framework-res.apk\n' };
+      return {};
+    });
+    await expect(d.ensureDevice(undefined)).resolves.toBe('emulator-5554');
+    expect(pm).toBe(3);
+    expect(calls.filter((c) => c.includes('pm'))[0]).toEqual(['-s', 'emulator-5554', 'shell', 'pm', 'path', 'android']);
+  });
+
+  it('gives up waiting for the package service after 2 minutes without failing the step itself', async () => {
+    const clock = { t: 0 };
+    const { d } = device((args) => (args.includes('devices') ? { output: 'List of devices attached\nemulator-5554\tdevice\n' } : { exitCode: 20 }), clock);
+    await expect(d.ensureDevice(undefined)).resolves.toBe('emulator-5554');
+    expect(clock.t).toBeGreaterThanOrEqual(PACKAGE_SERVICE_TIMEOUT_MS);
+  });
+
+  it('waits for the package service before retrying an install that could not find it', async () => {
+    let installs = 0;
+    const missing = "adb: failed to install app.apk: cmd: Can't find service: package";
+    const { d, calls } = device((args) => {
+      if (args.includes('install')) return ++installs === 1 ? { exitCode: 1, output: missing, tail: missing } : {};
+      if (args.includes('pm')) return { output: 'package:/system/framework/framework-res.apk\n' };
+      return {};
+    });
+    await expect(d.install(__filename)).resolves.toBeUndefined();
+    expect(calls.map((c) => (c.includes('install') ? 'install' : c.includes('pm') ? 'pm' : 'other'))).toEqual(['install', 'pm', 'install']);
+  });
+
+  it('recovers before a flow retry: waits for the device online, the package service, then settles (010 A-38)', async () => {
+    let listings = 0;
+    const clock = { t: 0 };
+    const { d, calls } = device((args) => {
+      if (args.includes('devices')) return { output: ++listings < 3 ? 'List of devices attached\nemulator-5554\toffline\n' : 'List of devices attached\nemulator-5554\tdevice\n' };
+      if (args.includes('pm')) return { output: 'package:/system/framework/framework-res.apk\n' };
+      return {};
+    }, clock);
+    d.serial = 'emulator-5554';
+    await d.recover();
+    expect(listings).toBe(3);
+    expect(calls.some((c) => c.includes('pm'))).toBe(true);
+    expect(clock.t).toBeGreaterThanOrEqual(2 * 5_000 + RETRY_SETTLE_MS);
   });
 
   it('boots FACEBREAK_AVD when no device is online and waits for sys.boot_completed', async () => {
@@ -139,7 +203,10 @@ describe('AndroidDevice', () => {
   it('retries an install once after an adb transport glitch, but not after a real rejection', async () => {
     let calls = 0;
     const glitch = 'adb: failed to install app.apk: cmd: Failure calling service package: Broken pipe (32)';
-    const { d } = device(() => (++calls === 1 ? { exitCode: 1, output: glitch, tail: glitch } : {}));
+    const { d } = device((args) => {
+      if (!args.includes('install')) return { output: 'package:/system/framework/framework-res.apk\n' };
+      return ++calls === 1 ? { exitCode: 1, output: glitch, tail: glitch } : {};
+    });
     await expect(d.install(__filename)).resolves.toBeUndefined();
     expect(calls).toBe(2);
 

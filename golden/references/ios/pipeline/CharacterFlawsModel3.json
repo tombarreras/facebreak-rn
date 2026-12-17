@@ -3,7 +3,7 @@
   "model": "CharacterFlawsModel3",
   "level": "pipeline",
   "modelSha256": "6b5b2feafd35ed16599784481f5836b13d2392e398c3751bf26b61fea03a45d8",
-  "recordedAt": "2026-11-29T16:13:16.345Z",
+  "recordedAt": "2026-12-09T12:24:05.699Z",
   "recorder": "scripts/golden/record-from-results.ts",
   "runtimeVersion": "react-native-fast-tflite 3.0.1",
   "device": "iPhone 17 Pro (iOS 26.5)",
@@ -12,6 +12,10 @@
       "fixtureId": "character-flaws/pipeline-01",
       "inputSha256": "5d95f0de82efc7dded6a3a7c2e651ab72ae0247d96e5c37424e1acd0b47e5338",
       "faceFound": true,
+      "faceCount": 1,
+      "faceAreas": [
+        10816
+      ],
       "topLabels": [
         "Flirty"
       ],

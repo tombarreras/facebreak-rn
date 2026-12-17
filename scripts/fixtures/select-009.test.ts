@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { parseFixtureManifest, toCanonicalJson } from '@facebreak/core';
 import sharp from 'sharp';
 
-import { censusSkipReason, DATASET_FOLDERS, DELEGATED_APPROVER, originalFileName, parseModelList, readCensus, selectFixtures } from './select.ts';
+import { censusSkipReason, DATASET_FOLDERS, DELEGATED_APPROVER, originalFileName, parseModelList, readCensus, readExcludeList, readIncludeList, selectFixtures } from './select.ts';
 
 async function image(path: string, seed: number, width = 600, height = 400) {
   mkdirSync(join(path, '..'), { recursive: true });
@@ -96,6 +96,61 @@ describe('fixtures:select (009)', () => {
     writeFileSync(join(root, 'golden', 'fixtures.manifest.json'), toCanonicalJson('manifest', { ...first.manifest, fixtures: kept }));
     await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
     expect(pipelineOf('GenderModel2').map((f) => f.id)).toEqual(['gender/pipeline-01', 'gender/pipeline-03', 'gender/pipeline-04']);
+  }, 120_000);
+
+  it('adds GenderModel2 to every other pipeline fixture (009 FR-024) without counting them as its own', async () => {
+    await selectFixtures({ dataset, repoRoot: root, models: ['EyeColorModel3'], searchHeldOut: true, log: () => undefined });
+    const eyeIds = pipelineOf('EyeColorModel3').map((f) => f.id);
+    expect(eyeIds).toHaveLength(3);
+    const lines: string[] = [];
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: (l) => lines.push(l) });
+    const after = read();
+    for (const id of eyeIds) expect(after.fixtures.find((f) => f.id === id)?.models).toEqual(['EyeColorModel3', 'GenderModel2']);
+    expect(lines).toContain('fixtures:select: eye-color/pipeline-01 also runs GenderModel2 (009 FR-024)');
+    // Its own three come from its originals, and model-level fixtures never gain a model.
+    expect(after.fixtures.filter((f) => f.id.startsWith('gender/pipeline-'))).toHaveLength(3);
+    expect(after.fixtures.filter((f) => f.level === 'model').every((f) => f.models.length === 1)).toBe(true);
+    // A re-run changes nothing.
+    const text = readFileSync(join(root, 'golden', 'fixtures.manifest.json'), 'utf8');
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
+    expect(readFileSync(join(root, 'golden', 'fixtures.manifest.json'), 'utf8')).toBe(text);
+  }, 120_000);
+
+  it('keeps adding GenderModel2 to new pipeline fixtures of another model once it runs everywhere (009 FR-024)', async () => {
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
+    // A later run that re-selects only EyeColorModel3 must still give its new fixtures GenderModel2.
+    await selectFixtures({ dataset, repoRoot: root, models: ['EyeColorModel3'], searchHeldOut: true, log: () => undefined });
+    const eye = pipelineOf('EyeColorModel3');
+    expect(eye).toHaveLength(3);
+    for (const f of eye) expect(f.models).toEqual(['EyeColorModel3', 'GenderModel2']);
+  }, 120_000);
+
+  it('never picks an original rejected in review and drops it when already selected (010 T012)', async () => {
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, log: () => undefined });
+    const first = read().fixtures.find((f) => f.id === 'gender/pipeline-01');
+    const rejected = `gender/${first?.origin.fileName ?? ''}`;
+    const exclude = readExcludeList(`# rejected\n${rejected.replace(/\//g, '\\')}\n\n`);
+    expect([...exclude]).toEqual([rejected]);
+    const lines: string[] = [];
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, exclude, log: (l) => lines.push(l) });
+    expect(lines).toContain(`skip ${rejected}: rejected in review`);
+    const pipeline = pipelineOf('GenderModel2');
+    expect(pipeline).toHaveLength(3);
+    expect(pipeline.some((f) => `gender/${f.origin.fileName}` === rejected)).toBe(false);
+  }, 120_000);
+
+  it('adds an included held-out original after the regular picks, and refuses one outside the held-out split (010 R-6)', async () => {
+    const include = readIncludeList('# two faces\nGenderModel2 gender/Male/Male3.jpg\n');
+    expect(include).toEqual({ GenderModel2: ['gender/Male/Male3.jpg'] });
+    await selectFixtures({ dataset, repoRoot: root, models: ['GenderModel2'], searchHeldOut: true, include, log: () => undefined });
+    const pipeline = pipelineOf('GenderModel2');
+    expect(pipeline.map((f) => f.id)).toEqual(['gender/pipeline-01', 'gender/pipeline-02', 'gender/pipeline-03', 'gender/pipeline-04']);
+    expect(pipeline[3]?.origin).toEqual({ folder: 'gender', fileName: 'Male/Male3.jpg', license: 'bing-license-filter-unverified' });
+    expect(pipeline[3]?.approvedBy).toBe(DELEGATED_APPROVER);
+    await expect(
+      selectFixtures({ dataset, repoRoot: root, models: ['EyeColorModel3'], searchHeldOut: true, include: { EyeColorModel3: ['features/Blue Eyes/training-only.jpg'] }, log: () => undefined }),
+    ).rejects.toThrow(/not the original in features of a held-out/);
+    expect(() => readIncludeList('Gender gender/Male/x.jpg')).toThrow(/include line must be/);
   }, 120_000);
 
   it('drops a pipeline fixture whose census is a near-tie, printing the skip, and never picks that photo again', async () => {
