@@ -62,7 +62,7 @@ Expected:
 | US4 no camera | `live-permission.yaml` step 4 | "No camera detected", no prompt |
 | US5 accessible result | `live-age.yaml` step 3 | label equals drawn text with "Age." prefix |
 | US6 rotation | `live-age.yaml` step 4 | box and result visible in landscape and back |
-| Offline (SC-009) | no network permission used by the pipeline; app Jest asserts no `fetch` during a session | results without network |
+| Offline (SC-009) | `live-offline.yaml` (Android: airplane mode on before the session); app Jest asserts no `fetch`, `XMLHttpRequest`, `WebSocket` or `EventSource` use during a session | results without network |
 
 ## 4. Manual checks (recorded in research.md, not blocking CI)
 

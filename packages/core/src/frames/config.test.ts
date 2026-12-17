@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { assertFrameSourceAllowed, DEFAULT_CAMERA_FPS, FrameSourceConfigError, parseFrameSourceConfig } from './config.ts';
 
 describe('parseFrameSourceConfig', () => {
-  it('fills in the defaults: fps 5 and loop true for the fake source, fps 15 for the camera (002 A-13)', () => {
+  it('fills in the defaults: fps 5 and loop true for the fake source, fps 30 for the camera (002 A-13, A-41)', () => {
     expect(parseFrameSourceConfig({ kind: 'fake', fixtureId: 'synthetic/gradient' })).toEqual({
       kind: 'fake',
       fixtureId: 'synthetic/gradient',
@@ -11,7 +11,7 @@ describe('parseFrameSourceConfig', () => {
       loop: true,
     });
     expect(parseFrameSourceConfig({ kind: 'camera' })).toEqual({ kind: 'camera', fps: DEFAULT_CAMERA_FPS });
-    expect(DEFAULT_CAMERA_FPS).toBe(15);
+    expect(DEFAULT_CAMERA_FPS).toBe(30);
   });
 
   it('accepts fps from 1 to 30, also as strings from launch arguments', () => {

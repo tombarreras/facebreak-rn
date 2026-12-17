@@ -2,7 +2,7 @@ import type { Frame } from '@facebreak/core';
 import { validateFrameSequence } from '@facebreak/core';
 
 import type { CameraBackend, CameraFrameInput } from './camera-frame-source';
-import { CameraFrameSource, cameraFrameToRgba, DEFAULT_MAX_SIZE, MAX_CAMERA_FPS, visionCameraBackend } from './camera-frame-source';
+import { CameraFrameSource, cameraFrameToRgba, DEFAULT_MAX_SIZE, MAX_CAMERA_FPS, nextCameraFrameDue, visionCameraBackend } from './camera-frame-source';
 
 // VisionCamera is mocked (research A-2): the real camera never runs in automation.
 jest.mock('react-native-vision-camera', () => ({
@@ -45,24 +45,47 @@ describe('CameraFrameSource', () => {
     expect(source.state).toBe('running');
   });
 
-  it('caps the rate at MAX_CAMERA_FPS = 15, even when asked for more (002 A-13)', async () => {
-    expect(MAX_CAMERA_FPS).toBe(15);
+  it('caps the rate at MAX_CAMERA_FPS = 30, even when asked for more (002 A-13, A-41)', async () => {
+    expect(MAX_CAMERA_FPS).toBe(30);
     let now = 0;
-    const source = new CameraFrameSource({ backend: backend(), fps: 30, now: () => now });
-    expect(source.fps).toBe(15);
+    const source = new CameraFrameSource({ backend: backend(), fps: 60, now: () => now });
+    expect(source.fps).toBe(30);
     const frames: Frame[] = [];
     source.subscribe((f) => frames.push(f));
     await source.start();
-    for (let i = 0; i < 60; i++) {
+    // 4 s of a 120 fps camera: 30 a second on average; the schedule's quarter-interval tolerance
+    // can admit one extra frame at the end of the run, never more (A-41).
+    for (let i = 0; i < 480; i++) {
       source.pushFrame(bgraFrame(2, 2, [0, 0, 0, 255]));
-      now += 1000 / 60;
+      now += 1000 / 120;
     }
-    expect(frames.length).toBeLessThanOrEqual(15);
-    expect(frames.length).toBeGreaterThanOrEqual(14);
+    expect(frames.length).toBeLessThanOrEqual(30 * 4 + 1);
+    expect(frames.length).toBeGreaterThanOrEqual(30 * 4 - 1);
   });
 
-  it('defaults to 15 fps', () => {
-    expect(new CameraFrameSource({ backend: backend() }).fps).toBe(15);
+  it('defaults to 30 fps (A-41)', () => {
+    expect(new CameraFrameSource({ backend: backend() }).fps).toBe(30);
+  });
+
+  // A-41: a camera at exactly the requested rate, read with a millisecond clock, loses no frame.
+  it('keeps every frame of a 30 fps camera whose clock rounds to whole milliseconds', async () => {
+    let now = 0;
+    const source = new CameraFrameSource({ backend: backend(), fps: 30, now: () => now });
+    const frames: Frame[] = [];
+    source.subscribe((f) => frames.push(f));
+    await source.start();
+    for (let i = 0; i < 90; i++) {
+      now = Math.round((i * 1000) / 30);
+      source.pushFrame(bgraFrame(1, 1, [0, 0, 0, 255]));
+    }
+    expect(frames).toHaveLength(90);
+  });
+
+  it('nextCameraFrameDue keeps a schedule and allows a quarter interval of jitter', () => {
+    expect(nextCameraFrameDue(Number.NEGATIVE_INFINITY, 0, 100)).toBe(75);
+    expect(nextCameraFrameDue(75, 74, 100)).toBe(-1);
+    expect(nextCameraFrameDue(75, 99, 100)).toBe(175);
+    expect(nextCameraFrameDue(75, 300, 100)).toBe(375);
   });
 
   it('downscales large frames to the maximum size', () => {
@@ -89,19 +112,23 @@ describe('CameraFrameSource', () => {
     expect([...cameraFrameToRgba(input, 10, false).data]).toEqual([1, 1, 1, 255, 2, 2, 2, 255]);
   });
 
-  it('pushRgba emits frames converted on the frame thread, with the same throttle', async () => {
+  // A-41: the frame thread already throttled these frames; a second check on the JS thread would
+  // drop frames that JS scheduling delivered close together.
+  it('pushRgba emits every frame the frame thread passes, stamped with its capture time', async () => {
     let now = 0;
     const source = new CameraFrameSource({ backend: backend(), now: () => now });
     const frames: Frame[] = [];
     source.subscribe((f) => frames.push(f));
     await source.start();
     const pixels = { width: 1, height: 1, data: new Uint8Array([1, 2, 3, 255]) };
+    now = 100;
+    source.pushRgba(pixels, 30);
+    now = 101;
+    source.pushRgba(pixels, 63);
     source.pushRgba(pixels);
-    now += 10;
-    expect(source.pushRgba(pixels)).toBeUndefined();
-    now += 100;
-    source.pushRgba(pixels);
-    expect(frames).toHaveLength(2);
+    expect(frames.map((f) => f.timestampMs)).toEqual([30, 63, 101]);
+    await source.stop();
+    expect(source.pushRgba(pixels, 200)).toBeUndefined();
   });
 
   it('fail() reports a device error as camera-unavailable', async () => {

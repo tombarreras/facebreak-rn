@@ -202,18 +202,31 @@ describe('LiveScreen: live result (US1)', () => {
     expect(screen.queryByTestId('analysis-unavailable')).toBeNull();
   });
 
-  it('never uses the network during a session (SC-009)', async () => {
-    const fetchSpy = jest.fn();
-    const saved = global.fetch;
-    global.fetch = fetchSpy;
+  // SC-009 in Jest: no JavaScript network transport is touched (fetch, XMLHttpRequest, WebSocket,
+  // EventSource). Native modules cannot be observed here; the live-offline Maestro flow runs a
+  // session with the device in airplane mode (Android) for that.
+  it('never uses the network during a session: no fetch, XMLHttpRequest, WebSocket or EventSource (SC-009)', async () => {
+    const g = globalThis as Record<string, unknown>;
+    const transports = ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource'] as const;
+    const saved = Object.fromEntries(transports.map((name) => [name, g[name]]));
+    const spies = Object.fromEntries(
+      transports.map((name) => [
+        name,
+        jest.fn(() => {
+          throw new Error(`network access through ${name}`);
+        }),
+      ]),
+    );
+    for (const name of transports) g[name] = spies[name];
     try {
       const h = liveHarness();
       await render(<LiveScreen env={h.env} />);
       await settle();
       for (const t of [0, 200, 400]) await emitFrame(h.latest(), t);
-      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(screen.getByTestId('live-result-line-0')).toBeTruthy();
+      for (const name of transports) expect(spies[name]).not.toHaveBeenCalled();
     } finally {
-      global.fetch = saved;
+      for (const name of transports) g[name] = saved[name];
     }
   });
 

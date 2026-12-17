@@ -165,7 +165,7 @@ failure tracker.
 | Field | Notes |
 |---|---|
 | `busy` | a frame is in progress; new frames are dropped (FR-015) |
-| `lastClassifiedAtMs` | throttle base (FR-016); `-Infinity` after reset |
+| `throttle` | `ScheduleThrottle` (FR-016, research A-40): next due time on a 100 ms schedule with 15 ms tolerance; due at once after reset |
 | `lines` | last displayed result lines |
 | `window` | `AveragingWindow` |
 | `firstFailureAtMs` | start of the current run of failed classifications, or null |

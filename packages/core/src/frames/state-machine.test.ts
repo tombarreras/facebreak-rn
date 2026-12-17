@@ -72,6 +72,15 @@ describe('FrameSourceController', () => {
     expect(frames.every((f) => f.sourceId === 'synthetic/gradient')).toBe(true);
   });
 
+  it('stamps a frame with its capture time when given, still monotonically (002 A-41)', () => {
+    const controller = new FrameSourceController({ sourceId: 'camera', now: () => 500 });
+    controller.apply('start');
+    expect(controller.emit(pixels, 100)?.timestampMs).toBe(100);
+    expect(controller.emit(pixels, 133)?.timestampMs).toBe(133);
+    expect(controller.emit(pixels, 120)?.timestampMs).toBe(133);
+    expect(controller.emit(pixels)?.timestampMs).toBe(500);
+  });
+
   it('does not emit before start or after stop', () => {
     const controller = new FrameSourceController({ sourceId: 'camera', now: () => 0 });
     const frames: Frame[] = [];

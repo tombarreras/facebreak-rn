@@ -9,8 +9,8 @@ jest.mock('react-native-launch-arguments', () => ({ LaunchArguments: { value: ()
 const mockedValue = mockValue;
 
 describe('parseLaunchArgs', () => {
-  it('uses the contract defaults: mode app, the camera at 15 fps (002 A-13), the real permission and cameras', () => {
-    expect(parseLaunchArgs({}, 'test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 15 }, live: CAMERA_LIVE });
+  it('uses the contract defaults: mode app, the camera at 30 fps (002 A-13, A-41), the real permission and cameras', () => {
+    expect(parseLaunchArgs({}, 'test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 30 }, live: CAMERA_LIVE });
   });
 
   it('parses the fake source with its fixture, loop and fps', () => {
@@ -34,7 +34,7 @@ describe('parseLaunchArgs', () => {
   it('parses golden mode with its level and model list', () => {
     expect(parseLaunchArgs({ mode: 'golden', goldenLevel: 'model', goldenModels: 'JawModel5, AgeModel5' }, 'test')).toEqual({
       mode: 'golden',
-      frameSource: { kind: 'camera', fps: 15 },
+      frameSource: { kind: 'camera', fps: 30 },
       live: CAMERA_LIVE,
       golden: { level: 'model', models: ['JawModel5', 'AgeModel5'] },
     });
@@ -117,6 +117,6 @@ describe('readLaunchConfig', () => {
     mockedValue.mockImplementation(() => {
       throw new Error('not linked');
     });
-    expect(readLaunchConfig('test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 15 }, live: CAMERA_LIVE });
+    expect(readLaunchConfig('test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 30 }, live: CAMERA_LIVE });
   });
 });

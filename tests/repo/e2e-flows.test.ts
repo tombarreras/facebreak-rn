@@ -47,7 +47,33 @@ function ids(value: unknown): string[] {
 
 describe('e2e/flows', () => {
   it('has the 001 flows and the 002 live flows', () => {
-    expect(flows.sort()).toEqual(['fake-sequence.yaml', 'live-age.yaml', 'live-controls.yaml', 'live-permission.yaml', 'missing-fixture.yaml', 'smoke.yaml']);
+    expect(flows.sort()).toEqual([
+      'fake-sequence.yaml',
+      'live-age.yaml',
+      'live-controls.yaml',
+      'live-offline.yaml',
+      'live-permission.yaml',
+      'missing-fixture.yaml',
+      'smoke.yaml',
+    ]);
+  });
+
+  // SC-009 (research A-42): a live result appears with the device offline, and airplane mode is
+  // switched off again whatever happens.
+  it('live-offline.yaml waits for the result only after airplane mode is on, and restores it on completion', () => {
+    const [config, steps] = parseAllDocuments(readFileSync(join(flowsDir, 'live-offline.yaml'), 'utf8')).map((d) => d.toJS() as unknown) as [
+      { onFlowComplete?: unknown },
+      Record<string, unknown>[],
+    ];
+    const text = (value: unknown) => JSON.stringify(value);
+    const offlineAt = steps.findIndex((s) => text(s).includes('"setAirplaneMode":"enabled"'));
+    const relaunchAt = steps.findIndex((s, i) => i > offlineAt && 'launchApp' in s);
+    const resultAt = steps.findIndex((s) => 'extendedWaitUntil' in s && text(s).includes('"live-result"'));
+    expect(offlineAt).toBeGreaterThan(0);
+    expect(relaunchAt).toBeGreaterThan(offlineAt);
+    expect(resultAt).toBeGreaterThan(relaunchAt);
+    expect(text(steps[offlineAt])).toContain('"platform":"Android"');
+    expect(text(config.onFlowComplete)).toContain('"setAirplaneMode":"disabled"');
   });
 
   it.each(flows)('%s launches every time on the fake camera', (flow) => {

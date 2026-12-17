@@ -52,11 +52,14 @@ export function resultFontSize(lineCount: number, availableHeight: number, fontS
    with `box: null, lines: [], noFace: true` → `'no-face'`.
 4. `crop = expandedBoundingBox(face, frame.width, frame.height, classifier.primaryCropMode)`; publish
    `box = crop` (box and crop are the same rectangle, FR-014).
-5. If `frame.timestampMs < lastClassifiedAtMs + throttleMs` → `'tracked'` (lines unchanged, FR-016).
+5. If the classification throttle is not due at `frame.timestampMs` → `'tracked'` (lines unchanged,
+   FR-016). The throttle is a 100 ms schedule with a 15 ms tolerance (`ScheduleThrottle`,
+   `throttleToleranceMs`, research A-40): due at once after a reset, then from
+   `max(due + throttleMs, t + throttleMs - tolerance)` after a classification at `t`.
    Else, for each of the classifier's models: `tensor = buildInputTensor(cropFace(frame, face, cropMode))`,
    `scores = await classify(model, tensor)`; keep the top `topLabels` labels if set (FR-039);
    `averaged = window.merge(model, scores, frame.timestampMs, round(analysisTimeS) * 1000)`.
-   `lines = classifier.display(averaged, messages)`; `lastClassifiedAtMs = frame.timestampMs`;
+   `lines = classifier.display(averaged, messages)`; the throttle records `frame.timestampMs`;
    clear failure tracking; publish → `'classified'`.
 6. Clear busy.
 

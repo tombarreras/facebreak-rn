@@ -158,7 +158,8 @@ The live screen adds these arguments
 | `cameras` | `front,back`, `front`, `back`, `none` | `front,back` with the fake source, the device's cameras with the camera |
 | `catalogue` | `default`, `test` (adds an unlocked and a locked test classifier) | `default` |
 
-With `frameSource=camera` the default rate is 15 fps (the fake source keeps 5). Test builds also show
+With `frameSource=camera` the default rate is 30 fps (the fake source keeps 5). Test builds also show
 a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-requests`,
 `first-result-ms`, `results-per-second`) that production builds do not contain. The Maestro flows
-`live-age`, `live-permission` and `live-controls` drive the live screen on the fake camera.
+`live-age`, `live-permission`, `live-controls` and `live-offline` (airplane mode on Android, SC-009)
+drive the live screen on the fake camera.

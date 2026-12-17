@@ -17,7 +17,7 @@ Technical approach ([research.md](research.md)):
 - All per-frame logic is one pure TypeScript class in the core, `LivePipeline`, with injected
   `detectFaces` and `classify` ports, plus a pure screen-state reducer. The same pipeline processes
   fake and camera frames (Principles II, III).
-- Camera frames come from VisionCamera 5's frame output (RGB, upright, 480 px, up to 15 fps) through
+- Camera frames come from VisionCamera 5's frame output (RGB, upright, 480 px, up to 30 fps, research A-41) through
   the existing `CameraFrameSource`; fake frames come from 001's `FakeFrameSource`.
 - Faces are found by a small local Expo module that runs ML Kit on the RGBA frame, so box, crop and
   golden preprocessing share one coordinate space and one code path.
@@ -156,7 +156,7 @@ packages/core/src/
 
 src/
 ├── adapters/
-│   ├── camera/camera-frame-source.ts   ~ 15 fps cap, 480 px, start() no longer prompts
+│   ├── camera/camera-frame-source.ts   ~ 30 fps cap (A-41), 480 px, start() no longer prompts
 │   ├── camera/live-camera-view.tsx     + VisionCamera preview + frame output worklet → pushFrame
 │   ├── camera/permissions.ts           + status/request/openSettings adapter
 │   ├── camera/camera-devices.ts        + CameraSet from the device factory

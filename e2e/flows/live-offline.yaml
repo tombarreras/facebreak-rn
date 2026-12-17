@@ -1,0 +1,42 @@
+# 002 SC-009, FR-021 (research A-42): live classification works with the device offline. On Android
+# the flow turns airplane mode on, relaunches so the whole session starts offline, and waits for the
+# result and the box; onFlowComplete turns airplane mode off again even when a step fails. Maestro
+# cannot switch networking off on the iOS simulator, so there the flow checks the same result with
+# the network on; the app Jest test covers the JavaScript transports on both platforms.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: live-offline
+onFlowComplete:
+  - runFlow:
+      when:
+        platform: Android
+      commands:
+        - setAirplaneMode: disabled
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - setAirplaneMode: enabled
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Apparent age.*"
+    timeout: 30000
+- assertVisible:
+    id: face-box
+- takeScreenshot: live-offline-end

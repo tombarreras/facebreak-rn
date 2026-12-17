@@ -16,6 +16,7 @@ import type { ResetReason } from './reset.ts';
 import { MIN_FACE_RATIO, selectFace } from './select-face.ts';
 import type { LiveSettings } from './settings.ts';
 import { analysisWindowMs } from './settings.ts';
+import { DEFAULT_THROTTLE_TOLERANCE_MS, ScheduleThrottle } from './throttle.ts';
 
 export interface LivePipelinePorts {
   /** Every face in the frame, frame pixel coordinates, detector order. May reject. */
@@ -32,6 +33,8 @@ export interface LivePipelineOptions {
   readonly messages: Messages;
   /** Default 100 (FR-016). */
   readonly throttleMs?: number;
+  /** Frame-timing jitter the throttle absorbs; default 15 (research A-40). */
+  readonly throttleToleranceMs?: number;
   /** Default 0.1 (FR-012). */
   readonly minFaceRatio?: number;
 }
@@ -75,7 +78,7 @@ export class LivePipeline {
   private classifier: ClassifierDefinition;
   private settings: LiveSettings;
   private readonly messages: Messages;
-  private readonly throttleMs: number;
+  private readonly throttle: ScheduleThrottle;
   private readonly minFaceRatio: number;
   private readonly window = new AveragingWindow();
   private readonly metrics = new LiveMetrics();
@@ -83,7 +86,6 @@ export class LivePipeline {
   private busy = false;
   /** Incremented by every reset; a frame started before a reset never publishes after it. */
   private generation = 0;
-  private lastClassifiedAtMs = Number.NEGATIVE_INFINITY;
   private firstFailureAtMs: number | null = null;
   private hadFace = false;
   private modelError = false;
@@ -94,7 +96,7 @@ export class LivePipeline {
     this.classifier = options.classifier;
     this.settings = options.settings;
     this.messages = options.messages;
-    this.throttleMs = options.throttleMs ?? DEFAULT_THROTTLE_MS;
+    this.throttle = new ScheduleThrottle(options.throttleMs ?? DEFAULT_THROTTLE_MS, options.throttleToleranceMs ?? DEFAULT_THROTTLE_TOLERANCE_MS);
     this.minFaceRatio = options.minFaceRatio ?? MIN_FACE_RATIO;
     this.current = this.compose({ frameSize: null, box: null, lines: [], noFace: false, analysisError: false });
   }
@@ -135,7 +137,7 @@ export class LivePipeline {
   reset(reason: ResetReason): void {
     this.generation += 1;
     this.window.clear();
-    this.lastClassifiedAtMs = Number.NEGATIVE_INFINITY;
+    this.throttle.clear();
     this.firstFailureAtMs = null;
     this.hadFace = false;
     if (reason === 'camera-restarted') this.metrics.reset();
@@ -188,7 +190,8 @@ export class LivePipeline {
     this.metrics.boxUpdated(frame.timestampMs);
     this.publish({ frameSize, box, noFace: false });
 
-    if (frame.timestampMs < this.lastClassifiedAtMs + this.throttleMs) return 'tracked';
+    // A run is due every throttleMs; a frame up to the tolerance early still counts (FR-016, A-40).
+    if (!this.throttle.isDue(frame.timestampMs)) return 'tracked';
     if (this.modelError) return 'failed';
 
     const averaged = new Map<ModelName, Scores>();
@@ -209,7 +212,7 @@ export class LivePipeline {
     for (const { model, scores } of merged) averaged.set(model, this.window.merge(model, scores, frame.timestampMs, windowMs));
 
     const lines = classifier.display(averaged, this.messages);
-    this.lastClassifiedAtMs = frame.timestampMs;
+    this.throttle.record(frame.timestampMs);
     this.firstFailureAtMs = null;
     this.metrics.resultPublished(frame.timestampMs);
     this.publish({ lines, analysisError: false });

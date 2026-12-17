@@ -75,17 +75,18 @@ and the crop share one coordinate space (FR-014).
 - The live screen renders VisionCamera's `<Camera>` with a preview output and a frame output:
   `pixelFormat: 'rgb'`, `targetResolution` 640x480, `enablePhysicalBufferRotation: true` (frames
   arrive upright), `enablePreviewSizedOutputBuffers: true`.
-- The `onFrame` worklet throttles to the frame source's rate, converts the buffer to an RGBA8 image
+- The `onFrame` worklet throttles to the frame source's rate (the only rate gate, A-41), converts the buffer to an RGBA8 image
   whose longest side is **480** (native analysed 480x360 frames, inventory §2) with the existing
   `cameraFrameToRgba`, disposes the native frame, and hands the RGBA copy to the JS thread
-  (`scheduleOnRN`), where `CameraFrameSource.pushFrame` emits it as a `Frame`.
-- `CameraFrameSource`'s cap rises from 5 fps to **15 fps** (`MAX_CAMERA_FPS`), default 15 for the live
-  screen. The 5 fps default of 001 stays for the smoke flows' fake source unless a flow sets `fps`.
+  (`scheduleOnRN`) with its capture time, where `CameraFrameSource.pushRgba` emits it as a `Frame`.
+- `CameraFrameSource`'s cap rises from 5 fps to **30 fps** (`MAX_CAMERA_FPS`), default 30 for the live
+  screen (first 15; raised by A-41). The 5 fps default of 001 stays for the smoke flows' fake source unless a flow sets `fps`.
 - `CameraFrameSource.start()` no longer requests permission: the screen controller owns the prompt
   (FR-001, FR-002). `start()` fails with `permission-denied` when not authorized.
 
 **Rationale**: SC-002 needs at least 10 box updates and 8 result refreshes a second, which 5 fps
-cannot deliver; 15 fps leaves room for dropped frames (FR-015). 480 px matches what native classified,
+cannot deliver; 30 fps puts a frame near every 100 ms classification slot (A-40, A-41) and leaves room
+for dropped frames (FR-015). 480 px matches what native classified,
 so crops have comparable detail. The preview itself is native and runs at the camera's rate whatever
 the JS thread does (SC-003). Physical rotation removes orientation handling from JS.
 
@@ -124,7 +125,8 @@ own filter so that a detector without that option (or a test double) behaves the
 **Decision** (all in `packages/core/src/live/`):
 - **Frame dropping** (FR-015): `LivePipeline.process(frame)` returns immediately with `dropped` while
   a previous frame is still in progress. Nothing is queued.
-- **Throttle** (FR-016): classification runs when `frame.timestampMs >= lastClassifiedAt + 100`.
+- **Throttle** (FR-016): classification runs on a 100 ms schedule with 15 ms tolerance for frame
+  timing (A-40; first planned as a strict `frame.timestampMs >= lastClassifiedAt + 100`).
   Between runs the box still follows the latest selected face, and the last lines stay.
 - **Averaging window** (FR-017, FR-039): `AveragingWindow` keeps, per model and per label, a list of
   `(timestampMs, score)`. Native parity: on each merge, samples with
@@ -276,9 +278,10 @@ Recorded under the constitution's Autopilot rule (no human available). A-1 to A-
 - **A-12 Frame size 480.** Live frames are scaled to 480 px on the longest side (native analysed
   480x360). The fake source replays fixtures at their stored size (pipeline fixtures are at most
   512 px), so both are in the same range.
-- **A-13 Frame rate 15 fps.** The camera frame source delivers at most 15 frames a second to JS; the
-  pipeline drops frames while busy. This is enough for SC-002 (10 box updates, 8 results a second)
-  with margin. Maestro flows that need results set the fake source to `fps: 15`.
+- **A-13 Frame rate 15 fps** (superseded by A-41: 30 fps). The camera frame source delivers at most
+  15 frames a second to JS; the pipeline drops frames while busy. The claim that this is enough for
+  SC-002 was wrong: with a 100 ms throttle, frames 66.7 ms apart give one result every 133 ms (7.5 a
+  second). Maestro flows that need results set the fake source to `fps: 15`.
 - **A-14 Entry points not yet built are hidden, including Gallery.** FR-006 and FR-011 say Gallery is
   offered when permission is denied or there is no camera, but FR-034 hides entry points whose feature
   is not built. Until 004 merges, Gallery is hidden everywhere, and the denied and no-camera messages
@@ -345,8 +348,9 @@ Added during implementation (iteration 1):
 - **A-27 `expo-font` added.** `@expo/vector-icons` 15.1.1 (picker and bar icons, Material icons as in
   the native app) has `expo-font` as a peer dependency; `expo-font` 58.0.12 is the SDK 58 version.
   It is a project-local dependency pinned exactly; the plan did not list it.
-- **A-28 Camera default frame rate lives in the core config.** `DEFAULT_CAMERA_FPS = 15` in
-  `packages/core/src/frames/config.ts`, so `frameSource=camera` without `fps` delivers 15 fps (A-13);
+- **A-28 Camera default frame rate lives in the core config.** `DEFAULT_CAMERA_FPS` in
+  `packages/core/src/frames/config.ts` (15, now 30 by A-41), so `frameSource=camera` without `fps`
+  uses it;
   the fake source keeps 001's default of 5 fps. 001's config test was updated to the new default,
   which is a spec change (A-13), not a weakened check.
 - **A-29 Frames are un-mirrored in the worklet.** The camera uses `mirrorMode="auto"` (mirrored on
@@ -401,6 +405,44 @@ Added during implementation (iteration 1):
   restored result still averages over the analysis time. The 002 pipeline test that expected the
   last lines to stay under the error contradicted the spec (Edge Cases "Inference fails",
   Clarifications 2026-12-17) and was changed to expect empty lines.
+- **A-40 The 100 ms classification throttle is a schedule with 15 ms tolerance** (review finding,
+  SC-002). A strict `t >= lastClassifiedAt + 100` check cannot meet SC-002's 8 results a second from
+  real frames: with frames 66.7 ms apart (15 fps) it classifies every 133 ms (7.5 a second), and
+  with 30 fps frames read from a millisecond clock the third frame lands at 99, 100 or 101 ms, so the
+  rate wanders between 7.5 and 10. `ScheduleThrottle` (`packages/core/src/live/throttle.ts`) keeps a
+  due time instead: a run is due at once after a reset, and after a run at `t` the next is due at
+  `max(due + 100, t + 85)`. Guarantees: consecutive runs at least 85 ms apart; the n-th run at least
+  `(n - 1) * 100 - 15` ms after the first, so the long-run rate never exceeds native's 10 a second
+  (SC-002 calls 10 "native's cap"; native itself waited 100 ms after each inference finished,
+  `FaceClassifierProcessor.nextProcessTime`). We read FR-016's "at most once every 100 ms" as that
+  rate cap, with 15 ms (about half a 30 fps frame interval) for frame-timing jitter. The pipeline test
+  that expected a frame 99 ms after a run to be only tracked encoded the strict check; it now pins
+  the schedule's boundaries (84 ms tracked, 85 ms classified), and new tests check 8 to 10 results a
+  second from evenly spaced and jittered 30 fps frames and the guarantees over random call times.
+- **A-41 Camera frames: 30 fps, throttled once, stamped with the capture time** (review findings,
+  SC-002). Supersedes the 15 fps of §3, A-13 and A-28. The camera delivers up to 30 fps
+  (`MAX_CAMERA_FPS = 30`, `DEFAULT_CAMERA_FPS = 30`), so a frame lands near every 100 ms slot of A-40
+  and the box can update up to 30 times a second; the pipeline still drops frames while busy
+  (FR-015). The frame thread is the only rate gate (`nextCameraFrameDue`, a worklet: a schedule with
+  a quarter-interval tolerance, so a 30 fps camera read with a millisecond clock loses no frame and a
+  faster camera is thinned to 30). `CameraFrameSource.pushRgba` no longer throttles a second time on
+  the JS thread, where `scheduleOnRN` delays made correctly spaced frames look too close and dropped
+  them. The worklet passes the capture time and `FrameSourceController.emit` stamps the frame with
+  it (still monotonic), so the pipeline's throttle sees camera timing, not JS scheduling. Cost: twice
+  the RGBA copies of 15 fps (480x360, about 0.7 MB each) cross to JS; the preview is native and does
+  not depend on it (SC-003), and the reference-device check (A-17) measures SC-002 and SC-003. The
+  Maestro flows keep `fps: "15"` on the fake source: they check that results appear, not the rate.
+  The camera-source tests that pinned 15 fps and the shared throttle were changed with this
+  decision, and new tests (`live-camera-view.test.tsx`) prove that late, bunched JS delivery drops
+  no frame.
+- **A-42 SC-009 offline check** (review finding). SC-009 asks for a check "with the device offline".
+  New Maestro flow `live-offline.yaml` turns airplane mode on (Android, `setAirplaneMode`), relaunches
+  so the whole session starts offline, waits for the Age result and the box, and turns airplane mode
+  off in `onFlowComplete` so later flows are not affected. Maestro cannot take the iOS simulator
+  offline, so on iOS the flow runs with the network on; the app Jest test now replaces `fetch`,
+  `XMLHttpRequest`, `WebSocket` and `EventSource` with throwing spies and asserts none is used while a
+  result is produced. Native-module traffic on iOS is not observed in automation; the
+  reference-device run (A-17) is on Android. The flow adds one more iOS driver start-up (A-18).
 
 ## Delegated reviews
 
@@ -444,13 +486,18 @@ Local (Windows host, no device):
 Reference device (A-17), not measured yet; pending the maintainer's run on the Samsung Galaxy A54
 with a development build:
 - SC-001 (first result within 1 s): not measured.
-- SC-002 (at least 8 results/s and 10 box updates/s): not measured.
+- SC-002 (at least 8 results/s and 10 box updates/s): not measured. Design check after review (A-40,
+  A-41): 30 fps frames on the 100 ms schedule give 10 results a second in the pipeline tests, with
+  evenly spaced and jittered timestamps.
 - SC-003 (60 s without a visible stall): not measured.
 - SC-004 (live preview within 2 s after granting in Settings): not measured.
 - SC-007 (box back on the face within 1 s after rotation): not measured.
+- SC-009 (results with the device offline): not yet run on a device; `live-offline.yaml` (A-42) runs
+  it on the Android emulator in `e2e-android` with airplane mode on. On iOS only the Jest transport
+  check covers it.
 
 CI (T093): the branch is pushed and the draft pull request opened by the pipeline's PR and CI
 stages, not by this implementation step. Pending: `build-android`, `build-ios`, `native-16kb`
 (FR-037), `golden-android` and `golden-ios` (no reference change, FR-041), `e2e-android` and
-`e2e-ios` (all six flows, SC-010, SC-001 CI bound), `e2e-android-16kb` (`smoke` and `live-age`,
+`e2e-ios` (all seven flows, SC-010, SC-001 CI bound, SC-009 on Android), `e2e-android-16kb` (`smoke` and `live-age`,
 SC-008).

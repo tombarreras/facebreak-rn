@@ -6,6 +6,7 @@ import type { Frame } from '../frames/frame-source.ts';
 import { cropFace } from '../geometry/bitmap-cropper.ts';
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
+import { DEFAULT_CAMERA_FPS } from '../frames/config.ts';
 import { EN } from '../i18n/en.ts';
 import { AGE_MODEL5_LABELS } from '../models/labels.ts';
 import { buildInputTensor } from '../models/input-tensor.ts';
@@ -75,14 +76,36 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
     expect(h.pipeline.state.noFace).toBe(false);
   });
 
-  it('tracked: at most one classify per 100 ms of frame time, box updated on every face frame (FR-016)', async () => {
+  // FR-016 on a 100 ms schedule with 15 ms of timing tolerance (research A-40): a run is due 85 ms
+  // after the first, then every 100 ms of schedule; earlier frames are only tracked.
+  it('tracked: classify on a 100 ms schedule, box updated on every face frame (FR-016, A-40)', async () => {
     const h = harness();
     const outcomes = [];
-    for (const t of [0, 50, 99, 100, 150, 199, 200]) outcomes.push(await h.pipeline.process(frame(t)));
-    expect(outcomes).toEqual(['classified', 'tracked', 'tracked', 'classified', 'tracked', 'tracked', 'classified']);
+    for (const t of [0, 50, 84, 85, 150, 169, 170, 184, 185]) outcomes.push(await h.pipeline.process(frame(t)));
+    expect(outcomes).toEqual(['classified', 'tracked', 'tracked', 'classified', 'tracked', 'tracked', 'tracked', 'tracked', 'classified']);
     expect(h.classify).toHaveBeenCalledTimes(3);
-    expect(h.pipeline.state.metrics.processedFrames).toBe(7);
-    expect(h.states.filter((s) => s.box !== null).length).toBeGreaterThanOrEqual(7);
+    expect(h.pipeline.state.metrics.processedFrames).toBe(9);
+    expect(h.states.filter((s) => s.box !== null).length).toBeGreaterThanOrEqual(9);
+  });
+
+  // SC-002: at least 8 results a second from camera frames at the default rate, with the jitter of
+  // millisecond clocks and late delivery; never more than native's 10 a second (FR-016).
+  it.each([
+    ['evenly spaced', () => 0],
+    ['jittered by up to ±7 ms', (i: number) => [0, 7, -6, 3, -7, 5, -2, 6, -5, 1][i % 10] ?? 0],
+  ])('classifies 8 to 10 times a second from %s frames at DEFAULT_CAMERA_FPS (SC-002, A-41)', async (_name, jitter) => {
+    const h = harness();
+    const classifiedAt: number[] = [];
+    const seconds = 5;
+    for (let i = 0; i < DEFAULT_CAMERA_FPS * seconds; i++) {
+      const t = Math.round((i * 1000) / DEFAULT_CAMERA_FPS) + jitter(i);
+      if ((await h.pipeline.process(frame(t))) === 'classified') classifiedAt.push(t);
+    }
+    expect(classifiedAt.length).toBeGreaterThanOrEqual(8 * seconds);
+    expect(classifiedAt.length).toBeLessThanOrEqual(10 * seconds);
+    const gaps = classifiedAt.slice(1).map((t, i) => t - (classifiedAt[i] ?? 0));
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(85);
+    expect(Math.max(...gaps)).toBeLessThan(125);
   });
 
   it('failed: a detection or inference error drops the frame and keeps the lines', async () => {

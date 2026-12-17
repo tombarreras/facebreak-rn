@@ -9,3 +9,4 @@ export * from './mapping.ts';
 export * from './metrics.ts';
 export * from './announcements.ts';
 export * from './pipeline.ts';
+export * from './throttle.ts';

@@ -15,7 +15,9 @@ production builds replace with `src/testing-stub/`.
 | `cameras` | `front,back` \| `front` \| `back` \| `none` | `front,back` with `frameSource=fake`; real devices with `camera` | Injected set of cameras |
 | `catalogue` | `default` \| `test` | `default` | `test` = Age + `test-top-label` (unlocked, Age model, top label with %) + `test-locked` (locked) |
 
-`fps` keeps its 1–30 range; live flows pass `fps: "15"` (A-13).
+`fps` keeps its 1–30 range; live flows pass `fps: "15"` (A-13). The camera defaults to 30 fps (A-41);
+the flows keep 15 because they check that results appear, not their rate (SC-002 is a reference-device
+check, A-17).
 The fake source's lens label is the active lens: it is mirrored like the real front camera when the
 active lens is `front` (FR-040 "front/back label").
 
@@ -68,6 +70,15 @@ All launch the `.test` app with `frameSource: fake`. Waits ≤ 60 s each; the ha
    `premium-requests` text `1` and `classifier-picker` label still contains "Age".
 2. `cameras: front,back` → `switch-lens` visible, `active-lens` = `front` → tap `switch-lens` →
    `active-lens` = `back` and `live-result` visible again.
+
+### `live-offline.yaml` (SC-009, FR-021; research A-42)
+
+1. `launchApp` `clearState`, `fixture: age/pipeline-03`, `fps: "15"` → `main-screen` visible.
+2. Android only: `setAirplaneMode: enabled`; relaunch with the same arguments so the session starts
+   offline.
+3. `live-result` matching `Apparent age.*` and `face-box` visible.
+4. `onFlowComplete` (Android): `setAirplaneMode: disabled`, also when a step fails. Maestro cannot
+   switch the iOS simulator offline; there the flow runs with the network on.
 
 001's `smoke.yaml`, `fake-sequence.yaml` and `missing-fixture.yaml` keep passing unchanged: their
 fixtures have no face, so the live screen shows the no-face state while the diagnostics strip shows

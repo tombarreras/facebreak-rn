@@ -11,7 +11,7 @@ import { Camera, useCameraDevice, useFrameOutput } from 'react-native-vision-cam
 import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 
 import type { CameraFrameSource, RgbaPixels } from './camera-frame-source';
-import { cameraFrameToRgba } from './camera-frame-source';
+import { cameraFrameToRgba, nextCameraFrameDue } from './camera-frame-source';
 
 export interface LiveCameraViewProps {
   readonly source: CameraFrameSource;
@@ -25,25 +25,30 @@ export function LiveCameraView({ source, lens, active, onError }: LiveCameraView
   const intervalMs = 1000 / source.fps;
   const maxSize = source.maxSize;
   const front = lens === 'front';
-  const lastEmitMs = useMemo(() => createSynchronizable(0), []);
-  const push = useCallback((width: number, height: number, data: Uint8Array) => source.pushRgba({ width, height, data }), [source]);
+  // The only frame-rate gate (A-41): pushRgba does not throttle again on the JS thread.
+  const dueMs = useMemo(() => createSynchronizable(0), []);
+  const push = useCallback(
+    (width: number, height: number, data: Uint8Array, capturedAtMs: number) => source.pushRgba({ width, height, data }, capturedAtMs),
+    [source],
+  );
 
   const onFrame = useCallback(
     (frame: Frame) => {
       'worklet';
       try {
         const now = Date.now();
-        if (now - lastEmitMs.getDirty() < intervalMs) return;
-        lastEmitMs.setBlocking(now);
+        const due = nextCameraFrameDue(dueMs.getDirty(), now, intervalMs);
+        if (due < 0) return;
+        dueMs.setBlocking(due);
         // The front preview is mirrored; with physical rotation the buffer is mirrored too
         // (isMirrored false). Un-mirror it so the pipeline always sees the real image (FR-008).
         const pixels: RgbaPixels = cameraFrameToRgba(frame, maxSize, front && !frame.isMirrored);
-        scheduleOnRN(push, pixels.width, pixels.height, pixels.data);
+        scheduleOnRN(push, pixels.width, pixels.height, pixels.data, now);
       } finally {
         frame.dispose();
       }
     },
-    [front, intervalMs, lastEmitMs, maxSize, push],
+    [dueMs, front, intervalMs, maxSize, push],
   );
 
   const frameOutput = useFrameOutput({
