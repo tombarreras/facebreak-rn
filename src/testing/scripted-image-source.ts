@@ -24,8 +24,22 @@ export interface CountedImageSource extends ImageSource {
   readonly kind: string;
   /** Requests per kind, for the still diagnostics. */
   readonly requests: Readonly<Record<ImageSourceKind, number>>;
-  /** Always 0: no request can ask for a library write (SC-006). */
+  /**
+   * Requests that reached the source asking for a photo-library write (`saveToLibrary` other than
+   * the literal false). Counted at runtime, so a cast or a request built outside the core shows (SC-006).
+   */
   readonly libraryWrites: number;
+  /** Scripted fixture steps whose fixture is not bundled in this build (private fixtures; still-large). */
+  readonly missingFixtures: number;
+}
+
+/** True when a request, whatever its static type says, asks for a library write. */
+function asksForLibraryWrite(request: ImageRequest): boolean {
+  return (request as { readonly saveToLibrary?: unknown }).saveToLibrary !== false;
+}
+
+function isFixtureBundled(fixtureId: string): boolean {
+  return FIXTURE_INLINE[fixtureId] !== undefined || FIXTURE_ASSETS[fixtureId]?.[0] !== undefined;
 }
 
 function extensionOf(uri: string): string {
@@ -73,17 +87,26 @@ export function createImageSource(options: ScriptOptions, real: ImageSource): Co
   if (options.capture !== undefined) scripts.camera = parseImageScript(options.capture);
   const requests: Record<ImageSourceKind, number> = { library: 0, camera: 0 };
   let copies = 0;
+  let libraryWrites = 0;
+  let missingFixtures = 0;
   return {
     kind: SCRIPTED_IMAGE_SOURCE_KIND,
     requests,
-    libraryWrites: 0,
+    get libraryWrites() {
+      return libraryWrites;
+    },
+    get missingFixtures() {
+      return missingFixtures;
+    },
     async acquire(request: ImageRequest): Promise<ImageSourceResult> {
       requests[request.kind] += 1;
+      if (asksForLibraryWrite(request)) libraryWrites += 1;
       const script = scripts[request.kind];
       if (script === undefined) return real.acquire(request);
       const step = script.shift();
       if (step === undefined || step.type === 'cancel') return { type: 'cancel' };
       if (step.type === 'error') return { type: 'error', reason: 'failed', message: 'scripted error' };
+      if (!isFixtureBundled(step.fixtureId)) missingFixtures += 1;
       copies += 1;
       return copyFixture(step.fixtureId, copies);
     },

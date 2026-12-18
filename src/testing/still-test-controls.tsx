@@ -38,11 +38,12 @@ function Diagnostic({ id, value }: { id: string; value: string }) {
   );
 }
 
-export function StillTestControls({ state, view, requests, libraryWrites, appliedSeq, metrics, premiumRequests, presets, onViewport }: StillControlsProps) {
+export function StillTestControls({ state, view, requests, libraryWrites, missingFixtures, appliedSeq, metrics, premiumRequests, presets, onViewport }: StillControlsProps) {
   return (
     <View nativeID={STILL_TEST_CONTROLS_KIND} style={styles.strip}>
       <Diagnostic id="still-requests" value={`library=${requests?.library ?? 0} camera=${requests?.camera ?? 0}`} />
       <Diagnostic id="still-library-writes" value={String(libraryWrites)} />
+      <Diagnostic id="still-missing-fixtures" value={String(missingFixtures)} />
       <Diagnostic id="still-seq" value={String(appliedSeq)} />
       <Diagnostic id="still-box-centred" value={boxCentred(view, state.viewSize)} />
       <Diagnostic id="still-first-result-ms" value={ms(metrics.firstResultMs)} />

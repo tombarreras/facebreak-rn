@@ -22,7 +22,7 @@ Inside the image area, back to front:
 5. `still-no-face`: visible text `still.noFace` in the result position (spec difference 3, FR-012);
 6. "Analysis unavailable" banner (002 styles) `still-analysis-unavailable` + `still-analysis-retry`
    (FR-027);
-7. `still-loading`: activity indicator + `still.loading` + `still-loading-cancel` (A-11);
+7. `still-loading`: activity indicator + `still.loading` + `still-loading-cancel` (A-11, A-40: from the request until the image is prepared);
 8. `still-open-failed`: message `still.openFailed`; with no image, a centred panel with
    `still-open-failed-ok`; with an image, a dismissible banner (A-25);
 9. permission overlay (A-12): 002's `PermissionScreens` in the current mode plus

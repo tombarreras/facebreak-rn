@@ -210,11 +210,23 @@ describe('stillView', () => {
     expect(stillAnnouncement(FAILED, EN)).toBe('Analysis unavailable');
   });
 
-  it('loading only after the picker returned', () => {
+  // Spec Edge Cases, A-11: while the OS fetches the picked file (an iCloud-only photo: the picker has
+  // closed but has not answered yet) a progress indicator with Cancel shows.
+  it('loading from the request until the image is prepared, cancellable while the picker has not answered', () => {
+    expect(stillView(INITIAL_STILL_STATE, EN).loading).toBe(false);
     const a = run(INITIAL_STILL_STATE, { type: 'acquire-requested', kind: 'library' });
-    expect(stillView(a.state, EN).loading).toBe(false);
+    expect(stillView(a.state, EN).loading).toBe(true);
     const b = run(a.state, { type: 'acquire-finished', token: 1, result: { type: 'image', uri: 'file:///cache/x.jpg', origin: 'library' } });
     expect(stillView(b.state, EN).loading).toBe(true);
+    // Cancel while still fetching: back to live with no image; the late answer's copy is deleted.
+    const cancelled = run(a.state, { type: 'loading-cancelled' });
+    expect(stillView(cancelled.state, EN).loading).toBe(false);
+    expect(cancelled.effects).toEqual([{ type: 'exit-to-live' }]);
+    const late = run(cancelled.state, { type: 'acquire-finished', token: 1, result: { type: 'image', uri: 'file:///cache/x.jpg', origin: 'library' } });
+    expect(late.effects).toEqual([{ type: 'delete-file', path: 'file:///cache/x.jpg' }]);
+    // A picker answer (cancel or error) ends loading.
+    expect(stillView(run(a.state, { type: 'acquire-finished', token: 1, result: { type: 'cancel' } }).state, EN).loading).toBe(false);
+    expect(stillView(run(a.state, { type: 'acquire-finished', token: 1, result: { type: 'error', reason: 'failed', message: 'x' } }).state, EN).loading).toBe(false);
   });
 });
 

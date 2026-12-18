@@ -61,7 +61,7 @@ describe('createImageSource (scripted)', () => {
     expect(result.type === 'error' ? result.message : '').toContain('emotions/pipeline-99');
   });
 
-  it('counts requests per kind; library writes are always 0', async () => {
+  it('counts requests per kind; requests built by the core ask for no library write', async () => {
     const source = createImageSource({ capture: 'age/pipeline-01' }, real);
     await source.acquire(camera);
     await source.acquire(library);
@@ -69,5 +69,27 @@ describe('createImageSource (scripted)', () => {
     expect(source.requests).toEqual({ library: 2, camera: 1 });
     expect(source.libraryWrites).toBe(0);
     expect(real.acquire).toHaveBeenCalledTimes(2);
+  });
+
+  it('libraryWrites counts, at runtime, any request asking for a library write (SC-006 diagnostic can fail)', async () => {
+    const source = createImageSource({ capture: 'age/pipeline-01,cancel' }, real);
+    await source.acquire({ kind: 'library', saveToLibrary: true } as unknown as ImageRequest);
+    await source.acquire({ kind: 'camera' } as unknown as ImageRequest);
+    await source.acquire(camera);
+    expect(source.libraryWrites).toBe(2);
+  });
+
+  it('missingFixtures counts scripted fixtures not bundled, and nothing else (still-large skip)', async () => {
+    const source = createImageSource({ library: 'age/pipeline-01,still/50mp,cancel,error,still/corrupt,still/50mp' }, real);
+    for (let n = 0; n < 6; n += 1) await source.acquire(library);
+    expect(source.missingFixtures).toBe(2);
+  });
+
+  it('a bundled fixture whose copy fails is an error, but not a missing fixture', async () => {
+    fakeFs.files.delete('file:///bundle/age-pipeline-01.png');
+    const source = createImageSource({ library: 'age/pipeline-01' }, real);
+    const result = await source.acquire(library);
+    if (result.type === 'image') throw new Error(`expected the copy to fail, got ${result.uri}`);
+    expect(source.missingFixtures).toBe(0);
   });
 });

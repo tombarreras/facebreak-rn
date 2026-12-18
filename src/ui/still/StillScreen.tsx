@@ -3,7 +3,7 @@
 // screens. Every decision (when to acquire, classify, delete, leave) comes from the core.
 import type { ImageSourceKind, Rect, Size, Viewport } from '@facebreak/core';
 import { framingLines, frameBoxToView } from '@facebreak/core';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { ActivityIndicator, BackHandler, PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -36,8 +36,7 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
   const session = useStillSession(controller, source, onExit, focused, subscribeRemoval);
   const { env } = controller;
   const { messages } = env;
-  const { state, view, dispatch } = session;
-  const settings = useMemo(() => env.settings.get(), [env]);
+  const { state, view, dispatch, settings } = session;
   const viewSize = state.viewSize;
 
   const onLayout = useCallback(

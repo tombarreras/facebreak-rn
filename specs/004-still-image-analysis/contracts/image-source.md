@@ -49,7 +49,8 @@ adapter.
 ```ts
 export function createImageSource(options: { library?: string; capture?: string }, real: ImageSource): ImageSource & {
   readonly requests: Readonly<Record<ImageSourceKind, number>>;
-  readonly libraryWrites: number; // always 0; shown in diagnostics (SC-006)
+  readonly libraryWrites: number; // requests whose saveToLibrary is not the literal false, counted at runtime (research A-42)
+  readonly missingFixtures: number; // scripted fixture steps not bundled in this build (still-large skip, research A-41)
 };
 ```
 

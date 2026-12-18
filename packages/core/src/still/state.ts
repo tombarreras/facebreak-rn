@@ -344,7 +344,7 @@ export interface StillView {
   readonly noFace: string | null;
   /** "Analysis unavailable" with a retry, no box (FR-027). */
   readonly analysisUnavailable: boolean;
-  /** Opening an image: progress with Cancel (A-11). */
+  /** Fetching or opening an image: progress with Cancel, from the request until it is prepared (A-11). */
   readonly loading: boolean;
   /** "Couldn't open this image": a centred panel with no image, a banner over a kept image (A-25). */
   readonly openFailed: 'panel' | 'banner' | null;
@@ -363,7 +363,9 @@ export function stillView(state: StillState, messages: Messages): StillView {
     accessibleText: face?.accessibleText ?? '',
     noFace: outcome?.type === 'no-face' ? messages('still.noFace') : null,
     analysisUnavailable: outcome?.type === 'failed',
-    loading: state.pendingAcquire?.stage === 'preparing',
+    // From the request on: while the picker is open its own UI covers this one; after it closes the
+    // OS may still be fetching the file (an iCloud-only photo on iOS, with no system progress UI).
+    loading: state.pendingAcquire !== null,
     openFailed: state.openFailed ? (state.image === null ? 'panel' : 'banner') : null,
     permissionOverlay: state.permissionOverlay,
   };

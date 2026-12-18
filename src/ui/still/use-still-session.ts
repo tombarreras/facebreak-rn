@@ -9,6 +9,7 @@ import type {
   ImageOrigin,
   ImageSource,
   ImageSourceKind,
+  LiveSettings,
   Messages,
   PermissionStatus,
   PickerEntry,
@@ -60,6 +61,8 @@ export interface StillControlsProps {
   /** Requests per kind when the image source counts them (the scripted source), else null. */
   readonly requests: Readonly<Record<ImageSourceKind, number>> | null;
   readonly libraryWrites: number;
+  /** Scripted fixtures not bundled in this build (0 for any other source). */
+  readonly missingFixtures: number;
   /** The latest applied request's sequence number (0 before any). */
   readonly appliedSeq: number;
   readonly metrics: StillMetricsSnapshot;
@@ -71,7 +74,7 @@ export interface StillControlsProps {
 /** Everything the still screen needs from the platform, injectable for tests. */
 export interface StillEnvironment {
   readonly services: AppServices;
-  readonly imageSource: ImageSource & { readonly requests?: Readonly<Record<ImageSourceKind, number>>; readonly libraryWrites?: number };
+  readonly imageSource: ImageSource & { readonly requests?: Readonly<Record<ImageSourceKind, number>>; readonly libraryWrites?: number; readonly missingFixtures?: number };
   readonly permissions: PermissionAdapter;
   detectCameras(): Promise<CameraSet>;
   readonly settings: SettingsSource;
@@ -285,6 +288,8 @@ export interface StillSession {
   readonly continueToPrompt: () => void;
   readonly askAgain: () => void;
   readonly openSettings: () => void;
+  /** The overlay settings (box and text colour, box width, font scale): read on every focus and change (US4 AC3, FR-010). */
+  readonly settings: LiveSettings;
 }
 
 const overlayMode = (status: PermissionStatus): PermissionOverlayMode => (status === 'not-asked' || status === 'granted' ? 'explain' : status);
@@ -337,6 +342,17 @@ export function useStillSession(
   useEffect(() => {
     if (focused) dispatch({ type: 'focus-returned', settingsKey: SETTINGS_KEY(env) });
   }, [focused, dispatch, env]);
+
+  // The overlay is drawn with the current settings: read again on every focus (a return from
+  // Settings) and on every change, as the live screen does (US4 AC3, FR-010, FR-017).
+  // A focus change adjusts state during render (React's pattern for a changed prop), as 002 does.
+  const [settings, setSettings] = useState<LiveSettings>(() => env.settings.get());
+  const [settingsFocused, setSettingsFocused] = useState(focused);
+  if (settingsFocused !== focused) {
+    setSettingsFocused(focused);
+    if (focused) setSettings(env.settings.get());
+  }
+  useEffect(() => env.settings.subscribe(() => setSettings(env.settings.get())), [env]);
 
   // A fresh session acquires once; an image already held is shown as is.
   const started = useRef(false);
@@ -417,6 +433,7 @@ export function useStillSession(
     view,
     requests: source$.requests ? { ...source$.requests } : null,
     libraryWrites: source$.libraryWrites ?? 0,
+    missingFixtures: source$.missingFixtures ?? 0,
     appliedSeq: controller.appliedSeq,
     metrics: controller.metrics.snapshot(),
     premiumRequests,
@@ -439,5 +456,6 @@ export function useStillSession(
     continueToPrompt: request,
     askAgain: request,
     openSettings,
+    settings,
   };
 }

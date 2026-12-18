@@ -1,6 +1,7 @@
 // The still screen (004 contracts/still-screen.md; tasks T047, T057, T067, T074) with React Native
 // Testing Library, the still-image module mock, a fake file system and fake ports.
-import { CATALOGUE, EN, findClassifier, frameBoxToView } from '@facebreak/core';
+import type { LiveSettings, SettingsSource } from '@facebreak/core';
+import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { AccessibilityInfo, BackHandler, PixelRatio, StyleSheet } from 'react-native';
@@ -188,6 +189,25 @@ describe('StillScreen (part 1, US1)', () => {
       await Promise.resolve();
     });
     await settle();
+    expect(h.controller.store.getState().image).toBeNull();
+  });
+
+  // Spec Edge Cases, A-11 (review finding): an iCloud-only photo is downloaded after the picker
+  // closes and before it answers; progress with Cancel shows for that wait too.
+  it('loading shows progress with Cancel while the picker has not answered (cloud fetch)', async () => {
+    const h = stillHarness();
+    const onExit = jest.fn();
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} />));
+    await settle();
+    expect(h.acquire).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('still-loading')).toHaveTextContent(EN('still.loading'), { exact: false });
+    await act(async () => fireEvent.press(screen.getByTestId('still-loading-cancel')));
+    expect(onExit).toHaveBeenCalledTimes(1);
+    // The late answer's copy is deleted and never shown.
+    const late = pickedImage(1);
+    await h.respond({ type: 'image', uri: late, origin: 'library' });
+    await settle();
+    expect(fakeFs.deleted).toContain(late);
     expect(h.controller.store.getState().image).toBeNull();
   });
 
@@ -409,5 +429,46 @@ describe('StillScreen (part 4, US4)', () => {
     await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused />));
     await settle();
     expect(h.controller.store.getState().latestSeq).toBe(seq + 1);
+  });
+
+  // Review finding (US4 AC3, FR-010): after a return from Settings the overlay is drawn with the
+  // current box colour, box width, text colour and font scale, not the ones read at first mount.
+  it('a return from Settings redraws the box and text with the current settings (US4 AC3)', async () => {
+    let current: LiveSettings = DEFAULT_LIVE_SETTINGS;
+    const listeners = new Set<() => void>();
+    const settings: SettingsSource = { get: () => current, subscribe: (l) => (listeners.add(l), () => listeners.delete(l)) };
+    const h = stillHarness({ settings });
+    const onExit = jest.fn();
+    const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} />));
+    await settle();
+    await layout();
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    const boxLine = () => StyleSheet.flatten((screen.getByTestId('face-box-line').props as { style: StyleProp<ViewStyle> }).style);
+    const resultLine = () => StyleSheet.flatten((screen.getByTestId('still-result-line-0').props as { style: StyleProp<ViewStyle> }).style) as { color?: string; fontSize?: number };
+    expect(boxLine()).toMatchObject({ borderColor: '#00FF00', borderWidth: 5 });
+    expect(resultLine().color).toBe('#FFFFFF');
+    const fontBefore = resultLine().fontSize ?? 0;
+
+    // Settings changes while the still screen is covered (no change event: only the focus reads it).
+    await act(async () => {
+      h.controller.dispatch({ type: 'opened', route: 'settings' });
+      await Promise.resolve();
+    });
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused={false} />));
+    current = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPx: 9, textColor: '#FFFF00', fontScale: 1.5 };
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused />));
+    await settle();
+    expect(boxLine()).toMatchObject({ borderColor: '#FF0000', borderWidth: 9 });
+    expect(resultLine().color).toBe('#FFFF00');
+    expect(resultLine().fontSize ?? 0).toBeGreaterThan(fontBefore);
+
+    // A change event redraws too.
+    current = { ...current, boxColor: '#0000FF' };
+    await act(async () => {
+      listeners.forEach((l) => l());
+      await Promise.resolve();
+    });
+    expect(boxLine()).toMatchObject({ borderColor: '#0000FF' });
   });
 });

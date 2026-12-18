@@ -1,7 +1,8 @@
 # 004 SC-004 CI part (contracts/test-launch.md § still-large.yaml; A-22): a 50 MP photo is opened and
 # classified five times without running out of memory (each within 20 s). The private still/50mp
-# fixture is bundled in CI (FACEBREAK_ASSETS_TOKEN); where it is not, the scripted source reports it
-# missing, the open-failed message shows, and the loads are skipped (output.skipped records why).
+# fixture is bundled in CI (FACEBREAK_ASSETS_TOKEN). Only where the scripted source reports it is not
+# bundled (still-missing-fixtures other than 0) are the loads skipped (output.skipped records why).
+# Any other failure, including a failed 50 MP load (still-open-failed), fails the flow.
 appId: com.thomasjbarrerasconsulting.faces.test
 name: still-large
 tags:
@@ -32,9 +33,12 @@ tags:
     timeout: 20000
 - runFlow:
     when:
-      notVisible:
-        id: still-open-failed
+      visible:
+        id: still-missing-fixtures
+        text: "0"
     commands:
+      - assertNotVisible:
+          id: still-open-failed
       - extendedWaitUntil:
           notVisible:
             id: still-seq
@@ -82,10 +86,12 @@ tags:
           timeout: 20000
 - runFlow:
     when:
-      visible:
-        id: still-open-failed
+      notVisible:
+        id: still-missing-fixtures
+        text: "0"
     commands:
       - evalScript: ${output.skipped = 'still/50mp is not bundled in this build (private fixture)'}
+      - evalScript: ${console.log('SKIPPED still-large - ' + output.skipped)}
       - tapOn:
           id: still-open-failed-ok
 - runFlow:

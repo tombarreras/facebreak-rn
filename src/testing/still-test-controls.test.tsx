@@ -44,6 +44,7 @@ function props(overrides: Partial<StillControlsProps> = {}): StillControlsProps 
     view: view(null),
     requests: { library: 2, camera: 1 },
     libraryWrites: 0,
+    missingFixtures: 0,
     appliedSeq: 7,
     metrics: METRICS,
     premiumRequests: 1,
@@ -72,6 +73,13 @@ describe('StillTestControls', () => {
     expect(screen.getByTestId('still-cache-files')).toHaveTextContent('2');
     expect(screen.getByTestId('still-box-centred')).toHaveTextContent('no');
     expect(screen.getByTestId('premium-requests')).toHaveTextContent('1');
+    expect(screen.getByTestId('still-missing-fixtures')).toHaveTextContent('0');
+  });
+
+  it('shows library writes and missing fixtures as counted', async () => {
+    await render(<StillTestControls {...props({ libraryWrites: 1, missingFixtures: 2 })} />);
+    expect(screen.getByTestId('still-library-writes')).toHaveTextContent('1');
+    expect(screen.getByTestId('still-missing-fixtures')).toHaveTextContent('2');
   });
 
   it('no counting source → zero requests; no metrics → "-"', async () => {

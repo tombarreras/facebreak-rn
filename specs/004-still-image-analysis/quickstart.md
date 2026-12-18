@@ -52,7 +52,7 @@ Expected: all pass; `still-first-result-ms` < 5000 and `still-last-result-ms` < 
 | SC-001, SC-002 | CI bounds in flows; reference device per research §13 |
 | SC-003, SC-004 (20 loads), reference figures | manual reference-device run (research §13, A-22) — "not measured" until recorded |
 | SC-005 | `still-orientation` Jest + device step |
-| SC-006 | `permissions` check, `still-library-writes` = 0 |
+| SC-006 | `permissions` check, `saveToLibrary: false` unit assertions, privacy repo test (`still-library-writes` = 0 is supporting only, research A-42) |
 | SC-007 | the six still flows green on both platforms |
 | SC-008 | `classifyStill` determinism test; `still-zoom` preset tapped twice gives the same text |
 

@@ -220,7 +220,7 @@ Test builds replace the system picker and camera with scripts (contracts/image-s
 | `stillCapture` | the same, for Take Picture requests | unset (the real camera) |
 | `stillViewports` | `;`-separated `zoom,panX,panY` presets (relative to a 360 x 640 pt view), applied with the `still-viewport-<n>` buttons | none |
 
-The still screen's test diagnostics (`still-requests`, `still-library-writes`, `still-seq`,
+The still screen's test diagnostics (`still-requests`, `still-library-writes`, `still-missing-fixtures`, `still-seq`,
 `still-box-centred`, `still-first-result-ms`, `still-last-result-ms`, `still-cache-files`) are absent from production builds. The Maestro flows
 `still-gallery`, `still-capture`, `still-zoom`, `still-reclassify`, `still-survival` and `still-large`
 (tag `large`; it needs the private `still/50mp` fixture and records a skip without it) drive it.

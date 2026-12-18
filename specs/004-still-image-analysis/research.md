@@ -227,8 +227,9 @@ the real adapter), answers from two launch-argument scripts, `stillLibrary` and 
 comma-separated list of fixture IDs, `cancel` and `error`, consumed one per request (an exhausted
 script answers `cancel`). A fixture answer copies the bundled fixture file into the cache, as a picker
 would, and returns its URI, so the real `prepareImage` path (orientation, corrupt-file handling,
-50 MP) runs in every flow. The source counts requests and library writes (always 0; the request type
-has `saveToLibrary: false` as a literal type) and the test diagnostics show both.
+50 MP) runs in every flow. The source counts requests, requests asking for a library write (counted
+at runtime, A-42; the request type has `saveToLibrary: false` as a literal type) and scripted fixtures
+not bundled (A-41), and the test diagnostics show all three.
 `fixtures:map` is extended to map the synthetic `stills` entries and keep the private `still/*`
 fixtures (009 left them out of the map).
 
@@ -451,6 +452,30 @@ Recorded by the implement stage (iteration 1) on 2026-12-18.
   (the removal that follows `exit-to-live`). This expo-router version has no `beforeRemove` event; it
   emits `removed` after the screen unmounts, so the unsubscribe is deferred one microtask, as its
   documentation advises. The exit handler is dropped first, so the backstop never navigates again.
+- **A-39 The still screen reads the overlay settings on every focus and change (review fix).** Box colour,
+  box width, text colour and font scale come from `useStillSession`'s `settings`, read again whenever
+  the screen regains focus and on every `SettingsSource` change event, as the live screen does
+  (use-live-session.ts). A return from Settings therefore redraws the overlay with the current values
+  (US4 AC3, FR-010) even while the re-classification key (A-36) is unchanged. Covered by
+  `still-screen.test.tsx` "a return from Settings redraws the box and text with the current settings".
+- **A-40 `still-loading` shows from the request, not only after the picker answers (review fix, A-11).**
+  On iOS the PHPicker closes as soon as a photo is chosen and then downloads an iCloud-only original
+  (`loadFileRepresentation`) with no system progress UI before the picker promise resolves. The view's
+  `loading` is therefore true for the whole pending acquire (stage `picking` or `preparing`); while the
+  picker or camera is open its own UI covers the screen, so nothing changes visibly there. Cancel during
+  the fetch supersedes the request; the late answer's copy is deleted (A-11).
+- **A-41 `still-large` skips only on a missing fixture (review fix).** The scripted source counts scripted
+  fixture steps whose fixture is not bundled (`missingFixtures`, test diagnostic
+  `still-missing-fixtures`). The flow runs the five loads whenever that count is `0` and first asserts
+  `still-open-failed` is not shown, so a 50 MP load that fails (out of memory, decode error, time-out)
+  fails the flow instead of reading as a skip. The skip branch runs only when the count is not `0`; it
+  records `output.skipped` and logs `SKIPPED still-large - <reason>` to the Maestro output.
+- **A-42 `still-library-writes` counts at runtime (review fix).** The scripted source and its production
+  stub count every request whose `saveToLibrary` is not the literal `false` at runtime, so a cast or a
+  request built outside `imageRequest` shows as a write. It is a supporting diagnostic only: in the
+  e2e flows the requests come from the core's `imageRequest`, and no picker or camera call can save to
+  the library, so SC-006's evidence is the literal `saveToLibrary: false` type and unit tests, the
+  `permissions` checks and the privacy repo test.
 
 ### Scripted-source fixture choices (implement stage, 2026-12-18)
 
@@ -482,7 +507,7 @@ Implement stage, iteration 1 (Windows host, 2026-12-18):
 | SC-001, SC-002 | CI bounds asserted in `still-gallery` / `still-zoom`; reference-device figures not measured |
 | SC-003, SC-004 | not measured (reference-device run, research §13); `still-large` is the CI part (A-22) |
 | SC-005 | host test passing; device step `golden-still-*` pending CI |
-| SC-006 | `permissions-*` pending CI; `still-library-writes` = 0 asserted in `still-capture`; privacy repo test passing |
+| SC-006 | `permissions-*` pending CI; `saveToLibrary: false` literal type and unit assertions passing; privacy repo test passing (`still-library-writes` = 0 in `still-capture` is supporting only, A-42) |
 | SC-007 | pending CI |
 | SC-008 | `classifyStill` determinism test passing; `still-zoom` preset 0 twice pending CI |
 

@@ -12,6 +12,9 @@ describe('scripted-image-source stub', () => {
     expect(real.acquire).toHaveBeenCalledTimes(2);
     expect(source.requests).toEqual({ library: 1, camera: 1 });
     expect(source.libraryWrites).toBe(0);
+    expect(source.missingFixtures).toBe(0);
+    await source.acquire({ kind: 'library', saveToLibrary: true } as unknown as ImageRequest);
+    expect(source.libraryWrites).toBe(1);
     expect(SCRIPTED_IMAGE_SOURCE_KIND).not.toMatch(/^FACEBREAK_/);
   });
 });

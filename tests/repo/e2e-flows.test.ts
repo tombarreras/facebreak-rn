@@ -63,6 +63,7 @@ const STILL_IDS = [
   'bar-take-picture',
   'still-requests',
   'still-library-writes',
+  'still-missing-fixtures',
   'still-seq',
   'still-box-centred',
   'still-first-result-ms',
@@ -417,5 +418,18 @@ describe('004 still flows', () => {
     expect(waits).toHaveLength(5);
     for (const wait of waits) expect(wait.timeout).toBeLessThanOrEqual(20_000);
     expect(text).toContain('"id":"live-preview"');
+  });
+
+  // Review finding: a failed 50 MP load must fail the flow, not read as a skipped private fixture.
+  it('still-large.yaml skips only on a missing fixture; a failed load fails the flow', () => {
+    const steps = stepsOf('still-large.yaml');
+    const branches = steps.filter((s) => 'runFlow' in s).map((s) => s.runFlow as { when?: Record<string, { id?: string; text?: string }>; commands: unknown[] });
+    const loads = branches.find((b) => json(b.commands).includes('"still-seq"'));
+    const skip = branches.find((b) => json(b.commands).includes('output.skipped'));
+    expect(loads?.when).toEqual({ visible: { id: 'still-missing-fixtures', text: '0' } });
+    expect(skip?.when).toEqual({ notVisible: { id: 'still-missing-fixtures', text: '0' } });
+    expect(loads?.commands[0]).toEqual({ assertNotVisible: { id: 'still-open-failed' } });
+    // still-open-failed never decides whether the loads run.
+    for (const b of branches) expect(json(b.when ?? {})).not.toContain('still-open-failed');
   });
 });

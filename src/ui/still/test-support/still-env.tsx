@@ -2,7 +2,7 @@
 // detector and model, an injectable permission, the still-image module mock and a fake file system
 // (Principle III). Not imported by the app. The test file mocks `expo-file-system` with
 // fakeExpoFileSystem() (src/adapters/still/fake-file-system.ts).
-import type { CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, Rect, Scores } from '@facebreak/core';
+import type { CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, Rect, Scores, SettingsSource } from '@facebreak/core';
 import { CATALOGUE, CONSTANT_FREE, CONSTANT_SETTINGS, EN, MemoryPreferenceStore, premiumEntitlements } from '@facebreak/core';
 import { act } from '@testing-library/react-native';
 import { encode } from 'fast-png';
@@ -52,7 +52,7 @@ export interface StillHarness {
   respond(result: ImageSourceResult): Promise<void>;
 }
 
-export function stillHarness(overrides: { cameras?: CameraSet; permission?: Partial<FakeCameraPermission>; previouslyRefused?: boolean; now?: () => number } = {}): StillHarness {
+export function stillHarness(overrides: { cameras?: CameraSet; permission?: Partial<FakeCameraPermission>; previouslyRefused?: boolean; now?: () => number; settings?: SettingsSource } = {}): StillHarness {
   const pending: ((result: ImageSourceResult) => void)[] = [];
   const acquire = jest.fn<Promise<ImageSourceResult>, [ImageRequest]>(
     () =>
@@ -88,7 +88,7 @@ export function stillHarness(overrides: { cameras?: CameraSet; permission?: Part
       openSettings: () => Promise.resolve(),
     },
     detectCameras: () => Promise.resolve(overrides.cameras ?? { front: true, back: true }),
-    settings: CONSTANT_SETTINGS,
+    settings: overrides.settings ?? CONSTANT_SETTINGS,
     messages: EN,
     locale: 'en',
     built: new Set(['gallery', 'take-picture']),

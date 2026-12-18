@@ -31,7 +31,8 @@ Registered in `scripts/verify/release-guard/surfaces.json` in the same change, e
 | testID | Text |
 |---|---|
 | `still-requests` | `library=<n> camera=<n>` |
-| `still-library-writes` | `0` (SC-006) |
+| `still-library-writes` | requests asking for a library write, counted at runtime; `0` expected (supporting, research A-42) |
+| `still-missing-fixtures` | scripted fixture steps not bundled in this build (research A-41) |
 | `still-seq` | latest applied request sequence |
 | `still-box-centred` | `yes` when the box centre is within 15 % of the view size from the view centre, else `no` (US3) |
 | `still-first-result-ms` | pick-confirmed → first result (SC-001 CI bound) |
@@ -104,7 +105,9 @@ opening and cancelling Gallery (US5 AC3).
 `stillLibrary: "still/50mp,still/50mp,still/50mp,still/50mp,still/50mp"` → five times: tap
 `bar-gallery`, wait `still-result` or `still-no-face` (≤ 20 s) → no crash, `bar-live` → `live-preview`.
 Runs only where the private `still/50mp` fixture is bundled (CI with `FACEBREAK_ASSETS_TOKEN`); skipped
-with a recorded reason otherwise, as 001's private-fixture flows are.
+with a recorded reason otherwise, as 001's private-fixture flows are. The skip is decided by
+`still-missing-fixtures` (not `0`), never by `still-open-failed`: with the fixture bundled, a failed load
+fails the flow (research A-41).
 
 ## Jest coverage of what Maestro cannot see
 
