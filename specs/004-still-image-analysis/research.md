@@ -1,7 +1,269 @@
 # Research: Still-Image Analysis
 
-This file is filled in by the plan (Phase 0). The clarify stage created it to record the
-assumptions it made without a human, under the constitution's Autopilot rule.
+Started by the clarify stage on 2026-12-18 (assumptions A-1 to A-5); extended by the plan stage on the
+same day. Sections 1 to 13 record the technical decisions (Decision, Rationale, Alternatives
+considered). The Assumptions section records every non-obvious choice made without a human, under the
+constitution's Autopilot rule. Delegated reviews are at the end.
+
+What earlier features already built, and this plan reuses rather than re-plans:
+- 001: the `FrameSource` / `Frame` contract (RGBA8), `cropFace` / `expandedBoundingBox`,
+  `buildInputTensor`, the TFLite runner, the fixture asset map (`fixtures:map`), the verify command,
+  the release guard, the Maestro harness and the CI gate.
+- 002: `LivePipeline` (detection → `selectFace` → crop → models → display), the local
+  `modules/face-detector` Expo module (ML Kit on an RGBA buffer, performance mode and `minFaceSize`
+  0.1), `frameRectToView`, `FaceBoxOverlay`, `ResultText`, the "Analysis unavailable" banner and
+  retry, the `AnnouncementGate` (`offerOneOff` is reserved for 004), the bottom bar with reserved
+  `gallery` / `take-picture` / `share` entries and `actions` prop, `BUILT_FEATURES`, the permission
+  adapter and screens, `useFocusEffect` camera release (FR-036), and the `src/testing/` + stub pattern.
+- 003: all eleven classifiers and their display rules, `framingLines` / `ResultFraming`, the
+  `SelectionController` (saved app-wide selection), `Entitlements` and the test premium double
+  (`premium-requests`), gendered wording through GenderModel2, `messagesFor(locale)`.
+- 009: every still fixture 004 asked for is already in place: `still/exif-1` … `still/exif-8`,
+  `still/corrupt`, `still/transparent` (synthetic, committed under `fixtures/synthetic/still/`),
+  `synthetic/checkerboard` as the no-face image, and `still/50mp` and `still/two-faces` (private,
+  approved by "claude (delegated by tombarreras)", in `golden/fixtures.manifest.json`). No new fixture
+  selection is needed (A-20).
+
+---
+
+## 1. Getting the image: system picker and capture UI
+
+**Decision**: add **`expo-image-picker` 58.0.10** (the SDK 58 release, `latest` on npm on
+2026-12-18), pinned. Gallery calls `launchImageLibraryAsync({ mediaTypes: ['images'],
+allowsMultipleSelection: false, allowsEditing: false, quality: 1, exif: false, base64: false })`;
+Take Picture calls `launchCameraAsync` with the same options. The config plugin is set to
+`{ photosPermission: false, cameraPermission: <002's camera text>, microphonePermission: false }`, and
+`android.blockedPermissions` strips `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
+`READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_VISUAL_USER_SELECTED`, `ACCESS_MEDIA_LOCATION`
+and `RECORD_AUDIO` should any library add them.
+
+- Android: the library picker is the system Photo Picker (`PickVisualMedia`, backported by AndroidX
+  to older versions through Google Play services), which needs no permission (FR-002). Where neither is
+  available, AndroidX falls back to `ACTION_OPEN_DOCUMENT` filtered to `image/*`, which also needs no
+  permission (FR-002's document-picker fallback). The capture UI is `ACTION_IMAGE_CAPTURE` writing to
+  a `FileProvider` URI in the app's cache: nothing reaches `MediaStore` (FR-003).
+- iOS: the library picker is `PHPickerViewController` (no photo-library permission, FR-002); the
+  capture UI is `UIImagePickerController` with `.camera`, whose result is written to the app's cache,
+  never to the library (FR-003). `NSPhotoLibraryUsageDescription` and
+  `NSPhotoLibraryAddUsageDescription` are absent from Info.plist.
+
+**Rationale**: it is the Expo-maintained wrapper for exactly these two system UIs, in the SDK's
+version line, with a config plugin that can switch off the permissions FR-002 forbids. It writes only
+to the app's cache, which FR-022's clean-up can sweep.
+
+**Alternatives considered**: writing both UIs into a local Expo module (more native code in two
+languages for no gain); `react-native-image-picker` (not in the Expo SDK line, a second config
+story); `expo-media-library` (needs library permission and is what native's gallery write would need;
+explicitly not wanted, FR-003).
+
+## 2. Decoding: EXIF orientation, downscaling and the working copy
+
+**Decision**: a new local Expo module, **`modules/still-image`** (Kotlin + Swift, same layout as 002's
+`modules/face-detector`), with one function to prepare an image:
+`prepareImage(sourceUri, destPath, { maxSide: 4096, fill: '#444444', quality: 95 }) → { width, height }`.
+- Android: read bounds with `BitmapFactory` (`inJustDecodeBounds`), decode with a power-of-two
+  `inSampleSize` so the decoded edge is ≥ `maxSide` only when needed, read the orientation tag with the
+  framework `android.media.ExifInterface` (no new dependency), apply all eight orientations with one
+  `Matrix` (rotate and/or mirror), scale so the longest side is ≤ `maxSide`, draw onto an opaque
+  `#444444` canvas (transparent pixels become dark grey, spec Edge Cases), and write JPEG quality 95
+  (native's `CLASSIFIED_IMAGE_QUALITY`) to `destPath`. `BitmapFactory` decodes JPEG, PNG, WebP, GIF and,
+  on API 28+, HEIF; animated files give their first frame.
+- iOS: `CGImageSourceCreateThumbnailAtIndex(index 0)` with `kCGImageSourceCreateThumbnailFromImageAlways`,
+  `kCGImageSourceCreateThumbnailWithTransform` (applies the EXIF orientation, all eight) and
+  `kCGImageSourceThumbnailMaxPixelSize = maxSide` (it never upscales), drawn onto an opaque `#444444`
+  `CGContext`, written with `CGImageDestination` as JPEG quality 0.95. ImageIO reads JPEG, PNG, HEIC,
+  WebP and GIF; index 0 is the first frame.
+- A file that cannot be decoded rejects with `ERR_IMAGE_DECODE`; nothing is written.
+
+The working copy lives in `Paths.cache/still/<n>.jpg` (app-private). The picker's own cache copy is
+deleted as soon as the working copy exists (or decoding failed), so at most one copy of the photo is
+held at a time (FR-022).
+
+**Rationale**: neither system decoder applies orientation and downsampling the same way on both
+platforms through any library already in the app (`react-native-nitro-image` 0.15.2's
+`loadFromFile` decodes full size without orientation on Android). Doing it once, natively, at load
+time means everything later (display, classification, the share image in 005) works on an upright,
+bounded image with the dark-grey background already applied. `maxSide` 4096 keeps the decoded working
+image ≤ 64 MB RGBA while giving a face that fills the view at 10x zoom at least 300 source pixels
+across in common layouts, more than the 224-pixel model input (spec Edge Cases, A-8).
+
+**Alternatives considered**: `expo-image-manipulator` (decodes full size first, so a 50 MP photo
+needs ~200 MB, and its orientation handling differs by platform); decoding in TypeScript (too slow
+and too much memory at 50 MP); keeping the original file (cannot be decoded within SC-001 at 50 MP for
+each re-classification).
+
+## 3. Rendering the visible viewport for classification
+
+**Decision**: the same module keeps the decoded working image in native memory while the still screen
+shows it: `openImage(path) → handle`, `renderViewport(handle, plan) → Uint8Array (RGBA8)`,
+`closeImage(handle)`. The plan is computed by the pure core (`renderPlan`, data-model.md): an output
+frame size, an integer source rectangle (the part of the image inside the viewport) and a float
+destination rectangle. Native fills the frame with opaque `#444444` (FR-024) and draws the source
+rectangle into the destination with bilinear filtering (Android `Paint.FILTER_BITMAP_FLAG`, iOS
+`interpolationQuality = .default`), exactly native's `canvas.drawColor(Color.DKGRAY)` +
+`drawBitmap(createScaledBitmap(…, filter = true))`, then returns the RGBA bytes. Output frame: the view
+size in physical pixels (as native, whose bitmap is the view size), scaled down so its longest side is
+≤ **2048** px.
+
+The frame then goes through the same path as a live frame: `detectFaces` (002's module, the 007
+performance mode, `minFaceSize` 0.1, FR-025), `selectFace`, `expandedBoundingBox`, `cropFace`,
+`buildInputTensor`, the classifier's models (§4).
+
+**Rationale**: one decode per image, not per gesture, keeps SC-002 (1 s after a gesture) within reach
+at 50 MP; the RGBA frame matches the `Frame` contract, so Principle III's "same interface" holds and
+the box, crop and frame share one coordinate space, as in 002. The 2048 cap bounds the frame at
+~16 MB while keeping the frame at or above the screen's resolution on phones.
+
+**Alternatives considered**: `react-native-nitro-image` crop/resize/`renderInto` (its Android
+`renderInto` reads the width and height arguments as right and bottom, and draws without filtering;
+pixel formats differ per platform); rendering in TypeScript from a decoded buffer (each gesture would
+copy 50 MB through JS).
+
+## 4. Classifying a still frame: one shared run, no averaging
+
+**Decision**: extract the model stage of `LivePipeline.classifyFace` into a core function,
+`runClassifier(frame, face, classifier, ports, ctx)` in `packages/core/src/classifiers/run.ts`, that
+runs the classifier's models on the one crop, applies `topLabels`, and works out the gendered form.
+`LivePipeline` calls it and then merges into its sliding window, as today. The still path calls it
+and then merges into a **fresh `AveragingWindow` with one sample**, then calls `classifier.display`.
+This mirrors native, which calls `resetClassificationTracker()` before every still run (FR-011:
+"no time-averaging"; a one-sample window gives the same float32 arithmetic as native's tracker after a
+reset).
+
+**Rationale**: one code path for live and still keeps 003's display parity and the goldens' meaning;
+no new display behaviour.
+
+**Alternatives considered**: running `LivePipeline` on a one-frame source (its throttle, held slot
+and failure window are live concepts and would make still results depend on timing); duplicating the
+model loop (two copies to keep in step).
+
+## 5. Zoom and pan on screen
+
+**Decision**: add **`react-native-gesture-handler` 3.5.1** and **`react-native-reanimated` 4.8.1**,
+pinned (current stable on 2026-12-18; Reanimated 4.8's peer range is RN 0.87–0.89 and
+`react-native-worklets` 0.14.x, both already in the app; versions 3.5.0 and 4.8.0 were already in the
+lockfile as optional peers of `expo-router`). A `Gesture.Simultaneous(Gesture.Pinch(), Gesture.Pan())`
+updates shared values on the UI thread; the image is an RN `Image` of the working copy laid out at the
+fit-centred size, moved and scaled with an animated transform about its own centre. The pinch step
+applies native's damped rule from the core (`pinchStep`, FR-015) as a worklet-safe pure function (no
+imports); the core's copy is the tested one and a Jest test checks the worklet copy gives identical
+results over a table of inputs. When all fingers lift (`onFinalize` of the composed gesture with no
+pointers left), the final `{ zoom, panX, panY }` is sent to the JS thread once (`runOnJS`) as a
+`gesture-ended` event. `onBegin` sends `gesture-started` (box hidden, FR-015).
+
+**Rationale**: SC-003 asks for ≥ 55 fps at 50 MP while tracking the finger. UI-thread gestures and
+transforms are the standard Expo way to get there; the JS thread stays free and nothing re-renders
+per touch move. The image itself is decoded by RN's loaders at about the laid-out size, so the
+displayed bitmap is screen-sized at any zoom, as native's `BitmapScaler` display bitmap is.
+
+**Alternatives considered**: RN `PanResponder` + JS-driven `Animated` (every move crosses to JS and
+commits through Fabric; risks SC-003 and competes with classification); a native zoomable view
+(more native code, no gain).
+
+## 6. Where state lives and how it survives
+
+**Decision**: the still session is a pure reducer in the core (`stillReducer`, data-model.md) held by
+one app-wide in-memory store (`src/ui/still/still-store.ts`), outside React, so the still screen
+re-mounting (rotation, an Activity re-creation, Settings/Premium/Share pushed on top) never loses it.
+Nothing is written to disk except the working copy (FR-019, FR-022). The reducer returns effects
+(`acquire`, `prepare`, `classify`, `delete-file`, `close-image`, `exit-to-live`, `announce`) that a thin
+hook runs; every effect result comes back as an event carrying the request's token or sequence number,
+so stale results are dropped in the core (FR-017, Edge Cases).
+
+**Rationale**: Principle II (all decisions in the core, Jest in Node) and FR-019's list of things that
+must survive.
+
+**Alternatives considered**: React state in the screen (lost on re-mount); persisting to disk
+(spec: memory only; native's `Settings` object is also memory only).
+
+## 7. Navigation
+
+**Decision**: a new expo-router route, `app/still.tsx`, pushed from the live screen with
+`?source=library|camera`. It starts the acquisition on first focus (native starts the picker in
+`loadOrGetImage`). The live screen's existing `useFocusEffect` releases the camera while the still
+route covers it (002 FR-036), which also satisfies "the live camera is paused while the still screen
+is showing". Live, and Android back, run the `live-tapped` event (discard, delete, close) and then
+`router.back()`; cancelling with no image does the same through the `exit-to-live` effect.
+
+**Rationale**: one stack, matching native's two activities; the live screen keeps its own session.
+
+## 8. One app-wide classifier selection and model cache
+
+**Decision**: lift the `SelectionController` and the loaded-model map out of `useLiveSession` into an
+app-wide `AppServices` object created once (module singleton, `src/ui/app-services.ts`) and passed to
+both screens. The live screen subscribes to the controller as today; the still screen subscribes too,
+so a change on either screen applies on both (FR-018, clarification Q1). Models are loaded once and
+shared.
+
+**Rationale**: 003's selection is already app-wide in storage; the in-memory controller must be too,
+or the two screens could disagree until relaunch. Sharing models avoids loading 14 models twice.
+
+## 9. When the still screen classifies again
+
+**Decision** (FR-017, US4): the reducer issues a `classify` effect with a new sequence number on:
+image prepared and laid out; `gesture-ended`; `classifier-changed` (from the shared controller);
+`view-resized` (rotation, after re-laying out the viewport so the same image point stays centred,
+US5 AC2); `retry-tapped`; and `focus-returned` **only when the still screen itself opened Settings**
+(`opened` event with `route: 'settings'`) or the settings snapshot changed while away. Returning from
+Premium or Share does not re-classify (native re-classifies only after Settings), so US4 AC2's "image
+and result are unchanged" holds literally. Only a result whose sequence equals the latest request is
+applied or announced.
+
+## 10. Accessibility and announcements
+
+**Decision**: the result uses 002's `ResultText` (`still-result` testID) with the classifier-name
+prefix in its accessibility label (002 FR-030). Each applied outcome of a request is announced once
+through `AnnouncementGate.offerOneOff` (the method 002 reserved for 004): the accessible result text,
+the no-face message, or "Analysis unavailable". Superseded outcomes are never announced (FR-026).
+Bottom-bar buttons get labels (`bar.live`, `bar.gallery`, `bar.takePicture`), which also fixes 002's
+unlabeled reserved Gallery/Take Picture buttons.
+
+## 11. Test seam: the scripted image source (FR-020)
+
+**Decision**: the core defines one `ImageSource` port (`acquire(kind) → ImageSourceResult`, data-model.md).
+The production adapter wraps `expo-image-picker`; the test adapter, `src/testing/scripted-image-source.ts`
+(release-guard surface `scripted-image-source`, marker `FACEBREAK_SCRIPTED_IMAGE_SOURCE`, stub returns
+the real adapter), answers from two launch-argument scripts, `stillLibrary` and `stillCapture`: a
+comma-separated list of fixture IDs, `cancel` and `error`, consumed one per request (an exhausted
+script answers `cancel`). A fixture answer copies the bundled fixture file into the cache, as a picker
+would, and returns its URI, so the real `prepareImage` path (orientation, corrupt-file handling,
+50 MP) runs in every flow. The source counts requests and library writes (always 0; the request type
+has `saveToLibrary: false` as a literal type) and the test diagnostics show both.
+`fixtures:map` is extended to map the synthetic `stills` entries and keep the private `still/*`
+fixtures (009 left them out of the map).
+
+A second test-only control, `stillViewports` (a `;`-separated list of `zoom,panX,panY` presets in
+view points), renders hidden buttons `still-viewport-<n>` in the test diagnostics that set the
+viewport and end a gesture, standing in for multi-finger pinches that Maestro cannot perform
+reliably (US3 Independent Test allows "a test-only command that sets the viewport"). Single-finger
+drags in flows use Maestro `swipe`.
+
+## 12. Privacy, permissions and clean-up checks
+
+**Decision**:
+- A new verify check, `permissions`, reads the built Android manifest (`aapt2 dump xmltree` on the
+  test APK, as 001's 16 KB check reads the APK) and the iOS `Info.plist` from the simulator build, and
+  fails on any photo-library or storage permission or usage description (SC-006). A repo test fails
+  if `expo-media-library` or any `MediaStore.insert` / `PHPhotoLibrary` / `UIImageWriteToSavedPhotosAlbum`
+  call appears in `src/`, `modules/` or `package.json`.
+- Clean-up (FR-022): the working copy is deleted on replace and on Live; at cold start the app
+  deletes `Paths.cache/still/` and `Paths.cache/ImagePicker/` (expo-image-picker's cache directory on
+  both platforms) before the first screen renders. An app Jest test covers the sweep with a fake file
+  system; a Maestro step checks the result through a diagnostics counter of files in those folders.
+- No network code is added (FR-021, FR-023); 002's offline flow pattern is reused for one still flow.
+
+## 13. Performance targets and how they are checked
+
+**Decision**: reference devices: the maintainer's **Samsung Galaxy A54** (mid-range Android, as 002
+A-17) and the **oldest iPhone the Expo SDK 58 iOS minimum supports** that the maintainer can borrow;
+until an iPhone run is recorded, iOS figures are "not measured". Methods: SC-001/SC-002 from
+`StillMetrics` timestamps shown in test diagnostics; SC-003 with `adb shell dumpsys gfxinfo <pkg>
+framestats` over a 5 s pinch-and-drag on `still/50mp` (Android) and Instruments' Core Animation FPS
+(iOS); SC-004 with `dumpsys meminfo` before the first load and after returning to Live from the
+20th 50 MP load. CI asserts looser bounds only: the first still result within 5 s and a result after
+a viewport preset within 3 s on emulators/simulators, and five consecutive 50 MP loads without a crash.
+
+---
 
 ## Assumptions
 
@@ -32,8 +294,86 @@ Session 2026-12-18.
    current viewport again, keeps the image, and shows no box. No new string is needed, because 002
    owns the message. Encoded in FR-027 and Edge Cases.
 
+Recorded by the plan stage on 2026-12-18.
+
+- **A-6 Pinch step uses the pinch's per-event scale ratio.** Gesture Handler reports a cumulative
+  scale since the pinch began; native's `ScaleGestureDetector.scaleFactor` is the ratio since the last
+  event. The worklet divides the current cumulative scale by the previous event's to get `s`, then
+  applies `zoom × (1 + 0.1 × (s − 1))` (the two native branches are the same formula), clamped to
+  [0.1, 10].
+- **A-7 Viewport units.** Pan is stored in view points (dp), zoom relative to the fit-centred scale.
+  The classified frame is rendered from those with the device pixel ratio (§3), so the same viewport
+  gives the same frame on the same device (FR-011, SC-008).
+- **A-8 Working copy longest side 4096 px.** The spec allows the working copy to be downscaled as long
+  as a face filling the view is not blurrier than the 224-px model input. With 4096 px, a 4:3 photo in
+  a portrait phone view shows ~410 source px across the view at 10x zoom; a 3:4 photo ~307. Extreme
+  panoramas can fall below 224 at 10x; that is accepted (the face is still classified, from an
+  upscaled crop, as native does from its screen-sized bitmap at any zoom).
+- **A-9 Classified frame longest side ≤ 2048 px.** Native classifies a view-sized bitmap in physical
+  pixels; on current phones that is ~1080 × 2000, under the cap, so behaviour matches native there. The
+  cap only bounds tablets and very dense screens.
+- **A-10 Displayed bitmap is screen-sized, as native.** The on-screen image may look soft at high
+  zoom (native's does too); classification uses the 4096-px working copy, so results are not affected.
+- **A-11 Opening an image shows a progress indicator with Cancel.** While a requested image is being
+  fetched or prepared (cloud photos, 50 MP), the still screen shows `still-loading` with a Cancel
+  button. Cancel marks the request superseded: a late result is ignored and its file deleted (Edge
+  Cases "result arriving after the user has left"). The OS picker's own download UI, where it has one,
+  is the system's.
+- **A-12 Take Picture and camera permission on the still screen.** Take Picture is visible whenever the
+  device has a camera (FR-004). Tapping it with permission granted opens the capture UI. Otherwise the
+  still screen shows 002's permission screens as an overlay over the image, in the same states
+  (explanation → system prompt; denied → Ask again; permanently denied → Open settings), plus a Close
+  button that returns to the image; Gallery stays usable. Android requires the CAMERA grant for
+  `ACTION_IMAGE_CAPTURE` because the app declares that permission, so this is also the platform rule.
+- **A-13 The live screen's Take Picture stays as 002 left it** (shown only while the live camera runs,
+  002 A-14). Gallery on live is shown whenever built, including on the permission screens (002's
+  `galleryBuilt` prop).
+- **A-14 Picker temp copies count as working copies.** `expo-image-picker` returns a copy in its own
+  cache folder; the app deletes it once the working copy exists and sweeps the folder at cold start
+  (FR-022). The user's original is never opened for writing (FR-021).
+- **A-15 HEIC/HEIF on Android 8.0–8.1 (API 26–27).** `BitmapFactory` cannot decode HEIF before API 28,
+  and the picker on those versions may hand back a HEIF file. It shows the "couldn't open this image"
+  message. Few such devices produce HEIF; accepted.
+- **A-16 Re-classify on return only after Settings.** See §9. Until 007 ships a settings entry, this
+  path is covered by core and app Jest tests with a fake settings entry, not by Maestro; 007 adds the
+  flow step (its own spec owns the entry).
+- **A-17 Share is not on the bar until 005.** FR-008 lists Share last; it stays hidden until 005 sets
+  `BUILT_FEATURES` `share`. The bar order is fixed now, so 005 only flips the flag and wires FR-014.
+  US1's Maestro step "Share visible" is added by 005.
+- **A-18 Premium on the still screen until 006.** Picking a premium classifier while free uses 003's
+  `OpenPremium` (the test double counts `premium-requests`); the still image, viewport and result are
+  untouched (FR-018). 006 replaces the double with its screen.
+- **A-19 Screen-reader announcements on still use `offerOneOff`.** Each applied outcome is announced
+  once; no 5 s limit, because still results change only on user actions (§10).
+- **A-20 No new fixture work.** 009 delivered every fixture 004's spec lists (see the top of this
+  file); 004 only maps the synthetic stills into the test build (§11).
+- **A-21 The no-face rule on still frames uses `selectFace` with the detector's `minFaceSize` 0.1**,
+  as live. A face narrower than a tenth of the view is not found at fit-centred zoom; zooming in finds
+  it (US3 is the remedy, as in native).
+- **A-22 The 50 MP CI flow loads five times, not twenty.** Twenty loads exceed the 3-minute Android
+  flow budget; the twenty-load memory check is part of the reference-device run (§13). Reported "not
+  measured" until recorded.
+- **A-23 The still screen keeps the safe-area and bar layout of the live screen**, with the image area
+  where the preview is, so the result text and box placement rules of 002 apply unchanged.
+- **A-24 Grey for transparent pixels is applied at prepare time.** Because the working copy is JPEG, it
+  is composited onto `#444444` before encoding; native wrote transparent pixels as black JPEG pixels,
+  which the spec overrides (Edge Cases).
+- **A-25 An unopenable image with nothing loaded shows its message before returning to live.** FR-007
+  says to show the message and then follow FR-005. The still screen shows `still-open-failed` with an
+  OK button; OK or back returns to live. With an image loaded, the same message shows as a dismissible
+  banner over the kept image.
+
 ## Delegated reviews
 
-None in the clarify stage. No fixture selections, translations or user-facing wording were
-approved here; the no-face and unsupported-image English copy is still set by the plan (spec,
-Assumptions).
+### User-facing wording (plan stage, 2026-12-18)
+
+Reviewed the English copy this spec owns (contracts/still-screen.md § Strings): `still.noFace`,
+`still.openFailed`, `still.loading`, `still.cancel`, `still.permission.close`, `common.ok`, `bar.live`,
+`bar.gallery`, `bar.takePicture`. Checked: short enough for one line at 22 dp on a 360 dp-wide screen
+(≤ 60 characters for messages); plain words; no blame on the user; tone in line with 002's messages
+(the spec allows playful, and the no-face line suggests the remedy instead of a joke so it stays
+useful for screen-reader users); no claim that images are stored or uploaded; button labels are
+verbs or nouns that match the icon. Decided: approved as written. 008 translates them.
+
+Pending for the implement stage: the scripted-source fixture choices for each flow (contracts/test-launch.md)
+are to be confirmed against `golden:e2e-fixtures` stability and recorded here.
