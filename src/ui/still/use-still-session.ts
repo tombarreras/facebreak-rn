@@ -125,6 +125,20 @@ export class StillController {
     this.exit = exit;
   }
 
+  /**
+   * The still route is being removed by something other than this controller's own `exit-to-live`
+   * (the iOS edge swipe, a system back the screen did not see): leaving is always `live-tapped`, so
+   * the image is closed and its working copy deleted (FR-009, FR-022). The route is already going,
+   * so the exit handler is dropped first and no second navigation is issued. After `exit-to-live`
+   * the session is already closed and this does nothing.
+   */
+  routeRemoved(): void {
+    const state = this.store.getState();
+    if (state.phase === 'closed' && state.image === null && state.pendingAcquire === null) return;
+    this.exit = null;
+    this.dispatch({ type: 'live-tapped' });
+  }
+
   readonly dispatch = (event: StillEvent): void => {
     const { before, after, effects } = this.store.apply(event);
     let metricsChanged = false;
@@ -279,7 +293,16 @@ const overlayMode = (status: PermissionStatus): PermissionOverlayMode => (status
  * Binds a mounted still screen to the controller: the first focus of a fresh session acquires from
  * `source`; a re-mount with an image held only re-attaches (US5, FR-019).
  */
-export function useStillSession(controller: StillController, source: ImageSourceKind | null, onExit: () => void, focused = true): StillSession {
+/** Subscribes to the route's removal (navigation `removed`); returns the unsubscribe. */
+export type RemovalSubscription = (onRemoved: () => void) => () => void;
+
+export function useStillSession(
+  controller: StillController,
+  source: ImageSourceKind | null,
+  onExit: () => void,
+  focused = true,
+  subscribeRemoval?: RemovalSubscription,
+): StillSession {
   const env = controller.env;
   const { services, messages } = env;
   const snapshot: StillSnapshot = useSyncExternalStore(controller.store.subscribe, controller.store.getSnapshot);
@@ -290,6 +313,10 @@ export function useStillSession(controller: StillController, source: ImageSource
     controller.setExitHandler(onExit);
     return () => controller.setExitHandler(null);
   }, [controller, onExit]);
+
+  // Every way of leaving goes through live-tapped (FR-009, FR-022): a removal the screen did not
+  // start (the iOS edge swipe) discards the image too, so the next visit acquires afresh.
+  useEffect(() => subscribeRemoval?.(() => controller.routeRemoved()), [controller, subscribeRemoval]);
 
   // The shared selection (FR-018): the current one first, then every change.
   useEffect(() => {

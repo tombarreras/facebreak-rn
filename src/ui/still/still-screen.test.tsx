@@ -221,6 +221,71 @@ describe('StillScreen (part 1, US1)', () => {
       BackHandler.addEventListener = original;
     }
   });
+
+  it('a route removal without bar-live (iOS swipe back) is live-tapped; the next visit acquires afresh (FR-009, FR-022)', async () => {
+    const h = stillHarness();
+    const removal: (() => void)[] = [];
+    const subscribeRemoval = jest.fn((onRemoved: () => void) => {
+      removal.push(onRemoved);
+      return () => {
+        removal.splice(removal.indexOf(onRemoved), 1);
+      };
+    });
+    const onExit = jest.fn();
+    const dispatch = jest.spyOn(h.controller, 'dispatch');
+    const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} subscribeRemoval={subscribeRemoval} />));
+    await settle();
+    await layout();
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    expect(h.controller.store.getState().image).not.toBeNull();
+    expect(mock.openHandleCount()).toBe(1);
+    expect(removal).toHaveLength(1);
+
+    await act(async () => {
+      removal[0]?.();
+      await Promise.resolve();
+    });
+    expect(dispatch).toHaveBeenCalledWith({ type: 'live-tapped' });
+    // The route is already going: no second navigation.
+    expect(onExit).not.toHaveBeenCalled();
+    expect(h.controller.store.getState().image).toBeNull();
+    expect(fakeFs.deleted).toContain(`${FAKE_CACHE_ROOT}still/1.jpg`);
+    await settle();
+    expect(mock.openHandleCount()).toBe(0);
+    await view.unmount();
+    expect(removal).toHaveLength(0);
+
+    // A later live Gallery push opens the picker instead of re-showing the old image.
+    dispatch.mockClear();
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} subscribeRemoval={subscribeRemoval} />));
+    await settle();
+    expect(dispatch).toHaveBeenCalledWith({ type: 'acquire-requested', kind: 'library' });
+    expect(h.acquire).toHaveBeenCalledTimes(2);
+  });
+
+  it('the removal that follows bar-live does nothing more', async () => {
+    const h = stillHarness();
+    let onRemoved: (() => void) | null = null;
+    const onExit = jest.fn(() => onRemoved?.());
+    const subscribeRemoval = (listener: () => void) => {
+      onRemoved = listener;
+      return () => {
+        onRemoved = null;
+      };
+    };
+    const dispatch = jest.spyOn(h.controller, 'dispatch');
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} subscribeRemoval={subscribeRemoval} />));
+    await settle();
+    await layout();
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    dispatch.mockClear();
+    await act(async () => fireEvent.press(screen.getByTestId('bar-live')));
+    expect(onExit).toHaveBeenCalledTimes(1);
+    expect(dispatch.mock.calls.filter(([event]) => event.type === 'live-tapped')).toHaveLength(1);
+    expect(fakeFs.deleted.filter((p) => p === `${FAKE_CACHE_ROOT}still/1.jpg`)).toHaveLength(1);
+  });
 });
 
 describe('StillScreen (part 2, US2)', () => {

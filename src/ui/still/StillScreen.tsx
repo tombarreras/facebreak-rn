@@ -14,7 +14,7 @@ import { FaceBoxOverlay } from '../live/FaceBoxOverlay';
 import { PermissionScreens } from '../live/PermissionScreens';
 import { ResultText } from '../live/ResultText';
 import { StillImageView } from './StillImageView';
-import type { StillController } from './use-still-session';
+import type { RemovalSubscription, StillController } from './use-still-session';
 import { useStillSession } from './use-still-session';
 
 export interface StillScreenProps {
@@ -25,13 +25,15 @@ export interface StillScreenProps {
   readonly onExit: () => void;
   /** False while another screen covers this one. */
   readonly focused?: boolean;
+  /** The route's removal (navigation `removed`): leaving any way discards the image (FR-009). */
+  readonly subscribeRemoval?: RemovalSubscription;
 }
 
 /** The still frame's box in view points: the frame is the view scaled (renderPlan), so this is a scale. */
 const stillBoxToView = (box: Rect, frameSize: Size, view: Size): Rect | null => frameBoxToView(box, { frameWidth: frameSize.width, frameHeight: frameSize.height }, view);
 
-export function StillScreen({ controller, source, onExit, focused = true }: StillScreenProps) {
-  const session = useStillSession(controller, source, onExit, focused);
+export function StillScreen({ controller, source, onExit, focused = true, subscribeRemoval }: StillScreenProps) {
+  const session = useStillSession(controller, source, onExit, focused, subscribeRemoval);
   const { env } = controller;
   const { messages } = env;
   const { state, view, dispatch } = session;

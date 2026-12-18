@@ -443,6 +443,15 @@ Recorded by the implement stage (iteration 1) on 2026-12-18.
   flows assert the line up to the first ` (` (exact for no-score lines such as "No hair detected"), and
   only a pattern when the reference sets disagree on the top label (`age/pipeline-01`).
 
+- **A-38 Leaving the still route any way is `live-tapped` (T092).** The iOS edge swipe-back is turned off
+  for `/still` (`gestureEnabled: false`, set from `app/still.tsx`), which also keeps it from competing
+  with the pan gesture; the native app has no swipe-back, and Live and Android back remain the ways out.
+  As a backstop, `app/still.tsx` listens for the route's removal and calls `StillController.routeRemoved()`,
+  which dispatches `live-tapped` (close, delete the working copy) unless the session is already closed
+  (the removal that follows `exit-to-live`). This expo-router version has no `beforeRemove` event; it
+  emits `removed` after the screen unmounts, so the unsubscribe is deferred one microtask, as its
+  documentation advises. The exit handler is dropped first, so the backstop never navigates again.
+
 ### Scripted-source fixture choices (implement stage, 2026-12-18)
 
 Checked against `npm run golden:e2e-fixtures` (top-label margin above 0.02 in every reference set) and
@@ -476,3 +485,12 @@ Implement stage, iteration 1 (Windows host, 2026-12-18):
 | SC-006 | `permissions-*` pending CI; `still-library-writes` = 0 asserted in `still-capture`; privacy repo test passing |
 | SC-007 | pending CI |
 | SC-008 | `classifyStill` determinism test passing; `still-zoom` preset 0 twice pending CI |
+
+Implement stage, iteration 2 (Windows host, 2026-12-18):
+
+- T092: `src/ui/still/still-screen.test.tsx` covers a route removal without `bar-live` (dispatches
+  `live-tapped`, closes the image, deletes `still/1.jpg`, no second navigation, and the next
+  `/still?source=library` mount issues `acquire-requested`) and the removal after `bar-live` (one
+  `live-tapped` only). `npm run verify:fast`: typecheck, lint, core-boundary, unit, release-guard,
+  golden-preflight pass; `secrets` not run (gitleaks not installed locally). The iOS swipe-back being
+  off is checked on device only (`e2e-ios`, T088).
