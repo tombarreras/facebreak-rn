@@ -1,15 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { EN, EN_MESSAGES } from './en.ts';
+import { EN_RESULTS } from './en-results.ts';
+import { ES_RESULTS } from './es-results.ts';
+import { messagesFor } from './locales.ts';
 import type { MessageKey } from './messages.ts';
-import { createMessages, MESSAGE_KEYS } from './messages.ts';
+import { APP_MESSAGE_KEYS, createMessages, MESSAGE_KEYS } from './messages.ts';
 
-// contracts/live-screen.md § Strings.
-const CONTRACT: Record<MessageKey, string> = {
-  'classifier.age': 'Age',
-  'age.apparent': 'Apparent age:',
-  'age.years': 'years',
-  'age.to': 'to',
+// 002 contracts/live-screen.md § Strings, as changed by 003 (picker.premium, framing.*).
+const APP_CONTRACT: Record<(typeof APP_MESSAGE_KEYS)[number], string> = {
   'live.noFace': 'No face detected',
   'permission.explain.title': 'Camera access',
   'permission.explain.body':
@@ -26,28 +25,79 @@ const CONTRACT: Record<MessageKey, string> = {
   'analysis.unavailable': 'Analysis unavailable',
   'common.tryAgain': 'Try again',
   'picker.label': 'Classifier',
-  'picker.locked': 'locked, premium',
+  'picker.premium': 'premium',
   'picker.hint': 'Opens the list of classifiers',
   'lens.switch': 'Switch camera',
   'lens.front': 'Front camera',
   'lens.back': 'Back camera',
+  'framing.entertainment': 'Just for fun! FaceBreak is astonishingly confident and not remotely scientific.',
+  'framing.ancestry': 'A guess from a face, not a DNA test.',
+};
+
+// The native classifier_* names (FR-002).
+const CLASSIFIER_NAMES: Record<string, string> = {
+  'classifier.ancestry': 'Ancestry',
+  'classifier.age': 'Age',
+  'classifier.character': 'Character',
+  'classifier.character-flaws': 'Character Flaws',
+  'classifier.emotions': 'Emotions',
+  'classifier.eye-color': 'Eye Color',
+  'classifier.face-shape': 'Face Shape',
+  'classifier.gender': 'Gender',
+  'classifier.hair-color': 'Hair Color',
+  'classifier.hair-style': 'Hair Style',
+  'classifier.physical-features': 'Physical Features',
 };
 
 describe('EN_MESSAGES', () => {
-  it('has exactly the contract keys with the contract English text', () => {
-    expect(EN_MESSAGES).toEqual(CONTRACT);
+  it('has the app keys with the contract English text', () => {
+    for (const [key, text] of Object.entries(APP_CONTRACT)) expect(EN_MESSAGES[key as MessageKey]).toBe(text);
+  });
+
+  it('has every imported result.* key and the eleven classifier names', () => {
+    for (const [key, text] of Object.entries(EN_RESULTS)) expect(EN_MESSAGES[key as MessageKey]).toBe(text);
+    for (const [key, text] of Object.entries(CLASSIFIER_NAMES)) expect(EN_MESSAGES[key as MessageKey]).toBe(text);
     expect(Object.keys(EN_MESSAGES).sort()).toEqual([...MESSAGE_KEYS].sort());
   });
 
-  it('has no empty value', () => {
+  it('moves 002 age.* keys to the imported result.* keys and replaces picker.locked', () => {
+    const keys = Object.keys(EN_MESSAGES);
+    for (const gone of ['age.apparent', 'age.years', 'age.to', 'picker.locked']) expect(keys).not.toContain(gone);
+    expect(EN('result.apparent_age')).toBe('Apparent age:');
+    expect(EN('result.years')).toBe('years');
+    expect(EN('result.to')).toBe('to');
+  });
+
+  it('has no empty value except the trailing-space prefix being non-empty too', () => {
     for (const value of Object.values(EN_MESSAGES)) expect(value.trim()).not.toBe('');
+    expect(EN('result.haircolor_touch_of')).toBe('Touch of ');
   });
 });
 
 describe('createMessages', () => {
-  it('returns a function that gives the text of each key', () => {
-    const messages = createMessages(EN_MESSAGES);
-    for (const key of MESSAGE_KEYS) expect(messages(key)).toBe(CONTRACT[key]);
-    expect(EN('age.apparent')).toBe('Apparent age:');
+  it('returns the table value when present and the fallback otherwise', () => {
+    const messages = createMessages({ 'live.noFace': 'Sin cara' }, EN_MESSAGES);
+    expect(messages('live.noFace')).toBe('Sin cara');
+    expect(messages('lens.back')).toBe('Back camera');
+    expect(createMessages({})('lens.back')).toBe('lens.back');
+  });
+});
+
+describe('messagesFor', () => {
+  it('gives Spanish result text and English for keys the Spanish table lacks', () => {
+    const es = messagesFor('es');
+    expect(es('result.apparent_age')).toBe('Edad aparente:');
+    expect(es('classifier.age')).toBe('Edad');
+    expect(es('result.character_honest_feminine')).toBe('Honesta');
+    expect(ES_RESULTS['live.noFace' as never]).toBeUndefined();
+    expect(es('live.noFace')).toBe('No face detected');
+    expect(messagesFor('en')('result.apparent_age')).toBe('Apparent age:');
+  });
+
+  it('falls back to the English framing lines in es (research §7)', () => {
+    const es = messagesFor('es');
+    expect(es('framing.entertainment')).toBe(APP_CONTRACT['framing.entertainment']);
+    expect(es('framing.ancestry')).toBe(APP_CONTRACT['framing.ancestry']);
+    expect(es('picker.premium')).toBe('premium');
   });
 });

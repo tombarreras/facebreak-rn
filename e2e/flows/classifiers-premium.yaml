@@ -1,0 +1,300 @@
+# 003 US3, US4 (contracts/test-launch.md § classifiers-premium.yaml; SC-005, SC-007): premium
+# classifiers are listed with a crown for free and pending users, and choosing one keeps Age and
+# calls the premium entry point (the test double counts it in premium-requests); premium users get
+# no crown and the Ancestry result with both framing lines. The crown is checked on Android only:
+# on iOS it sits inside the entry's single accessibility element, which XCUITest does not descend
+# into (research A-24; the entry's "<name>, premium" label is the iOS-visible marker).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: classifiers-premium
+---
+# Step 1: free. The 11 options in FR-002 order, crowns on Ancestry and Character Flaws only.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: free
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 5000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: classifier-option-ancestry-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-age
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-age-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-character-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: classifier-option-character-flaws-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-emotions-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-eye-color
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-eye-color-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-face-shape
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-face-shape-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-gender-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-color
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-hair-color-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-style
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-hair-style-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-physical-features
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-physical-features-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+- extendedWaitUntil:
+    visible:
+      id: premium-requests
+      text: "1"
+    timeout: 5000
+- assertVisible:
+    id: classifier-picker
+    text: ".*Age.*"
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: \\d+( years \\(\\d+ to \\d+\\))?"
+    timeout: 5000
+# Step 2: pending. The crowns stay; Character Flaws also calls the premium entry point.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: pending
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 5000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: classifier-option-ancestry-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: classifier-option-character-flaws-premium
+- tapOn:
+    id: classifier-option-character-flaws
+- extendedWaitUntil:
+    visible:
+      id: premium-requests
+      text: "1"
+    timeout: 5000
+- assertVisible:
+    id: classifier-picker
+    text: ".*Age.*"
+# Step 3: premium. No crown; Ancestry shows its result with both framing lines; Gender drops the
+# Ancestry line.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: premium
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 5000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-ancestry-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible:
+          id: classifier-option-character-flaws-premium
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Ancestry\\. .+ \\(\\d+%\\).*"
+    timeout: 5000
+- assertVisible:
+    id: premium-requests
+    text: "0"
+- assertVisible:
+    id: framing-entertainment
+- assertVisible:
+    id: framing-ancestry
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
+    timeout: 2000
+- assertVisible:
+    id: framing-entertainment
+- assertNotVisible:
+    id: framing-ancestry
+- takeScreenshot: classifiers-premium-end

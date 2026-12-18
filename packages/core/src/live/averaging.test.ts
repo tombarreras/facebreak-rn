@@ -6,8 +6,21 @@ import { analysisWindowMs } from './settings.ts';
 describe('AveragingWindow (FR-017, FR-039)', () => {
   it('averages each label over the samples in the window', () => {
     const w = new AveragingWindow();
-    expect(w.merge('m', { a: 0.2, b: 0.8 }, 0, 5000)).toEqual({ a: 0.2, b: 0.8 });
-    expect(w.merge('m', { a: 0.4, b: 0.6 }, 1000, 5000)).toEqual({ a: 0.30000000000000004, b: 0.7 });
+    const f = Math.fround;
+    expect(w.merge('m', { a: 0.2, b: 0.8 }, 0, 5000)).toEqual({ a: f(0.2), b: f(0.8) });
+    expect(w.merge('m', { a: 0.4, b: 0.6 }, 1000, 5000)).toEqual({ a: f(f(f(0.2) + f(0.4)) / 2), b: f(f(f(0.8) + f(0.6)) / 2) });
+  });
+
+  it('sums and divides in float32 like native Kotlin Float (003 research A-10)', () => {
+    const w = new AveragingWindow();
+    const f = Math.fround;
+    w.merge('m', { a: 0.1 }, 0, 5000);
+    w.merge('m', { a: 0.2 }, 1, 5000);
+    const third = w.merge('m', { a: 0.7 }, 2, 5000).a ?? NaN;
+    // Every intermediate is a float32: the result is itself a float32 and equals the Float sequence.
+    expect(f(third)).toBe(third);
+    expect(third).toBe(f(f(f(f(0.1) + f(0.2)) + f(0.7)) / 3));
+    expect(third).not.toBe((0.1 + 0.2 + 0.7) / 3);
   });
 
   it('drops samples older than now − window (a sample exactly at the edge stays)', () => {

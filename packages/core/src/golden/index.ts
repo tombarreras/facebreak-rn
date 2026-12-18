@@ -6,3 +6,6 @@ export * from './report.ts';
 export * from './census.ts';
 export * from './still.ts';
 export * from './drift.ts';
+export * from './display-schema.ts';
+export * from './display-cases.ts';
+export * from './display-compare.ts';

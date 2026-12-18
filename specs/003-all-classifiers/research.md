@@ -350,7 +350,7 @@ pattern-only assertions everywhere (would not prove parity, US2).
   `AveragingWindow` averages in double. 003 changes it to accumulate and divide with `Math.fround`, so
   live results equal native's for the same samples (FR-009 "same single-precision arithmetic"). Single
   frames are unaffected, so no golden changes.
-- **A-11 "Trace of " in Hair Color is not translated**, because native passes the literal English
+- **A-11 (superseded by A-21) "Trace of " in Hair Color is not translated**, because native passes the literal English
   prefix for the inner levels (`HairColorClassifierProcessor.addClassificationForRemainingColors`)
   and translates only "Touch of ". The rewrite reproduces this; the es goldens record it. Fixing it is
   a wording change for 008 with its own spec amendment, not a silent deviation (FR-024).
@@ -369,7 +369,7 @@ pattern-only assertions everywhere (would not prove parity, US2).
 - **A-15 No new dependency.** Persistence uses `expo-file-system` (present); the crown uses
   `@expo/vector-icons` (present); the recorder uses the native app's own Robolectric and mockk. Pinned
   versions in `package.json` are unchanged.
-- **A-16 Display recording runs in CI.** The native app does not build on the Windows dev machine
+- **A-16 Display recording runs in CI** (this iteration recorded locally: A-23). The native app does not build on the Windows dev machine
   without a Play-services config, so the implement stage runs `record-references` with `set=display`
   (manual dispatch, read-only native checkout, artifact only) and commits the downloaded
   `golden/display/*.json`. The local command exists for a maintainer with an Android toolchain.
@@ -379,7 +379,7 @@ pattern-only assertions everywhere (would not prove parity, US2).
 - **A-18 Saved IDs.** The stored value is the classifier ID string (`hair-color`), under the key
   `selectedClassifier`. Test catalogue IDs (`test-top-label`) are stored the same way and fall back to
   Age under the default catalogue (FR-034 "unrecognized").
-- **A-19 The implement stage may push the feature branch to record display goldens** (tasks stage).
+- **A-19 The implement stage may push the feature branch to record display goldens** (tasks stage; not used: the implement stage may not push, A-23).
   `gh workflow run record-references.yml --ref 003-all-classifiers -f set=display` runs the workflow
   as it stands on that ref, so the branch with the `display` job, the recorder and `cases.json` must
   be on GitHub first. Recording is the only way to obtain native-formatter output (A-16), and the
@@ -392,6 +392,59 @@ pattern-only assertions everywhere (would not prove parity, US2).
   gates the rules. e2e expected first lines are committed as `e2e/flows/expected-lines.json`, written
   by `golden:e2e-lines`, so the repo test can check the flows against a file instead of re-running
   the script inside every flow check.
+- **A-21 Hair Color's "Trace of" prefix is translated; corrects A-11** (implement stage). Recording
+  the native formatter under Robolectric showed that both prefixes come from resources: es renders
+  "Rastro de " and "Un toque de" (the es "Touch of" string has no trailing space, so native shows
+  "Un toque deNegro"). The rules reproduce exactly what native renders, including the missing space;
+  fixing the es string is a wording change for 008 with its own spec amendment (FR-024). The recorded
+  goldens are the authority, so A-11's description of native behaviour is superseded.
+- **A-22 The display golden tests run in the Jest `tooling` project**, not `golden` (implement
+  stage). `tests/golden/display*.test.ts` need no device, model or fixture image, so they run in
+  every `npm run verify:fast` and in the CI gate; the `golden` project keeps the device-only input
+  parity test. `jest.config.ts` routes them with ignore patterns; `--selectProjects golden
+  --listTests` lists only `input-parity.test.ts`.
+- **A-23 Display goldens were recorded locally, not in CI; supersedes A-16 and A-19 for this
+  iteration** (implement stage). The workflow forbids the implement stage to push, so
+  `gh workflow run ... --ref 003-all-classifiers` was not possible. The native app does run under
+  Robolectric on the dev machine with JDK 17 (the Gradle-provisioned Temurin 17, set as JAVA_HOME
+  for the one process only) and the local Android SDK. `golden:record-display` clones the native
+  checkout (`git clone --local`; the source is shallow, so git falls back to a normal clone) into a
+  temp directory, writes a placeholder `google-services.json`, copies the models, sets
+  `unitTests.includeAndroidResources = true` in the clone's `app/build.gradle` and runs the recorder
+  with `@Config(sdk = [34])` (the merged manifest targets 36, which Robolectric 4.11.1 does not
+  support). The native checkout was unchanged afterwards (`git status` clean). The CI `display` job
+  (record-references.yml) does the same on ubuntu-24.04 for future re-recording.
+- **A-24 Crown accessibility** (FR-003). The crown icon is `importantForAccessibility="no"` and
+  `accessibilityElementsHidden` so screen readers read only the row label `"<name>, premium"`. As a
+  result XCUITest cannot see the crown's testID, so the Maestro crown assertions run only on Android
+  (`runFlow when platform: Android`); on iOS the flow still checks the premium behaviour (Age kept,
+  `premium-requests` counted). Unit tests check the crown with `includeHiddenElements` and the
+  `"<name>, premium"` label.
+- **A-25 e2e prefix lines when percentages differ between reference sets** (implement stage). For
+  several classifiers no fixture gives the same first line in every reference set (default,
+  x86_64, arm64, iOS) because the percentages differ by a point. `golden:e2e-lines` then uses the
+  text up to and including the first `" ("` when that is the same in every set (`exact: false`),
+  and the flows assert `<name>. <prefix>.*`. Face Shape joins Character Flaws and Physical Features
+  as pattern-only (no fixture with a stable label prefix). The exact lines (Age, Eye Color, Hair
+  Color, Hair Style, Spanish male Gender) are asserted whole.
+- **A-26 One crop per frame for every model of a classifier** (FR-008). The pipeline crops with the
+  classifier's primary crop mode and runs every model (Physical Features' four, and GenderModel2 for
+  the wording form) on that one tensor, as native's `FaceProcessor` does per classifier; the 001
+  golden runner still crops each model with its own 001 crop, so model and pipeline goldens are
+  unchanged (FR-025).
+- **A-27 Smaller implementation choices.** `PickerEntry.premium` is true only for a premium-tier
+  classifier the status does not entitle; `createMessages` falls back to the key for a missing
+  string (never seen in tests: every key exists in en and es); a stored float32 score in the display
+  files must be the shortest decimal that round-trips to its float32 (`formatFloat32`), so cases are
+  byte-stable; the test build's `catalogue=default` uses the same catalogue and entitlement source as
+  production with the launch argument's status; the live screen processes no frame and loads no model
+  until the saved selection is read (`ready`), so a saved Emotions never shows Age first;
+  Physical Features never names its dropped labels (Clear, Medium Eyebrows, No Eyebrows), and the
+  coverage test excludes exactly those from the "every label appears" check.
+- **A-28 Production stub tests live next to the stubs.** `tests/repo/testing-stubs.test.ts` checks
+  that every stub has the same exports; the behaviour of the new stubs (`test-locale` returns `en`,
+  `test-entitlement` reports `free`) is tested in `src/testing-stub/*.test.ts` like the 001 stubs,
+  because the tooling project cannot import TypeScript modules dynamically.
 
 ## Delegated reviews
 
@@ -406,12 +459,53 @@ pattern-only assertions everywhere (would not prove parity, US2).
   accuracy that could read as a real assessment.
 - **Decided**: keep the spec's English text unchanged.
 
-### Pending (implement stage)
+### Imported result strings (implement stage, 2026-12-18; T018)
 
-- The recorded display goldens (`golden/display/*.json`): spot-check a sample per classifier against
-  Appendix A and the native strings, and confirm the D5/D6 exception counts are what the rules
-  predict.
-- The e2e fixture choices for the parity and Spanish flows (one female, one male GenderModel2
-  fixture), from `golden:e2e-lines`.
-- The imported en and es result strings: confirm the import reproduces the native text byte for byte
-  (escapes decoded, no trimming of meaningful spaces).
+- **Reviewed**: `packages/core/src/i18n/en-results.ts` and `es-results.ts` written by
+  `i18n:import-display` from native commit 21efe0f.
+- **Checked**: all 334 names exist in both `values` and `values-en-rUS` with equal text; none is
+  missing in es; 45 masculine/feminine pairs, 11 of them identical in es; 21 keys sampled by hand
+  against the XML (escapes such as `\'` decoded, the trailing space of "Touch of " kept); a second
+  import run produces byte-identical files (quickstart §3).
+- **Decided**: commit the import as generated; no hand edits.
+
+### Recorded display goldens (implement stage, 2026-12-18; T068)
+
+- **Reviewed**: `golden/display/*.json` for the 11 classifiers (1,857 outputs), recorded from native
+  commit 21efe0f with JDK 17.0.21.1 under Robolectric (A-23).
+- **Checked**: the outputs are one-to-one with `cases.json` (display-coverage test); 5 outputs per
+  classifier spot-checked against Appendix A and the native strings (for example Age
+  "Apparent age: 80", Ancestry es "Polinesia (100 %)", Eye Color "Blue-Green (85%/15%)", Hair Style
+  "Curly Pixie (67% Pixie / 33% Curly)", Gender es feminine "Masculina (75 %)", Physical Features es
+  "No se detectaron características físicas"); the es percent pattern uses a no-break space; the D5
+  ("Slightly:" without a space before the bracket) and D6 exceptions apply to 34 and 22 lines, all in
+  the classifiers the rules predict; no output records an error.
+- **Decided**: commit the recording; the TypeScript rules match all of it (Validation log).
+
+### e2e fixture choices (implement stage, 2026-12-18; T075, T117)
+
+- **Reviewed**: `e2e/flows/expected-lines.json` from `golden:e2e-lines`.
+- **Checked**: each fixture is e2e-stable (`golden:e2e-fixtures` rule) and its first line, or its
+  label prefix (A-25), is the same in every reference set; the Spanish female fixture
+  (character/pipeline-02) is Female in every set and gives the feminine "Femenina (" and "Creativa ("
+  lines; the male fixture (age/pipeline-03) gives "Masculino (93 %)" in every set.
+- **Decided**: use these fixtures; Character Flaws, Face Shape and Physical Features assert the
+  Appendix A pattern only (A-13, A-25).
+
+## Validation log
+
+- **Display goldens (T069, T070)**: `npx jest tests/golden/display` passes for all 11 classifiers;
+  exceptions applied: D5 34 lines, D6 22 lines. Coverage: every reference row with a face has a case,
+  `cases.json` is fresh, every Appendix A.7.1, A.7.2, A.8.1 and A.10 name appears.
+- **Mutation check (T072)**: changing `0.0625` to `0.06` in `rules/ancestry.ts` made the suite fail
+  with "2 of 90 ancestry cases differ", naming `ancestry/synthetic/keep-0_0625-below`, locales en-US
+  and es, form masculine, the vectors (`Central and South America=0.062499996 China=0.6 …`) and
+  "line 0: expected "China (64%)" got "China (60%)"". Reverted; the suite passes again.
+- **FR-025/SC-003 (T073)**: `git diff --stat main -- golden/references golden/models.lock.json` is
+  empty; `src/testing/golden-runner.ts` has no content change.
+- **verify:fast**: typecheck, lint, core-boundary, unit (all Jest projects but `golden`),
+  release-guard (listing `test-entitlement` and `test-locale`) and golden-preflight pass; secrets is
+  not run locally (gitleaks not installed; CI runs it). `golden:display-cases --check`,
+  `golden:e2e-lines --check` and an `i18n:import-display` re-run show no diff.
+- **SC-001, SC-002**: met by the display suite. **SC-003**: met (T073). **SC-004 to SC-007** and flow
+  timings: device flows run in CI (T123); not measured in the implement stage.

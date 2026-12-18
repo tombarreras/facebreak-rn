@@ -1,0 +1,134 @@
+# 003 US2 (contracts/test-launch.md § classifiers-parity.yaml; research A-13, A-20, A-25): on a fixture
+# whose recorded scores give the same result in every reference set, the live result contains the
+# first line the core rule computes (e2e/flows/expected-lines.json, written by
+# `npm run golden:e2e-lines`; tests/repo/e2e-flows.test.ts checks the two agree).
+# Second half: Face Shape to Physical Features.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: classifiers-parity-2
+---
+# Face Shape: pattern only (research A-13): no e2e-stable fixture with the same first line in every reference set (research A-13).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: face-shape/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-face-shape
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-face-shape
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Face Shape\\. .*\\d+%.*"
+    timeout: 10000
+# Gender: computed first line text "Female (" (percentages differ between reference sets, research A-25).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: gender/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Gender\\. Female \\(.*"
+    timeout: 10000
+# Hair Color: computed first line "No hair detected".
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: hair-color/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-color
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Hair Color\\. No hair detected.*"
+    timeout: 10000
+# Hair Style: computed first line "Bald (100%)".
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: hair-style/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-style
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-style
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Hair Style\\. Bald \\(100%\\).*"
+    timeout: 10000
+# Physical Features: pattern only (research A-13): no fixture has references for all four feature models (research A-13).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: headwear/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-physical-features
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-physical-features
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Physical Features\\. .*(\\d+%|No physical features detected).*"
+    timeout: 10000
+- takeScreenshot: classifiers-parity-2-end

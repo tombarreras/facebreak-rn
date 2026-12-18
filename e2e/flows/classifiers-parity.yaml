@@ -1,0 +1,152 @@
+# 003 US2 (contracts/test-launch.md § classifiers-parity.yaml; research A-13, A-20, A-25): on a fixture
+# whose recorded scores give the same result in every reference set, the live result contains the
+# first line the core rule computes (e2e/flows/expected-lines.json, written by
+# `npm run golden:e2e-lines`; tests/repo/e2e-flows.test.ts checks the two agree).
+# Split in two files to stay inside the 3-minute Android budget; this one has Ancestry to Eye Color.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: classifiers-parity
+---
+# Ancestry: computed first line text "Southern Europe (" (percentages differ between reference sets, research A-25).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: ancestry/pipeline-01
+      fps: "15"
+      entitlement: premium
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Ancestry\\. Southern Europe \\(.*"
+    timeout: 10000
+# Age: computed first line "Apparent age: 100".
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: 100.*"
+    timeout: 10000
+# Character: computed first line text "Compassionate (" (percentages differ between reference sets, research A-25).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: character/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Character\\. Compassionate \\(.*"
+    timeout: 10000
+# Character Flaws: pattern only (research A-13): no e2e-stable fixture with the same first line in every reference set (research A-13).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: character-flaws/pipeline-01
+      fps: "15"
+      entitlement: premium
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character-flaws
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Character Flaws\\. .+ \\(\\d+%\\).*"
+    timeout: 10000
+# Emotions: computed first line text "Angry (" (percentages differ between reference sets, research A-25).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: emotions/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Emotions\\. Angry \\(.*"
+    timeout: 10000
+# Eye Color: computed first line "Pure Blue (100%)".
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: eye-color/pipeline-01
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-eye-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-eye-color
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Eye Color\\. Pure Blue \\(100%\\).*"
+    timeout: 10000
+- takeScreenshot: classifiers-parity-end

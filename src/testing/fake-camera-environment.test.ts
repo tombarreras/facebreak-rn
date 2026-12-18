@@ -8,7 +8,7 @@ import { createCameraEnvironment, createFakePermission, FAKE_CAMERA_ENV_KIND } f
 
 const realPermissions = { status: () => 'authorized' as const, request: () => Promise.resolve(true), openSettings: () => Promise.resolve() };
 const real: CameraEnvironment = { kind: 'real', permissions: realPermissions, detectCameras: () => Promise.resolve({ front: false, back: true }) };
-const options = (partial: Partial<LiveLaunchOptions>): LiveLaunchOptions => ({ cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', ...partial });
+const options = (partial: Partial<LiveLaunchOptions>): LiveLaunchOptions => ({ cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en', ...partial });
 
 describe('createFakePermission (A-19)', () => {
   it.each([

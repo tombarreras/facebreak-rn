@@ -1,7 +1,7 @@
 // Test support for the live screen's Jest tests: a frame source driven by the test, a fake
 // detector, a fake model and an injectable permission (Principle III). Not imported by the app.
 import type { CameraSet, Frame, FrameSource, FrameSourceError, FrameSourceState, Lens, PlatformPermission, Rect, Scores } from '@facebreak/core';
-import { AGE_MODEL5_LABELS, CATALOGUE_002, CONSTANT_SETTINGS, EN, FrameSourceFailure, NOTHING_LOCKED } from '@facebreak/core';
+import { AGE_MODEL5_LABELS, CATALOGUE, CONSTANT_FREE, CONSTANT_SETTINGS, EN, FrameSourceFailure, premiumEntitlements } from '@facebreak/core';
 import { act } from '@testing-library/react-native';
 import { View } from 'react-native';
 
@@ -108,8 +108,8 @@ export function liveHarness(overrides: Partial<LiveEnvironment> & { cameras?: Ca
     detectCameras: () => Promise.resolve(overrides.cameras ?? { front: true, back: true }),
     createDetector: () => detect,
     loadModel,
-    catalogue: CATALOGUE_002,
-    entitlements: NOTHING_LOCKED,
+    catalogue: CATALOGUE,
+    entitlements: premiumEntitlements(CONSTANT_FREE, CATALOGUE),
     openPremium,
     settings: CONSTANT_SETTINGS,
     messages: EN,

@@ -1,0 +1,76 @@
+# 003 US6 (contracts/test-launch.md § classifiers-spanish.yaml): with locale es, Gender and Character are
+# worded for the face's gender (GenderModel2), with the Spanish percent pattern. The fixtures and lines
+# are computed by `npm run golden:e2e-lines` (e2e/flows/expected-lines.json): a fixture whose
+# GenderModel2 top label is Female in every reference set (character/pipeline-02) and one where it
+# is Male (age/pipeline-03).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: classifiers-spanish
+---
+# Gender on the female fixture.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: character/pipeline-02
+      fps: "15"
+      locale: es
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Femenina \\(.*"
+    timeout: 10000
+# Character on the same fixture: the feminine wording.
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*\\. Creativa \\(.*"
+    timeout: 10000
+# Gender on the male fixture.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: es
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Masculino \\(93 %\\).*"
+    timeout: 10000
+- takeScreenshot: classifiers-spanish-end

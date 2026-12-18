@@ -1,8 +1,8 @@
 import { LaunchArgumentsError, parseLaunchArgs, PRODUCTION_LIVE_OPTIONS, readLaunchConfig } from './launch-args';
 
-// 002 contracts/test-launch.md defaults.
-const CAMERA_LIVE = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default' };
-const FAKE_LIVE = { cameraPermission: 'granted', permissionAnswer: 'grant', cameras: { front: true, back: true }, catalogue: 'default' };
+// 002 contracts/test-launch.md defaults, plus 003's entitlement and locale.
+const CAMERA_LIVE = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en' };
+const FAKE_LIVE = { cameraPermission: 'granted', permissionAnswer: 'grant', cameras: { front: true, back: true }, catalogue: 'default', entitlement: 'free', locale: 'en' };
 
 const mockValue = jest.fn((): Record<string, unknown> => ({}));
 jest.mock('react-native-launch-arguments', () => ({ LaunchArguments: { value: () => mockValue() } }));
@@ -54,6 +54,9 @@ describe('parseLaunchArgs', () => {
     [{ frameSource: 'fake', fixture: 'x', permissionAnswer: 'later' }, 'permissionAnswer'],
     [{ frameSource: 'fake', fixture: 'x', cameras: 'side' }, 'cameras'],
     [{ frameSource: 'fake', fixture: 'x', catalogue: 'premium' }, 'catalogue'],
+    [{ frameSource: 'fake', fixture: 'x', entitlement: 'gold' }, 'entitlement'],
+    [{ frameSource: 'fake', fixture: 'x', locale: 'fr' }, 'locale'],
+    [{ frameSource: 'fake', fixture: 'x', locale: 'es-ES' }, 'locale'],
   ])('rejects %j with a typed error naming %s', (raw, argument) => {
     expect(() => parseLaunchArgs(raw, 'test')).toThrow(LaunchArgumentsError);
     try {
@@ -80,6 +83,8 @@ describe('parseLaunchArgs', () => {
       permissionAnswer: 'deny-permanently',
       cameras: { front: false, back: false },
       catalogue: 'test',
+      entitlement: 'free',
+      locale: 'en',
     });
     expect(live({ cameras: 'front' }).cameras).toEqual({ front: true, back: false });
     expect(live({ cameras: 'back' }).cameras).toEqual({ front: false, back: true });
@@ -90,7 +95,16 @@ describe('parseLaunchArgs', () => {
     expect(parseLaunchArgs({ cameraPermission: 'denied' }, 'test').live.cameraPermission).toBe('denied');
   });
 
+  it('parses entitlement and locale (003 contracts/test-launch.md)', () => {
+    const live = (args: Record<string, string>) => parseLaunchArgs({ frameSource: 'fake', fixture: 'x', ...args }, 'test').live;
+    for (const status of ['free', 'pending', 'premium'] as const) expect(live({ entitlement: status }).entitlement).toBe(status);
+    for (const locale of ['en', 'es'] as const) expect(live({ locale }).locale).toBe(locale);
+    expect(parseLaunchArgs({ entitlement: 'premium', locale: 'es' }, 'development').live).toMatchObject({ entitlement: 'premium', locale: 'es' });
+  });
+
   it('ignores every argument in production', () => {
+    expect(PRODUCTION_LIVE_OPTIONS).toMatchObject({ entitlement: 'free', locale: 'en' });
+    expect(parseLaunchArgs({ entitlement: 'premium', locale: 'es' }, 'production').live).toBe(PRODUCTION_LIVE_OPTIONS);
     expect(parseLaunchArgs({ mode: 'golden', frameSource: 'fake', fixture: 'synthetic/gradient', cameraPermission: 'denied', catalogue: 'test' }, 'production')).toEqual({
       mode: 'app',
       frameSource: { kind: 'camera' },

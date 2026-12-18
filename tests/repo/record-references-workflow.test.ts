@@ -29,7 +29,7 @@ describe('.github/workflows/record-references.yml', () => {
   it('runs only when started by hand, never on a push or pull request', () => {
     expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch']);
     const inputs = (workflow.on.workflow_dispatch as { inputs: Record<string, { options?: string[]; default?: string }> }).inputs;
-    expect(inputs.set?.options).toEqual(['x86_64', 'arm64']);
+    expect(inputs.set?.options).toEqual(['x86_64', 'arm64', 'display']);
     expect(inputs.native_ref?.default).toMatch(/^[0-9a-f]{40}$/);
     expect(workflow.permissions).toEqual({ contents: 'read' });
   });
@@ -59,7 +59,8 @@ describe('.github/workflows/record-references.yml', () => {
 
   it('gives the native copy a placeholder google-services.json, since the native repo does not track one', () => {
     // The Google Services Gradle plugin fails the build without the file; the recorder never uses Firebase.
-    for (const job of Object.values(workflow.jobs)) {
+    // (The display job's script writes it into its own temporary clone: scripts/golden/record-display.test.ts.)
+    for (const job of [workflow.jobs['record-x86_64'], workflow.jobs['record-arm64']].filter((j): j is Job => j !== undefined)) {
       const recordIndex = job.steps.findIndex((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'));
       const prepareIndex = job.steps.findIndex((s) => s.run?.includes('native/app/google-services.json'));
       expect(prepareIndex).toBeGreaterThan(-1);
@@ -70,13 +71,30 @@ describe('.github/workflows/record-references.yml', () => {
     }
   });
 
-  it('uploads only golden/references/** and golden/models.lock.json', () => {
+  it('uploads only golden/references/** and golden/models.lock.json, and the display job only golden/display/*.json', () => {
     const uploads = Object.values(workflow.jobs).flatMap((job) => job.steps.filter((s) => s.uses?.startsWith('actions/upload-artifact@')));
-    expect(uploads.map((s) => s.with?.name)).toEqual(['references-x86_64', 'references-arm64']);
+    expect(uploads.map((s) => s.with?.name)).toEqual(['references-x86_64', 'references-arm64', 'references-display']);
     for (const upload of uploads) {
       const paths = String(upload.with?.path).split('\n').map((p) => p.trim()).filter(Boolean);
-      for (const path of paths) expect(['golden/references/**', 'golden/models.lock.json']).toContain(path);
+      const allowed = upload.with?.name === 'references-display' ? ['golden/display/*.json'] : ['golden/references/**', 'golden/models.lock.json'];
+      for (const path of paths) expect(allowed).toContain(path);
     }
+  });
+
+  // 003 T059: display-text goldens on the JVM.
+  it('records the display goldens on ubuntu-24.04 with JDK 17, no emulator, read-only native checkout and read-only permissions', () => {
+    const job = workflow.jobs['record-display'];
+    expect(job?.if).toBe("inputs.set == 'display'");
+    expect(job?.['runs-on']).toBe('ubuntu-24.04');
+    expect(job?.steps.some((s) => s.uses?.startsWith('ReactiveCircus/android-emulator-runner@'))).toBe(false);
+    expect(job?.steps.some((s) => s.run?.includes('Enable KVM') || s.run?.includes('kvm'))).toBe(false);
+    expect(job?.steps.find((s) => s.uses?.startsWith('actions/setup-java@'))?.with).toMatchObject({ 'java-version': '17' });
+    expect(job?.steps.find((s) => s.with?.repository === 'tombarreras/facebreak')?.with).toMatchObject({ ref: '${{ inputs.native_ref }}', 'persist-credentials': false });
+    expect(job?.steps.some((s) => s.run === 'npm run golden:record-display -- --native native')).toBe(true);
+    // The assets token is used only by the existing assets step.
+    const tokenSteps = job?.steps.filter((s) => JSON.stringify(s).includes('FACEBREAK_ASSETS_TOKEN')) ?? [];
+    expect(tokenSteps.map((s) => s.run)).toEqual(['npm run assets:fetch']);
+    expect(workflow.permissions).toEqual({ contents: 'read' });
   });
 
   it('uses only the assets token as a secret, and pins every action by SHA', () => {

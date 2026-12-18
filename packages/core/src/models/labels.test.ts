@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { utf8Bytes } from '../image/rgba.ts';
-import { decodeUtf8, extractLabels, LabelsError } from './labels.ts';
+import { AGE_MODEL5_LABELS, decodeUtf8, extractLabels, LabelsError, MODEL_LABELS } from './labels.ts';
+import { MODEL_NAMES } from './model-names.ts';
 
 /** Builds a zip archive (stored or "deflate"-flagged entries) the way TFLite metadata appends one. */
 function zip(entries: { name: string; data: Uint8Array; method?: number }[]): Uint8Array {
@@ -99,5 +100,20 @@ describe('extractLabels', () => {
 describe('decodeUtf8', () => {
   it('round-trips multi-byte characters', () => {
     for (const text of ['abc', 'é', '€', '𝄞', '中文']) expect(decodeUtf8(utf8Bytes(text))).toBe(text);
+  });
+});
+
+describe('MODEL_LABELS (data-model.md MODEL_LABELS)', () => {
+  it('has a non-empty list of unique labels for each of the 14 models', () => {
+    expect(Object.keys(MODEL_LABELS).sort()).toEqual([...MODEL_NAMES].sort());
+    for (const model of MODEL_NAMES) {
+      const labels = MODEL_LABELS[model];
+      expect(labels.length).toBeGreaterThan(0);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+
+  it('keeps AGE_MODEL5_LABELS as an alias of the AgeModel5 entry', () => {
+    expect(AGE_MODEL5_LABELS).toBe(MODEL_LABELS.AgeModel5);
   });
 });

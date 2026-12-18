@@ -1,10 +1,14 @@
 // The result lines, bottom start, above the bottom bar (FR-022 to FR-024, FR-030; research §8,
 // A-9, A-10). The container's accessibility label is the accessible text ("Age. Apparent age: …");
-// announcements come from the AnnouncementGate, so there is no live region.
+// announcements come from the AnnouncementGate, so there is no live region. The 003 framing lines sit
+// under live-result, outside it (FR-029 to FR-031, FR-040).
+import type { FramingKey } from '@facebreak/core';
 import { resultFontSize } from '@facebreak/core';
 import { useState } from 'react';
 import type { TextLayoutEvent } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
+
+import { ResultFraming } from './ResultFraming';
 
 export interface ResultTextProps {
   readonly lines: readonly string[];
@@ -15,6 +19,8 @@ export interface ResultTextProps {
   readonly availableWidth?: number;
   /** Height available for the result, in dp (A-9). */
   readonly availableHeight: number;
+  /** 003: the framing under the result, shown only with result lines. */
+  readonly framing?: readonly { readonly key: FramingKey; readonly text: string }[];
 }
 
 /** One result line; when it wraps, the visual lines after the first are indented (FR-024). */
@@ -43,22 +49,26 @@ function ResultLine({ text, index, style, indent }: { text: string; index: numbe
   );
 }
 
-export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight }: ResultTextProps) {
+export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight, framing = [] }: ResultTextProps) {
   if (lines.length === 0) return null;
   const fontSize = resultFontSize(lines.length, availableHeight, fontScale);
   const style = [styles.line, { color: textColor, fontSize, lineHeight: Math.round(fontSize * 1.25) }];
   return (
-    <View testID="live-result" accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack} pointerEvents="none">
-      {lines.map((line, index) => (
-        // Keyed by text, width and size, so a new result or a new layout (rotation) re-measures its wrapping.
-        <ResultLine key={`${availableWidth}:${fontSize}:${index}:${line}`} text={line} index={index} style={style} indent={fontSize} />
-      ))}
+    <View testID="live-result-area" style={styles.area} pointerEvents="none">
+      <View testID="live-result" accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack}>
+        {lines.map((line, index) => (
+          // Keyed by text, width and size, so a new result or a new layout (rotation) re-measures its wrapping.
+          <ResultLine key={`${availableWidth}:${fontSize}:${index}:${line}`} text={line} index={index} style={style} indent={fontSize} />
+        ))}
+      </View>
+      <ResultFraming items={framing} resultFontSize={fontSize} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  stack: { position: 'absolute', start: 12, end: 12, bottom: 12, alignItems: 'flex-start' },
+  area: { position: 'absolute', start: 12, end: 12, bottom: 12, alignItems: 'flex-start' },
+  stack: { alignItems: 'flex-start' },
   // A-10: native setShadowLayer(5, -5, 5, BLACK) in px, about (-2, 2) dp with radius 3 dp.
   line: { textShadowColor: '#000000', textShadowOffset: { width: -2, height: 2 }, textShadowRadius: 3, fontWeight: '600' },
 });

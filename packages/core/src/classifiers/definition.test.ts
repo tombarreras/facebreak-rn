@@ -1,30 +1,43 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { EN } from '../i18n/en.ts';
-import { CATALOGUE_002 } from './catalogue.ts';
+import { AGE } from './age.ts';
+import { CATALOGUE } from './catalogue.ts';
 import { classifierName, DEFAULT_CLASSIFIER_ID, findClassifier } from './definition.ts';
+import type { ClassifierDefinition } from './definition.ts';
+import { ctx } from './rules/test-context.ts';
 
-describe('CATALOGUE_002 (data-model.md ClassifierDefinition)', () => {
-  it('has exactly one entry, Age', () => {
-    expect(CATALOGUE_002.map((c) => c.id)).toEqual(['age']);
-  });
-
+describe('ClassifierDefinition (contracts/classifiers.md § Catalogue)', () => {
   it('defaults to Age', () => {
     expect(DEFAULT_CLASSIFIER_ID).toBe('age');
-    expect(findClassifier(CATALOGUE_002, DEFAULT_CLASSIFIER_ID)?.id).toBe('age');
-    expect(findClassifier(CATALOGUE_002, 'ancestry')).toBeUndefined();
+    expect(findClassifier(CATALOGUE, DEFAULT_CLASSIFIER_ID)?.id).toBe('age');
+    expect(findClassifier(CATALOGUE, 'nope')).toBeUndefined();
   });
 
-  it('describes Age: AgeModel5 with the shoulders crop, no top-label limit', () => {
-    const age = CATALOGUE_002[0];
-    expect(age?.models).toEqual([{ model: 'AgeModel5', cropMode: 'shoulders' }]);
-    expect(age?.primaryCropMode).toBe('shoulders');
-    expect(age?.nameKey).toBe('classifier.age');
-    expect(age?.topLabels).toBeUndefined();
-    expect(age && classifierName(age, EN)).toBe('Age');
+  it('carries tier and gendered, and display takes a DisplayContext', () => {
+    const age: ClassifierDefinition = AGE;
+    expect(age.tier).toBe('free');
+    expect(age.gendered).toBe(false);
+    expect(age.models).toEqual([{ model: 'AgeModel5', cropMode: 'shoulders' }]);
+    expect(age.primaryCropMode).toBe('shoulders');
+    expect(age.topLabels).toBeUndefined();
+    expect(age.display(new Map([['AgeModel5', { '30': 0.9 }]]), ctx('es'))).toEqual(['Edad aparente: 30']);
   });
 
-  it('uses a fixed name when one is given', () => {
+  it('names classifiers from their keys, or a fixed name', () => {
+    expect(CATALOGUE.map((c) => classifierName(c, EN))).toEqual([
+      'Ancestry',
+      'Age',
+      'Character',
+      'Character Flaws',
+      'Emotions',
+      'Eye Color',
+      'Face Shape',
+      'Gender',
+      'Hair Color',
+      'Hair Style',
+      'Physical Features',
+    ]);
     expect(classifierName({ nameKey: 'classifier.age', fixedName: 'Test' }, EN)).toBe('Test');
   });
 });

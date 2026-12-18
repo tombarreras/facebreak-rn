@@ -3,9 +3,10 @@ import type { Config } from 'jest';
 // Four Jest projects (research A-27, A-37):
 // - core:    packages/core, plain Node, no React Native preset (research §8, layer 3)
 // - app:     src/, jest-expo
-// - tooling: scripts/ and tests/ (except tests/golden/), plain Node
+// - tooling: scripts/ and tests/ (except tests/golden/, but with tests/golden/display*), plain Node
 // - golden:  tests/golden/, plain Node; needs the private assets, so it runs in golden-preflight,
-//            not in the unit check (research A-37)
+//            not in the unit check (research A-37). The 003 display-text goldens need no assets
+//            and gate the unit check, so they run in tooling instead (003 research A-22).
 const nodeTransform: NonNullable<Config['transform']> = {
   '^.+\\.[cm]?[jt]sx?$': ['babel-jest', { plugins: ['./scripts/jest/babel-plugin-import-meta.cjs'] }],
 };
@@ -60,7 +61,7 @@ const config: Config = {
       testEnvironment: 'node',
       roots: ['<rootDir>/scripts', '<rootDir>/tests'],
       testMatch: ['<rootDir>/scripts/**/*.test.ts', '<rootDir>/tests/**/*.test.ts'],
-      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/tests/golden/'],
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/tests/golden/(?!display)'],
       transform: nodeTransform,
       transformIgnorePatterns: nodeIgnore,
     },
@@ -69,6 +70,7 @@ const config: Config = {
       testEnvironment: 'node',
       roots: ['<rootDir>/tests/golden'],
       testMatch: ['<rootDir>/tests/golden/**/*.test.ts'],
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/tests/golden/display'],
       transform: nodeTransform,
       transformIgnorePatterns: nodeIgnore,
     },

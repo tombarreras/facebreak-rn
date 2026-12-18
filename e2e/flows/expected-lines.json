@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "generatedBy": "npm run golden:e2e-lines",
+  "classifiers": {
+    "ancestry": {
+      "fixture": "ancestry/pipeline-01",
+      "en": {
+        "text": "Southern Europe (",
+        "exact": false
+      }
+    },
+    "age": {
+      "fixture": "age/pipeline-03",
+      "en": {
+        "text": "Apparent age: 100",
+        "exact": true
+      }
+    },
+    "character": {
+      "fixture": "character/pipeline-01",
+      "en": {
+        "text": "Compassionate (",
+        "exact": false
+      },
+      "es": {
+        "feminine": {
+          "text": "Compasiva (",
+          "exact": false
+        },
+        "masculine": {
+          "text": "Compasivo (",
+          "exact": false
+        }
+      }
+    },
+    "character-flaws": {
+      "patternOnly": true,
+      "reason": "no e2e-stable fixture with the same first line in every reference set (research A-13)"
+    },
+    "emotions": {
+      "fixture": "emotions/pipeline-01",
+      "en": {
+        "text": "Angry (",
+        "exact": false
+      },
+      "es": {
+        "feminine": {
+          "text": "Enojada (",
+          "exact": false
+        },
+        "masculine": {
+          "text": "Enojado (",
+          "exact": false
+        }
+      }
+    },
+    "eye-color": {
+      "fixture": "eye-color/pipeline-01",
+      "en": {
+        "text": "Pure Blue (100%)",
+        "exact": true
+      }
+    },
+    "face-shape": {
+      "patternOnly": true,
+      "reason": "no e2e-stable fixture with the same first line in every reference set (research A-13)"
+    },
+    "gender": {
+      "fixture": "gender/pipeline-01",
+      "en": {
+        "text": "Female (",
+        "exact": false
+      },
+      "es": {
+        "feminine": {
+          "text": "Femenina (",
+          "exact": false
+        },
+        "masculine": {
+          "text": "Femenino (",
+          "exact": false
+        }
+      }
+    },
+    "hair-color": {
+      "fixture": "hair-color/pipeline-01",
+      "en": {
+        "text": "No hair detected",
+        "exact": true
+      }
+    },
+    "hair-style": {
+      "fixture": "hair-style/pipeline-01",
+      "en": {
+        "text": "Bald (100%)",
+        "exact": true
+      }
+    },
+    "physical-features": {
+      "patternOnly": true,
+      "reason": "no fixture has references for all four feature models (research A-13)"
+    }
+  },
+  "spanish": {
+    "female": {
+      "fixture": "character/pipeline-02",
+      "gender": {
+        "text": "Femenina (",
+        "exact": false
+      },
+      "character": {
+        "text": "Creativa (",
+        "exact": false
+      }
+    },
+    "male": {
+      "fixture": "age/pipeline-03",
+      "gender": {
+        "text": "Masculino (93 %)",
+        "exact": true
+      }
+    }
+  }
+}

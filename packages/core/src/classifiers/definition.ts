@@ -1,36 +1,57 @@
-// Classifier catalogue entry (contracts/catalogue.md § Catalogue; data-model.md ClassifierDefinition).
-// 003 owns the full catalogue; 002 ships Age only.
+// Classifier catalogue entry (003 contracts/classifiers.md § Catalogue; data-model.md
+// ClassifierDefinition).
 import type { MessageKey, Messages } from '../i18n/messages.ts';
 import type { CropMode, ModelName } from '../models/model-names.ts';
+import type { DisplayContext } from './rules/common.ts';
 
-/** Scores per label (0..1), in model label order. */
+/** Scores per label (0..1). */
 export type Scores = Readonly<Record<string, number>>;
+
+/** The eleven classifiers' IDs (data-model.md ClassifierDefinition.id); what FR-033 saves. */
+export type ClassifierId =
+  | 'ancestry'
+  | 'age'
+  | 'character'
+  | 'character-flaws'
+  | 'emotions'
+  | 'eye-color'
+  | 'face-shape'
+  | 'gender'
+  | 'hair-color'
+  | 'hair-style'
+  | 'physical-features';
 
 export interface ClassifierModel {
   readonly model: ModelName;
   readonly cropMode: CropMode;
 }
 
+export type ClassifierTier = 'free' | 'premium';
+
 export interface ClassifierDefinition {
-  /** Stable ID, e.g. 'age'; what 003 saves. */
+  /** Stable ID: a ClassifierId in CATALOGUE, free-form in test catalogues. */
   readonly id: string;
   /** Localized name. */
   readonly nameKey: MessageKey;
   /** A fixed, untranslated name that replaces nameKey; only test catalogues use it. */
   readonly fixedName?: string;
+  /** Premium: ancestry and character-flaws only (FR-003). */
+  readonly tier: ClassifierTier;
   readonly models: readonly ClassifierModel[];
-  /** The drawn box and the crop (FR-014). */
+  /** The drawn box and the crop of every model (FR-006, FR-007). */
   readonly primaryCropMode: CropMode;
-  /** Labels kept per classification before averaging, e.g. Emotions 2 (FR-039). */
+  /** Labels kept per classification before averaging, e.g. Emotions 2 (002 FR-039). */
   readonly topLabels?: number;
+  /** Uses masculine/feminine strings (FR-026): Character, Character Flaws, Emotions, Gender. */
+  readonly gendered: boolean;
   /** The display rule: result lines from the averaged scores of each model. */
-  display(averaged: ReadonlyMap<ModelName, Scores>, messages: Messages): string[];
+  display(averaged: ReadonlyMap<ModelName, Scores>, ctx: DisplayContext): string[];
 }
 
-/** Picker order (FR-027). */
+/** Picker order (FR-002). */
 export type Catalogue = readonly ClassifierDefinition[];
 
-/** The selection when nothing is saved (FR-027, 003 FR-034). */
+/** The selection when nothing is saved (FR-034). */
 export const DEFAULT_CLASSIFIER_ID = 'age';
 
 /** The catalogue entry with this ID, or undefined. */

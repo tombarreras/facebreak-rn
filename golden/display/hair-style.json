@@ -1,0 +1,2903 @@
+{
+  "version": 1,
+  "classifier": "hair-style",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Loosely-Curled Afro (82% Afro / 18% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Rizado Suelto (82 % Afro / 18 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bald (91%)",
+        "",
+        "Hint of:",
+        "Buzz Cut (9%)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sin Cabello (91 %)",
+        "",
+        "Indicios de:",
+        "Corte al Rape (9 %)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium Bob (77% Medium-Length Hair / 23% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Mediano (77 % Medio Largo / 23 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braided Pig Tails (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braids (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Long Hair (62% Medium-Length Hair / 29% Long Hair)",
+        "",
+        "Hint of:",
+        "Curly (9%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Medio Largo (62 % Medio Largo / 29 % Cabello Largo)",
+        "",
+        "Indicios de:",
+        "Rizado (9 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/age-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/ancestry-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/ancestry-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/ancestry-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/ancestry-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-flaws-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (90%)",
+        "",
+        "Hint of:",
+        "Bob (10%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-flaws-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (90 %)",
+        "",
+        "Indicios de:",
+        "Bob (10 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (59%)",
+        "Hair Bun (14%)",
+        "",
+        "Hint of:",
+        "Mohawk (11%)",
+        "Head Covered (9%)",
+        "Medium-Length Hair (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (59 %)",
+        "Moño (14 %)",
+        "",
+        "Indicios de:",
+        "Mohicano (11 %)",
+        "Cabeza Cubierta (9 %)",
+        "Medio Largo (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (71%)",
+        "",
+        "Hint of:",
+        "Head Covered (12%)",
+        "Mullet (9%)",
+        "Long Hair (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/character-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (71 %)",
+        "",
+        "Indicios de:",
+        "Cabeza Cubierta (12 %)",
+        "Mullet (9 %)",
+        "Cabello Largo (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly (68%)",
+        "",
+        "Hint of:",
+        "Hair Bun (8%)",
+        "Medium-Length Hair (8%)",
+        "Braids (8%)",
+        "Braided Pig Tails (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rizado (68 %)",
+        "",
+        "Indicios de:",
+        "Moño (8 %)",
+        "Medio Largo (8 %)",
+        "Trenzas (8 %)",
+        "Trenzas (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (73%)",
+        "Braided Pig Tails (16%)",
+        "",
+        "Hint of:",
+        "Short Hair (10%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/emotions-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (73 %)",
+        "Trenzas (16 %)",
+        "",
+        "Indicios de:",
+        "Cabello Corto (10 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (64%)",
+        "Braided Pig Tails (17%)",
+        "",
+        "Hint of:",
+        "Medium-Length Hair (10%)",
+        "Short Hair (9%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (64 %)",
+        "Trenzas (17 %)",
+        "",
+        "Indicios de:",
+        "Medio Largo (10 %)",
+        "Cabello Corto (9 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braided Pig Tails (60%)",
+        "Pig Tails (24%)",
+        "",
+        "Hint of:",
+        "Short Hair (8%)",
+        "Braids (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (60 %)",
+        "Colitas (24 %)",
+        "",
+        "Indicios de:",
+        "Cabello Corto (8 %)",
+        "Trenzas (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length, Curly Hair (47% Curly / 35% Medium-Length Hair)",
+        "Mullet (19%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Rizado de Longitud Media (47 % Rizado / 35 % Medio Largo)",
+        "Mullet (19 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bald (56%)",
+        "Head Covered (15%)",
+        "",
+        "Hint of:",
+        "Short Afro (12% Buzz Cut / 9% Afro)",
+        "Curly (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eye-color-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sin Cabello (56 %)",
+        "Cabeza Cubierta (15 %)",
+        "",
+        "Indicios de:",
+        "Afro Corto (12 % Corte al Rape / 9 % Afro)",
+        "Rizado (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Mullet (69% Mullet / 31% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Largo (69 % Mullet / 31 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (86%)",
+        "Short Hair (14%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/eyebrows-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (86 %)",
+        "Cabello Corto (14 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Loosely-Curled Hair (54% Curly / 38% Pig Tails)",
+        "",
+        "Hint of:",
+        "Mullet (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Suelto y Rizado (54 % Rizado / 38 % Colitas)",
+        "",
+        "Indicios de:",
+        "Mullet (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (21%)",
+        "Braided Pig Tails (20%)",
+        "Bob (17%)",
+        "Hair Bun (17%)",
+        "Mullet (16%)",
+        "",
+        "Hint of:",
+        "Mohawk (11%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (21 %)",
+        "Trenzas (20 %)",
+        "Bob (17 %)",
+        "Moño (17 %)",
+        "Mullet (16 %)",
+        "",
+        "Indicios de:",
+        "Mohicano (11 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair with Curl (82% Long Hair / 18% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/face-shape-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo con Rizos (82 % Cabello Largo / 18 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tightly-Curled (26% Curly / 23% Afro)",
+        "Mohawk (22%)",
+        "Bald (19%)",
+        "",
+        "Hint of:",
+        "Head Covered (10%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rizado Fuerte (26 % Rizado / 23 % Afro)",
+        "Mohicano (22 %)",
+        "Sin Cabello (19 %)",
+        "",
+        "Indicios de:",
+        "Cabeza Cubierta (10 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Mohawk (66% Mohawk / 18% Curly)",
+        "Afro (16%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/features-face-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Rizado (66 % Mohicano / 18 % Rizado)",
+        "Afro (16 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (93%)",
+        "",
+        "Hint of:",
+        "Short Hair (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (93 %)",
+        "",
+        "Indicios de:",
+        "Cabello Corto (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (48% Medium-Length Hair / 27% Mullet)",
+        "Braided Pig Tails (25%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (48 % Medio Largo / 27 % Mullet)",
+        "Trenzas (25 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tousled Pixie (33% Pixie / 32% Medium-Length Hair)",
+        "Mullet (28%)",
+        "",
+        "Hint of:",
+        "Short Hair (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/gender-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Despeinado (33 % Pixie / 32 % Medio Largo)",
+        "Mullet (28 %)",
+        "",
+        "Indicios de:",
+        "Cabello Corto (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bald (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sin Cabello (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (26%)",
+        "Mullet (25%)",
+        "Medium-Length Hair (22%)",
+        "Long Hair (20%)",
+        "",
+        "Hint of:",
+        "Mohawk (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (26 %)",
+        "Mullet (25 %)",
+        "Medio Largo (22 %)",
+        "Cabello Largo (20 %)",
+        "",
+        "Indicios de:",
+        "Mohicano (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (82%)",
+        "",
+        "Hint of:",
+        "Mohawk (9%)",
+        "Mullet (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (82 %)",
+        "",
+        "Indicios de:",
+        "Mohicano (9 %)",
+        "Mullet (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bald (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sin Cabello (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (92%)",
+        "",
+        "Hint of:",
+        "Curly (8%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (92 %)",
+        "",
+        "Indicios de:",
+        "Rizado (8 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/hair-style-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (93%)",
+        "",
+        "Hint of:",
+        "Bald (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (93 %)",
+        "",
+        "Indicios de:",
+        "Sin Cabello (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (94%)",
+        "",
+        "Hint of:",
+        "Short Hair (6%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (94 %)",
+        "",
+        "Indicios de:",
+        "Cabello Corto (6 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braided Pig Tails (36%)",
+        "Curly (28%)",
+        "Head Covered (26%)",
+        "",
+        "Hint of:",
+        "Pig Tails (10%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/headwear-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (36 %)",
+        "Rizado (28 %)",
+        "Cabeza Cubierta (26 %)",
+        "",
+        "Indicios de:",
+        "Colitas (10 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (74%)",
+        "Short Hair (26%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (74 %)",
+        "Cabello Corto (26 %)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Mohawk (64% Mohawk / 18% Afro)",
+        "Head Covered (17%)"
+      ]
+    },
+    {
+      "id": "hair-style/pipeline/jaw-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Afro (64 % Mohicano / 18 % Afro)",
+        "Cabeza Cubierta (17 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-absent-hair-bun-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Hair Bun (67%)",
+        "Bob (33%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-absent-hair-bun-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Moño (67 %)",
+        "Bob (33 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin Afro (67% Afro / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Fino (67 % Afro / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Bob (67% Afro / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Bob (67 % Afro / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-buzz-cut",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Afro (67% Afro / 33% Buzz Cut)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-buzz-cut",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Corto (67 % Afro / 33 % Corte al Rape)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Loosely-Curled Afro (67% Afro / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Rizado Suelto (67 % Afro / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Afro (67% Afro / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Largo (67 % Afro / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Afro (67% Afro / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro de Longitud Media (67 % Afro / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-mohawk",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Mohawk (67% Afro / 33% Mohawk)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-mohawk",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Afro (67 % Afro / 33 % Mohicano)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Pixie (67% Afro / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-afro-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Afro (67 % Afro / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin Afro (67% Bald / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Fino (67 % Sin Cabello / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-buzz-cut",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Shaved or Balding (67% Bald / 33% Buzz Cut)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-buzz-cut",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afeitado o Calvo (67 % Sin Cabello / 33 % Corte al Rape)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Curly Hair (67% Bald / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino y Rizado (67 % Sin Cabello / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long, Thin Hair (67% Bald / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo y Fino (67 % Sin Cabello / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Medium-Length Hair (67% Bald / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino de Longitud Media (67 % Sin Cabello / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Medium-Length Hair (67% Bald / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino de Longitud Media (67 % Sin Cabello / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short, Thin Hair (67% Bald / 33% Short Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bald-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino y Corto (67 % Sin Cabello / 33 % Cabello Corto)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Bob (67% Bob / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Bob (67 % Bob / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob with Curl (67% Bob / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob con Rizos (67 % Bob / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Bob (67% Bob / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Largo (67 % Bob / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tousled Bob (67% Bob / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Despeinado (67 % Bob / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Bob (67% Bob / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Bob (67 % Bob / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium Bob (67% Bob / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Mediano (67 % Bob / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Bob (67% Bob / 33% Short Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-bob-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Corto (67 % Bob / 33 % Cabello Corto)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-braids-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thick Braids (67% Braids / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-braids-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas Gruesas (67 % Trenzas / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Afro (67% Buzz Cut / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Corto (67 % Corte al Rape / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Short Hair (67% Buzz Cut / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Muy Corto (67 % Corte al Rape / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (67% Buzz Cut / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-buzz-cut-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (67 % Corte al Rape / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tightly-Curled (67% Curly / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rizado Fuerte (67 % Rizado / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Curly Hair (67% Curly / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino y Rizado (67 % Rizado / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Bob (67% Curly / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Rizado (67 % Rizado / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-braids",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thick Braids (67% Curly / 33% Braids)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-braids",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas Gruesas (67 % Rizado / 33 % Trenzas)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long, Curly Hair (67% Curly / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo y Rizado (67 % Rizado / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length, Curly Hair (67% Curly / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Rizado de Longitud Media (67 % Rizado / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mohawk",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Mohawk (67% Curly / 33% Mohawk)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mohawk",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Rizado (67 % Rizado / 33 % Mohicano)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Mullet (67% Curly / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Rizado (67 % Rizado / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-pig-tails",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Loosely-Curled Hair (67% Curly / 33% Pig Tails)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-pig-tails",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Suelto y Rizado (67 % Rizado / 33 % Colitas)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Pixie (67% Curly / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Rizado (67 % Rizado / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length, Curly Hair (67% Curly / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Rizado de Longitud Media (67 % Rizado / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short, Curly Hair (67% Curly / 33% Short Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-curly-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto y Rizado (67 % Rizado / 33 % Cabello Corto)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long, Thin Hair (67% Long Hair / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo y Fino (67 % Cabello Largo / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Bob (67% Long Hair / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Largo (67 % Cabello Largo / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair with Curl (67% Long Hair / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo con Rizos (67 % Cabello Largo / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Long Hair (67% Long Hair / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Medio Largo (67 % Cabello Largo / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Mullet (67% Long Hair / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Largo (67 % Cabello Largo / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Long Hair (67% Long Hair / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-long-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Medio Largo (67 % Cabello Largo / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Afro (67% Medium-Length Hair / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro de Longitud Media (67 % Medio Largo / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Medium-Length Hair (67% Medium-Length Hair / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino de Longitud Media (67 % Medio Largo / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium Bob (67% Medium-Length Hair / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Mediano (67 % Medio Largo / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-buzz-cut",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (67% Medium-Length Hair / 33% Buzz Cut)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-buzz-cut",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (67 % Medio Largo / 33 % Corte al Rape)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length, Curly Hair (67% Medium-Length Hair / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Rizado de Longitud Media (67 % Medio Largo / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Long Hair (67% Medium-Length Hair / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Medio Largo (67 % Medio Largo / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (67% Medium-Length Hair / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (67 % Medio Largo / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tousled Pixie (67% Medium-Length Hair / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Despeinado (67 % Medio Largo / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (67% Medium-Length Hair / 33% Short Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mens-medium-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (67 % Medio Largo / 33 % Cabello Corto)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Mohawk (67% Mohawk / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Afro (67 % Mohicano / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Mohawk (67% Mohawk / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Rizado (67 % Mohicano / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mohawk (67% Mohawk / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mohawk-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Pixie (67 % Mohicano / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Mullet (67% Mullet / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Rizado (67 % Mullet / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Mullet (67% Mullet / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Largo (67 % Mullet / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (67% Mullet / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (67 % Mullet / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mullet (67% Mullet / 33% Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mullet (67 % Mullet / 33 % Pixie)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (67% Mullet / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (67 % Mullet / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Mullet (67% Mullet / 33% Short Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-mullet-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Corto (67 % Mullet / 33 % Cabello Corto)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Pixie (67% Pixie / 33% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Afro (67 % Pixie / 33 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Pixie (67% Pixie / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Bob (67 % Pixie / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly Pixie (67% Pixie / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Rizado (67 % Pixie / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Tousled Pixie (67% Pixie / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Despeinado (67 % Pixie / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mohawk",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mohawk (67% Pixie / 33% Mohawk)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mohawk",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Pixie (67 % Pixie / 33 % Mohicano)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mullet (67% Pixie / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-pixie-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie Mullet (67 % Pixie / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Medium-Length Hair (67% Medium-Length Hair / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino de Longitud Media (67 % Medio Largo / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium Bob (67% Medium-Length Hair / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Mediano (67 % Medio Largo / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length, Curly Hair (67% Medium-Length Hair / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Rizado de Longitud Media (67 % Medio Largo / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Long Hair (67% Medium-Length Hair / 33% Long Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Medio Largo (67 % Medio Largo / 33 % Cabello Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (67% Medium-Length Hair / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-medium-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (67 % Medio Largo / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin, Short Hair (67% Short Hair / 33% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Fino y Corto (67 % Cabello Corto / 33 % Sin Cabello)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Bob (67% Short Hair / 33% Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob Corto (67 % Cabello Corto / 33 % Bob)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short, Curly Hair (67% Short Hair / 33% Curly)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto y Rizado (67 % Cabello Corto / 33 % Rizado)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (67% Short Hair / 33% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (67 % Cabello Corto / 33 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Mullet (67% Short Hair / 33% Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/a81-womens-short-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet Corto (67 % Cabello Corto / 33 % Mullet)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": []
+    },
+    {
+      "id": "hair-style/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": []
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (95%)",
+        "",
+        "Hint of:",
+        "Curly (5%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (95 %)",
+        "",
+        "Indicios de:",
+        "Rizado (5 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (95%)",
+        "",
+        "Hint of:",
+        "Curly (5%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (95 %)",
+        "",
+        "Indicios de:",
+        "Rizado (5 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/keep-0_05-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair with Curl (81% Long Hair / 12% Curly)",
+        "",
+        "Hint of:",
+        "Braids (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo con Rizos (81 % Cabello Largo / 12 % Rizado)",
+        "",
+        "Indicios de:",
+        "Trenzas (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair with Curl (81% Long Hair / 12% Curly)",
+        "",
+        "Hint of:",
+        "Braids (7%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo con Rizos (81 % Cabello Largo / 12 % Rizado)",
+        "",
+        "Indicios de:",
+        "Trenzas (7 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (81%)",
+        "",
+        "Hint of:",
+        "Thick Braids (12% Curly / 7% Braids)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-0_1-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (81 %)",
+        "",
+        "Indicios de:",
+        "Trenzas Gruesas (12 % Rizado / 7 % Trenzas)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-and-hints",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair with Curl (40% Long Hair / 30% Curly)",
+        "Braids (15%)",
+        "",
+        "Hint of:",
+        "Afro Mohawk (8% Mohawk / 7% Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/main-and-hints",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo con Rizos (40 % Cabello Largo / 30 % Rizado)",
+        "Trenzas (15 %)",
+        "",
+        "Indicios de:",
+        "Mohicano Afro (8 % Mohicano / 7 % Afro)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-afro",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-afro",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bald (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sin Cabello (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-bob",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-bob",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Bob (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-braided-pig-tails",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braided Pig Tails (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-braided-pig-tails",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-braids",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braids (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-braids",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-buzz-cut",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Buzz Cut (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-buzz-cut",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corte al Rape (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-curly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Curly (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-curly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rizado (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-hair-bun",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Hair Bun (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-hair-bun",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Moño (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-head-covered",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-head-covered",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-long",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-long",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mohawk",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohawk (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mohawk",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mullet",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-mullet",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-pig-tails",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pig Tails (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-pig-tails",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Colitas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-pixie",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-pixie",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-womens-medium",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-womens-medium",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-womens-short",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/only-womens-short",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Hair Bun (41%)",
+        "Buzz Cut (36%)",
+        "Medium-Length Hair (24%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Moño (41 %)",
+        "Corte al Rape (36 %)",
+        "Medio Largo (24 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Mullet (60% Mullet / 40% Medium-Length Hair)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet de Longitud Media (60 % Mullet / 40 % Medio Largo)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mullet (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pixie (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (39%)",
+        "Buzz Cut (37%)",
+        "Mohawk (24%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (39 %)",
+        "Corte al Rape (37 %)",
+        "Mohicano (24 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (36%)",
+        "Buzz Cut (35%)",
+        "Curly (29%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (36 %)",
+        "Corte al Rape (35 %)",
+        "Rizado (29 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Long Hair (35%)",
+        "Braids (33%)",
+        "Medium-Length Hair (32%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Largo (35 %)",
+        "Trenzas (33 %)",
+        "Medio Largo (32 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braided Pig Tails (59%)",
+        "Mullet (41%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (59 %)",
+        "Mullet (41 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohawk (84%)",
+        "Head Covered (16%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano (84 %)",
+        "Cabeza Cubierta (16 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Head Covered (41%)",
+        "Bob (31%)",
+        "Curly (28%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabeza Cubierta (41 %)",
+        "Bob (31 %)",
+        "Rizado (28 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Mohawk (65% Afro / 35% Mohawk)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Mohicano Afro (65 % Afro / 35 % Mohicano)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Short Hair (55%)",
+        "Hair Bun (18%)",
+        "Pixie (15%)",
+        "Mullet (12%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cabello Corto (55 %)",
+        "Moño (18 %)",
+        "Pixie (15 %)",
+        "Mullet (12 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Braids (71%)",
+        "Short Hair (29%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Trenzas (71 %)",
+        "Cabello Corto (29 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pig Tails (100%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Colitas (100 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium-Length Hair (52%)",
+        "Braids (25%)",
+        "Braided Pig Tails (23%)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Medio Largo (52 %)",
+        "Trenzas (25 %)",
+        "Trenzas (23 %)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Thin Afro (50% Afro / 50% Bald)"
+      ]
+    },
+    {
+      "id": "hair-style/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Afro Fino (50 % Afro / 50 % Sin Cabello)"
+      ]
+    }
+  ]
+}

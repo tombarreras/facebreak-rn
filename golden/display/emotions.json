@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "classifier": "emotions",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "emotions/model/emotions-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (84%)",
+        "Scared (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (84 %)",
+        "Asustada (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (84 %)",
+        "Asustado (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (56%)",
+        "Scared (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (56 %)",
+        "Asustada (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (56 %)",
+        "Asustado (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (80%)",
+        "Serious (20%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (80 %)",
+        "Seria (20 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (80 %)",
+        "Serio (20 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Sad (52%)",
+        "Disgusted (48%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Triste (52 %)",
+        "Disgustada (48 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Triste (52 %)",
+        "Disgustado (48 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Stern (58%)",
+        "Scared (42%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-05",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Severa (58 %)",
+        "Asustada (42 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Severo (58 %)",
+        "Asustado (42 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (89%)",
+        "Scared (11%)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (89 %)",
+        "Asustada (11 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (89 %)",
+        "Asustado (11 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (55%)",
+        "Scared (45%)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (55 %)",
+        "Asustada (45 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (55 %)",
+        "Asustado (45 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (83%)",
+        "Serious (17%)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (83 %)",
+        "Seria (17 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (83 %)",
+        "Serio (17 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (NaN)",
+        "Disgusted (NaN)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (NaN)",
+        "Disgustada (NaN)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (NaN)",
+        "Disgustado (NaN)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (100%)",
+        "Disgusted (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (100 %)",
+        "Disgustada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (100 %)",
+        "Disgustado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-disgusted",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgusted (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-disgusted",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Disgustada (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-disgusted",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgustado (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-happy",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-happy",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-happy",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-sad",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Sad (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-sad",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Triste (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-sad",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Triste (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-scared",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Scared (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-scared",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Asustada (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-scared",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Asustado (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-serious",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Serious (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-serious",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Seria (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-serious",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Serio (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-silly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Silly (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-silly",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Tonta (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-silly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Tonto (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-stern",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Stern (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-stern",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Severa (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-stern",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Severo (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-surprised",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Surprised (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-surprised",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Sorprendida (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-surprised",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sorprendido (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-suspicious",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Suspicious (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-suspicious",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Sospechosa (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-suspicious",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sospechoso (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (52%)",
+        "Sad (48%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (52 %)",
+        "Triste (48 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (52 %)",
+        "Triste (48 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Sad (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Triste (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Triste (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgusted (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Disgustada (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgustado (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (57%)",
+        "Sad (43%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-05",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (57 %)",
+        "Triste (43 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (57 %)",
+        "Triste (43 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Surprised (53%)",
+        "Angry (47%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-06",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Sorprendida (53 %)",
+        "Enojada (47 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sorprendido (53 %)",
+        "Enojado (47 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgusted (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-07",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Disgustada (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgustado (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Suspicious (51%)",
+        "Sad (49%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-08",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Sospechosa (51 %)",
+        "Triste (49 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sospechoso (51 %)",
+        "Triste (49 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Scared (61%)",
+        "Happy (39%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-09",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Asustada (61 %)",
+        "Feliz (39 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Asustado (61 %)",
+        "Feliz (39 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Sad (56%)",
+        "Stern (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-10",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Triste (56 %)",
+        "Severa (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Triste (56 %)",
+        "Severo (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (71%)",
+        "Silly (29%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-11",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (71 %)",
+        "Tonta (29 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (71 %)",
+        "Tonto (29 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgusted (100%)",
+        "Angry (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-12",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Disgustada (100 %)",
+        "Enojada (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Disgustado (100 %)",
+        "Enojado (0 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Silly (76%)",
+        "Stern (24%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-13",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Tonta (76 %)",
+        "Severa (24 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Tonto (76 %)",
+        "Severo (24 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Surprised (68%)",
+        "Sad (32%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-14",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Sorprendida (68 %)",
+        "Triste (32 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Sorprendido (68 %)",
+        "Triste (32 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Silly (75%)",
+        "Happy (25%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-15",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Tonta (75 %)",
+        "Feliz (25 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Tonto (75 %)",
+        "Feliz (25 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (50%)",
+        "Disgusted (50%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (50 %)",
+        "Disgustada (50 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (50 %)",
+        "Disgustado (50 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-happy-silly",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Happy (62%)",
+        "Silly (38%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-happy-silly",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Feliz (62 %)",
+        "Tonta (38 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-happy-silly",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Feliz (62 %)",
+        "Tonto (38 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-tie-third",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Angry (57%)",
+        "Serious (43%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-tie-third",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Enojada (57 %)",
+        "Seria (43 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/top-two-tie-third",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Enojado (57 %)",
+        "Serio (43 %)"
+      ]
+    }
+  ]
+}

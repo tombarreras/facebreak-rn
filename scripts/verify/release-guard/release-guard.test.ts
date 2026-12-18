@@ -18,13 +18,17 @@ const MARKERS = [
   'FACEBREAK_TEST_ASSET_MAP',
   'FACEBREAK_TEST_CATALOGUE',
   'FACEBREAK_TEST_DIAGNOSTICS',
+  'FACEBREAK_TEST_ENTITLEMENT',
+  'FACEBREAK_TEST_LOCALE',
 ];
-/** The 002 surfaces (contracts/test-launch.md): module and marker. */
+/** The 002 and 003 surfaces (contracts/test-launch.md): module and marker. */
 const LIVE_SURFACE_MODULES: Record<string, string> = {
   'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
   'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
   'test-catalogue.ts': 'FACEBREAK_TEST_CATALOGUE',
   'test-diagnostics.tsx': 'FACEBREAK_TEST_DIAGNOSTICS',
+  'test-entitlement.ts': 'FACEBREAK_TEST_ENTITLEMENT',
+  'test-locale.ts': 'FACEBREAK_TEST_LOCALE',
 };
 /** A test-variant bundle that contains every marker. */
 const TEST_BUNDLE = `bundle ${MARKERS.join(' ')}`;
@@ -192,6 +196,8 @@ describe('release-guard', () => {
         'test-asset-maps',
         'test-catalogue',
         'test-diagnostics',
+        'test-entitlement',
+        'test-locale',
       ]);
       expect(report.surfaces.find((s) => s.name === 'fake-frame-source')).toEqual({
         name: 'fake-frame-source',

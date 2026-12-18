@@ -1,0 +1,56 @@
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+import { EXPECTED_LINES_PATH, type ExpectedLines, expectedLinesText, runE2eLines } from './e2e-lines.ts';
+
+const repoRoot = resolve(__dirname, '..', '..');
+
+describe('golden:e2e-lines (003 T060)', () => {
+  let root: string;
+  beforeEach(() => {
+    // A copy of the golden inputs (lock, manifest, references); model and fixture files are not needed.
+    root = mkdtempSync(join(tmpdir(), 'facebreak-e2e-lines-'));
+    cpSync(join(repoRoot, 'golden'), join(root, 'golden'), { recursive: true });
+    mkdirSync(join(root, 'e2e', 'flows'), { recursive: true });
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it('writes e2e/flows/expected-lines.json, byte-identical on a second run', () => {
+    const log: string[] = [];
+    expect(runE2eLines(root, false, (l) => log.push(l))).toBe(0);
+    const first = readFileSync(join(root, ...EXPECTED_LINES_PATH), 'utf8');
+    expect(runE2eLines(root, false, () => undefined)).toBe(0);
+    expect(readFileSync(join(root, ...EXPECTED_LINES_PATH), 'utf8')).toBe(first);
+    expect(log).toEqual(['golden:e2e-lines: wrote e2e/flows/expected-lines.json']);
+  });
+
+  it('--check passes on a fresh file (CRLF or LF) and fails on a stale or missing one', () => {
+    const log: string[] = [];
+    expect(runE2eLines(root, true, (l) => log.push(l))).toBe(1);
+    const path = join(root, ...EXPECTED_LINES_PATH);
+    writeFileSync(path, expectedLinesText(root));
+    expect(runE2eLines(root, true, (l) => log.push(l))).toBe(0);
+    writeFileSync(path, expectedLinesText(root).replace(/\n/g, '\r\n'));
+    expect(runE2eLines(root, true, (l) => log.push(l))).toBe(0);
+    writeFileSync(path, expectedLinesText(root).replace('"version": 1', '"version": 2'));
+    expect(runE2eLines(root, true, (l) => log.push(l))).toBe(1);
+    expect(log.filter((l) => l.includes('stale'))).toHaveLength(2);
+  });
+
+  it('names every catalogue classifier and both Spanish fixtures, with exact or " (" prefix lines', () => {
+    const lines = JSON.parse(expectedLinesText(root)) as ExpectedLines;
+    expect(Object.keys(lines.classifiers)).toHaveLength(11);
+    expect(lines.classifiers['physical-features']).toMatchObject({ patternOnly: true });
+    for (const entry of Object.values(lines.classifiers)) {
+      if ('patternOnly' in entry) continue;
+      expect(entry.en.exact || entry.en.text.endsWith(' (')).toBe(true);
+    }
+    expect(lines.spanish.female.character).toBeDefined();
+    expect(lines.spanish.female.fixture).not.toBe(lines.spanish.male.fixture);
+  });
+
+  it('the committed file is current', () => {
+    expect(runE2eLines(repoRoot, true, () => undefined)).toBe(0);
+  });
+});
