@@ -379,6 +379,19 @@ pattern-only assertions everywhere (would not prove parity, US2).
 - **A-18 Saved IDs.** The stored value is the classifier ID string (`hair-color`), under the key
   `selectedClassifier`. Test catalogue IDs (`test-top-label`) are stored the same way and fall back to
   Age under the default catalogue (FR-034 "unrecognized").
+- **A-19 The implement stage may push the feature branch to record display goldens** (tasks stage).
+  `gh workflow run record-references.yml --ref 003-all-classifiers -f set=display` runs the workflow
+  as it stands on that ref, so the branch with the `display` job, the recorder and `cases.json` must
+  be on GitHub first. Recording is the only way to obtain native-formatter output (A-16), and the
+  display suite cannot pass without it, so the implement stage pushes `003-all-classifiers` (never
+  `main`, never force) for that run and keeps to one watcher polling no more often than every 2
+  minutes. Nothing is merged; the pipeline's PR, CI and Merge stages are unchanged.
+- **A-20 Display goldens and e2e expectations are recorded before the replay suite is required to
+  pass** (tasks stage). The case generator, recorder and workflow (tasks T054-T068) need no rule
+  code, so recording starts in parallel with the rule work of User Story 1; the replay suite then
+  gates the rules. e2e expected first lines are committed as `e2e/flows/expected-lines.json`, written
+  by `golden:e2e-lines`, so the repo test can check the flows against a file instead of re-running
+  the script inside every flow check.
 
 ## Delegated reviews
 
