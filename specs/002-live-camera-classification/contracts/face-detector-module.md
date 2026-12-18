@@ -21,7 +21,9 @@ export function detectFaces(rgba: Uint8Array, width: number, height: number, opt
 ```
 
 The app-side adapter `src/adapters/face-detection/live-detector.ts` binds it to the core port:
-`(frame: Frame) => detectFaces(frame.data, frame.width, frame.height, { performanceMode, minFaceSize: 0.1 })`.
+`(frame: Frame) => detectFaces(copy.data, copy.width, copy.height, { performanceMode, minFaceSize: 0.1 })`,
+where `copy` is the frame scaled down (nearest neighbour) so its longest side is at most 320 px
+(`DETECT_MAX_SIZE`, research A-51); the boxes are scaled back to the frame's size.
 
 ## Native behaviour
 

@@ -27,8 +27,8 @@ describe('admitOnSchedule (research A-40)', () => {
 });
 
 describe('ScheduleThrottle', () => {
-  it('defaults to a 15 ms tolerance', () => {
-    expect(DEFAULT_THROTTLE_TOLERANCE_MS).toBe(15);
+  it('defaults to a 40 ms tolerance (A-51)', () => {
+    expect(DEFAULT_THROTTLE_TOLERANCE_MS).toBe(40);
   });
 
   it('rejects a tolerance as long as the period', () => {

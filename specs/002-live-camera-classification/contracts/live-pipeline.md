@@ -56,10 +56,12 @@ the current face is classified; nothing is queued.
    with `box: null, lines: [], noFace: true` → `'no-face'`.
 4. `crop = expandedBoundingBox(face, frame.width, frame.height, classifier.primaryCropMode)`; publish
    `box = crop` (box and crop are the same rectangle, FR-014).
-5. If the classification throttle is not due at `frame.timestampMs`, or classification is busy with an
-   earlier frame → `'tracked'` (lines unchanged, FR-016). Otherwise mark classification busy until
-   this step ends. The throttle is a 100 ms schedule with a 15 ms tolerance (`ScheduleThrottle`,
-   `throttleToleranceMs`, research A-40): due at once after a reset, then from
+5. If the classification throttle is not due at `frame.timestampMs` → `'tracked'` (lines unchanged,
+   FR-016). If classification is busy with an earlier frame, this frame and face replace the held one
+   (one slot, A-52) → `'tracked'`. Otherwise mark classification busy until this step ends; after this
+   frame's classification, the held face (if still due and from the same reset generation) is
+   classified next, and so on; `reset` discards it. The throttle is a 100 ms schedule with a 40 ms
+   tolerance (`ScheduleThrottle`, `throttleToleranceMs`, research A-40, A-51): due at once after a reset, then from
    `max(due + throttleMs, t + throttleMs - tolerance)` after a classification at `t`.
    Else, for each of the classifier's models: `tensor = buildInputTensor(cropFace(frame, face, cropMode))`,
    `scores = await classify(model, tensor)`; keep the top `topLabels` labels if set (FR-039);

@@ -498,6 +498,24 @@ Added during implementation (iteration 1):
   frame's timestamp to the timestamp of the frame whose result was published; the first result
   normally comes from that same frame, so the strip showed 0 ms. The pipeline now records the clock
   time at publication (`now`, default `Date.now`, the clock frame timestamps use).
+- **A-51 Detection on a 320 px copy; 40 ms throttle tolerance** (T105, A54 measurements 2026-12-18).
+  With A-49 the A54 gave 7.7 box updates and 6.9 results a second: ML Kit took 91 ms on the 360x480
+  frame, and a classification could only start when a detection finished. Two changes:
+  - `live-detector.ts` hands ML Kit a nearest-neighbour copy whose longest side is 320 px
+    (`DETECT_MAX_SIZE`) and scales the boxes back. ML Kit then takes about 33 ms. Classification still
+    crops the 360x480 frame, so crops keep native's detail (A-12). The 0.1 minimum face size is a
+    ratio, so it is unchanged. Rejected: 320 px frames for everything (crops lose a third of their
+    detail).
+  - The throttle tolerance rises from 15 to 40 ms. Detections finish about every 70 ms, so with
+    15 ms a result always waited two detections (138 ms, 7.2 a second). With 40 ms consecutive
+    results are at least 60 ms apart, and the schedule still caps the long-run rate at 10 a second
+    (FR-016, amended).
+- **A-52 The latest due face is held while classification is busy** (T105). With A-51 alone the A54
+  gave 14 box updates but still 7.2 results a second: classification (about 60 ms plus crop and
+  publication) was often still busy when the next detection finished, and that face was only
+  tracked. The pipeline now keeps the latest due face detected meanwhile in one slot, replaced by
+  each newer one, and classifies it as soon as the stage is free. It is never a queue: one frame at
+  most, at most one detection old; a reset discards it. FR-015 is amended again.
 
 ## Delegated reviews
 
@@ -559,11 +577,30 @@ Until T104 and T105 land:
 - SC-002: **not met** on the A54: about 4.5 results a second and box updates no faster (both wait
   for detection). T105 overlaps detection of the next frame with classification of the current one.
 
+Reference device, 2026-12-18 (T104, T105): same A54, arm64 test build of 4034751 plus each change
+below, real back camera pointed at a face photo on a monitor, Age classifier, 30 s per run. Rates
+are timing-log samples over the run; "strip" is the diagnostics strip at the end.
+
+| Build | ML Kit (native) | Box updates/s | AgeModel5 | Results/s | First result (strip) |
+|-------|-----------------|---------------|------------|-----------|----------------------|
+| A-49 (two stages) | 91 ms | 7.7 | 59 ms | 6.9 (strip 8.0) | 249 ms |
+| A-49 + 320 px frames everywhere (experiment, rejected) | 33 ms | 14.5 | 54 ms | 7.3 (strip 7.5) | 197 ms |
+| A-51 (320 px detection copy, 40 ms tolerance) | 35 ms | 14.0 | 60 ms | 7.2 | not read |
+| A-51 + A-52 (held face) | 33 ms | 13.1 | 54 ms | **8.7** (strip 8.5) | **163 ms** |
+
+With A-51 and A-52: median gap between results 102 ms (p90 147 ms), frame conversion 24 ms, no crash.
+- SC-001 (first result within 1 s): **met**, 163 ms (A-50 clock time; 249 ms and 197 ms in the
+  earlier builds).
+- SC-002 (at least 8 results/s and 10 box updates/s): **met**, 8.7 results and 13.1 box updates a
+  second.
+
+CI note (run 50171900731, 4034751): `e2e-android-16kb` failed `live-age` once (first result after
+2.6 s, past the 5 s step's remaining time; then an ML Kit SIGSEGV on its `MLHandler` thread after a
+rotation) and passed on a rerun with no retry. Detection ran about 12 times a second there against
+about once a second before A-49. Watch for a repeat.
+
 Still to do on the reference device:
-- SC-001 (first result within 1 s): not measured.
-- SC-002 (at least 8 results/s and 10 box updates/s): not measured. Design check after review (A-40,
-  A-41): 30 fps frames on the 100 ms schedule give 10 results a second in the pipeline tests, with
-  evenly spaced and jittered timestamps.
+- SC-001 and SC-002: measured 2026-12-18, both met (table above).
 - SC-003 (60 s without a visible stall): not measured.
 - SC-004 (live preview within 2 s after granting in Settings): not measured.
 - SC-007 (box back on the face within 1 s after rotation): not measured.

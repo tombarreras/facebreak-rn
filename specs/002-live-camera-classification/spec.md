@@ -343,9 +343,14 @@ result and box are visible → rotate back → assert the same.
   and classification, and each holds at most one frame. A frame that finds detection busy is
   dropped; a frame detected while classification is busy updates the box but is not classified.
   Nothing is queued, so latency still cannot build up. On the reference device detection and
-  classification one after the other took about 150 ms, short of SC-002.)
+  classification one after the other took about 150 ms, short of SC-002. Amended 2026-12-18,
+  research A-52: a due face detected while classification is busy is held in one slot, replaced by
+  each newer one, and classified as soon as the stage is free; a reset discards it.)
 - **FR-016**: The active classifier MUST run at most once every 100 ms (native parity). Between runs,
   the box MUST still follow the latest detected face and the last result MUST stay displayed.
+  (Amended 2026-12-18, research A-51: "at most once every 100 ms" is a schedule, at most 10 runs a
+  second over any run of them, with consecutive runs at least 60 ms apart so a run is not lost to
+  detection timing.)
 - **FR-017**: The displayed result MUST be computed from the mean of each label's score over all
   classifications whose timestamps fall within the analysis window, then passed to the classifier's
   display rule. The window length is the "Analysis time" setting from 007 (default 5 s).

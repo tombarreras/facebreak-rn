@@ -33,7 +33,7 @@ export interface LivePipelineOptions {
   readonly messages: Messages;
   /** Default 100 (FR-016). */
   readonly throttleMs?: number;
-  /** Frame-timing jitter the throttle absorbs; default 15 (research A-40). */
+  /** How early a classification may start against the schedule; default 40 (research A-40, A-51). */
   readonly throttleToleranceMs?: number;
   /**
    * Box-width filter applied after detection; default 0, because the detector already applies
@@ -78,6 +78,13 @@ export function keepTopLabels(scores: Scores, count: number): Record<string, num
   return out;
 }
 
+interface ClassifyJob {
+  readonly frame: Frame;
+  readonly face: Rect;
+  readonly classifier: ClassifierDefinition;
+  readonly generation: number;
+}
+
 export class LivePipeline {
   private readonly ports: LivePipelinePorts;
   private classifier: ClassifierDefinition;
@@ -91,10 +98,17 @@ export class LivePipeline {
   /**
    * The two stages (FR-015 as amended 2026-12-17, research A-49): one frame in detection and one face
    * in classification at most. A frame that finds detection busy is dropped; a frame whose detection
-   * finishes while classification is busy keeps its box but is not classified. Nothing is queued.
+   * finishes while classification is busy keeps its box, and if due is held in one slot (A-52).
+   * Nothing is queued.
    */
   private detecting = false;
   private classifying = false;
+  /**
+   * The latest due face detected while classification was busy (A-52): one slot, replaced by each
+   * newer one and taken as soon as classification is free, so a result does not wait for the next
+   * detection. Never a queue: it holds at most one frame, at most one detection old.
+   */
+  private held: ClassifyJob | null = null;
   private readonly now: () => number;
   /** Incremented by every reset; a frame started before a reset never publishes after it. */
   private generation = 0;
@@ -146,22 +160,45 @@ export class LivePipeline {
     }
     if (typeof detected === 'string') return detected;
     // A classification is due on a 100 ms schedule (FR-016, A-40) and runs only when the stage is free.
-    if (!this.throttle.isDue(frame.timestampMs) || this.classifying) return 'tracked';
+    if (!this.throttle.isDue(frame.timestampMs)) return 'tracked';
+    const job: ClassifyJob = { frame, face: detected.face, classifier: detected.classifier, generation };
+    if (this.classifying) {
+      this.held = job;
+      return 'tracked';
+    }
     if (this.modelError) return 'failed';
     this.classifying = true;
     try {
-      return await this.classifyFace(frame, detected.face, detected.classifier, generation);
+      const outcome = await this.runClassification(job);
+      // A face that became due while this one was classified goes next (A-52); its own process()
+      // call already resolved as 'tracked'.
+      for (let next = this.takeHeld(); next !== null; next = this.takeHeld()) await this.runClassification(next);
+      return outcome;
+    } finally {
+      this.classifying = false;
+    }
+  }
+
+  private takeHeld(): ClassifyJob | null {
+    const job = this.held;
+    this.held = null;
+    if (job === null || job.generation !== this.generation || this.modelError || !this.throttle.isDue(job.frame.timestampMs)) return null;
+    return job;
+  }
+
+  private async runClassification({ frame, face, classifier, generation }: ClassifyJob): Promise<FrameOutcome> {
+    try {
+      return await this.classifyFace(frame, face, classifier, generation);
     } catch {
       // Defensive: a bug in a display rule must not break the frame loop.
       return generation === this.generation ? this.fail(frame) : 'dropped';
-    } finally {
-      this.classifying = false;
     }
   }
 
   /** Clears the window, the lines, the throttle and the failure tracker (FR-018, SC-005). */
   reset(reason: ResetReason): void {
     this.generation += 1;
+    this.held = null;
     this.window.clear();
     this.throttle.clear();
     this.firstFailureAtMs = null;

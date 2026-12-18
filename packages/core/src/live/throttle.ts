@@ -9,8 +9,13 @@
 // - the n-th admitted time is at least `(n - 1) * periodMs - toleranceMs` after the first, so the
 //   long-run rate never exceeds 1000 / periodMs per second.
 
-/** Frame-timing jitter the classification throttle absorbs: about half a 30 fps frame interval. */
-export const DEFAULT_THROTTLE_TOLERANCE_MS = 15;
+/**
+ * How early a classification may start against its schedule. Classification can only start when a
+ * detection finishes (FR-015, A-49), and on the reference device detections finish about every 70 ms:
+ * with a 15 ms tolerance (A-40) every result waited two detections, 7.2 a second. 40 ms admits the
+ * first detection after 60 ms, and the schedule still caps the long-run rate at 10 a second (A-51).
+ */
+export const DEFAULT_THROTTLE_TOLERANCE_MS = 40;
 
 /**
  * Returns the next due time if `nowMs` is admitted, or undefined if it is too early. `dueMs` is the

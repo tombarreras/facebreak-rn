@@ -77,16 +77,16 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
     expect(h.pipeline.state.noFace).toBe(false);
   });
 
-  // FR-016 on a 100 ms schedule with 15 ms of timing tolerance (research A-40): a run is due 85 ms
+  // FR-016 on a 100 ms schedule with 40 ms of tolerance (research A-40, A-51): a run is due 60 ms
   // after the first, then every 100 ms of schedule; earlier frames are only tracked.
   it('tracked: classify on a 100 ms schedule, box updated on every face frame (FR-016, A-40)', async () => {
     const h = harness();
     const outcomes = [];
-    for (const t of [0, 50, 84, 85, 150, 169, 170, 184, 185]) outcomes.push(await h.pipeline.process(frame(t)));
-    expect(outcomes).toEqual(['classified', 'tracked', 'tracked', 'classified', 'tracked', 'tracked', 'tracked', 'tracked', 'classified']);
+    for (const t of [0, 50, 59, 60, 140, 159, 160]) outcomes.push(await h.pipeline.process(frame(t)));
+    expect(outcomes).toEqual(['classified', 'tracked', 'tracked', 'classified', 'tracked', 'tracked', 'classified']);
     expect(h.classify).toHaveBeenCalledTimes(3);
-    expect(h.pipeline.state.metrics.processedFrames).toBe(9);
-    expect(h.states.filter((s) => s.box !== null).length).toBeGreaterThanOrEqual(9);
+    expect(h.pipeline.state.metrics.processedFrames).toBe(7);
+    expect(h.states.filter((s) => s.box !== null).length).toBeGreaterThanOrEqual(7);
   });
 
   // SC-002: at least 8 results a second from camera frames at the default rate, with the jitter of
@@ -103,10 +103,23 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
       if ((await h.pipeline.process(frame(t))) === 'classified') classifiedAt.push(t);
     }
     expect(classifiedAt.length).toBeGreaterThanOrEqual(8 * seconds);
-    expect(classifiedAt.length).toBeLessThanOrEqual(10 * seconds);
+    // The n-th run is at least (n - 1) * 100 - 40 ms after the first, so a window can hold one more.
+    expect(classifiedAt.length).toBeLessThanOrEqual(10 * seconds + 1);
     const gaps = classifiedAt.slice(1).map((t, i) => t - (classifiedAt[i] ?? 0));
-    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(85);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(60);
     expect(Math.max(...gaps)).toBeLessThan(125);
+  });
+
+  // A-51: classification can only start when a detection finishes, about every 70 ms on the
+  // reference device (with 33 ms detections on a 320 px copy). Each such frame must not wait for
+  // the next detection after it is due.
+  it.each([60, 69, 80])('classifies at least 8 times a second when detections finish every %i ms (SC-002, A-51)', async (interval) => {
+    const h = harness();
+    let classified = 0;
+    const seconds = 5;
+    for (let t = 0; t < seconds * 1000; t += interval) if ((await h.pipeline.process(frame(t))) === 'classified') classified++;
+    expect(classified).toBeGreaterThanOrEqual(8 * seconds);
+    expect(classified).toBeLessThanOrEqual(10 * seconds + 1);
   });
 
   it('failed: a detection or inference error drops the frame and keeps the lines', async () => {
@@ -145,7 +158,7 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
     const first = h.pipeline.process(frame(0));
     await new Promise((resolve) => setImmediate(resolve));
     expect(h.classify).toHaveBeenCalledTimes(1);
-    // The classifier is busy: the next frame is still detected and boxed, but not classified or queued.
+    // The classifier is busy: the next frame is still detected and boxed, and held (A-52), not queued.
     const second = h.pipeline.process(frame(120, 1));
     await expect(second).resolves.toBe('tracked');
     expect(h.detect).toHaveBeenCalledTimes(2);
@@ -159,10 +172,38 @@ describe('LivePipeline per-frame outcomes (contracts/live-pipeline.md)', () => {
     release({ a: 1 });
     await expect(first).resolves.toBe('classified');
     expect(h.pipeline.state.lines).toEqual(['a=1']);
-    releaseDetect([FACE]);
-    // Due (120 ms after the first run) and the classifier is free again: it classifies.
-    await expect(third).resolves.toBe('classified');
+    // The held frame (120 ms, due) was classified as soon as the stage was free (A-52).
     expect(h.classify).toHaveBeenCalledTimes(2);
+    expect(h.classify.mock.calls[1]?.[1]).toEqual(buildInputTensor(cropFace(frame(120, 1), FACE, 'shoulders')));
+    releaseDetect([FACE]);
+    // 130 ms is not due yet after the run at 120 ms: tracked only.
+    await expect(third).resolves.toBe('tracked');
+    expect(h.classify).toHaveBeenCalledTimes(2);
+  });
+
+  it('holds only the latest due face while classification is busy, and a reset discards it (A-52)', async () => {
+    const h = harness();
+    let release: (s: Scores) => void = () => undefined;
+    h.classify.mockImplementationOnce(() => new Promise<Scores>((resolve) => (release = resolve)));
+    const first = h.pipeline.process(frame(0));
+    await new Promise((resolve) => setImmediate(resolve));
+    await expect(h.pipeline.process(frame(100, 1))).resolves.toBe('tracked');
+    await expect(h.pipeline.process(frame(170, 2))).resolves.toBe('tracked');
+    release({ a: 1 });
+    await expect(first).resolves.toBe('classified');
+    // Only the newer of the two held faces is classified.
+    expect(h.classify).toHaveBeenCalledTimes(2);
+    expect(h.classify.mock.calls[1]?.[1]).toEqual(buildInputTensor(cropFace(frame(170, 2), FACE, 'shoulders')));
+
+    let releaseAgain: (s: Scores) => void = () => undefined;
+    h.classify.mockImplementationOnce(() => new Promise<Scores>((resolve) => (releaseAgain = resolve)));
+    const fourth = h.pipeline.process(frame(300, 3));
+    await new Promise((resolve) => setImmediate(resolve));
+    await expect(h.pipeline.process(frame(400, 4))).resolves.toBe('tracked');
+    h.pipeline.reset('retry');
+    releaseAgain({ a: 1 });
+    await expect(fourth).resolves.toBe('dropped');
+    expect(h.classify).toHaveBeenCalledTimes(3);
   });
 
   it('a reset while one frame is classified and the next is detected publishes neither stale result (T105)', async () => {
