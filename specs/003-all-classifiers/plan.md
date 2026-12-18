@@ -63,7 +63,7 @@ table entries, ~3,000 display golden cases (estimate: synthetic set × locales �
 flows, 2 new test-only surfaces.
 
 No NEEDS CLARIFICATION remains: every open point is settled in [research.md](research.md) (§1 to §12,
-A-1 to A-18).
+A-1 to A-20).
 
 ## Constitution Check
 
@@ -71,7 +71,7 @@ A-1 to A-18).
 
 | Principle | Requirement | How this plan complies | Status |
 |-----------|-------------|------------------------|--------|
-| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | The spec is clarified (Session 2026-12-18, research A-1 to A-4) and its checklist passes. The plan adds no behaviour beyond the spec; interpretations (production English until 008, entitlement constant before 006, Gender-form failure handling, float32 averaging, "Trace of " kept untranslated) are recorded as assumptions A-5 to A-18. Changes to 002's seams (`ClassifierDefinition`, `PickerEntry`, `Messages` keys, `LivePipeline` options) are the ones 002's contracts reserved for 003 | PASS |
+| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | The spec is clarified (Session 2026-12-18, research A-1 to A-4) and its checklist passes. The plan adds no behaviour beyond the spec; interpretations (production English until 008, entitlement constant before 006, Gender-form failure handling, float32 averaging, "Trace of " kept untranslated) are recorded as assumptions A-5 to A-20. Changes to 002's seams (`ClassifierDefinition`, `PickerEntry`, `Messages` keys, `LivePipeline` options) are the ones 002's contracts reserved for 003 | PASS |
 | **II. Pure TypeScript Core** | Logic in the core; no RN/Expo/native imports; Jest in Node; thin adapters; every core module tested | Catalogue, every display rule, percent formatting, display names, gender-form choice, gendered-locale list, entitlement rule, picker entries, framing rule, selection state machine and display-golden case generation and comparison live in `packages/core/src/{classifiers,i18n,preferences,golden}/`, each with `*.test.ts`. Adapters only read/write the preferences file, render the crown and framing texts, and read launch arguments. The existing `core-boundary` check enforces it | PASS |
 | **III. Injectable Camera Pipeline** | Injected frames through the same interface as the camera; camera features testable without a camera | All classifiers run through 002's `LivePipeline` on `Frame`s from any `FrameSource`; the gender-form run uses the same `classify` port. Every flow uses the fake source; entitlement and locale are injectable in test builds (new launch arguments) | PASS |
 | **IV. Golden-Output Model Tests** | Shipped models have golden tests; they pass before runtime/preprocessing/postprocessing changes merge; intentional output changes called out | All 14 models keep 001's model and pipeline goldens, unchanged and gating on both platforms (FR-025). This feature changes postprocessing (display rules), so it adds display-text goldens recorded from the native formatter, in the verify gate (FR-021, FR-022); the only deviations are the named D5/D6 exceptions (FR-024). The float32 averaging change (A-10) does not affect single-frame goldens. Re-recording is a documented command whose diff is reviewed | PASS |
@@ -113,7 +113,7 @@ Still PASS. Known risks, tracked and not exceptions:
 specs/003-all-classifiers/
 ├── spec.md
 ├── plan.md              # this file
-├── research.md          # decisions §1-§12, assumptions A-1..A-18, delegated reviews
+├── research.md          # decisions §1-§12, assumptions A-1..A-20, delegated reviews
 ├── data-model.md        # catalogue, vectors, context, goldens, selection state machine
 ├── quickstart.md        # validation scenarios
 ├── contracts/
