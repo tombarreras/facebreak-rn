@@ -189,6 +189,21 @@ describe('003 classifier flows', () => {
     expect(premiumSection).toContain('{"assertVisible":{"id":"framing-entertainment"}}');
   });
 
+  it('classifiers-premium.yaml shows each premium classifier result within 2 s under premium (SC-004)', () => {
+    const steps = stepsOf('classifiers-premium.yaml');
+    const premiumStart = steps.findIndex((s) => 'launchApp' in s && (s.launchApp as { arguments?: Record<string, string> }).arguments?.entitlement === 'premium');
+    expect(premiumStart).toBeGreaterThan(0);
+    const premiumSteps = steps.slice(premiumStart);
+    const premiumTaps = tapped(premiumSteps).filter((id) => id?.startsWith('classifier-option-'));
+    expect(premiumTaps).toEqual(expect.arrayContaining(['classifier-option-ancestry', 'classifier-option-character-flaws']));
+    for (const [id, name] of [['ancestry', 'Ancestry'], ['character-flaws', 'Character Flaws']] as const) {
+      const tap = premiumSteps.findIndex((s) => 'tapOn' in s && (s.tapOn as { id?: string }).id === `classifier-option-${id}`);
+      const wait = resultWaits(premiumSteps.slice(tap + 1))[0];
+      expect(wait?.visible?.text?.startsWith(`${name}\\.`)).toBe(true);
+      expect(wait?.timeout).toBeLessThanOrEqual(2000);
+    }
+  });
+
   it('classifier-persistence.yaml relaunches without clearState to restore Emotions, and checks the locked premium case (T105)', () => {
     const steps = stepsOf('classifier-persistence.yaml');
     const l = launches(steps);

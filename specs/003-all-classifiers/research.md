@@ -281,8 +281,8 @@ change and counted as results).
 ## 11. End-to-end flows (Principle V, SC-004 to SC-007)
 
 **Decision**: five new Maestro flows (see contracts/test-launch.md), all on the fake source:
-`classifiers-free.yaml` (US1, US4 without Ancestry, SC-004 per classifier), `classifiers-parity.yaml`
-(US2: exact expected first lines), `classifiers-premium.yaml` (US3, US4, SC-005, SC-007),
+`classifiers-free.yaml` (US1, US4 without Ancestry, SC-004 per free classifier), `classifiers-parity.yaml`
+(US2: exact expected first lines), `classifiers-premium.yaml` (US3, US4, SC-004 for the premium ones, SC-005, SC-007),
 `classifier-persistence.yaml` (US5, SC-006) and `classifiers-spanish.yaml` (US6). Expected first lines
 in the parity and Spanish flows are not typed by hand: `npm run golden:e2e-lines` renders the
 classifier's rule on each e2e-stable fixture's recorded pipeline scores (in every reference set) and
@@ -445,6 +445,14 @@ pattern-only assertions everywhere (would not prove parity, US2).
   that every stub has the same exports; the behaviour of the new stubs (`test-locale` returns `en`,
   `test-entitlement` reports `free`) is tested in `src/testing-stub/*.test.ts` like the 001 stubs,
   because the tooling project cannot import TypeScript modules dynamically.
+
+- **A-29 SC-004 for the premium classifiers is proven in `classifiers-premium.yaml`** (review
+  finding). SC-004 covers all eleven classifiers, so step 3 (`entitlement: premium`) waits at most
+  2000 ms for the Ancestry result and, after Gender, selects Character Flaws and waits at most
+  2000 ms for its result (with `premium-requests` still `0` and only the entertainment framing line).
+  `classifiers-free.yaml` keeps the eight non-Age free classifiers; Age is the launch result. The
+  parity flows keep their 10 s waits because they prove first-line parity, not timing. A repo test
+  (`tests/repo/e2e-flows.test.ts`) checks the two premium waits stay within 2 s.
 
 ## Delegated reviews
 

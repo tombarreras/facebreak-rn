@@ -60,7 +60,7 @@ platforms.
 |---|---|---|
 | `classifiers-free.yaml` | US1, US4, SC-004 | each free classifier's pattern within 2 s; framing line on every result |
 | `classifiers-parity.yaml` | US2 | the computed native first line on stable fixtures |
-| `classifiers-premium.yaml` | US3, US4, SC-005, SC-007 | markers, locked choice keeps Age and counts a premium request; Ancestry line only on Ancestry |
+| `classifiers-premium.yaml` | US3, US4, SC-004, SC-005, SC-007 | markers, locked choice keeps Age and counts a premium request; each premium result within 2 s; Ancestry line only on Ancestry |
 | `classifier-persistence.yaml` | US5, SC-006 | Emotions restored after relaunch; Age after clear; locked saved premium → Age |
 | `classifiers-spanish.yaml` | US6 | `Femenina (` / `Masculino (`; feminine Character line |
 

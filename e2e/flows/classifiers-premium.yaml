@@ -219,7 +219,8 @@ name: classifiers-premium
     id: classifier-picker
     text: ".*Age.*"
 # Step 3: premium. No crown; Ancestry shows its result with both framing lines; Gender drops the
-# Ancestry line.
+# Ancestry line; Character Flaws shows its result. Both premium results appear within 2 s of being
+# chosen (SC-004 covers all eleven classifiers, the premium ones included).
 - launchApp:
     clearState: true
     arguments:
@@ -271,7 +272,7 @@ name: classifiers-premium
     visible:
       id: live-result
       text: "Ancestry\\. .+ \\(\\d+%\\).*"
-    timeout: 5000
+    timeout: 2000
 - assertVisible:
     id: premium-requests
     text: "0"
@@ -293,6 +294,27 @@ name: classifiers-premium
       id: live-result
       text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
     timeout: 2000
+- assertVisible:
+    id: framing-entertainment
+- assertNotVisible:
+    id: framing-ancestry
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character-flaws
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Character Flaws\\. .+ \\(\\d+%\\).*"
+    timeout: 2000
+- assertVisible:
+    id: premium-requests
+    text: "0"
 - assertVisible:
     id: framing-entertainment
 - assertNotVisible:

@@ -54,7 +54,7 @@ Per classifier with a stable fixture (research A-13): `launchApp` `clearState` w
 the classifier → `live-result` contains the *(computed)* first line. Character Flaws and Physical
 Features use patterns. Split into two files if a run exceeds the 3-minute Android budget.
 
-### `classifiers-premium.yaml` (US3, US4, SC-005, SC-007)
+### `classifiers-premium.yaml` (US3, US4, SC-004, SC-005, SC-007)
 1. `entitlement: free` → picker shows 11 options in FR-002 order; `classifier-option-ancestry-premium`
    and `classifier-option-character-flaws-premium` visible, no other `-premium` → tap Ancestry →
    `premium-requests` = `1`, picker label still contains "Age", `live-result` matches the Age pattern.
@@ -62,7 +62,9 @@ Features use patterns. Split into two files if a run exceeds the 3-minute Androi
    `premium-requests`.
 3. `entitlement: premium` → no `-premium` element → choose Ancestry → `live-result` matches
    `.+ \(\d+%\)`, `framing-entertainment` and `framing-ancestry` visible → choose Gender →
-   `framing-ancestry` not visible, `framing-entertainment` visible.
+   `framing-ancestry` not visible, `framing-entertainment` visible → choose Character Flaws →
+   `live-result` matches `Character Flaws\. .+ \(\d+%\)`, `premium-requests` = `0`. The Ancestry
+   and Character Flaws results are each waited for with a 2000 ms timeout (SC-004, research A-29).
 
 ### `classifier-persistence.yaml` (US5, SC-006)
 `clearState` → Age pattern → choose Emotions → `launchApp` without `clearState` → picker label contains
