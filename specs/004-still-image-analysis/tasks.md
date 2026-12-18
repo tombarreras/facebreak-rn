@@ -344,3 +344,7 @@ open-failure and Live. Stop and validate: `npm run verify:fast` and `still-galle
 - The native repository is only read.
 - The US1 "Share visible" step and FR-014 are added by 005; the US4 Settings Maestro step by 007
   (research A-16, A-17).
+
+## Phase 9: Convergence
+
+- [ ] T092 Make every way of leaving the still screen go through `live-tapped` so the image is discarded and its working copy deleted: today only `bar-live` and Android `BackHandler` dispatch it, so the iOS interactive edge-swipe back on `/still` (native-stack default) pops the route with the image still held in the store and `Paths.cache/still/<token>.jpg` left on disk, and the next live `bar-gallery`/`bar-take-picture` push then re-shows the old image without opening the picker (`useStillSession` acquires only when `image === null`). Disable the swipe-back for the still route (`<Stack.Screen name="still" options={{ gestureEnabled: false }} />` in `app/_layout.tsx` or `app/still.tsx`, which also stops the edge swipe competing with the pan gesture) and, as a backstop, dispatch `live-tapped` from a `beforeRemove`/unmount-on-pop listener in `app/still.tsx` when the route is removed for any reason other than the `exit-to-live` effect. Cover with `src/ui/still/still-screen.test.tsx` (route removal without `bar-live` dispatches `live-tapped`, emits `close-image` + `delete-file`, and a later `/still?source=library` focus issues `acquire-requested`) per FR-009, FR-022, US1/AC8, US5/AC4 (partial)
