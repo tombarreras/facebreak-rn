@@ -1,0 +1,59 @@
+# 002 US3, US4 (contracts/test-launch.md § live-controls.yaml): the classifier picker and the lens
+# switch. testIDs: contracts/live-screen.md § Stable testIDs.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: live-controls
+---
+# Step 1 (US3): the test catalogue; choosing the locked entry opens premium and keeps Age.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      catalogue: test
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- assertVisible:
+    id: classifier-option-age
+    selected: true
+- tapOn:
+    id: classifier-option-test-locked
+- extendedWaitUntil:
+    visible:
+      id: premium-requests
+      text: "1"
+    timeout: 5000
+- assertVisible:
+    id: classifier-picker
+    text: ".*Age.*"
+# Step 2 (US4): both cameras; the switch moves to the back lens and the result comes back.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      cameras: front,back
+- extendedWaitUntil:
+    visible:
+      id: switch-lens
+    timeout: 60000
+- assertVisible:
+    id: active-lens
+    text: front
+- tapOn:
+    id: switch-lens
+- extendedWaitUntil:
+    visible:
+      id: active-lens
+      text: back
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 5000
+- takeScreenshot: live-controls-end

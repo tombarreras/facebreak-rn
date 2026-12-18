@@ -22,10 +22,20 @@ const VARIANTS: Record<AppVariant, { name: string; idSuffix: string }> = {
  * CommonComponentRegistrar, VisionCommonRegistrar) by reflection; without these rules R8 removes
  * their constructors and face detection fails at runtime ("Invalid component registrar").
  */
+/**
+ * Android minimum: 26 (Android 8.0), above Expo's default 24. VisionCamera passes RGB frames to JS as
+ * HardwareBuffer-backed ArrayBuffers on Android 9+, and Nitro builds that path only for API 26 and up;
+ * with 24 every real-camera frame threw (002 research A-47).
+ */
+export const ANDROID_MIN_SDK = 26;
+
 export const ANDROID_PROGUARD_RULES = [
   '-keep class com.google.mlkit.** { *; }',
   '-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }',
 ].join('\n');
+
+/** iOS camera usage text (002 contracts/live-screen.md § Strings, reviewed under Delegated reviews). */
+export const CAMERA_USAGE_DESCRIPTION = 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.';
 
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
@@ -74,7 +84,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
   const iosCcache = variant === 'test' && env.FACEBREAK_IOS_CCACHE === '1';
   const plugins: NonNullable<ExpoConfig['plugins']> = [
     'expo-router',
-    ['expo-build-properties', { android: { extraProguardRules: ANDROID_PROGUARD_RULES }, ios: iosCcache ? { ccacheEnabled: true } : {} }],
+    ['expo-build-properties', { android: { minSdkVersion: ANDROID_MIN_SDK, extraProguardRules: ANDROID_PROGUARD_RULES }, ios: iosCcache ? { ccacheEnabled: true } : {} }],
     'react-native-fast-tflite',
   ];
   if (variant === 'development') plugins.push('expo-dev-client');
@@ -85,7 +95,8 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     slug: 'facebreak',
     scheme: 'facebreak',
     version: '1.55.0',
-    orientation: 'portrait',
+    // 002 A-21: the live screen follows the device in portrait and landscape, as the native app.
+    orientation: 'default',
     userInterfaceStyle: 'automatic',
     android: {
       package: appId,
@@ -96,7 +107,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       bundleIdentifier: appId,
       supportsTablet: false,
       infoPlist: {
-        NSCameraUsageDescription: 'FaceBreak uses the camera to analyse faces on this device.',
+        NSCameraUsageDescription: CAMERA_USAGE_DESCRIPTION,
       },
     },
     plugins,

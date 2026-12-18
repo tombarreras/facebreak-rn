@@ -48,8 +48,11 @@ const config: Config = {
     {
       displayName: 'app',
       preset: 'jest-expo',
-      roots: ['<rootDir>/src'],
-      testMatch: ['<rootDir>/src/**/*.test.ts', '<rootDir>/src/**/*.test.tsx'],
+      roots: ['<rootDir>/src', '<rootDir>/modules'],
+      testMatch: ['<rootDir>/src/**/*.test.ts', '<rootDir>/src/**/*.test.tsx', '<rootDir>/modules/**/*.test.ts'],
+      // App code that imports the local face-detector module gets its Jest mock; the module's own
+      // test imports './index' directly and is not redirected (002 tasks T003, T009).
+      moduleNameMapper: { '(.*)/modules/face-detector$': '<rootDir>/modules/face-detector/__mocks__/index.ts' },
       transformIgnorePatterns: appIgnore,
     },
     {

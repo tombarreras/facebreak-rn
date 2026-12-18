@@ -29,6 +29,13 @@ describe('createFrameSource', () => {
     expect(source.id).toBe('synthetic/gradient');
   });
 
+  it('passes the lens to the source (002 T079)', () => {
+    createFrameSource({ kind: 'fake', fixtureId: 'synthetic/gradient' }, 'test', 'front');
+    expect(FakeMock).toHaveBeenCalledWith({ fixtureId: 'synthetic/gradient', lens: 'front' });
+    createFrameSource({ kind: 'camera', fps: 15 }, 'production', 'back');
+    expect(CameraMock).toHaveBeenCalledWith({ fps: 15, lens: 'back' });
+  });
+
   it.each(['test', 'production'] as const)('returns a CameraFrameSource for camera in %s', (variant) => {
     const source = createFrameSource({ kind: 'camera' }, variant);
     expect(CameraMock).toHaveBeenCalledTimes(1);

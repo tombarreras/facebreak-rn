@@ -1,0 +1,68 @@
+# 002 US2, US4 AC4 (contracts/test-launch.md § live-permission.yaml): the injected permission
+# states show the explanation, denied, blocked and no-camera screens. testIDs:
+# contracts/live-screen.md § Stable testIDs.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: live-permission
+---
+# Step 1: not asked yet; the fake prompt grants.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      cameraPermission: not-asked
+      permissionAnswer: grant
+- extendedWaitUntil:
+    visible:
+      id: permission-explanation
+    timeout: 60000
+- tapOn:
+    id: permission-continue
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 10000
+# Step 2: refused before.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      cameraPermission: denied
+- extendedWaitUntil:
+    visible:
+      id: permission-denied
+    timeout: 60000
+- assertVisible:
+    id: permission-ask-again
+- assertNotVisible:
+    id: switch-lens
+# Step 3: refused permanently.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      cameraPermission: permanently-denied
+- extendedWaitUntil:
+    visible:
+      id: permission-blocked
+    timeout: 60000
+- assertVisible:
+    id: permission-open-settings
+# Step 4 (US4 AC4): no camera; the permission is never asked for.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      cameras: none
+      cameraPermission: not-asked
+- extendedWaitUntil:
+    visible:
+      id: no-camera
+    timeout: 60000
+- assertNotVisible:
+    id: permission-explanation
+- takeScreenshot: live-permission-end

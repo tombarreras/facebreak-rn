@@ -84,12 +84,14 @@ export class FrameSourceController {
 
   /**
    * Emits one RGBA frame with the next sequence number. Ignored unless the source is starting or
-   * running; the first frame moves `starting` to `running`.
+   * running; the first frame moves `starting` to `running`. `capturedAtMs` (same clock as `now`)
+   * stamps the frame with its capture time instead of the time it reached JavaScript; timestamps
+   * stay monotonic either way.
    */
-  emit(pixels: { readonly width: number; readonly height: number; readonly data: Uint8Array }): Frame | undefined {
+  emit(pixels: { readonly width: number; readonly height: number; readonly data: Uint8Array }, capturedAtMs?: number): Frame | undefined {
     if (this.currentState !== 'starting' && this.currentState !== 'running') return undefined;
     this.apply('first-frame');
-    const timestampMs = Math.max(this.now(), this.lastTimestamp);
+    const timestampMs = Math.max(capturedAtMs ?? this.now(), this.lastTimestamp);
     this.lastTimestamp = timestampMs;
     const frame: Frame = {
       width: pixels.width,

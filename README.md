@@ -1,16 +1,18 @@
 # FaceBreak (React Native / Expo)
 
-The React Native and Expo rewrite of the FaceBreak Android app. This repository currently holds the
-test and CI foundation (feature `001-test-ci-foundation`): the verify gate every later feature is
-judged by. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
+The React Native and Expo rewrite of the FaceBreak Android app. This repository holds the test and CI
+foundation (feature `001-test-ci-foundation`), the verify gate every later feature is judged by, and
+the live camera screen (feature `002-live-camera-classification`): the camera preview with a face box
+and the apparent-age result, worked out on the device. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
 [constitution](.specify/memory/constitution.md).
 
 ## Layout
 
 | Path | What it is |
 |------|------------|
-| `app/` | expo-router routes: the placeholder main screen and the golden runner route |
-| `src/` | app code: adapters (camera, TFLite, face detection, launch arguments), UI, and `src/testing/` (test-only code, stubbed out of production builds) |
+| `app/` | expo-router routes: the live camera screen and the golden runner route |
+| `src/` | app code: adapters (camera, TFLite, face detection, launch arguments), UI (`src/ui/live/`), and `src/testing/` (test-only code, stubbed out of production builds) |
+| `modules/face-detector/` | local Expo module: ML Kit face detection on live RGBA frames (Kotlin and Swift) |
 | `packages/core/` | `@facebreak/core`, the platform-free TypeScript core (no React Native, Expo or Node imports) |
 | `scripts/` | Node 24 tooling run directly from TypeScript: the verify harness, asset and fixture tools, golden recording, CI helpers |
 | `tests/` | repository tests (`tests/repo/`) and the golden input-parity tests (`tests/golden/`) |
@@ -144,3 +146,20 @@ Test and development builds read launch arguments
 interface as the real camera. Production builds contain no fake-source code: `metro.config.js`
 replaces `src/testing/` with `src/testing-stub/`, and the `release-guard` check proves it on the
 exported production bundles.
+
+The live screen adds these arguments
+([002 contracts/test-launch.md](specs/002-live-camera-classification/contracts/test-launch.md)):
+
+| Argument | Values | Default |
+|---|---|---|
+| `fixture` | one fixture ID, or a comma-separated list replayed as one sequence (`age/pipeline-03,synthetic/gradient`) | - |
+| `cameraPermission` | `real`, `not-asked`, `granted`, `denied`, `permanently-denied` | `granted` with the fake source, `real` with the camera |
+| `permissionAnswer` | `grant`, `deny`, `deny-permanently` (what the fake system prompt answers) | `grant` |
+| `cameras` | `front,back`, `front`, `back`, `none` | `front,back` with the fake source, the device's cameras with the camera |
+| `catalogue` | `default`, `test` (adds an unlocked and a locked test classifier) | `default` |
+
+With `frameSource=camera` the default rate is 30 fps (the fake source keeps 5). Test builds also show
+a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-requests`,
+`first-result-ms`, `results-per-second`) that production builds do not contain. The Maestro flows
+`live-age`, `live-permission`, `live-controls` and `live-offline` (airplane mode on Android, SC-009)
+drive the live screen on the fake camera.

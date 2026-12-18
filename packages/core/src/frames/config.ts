@@ -2,6 +2,11 @@
 import type { AppVariant, FrameSourceConfig } from './frame-source.ts';
 
 export const DEFAULT_FPS = 5;
+/**
+ * The camera's default rate for the live screen (002 research §3, A-13, A-41): 30 fps puts a frame
+ * near every 100 ms classification slot, which SC-002 needs. The fake source keeps DEFAULT_FPS.
+ */
+export const DEFAULT_CAMERA_FPS = 30;
 export const MIN_FPS = 1;
 export const MAX_FPS = 30;
 
@@ -23,8 +28,8 @@ export interface RawFrameSourceConfig {
   readonly loop?: unknown;
 }
 
-function parseFps(value: unknown): number {
-  if (value === undefined) return DEFAULT_FPS;
+function parseFps(value: unknown, fallback: number): number {
+  if (value === undefined) return fallback;
   const fps = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
   if (typeof fps !== 'number' || !Number.isFinite(fps) || fps < MIN_FPS || fps > MAX_FPS) {
     throw new FrameSourceConfigError(`fps must be a number from ${MIN_FPS} to ${MAX_FPS} (got ${JSON.stringify(value)})`);
@@ -39,9 +44,9 @@ function parseLoop(value: unknown): boolean {
   throw new FrameSourceConfigError(`loop must be true or false (got ${JSON.stringify(value)})`);
 }
 
-/** Validates a config and fills in the defaults (fps 5, loop true). */
+/** Validates a config and fills in the defaults (fps 5 for the fake source, 30 for the camera; loop true). */
 export function parseFrameSourceConfig(raw: RawFrameSourceConfig): ResolvedFrameSourceConfig {
-  const fps = parseFps(raw.fps);
+  const fps = parseFps(raw.fps, raw.kind === 'camera' ? DEFAULT_CAMERA_FPS : DEFAULT_FPS);
   if (raw.kind === 'camera') return { kind: 'camera', fps };
   if (raw.kind === 'fake') {
     if (typeof raw.fixtureId !== 'string' || raw.fixtureId.trim() === '') {

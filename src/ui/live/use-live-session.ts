@@ -1,0 +1,415 @@
+// Wires the live screen (002 research §1, §7): frame source + LivePipeline + liveScreenReducer.
+// All decisions are in the core; this hook only feeds events in and runs the adapters.
+import type {
+  BuiltFeature,
+  CameraSet,
+  Catalogue,
+  ClassifierDefinition,
+  Entitlements,
+  Frame,
+  FrameSource,
+  FrameSourceError,
+  Lens,
+  LiveScreenMode,
+  LiveScreenState,
+  LiveSettings,
+  LiveViewState,
+  Messages,
+  ModelName,
+  OpenPremium,
+  PermissionAnswer,
+  PickerEntry,
+  Rect,
+  ResetReason,
+  Scores,
+  SettingsSource,
+} from '@facebreak/core';
+import {
+  bottomBarEntries,
+  chooseClassifier,
+  findClassifier,
+  INITIAL_LIVE_SCREEN_STATE,
+  isFrameSourceError,
+  LivePipeline,
+  mapPermission,
+  liveScreenReducer,
+  pickerEntries,
+  screenMode,
+  shouldRunCamera,
+} from '@facebreak/core';
+import type { ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
+import { AppState } from 'react-native';
+
+import type { PermissionAdapter } from '../../adapters/camera/permissions';
+
+/** A loaded model: one [1, 224, 224, 3] uint8 input in, scores per label out. */
+export interface LoadedModel {
+  run(input: Uint8Array): Promise<Scores>;
+}
+
+export interface PreviewProps {
+  readonly source: FrameSource;
+  readonly lens: Lens;
+  readonly mirrored: boolean;
+  /** The camera view reports a device error. */
+  readonly onError: (message: string) => void;
+}
+
+export interface DiagnosticsProps {
+  readonly sourceId: string;
+  readonly frameCount: number;
+  readonly lens: Lens | null;
+  readonly premiumRequests: number;
+  readonly metrics: LiveViewState['metrics'];
+}
+
+/** Everything the live screen needs from the platform, injectable for tests. */
+export interface LiveEnvironment {
+  /** The frame source's ID before one is running ('camera' or the fixture argument). */
+  readonly sourceId: string;
+  createSource(lens: Lens): FrameSource;
+  readonly permissions: PermissionAdapter;
+  detectCameras(): Promise<CameraSet>;
+  createDetector(performanceMode: LiveSettings['performanceMode']): (frame: Frame) => Promise<Rect[]>;
+  loadModel(name: ModelName): Promise<LoadedModel>;
+  readonly catalogue: Catalogue;
+  readonly entitlements: Entitlements;
+  readonly openPremium?: OpenPremium;
+  readonly settings: SettingsSource;
+  readonly messages: Messages;
+  readonly built: ReadonlySet<BuiltFeature>;
+  renderPreview(props: PreviewProps): ReactNode;
+  renderDiagnostics(props: DiagnosticsProps): ReactNode;
+}
+
+export interface LiveSession {
+  readonly state: LiveScreenState;
+  readonly mode: LiveScreenMode;
+  readonly view: LiveViewState;
+  readonly source: FrameSource | null;
+  /** Increments on every camera (re)start. */
+  readonly sessionKey: number;
+  readonly frameCount: number;
+  readonly settings: LiveSettings;
+  readonly classifier: ClassifierDefinition;
+  readonly picker: readonly PickerEntry[];
+  readonly bottomBar: ReturnType<typeof bottomBarEntries>;
+  readonly premiumRequests: number;
+  /** The explanation was showing when the prompt opened. */
+  readonly requestingFromExplanation: boolean;
+  readonly continueToPrompt: () => void;
+  readonly askAgain: () => void;
+  readonly openSettings: () => void;
+  readonly retry: () => void;
+  readonly switchLens: () => void;
+  readonly choose: (classifierId: string) => void;
+  readonly sourceFailed: (message: string) => void;
+}
+
+/** The adapters the pipeline calls: the current detector and the loaded models. */
+class PipelinePorts {
+  private readonly runners = new Map<ModelName, LoadedModel>();
+  constructor(private detector: (frame: Frame) => Promise<Rect[]>) {}
+
+  setDetector(detector: (frame: Frame) => Promise<Rect[]>): void {
+    this.detector = detector;
+  }
+
+  hasModel(name: ModelName): boolean {
+    return this.runners.has(name);
+  }
+
+  addModel(name: ModelName, model: LoadedModel): void {
+    this.runners.set(name, model);
+  }
+
+  readonly detectFaces = (frame: Frame): Promise<Rect[]> => this.detector(frame);
+
+  readonly classify = (model: ModelName, tensor: Uint8Array): Promise<Scores> => {
+    const runner = this.runners.get(model);
+    return runner ? runner.run(tensor) : Promise.reject(new Error(`${model} is not loaded`));
+  };
+}
+
+interface CameraSnapshot {
+  readonly source: FrameSource | null;
+  readonly frameCount: number;
+  /** Increments on every camera (re)start. */
+  readonly sessionKey: number;
+}
+
+/**
+ * The running frame source as an external store: the camera effect starts and stops sources, and
+ * the screen reads the current one (and its frame count) through useSyncExternalStore.
+ */
+class CameraSession {
+  private snapshot: CameraSnapshot = { source: null, frameCount: 0, sessionKey: 0 };
+  private readonly listeners = new Set<() => void>();
+
+  readonly subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  };
+
+  readonly getSnapshot = (): CameraSnapshot => this.snapshot;
+
+  begin(source: FrameSource): void {
+    this.publish({ source, frameCount: 0, sessionKey: this.snapshot.sessionKey + 1 });
+  }
+
+  frame(source: FrameSource): void {
+    if (this.snapshot.source === source) this.publish({ ...this.snapshot, frameCount: this.snapshot.frameCount + 1 });
+  }
+
+  end(source: FrameSource): void {
+    if (this.snapshot.source === source) this.publish({ ...this.snapshot, source: null });
+  }
+
+  private publish(next: CameraSnapshot): void {
+    this.snapshot = next;
+    for (const listener of this.listeners) listener();
+  }
+}
+
+const FIXTURE_ERRORS: ReadonlySet<FrameSourceError['code']> = new Set(['fixture-not-found', 'decode-failed']);
+
+/** Fixture errors are test-build configuration errors: the screen shows frame-source-error (001 contract). */
+export function isFixtureError(error: FrameSourceError | null): boolean {
+  return error !== null && FIXTURE_ERRORS.has(error.code);
+}
+
+function toSourceError(error: unknown): FrameSourceError {
+  if (isFrameSourceError(error)) return { code: error.code, message: error.message, ...(error.fixtureId !== undefined ? { fixtureId: error.fixtureId } : {}) };
+  return { code: 'camera-unavailable', message: error instanceof Error ? error.message : String(error) };
+}
+
+export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSession {
+  const [state, dispatch] = useReducer(liveScreenReducer, INITIAL_LIVE_SCREEN_STATE);
+  const [settings, setSettings] = useState<LiveSettings>(() => env.settings.get());
+  const [camera] = useState(() => new CameraSession());
+  const { source, frameCount, sessionKey } = useSyncExternalStore(camera.subscribe, camera.getSnapshot);
+  const [restartToken, setRestartToken] = useState(0);
+  const [modelToken, setModelToken] = useState(0);
+  const [premiumRequests, setPremiumRequests] = useState(0);
+  const [requestingFromExplanation, setRequestingFromExplanation] = useState(false);
+
+  const mode = screenMode(state);
+  const classifier = findClassifier(env.catalogue, state.classifierId) ?? env.catalogue[0];
+  if (!classifier) throw new Error('The classifier catalogue is empty');
+
+  // --- pipeline -------------------------------------------------------------------------------
+  // One detector per performance mode, handed to the pipeline's ports when it changes.
+  const detect = useMemo(() => env.createDetector(settings.performanceMode), [env, settings.performanceMode]);
+  const [ports] = useState(() => new PipelinePorts(detect));
+  useEffect(() => {
+    ports.setDetector(detect);
+  }, [ports, detect]);
+  const [pipeline] = useState(() => new LivePipeline({ detectFaces: ports.detectFaces, classify: ports.classify }, { classifier, settings, messages: env.messages }));
+  const view = useSyncExternalStore(
+    useCallback((listener: () => void) => pipeline.subscribe(listener), [pipeline]),
+    () => pipeline.state,
+  );
+
+  // Models: loaded once per mount and per new classifier (research §4); a failure shows
+  // "Analysis unavailable" at once (A-24); retry loads again (A-23).
+  const modelFailed = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    const missing = classifier.models.map((m) => m.model).filter((m) => !ports.hasModel(m));
+    if (missing.length === 0) return;
+    Promise.all(
+      missing.map(async (name) => {
+        const runner = await env.loadModel(name);
+        if (!cancelled) ports.addModel(name, runner);
+      }),
+    ).then(
+      () => {
+        if (cancelled) return;
+        modelFailed.current = false;
+        pipeline.setModelError(false);
+      },
+      () => {
+        if (cancelled) return;
+        modelFailed.current = true;
+        pipeline.setModelError(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [classifier, env, pipeline, ports, modelToken]);
+
+  useEffect(() => {
+    dispatch({ type: view.analysisError ? 'analysis-error' : 'analysis-recovered' });
+  }, [view.analysisError]);
+
+  // --- permission and cameras -----------------------------------------------------------------
+  const asked = useRef(env.permissions.previouslyRefused === true);
+  const lastAnswer = useRef<PermissionAnswer>(env.permissions.previouslyRefused === true ? 'refused' : null);
+  const checkPermission = useCallback(() => {
+    dispatch({ type: 'permission-checked', permission: mapPermission(env.permissions.status(), asked.current, lastAnswer.current) });
+  }, [env]);
+  const detectCameras = useCallback(() => {
+    env.detectCameras().then(
+      (cameras) => dispatch({ type: 'cameras-detected', cameras }),
+      () => dispatch({ type: 'cameras-detected', cameras: { front: false, back: false } }),
+    );
+  }, [env]);
+  // Settings are read on focus and on return to the foreground (FR-018 analysis time).
+  const refreshSettings = useCallback(() => setSettings(env.settings.get()), [env]);
+  useEffect(() => {
+    pipeline.setSettings(settings);
+  }, [pipeline, settings]);
+
+  useEffect(() => {
+    checkPermission();
+    detectCameras();
+  }, [checkPermission, detectCameras]);
+
+  // The system prompt shows only after Continue or Ask again, right before the camera starts (FR-001).
+  const requestInFlight = useRef(false);
+  useEffect(() => {
+    if (!state.requesting || requestInFlight.current) return;
+    requestInFlight.current = true;
+    const answered = (granted: boolean) => {
+      requestInFlight.current = false;
+      asked.current = true;
+      lastAnswer.current = granted ? 'granted' : 'refused';
+      dispatch({ type: 'permission-answered', permission: mapPermission(env.permissions.status(), true, lastAnswer.current) });
+    };
+    env.permissions.request().then(answered, () => answered(false));
+  }, [state.requesting, env]);
+
+  // --- lifecycle (FR-005, FR-036) -------------------------------------------------------------
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next === 'active') {
+        dispatch({ type: 'app-foreground' });
+        checkPermission();
+        detectCameras();
+        refreshSettings();
+      } else if (next === 'background') {
+        dispatch({ type: 'app-background' });
+      }
+    });
+    return () => subscription.remove();
+  }, [checkPermission, detectCameras, refreshSettings]);
+
+  // Focus changes adjust state during render (React's pattern for a changed prop); the
+  // permission is re-checked in an effect because it reads the platform.
+  const [seenFocused, setSeenFocused] = useState(focused);
+  if (seenFocused !== focused) {
+    setSeenFocused(focused);
+    dispatch({ type: focused ? 'focus' : 'blur' });
+    if (focused) setSettings(env.settings.get());
+  }
+  const firstFocus = useRef(true);
+  useEffect(() => {
+    if (firstFocus.current) {
+      firstFocus.current = false;
+      return;
+    }
+    if (focused) checkPermission();
+  }, [focused, checkPermission]);
+
+  // --- camera (re)start: every start resets the pipeline (FR-018) -----------------------------
+  const running = shouldRunCamera(state);
+  const lens = state.lens;
+  const lastStart = useRef<{ lens: Lens; token: number } | null>(null);
+  useEffect(() => {
+    if (!running || lens === null) return;
+    let reason: ResetReason = 'camera-restarted';
+    if (lastStart.current && lastStart.current.lens !== lens) reason = 'lens-switched';
+    else if (lastStart.current && lastStart.current.token !== restartToken) reason = 'retry';
+    lastStart.current = { lens, token: restartToken };
+    if (reason !== 'camera-restarted') pipeline.reset('camera-restarted');
+    pipeline.reset(reason);
+
+    const next = env.createSource(lens);
+    camera.begin(next);
+    let stopped = false;
+    const offFrames = next.subscribe((frame) => {
+      camera.frame(next);
+      void pipeline.process(frame);
+    });
+    const onFailure = (error: FrameSourceError) => {
+      if (stopped) return;
+      // The permission was revoked while running: show the permission screens, not an error.
+      if (error.code === 'permission-denied') checkPermission();
+      else dispatch({ type: 'source-error', error });
+    };
+    const offErrors = next.onError(onFailure);
+    next.start().catch((error: unknown) => onFailure(toSourceError(error)));
+    return () => {
+      stopped = true;
+      offFrames();
+      offErrors();
+      void next.stop();
+      camera.end(next);
+    };
+  }, [running, lens, restartToken, env, pipeline, camera, checkPermission]);
+
+  // --- actions --------------------------------------------------------------------------------
+  const continueToPrompt = useCallback(() => {
+    setRequestingFromExplanation(true);
+    dispatch({ type: 'continue-tapped' });
+  }, []);
+  const askAgain = useCallback(() => {
+    setRequestingFromExplanation(false);
+    dispatch({ type: 'ask-again-tapped' });
+  }, []);
+  const openSettings = useCallback(() => {
+    dispatch({ type: 'open-settings-tapped' });
+    void env.permissions.openSettings();
+  }, [env]);
+  const retry = useCallback(() => {
+    dispatch({ type: 'retry-tapped' });
+    setRestartToken((t) => t + 1);
+    if (modelFailed.current) setModelToken((t) => t + 1);
+  }, []);
+  const switchLens = useCallback(() => dispatch({ type: 'switch-lens' }), []);
+  const choose = useCallback(
+    (classifierId: string) => {
+      const result = chooseClassifier(state.classifierId, classifierId, env.entitlements);
+      if (result.openPremium) {
+        if (env.openPremium) {
+          env.openPremium();
+          setPremiumRequests((n) => n + 1);
+        }
+        return;
+      }
+      const next = findClassifier(env.catalogue, result.selectedId);
+      if (!next || result.selectedId === state.classifierId) return;
+      dispatch({ type: 'classifier-selected', classifierId: next.id });
+      pipeline.setClassifier(next);
+    },
+    [state.classifierId, env, pipeline],
+  );
+  const sourceFailed = useCallback((message: string) => dispatch({ type: 'source-error', error: { code: 'camera-unavailable', message } }), []);
+
+  const picker = useMemo(() => pickerEntries(env.catalogue, env.entitlements, state.classifierId, env.messages), [env, state.classifierId]);
+  const bottomBar = useMemo(() => bottomBarEntries(state, env.built), [state, env.built]);
+
+  return {
+    state,
+    mode,
+    view,
+    source,
+    sessionKey,
+    frameCount,
+    settings,
+    classifier,
+    picker,
+    bottomBar,
+    premiumRequests,
+    requestingFromExplanation,
+    continueToPrompt,
+    askAgain,
+    openSettings,
+    retry,
+    switchLens,
+    choose,
+    sourceFailed,
+  };
+}

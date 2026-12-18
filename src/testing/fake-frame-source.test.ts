@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import type { Frame, FrameSourceError } from '@facebreak/core';
 import { decodePngToRgba, sha256Hex } from '@facebreak/core';
 
-import { FakeFrameSource } from './fake-frame-source';
+import { FakeFrameSource, fixtureIdList } from './fake-frame-source';
 
 const repoRoot = resolve(__dirname, '..', '..');
 const synthetic = join(repoRoot, 'fixtures', 'synthetic');
@@ -123,6 +123,41 @@ describe('FakeFrameSource', () => {
   it('fails with decode-failed for a corrupt fixture', async () => {
     const source = new FakeFrameSource({ fixtureId: 'x', loadFixture: () => Promise.resolve([new Uint8Array([1, 2, 3])]) });
     await expect(source.start()).rejects.toMatchObject({ code: 'decode-failed', fixtureId: 'x' });
+  });
+
+  // 002 A-16: a comma-separated list is replayed in order as one sequence.
+  it('replays a fixture list in order as one sequence, stopping on the last frame with loop false', async () => {
+    const source = new FakeFrameSource({ fixtureId: 'synthetic/gradient,synthetic/sequence-3', fps: 10, loop: false });
+    const refs: unknown[] = [];
+    source.subscribe(() => refs.push(source.currentFrame));
+    const frames = await collect(source, 2000);
+    expect(frames).toHaveLength(4);
+    expect(frames.map((f) => f.sequence)).toEqual([0, 1, 2, 3]);
+    expect(frames.every((f) => f.sourceId === 'synthetic/gradient,synthetic/sequence-3')).toBe(true);
+    expect(frames.map((f) => sha256Hex(f.data))).toEqual([pixelHash('gradient.png'), ...[1, 2, 3].map((n) => pixelHash('sequence-3', `frame-${n}.png`))]);
+    expect(refs).toEqual([
+      { fixtureId: 'synthetic/gradient', frameIndex: 0 },
+      { fixtureId: 'synthetic/sequence-3', frameIndex: 0 },
+      { fixtureId: 'synthetic/sequence-3', frameIndex: 1 },
+      { fixtureId: 'synthetic/sequence-3', frameIndex: 2 },
+    ]);
+    expect(source.state).toBe('stopped');
+  });
+
+  it('fails with fixture-not-found naming the unknown ID in a list', async () => {
+    const source = new FakeFrameSource({ fixtureId: 'synthetic/gradient,synthetic/nope' });
+    await expect(source.start()).rejects.toMatchObject({ code: 'fixture-not-found', fixtureId: 'synthetic/nope' });
+  });
+
+  it('fixtureIdList splits and trims a list', () => {
+    expect(fixtureIdList('a, b,c')).toEqual(['a', 'b', 'c']);
+    expect(fixtureIdList('a')).toEqual(['a']);
+  });
+
+  it('exposes its rate and has no current frame before starting', () => {
+    const source = new FakeFrameSource({ fixtureId: 'x', fps: 15 });
+    expect(source.rate).toBe(15);
+    expect(source.currentFrame).toBeUndefined();
   });
 
   it('contains the FACEBREAK_FAKE_FRAME_SOURCE sentinel in its source', () => {

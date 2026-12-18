@@ -54,6 +54,23 @@ describe('app.config.ts', () => {
     expect(ANDROID_VERSION_CODE).toBeGreaterThan(54);
   });
 
+  it.each(['development', 'test', 'production'])('%s: the iOS camera usage text is the reviewed wording (002 FR-001)', (variant) => {
+    expect(evaluate(variant).ios?.infoPlist?.NSCameraUsageDescription).toBe(
+      'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.',
+    );
+  });
+
+  it.each(['development', 'test', 'production'])('%s: the camera is the only permission declared (002 FR-001)', (variant) => {
+    const config = evaluate(variant);
+    expect(config.android?.permissions).toEqual(['android.permission.CAMERA']);
+    const usageKeys = Object.keys(config.ios?.infoPlist ?? {}).filter((key) => /UsageDescription$/.test(key));
+    expect(usageKeys).toEqual(['NSCameraUsageDescription']);
+  });
+
+  it.each(['development', 'test', 'production'])('%s: follows the device orientation (002 A-21)', (variant) => {
+    expect(evaluate(variant).orientation).toBe('default');
+  });
+
   it('adds expo-dev-client only to the development variant', () => {
     const names = (variant: string) =>
       (evaluate(variant).plugins ?? []).map((p) => (Array.isArray(p) ? (p[0] as string) : p));

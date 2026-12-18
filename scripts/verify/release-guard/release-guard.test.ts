@@ -10,7 +10,22 @@ const repoRoot = resolve(__dirname, '..', '..', '..');
 const committedSynthetic = join(repoRoot, 'fixtures', 'synthetic');
 const committedRegistry = join(repoRoot, 'scripts', 'verify', 'release-guard', 'surfaces.json');
 
-const MARKERS = ['FACEBREAK_FAKE_FRAME_SOURCE', 'FACEBREAK_GOLDEN_RUNNER', 'FACEBREAK_TEST_ASSET_MAP'];
+const MARKERS = [
+  'FACEBREAK_FAKE_CAMERA_ENV',
+  'FACEBREAK_FAKE_FRAME_SOURCE',
+  'FACEBREAK_FAKE_PREVIEW',
+  'FACEBREAK_GOLDEN_RUNNER',
+  'FACEBREAK_TEST_ASSET_MAP',
+  'FACEBREAK_TEST_CATALOGUE',
+  'FACEBREAK_TEST_DIAGNOSTICS',
+];
+/** The 002 surfaces (contracts/test-launch.md): module and marker. */
+const LIVE_SURFACE_MODULES: Record<string, string> = {
+  'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
+  'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
+  'test-catalogue.ts': 'FACEBREAK_TEST_CATALOGUE',
+  'test-diagnostics.tsx': 'FACEBREAK_TEST_DIAGNOSTICS',
+};
 /** A test-variant bundle that contains every marker. */
 const TEST_BUNDLE = `bundle ${MARKERS.join(' ')}`;
 
@@ -34,6 +49,9 @@ describe('release-guard', () => {
     writeFileSync(join(root, 'src', 'testing', 'fake-frame-source.test.ts'), 'test');
     writeFileSync(join(root, 'src', 'testing', 'fixture-assets.ts'), 'export {};');
     writeFileSync(join(root, 'src', 'testing', 'golden-runner.ts'), "export const GOLDEN_RUNNER_MARKER = 'FACEBREAK_GOLDEN_RUNNER';");
+    for (const [module, marker] of Object.entries(LIVE_SURFACE_MODULES)) {
+      writeFileSync(join(root, 'src', 'testing', module), `export const KIND = '${marker}';`);
+    }
   });
   afterEach(() => {
     rmSync(root, { recursive: true, force: true });
@@ -148,7 +166,8 @@ describe('release-guard', () => {
     });
 
     it('fails when a marker is missing from a platform test bundle', async () => {
-      const testFiles = { '_expo/static/js/android/index.hbc': TEST_BUNDLE, '_expo/static/js/ios/index.hbc': 'FACEBREAK_FAKE_FRAME_SOURCE FACEBREAK_TEST_ASSET_MAP' };
+      const iosBundle = MARKERS.filter((m) => m !== 'FACEBREAK_GOLDEN_RUNNER').join(' ');
+      const testFiles = { '_expo/static/js/android/index.hbc': TEST_BUNDLE, '_expo/static/js/ios/index.hbc': iosBundle };
       const ctx = exporter(clean, 0, testFiles);
       const outcome = await releaseGuard(ctx);
       expect(outcome.status).toBe('fail');
@@ -165,8 +184,16 @@ describe('release-guard', () => {
       expect(outcome.status).toBe('pass');
       expect(outcome.details).toContain('artifacts/verify/release-guard/report.json');
       const report = readReport();
-      expect(report.surfaces.map((s) => s.name)).toEqual(['fake-frame-source', 'golden-runner', 'test-asset-maps']);
-      expect(report.surfaces[0]).toEqual({
+      expect(report.surfaces.map((s) => s.name)).toEqual([
+        'fake-camera-environment',
+        'fake-frame-source',
+        'fake-preview',
+        'golden-runner',
+        'test-asset-maps',
+        'test-catalogue',
+        'test-diagnostics',
+      ]);
+      expect(report.surfaces.find((s) => s.name === 'fake-frame-source')).toEqual({
         name: 'fake-frame-source',
         spec: '001-test-ci-foundation',
         requirement: 'FR-006',
@@ -178,7 +205,7 @@ describe('release-guard', () => {
       expect(report).toMatchObject({ unregisteredModules: [], fixturesInProduction: [], native: 'not-applicable' });
       const log = readFileSync(join(root, 'artifacts', 'verify', 'release-guard.log'), 'utf8');
       expect(log).toContain('[release-guard] golden-runner: coverage pass, test pass, production clean');
-      expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(3);
+      expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(MARKERS.length);
     });
 
     it('names surface, spec, requirement and file for a marker found in production, with the count of further problems', async () => {
@@ -191,7 +218,8 @@ describe('release-guard', () => {
 
     it('reports a native surface with no release package as not-run, never pass', async () => {
       const registry = JSON.parse(readFileSync(committedRegistry, 'utf8')) as { surfaces: Record<string, unknown>[] };
-      registry.surfaces[0] = { ...registry.surfaces[0], native: true };
+      const index = registry.surfaces.findIndex((s) => s.name === 'fake-frame-source');
+      registry.surfaces[index] = { ...registry.surfaces[index], native: true };
       writeFileSync(join(root, 'scripts', 'verify', 'release-guard', 'surfaces.json'), JSON.stringify(registry));
       const outcome = await releaseGuard(exporter(clean));
       expect(outcome.status).toBe('not-run');

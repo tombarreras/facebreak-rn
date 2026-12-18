@@ -1,0 +1,138 @@
+// FaceBreak's live camera screen, the launcher screen (contracts/live-screen.md). A thin adapter:
+// every decision comes from the core (liveScreenReducer, LivePipeline, AnnouncementGate).
+import type { Size } from '@facebreak/core';
+import { isMirrored } from '@facebreak/core';
+import { useState } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { FrameSourceErrorScreen } from '../FrameSourceErrorScreen';
+import { BottomBar } from './BottomBar';
+import { ClassifierPicker } from './ClassifierPicker';
+import { FaceBoxOverlay } from './FaceBoxOverlay';
+import { MessageScreen } from './MessageScreen';
+import { PermissionScreens } from './PermissionScreens';
+import { ResultText } from './ResultText';
+import { useAnnouncements } from './use-announcements';
+import type { LiveEnvironment } from './use-live-session';
+import { isFixtureError, useLiveSession } from './use-live-session';
+
+export interface LiveScreenProps {
+  readonly env: LiveEnvironment;
+  /** False while another screen covers this one (FR-036). */
+  readonly focused?: boolean;
+}
+
+export function LiveScreen({ env, focused = true }: LiveScreenProps) {
+  const session = useLiveSession(env, focused);
+  const [previewSize, setPreviewSize] = useState<Size | null>(null);
+  const { mode, view, state, settings, messages } = { ...session, messages: env.messages };
+  const cameraShown = mode === 'live' || mode === 'analysis-unavailable';
+  useAnnouncements(view, { sessionKey: session.sessionKey, enabled: cameraShown });
+
+  if (isFixtureError(state.sourceError) && state.sourceError) return <FrameSourceErrorScreen error={state.sourceError} />;
+
+  // US6: layout only; rotation re-maps the box and never restarts the session (FR-035).
+  const onLayout = (event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    setPreviewSize((previous) => (previous && previous.width === width && previous.height === height ? previous : { width, height }));
+  };
+
+  let content: React.ReactNode = null;
+  if (mode === 'no-camera') {
+    content = <MessageScreen testID="no-camera" message={messages('camera.none')} />;
+  } else if (mode === 'explain' || mode === 'requesting' || mode === 'denied' || mode === 'permanently-denied') {
+    content = (
+      <PermissionScreens
+        mode={mode}
+        requestingFromExplanation={session.requestingFromExplanation || state.permission === 'not-asked'}
+        galleryBuilt={env.built.has('gallery')}
+        messages={messages}
+        onContinue={session.continueToPrompt}
+        onAskAgain={session.askAgain}
+        onOpenSettings={session.openSettings}
+      />
+    );
+  } else if (mode === 'camera-unavailable') {
+    content = (
+      <MessageScreen
+        testID="camera-unavailable"
+        message={messages('camera.unavailable')}
+        action={{ testID: 'camera-retry', label: messages('common.tryAgain'), onPress: session.retry }}
+      />
+    );
+  } else if (cameraShown && session.source && state.lens) {
+    content = (
+      <>
+        {env.renderPreview({ source: session.source, lens: state.lens, mirrored: isMirrored(state.lens), onError: session.sourceFailed })}
+        <FaceBoxOverlay
+          box={view.box}
+          frameSize={view.frameSize}
+          viewSize={previewSize}
+          lens={state.lens}
+          color={settings.boxColor}
+          widthPx={settings.boxWidthPx}
+        />
+        {mode !== 'analysis-unavailable' && (
+          // "Analysis unavailable" replaces the result (spec Edge Cases "Inference fails").
+          <ResultText
+            lines={view.lines}
+            accessibleText={view.accessibleText}
+            textColor={settings.textColor}
+            fontScale={settings.fontScale}
+            availableWidth={previewSize?.width ?? 0}
+            availableHeight={previewSize?.height ?? 0}
+          />
+        )}
+        {view.noFace && (
+          // FR-025: nothing is drawn for no face; screen readers get this visually empty element.
+          <View testID="no-face" accessible accessibilityLabel={view.accessibleText} style={styles.noFace} />
+        )}
+        {mode === 'analysis-unavailable' && (
+          <View style={styles.banner}>
+            <Text testID="analysis-unavailable" style={styles.bannerText}>
+              {messages('analysis.unavailable')}
+            </Text>
+            <Pressable testID="analysis-retry" accessibilityRole="button" accessibilityLabel={messages('common.tryAgain')} onPress={session.retry} style={styles.bannerButton}>
+              <Text style={styles.bannerButtonText}>{messages('common.tryAgain')}</Text>
+            </Pressable>
+          </View>
+        )}
+      </>
+    );
+  }
+
+  const picker = (
+    <ClassifierPicker entries={session.picker} label={messages('picker.label')} hint={messages('picker.hint')} onChoose={session.choose} />
+  );
+
+  return (
+    <SafeAreaView testID="main-screen" style={styles.root} edges={['top', 'bottom', 'left', 'right']}>
+      <View testID="live-preview" style={styles.preview} onLayout={onLayout}>
+        {content}
+        <View style={styles.diagnostics} pointerEvents="none">
+          {env.renderDiagnostics({
+            sourceId: session.source?.id ?? env.sourceId,
+            frameCount: session.frameCount,
+            lens: state.lens,
+            premiumRequests: session.premiumRequests,
+            metrics: view.metrics,
+          })}
+        </View>
+      </View>
+      <BottomBar entries={session.bottomBar} picker={picker} lens={state.lens} messages={messages} onSwitchLens={session.switchLens} />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#000000' },
+  preview: { flex: 1, overflow: 'hidden', backgroundColor: '#000000' },
+  diagnostics: { position: 'absolute', top: 0, start: 0, end: 0 },
+  noFace: { position: 'absolute', top: 0, start: 0, width: 1, height: 1 },
+  banner: { position: 'absolute', top: 48, start: 16, end: 16, padding: 12, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.75)', alignItems: 'center' },
+  bannerText: { color: '#FFFFFF', fontSize: 17, textAlign: 'center' },
+  bannerButton: { marginTop: 8, minHeight: 44, minWidth: 120, paddingHorizontal: 16, borderRadius: 22, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  bannerButtonText: { color: '#000000', fontSize: 16, fontWeight: '600' },
+});

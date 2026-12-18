@@ -42,6 +42,7 @@ coverage/
 
 # Generated asset maps and boundary-check probes
 src/testing/*.generated.ts
+src/adapters/models/*.generated.ts
 packages/core/src/__boundary_probe__*
 *.tsbuildinfo
 packages/core/build/

@@ -1,0 +1,75 @@
+# 002 US1, US5, US6 (contracts/test-launch.md § live-age.yaml): the live screen shows the age result
+# and the face box for a pipeline fixture, exposes it to screen readers, survives rotation, and
+# clears both on a frame without a face. testIDs: contracts/live-screen.md § Stable testIDs.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: live-age
+# FR-038, SC-008: also runs on the 16 KB-page emulator (CI job android-16kb).
+tags:
+  - 16kb
+---
+# Step 1.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+# Step 2: SC-001's CI bound, 5 s after the screen shows.
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Apparent age.*"
+    timeout: 5000
+- assertVisible:
+    id: face-box
+# Step 3 (US5): screen readers get the result. live-result is one accessible element whose label is
+# the accessible text ("Age. Apparent age: …"), which is what Maestro reads on both platforms (the
+# line elements are hidden inside it on iOS).
+- copyTextFrom:
+    id: live-result
+- assertTrue:
+    condition: ${maestro.copiedText.indexOf('Age. ') == 0 && maestro.copiedText.indexOf('Apparent age') > 0}
+    label: live-result accessibility label carries the classifier name and the drawn result
+# Step 4 (US6): the result and the box follow a rotation within 1 s.
+- setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: face-box
+    timeout: 1000
+- setOrientation: PORTRAIT
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 1000
+- extendedWaitUntil:
+    visible:
+      id: face-box
+    timeout: 1000
+# Step 5 (US1 AC3, US5 AC3): a frame without a face clears the box and the result. The no-face
+# frame is repeated for 5 s: the first face frame (cold model load and classification) can take
+# longer than one 500 ms frame interval on an emulator, and frames that arrive while a frame is
+# being processed are dropped (FR-015), so a single trailing no-face frame could be dropped and
+# never processed.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient,synthetic/gradient
+      loop: "false"
+      fps: "2"
+- extendedWaitUntil:
+    visible:
+      id: no-face
+    timeout: 30000
+- assertNotVisible:
+    id: face-box
+- assertNotVisible:
+    id: live-result
+- takeScreenshot: live-age-end

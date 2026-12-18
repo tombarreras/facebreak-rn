@@ -1,0 +1,21 @@
+// Local Expo module (contracts/face-detector-module.md). Reuses the ML Kit face-detection artifact
+// already linked by @react-native-ml-kit/face-detection 2.0.1: no new native library (FR-037).
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.facedetector'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.facedetector"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  implementation 'com.google.mlkit:face-detection:16.1.7'
+}
