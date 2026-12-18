@@ -377,3 +377,12 @@ verbs or nouns that match the icon. Decided: approved as written. 008 translates
 
 Pending for the implement stage: the scripted-source fixture choices for each flow (contracts/test-launch.md)
 are to be confirmed against `golden:e2e-fixtures` stability and recorded here.
+
+Recorded by the tasks stage on 2026-12-18.
+
+- **A-26 The orientation-to-matrix mapping is also exported as data.** contracts/test-launch.md asks
+  Jest to check "the Android/iOS orientation matrix table in `modules/still-image`". Jest cannot read
+  Kotlin, so the eight-entry mapping (orientation → rotate/mirror steps) is exported as TypeScript data
+  from `modules/still-image/orientation-table.ts`, checked by `tests/golden/still-orientation.test.ts`,
+  and mirrored by `StillImageModule.kt` (the device step in `golden-device` proves the Kotlin and
+  Swift code match it on real decoders). Tasks T034, T085.
