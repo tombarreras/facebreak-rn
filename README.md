@@ -189,6 +189,6 @@ With `frameSource=camera` the default rate is 30 fps (the fake source keeps 5). 
 a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-requests`,
 `first-result-ms`, `results-per-second`) that production builds do not contain. The Maestro flows
 `live-age`, `live-permission`, `live-controls` and `live-offline` (airplane mode on Android, SC-009)
-drive the live screen on the fake camera. The 003 flows `classifiers-free`, `classifiers-premium`,
+drive the live screen on the fake camera. The 003 flows `classifiers-free`, `classifiers-free-2`, `classifiers-premium`,
 `classifiers-parity`, `classifiers-parity-2`, `classifiers-spanish` and `classifier-persistence`
 cover every classifier, the premium marking, the framing, the Spanish wording and the saved choice.

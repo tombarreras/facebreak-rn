@@ -48,6 +48,9 @@ and `framing-entertainment` visible → for each free classifier (Character, Emo
 Shape, Gender, Hair Color, Hair Style, Physical Features): open picker, tap
 `classifier-option-<id>`, within 2 s `live-result` matches that classifier's pattern and no longer
 contains `Apparent age`, `framing-entertainment` visible, `framing-ancestry` not visible.
+Split into `classifiers-free.yaml` (Character to Face Shape) and `classifiers-free-2.yaml` (Gender to
+Physical Features), each with its own `clearState` launch and Age check, to stay inside the 3-minute
+Android budget (research A-30).
 
 ### `classifiers-parity.yaml` (US2)
 Per classifier with a stable fixture (research A-13): `launchApp` `clearState` with that fixture → pick

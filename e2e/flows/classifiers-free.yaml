@@ -3,6 +3,8 @@
 # entertainment framing shows under every result (the Ancestry line only for Ancestry). The fixture is
 # e2e-stable for Age (`npm run golden:e2e-fixtures`); the other classifiers are checked by their
 # Appendix A line patterns on live-result's accessible text ("<Classifier>. <line>. <line>").
+# Split in two files to stay inside the 3-minute Android budget (research A-30); this one has
+# Character to Face Shape, classifiers-free-2.yaml has Gender to Physical Features.
 appId: com.thomasjbarrerasconsulting.faces.test
 name: classifiers-free
 ---
@@ -20,7 +22,7 @@ name: classifiers-free
     visible:
       id: live-result
       text: "Age\\. Apparent age: \\d+( years \\(\\d+ to \\d+\\))?"
-    timeout: 5000
+    timeout: 10000
 - assertVisible:
     id: framing-entertainment
 - assertNotVisible:
@@ -105,94 +107,6 @@ name: classifiers-free
     visible:
       id: live-result
       text: "Face Shape\\. .*\\d+%.*"
-    timeout: 2000
-- assertNotVisible:
-    id: live-result
-    text: ".*Apparent age.*"
-- assertVisible:
-    id: framing-entertainment
-- assertNotVisible:
-    id: framing-ancestry
-# Gender.
-- tapOn:
-    id: classifier-picker
-- scrollUntilVisible:
-    element:
-      id: classifier-option-gender
-    direction: DOWN
-    timeout: 5000
-- tapOn:
-    id: classifier-option-gender
-- extendedWaitUntil:
-    visible:
-      id: live-result
-      text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
-    timeout: 2000
-- assertNotVisible:
-    id: live-result
-    text: ".*Apparent age.*"
-- assertVisible:
-    id: framing-entertainment
-- assertNotVisible:
-    id: framing-ancestry
-# Hair Color.
-- tapOn:
-    id: classifier-picker
-- scrollUntilVisible:
-    element:
-      id: classifier-option-hair-color
-    direction: DOWN
-    timeout: 5000
-- tapOn:
-    id: classifier-option-hair-color
-- extendedWaitUntil:
-    visible:
-      id: live-result
-      text: "Hair Color\\. .*(\\d+%|No hair detected).*"
-    timeout: 2000
-- assertNotVisible:
-    id: live-result
-    text: ".*Apparent age.*"
-- assertVisible:
-    id: framing-entertainment
-- assertNotVisible:
-    id: framing-ancestry
-# Hair Style.
-- tapOn:
-    id: classifier-picker
-- scrollUntilVisible:
-    element:
-      id: classifier-option-hair-style
-    direction: DOWN
-    timeout: 5000
-- tapOn:
-    id: classifier-option-hair-style
-- extendedWaitUntil:
-    visible:
-      id: live-result
-      text: "Hair Style\\. .*\\d+%.*"
-    timeout: 2000
-- assertNotVisible:
-    id: live-result
-    text: ".*Apparent age.*"
-- assertVisible:
-    id: framing-entertainment
-- assertNotVisible:
-    id: framing-ancestry
-# Physical Features.
-- tapOn:
-    id: classifier-picker
-- scrollUntilVisible:
-    element:
-      id: classifier-option-physical-features
-    direction: DOWN
-    timeout: 5000
-- tapOn:
-    id: classifier-option-physical-features
-- extendedWaitUntil:
-    visible:
-      id: live-result
-      text: "Physical Features\\. .*(\\d+%|No physical features detected).*"
     timeout: 2000
 - assertNotVisible:
     id: live-result

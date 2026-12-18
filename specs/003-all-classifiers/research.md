@@ -454,6 +454,17 @@ pattern-only assertions everywhere (would not prove parity, US2).
   parity flows keep their 10 s waits because they prove first-line parity, not timing. A repo test
   (`tests/repo/e2e-flows.test.ts`) checks the two premium waits stay within 2 s.
 
+- **A-30 `classifiers-free.yaml` is split in two, and its launch Age wait is 10 s** (CI finding,
+  run 50355622411). On the CI emulator each picker tap takes about 10 s (Maestro waits for the
+  screen to settle while the fake camera keeps updating it), so the eight classifiers did not fit the
+  3-minute Android flow budget and the flow timed out. As the contract already allows for
+  `classifiers-parity.yaml`, the flow is split: `classifiers-free.yaml` has Character to Face Shape,
+  `classifiers-free-2.yaml` has Gender to Physical Features; each starts with `clearState`, checks the
+  Age pattern and framing, and keeps every per-classifier wait at 2000 ms (SC-004 unchanged). The
+  first Age wait after the main screen appears was 5 s and failed once while the result was on screen
+  (first-result-ms 2541 plus slow hierarchy dumps); the contract sets no limit for the launch result,
+  so it now uses the parity flows' 10 s.
+
 ## Delegated reviews
 
 ### User-facing wording (plan stage, 2026-12-18)

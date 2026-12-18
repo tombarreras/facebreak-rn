@@ -54,6 +54,7 @@ describe('e2e/flows', () => {
   it('has the 001 flows, the 002 live flows and the 003 classifier flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
+      'classifiers-free-2.yaml',
       'classifiers-free.yaml',
       'classifiers-parity-2.yaml',
       'classifiers-parity.yaml',
@@ -157,18 +158,23 @@ describe('003 classifier flows', () => {
     expect(first?.clearState).toBe(true);
   });
 
-  it('classifiers-free.yaml covers the eight non-Age free classifiers, each within 2 s, with the framing (T053, T095)', () => {
-    const steps = stepsOf('classifiers-free.yaml');
+  // Split in two files to stay inside the 3-minute Android budget (research A-30).
+  it('classifiers-free.yaml and classifiers-free-2.yaml cover the eight non-Age free classifiers, each within 2 s, with the framing (T053, T095)', () => {
+    const halves = [stepsOf('classifiers-free.yaml'), stepsOf('classifiers-free-2.yaml')];
     const free = ['character', 'emotions', 'eye-color', 'face-shape', 'gender', 'hair-color', 'hair-style', 'physical-features'];
-    expect(tapped(steps).filter((id) => id?.startsWith('classifier-option-'))).toEqual(free.map((id) => `classifier-option-${id}`));
-    const waits = resultWaits(steps);
-    expect(waits[0]?.visible?.text).toContain('Apparent age');
-    for (const wait of waits.slice(1)) expect(wait.timeout).toBeLessThanOrEqual(2000);
-    expect(waits).toHaveLength(9);
-    const text = json(steps);
-    expect(text.match(/"assertVisible":\{"id":"framing-entertainment"\}/g)).toHaveLength(9);
-    expect(text.match(/"assertNotVisible":\{"id":"framing-ancestry"\}/g)).toHaveLength(9);
-    for (const launch of launches(steps)) expect(launch.arguments).toMatchObject({ frameSource: 'fake', fps: '15' });
+    expect(halves.flatMap((steps) => tapped(steps).filter((id) => id?.startsWith('classifier-option-')))).toEqual(free.map((id) => `classifier-option-${id}`));
+    for (const steps of halves) {
+      expect(launches(steps)).toHaveLength(1);
+      expect(launches(steps)[0]?.clearState).toBe(true);
+      const waits = resultWaits(steps);
+      expect(waits[0]?.visible?.text).toContain('Apparent age');
+      for (const wait of waits.slice(1)) expect(wait.timeout).toBeLessThanOrEqual(2000);
+      expect(waits).toHaveLength(5);
+      const text = json(steps);
+      expect(text.match(/"assertVisible":\{"id":"framing-entertainment"\}/g)).toHaveLength(5);
+      expect(text.match(/"assertNotVisible":\{"id":"framing-ancestry"\}/g)).toHaveLength(5);
+      for (const launch of launches(steps)) expect(launch.arguments).toMatchObject({ frameSource: 'fake', fps: '15' });
+    }
   });
 
   it('classifiers-premium.yaml checks the crowns, the premium double and both framing lines (T087, T096)', () => {
