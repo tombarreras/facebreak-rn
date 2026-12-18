@@ -32,6 +32,16 @@ const APP_CONTRACT: Record<(typeof APP_MESSAGE_KEYS)[number], string> = {
   'lens.back': 'Back camera',
   'framing.entertainment': 'Just for fun! FaceBreak is astonishingly confident and not remotely scientific.',
   'framing.ancestry': 'A guess from a face, not a DNA test.',
+  // 004 contracts/still-screen.md § Strings.
+  'still.noFace': 'No face found. Try zooming in, or choose another photo.',
+  'still.openFailed': "Couldn't open this image.",
+  'still.loading': 'Opening photo…',
+  'still.cancel': 'Cancel',
+  'still.permission.close': 'Close',
+  'common.ok': 'OK',
+  'bar.live': 'Live camera',
+  'bar.gallery': 'Choose a photo',
+  'bar.takePicture': 'Take a picture',
 };
 
 // The native classifier_* names (FR-002).
@@ -84,6 +94,13 @@ describe('createMessages', () => {
 });
 
 describe('messagesFor', () => {
+  it('falls back to English for the 004 still-screen keys in es (008 translates)', () => {
+    const es = messagesFor('es');
+    for (const key of ['still.noFace', 'still.openFailed', 'still.loading', 'still.cancel', 'still.permission.close', 'common.ok', 'bar.live', 'bar.gallery', 'bar.takePicture'] as const) {
+      expect(es(key)).toBe(APP_CONTRACT[key]);
+    }
+  });
+
   it('gives Spanish result text and English for keys the Spanish table lacks', () => {
     const es = messagesFor('es');
     expect(es('result.apparent_age')).toBe('Edad aparente:');

@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { generateFixtureMap } from './generate-map.ts';
 
 const repoRoot = resolve(__dirname, '..', '..');
+const STILL_IDS = ['still/corrupt', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `still/exif-${n}`), 'still/transparent'];
 
 describe('scripts/fixtures/generate-map.ts', () => {
   let root: string;
@@ -21,7 +22,7 @@ describe('scripts/fixtures/generate-map.ts', () => {
 
   it('writes one require() per frame of every synthetic fixture, keyed by fixture ID, in frame order', () => {
     const entries = generateFixtureMap(root);
-    expect(entries.map((e) => e.id)).toEqual(['synthetic/checkerboard', 'synthetic/gradient', 'synthetic/sequence-3']);
+    expect(entries.map((e) => e.id).filter((id) => id.startsWith('synthetic/'))).toEqual(['synthetic/checkerboard', 'synthetic/gradient', 'synthetic/sequence-3']);
     const text = generated();
     expect(text).toContain('"synthetic/gradient": [require("../../fixtures/synthetic/gradient.png") as number]');
     expect(text).toContain(
@@ -29,7 +30,52 @@ describe('scripts/fixtures/generate-map.ts', () => {
         'require("../../fixtures/synthetic/sequence-3/frame-2.png") as number, ' +
         'require("../../fixtures/synthetic/sequence-3/frame-3.png") as number]',
     );
-    expect(text.match(/require\(/g)).toHaveLength(5);
+    expect(text.match(/require\(/g)).toHaveLength(5 + STILL_IDS.length - 1);
+  });
+
+  // 004 research §11, tasks T021: the synthetic stills, each keeping its file extension.
+  it('maps the synthetic stills with their own extensions', () => {
+    const entries = generateFixtureMap(root);
+    expect(entries.map((e) => e.id).filter((id) => id.startsWith('still/'))).toEqual(STILL_IDS);
+    const text = generated();
+    for (let n = 1; n <= 8; n++) expect(text).toContain(`"still/exif-${n}": [require("../../fixtures/synthetic/still/exif-${n}.jpg") as number]`);
+    // Metro refuses an undecodable image asset, so the corrupt JPEG's bytes are inline (research A-29).
+    expect(text).not.toContain('still/corrupt.jpg');
+    const corrupt = readFileSync(join(root, 'fixtures', 'synthetic', 'still', 'corrupt.jpg')).toString('base64');
+    expect(text).toContain(`"still/corrupt": { extension: "jpg", base64: ${JSON.stringify(corrupt)} }`);
+    expect(text).toContain('"still/transparent": [require("../../fixtures/synthetic/still/transparent.png") as number]');
+  });
+
+  it('is deterministic', () => {
+    generateFixtureMap(root);
+    const first = generated();
+    generateFixtureMap(root);
+    expect(generated()).toBe(first);
+  });
+
+  it('maps the private stills still/two-faces and still/50mp when present', () => {
+    mkdirSync(join(root, 'golden'));
+    writeFileSync(
+      join(root, 'golden', 'fixtures.manifest.json'),
+      JSON.stringify({
+        fixtures: [
+          { id: 'still/two-faces', file: 'still/two-faces.jpg' },
+          { id: 'still/50mp', file: 'still/50mp.jpg' },
+        ],
+      }),
+    );
+    mkdirSync(join(root, 'fixtures', 'private', 'still'), { recursive: true });
+    writeFileSync(join(root, 'fixtures', 'private', 'still', 'two-faces.jpg'), 'jpg');
+    writeFileSync(join(root, 'fixtures', 'private', 'still', '50mp.jpg'), 'jpg');
+    generateFixtureMap(root);
+    expect(generated()).toContain('"still/two-faces": [require("../../fixtures/private/still/two-faces.jpg") as number]');
+    expect(generated()).toContain('"still/50mp": [require("../../fixtures/private/still/50mp.jpg") as number]');
+  });
+
+  it('skips the private stills when they are absent (no private assets)', () => {
+    const entries = generateFixtureMap(root);
+    expect(entries.map((e) => e.id)).not.toContain('still/two-faces');
+    expect(entries.map((e) => e.id)).not.toContain('still/50mp');
   });
 
   // 009 FR-010: the release guard looks for this marker in the test and production bundles.
@@ -49,7 +95,7 @@ describe('scripts/fixtures/generate-map.ts', () => {
     );
     const entries = generateFixtureMap(root);
     expect(entries.map((e) => e.id)).not.toContain('jaw/model-01');
-    expect(entries).toHaveLength(3);
+    expect(entries).toHaveLength(3 + STILL_IDS.length);
   });
 
   it('adds every private fixture whose file is present', () => {

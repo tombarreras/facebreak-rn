@@ -1,5 +1,6 @@
 // The launcher screen: FaceBreak's live camera screen (002), or the golden runner in test builds.
-import { Redirect, useFocusEffect } from 'expo-router';
+import type { ImageSourceKind } from '@facebreak/core';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 
 import { readLaunchConfig } from '../src/adapters/launch-args';
@@ -34,7 +35,10 @@ function FocusedLiveScreen({ env }: { readonly env: LiveEnvironment }) {
       return () => setFocused(false);
     }, []),
   );
-  return <LiveScreen env={env} focused={focused} />;
+  // 004: Gallery and Take Picture push the still screen; the camera is released while it is on top.
+  const router = useRouter();
+  const openStill = useCallback((source: ImageSourceKind) => router.push(`/still?source=${source}`), [router]);
+  return <LiveScreen env={env} focused={focused} onOpenStill={openStill} />;
 }
 
 export default function Index() {

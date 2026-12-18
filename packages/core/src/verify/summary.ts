@@ -2,12 +2,16 @@
 import type { CheckResult } from './check-result.ts';
 import type { VerifyRun } from './run-plan.ts';
 
-const ID_WIDTH = 19;
+/** The contract's CHECK column width; it widens when a run has a longer ID (004 golden-still-android). */
+const MIN_ID_WIDTH = 19;
 const STATUS_WIDTH = 9;
 const TIME_WIDTH = 5;
 const GAP = '    ';
 const INDENT = '  ';
-const DETAILS_COLUMN = INDENT.length + ID_WIDTH + STATUS_WIDTH + TIME_WIDTH + GAP.length;
+
+function idWidth(checks: readonly CheckResult[]): number {
+  return Math.max(MIN_ID_WIDTH, ...checks.map((c) => c.id.length + 2));
+}
 
 export function formatDuration(ms: number): string {
   const total = Math.round(ms / 1000);
@@ -21,14 +25,15 @@ function statusText(result: CheckResult): string {
   return result.status === 'fail' ? 'FAIL' : result.status;
 }
 
-function rowLines(result: CheckResult): string[] {
+function rowLines(result: CheckResult, idColumn: number): string[] {
+  const detailsColumn = INDENT.length + idColumn + STATUS_WIDTH + TIME_WIDTH + GAP.length;
   const time = result.status === 'not-run' ? '' : formatDuration(result.durationMs);
-  const head = `${INDENT}${result.id.padEnd(ID_WIDTH)}${statusText(result).padEnd(STATUS_WIDTH)}${time.padStart(TIME_WIDTH)}`;
+  const head = `${INDENT}${result.id.padEnd(idColumn)}${statusText(result).padEnd(STATUS_WIDTH)}${time.padStart(TIME_WIDTH)}`;
   const reason = result.reason ?? '';
   const firstDetail = result.details[0];
   if (result.status === 'fail') {
     const lines = [`${head}${GAP}${reason}`.trimEnd()];
-    if (firstDetail) lines.push(`${' '.repeat(DETAILS_COLUMN)}-> ${firstDetail}`);
+    if (firstDetail) lines.push(`${' '.repeat(detailsColumn)}-> ${firstDetail}`);
     return lines;
   }
   if (result.status === 'flaky') {
@@ -49,11 +54,12 @@ export function formatSummary(run: VerifyRun): string {
   const failed = run.checks.filter((c) => c.status === 'fail').length;
   const flaky = run.checks.filter((c) => c.status === 'flaky').length;
   const notRun = run.checks.filter((c) => c.status === 'not-run').length;
+  const width = idWidth(run.checks);
   const lines = [
     headerLine(run),
     '',
-    `${INDENT}${'CHECK'.padEnd(ID_WIDTH)}${'STATUS'.padEnd(STATUS_WIDTH)}${'TIME'.padStart(TIME_WIDTH)}${GAP}DETAILS`,
-    ...run.checks.flatMap(rowLines),
+    `${INDENT}${'CHECK'.padEnd(width)}${'STATUS'.padEnd(STATUS_WIDTH)}${'TIME'.padStart(TIME_WIDTH)}${GAP}DETAILS`,
+    ...run.checks.flatMap((c) => rowLines(c, width)),
     '',
     `RESULT: ${failed > 0 ? 'FAIL' : 'PASS'} (${failed} failed, ${flaky} flaky, ${notRun} not run)`,
   ];

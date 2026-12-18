@@ -386,3 +386,93 @@ Recorded by the tasks stage on 2026-12-18.
   from `modules/still-image/orientation-table.ts`, checked by `tests/golden/still-orientation.test.ts`,
   and mirrored by `StillImageModule.kt` (the device step in `golden-device` proves the Kotlin and
   Swift code match it on real decoders). Tasks T034, T085.
+
+Recorded by the implement stage (iteration 1) on 2026-12-18.
+
+- **A-27 Core parity of the still run uses deterministic synthetic frames.** The shared classifier run
+  (`packages/core/src/classifiers/run.ts`) is proven identical for live and still with deterministic
+  fake detector/model ports over synthetic RGBA frames; the on-device equality is covered by the
+  unchanged golden pipeline references. Tasks T019-T022.
+- **A-28 Viewport presets are written for a 360 x 640 pt reference view.** `stillViewports` presets
+  (and the computed second-face preset) are relative to `PRESET_REFERENCE_VIEW` (core) and carried to
+  the device's real view size with `relayout`, the same rule a rotation uses, so one preset works on
+  every emulator and simulator. The second face of `still/two-faces` is located from the census of the
+  pipeline fixture it shares a file with (`eye-color/pipeline-04`, `faceAreas[1]`) scaled to the still
+  image, with its centre measured once from the 1280 x 720 image (1035, 505).
+  `npm run golden:e2e-fixtures` prints the preset; `tests/repo/e2e-flows.test.ts` checks the flow uses it.
+- **A-29 The corrupt still fixture is carried inline.** Metro reads the dimensions of every image asset
+  and refuses an undecodable JPEG, so `scripts/fixtures/generate-map.ts` emits fixtures whose manifest
+  property is `undecodable` as base64 in `FIXTURE_INLINE` instead of a `require`; the scripted source
+  writes the bytes to its picker-copy folder. The generate-map test was changed to expect this (the
+  corrupt fixture is inline, one `require` fewer): a real Metro constraint, not a weakened check.
+- **A-30 `still-zoom` does not assert `still-box-centred = no` before preset 0.** Whether the larger
+  face of `still/two-faces` lands within 15% of the view centre at fit depends on the device's view
+  size, so that assertion would be flaky; the flow asserts `yes` after preset 0 and the off-image `no
+  face` after preset 2. SC-008 is checked by applying preset 0 twice and comparing the result text.
+- **A-31 The orientation fixtures share one set of stored pixels.** `still/exif-1` … `exif-8` store the
+  same 48 x 32 pixels and differ only in the orientation tag, so the upright images of 5-8 are 32 x 48
+  and cannot equal exif-1's. `tests/golden/still-orientation.test.ts` and the device step therefore
+  compare each file's working copy with sharp's EXIF-aware upright decode of the same file (16 x 16
+  thumbnails, max channel difference <= 24); exif-1 is the identity case, and a self-test proves a
+  wrong orientation fails. The orientation table moved to the pure core
+  (`packages/core/src/still/orientation.ts`), re-exported by `modules/still-image/orientation-table.ts`,
+  so the host test (scripts tsconfig) can import it.
+- **A-32 The `permissions` check is two checks, and the device orientation step two more.**
+  `permissions-android` (after `build-android`, CI job `android-build`, `aapt2 dump xmltree` of the test
+  APK) and `permissions-ios` (after `build-ios`, CI job `ios`, `plutil` of the simulator app's
+  `Info.plist`) follow the per-platform check model of 001/009. The golden-device still mode runs as
+  `golden-still-android` / `golden-still-ios` (device checks in the `android` / `ios` jobs), launching
+  the test build with `mode=golden goldenLevel=still`; the existing golden checks are unchanged. The
+  summary's CHECK column widens when an ID is longer than the contract's 19 characters.
+- **A-33 `still-large` carries the `large` tag but runs in every e2e lane.** The contract tags it
+  `large`; no lane excludes the tag, so it runs on Android and iOS and records a skip when the private
+  `still/50mp` fixture is not bundled. `large` is added to the documented tags in
+  `tests/repo/e2e-flows.test.ts`.
+- **A-34 The module mock lives at `modules/still-image/mock.ts`.** A `__mocks__/index.ts` beside
+  `modules/face-detector`'s collided in jest-haste ("duplicate manual mock"); Jest maps the module to
+  `mock.ts` instead.
+- **A-35 Take Picture's permission state comes from the core `mapPermission`.** The still screen uses
+  002's permission port and maps its status with the core rule; importing 002's adapter module would
+  pull VisionCamera into the still screen's tests. Denied, undetermined and permanently denied show
+  002's `PermissionScreens` over the kept image (A-12).
+- **A-36 `settingsKey` is the performance mode.** Until 007 adds more settings, the only setting that
+  changes a classification is the performance mode, so a return from Settings re-classifies only when it
+  changed (A-16).
+- **A-37 Still result lines in `expected-lines.json` are prefixes.** The still screen classifies a
+  view-sized render, not the fixture file, so scores differ slightly from the pipeline references: the
+  flows assert the line up to the first ` (` (exact for no-score lines such as "No hair detected"), and
+  only a pattern when the reference sets disagree on the top label (`age/pipeline-01`).
+
+### Scripted-source fixture choices (implement stage, 2026-12-18)
+
+Checked against `npm run golden:e2e-fixtures` (top-label margin above 0.02 in every reference set) and
+`npm run golden:e2e-lines`. approvedBy: "claude (delegated by tombarreras)".
+
+| Flow | Script | Why |
+|---|---|---|
+| still-gallery | `age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt` | as contracts/test-launch.md; Age is asserted by pattern only (`Apparent age.*`) because the sets disagree on its top label (only `age/pipeline-03` is stable for AgeModel5) |
+| still-capture | `emotions/pipeline-01,cancel` | stable for EmotionsModel1600 (first line `Angry (`) |
+| still-zoom | `still/two-faces` | shares its file with `eye-color/pipeline-04`, whose census has a clear second face; preset `2.48,-275.51,-101.14` |
+| still-reclassify | `hair-color/pipeline-01` | stable for HairColorModel8 ("No hair detected") and GenderModel2 |
+| still-survival | `age/pipeline-01,cancel` | any face works: the flow compares `still-seq` before and after leaving, not a fixed line |
+| still-large | `still/50mp` x 5 | the only 50 MP fixture (A-22) |
+
+## Validation log
+
+Implement stage, iteration 1 (Windows host, 2026-12-18):
+
+- `npm run verify:fast`: typecheck, lint, core-boundary, unit, release-guard (both new markers,
+  `scripted-image-source` and `still-test-controls`, present in the test bundle and absent from
+  production), golden-preflight pass; `secrets` not run (gitleaks not installed locally; it runs in CI).
+- `tests/golden/still-orientation.test.ts` (SC-005 host side): pass for exif-1 … exif-8.
+- CI bounds (`still-first-result-ms` < 5000, `still-last-result-ms` < 3000), the device builds,
+  `permissions-*`, `golden-still-*` and the six still flows run in CI after the pull request (T088).
+
+| Criterion | Status |
+|---|---|
+| SC-001, SC-002 | CI bounds asserted in `still-gallery` / `still-zoom`; reference-device figures not measured |
+| SC-003, SC-004 | not measured (reference-device run, research §13); `still-large` is the CI part (A-22) |
+| SC-005 | host test passing; device step `golden-still-*` pending CI |
+| SC-006 | `permissions-*` pending CI; `still-library-writes` = 0 asserted in `still-capture`; privacy repo test passing |
+| SC-007 | pending CI |
+| SC-008 | `classifyStill` determinism test passing; `still-zoom` preset 0 twice pending CI |

@@ -53,7 +53,15 @@ const config: Config = {
       testMatch: ['<rootDir>/src/**/*.test.ts', '<rootDir>/src/**/*.test.tsx', '<rootDir>/modules/**/*.test.ts'],
       // App code that imports the local face-detector module gets its Jest mock; the module's own
       // test imports './index' directly and is not redirected (002 tasks T003, T009).
-      moduleNameMapper: { '(.*)/modules/face-detector$': '<rootDir>/modules/face-detector/__mocks__/index.ts' },
+      moduleNameMapper: {
+        '(.*)/modules/face-detector$': '<rootDir>/modules/face-detector/__mocks__/index.ts',
+        // 004: the still-image module likewise (contracts/still-image-module.md § Jest mock).
+        '(.*)/modules/still-image$': '<rootDir>/modules/still-image/mock.ts',
+      },
+      // Reanimated 4 / Worklets: resolve their web implementations under Jest (their documented setup).
+      resolver: 'react-native-reanimated/jest/resolver',
+      // Gesture Handler and Reanimated test setup (004 tasks T001).
+      setupFiles: ['<rootDir>/scripts/jest/app-setup.cjs'],
       transformIgnorePatterns: appIgnore,
     },
     {

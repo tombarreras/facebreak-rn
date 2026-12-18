@@ -1,0 +1,102 @@
+# 004 SC-004 CI part (contracts/test-launch.md § still-large.yaml; A-22): a 50 MP photo is opened and
+# classified five times without running out of memory (each within 20 s). The private still/50mp
+# fixture is bundled in CI (FACEBREAK_ASSETS_TOKEN); where it is not, the scripted source reports it
+# missing, the open-failed message shows, and the loads are skipped (output.skipped records why).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-large
+tags:
+  - large
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: "still/50mp,still/50mp,still/50mp,still/50mp,still/50mp"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-screen
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 2000
+- extendedWaitUntil:
+    notVisible:
+      id: still-loading
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible:
+        id: still-open-failed
+    commands:
+      - extendedWaitUntil:
+          notVisible:
+            id: still-seq
+            text: "0"
+          timeout: 20000
+      - copyTextFrom:
+          id: still-seq
+      - evalScript: ${output.seq = maestro.copiedText}
+      - tapOn:
+          id: bar-gallery
+      - extendedWaitUntil:
+          notVisible:
+            id: still-seq
+            text: ${output.seq}
+          timeout: 20000
+      - copyTextFrom:
+          id: still-seq
+      - evalScript: ${output.seq = maestro.copiedText}
+      - tapOn:
+          id: bar-gallery
+      - extendedWaitUntil:
+          notVisible:
+            id: still-seq
+            text: ${output.seq}
+          timeout: 20000
+      - copyTextFrom:
+          id: still-seq
+      - evalScript: ${output.seq = maestro.copiedText}
+      - tapOn:
+          id: bar-gallery
+      - extendedWaitUntil:
+          notVisible:
+            id: still-seq
+            text: ${output.seq}
+          timeout: 20000
+      - copyTextFrom:
+          id: still-seq
+      - evalScript: ${output.seq = maestro.copiedText}
+      - tapOn:
+          id: bar-gallery
+      - extendedWaitUntil:
+          notVisible:
+            id: still-seq
+            text: ${output.seq}
+          timeout: 20000
+- runFlow:
+    when:
+      visible:
+        id: still-open-failed
+    commands:
+      - evalScript: ${output.skipped = 'still/50mp is not bundled in this build (private fixture)'}
+      - tapOn:
+          id: still-open-failed-ok
+- runFlow:
+    when:
+      visible:
+        id: bar-live
+    commands:
+      - tapOn:
+          id: bar-live
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 20000
+- takeScreenshot: still-large-end

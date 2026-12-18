@@ -156,6 +156,14 @@ describe('bottomBarEntries and topBarEntries (FR-006, FR-033, FR-034, A-14)', ()
     expect(visible(run(granted, { type: 'app-background' }))).toEqual(['classifier-picker']);
   });
 
+  it("never lists the still screen's live entry (004: BottomBarEntryId gains 'live', the live bar is unchanged)", () => {
+    const cams = run(INITIAL_LIVE_SCREEN_STATE, { type: 'cameras-detected', cameras: BOTH });
+    for (const s of [INITIAL_LIVE_SCREEN_STATE, cams, granted, run(granted, { type: 'app-background' })]) {
+      expect(bottomBarEntries(s, ALL).map((e) => e.id)).not.toContain('live');
+      expect(bottomBarEntries(s, NONE).map((e) => e.id)).toEqual(['gallery', 'take-picture', 'classifier-picker', 'switch-lens', 'share']);
+    }
+  });
+
   it('shows the top-bar icons only when built', () => {
     expect(topBarEntries(NONE).filter((e) => e.visible)).toEqual([]);
     expect(topBarEntries(ALL).map((e) => e.id)).toEqual(['premium-status', 'settings']);

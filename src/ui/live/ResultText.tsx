@@ -21,10 +21,12 @@ export interface ResultTextProps {
   readonly availableHeight: number;
   /** 003: the framing under the result, shown only with result lines. */
   readonly framing?: readonly { readonly key: FramingKey; readonly text: string }[];
+  /** 004: the still screen's ID (`still-result`); default `live-result`. Lines are `<testID>-line-<n>`. */
+  readonly testID?: string;
 }
 
 /** One result line; when it wraps, the visual lines after the first are indented (FR-024). */
-function ResultLine({ text, index, style, indent }: { text: string; index: number; style: object; indent: number }) {
+function ResultLine({ text, index, style, indent, idPrefix }: { text: string; index: number; style: object; indent: number; idPrefix: string }) {
   const [split, setSplit] = useState<{ first: string; rest: string } | null>(null);
   const onTextLayout = (event: TextLayoutEvent) => {
     const first = event.nativeEvent.lines[0]?.text;
@@ -34,31 +36,31 @@ function ResultLine({ text, index, style, indent }: { text: string; index: numbe
   };
   if (split) {
     return (
-      <View testID={`live-result-line-${index}`}>
+      <View testID={`${idPrefix}-line-${index}`}>
         <Text style={style}>{split.first}</Text>
-        <Text testID={`live-result-line-${index}-rest`} style={[style, { marginStart: indent }]}>
+        <Text testID={`${idPrefix}-line-${index}-rest`} style={[style, { marginStart: indent }]}>
           {split.rest}
         </Text>
       </View>
     );
   }
   return (
-    <Text testID={`live-result-line-${index}`} style={style} onTextLayout={onTextLayout}>
+    <Text testID={`${idPrefix}-line-${index}`} style={style} onTextLayout={onTextLayout}>
       {text}
     </Text>
   );
 }
 
-export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight, framing = [] }: ResultTextProps) {
+export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight, framing = [], testID = 'live-result' }: ResultTextProps) {
   if (lines.length === 0) return null;
   const fontSize = resultFontSize(lines.length, availableHeight, fontScale);
   const style = [styles.line, { color: textColor, fontSize, lineHeight: Math.round(fontSize * 1.25) }];
   return (
-    <View testID="live-result-area" style={styles.area} pointerEvents="none">
-      <View testID="live-result" accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack}>
+    <View testID={`${testID}-area`} style={styles.area} pointerEvents="none">
+      <View testID={testID} accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack}>
         {lines.map((line, index) => (
           // Keyed by text, width and size, so a new result or a new layout (rotation) re-measures its wrapping.
-          <ResultLine key={`${availableWidth}:${fontSize}:${index}:${line}`} text={line} index={index} style={style} indent={fontSize} />
+          <ResultLine key={`${availableWidth}:${fontSize}:${index}:${line}`} text={line} index={index} style={style} indent={fontSize} idPrefix={testID} />
         ))}
       </View>
       <ResultFraming items={framing} resultFontSize={fontSize} />

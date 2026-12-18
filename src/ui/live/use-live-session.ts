@@ -34,12 +34,10 @@ import {
   isGenderedLocale,
   LivePipeline,
   mapPermission,
-  MemoryPreferenceStore,
   modelsToLoad,
   liveScreenReducer,
   pickerEntries,
   screenMode,
-  SelectionController,
   shouldRunCamera,
 } from '@facebreak/core';
 import type { ReactNode } from 'react';
@@ -47,11 +45,10 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncE
 import { AppState } from 'react-native';
 
 import type { PermissionAdapter } from '../../adapters/camera/permissions';
+import type { AppServices, LoadedModel, ModelCache } from '../app-services';
+import { createAppServices } from '../app-services';
 
-/** A loaded model: one [1, 224, 224, 3] uint8 input in, scores per label out. */
-export interface LoadedModel {
-  run(input: Uint8Array): Promise<Scores>;
-}
+export type { LoadedModel };
 
 export interface PreviewProps {
   readonly source: FrameSource;
@@ -88,6 +85,11 @@ export interface LiveEnvironment {
   /** 003: where the chosen classifier is saved (FR-032); default in-memory (nothing persists). */
   readonly preferences?: PreferenceStore;
   readonly built: ReadonlySet<BuiltFeature>;
+  /**
+   * 004 research §8: the selection, model cache and detectors shared with the still screen. When
+   * absent, the session makes its own from this environment (tests).
+   */
+  readonly services?: AppServices;
   renderPreview(props: PreviewProps): ReactNode;
   renderDiagnostics(props: DiagnosticsProps): ReactNode;
 }
@@ -116,29 +118,24 @@ export interface LiveSession {
   readonly sourceFailed: (message: string) => void;
 }
 
-/** The adapters the pipeline calls: the current detector and the loaded models. */
+/** The adapters the pipeline calls: the current detector and the shared loaded models. */
 class PipelinePorts {
-  private readonly runners = new Map<ModelName, LoadedModel>();
-  constructor(private detector: (frame: Frame) => Promise<Rect[]>) {}
+  constructor(
+    private detector: (frame: Frame) => Promise<Rect[]>,
+    private readonly models: ModelCache,
+  ) {}
 
   setDetector(detector: (frame: Frame) => Promise<Rect[]>): void {
     this.detector = detector;
   }
 
   hasModel(name: ModelName): boolean {
-    return this.runners.has(name);
-  }
-
-  addModel(name: ModelName, model: LoadedModel): void {
-    this.runners.set(name, model);
+    return this.models.has(name);
   }
 
   readonly detectFaces = (frame: Frame): Promise<Rect[]> => this.detector(frame);
 
-  readonly classify = (model: ModelName, tensor: Uint8Array): Promise<Scores> => {
-    const runner = this.runners.get(model);
-    return runner ? runner.run(tensor) : Promise.reject(new Error(`${model} is not loaded`));
-  };
+  readonly classify = (model: ModelName, tensor: Uint8Array): Promise<Scores> => this.models.classify(model, tensor);
 }
 
 interface CameraSnapshot {
@@ -194,13 +191,25 @@ function toSourceError(error: unknown): FrameSourceError {
 }
 
 export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSession {
+  // 004 research §8: shared with the still screen when the app provides them.
+  const [services] = useState<AppServices>(
+    () =>
+      env.services ??
+      createAppServices({
+        catalogue: env.catalogue,
+        entitlements: env.entitlements,
+        ...(env.openPremium ? { openPremium: env.openPremium } : {}),
+        ...(env.preferences ? { preferences: env.preferences } : {}),
+        loadModel: (name) => env.loadModel(name),
+        createDetector: (mode) => env.createDetector(mode),
+      }),
+  );
   const [state, dispatch] = useReducer(liveScreenReducer, INITIAL_LIVE_SCREEN_STATE);
   const [settings, setSettings] = useState<LiveSettings>(() => env.settings.get());
   const [camera] = useState(() => new CameraSession());
   const { source, frameCount, sessionKey } = useSyncExternalStore(camera.subscribe, camera.getSnapshot);
   const [restartToken, setRestartToken] = useState(0);
   const [modelToken, setModelToken] = useState(0);
-  const [premiumRequests, setPremiumRequests] = useState(0);
   const [requestingFromExplanation, setRequestingFromExplanation] = useState(false);
 
   const mode = screenMode(state);
@@ -209,8 +218,8 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
 
   // --- pipeline -------------------------------------------------------------------------------
   // One detector per performance mode, handed to the pipeline's ports when it changes.
-  const detect = useMemo(() => env.createDetector(settings.performanceMode), [env, settings.performanceMode]);
-  const [ports] = useState(() => new PipelinePorts(detect));
+  const detect = useMemo(() => services.createDetector(settings.performanceMode), [services, settings.performanceMode]);
+  const [ports] = useState(() => new PipelinePorts(detect, services.models));
   useEffect(() => {
     ports.setDetector(detect);
   }, [ports, detect]);
@@ -227,7 +236,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   // --- saved selection (003 contracts/selection-persistence.md § Live screen) ----------------
   // Nothing is loaded or classified until the saved selection is read, so the first classifier
   // is the restored one (FR-032); the screen shows its normal starting state meanwhile.
-  const [selection] = useState(() => new SelectionController(env.catalogue, env.entitlements, env.preferences ?? new MemoryPreferenceStore()));
+  const selection = services.selection;
   const [ready, setReady] = useState(false);
   const readyRef = useRef(false);
   useEffect(() => {
@@ -239,7 +248,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     };
     const off = selection.subscribe(switchTo);
     let cancelled = false;
-    void selection.start().then(() => {
+    void services.startSelection().then(() => {
       if (cancelled) return;
       readyRef.current = true;
       setReady(true);
@@ -248,7 +257,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
       cancelled = true;
       off();
     };
-  }, [selection, env.catalogue, pipeline]);
+  }, [selection, services, env.catalogue, pipeline]);
   // A pending saved premium classifier is applied when the entitlement arrives (FR-035, A-8).
   useEffect(() => env.entitlements.subscribe(() => selection.entitlementsChanged()), [env.entitlements, selection]);
 
@@ -261,12 +270,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     // The classifier's models, plus GenderModel2 for gendered wording in a gendered locale (FR-026).
     const missing = modelsToLoad(classifier, genderedLocale).filter((m) => !ports.hasModel(m));
     if (missing.length === 0) return;
-    Promise.all(
-      missing.map(async (name) => {
-        const runner = await env.loadModel(name);
-        if (!cancelled) ports.addModel(name, runner);
-      }),
-    ).then(
+    services.models.ensure(missing).then(
       () => {
         if (cancelled) return;
         modelFailed.current = false;
@@ -281,7 +285,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     return () => {
       cancelled = true;
     };
-  }, [ready, classifier, genderedLocale, env, pipeline, ports, modelToken]);
+  }, [ready, classifier, genderedLocale, services, pipeline, ports, modelToken]);
 
   useEffect(() => {
     dispatch({ type: view.analysisError ? 'analysis-error' : 'analysis-recovered' });
@@ -414,15 +418,13 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   const switchLens = useCallback(() => dispatch({ type: 'switch-lens' }), []);
   const choose = useCallback(
     (classifierId: string) => {
-      // The controller saves the choice and reports the switch through its subscription (FR-033).
-      const result = selection.userChose(classifierId);
-      if (result.openPremium && env.openPremium) {
-        env.openPremium();
-        setPremiumRequests((n) => n + 1);
-      }
+      // The controller saves the choice and reports the switch through its subscription (FR-033);
+      // a locked choice opens premium and is counted (003 test double).
+      services.choose(classifierId);
     },
-    [selection, env],
+    [services],
   );
+  const premiumRequests = useSyncExternalStore(services.premiumRequests.subscribe, services.premiumRequests.get);
   const sourceFailed = useCallback((message: string) => dispatch({ type: 'source-error', error: { code: 'camera-unavailable', message } }), []);
 
   // Entitlement changes (e.g. a purchase) re-render the picker (contracts/classifiers.md § Entitlements).

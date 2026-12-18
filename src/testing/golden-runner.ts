@@ -2,8 +2,34 @@
 // preprocessing and the TFLite adapter (and face detection at pipeline level), and writes
 // golden-results.json (contracts/golden-formats.md) to the documents directory. Test-only: in
 // production builds this module is replaced by src/testing-stub/golden-runner.ts.
-import type { FaceCensus, FixtureManifest, GoldenLevel, GoldenPlatform, GoldenResult, GoldenResults, ModelsLock, Rect } from '@facebreak/core';
-import { buildInputTensor, cropFace, decodePngToRgba, faceCensus, inputSha256, parseFixtureManifest, parseModelsLock, selectFace, topLabelsOf } from '@facebreak/core';
+import type {
+  FaceCensus,
+  FixtureManifest,
+  GoldenLevel,
+  GoldenPlatform,
+  GoldenResult,
+  GoldenResults,
+  ModelsLock,
+  Rect,
+  StillOrientationEntry,
+  StillOrientationResults,
+} from '@facebreak/core';
+import {
+  buildInputTensor,
+  bytesToHex,
+  cropFace,
+  decodePngToRgba,
+  faceCensus,
+  inputSha256,
+  parseFixtureManifest,
+  parseModelsLock,
+  selectFace,
+  STILL_FILL,
+  STILL_ORIENTATION_FIXTURES,
+  topLabelsOf,
+  WORKING_JPEG_QUALITY,
+  WORKING_MAX_SIDE,
+} from '@facebreak/core';
 
 import type { ModelRunner } from '../adapters/tflite/tflite-runner';
 
@@ -151,11 +177,113 @@ export async function runGolden(options: GoldenRunOptions, deps: GoldenRunnerDep
   return output;
 }
 
+/** What the still-orientation step (004 SC-005 device part) needs: the still-image module and files. */
+export interface StillOrientationDeps {
+  /** A file URI of the bundled fixture image. */
+  readonly fixtureUri: (fixtureId: string) => Promise<string>;
+  /** Where the working copy of a fixture is written. */
+  readonly workPath: (fixtureId: string) => string;
+  readonly prepareImage: (sourceUri: string, destPath: string, options: { maxSide: number; fill: string; quality: number }) => Promise<{ width: number; height: number }>;
+  readonly openImage: (path: string) => Promise<number>;
+  readonly renderViewport: (
+    handle: number,
+    plan: { frameWidth: number; frameHeight: number; source: { left: number; top: number; right: number; bottom: number } | null; dest: { left: number; top: number; right: number; bottom: number } | null },
+    fill: string,
+  ) => Promise<Uint8Array>;
+  readonly closeImage: (handle: number) => Promise<void>;
+  readonly deleteFile: (path: string) => void;
+  readonly writeResults: (json: string) => Promise<void>;
+  readonly onProgress?: (done: number, total: number) => void;
+  readonly now?: () => Date;
+}
+
+/**
+ * 004 SC-005, device part (golden-device still mode): prepares still/exif-1 … exif-8 exactly as the still
+ * screen does and writes each working copy's upright pixels, rendered 1:1, to golden-results.json.
+ */
+export async function runStillOrientation(options: Pick<GoldenRunOptions, 'platform' | 'appVariant'>, deps: StillOrientationDeps): Promise<StillOrientationResults> {
+  const now = deps.now ?? (() => new Date());
+  const startedAt = now().toISOString();
+  const results: StillOrientationEntry[] = [];
+  let error: string | null = null;
+  deps.onProgress?.(0, STILL_ORIENTATION_FIXTURES.length);
+  try {
+    for (const [index, fixtureId] of STILL_ORIENTATION_FIXTURES.entries()) {
+      const path = deps.workPath(fixtureId);
+      const { width, height } = await deps.prepareImage(await deps.fixtureUri(fixtureId), path, { maxSide: WORKING_MAX_SIDE, fill: STILL_FILL, quality: WORKING_JPEG_QUALITY });
+      const handle = await deps.openImage(path);
+      try {
+        const whole = { left: 0, top: 0, right: width, bottom: height };
+        const rgba = await deps.renderViewport(handle, { frameWidth: width, frameHeight: height, source: whole, dest: whole }, STILL_FILL);
+        results.push({ fixtureId, width, height, rgbaHex: bytesToHex(rgba) });
+      } finally {
+        await deps.closeImage(handle);
+        deps.deleteFile(path);
+      }
+      deps.onProgress?.(index + 1, STILL_ORIENTATION_FIXTURES.length);
+    }
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+  const output: StillOrientationResults = {
+    version: 1,
+    kind: 'still-orientation',
+    platform: options.platform,
+    appVariant: options.appVariant,
+    startedAt,
+    finishedAt: now().toISOString(),
+    error,
+    results,
+  };
+  await deps.writeResults(`${JSON.stringify(output)}\n`);
+  return output;
+}
+
+async function writeResultsFile(json: string): Promise<void> {
+  const { File, Paths } = await import('expo-file-system');
+  const file = new File(Paths.document, RESULTS_FILE);
+  if (file.exists) file.delete();
+  file.create();
+  await file.write(json);
+}
+
+/** The still-orientation dependencies on a device: bundled still fixtures, modules/still-image, expo-file-system. */
+export async function createDeviceStillOrientationDeps(): Promise<Omit<StillOrientationDeps, 'onProgress'>> {
+  const [{ Directory, File, Paths }, { FIXTURE_ASSETS }, { bundledFileUri }, still] = await Promise.all([
+    import('expo-file-system'),
+    import('./fixtures.generated'),
+    import('../adapters/assets/bundled-file'),
+    import('../../modules/still-image'),
+  ]);
+  const dir = new Directory(Paths.cache, 'still-orientation');
+  if (!dir.exists) dir.create({ intermediates: true });
+  return {
+    fixtureUri: async (fixtureId) => {
+      const id = FIXTURE_ASSETS[fixtureId]?.[0];
+      if (id === undefined) throw new Error(`fixture ${fixtureId} is not bundled: run npm run fixtures:map before building`);
+      return bundledFileUri(id);
+    },
+    workPath: (fixtureId) => new File(dir, `${fixtureId.replace(/[^a-z0-9-]/gi, '_')}.jpg`).uri,
+    prepareImage: (uri, path, opts) => still.prepareImage(uri, path, opts),
+    openImage: (path) => still.openImage(path),
+    renderViewport: (handle, plan, fill) => still.renderViewport(handle, plan, fill),
+    closeImage: (handle) => still.closeImage(handle),
+    deleteFile: (path) => {
+      try {
+        const file = new File(path);
+        if (file.exists) file.delete();
+      } catch {
+        // A leftover working copy in the cache is harmless.
+      }
+    },
+    writeResults: writeResultsFile,
+  };
+}
+
 /** The dependencies used on a device: bundled assets, the TFLite and ML Kit adapters, expo-file-system. */
 export async function createDeviceGoldenDeps(): Promise<Omit<GoldenRunnerDeps, 'onProgress'>> {
   // Loaded lazily so Jest tests of runGolden need none of the native modules.
-  const [{ File, Paths }, Crypto, { FIXTURE_ASSETS }, { MODEL_ASSETS }, assets, tflite, detector] = await Promise.all([
-    import('expo-file-system'),
+  const [Crypto, { FIXTURE_ASSETS }, { MODEL_ASSETS }, assets, tflite, detector] = await Promise.all([
     import('expo-crypto'),
     import('./fixtures.generated'),
     import('./models.generated'),
@@ -187,11 +315,6 @@ export async function createDeviceGoldenDeps(): Promise<Omit<GoldenRunnerDeps, '
     },
     detectFace: (uri, width, height) => detector.detectSelectedFace(uri, width, height),
     detectFaces: (uri) => detector.detectFaces(uri),
-    writeResults: async (json) => {
-      const file = new File(Paths.document, RESULTS_FILE);
-      if (file.exists) file.delete();
-      file.create();
-      await file.write(json);
-    },
+    writeResults: writeResultsFile,
   };
 }

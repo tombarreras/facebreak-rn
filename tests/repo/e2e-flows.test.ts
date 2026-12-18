@@ -6,7 +6,11 @@ import { join, resolve } from 'node:path';
 
 import { parseAllDocuments } from 'yaml';
 
+import type { ReferenceFile } from '@facebreak/core';
+
 import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
+import { presetText, secondFacePreset } from '../../scripts/golden/e2e-fixtures.ts';
+import { readGoldenFiles } from '../../scripts/verify/checks/golden-inputs.ts';
 
 const flowsDir = join(resolve(__dirname, '..', '..'), 'e2e', 'flows');
 const CONTRACT_IDS_001 = ['main-screen', 'frame-source-id', 'frame-count', 'frame-source-error', 'golden-runner', 'golden-progress', 'golden-done'];
@@ -39,7 +43,36 @@ const DIAGNOSTICS_IDS = ['active-lens', 'premium-requests', 'first-result-ms', '
 // 003 contracts/test-launch.md § Live screen additions.
 const CLASSIFIER_IDS = ['ancestry', 'age', 'character', 'character-flaws', 'emotions', 'eye-color', 'face-shape', 'gender', 'hair-color', 'hair-style', 'physical-features'];
 const IDS_003 = [...CLASSIFIER_IDS.map((id) => `classifier-option-${id}`), ...CLASSIFIER_IDS.map((id) => `classifier-option-${id}-premium`), 'framing-entertainment', 'framing-ancestry'];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003];
+// 004 contracts/still-screen.md § testIDs and contracts/test-launch.md § Still diagnostics.
+const STILL_IDS = [
+  'still-screen',
+  'still-image-area',
+  'still-image',
+  'still-face-box',
+  'still-result',
+  'still-no-face',
+  'still-analysis-unavailable',
+  'still-analysis-retry',
+  'still-loading',
+  'still-loading-cancel',
+  'still-open-failed',
+  'still-open-failed-ok',
+  'still-permission-close',
+  'bar-live',
+  'bar-gallery',
+  'bar-take-picture',
+  'still-requests',
+  'still-library-writes',
+  'still-seq',
+  'still-box-centred',
+  'still-first-result-ms',
+  'still-last-result-ms',
+  'still-cache-files',
+  'still-viewport-0',
+  'still-viewport-1',
+  'still-viewport-2',
+];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 
 function ids(value: unknown): string[] {
@@ -51,7 +84,7 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows, the 002 live flows and the 003 classifier flows', () => {
+  it('has the 001 flows, the 002 live flows, the 003 classifier flows and the 004 still flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
       'classifiers-free-2.yaml',
@@ -67,6 +100,12 @@ describe('e2e/flows', () => {
       'live-permission.yaml',
       'missing-fixture.yaml',
       'smoke.yaml',
+      'still-capture.yaml',
+      'still-gallery.yaml',
+      'still-large.yaml',
+      'still-reclassify.yaml',
+      'still-survival.yaml',
+      'still-zoom.yaml',
     ]);
   });
 
@@ -117,9 +156,11 @@ describe('e2e/flows', () => {
   });
 });
 
-// 009 FR-004, contracts/native-16kb.md: flows join the 16 KB lane with the `16kb` tag.
+// 009 FR-004, contracts/native-16kb.md: flows join the 16 KB lane with the `16kb` tag. 004
+// contracts/test-launch.md § still-large.yaml: the 50 MP memory flow carries the `large` tag (it still
+// runs in every e2e lane; the tag lets a lane select or leave out the large-image flows).
 describe('e2e/flows tags', () => {
-  const DOCUMENTED_TAGS = ['16kb'];
+  const DOCUMENTED_TAGS = ['16kb', 'large'];
   const config = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[0]?.toJS() as { tags?: unknown };
 
   it('tags smoke.yaml 16kb, so it runs on the 16 KB-page emulator', () => {
@@ -128,6 +169,10 @@ describe('e2e/flows tags', () => {
 
   it('tags live-age.yaml 16kb: the camera, detector and model path runs on 16 KB pages (002 FR-038)', () => {
     expect(config('live-age.yaml').tags).toEqual(expect.arrayContaining(['16kb']));
+  });
+
+  it('tags still-large.yaml large (004 T086)', () => {
+    expect(config('still-large.yaml').tags).toEqual(['large']);
   });
 
   it.each(flows)('%s uses only documented tags', (flow) => {
@@ -268,5 +313,109 @@ describe('003 classifier flows', () => {
     expect(texts[1]).toContain(expected.spanish.female.feminine.line.text);
     expect(texts[2]).toContain(expected.spanish.male.gender.text);
     expect(texts[2]).toContain('Masculino (');
+  });
+});
+
+// --- 004 still flows (contracts/test-launch.md § Maestro flows; tasks T049, T060, T068, T075, T081, T086)
+
+describe('004 still flows', () => {
+  const stillLines = (JSON.parse(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8')) as { still: Record<string, { fixture: string; en?: { text: string } }> }).still;
+  const waitsFor = (steps: Steps, id: string) =>
+    steps
+      .filter((s) => 'extendedWaitUntil' in s)
+      .map((s) => s.extendedWaitUntil as { visible?: { id?: string; text?: string }; notVisible?: { id?: string; text?: string }; timeout: number })
+      .filter((w) => w.visible?.id === id || w.notVisible?.id === id);
+
+  it('still-gallery.yaml: the scripted library steps, the 5 s first-result bound, cancel, no face, open failure, Live, cancel back to live (T049)', () => {
+    const steps = stepsOf('still-gallery.yaml');
+    const l = launches(steps);
+    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt' });
+    expect(l[1]?.arguments?.stillLibrary).toBe('cancel');
+    expect(stillLines['still-gallery']?.fixture).toBe('age/pipeline-01');
+    const text = json(steps);
+    expect(text).toContain('"id":"still-result","text":"Age\\\\. Apparent age.*"');
+    expect(text).toContain('Number(maestro.copiedText) < 5000');
+    expect(text).toContain('{"assertNotVisible":{"id":"still-face-box"}}');
+    expect(waitsFor(steps, 'still-open-failed')).toHaveLength(1);
+    expect(text).toContain('"id":"still-cache-files","text":"0"');
+    expect(tapped(steps).filter((id) => id === 'bar-gallery')).toHaveLength(6);
+  });
+
+  it('still-capture.yaml: Emotions by capture with the computed first line, no library write, no camera, denied (T060)', () => {
+    const steps = stepsOf('still-capture.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => x.arguments?.stillCapture ?? x.arguments?.stillLibrary)).toEqual(['emotions/pipeline-01,cancel', 'age/pipeline-01', 'age/pipeline-01']);
+    expect(l[1]?.arguments?.cameras).toBe('none');
+    expect(l[2]?.arguments?.cameraPermission).toBe('denied');
+    const expected = stillLines['still-capture'];
+    expect(expected?.fixture).toBe('emotions/pipeline-01');
+    const first = waitsFor(steps, 'still-result')[0]?.visible?.text ?? '';
+    expect(first.replace(/\\(.)/g, '$1')).toContain(`Emotions. ${expected?.en?.text ?? '(missing)'}`);
+    const text = json(steps);
+    expect(text).toContain('"id":"still-library-writes","text":"0"');
+    expect(text).toContain('"id":"still-requests","text":"library=0 camera=1"');
+    expect(text).toContain('{"assertNotVisible":{"id":"bar-take-picture"}}');
+    expect(tapped(steps)).toContain('still-permission-close');
+  });
+
+  it('still-zoom.yaml: still/two-faces, the computed second-face preset, the zoom-out and off-image presets, a swipe (T068)', () => {
+    const steps = stepsOf('still-zoom.yaml');
+    const args = launches(steps)[0]?.arguments;
+    expect(args?.stillLibrary).toBe('still/two-faces');
+    const inputs = readGoldenFiles(resolve(__dirname, '..', '..'));
+    const sets = Object.values(inputs.referenceSets).filter((x): x is ReferenceFile[] => x !== undefined);
+    expect(args?.stillViewports).toBe(`${presetText(secondFacePreset(inputs.manifest, sets))};0.1,0,0;10,4000,0`);
+    expect(steps.some((s) => 'swipe' in s)).toBe(true);
+    expect(waitsFor(steps, 'still-box-centred')[0]).toMatchObject({ visible: { text: 'yes' }, timeout: 3000 });
+    expect(json(steps)).toContain('Number(maestro.copiedText) < 3000');
+    expect(tapped(steps)).toEqual(expect.arrayContaining(['still-viewport-0', 'still-viewport-1', 'still-viewport-2']));
+    // SC-008: preset 0 is applied twice and the result text compared.
+    expect(tapped(steps).filter((id) => id === 'still-viewport-0')).toHaveLength(2);
+    expect(json(steps)).toContain('maestro.copiedText == output.preset0');
+  });
+
+  it('still-reclassify.yaml: Hair Color, then Gender on the still screen, shared with live, premium asked for Ancestry (T075)', () => {
+    const steps = stepsOf('still-reclassify.yaml');
+    expect(launches(steps)[0]?.arguments).toMatchObject({ entitlement: 'free', stillLibrary: 'hair-color/pipeline-01,hair-color/pipeline-01' });
+    const texts = waitsFor(steps, 'still-result').map((w) => w.visible?.text);
+    expect(texts[0]).toMatch(/^Hair Color/);
+    expect(texts[1]).toContain('(Female|Male)');
+    const text = json(steps);
+    expect(text).toContain('"id":"classifier-picker","text":".*Gender.*"');
+    expect(text).toContain('"id":"premium-requests","text":"1"');
+    expect(tapped(steps)).toContain('classifier-option-ancestry');
+  });
+
+  it('still-survival.yaml: preset zoom 2, Home and back without stopping, rotation, Live, a new process with no copy (T081)', () => {
+    const steps = stepsOf('still-survival.yaml');
+    const l = launches(steps);
+    expect(l[0]?.arguments?.stillViewports).toBe('2,0,0');
+    expect((steps.find((s) => 'launchApp' in s && (s.launchApp as { stopApp?: boolean }).stopApp === false) as unknown) !== undefined).toBe(true);
+    expect(l.filter((x) => x.clearState === true)).toHaveLength(1);
+    const text = json(steps);
+    expect(text).toContain('{"pressKey":"Home"}');
+    expect(text).toContain('{"setOrientation":"LANDSCAPE_LEFT"}');
+    expect(l.at(-1)).toMatchObject({ stopApp: true });
+    expect(text).toContain('"id":"still-cache-files","text":"0"');
+  });
+
+  it('still-large.yaml: five still/50mp loads, each within 20 s, then Live (T086, A-22)', () => {
+    const steps = stepsOf('still-large.yaml');
+    expect(launches(steps)[0]?.arguments?.stillLibrary).toBe(Array(5).fill('still/50mp').join(','));
+    const text = json(steps);
+    expect(text.match(/"tapOn":\{"id":"bar-gallery"\}/g)).toHaveLength(5);
+    const waits: { notVisible?: { id?: string }; timeout: number }[] = [];
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') {
+        const wait = (value as { extendedWaitUntil?: { notVisible?: { id?: string }; timeout: number } }).extendedWaitUntil;
+        if (wait?.notVisible?.id === 'still-seq') waits.push(wait);
+        Object.values(value).forEach(walk);
+      }
+    };
+    walk(steps);
+    expect(waits).toHaveLength(5);
+    for (const wait of waits) expect(wait.timeout).toBeLessThanOrEqual(20_000);
+    expect(text).toContain('"id":"live-preview"');
   });
 });

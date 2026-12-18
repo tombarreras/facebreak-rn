@@ -1,0 +1,16 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: manifest (line=2)
+    A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=55
+    A: package="com.thomasjbarrerasconsulting.faces.test" (Raw: "com.thomasjbarrerasconsulting.faces.test")
+    E: uses-sdk (line=7)
+      A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=24
+    E: uses-permission (line=11)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+    E: uses-permission (line=12)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+    E: queries (line=14)
+      E: intent (line=15)
+        E: action (line=16)
+          A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.media.action.IMAGE_CAPTURE" (Raw: "android.media.action.IMAGE_CAPTURE")
+    E: application (line=20)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.thomasjbarrerasconsulting.faces.MainApplication" (Raw: "com.thomasjbarrerasconsulting.faces.MainApplication")

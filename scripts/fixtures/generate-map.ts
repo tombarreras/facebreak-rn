@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 interface SyntheticManifestFile {
   fixtures: { id: string; frames: string[] }[];
+  /** 009's still fixtures (004): one file each, any image type (JPEG for the EXIF set). */
+  stills?: { id: string; file: string; property?: { undecodable?: boolean } }[];
 }
 
 interface FixtureManifestFile {
@@ -16,11 +18,19 @@ interface FixtureManifestFile {
 
 export interface FixtureMapEntry {
   readonly id: string;
-  /** Absolute paths of the frame PNGs, in frame order. */
+  /** Absolute paths of the frame files (PNG; a still keeps its own extension), in frame order. */
   readonly files: readonly string[];
+  /**
+   * The file's bytes go into the map inline instead of as a Metro asset: Metro reads every image
+   * asset's dimensions and refuses an undecodable one (004 still/corrupt; research A-29).
+   */
+  readonly inline?: true;
 }
 
-/** The fixtures to map: every synthetic fixture, plus every private fixture whose file exists. */
+/**
+ * The fixtures to map: every synthetic fixture and synthetic still, plus every private fixture whose
+ * file exists (the private stills still/two-faces and still/50mp included).
+ */
 export function collectFixtures(repoRoot: string): FixtureMapEntry[] {
   const entries: FixtureMapEntry[] = [];
   const syntheticDir = join(repoRoot, 'fixtures', 'synthetic');
@@ -29,6 +39,12 @@ export function collectFixtures(repoRoot: string): FixtureMapEntry[] {
     const manifest = JSON.parse(readFileSync(syntheticJson, 'utf8')) as SyntheticManifestFile;
     for (const fixture of manifest.fixtures) {
       entries.push({ id: fixture.id, files: fixture.frames.map((f) => join(syntheticDir, ...f.split('/'))) });
+    }
+    // 004 research §11: the synthetic stills (EXIF orientations, corrupt, transparent) for the
+    // scripted image source, each with its own file extension.
+    for (const still of manifest.stills ?? []) {
+      const file = join(syntheticDir, ...still.file.split('/'));
+      if (existsSync(file)) entries.push({ id: still.id, files: [file], ...(still.property?.undecodable === true ? { inline: true as const } : {}) });
     }
   }
   const privateDir = join(repoRoot, 'fixtures', 'private');
@@ -58,9 +74,21 @@ export function renderFixtureMap(repoRoot: string, entries: readonly FixtureMapE
     '/** Asset module IDs of each fixture frame, keyed by fixture ID, in frame order. */',
     'export const FIXTURE_ASSETS: Readonly<Record<string, readonly number[]>> = {',
   ];
-  for (const entry of entries) {
+  for (const entry of entries.filter((e) => e.inline !== true)) {
     const requires = entry.files.map((f) => `require(${JSON.stringify(requirePath(fromDir, f))}) as number`);
     lines.push(`  ${JSON.stringify(entry.id)}: [${requires.join(', ')}],`);
+  }
+  lines.push(
+    '};',
+    '',
+    '/** Fixtures carried as bytes (base64) because Metro cannot bundle them as image assets (004 still/corrupt). */',
+    'export const FIXTURE_INLINE: Readonly<Record<string, { readonly extension: string; readonly base64: string }>> = {',
+  );
+  for (const entry of entries.filter((e) => e.inline === true)) {
+    const [file] = entry.files;
+    if (file === undefined) continue;
+    const extension = (/\.([A-Za-z0-9]+)$/.exec(file)?.[1] ?? 'bin').toLowerCase();
+    lines.push(`  ${JSON.stringify(entry.id)}: { extension: ${JSON.stringify(extension)}, base64: ${JSON.stringify(readFileSync(file).toString('base64'))} },`);
   }
   lines.push('};', '');
   return lines.join('\n');

@@ -41,6 +41,8 @@ const DEFINITIONS = [
   { id: 'build-android', modes: FULL, macOnly: false, dependsOn: [], device: false, platform: 'android', ciJob: 'android-build' },
   // 16 KB page size (009 FR-001 - FR-003): the packaged APK and the resolved AARs.
   { id: 'native-16kb', modes: FULL, macOnly: false, dependsOn: ['build-android'], device: false, platform: 'android', ciJob: 'android-build' },
+  // 004 SC-006: no photo-library, media or microphone permission in the built test app.
+  { id: 'permissions-android', modes: FULL, macOnly: false, dependsOn: ['build-android'], device: false, platform: 'android', ciJob: 'android-build' },
   {
     id: 'golden-android',
     modes: FULL,
@@ -50,6 +52,8 @@ const DEFINITIONS = [
     platform: 'android',
     ciJob: 'android',
   },
+  // 004 SC-005 device part: golden-device still mode (prepareImage on still/exif-1 … exif-8).
+  { id: 'golden-still-android', modes: FULL, macOnly: false, dependsOn: ['build-android'], device: true, platform: 'android', ciJob: 'android' },
   { id: 'e2e-android', modes: FULL, macOnly: false, dependsOn: ['build-android'], device: true, platform: 'android', ciJob: 'android' },
   // The Maestro flows tagged 16kb on a 16 KB-page emulator (009 FR-004 - FR-006).
   {
@@ -62,6 +66,7 @@ const DEFINITIONS = [
     ciJob: 'android-16kb',
   },
   { id: 'build-ios', modes: FULL, macOnly: true, dependsOn: [], device: false, platform: 'ios', ciJob: 'ios' },
+  { id: 'permissions-ios', modes: FULL, macOnly: true, dependsOn: ['build-ios'], device: false, platform: 'ios', ciJob: 'ios' },
   {
     id: 'golden-ios',
     modes: FULL,
@@ -71,6 +76,7 @@ const DEFINITIONS = [
     platform: 'ios',
     ciJob: 'ios',
   },
+  { id: 'golden-still-ios', modes: FULL, macOnly: true, dependsOn: ['build-ios'], device: true, platform: 'ios', ciJob: 'ios' },
   { id: 'e2e-ios', modes: FULL, macOnly: true, dependsOn: ['build-ios'], device: true, platform: 'ios', ciJob: 'ios' },
 ] as const satisfies readonly Definition<string>[];
 

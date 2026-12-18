@@ -1,0 +1,135 @@
+# 004 US1 (contracts/test-launch.md § still-gallery.yaml; SC-001 CI bound, SC-005, FR-005, FR-007,
+# FR-012): Gallery opens the still screen with the picked photo classified; cancel keeps it; a photo
+# with no face says so; an unopenable file shows the message and keeps the image; Live returns and
+# leaves no copy behind. The upright check of the EXIF photos is in Jest (tests/golden/still-orientation).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-gallery
+---
+# Step 1: the first pick is classified; SC-001's CI bound (pick → result < 5 s).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: "age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-screen
+    timeout: 10000
+- assertVisible:
+    id: bar-live
+- assertVisible:
+    id: bar-gallery
+- assertVisible:
+    id: bar-take-picture
+- assertVisible:
+    id: classifier-picker
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- assertVisible:
+    id: still-face-box
+- copyTextFrom:
+    id: still-first-result-ms
+- assertTrue:
+    condition: ${Number(maestro.copiedText) < 5000}
+    label: pick confirmed → first result within 5 s (SC-001 CI bound)
+# Step 2 (US1 AC4): cancel keeps the image and the result; nothing is classified again.
+- copyTextFrom:
+    id: still-seq
+- evalScript: ${output.seq = maestro.copiedText}
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 10000
+- copyTextFrom:
+    id: still-seq
+- assertTrue:
+    condition: ${maestro.copiedText == output.seq}
+    label: a cancelled pick leaves still-seq unchanged
+# Step 3: a synthetic photo with EXIF orientation 6 and no face.
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-no-face
+    timeout: 20000
+- assertVisible:
+    id: still-image
+# Step 4 (US1 AC6): no face → the message and no box.
+- copyTextFrom:
+    id: still-seq
+- evalScript: ${output.seq = maestro.copiedText}
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    notVisible:
+      id: still-seq
+      text: ${output.seq}
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: still-no-face
+    timeout: 20000
+- assertNotVisible:
+    id: still-face-box
+# Step 5 (FR-007): an unopenable file shows the message; the image is kept; dismiss it.
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-open-failed
+    timeout: 20000
+- assertVisible:
+    id: still-image
+- tapOn:
+    id: still-open-failed
+- assertNotVisible:
+    id: still-open-failed
+# Step 6 (US1 AC8, FR-022): Live returns to the camera and no working copy is left.
+- tapOn:
+    id: bar-live
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: still-cache-files
+      text: "0"
+    timeout: 5000
+# Step 7 (US1 AC3): cancelling the picker with no image goes straight back to live.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: cancel
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- assertNotVisible:
+    id: still-screen
+- takeScreenshot: still-gallery-end

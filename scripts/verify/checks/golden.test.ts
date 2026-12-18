@@ -2,14 +2,14 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import type { GoldenResults, ModelsLock, ReferenceFile } from '@facebreak/core';
-import { MODEL_NAMES, MODEL_SLUGS, toCanonicalJson } from '@facebreak/core';
+import type { GoldenResults, ModelsLock, ReferenceFile, RgbaImage, StillOrientationResults } from '@facebreak/core';
+import { bytesToHex, MODEL_NAMES, MODEL_SLUGS, STILL_ORIENTATION_FIXTURES, toCanonicalJson } from '@facebreak/core';
 import sharp from 'sharp';
 
 import { fakeRepoFiles, writeGoldenInputs } from '../../test-support/golden-files.ts';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { GoldenDriver } from './golden-device.ts';
-import { createGoldenDeviceCheck, GOLDEN_BUDGET_MS } from './golden-device.ts';
+import { createGoldenDeviceCheck, createStillOrientationCheck, GOLDEN_BUDGET_MS, hostUpright, STILL_BUDGET_MS } from './golden-device.ts';
 import { goldenPreflight, measureStill, stillFindings } from './golden-preflight.ts';
 
 const SCORES = { A: 0.25, B: 0.75 };
@@ -439,5 +439,94 @@ describe('still faces from the census of the shared pipeline fixture (009 FR-027
 
   it('skips the faces property while the census rules are off', async () => {
     expect(await run({ default: set(row('gender/pipeline-04', { faceCount: 1 })) }, false)).toEqual([]);
+  });
+});
+
+// 004 SC-005 device part (tasks T085): golden-device still mode.
+describe('golden-still check (golden-device still mode)', () => {
+  const repoRoot = resolve(__dirname, '..', '..', '..');
+  let root: string;
+  let upright: Map<string, RgbaImage>;
+  beforeAll(async () => {
+    upright = new Map();
+    for (const id of STILL_ORIENTATION_FIXTURES) upright.set(id, await hostUpright(repoRoot, id));
+  });
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-gs-'));
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const image = (id: string): RgbaImage => {
+    const found = upright.get(id);
+    if (!found) throw new Error(id);
+    return found;
+  };
+  const entry = (id: string, pixels: RgbaImage = image(id)) => ({ fixtureId: id, width: pixels.width, height: pixels.height, rgbaHex: bytesToHex(pixels.data) });
+  const deviceResults = (overrides: Partial<StillOrientationResults> = {}): StillOrientationResults => ({
+    version: 1,
+    kind: 'still-orientation',
+    platform: 'android',
+    appVariant: 'test',
+    startedAt: '2026-01-01T00:00:00.000Z',
+    finishedAt: '2026-01-01T00:00:01.000Z',
+    error: null,
+    results: STILL_ORIENTATION_FIXTURES.map((id) => entry(id)),
+    ...overrides,
+  });
+
+  function run(answers: (string | undefined)[], calls: string[] = []) {
+    const clock = { t: 0 };
+    const driver: GoldenDriver = {
+      prepare: () => Promise.resolve(void calls.push('prepare')),
+      clearResults: () => Promise.resolve(void calls.push('clear')),
+      launchGolden: (args) => Promise.resolve(void calls.push(`launch ${JSON.stringify(args)}`)),
+      readResults: () => Promise.resolve(answers.length > 1 ? answers.shift() : answers[0]),
+    };
+    const check = createStillOrientationCheck('android', () => driver, {
+      sleep: (ms) => {
+        clock.t += ms;
+        return Promise.resolve();
+      },
+      now: () => clock.t,
+      reference: (_root, id) => Promise.resolve(image(id)),
+    });
+    return check(fakeContext({ id: 'golden-still-android', repoRoot: root }));
+  }
+
+  it('launches with goldenLevel=still, waits for the results and passes upright working copies', async () => {
+    const calls: string[] = [];
+    const outcome = await run([undefined, '{"partial', JSON.stringify(deviceResults())], calls);
+    expect(outcome).toEqual({ status: 'pass', details: ['artifacts/golden/android-still/report.md', 'artifacts/golden/android-still/results.json'] });
+    expect(calls).toEqual(['prepare', 'clear', 'launch {"mode":"golden","goldenLevel":"still"}']);
+    const report = readFileSync(join(root, 'artifacts', 'golden', 'android-still', 'report.md'), 'utf8');
+    for (const id of STILL_ORIENTATION_FIXTURES) expect(report).toContain(`PASS  ${id}: `);
+  });
+
+  it('fails a working copy that is not upright, naming the fixture', async () => {
+    const results = deviceResults();
+    const wrong = results.results.map((r) => (r.fixtureId === 'still/exif-6' ? entry('still/exif-6', image('still/exif-8')) : r));
+    const outcome = await run([JSON.stringify({ ...results, results: wrong })]);
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toMatch(/^still\/exif-6: 32x48, max channel difference \d+ \(limit 24\)$/);
+  });
+
+  it('fails a working copy with the wrong upright size, and a missing one', async () => {
+    const results = deviceResults();
+    const sideways = results.results.map((r) => (r.fixtureId === 'still/exif-5' ? entry('still/exif-5', image('still/exif-1')) : r)).filter((r) => r.fixtureId !== 'still/exif-7');
+    const outcome = await run([JSON.stringify({ ...results, results: sideways })]);
+    expect(outcome).toMatchObject({ status: 'fail', reason: 'still/exif-5: device 48x32, expected 32x48 upright (+1 more)' });
+    const report = readFileSync(join(root, 'artifacts', 'golden', 'android-still', 'report.md'), 'utf8');
+    expect(report).toContain('FAIL  still/exif-7: missing from the device results');
+  });
+
+  it('fails when the device run reports an error, writes a model golden file, or never finishes', async () => {
+    await expect(run([JSON.stringify(deviceResults({ error: 'ERR_IMAGE_DECODE' }))])).resolves.toMatchObject({ status: 'fail', reason: 'the device run failed: ERR_IMAGE_DECODE' });
+    await expect(run([JSON.stringify({ version: 1, platform: 'android', results: [] })])).resolves.toMatchObject({ status: 'fail', reason: expect.stringMatching(/not a still-orientation result/) as unknown });
+    await expect(run([undefined])).resolves.toMatchObject({ status: 'fail', reason: `still orientation run timed out after ${STILL_BUDGET_MS / 60_000}m (no golden-results.json on android)` });
+  });
+
+  it('the host reference is the EXIF-aware upright decode', () => {
+    expect([image('still/exif-1').width, image('still/exif-1').height]).toEqual([48, 32]);
+    expect([image('still/exif-6').width, image('still/exif-6').height]).toEqual([32, 48]);
   });
 });

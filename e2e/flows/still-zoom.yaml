@@ -1,0 +1,97 @@
+# 004 US3 (contracts/test-launch.md § still-zoom.yaml; SC-002 CI bound, FR-015, FR-016, A-3):
+# panning classifies again; a preset onto the second face of still/two-faces puts the box in the
+# centre; zoomed out, a result or the no-face message follows within 3 s; panned fully off the image,
+# no face. Preset 0 is computed from the fixture's census by `npm run golden:e2e-fixtures`.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-zoom
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: still/two-faces
+      stillViewports: "2.48,-275.51,-101.14;0.1,0,0;10,4000,0"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-face-box
+    timeout: 30000
+- assertVisible:
+    id: still-result
+# A one-finger swipe pans the image and classifies once more when the finger lifts.
+- copyTextFrom:
+    id: still-seq
+- evalScript: ${output.seq = maestro.copiedText}
+- swipe:
+    start: 50%, 50%
+    end: 30%, 50%
+    duration: 800
+- extendedWaitUntil:
+    notVisible:
+      id: still-seq
+      text: ${output.seq}
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 5000
+# Preset 0: the second face, centred (SC-002 CI bound: gesture end → result < 3 s).
+- tapOn:
+    id: still-viewport-0
+- extendedWaitUntil:
+    visible:
+      id: still-box-centred
+      text: "yes"
+    timeout: 3000
+- assertVisible:
+    id: still-result
+- copyTextFrom:
+    id: still-result
+- evalScript: ${output.preset0 = maestro.copiedText}
+- copyTextFrom:
+    id: still-last-result-ms
+- assertTrue:
+    condition: ${Number(maestro.copiedText) < 3000}
+    label: preset → result within 3 s (SC-002 CI bound)
+# Preset 1: zoomed out to 0.1, a result or the no-face message within 3 s.
+- tapOn:
+    id: still-viewport-1
+- extendedWaitUntil:
+    notVisible:
+      id: still-last-result-ms
+      text: "-"
+    timeout: 3000
+# Preset 2: panned fully off the image: only grey is classified (A-3).
+- tapOn:
+    id: still-viewport-2
+- extendedWaitUntil:
+    visible:
+      id: still-no-face
+    timeout: 3000
+- assertNotVisible:
+    id: still-face-box
+# SC-008: the same viewport again gives the same result text.
+- tapOn:
+    id: still-viewport-0
+- extendedWaitUntil:
+    visible:
+      id: still-box-centred
+      text: "yes"
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 3000
+- copyTextFrom:
+    id: still-result
+- assertTrue:
+    condition: ${maestro.copiedText == output.preset0}
+    label: preset 0 twice gives the same result (SC-008)
+- takeScreenshot: still-zoom-end

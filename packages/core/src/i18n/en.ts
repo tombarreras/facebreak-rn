@@ -29,6 +29,16 @@ const APP_EN: Readonly<Record<AppMessageKey, string>> = {
   'lens.back': 'Back camera',
   'framing.entertainment': 'Just for fun! FaceBreak is astonishingly confident and not remotely scientific.',
   'framing.ancestry': 'A guess from a face, not a DNA test.',
+  // 004 contracts/still-screen.md § Strings (reviewed under "Delegated reviews" in 004 research.md).
+  'still.noFace': 'No face found. Try zooming in, or choose another photo.',
+  'still.openFailed': "Couldn't open this image.",
+  'still.loading': 'Opening photo…',
+  'still.cancel': 'Cancel',
+  'still.permission.close': 'Close',
+  'common.ok': 'OK',
+  'bar.live': 'Live camera',
+  'bar.gallery': 'Choose a photo',
+  'bar.takePicture': 'Take a picture',
 };
 
 export const EN_MESSAGES: MessageTable = { ...EN_RESULTS, ...APP_EN };

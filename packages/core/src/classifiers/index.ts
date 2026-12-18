@@ -16,3 +16,5 @@ export * from './picker.ts';
 export * from './framing.ts';
 export * from './gender-form.ts';
 export * from './rules/index.ts';
+export { ClassifierRunCancelled, runClassifier } from './run.ts';
+export type { ClassifierRun, ClassifierRunOptions, ClassifierRunPorts } from './run.ts';

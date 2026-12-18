@@ -34,6 +34,22 @@
       "modules": ["golden-runner.ts"]
     },
     {
+      "name": "scripted-image-source",
+      "spec": "004-still-image-analysis",
+      "requirement": "FR-020",
+      "kind": "code",
+      "markers": ["FACEBREAK_SCRIPTED_IMAGE_SOURCE"],
+      "modules": ["scripted-image-source.ts"]
+    },
+    {
+      "name": "still-test-controls",
+      "spec": "004-still-image-analysis",
+      "requirement": "FR-020",
+      "kind": "code",
+      "markers": ["FACEBREAK_STILL_TEST_CONTROLS"],
+      "modules": ["still-test-controls.tsx"]
+    },
+    {
       "name": "test-asset-maps",
       "spec": "001-test-ci-foundation",
       "requirement": "FR-006",

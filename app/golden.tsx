@@ -7,7 +7,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
-import { createDeviceGoldenDeps, runGolden } from '../src/testing/golden-runner';
+import { createDeviceGoldenDeps, createDeviceStillOrientationDeps, runGolden, runStillOrientation } from '../src/testing/golden-runner';
 
 export function GoldenScreen({ variant }: { readonly variant: AppVariant }) {
   const [progress, setProgress] = useState('0/0');
@@ -19,15 +19,23 @@ export function GoldenScreen({ variant }: { readonly variant: AppVariant }) {
     const run = async () => {
       const config = readLaunchConfig(variant);
       const golden = config.golden ?? { level: 'all' as const };
+      const platform = Platform.OS === 'ios' ? 'ios' : 'android';
+      const onProgress = (d: number, t: number) => !cancelled && setProgress(`${d}/${t}`);
+      if (golden.level === 'still') {
+        // 004 SC-005 device part (golden-device still mode).
+        const still = await runStillOrientation({ platform, appVariant: variant }, { ...(await createDeviceStillOrientationDeps()), onProgress });
+        if (!cancelled) setDone(still.error === null ? 'ok' : `error: ${still.error}`);
+        return;
+      }
       const deps = await createDeviceGoldenDeps();
       const results = await runGolden(
         {
           level: golden.level,
           ...(golden.models ? { models: golden.models } : {}),
-          platform: Platform.OS === 'ios' ? 'ios' : 'android',
+          platform,
           appVariant: variant,
         },
-        { ...deps, onProgress: (d, t) => !cancelled && setProgress(`${d}/${t}`) },
+        { ...deps, onProgress },
       );
       if (!cancelled) setDone(results.error === null ? 'ok' : `error: ${results.error}`);
     };

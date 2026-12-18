@@ -8,6 +8,8 @@
 // GenderModel2 fixture with a clear margin (research A-31), and the feminine line of a gendered
 // classifier on the female fixture (Character when it has such a fixture, else Emotions). Writes
 // e2e/flows/expected-lines.json (deterministic); `--check` fails when the committed file is stale.
+// Still mode (004): the still flows' lines, computed from the fixture's full upright image as the one
+// frame (one run, no averaging), see `stillLines`.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,11 +50,29 @@ export const SPANISH_FORM_MARGIN = 0.5;
 /** The gendered classifiers tried, in order, for the feminine line on the female fixture. */
 const FEMININE_LINE_CLASSIFIERS = ['character', 'emotions'] as const;
 
+/** A still flow's first line for one classifier and fixture (004 still mode). */
+export type StillLine =
+  | { readonly classifier: string; readonly fixture: string; readonly en: StableLine }
+  | { readonly classifier: string; readonly fixture: string; readonly patternOnly: true; readonly reason: string };
+
+/**
+ * The classifier and fixture each still flow opens (004 contracts/test-launch.md): `still-capture`
+ * takes `emotions/pipeline-01`, `still-gallery` and `still-survival` `age/pipeline-01`,
+ * `still-reclassify` `hair-color/pipeline-01`.
+ */
+export const STILL_FLOW_LINES: readonly { readonly flow: string; readonly classifier: string; readonly fixture: string }[] = [
+  { flow: 'still-capture', classifier: 'emotions', fixture: 'emotions/pipeline-01' },
+  { flow: 'still-gallery', classifier: 'age', fixture: 'age/pipeline-01' },
+  { flow: 'still-reclassify', classifier: 'hair-color', fixture: 'hair-color/pipeline-01' },
+];
+
 export interface ExpectedLines {
   readonly version: 1;
   readonly generatedBy: string;
   readonly classifiers: Readonly<Record<string, ClassifierLine>>;
   readonly spanish: { readonly female: SpanishFixture; readonly male: SpanishFixture };
+  /** Keyed by flow name. */
+  readonly still: Readonly<Record<string, StillLine>>;
 }
 
 type Sets = readonly (readonly ReferenceFile[])[];
@@ -111,6 +131,27 @@ const genderFormIn = (fixture: string) => (set: readonly ReferenceFile[]) => {
   const scores = scoresIn(set, 'GenderModel2', fixture);
   return scores ? genderFormOf(toScoreVector('GenderModel2', scores)) : undefined;
 };
+
+/**
+ * Still mode: the still screen classifies the fixture's whole upright image once, with a fresh
+ * averaging window (classifyStill), which is how the pipeline references were recorded, so the line
+ * is the single-frame line of those scores. The screen's frame is the image resampled to the view, so
+ * a percentage can move by a point: a line with " (" is reported as its prefix (exact: false).
+ */
+export function stillLines(sets: Sets): Record<string, StillLine> {
+  const out: Record<string, StillLine> = {};
+  for (const { flow, classifier: id, fixture } of STILL_FLOW_LINES) {
+    const classifier = findClassifier(CATALOGUE, id);
+    if (!classifier) throw new Error(`the catalogue has no ${id} classifier`);
+    const line = stableLine(classifier, sets, fixture, 'en', 'masculine');
+    const prefix = line && prefixOf(line.text);
+    out[flow] =
+      line === undefined
+        ? { classifier: id, fixture, patternOnly: true, reason: 'the first line differs between reference sets' }
+        : { classifier: id, fixture, en: prefix !== undefined ? { text: prefix, exact: false } : line };
+  }
+  return out;
+}
 
 export function expectedLines(manifest: FixtureManifest, sets: Sets): ExpectedLines {
   const classifiers: Record<string, ClassifierLine> = {};
@@ -177,6 +218,7 @@ export function expectedLines(manifest: FixtureManifest, sets: Sets): ExpectedLi
     generatedBy: 'npm run golden:e2e-lines',
     classifiers,
     spanish: { female, male: { fixture: male.fixture, gender: male.gender } },
+    still: stillLines(sets),
   };
 }
 

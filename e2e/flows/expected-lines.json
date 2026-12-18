@@ -123,5 +123,29 @@
         "exact": false
       }
     }
+  },
+  "still": {
+    "still-capture": {
+      "classifier": "emotions",
+      "fixture": "emotions/pipeline-01",
+      "en": {
+        "text": "Angry (",
+        "exact": false
+      }
+    },
+    "still-gallery": {
+      "classifier": "age",
+      "fixture": "age/pipeline-01",
+      "patternOnly": true,
+      "reason": "the first line differs between reference sets"
+    },
+    "still-reclassify": {
+      "classifier": "hair-color",
+      "fixture": "hair-color/pipeline-01",
+      "en": {
+        "text": "No hair detected",
+        "exact": true
+      }
+    }
   }
 }

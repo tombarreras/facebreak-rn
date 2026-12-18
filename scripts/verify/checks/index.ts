@@ -8,12 +8,13 @@ import { iosE2eDriver, iosGoldenDriver } from '../device/ios-drivers.ts';
 import { buildIos } from './build-ios.ts';
 import { createE2e16kbCheck, createE2eCheck } from './e2e-device.ts';
 import { coreBoundary } from './core-boundary.ts';
-import { createGoldenDeviceCheck } from './golden-device.ts';
+import { createGoldenDeviceCheck, createStillOrientationCheck } from './golden-device.ts';
 import { goldenPreflight } from './golden-preflight.ts';
 import { releaseGuard } from '../release-guard/release-guard.ts';
 import { secrets } from './secrets.ts';
 import { lint } from './lint.ts';
 import { native16kb } from './native-16kb.ts';
+import { permissionsAndroid, permissionsIos } from './permissions.ts';
 import { typecheck } from './typecheck.ts';
 import { unit } from './unit.ts';
 
@@ -27,11 +28,15 @@ export const RUNNERS: RunnerRegistry = {
   'golden-preflight': (ctx) => goldenPreflight(ctx),
   'build-android': (ctx) => buildAndroid(ctx),
   'native-16kb': (ctx) => native16kb(ctx),
+  'permissions-android': (ctx) => permissionsAndroid(ctx),
   'golden-android': createGoldenDeviceCheck('android', androidGoldenDriver),
+  'golden-still-android': createStillOrientationCheck('android', androidGoldenDriver),
   'e2e-android': createE2eCheck('android', androidE2eDriver),
   'e2e-android-16kb': createE2e16kbCheck(androidE2eDriver),
   'build-ios': (ctx) => buildIos(ctx),
+  'permissions-ios': (ctx) => permissionsIos(ctx),
   'golden-ios': createGoldenDeviceCheck('ios', iosGoldenDriver),
+  'golden-still-ios': createStillOrientationCheck('ios', iosGoldenDriver),
   'e2e-ios': createE2eCheck('ios', iosE2eDriver),
 };
 

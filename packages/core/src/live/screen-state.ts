@@ -132,7 +132,8 @@ export function shouldRunCamera(state: LiveScreenState): boolean {
 /** Entry points compiled into the app (src/config/built-features.ts). */
 export type BuiltFeature = 'gallery' | 'take-picture' | 'share' | 'premium-status' | 'settings';
 
-export type BottomBarEntryId = 'gallery' | 'take-picture' | 'classifier-picker' | 'switch-lens' | 'share';
+/** `live` is the still screen's way back (004 FR-008). */
+export type BottomBarEntryId = 'live' | 'gallery' | 'take-picture' | 'classifier-picker' | 'switch-lens' | 'share';
 
 export interface BottomBarEntry {
   readonly id: BottomBarEntryId;

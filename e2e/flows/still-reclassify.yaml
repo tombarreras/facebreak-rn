@@ -1,0 +1,85 @@
+# 004 US4 (contracts/test-launch.md § still-reclassify.yaml; FR-018, A-18): a classifier change on
+# the still screen re-classifies the photo, the choice is shared with the live screen, and a locked
+# classifier opens premium and keeps the result. (The Settings return step is added by 007, A-16.)
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-reclassify
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: free
+      stillLibrary: "hair-color/pipeline-01,hair-color/pipeline-01"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-color
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Hair Color\\. .+"
+    timeout: 30000
+# Gender on the still screen re-classifies the same photo.
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
+    timeout: 10000
+# The selection is app-wide (FR-018).
+- tapOn:
+    id: bar-live
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- assertVisible:
+    id: classifier-picker
+    text: ".*Gender.*"
+# A locked classifier while free: premium is asked for, the Gender result stays.
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
+    timeout: 30000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+- extendedWaitUntil:
+    visible:
+      id: premium-requests
+      text: "1"
+    timeout: 5000
+- assertVisible:
+    id: still-result
+    text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
+- takeScreenshot: still-reclassify-end

@@ -39,6 +39,8 @@ describe('parseLaunchArgs', () => {
       golden: { level: 'model', models: ['JawModel5', 'AgeModel5'] },
     });
     expect(parseLaunchArgs({ mode: 'golden' }, 'test').golden).toEqual({ level: 'all' });
+    // 004 SC-005 device part: the still-orientation step.
+    expect(parseLaunchArgs({ mode: 'golden', goldenLevel: 'still' }, 'test').golden).toEqual({ level: 'still' });
   });
 
   it.each([
@@ -111,6 +113,47 @@ describe('parseLaunchArgs', () => {
       live: PRODUCTION_LIVE_OPTIONS,
     });
     expect(parseLaunchArgs({ mode: 'nonsense' }, 'production')).toEqual({ mode: 'app', frameSource: { kind: 'camera' }, live: PRODUCTION_LIVE_OPTIONS });
+  });
+});
+
+describe('004 still launch arguments (contracts/test-launch.md § New launch arguments)', () => {
+  it('stillLibrary and stillCapture are validated scripts', () => {
+    const config = parseLaunchArgs({ frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-01,cancel,still/exif-6', stillCapture: ' emotions/pipeline-01 , cancel ' }, 'test');
+    expect(config.still).toEqual({ library: 'age/pipeline-01,cancel,still/exif-6', capture: 'emotions/pipeline-01 , cancel', viewports: [] });
+  });
+
+  it('stillViewports are ;-separated zoom,panX,panY presets', () => {
+    expect(parseLaunchArgs({ stillViewports: '2,0,0;0.1,0,0;10,4000,-5.5' }, 'test').still?.viewports).toEqual([
+      { zoom: 2, panX: 0, panY: 0 },
+      { zoom: 0.1, panX: 0, panY: 0 },
+      { zoom: 10, panX: 4000, panY: -5.5 },
+    ]);
+  });
+
+  it.each([
+    [{ stillLibrary: 'a,,b' }, 'stillLibrary'],
+    [{ stillCapture: '' }, 'stillCapture'],
+    [{ stillViewports: '2,0' }, 'stillViewports'],
+    [{ stillViewports: '2,x,0' }, 'stillViewports'],
+    [{ stillViewports: '0,0,0' }, 'stillViewports'],
+    [{ stillViewports: '1,0,0;' }, 'stillViewports'],
+  ])('%p is invalid and names %s', (raw, argument) => {
+    let error: unknown;
+    try {
+      parseLaunchArgs(raw, 'test');
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(LaunchArgumentsError);
+    expect((error as LaunchArgumentsError).argument).toBe(argument);
+  });
+
+  it('no still argument → no still options', () => {
+    expect(parseLaunchArgs({}, 'test').still).toBeUndefined();
+  });
+
+  it('production ignores all three', () => {
+    expect(parseLaunchArgs({ stillLibrary: 'age/pipeline-01', stillCapture: 'cancel', stillViewports: '2,0,0' }, 'production').still).toBeUndefined();
   });
 });
 

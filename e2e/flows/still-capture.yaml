@@ -1,0 +1,110 @@
+# 004 US2 (contracts/test-launch.md § still-capture.yaml; SC-006): Take Picture classifies the
+# captured photo, never writes to the photo library, is hidden without a camera, and follows 002's
+# denied-permission screens. The first Emotions line comes from `npm run golden:e2e-lines` still mode
+# (e2e/flows/expected-lines.json `still.still-capture`).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-capture
+---
+# Step 1: Emotions, then Take Picture: two lines, no library write, one camera request.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillCapture: "emotions/pipeline-01,cancel"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+- tapOn:
+    id: bar-take-picture
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Emotions\\. Angry \\(\\d+%\\)\\. .+ \\(\\d+%\\)"
+    timeout: 30000
+- assertVisible:
+    id: still-library-writes
+    text: "0"
+- assertVisible:
+    id: still-requests
+    text: "library=0 camera=1"
+# A cancelled capture keeps the image and the result (US2 AC3 with an image held).
+- tapOn:
+    id: bar-take-picture
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 10000
+# Step 2 (US2 AC4): no camera → Take Picture is hidden on the still screen; Gallery works.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      cameras: none
+      stillLibrary: age/pipeline-01
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- assertNotVisible:
+    id: bar-take-picture
+# Step 3 (US2 AC5, A-12): permission denied → 002's denied screen over the image; Close keeps both.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      cameraPermission: denied
+      stillLibrary: age/pipeline-01
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- tapOn:
+    id: bar-take-picture
+- extendedWaitUntil:
+    visible:
+      id: permission-denied
+    timeout: 5000
+- tapOn:
+    id: still-permission-close
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 5000
+- assertVisible:
+    id: still-image
+- takeScreenshot: still-capture-end

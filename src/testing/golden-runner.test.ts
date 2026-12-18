@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { FixtureManifest, ModelsLock } from '@facebreak/core';
-import { buildInputTensor, decodePngToRgba, inputSha256, parseGoldenResults } from '@facebreak/core';
+import { buildInputTensor, decodePngToRgba, inputSha256, parseGoldenResults, parseStillOrientationResults, STILL_FILL, STILL_ORIENTATION_FIXTURES, WORKING_MAX_SIDE } from '@facebreak/core';
 
-import type { GoldenRunnerDeps } from './golden-runner';
-import { GOLDEN_RUNNER_MARKER, runGolden } from './golden-runner';
+import type { GoldenRunnerDeps, StillOrientationDeps } from './golden-runner';
+import { GOLDEN_RUNNER_MARKER, runGolden, runStillOrientation } from './golden-runner';
 
 const png = readFileSync(join(resolve(__dirname, '..', '..'), 'fixtures', 'synthetic', 'gradient.png'));
 const SHA = 'e'.repeat(64);
@@ -211,5 +211,59 @@ describe('runGolden face census (009 FR-014, FR-017)', () => {
     };
     const results = await runGolden({ ...options, level: 'all' }, deps({ manifest: extra }).d);
     expect(results.results.map((r) => r.fixtureId)).toEqual(['gender/model-01', 'gender/pipeline-01', 'jaw/model-01']);
+  });
+});
+
+// 004 SC-005 device part (tasks T085): the still-orientation step of the golden runner.
+describe('runStillOrientation', () => {
+  function deps(overrides: Partial<StillOrientationDeps> = {}) {
+    const calls: string[] = [];
+    const written: string[] = [];
+    const sizes = new Map<string, { width: number; height: number }>();
+    const base: StillOrientationDeps = {
+      fixtureUri: (id) => Promise.resolve(`asset://${id}`),
+      workPath: (id) => `cache://${id}.jpg`,
+      prepareImage: (uri, path, options) => {
+        calls.push(`prepare ${uri} -> ${path} ${options.maxSide} ${options.fill} ${options.quality}`);
+        const size = uri.endsWith('-6') ? { width: 2, height: 3 } : { width: 3, height: 2 };
+        sizes.set(path, size);
+        return Promise.resolve(size);
+      },
+      openImage: (path) => Promise.resolve(path.length),
+      renderViewport: (_handle, plan) => {
+        calls.push(`render ${plan.frameWidth}x${plan.frameHeight} ${JSON.stringify(plan.source)} ${JSON.stringify(plan.dest)}`);
+        return Promise.resolve(new Uint8Array(plan.frameWidth * plan.frameHeight * 4).fill(7));
+      },
+      closeImage: () => Promise.resolve(void calls.push('close')),
+      deleteFile: (path) => void calls.push(`delete ${path}`),
+      writeResults: (json) => Promise.resolve(void written.push(json)),
+      now: () => new Date('2026-01-01T00:00:00.000Z'),
+      ...overrides,
+    };
+    return { base, calls, written };
+  }
+
+  it('prepares each exif fixture as the still screen does and writes its upright pixels 1:1', async () => {
+    const { base, calls, written } = deps();
+    const results = await runStillOrientation({ platform: 'android', appVariant: 'test' }, base);
+    expect(results.error).toBeNull();
+    expect(results.results.map((r) => r.fixtureId)).toEqual([...STILL_ORIENTATION_FIXTURES]);
+    expect(results.results.find((r) => r.fixtureId === 'still/exif-6')).toMatchObject({ width: 2, height: 3, rgbaHex: '07'.repeat(24) });
+    expect(calls.slice(0, 4)).toEqual([
+      `prepare asset://still/exif-1 -> cache://still/exif-1.jpg ${WORKING_MAX_SIDE} ${STILL_FILL} 95`,
+      'render 3x2 {"left":0,"top":0,"right":3,"bottom":2} {"left":0,"top":0,"right":3,"bottom":2}',
+      'close',
+      'delete cache://still/exif-1.jpg',
+    ]);
+    expect(written).toHaveLength(1);
+    expect(parseStillOrientationResults(JSON.parse(written[0] ?? ''))).toEqual(results);
+  });
+
+  it('writes a failure as error, still closing the image', async () => {
+    const { base, calls, written } = deps({ renderViewport: () => Promise.reject(new Error('ERR_IMAGE_RENDER')) });
+    const results = await runStillOrientation({ platform: 'ios', appVariant: 'test' }, base);
+    expect(results).toMatchObject({ platform: 'ios', error: 'ERR_IMAGE_RENDER', results: [] });
+    expect(calls).toContain('close');
+    expect(written).toHaveLength(1);
   });
 });

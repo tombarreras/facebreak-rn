@@ -28,6 +28,16 @@ export const APP_MESSAGE_KEYS = [
   'lens.back',
   'framing.entertainment',
   'framing.ancestry',
+  // 004 contracts/still-screen.md § Strings
+  'still.noFace',
+  'still.openFailed',
+  'still.loading',
+  'still.cancel',
+  'still.permission.close',
+  'common.ok',
+  'bar.live',
+  'bar.gallery',
+  'bar.takePicture',
 ] as const;
 
 export type AppMessageKey = (typeof APP_MESSAGE_KEYS)[number];
