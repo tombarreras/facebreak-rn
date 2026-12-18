@@ -4,15 +4,19 @@
 # checked out read-only; only the runner's copy is changed (models copied in, the emulator ABI added).
 #   gh workflow run record-references.yml -f set=x86_64
 #   gh run download <run id> -n references-x86_64
+# 003 adds `set=display`: the native formatter's display-text goldens, recorded on the JVM
+# (Robolectric, no emulator) from golden/display/cases.json (003 research §5, A-16):
+#   gh workflow run record-references.yml -f set=display
+#   gh run download <run id> -n references-display -D golden/display
 name: record-references
 
 on:
   workflow_dispatch:
     inputs:
       set:
-        description: Reference set to record (x86_64 for CI's emulator, arm64 for the default set)
+        description: Reference set to record (x86_64 for CI's emulator, arm64 for the default set, display for the display-text goldens)
         type: choice
-        options: [x86_64, arm64]
+        options: [x86_64, arm64, display]
         default: x86_64
       native_ref:
         description: Commit of tombarreras/facebreak to record with
@@ -183,5 +187,44 @@ jobs:
           path: |
             golden/references/**
             golden/models.lock.json
+          retention-days: 14
+          if-no-files-found: error
+
+  # 003: display-text goldens from the native formatter (contracts/display-goldens.md § Recording).
+  # The script clones the read-only native checkout into a temporary directory and runs the
+  # Robolectric recorder there; it writes the placeholder google-services.json into that clone.
+  record-display:
+    if: inputs.set == 'display'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the native app (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tombarreras/facebreak
+          ref: ${{ inputs.native_ref }}
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Fetch models and fixtures
+        run: npm run assets:fetch
+        env:
+          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+      - name: Record the display goldens (JVM, no emulator)
+        run: npm run golden:record-display -- --native native
+      - name: Upload references-display
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: references-display
+          path: golden/display/*.json
           retention-days: 14
           if-no-files-found: error

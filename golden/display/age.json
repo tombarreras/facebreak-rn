@@ -1,0 +1,717 @@
+{
+  "version": 1,
+  "classifier": "age",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "age/model/age-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 1"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 1"
+      ]
+    },
+    {
+      "id": "age/model/age-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 8 years (8 to 10)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 8 años (8 a 10)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 100"
+      ]
+    },
+    {
+      "id": "age/model/age-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 100"
+      ]
+    },
+    {
+      "id": "age/model/age-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 12 years (10 to 12)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 12 años (10 a 12)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 12 years (11 to 12)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 12 años (11 a 12)"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 8 years (8 to 10)"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 8 años (8 a 10)"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 100"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 100"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 40 years (40 to 50)"
+      ]
+    },
+    {
+      "id": "age/pipeline/age-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 40 años (40 a 50)"
+      ]
+    },
+    {
+      "id": "age/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 1 years (0 to 100)"
+      ]
+    },
+    {
+      "id": "age/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 1 años (0 a 100)"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-1",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 1"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-1",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 1"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 10"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 10"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-100",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 100"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-100",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 100"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 15"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 15"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-2",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 2"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-2",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 2"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-20",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 20"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-20",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 20"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-30",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 30"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-30",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 30"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-42",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 42"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-42",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 42"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-5",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 5"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-5",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 5"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-50",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 50"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-50",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 50"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-64",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 64"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-64",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 64"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-65",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 65"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-65",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 65"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-8",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-8",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-80",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 80"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-80",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 80"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-99",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 99"
+      ]
+    },
+    {
+      "id": "age/synthetic/only-99",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 99"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 33"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 33"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 69"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 69"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 54"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 54"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 62"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 62"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 37"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 37"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 0"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 0"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 95"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 95"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 3"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 3"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 42"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 42"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 28"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 28"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 67"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 67"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 56 years (56 to 89)"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 56 años (56 a 89)"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 57"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 57"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 37"
+      ]
+    },
+    {
+      "id": "age/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 37"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-1-100-0_5",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 1"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-1-100-0_5",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 1"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-25-26-0_34",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 26"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-25-26-0_34",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 26"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-30-40-0_5",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 30"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-30-40-0_5",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 30"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-8-9-0_6",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/spread-8-9-0_6",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 8"
+      ]
+    },
+    {
+      "id": "age/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Apparent age: 1"
+      ]
+    },
+    {
+      "id": "age/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Edad aparente: 1"
+      ]
+    }
+  ]
+}

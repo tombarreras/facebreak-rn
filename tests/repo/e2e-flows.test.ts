@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path';
 
 import { parseAllDocuments } from 'yaml';
 
+import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
+
 const flowsDir = join(resolve(__dirname, '..', '..'), 'e2e', 'flows');
 const CONTRACT_IDS_001 = ['main-screen', 'frame-source-id', 'frame-count', 'frame-source-error', 'golden-runner', 'golden-progress', 'golden-done'];
 // 002 contracts/live-screen.md § Stable testIDs, with the test-only diagnostics strip.
@@ -34,7 +36,10 @@ const LIVE_IDS = [
   'switch-lens',
 ];
 const DIAGNOSTICS_IDS = ['active-lens', 'premium-requests', 'first-result-ms', 'results-per-second'];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS];
+// 003 contracts/test-launch.md § Live screen additions.
+const CLASSIFIER_IDS = ['ancestry', 'age', 'character', 'character-flaws', 'emotions', 'eye-color', 'face-shape', 'gender', 'hair-color', 'hair-style', 'physical-features'];
+const IDS_003 = [...CLASSIFIER_IDS.map((id) => `classifier-option-${id}`), ...CLASSIFIER_IDS.map((id) => `classifier-option-${id}-premium`), 'framing-entertainment', 'framing-ancestry'];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 
 function ids(value: unknown): string[] {
@@ -46,8 +51,15 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows and the 002 live flows', () => {
+  it('has the 001 flows, the 002 live flows and the 003 classifier flows', () => {
     expect(flows.sort()).toEqual([
+      'classifier-persistence.yaml',
+      'classifiers-free-2.yaml',
+      'classifiers-free.yaml',
+      'classifiers-parity-2.yaml',
+      'classifiers-parity.yaml',
+      'classifiers-premium.yaml',
+      'classifiers-spanish.yaml',
       'fake-sequence.yaml',
       'live-age.yaml',
       'live-controls.yaml',
@@ -122,5 +134,139 @@ describe('e2e/flows tags', () => {
     const tags = config(flow).tags ?? [];
     expect(Array.isArray(tags)).toBe(true);
     for (const tag of tags as unknown[]) expect(DOCUMENTED_TAGS).toContain(tag);
+  });
+});
+
+// --- 003 classifier flows (contracts/test-launch.md § Maestro flows) ----------------------------
+
+type Steps = Record<string, unknown>[];
+const stepsOf = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[1]?.toJS() as Steps;
+const json = (value: unknown) => JSON.stringify(value);
+/** The live-result text patterns waited for, in order. */
+const resultWaits = (steps: Steps) =>
+  steps
+    .filter((s) => 'extendedWaitUntil' in s)
+    .map((s) => s.extendedWaitUntil as { visible?: { id?: string; text?: string }; timeout: number })
+    .filter((w) => w.visible?.id === 'live-result' && w.visible.text !== undefined);
+const tapped = (steps: Steps) => steps.filter((s) => 'tapOn' in s).map((s) => (s.tapOn as { id?: string }).id);
+const launches = (steps: Steps) => steps.filter((s) => 'launchApp' in s).map((s) => s.launchApp as { clearState?: boolean; arguments?: Record<string, string> });
+
+describe('003 classifier flows', () => {
+  it.each(flows)('%s clears the app data on its first launch when it expects Age at launch (002 flows and 003 flows)', (flow) => {
+    const first = launches(stepsOf(flow))[0];
+    if (first?.arguments?.catalogue === 'test') return;
+    expect(first?.clearState).toBe(true);
+  });
+
+  // Split in two files to stay inside the 3-minute Android budget (research A-30).
+  it('classifiers-free.yaml and classifiers-free-2.yaml cover the eight non-Age free classifiers, each within 2 s, with the framing (T053, T095)', () => {
+    const halves = [stepsOf('classifiers-free.yaml'), stepsOf('classifiers-free-2.yaml')];
+    const free = ['character', 'emotions', 'eye-color', 'face-shape', 'gender', 'hair-color', 'hair-style', 'physical-features'];
+    expect(halves.flatMap((steps) => tapped(steps).filter((id) => id?.startsWith('classifier-option-')))).toEqual(free.map((id) => `classifier-option-${id}`));
+    for (const steps of halves) {
+      expect(launches(steps)).toHaveLength(1);
+      expect(launches(steps)[0]?.clearState).toBe(true);
+      const waits = resultWaits(steps);
+      expect(waits[0]?.visible?.text).toContain('Apparent age');
+      for (const wait of waits.slice(1)) expect(wait.timeout).toBeLessThanOrEqual(2000);
+      expect(waits).toHaveLength(5);
+      const text = json(steps);
+      expect(text.match(/"assertVisible":\{"id":"framing-entertainment"\}/g)).toHaveLength(5);
+      expect(text.match(/"assertNotVisible":\{"id":"framing-ancestry"\}/g)).toHaveLength(5);
+      for (const launch of launches(steps)) expect(launch.arguments).toMatchObject({ frameSource: 'fake', fps: '15' });
+    }
+  });
+
+  it('classifiers-premium.yaml checks the crowns, the premium double and both framing lines (T087, T096)', () => {
+    const steps = stepsOf('classifiers-premium.yaml');
+    expect(launches(steps).map((l) => l.arguments?.entitlement)).toEqual(['free', 'pending', 'premium']);
+    for (const l of launches(steps)) expect(l.clearState).toBe(true);
+    const text = json(steps);
+    // The 11 options in FR-002 order under free.
+    const firstSection = text.slice(0, text.indexOf('"entitlement":"pending"'));
+    const scrolled = [...firstSection.matchAll(/"scrollUntilVisible":\{"element":\{"id":"classifier-option-([a-z-]+)"\}/g)].map((m) => m[1]);
+    expect(scrolled.slice(0, 11)).toEqual(CLASSIFIER_IDS);
+    for (const id of ['ancestry', 'character-flaws']) expect(firstSection).toContain(`{"assertVisible":{"id":"classifier-option-${id}-premium"}}`);
+    for (const id of CLASSIFIER_IDS.filter((x) => x !== 'ancestry' && x !== 'character-flaws')) expect(firstSection).toContain(`{"assertNotVisible":{"id":"classifier-option-${id}-premium"}}`);
+    expect(text.match(/"id":"premium-requests","text":"1"/g)).toHaveLength(2);
+    const premiumSection = text.slice(text.indexOf('"entitlement":"premium"'));
+    expect(premiumSection).toContain('{"assertVisible":{"id":"framing-ancestry"}}');
+    expect(premiumSection).toContain('{"assertNotVisible":{"id":"framing-ancestry"}}');
+    expect(premiumSection).toContain('{"assertVisible":{"id":"framing-entertainment"}}');
+  });
+
+  it('classifiers-premium.yaml shows each premium classifier result within 2 s under premium (SC-004)', () => {
+    const steps = stepsOf('classifiers-premium.yaml');
+    const premiumStart = steps.findIndex((s) => 'launchApp' in s && (s.launchApp as { arguments?: Record<string, string> }).arguments?.entitlement === 'premium');
+    expect(premiumStart).toBeGreaterThan(0);
+    const premiumSteps = steps.slice(premiumStart);
+    const premiumTaps = tapped(premiumSteps).filter((id) => id?.startsWith('classifier-option-'));
+    expect(premiumTaps).toEqual(expect.arrayContaining(['classifier-option-ancestry', 'classifier-option-character-flaws']));
+    for (const [id, name] of [['ancestry', 'Ancestry'], ['character-flaws', 'Character Flaws']] as const) {
+      const tap = premiumSteps.findIndex((s) => 'tapOn' in s && (s.tapOn as { id?: string }).id === `classifier-option-${id}`);
+      const wait = resultWaits(premiumSteps.slice(tap + 1))[0];
+      expect(wait?.visible?.text?.startsWith(`${name}\\.`)).toBe(true);
+      expect(wait?.timeout).toBeLessThanOrEqual(2000);
+    }
+  });
+
+  it('classifier-persistence.yaml relaunches without clearState to restore Emotions, and checks the locked premium case (T105)', () => {
+    const steps = stepsOf('classifier-persistence.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => x.clearState === true)).toEqual([true, false, true, true, false]);
+    expect(l[3]?.arguments?.entitlement).toBe('premium');
+    expect(l[4]?.arguments?.entitlement).toBe('free');
+    const text = json(steps);
+    expect(text).toContain('"id":"classifier-picker","text":".*Emotions.*"');
+    expect(text).toContain('"id":"premium-requests","text":"0"');
+  });
+
+  const expected = JSON.parse(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8')) as {
+    classifiers: Record<string, { fixture?: string; en?: { text: string }; patternOnly?: boolean }>;
+    spanish: {
+      female: { fixture: string; gender: { text: string }; feminine: { classifier: string; line: { text: string } } };
+      male: { fixture: string; gender: { text: string } };
+    };
+  };
+  const unescape = (pattern: string) => pattern.replace(/\\(.)/g, '$1');
+
+  it('expected-lines.json equals a fresh golden:e2e-lines output (T076)', () => {
+    expect(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8').replace(/\r\n/g, '\n')).toBe(expectedLinesText(resolve(__dirname, '..', '..')));
+  });
+
+  it('the parity flows assert every computed first line on its fixture, and patterns elsewhere (T076)', () => {
+    const steps = [...stepsOf('classifiers-parity.yaml'), ...stepsOf('classifiers-parity-2.yaml')];
+    const l = launches(steps);
+    const waits = resultWaits(steps);
+    expect(l).toHaveLength(CLASSIFIER_IDS.length);
+    expect(waits).toHaveLength(CLASSIFIER_IDS.length);
+    for (const [i, id] of CLASSIFIER_IDS.entries()) {
+      const line = expected.classifiers[id];
+      const text = unescape(waits[i]?.visible?.text ?? '');
+      if (line?.patternOnly) continue;
+      expect(l[i]?.arguments?.fixture).toBe(line?.fixture);
+      expect(text).toContain(`. ${line?.en?.text ?? '(missing)'}`);
+      expect(l[i]?.arguments?.entitlement).toBe(id === 'ancestry' || id === 'character-flaws' ? 'premium' : undefined);
+    }
+  });
+
+  it('classifiers-spanish.yaml uses locale es and the computed fixtures and lines (T117)', () => {
+    const steps = stepsOf('classifiers-spanish.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => [x.arguments?.locale, x.arguments?.fixture, x.clearState])).toEqual([
+      ['es', expected.spanish.female.fixture, true],
+      ['es', expected.spanish.male.fixture, true],
+    ]);
+    const texts = resultWaits(steps).map((w) => unescape(w.visible?.text ?? ''));
+    expect(texts[0]).toContain(expected.spanish.female.gender.text);
+    expect(texts[0]).toContain('Femenina (');
+    expect(tapped(steps).filter((id) => id?.startsWith('classifier-option-'))).toEqual([
+      'classifier-option-gender',
+      `classifier-option-${expected.spanish.female.feminine.classifier}`,
+      'classifier-option-gender',
+    ]);
+    expect(texts[1]).toContain(expected.spanish.female.feminine.line.text);
+    expect(texts[2]).toContain(expected.spanish.male.gender.text);
+    expect(texts[2]).toContain('Masculino (');
   });
 });

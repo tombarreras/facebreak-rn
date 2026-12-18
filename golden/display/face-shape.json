@@ -1,0 +1,1879 @@
+{
+  "version": 1,
+  "classifier": "face-shape",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Heart (25%)",
+        "Slightly: Oval, Square, Oblong, Diamond(17%/16%/14%/13%)",
+        "",
+        "Unlike: Round, Pear (8%/6%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón (25 %)",
+        "Ligeramente: Ovalada, Cuadrada, Oblonga, Diamante(17 %/16 %/14 %/13 %)",
+        "",
+        "A diferencia de: Redonda, Pera (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pear (20%)",
+        "Heart (18%)",
+        "Round (15%)",
+        "Oval (15%)",
+        "",
+        "Unlike: Oblong, Diamond, Square (12%/12%/7%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera (20 %)",
+        "Corazón (18 %)",
+        "Redonda (15 %)",
+        "Ovalada (15 %)",
+        "",
+        "A diferencia de: Oblonga, Diamante, Cuadrada (12 %/12 %/7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblong (23%)",
+        "Oval (20%)",
+        "Slightly: Diamond, Heart(15%/14%)",
+        "",
+        "Unlike: Square, Pear, Round (11%/9%/8%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblonga (23 %)",
+        "Ovalada (20 %)",
+        "Ligeramente: Diamante, Corazón(15 %/14 %)",
+        "",
+        "A diferencia de: Cuadrada, Pera, Redonda (11 %/9 %/8 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblong (25%)",
+        "Oval (21%)",
+        "Diamond (20%)",
+        "Slightly: Square(16%)",
+        "",
+        "Unlike: Heart (11%)",
+        "Very Unlike: Pear, Round (4%/3%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblonga (25 %)",
+        "Ovalada (21 %)",
+        "Diamante (20 %)",
+        "Ligeramente: Cuadrada(16 %)",
+        "",
+        "A diferencia de: Corazón (11 %)",
+        "Muy diferente de: Pera, Redonda (4 %/3 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (50%)",
+        "Slightly: Heart, Round(15%/13%)",
+        "",
+        "Unlike: Square, Oblong, Oval, Diamond (9%/6%/5%/2%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (50 %)",
+        "Ligeramente: Corazón, Redonda(15 %/13 %)",
+        "",
+        "A diferencia de: Cuadrada, Oblonga, Ovalada, Diamante (9 %/6 %/5 %/2 %)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (34%)",
+        "Slightly: Oval, Heart, Square, Oblong(18%/15%/13%/10%)",
+        "",
+        "Very Unlike: Pear, Round (5%/4%)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (34 %)",
+        "Ligeramente: Ovalada, Corazón, Cuadrada, Oblonga(18 %/15 %/13 %/10 %)",
+        "",
+        "Muy diferente de: Pera, Redonda (5 %/4 %)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Round (20%)",
+        "Heart (19%)",
+        "Pear (17%)",
+        "Oval (16%)",
+        "",
+        "Unlike: Oblong, Square, Diamond (11%/9%/7%)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redonda (20 %)",
+        "Corazón (19 %)",
+        "Pera (17 %)",
+        "Ovalada (16 %)",
+        "",
+        "A diferencia de: Oblonga, Cuadrada, Diamante (11 %/9 %/7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Oval (21%)",
+        "Oblong (20%)",
+        "Slightly: Diamond, Heart(16%/15%)",
+        "",
+        "Unlike: Round, Pear, Square (12%/8%/8%)"
+      ]
+    },
+    {
+      "id": "face-shape/pipeline/face-shape-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalada (21 %)",
+        "Oblonga (20 %)",
+        "Ligeramente: Diamante, Corazón(16 %/15 %)",
+        "",
+        "A diferencia de: Redonda, Pera, Cuadrada (12 %/8 %/8 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": []
+    },
+    {
+      "id": "face-shape/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": []
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (15%)",
+        "Heart (15%)",
+        "Oval (15%)",
+        "Oblong (15%)",
+        "Round (15%)",
+        "Pear (15%)",
+        "",
+        "Unlike: Diamond (7%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (15 %)",
+        "Corazón (15 %)",
+        "Ovalada (15 %)",
+        "Oblonga (15 %)",
+        "Redonda (15 %)",
+        "Pera (15 %)",
+        "",
+        "A diferencia de: Diamante (7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (16%)",
+        "Heart (16%)",
+        "Oval (16%)",
+        "Oblong (16%)",
+        "Round (16%)",
+        "Pear (16%)",
+        "",
+        "Unlike: Diamond (7%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (16 %)",
+        "Corazón (16 %)",
+        "Ovalada (16 %)",
+        "Oblonga (16 %)",
+        "Redonda (16 %)",
+        "Pera (16 %)",
+        "",
+        "A diferencia de: Diamante (7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (16%)",
+        "Oblong (16%)",
+        "Round (16%)",
+        "Pear (16%)",
+        "Heart (16%)",
+        "Oval (16%)",
+        "",
+        "Very Unlike: Diamond (7%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_07-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (16 %)",
+        "Oblonga (16 %)",
+        "Redonda (16 %)",
+        "Pera (16 %)",
+        "Corazón (16 %)",
+        "Ovalada (16 %)",
+        "",
+        "Muy diferente de: Diamante (7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (14%)",
+        "Heart (14%)",
+        "Oval (14%)",
+        "Oblong (14%)",
+        "Round (14%)",
+        "Pear (14%)",
+        "Diamond (14%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (14 %)",
+        "Corazón (14 %)",
+        "Ovalada (14 %)",
+        "Oblonga (14 %)",
+        "Redonda (14 %)",
+        "Pera (14 %)",
+        "Diamante (14 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (14%)",
+        "Heart (14%)",
+        "Oval (14%)",
+        "Oblong (14%)",
+        "Round (14%)",
+        "Pear (14%)",
+        "Diamond (14%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (14 %)",
+        "Corazón (14 %)",
+        "Ovalada (14 %)",
+        "Oblonga (14 %)",
+        "Redonda (14 %)",
+        "Pera (14 %)",
+        "Diamante (14 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (14%)",
+        "Oblong (14%)",
+        "Round (14%)",
+        "Pear (14%)",
+        "Heart (14%)",
+        "Oval (14%)",
+        "Diamond (14%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_14-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (14 %)",
+        "Oblonga (14 %)",
+        "Redonda (14 %)",
+        "Pera (14 %)",
+        "Corazón (14 %)",
+        "Ovalada (14 %)",
+        "Diamante (14 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (20%)",
+        "",
+        "Unlike: Square, Heart, Oval, Oblong, Round, Pear (13%/13%/13%/13%/13%/13%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (20 %)",
+        "",
+        "A diferencia de: Cuadrada, Corazón, Ovalada, Oblonga, Redonda, Pera (13 %/13 %/13 %/13 %/13 %/13 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (20%)",
+        "",
+        "Unlike: Square, Oblong, Round, Heart, Oval, Pear (13%/13%/13%/13%/13%/13%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (20 %)",
+        "",
+        "A diferencia de: Cuadrada, Oblonga, Redonda, Corazón, Ovalada, Pera (13 %/13 %/13 %/13 %/13 %/13 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (20%)",
+        "",
+        "Unlike: Square, Heart, Oval, Oblong, Round, Pear (13%/13%/13%/13%/13%/13%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_2-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (20 %)",
+        "",
+        "A diferencia de: Cuadrada, Corazón, Ovalada, Oblonga, Redonda, Pera (13 %/13 %/13 %/13 %/13 %/13 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (30%)",
+        "",
+        "Unlike: Square, Heart, Oval, Oblong, Round, Pear (12%/12%/12%/12%/12%/12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (30 %)",
+        "",
+        "A diferencia de: Cuadrada, Corazón, Ovalada, Oblonga, Redonda, Pera (12 %/12 %/12 %/12 %/12 %/12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (30%)",
+        "",
+        "Unlike: Heart, Oval, Oblong, Round, Pear, Square (12%/12%/12%/12%/12%/12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (30 %)",
+        "",
+        "A diferencia de: Corazón, Ovalada, Oblonga, Redonda, Pera, Cuadrada (12 %/12 %/12 %/12 %/12 %/12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (30%)",
+        "",
+        "Unlike: Oblong, Round, Square, Heart, Oval, Pear (12%/12%/12%/12%/12%/12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_3-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (30 %)",
+        "",
+        "A diferencia de: Oblonga, Redonda, Cuadrada, Corazón, Ovalada, Pera (12 %/12 %/12 %/12 %/12 %/12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (40%)",
+        "",
+        "Unlike: Heart, Oval, Square, Oblong, Round, Pear (10%/10%/10%/10%/10%/10%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (40 %)",
+        "",
+        "A diferencia de: Corazón, Ovalada, Cuadrada, Oblonga, Redonda, Pera (10 %/10 %/10 %/10 %/10 %/10 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (40%)",
+        "",
+        "Unlike: Oblong, Round, Pear, Square, Heart, Oval (10%/10%/10%/10%/10%/10%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (40 %)",
+        "",
+        "A diferencia de: Oblonga, Redonda, Pera, Cuadrada, Corazón, Ovalada (10 %/10 %/10 %/10 %/10 %/10 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (40%)",
+        "",
+        "Unlike: Square, Heart, Oval, Oblong, Round, Pear (10%/10%/10%/10%/10%/10%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/group-0_4-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (40 %)",
+        "",
+        "A diferencia de: Cuadrada, Corazón, Ovalada, Oblonga, Redonda, Pera (10 %/10 %/10 %/10 %/10 %/10 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-diamond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (100%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-diamond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-heart",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (100%)",
+        "",
+        "Very Unlike: Diamond, Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-heart",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-oblong",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-oblong",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-oval",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oval (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-oval",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalado Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-pear",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-pear",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-round",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Pear, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-round",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-square",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Square (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Pear, Round (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/only-square",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Pera, Redonda (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_145-0_11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Oval (15%)",
+        "Oblong (15%)",
+        "Round (15%)",
+        "Pear (15%)",
+        "Square (15%)",
+        "Diamond (14%)",
+        "",
+        "Unlike: Heart (11%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_145-0_11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalada (15 %)",
+        "Oblonga (15 %)",
+        "Redonda (15 %)",
+        "Pera (15 %)",
+        "Cuadrada (15 %)",
+        "Diamante (14 %)",
+        "",
+        "A diferencia de: Corazón (11 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_145-0_12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Square (15%)",
+        "Oval (15%)",
+        "Oblong (15%)",
+        "Round (15%)",
+        "Pear (15%)",
+        "Diamond (14%)",
+        "Heart (12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_145-0_12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrada (15 %)",
+        "Ovalada (15 %)",
+        "Oblonga (15 %)",
+        "Redonda (15 %)",
+        "Pera (15 %)",
+        "Diamante (14 %)",
+        "Corazón (12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_205-0_17",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (20%)",
+        "Slightly: Heart(17%)",
+        "",
+        "Unlike: Square, Oval, Oblong, Round, Pear (12%/12%/12%/12%/12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_205-0_17",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (20 %)",
+        "Ligeramente: Corazón(17 %)",
+        "",
+        "A diferencia de: Cuadrada, Ovalada, Oblonga, Redonda, Pera (12 %/12 %/12 %/12 %/12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_205-0_18",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (21%)",
+        "Heart (18%)",
+        "",
+        "Unlike: Square, Oval, Oblong, Round, Pear (12%/12%/12%/12%/12%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_205-0_18",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (21 %)",
+        "Corazón (18 %)",
+        "",
+        "A diferencia de: Cuadrada, Ovalada, Oblonga, Redonda, Pera (12 %/12 %/12 %/12 %/12 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_305-0_27",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (31%)",
+        "Heart (27%)",
+        "",
+        "Unlike: Square, Oblong, Round, Oval, Pear (9%/9%/9%/9%/9%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_305-0_27",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (31 %)",
+        "Corazón (27 %)",
+        "",
+        "A diferencia de: Cuadrada, Oblonga, Redonda, Ovalada, Pera (9 %/9 %/9 %/9 %/9 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_305-0_28",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Diamond (31%)",
+        "Strong Heart (28%)",
+        "",
+        "Unlike: Square, Oval, Oblong, Round, Pear (8%/8%/8%/8%/8%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_305-0_28",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Fuerte (31 %)",
+        "Corazón Fuerte (28 %)",
+        "",
+        "A diferencia de: Cuadrada, Ovalada, Oblonga, Redonda, Pera (8 %/8 %/8 %/8 %/8 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_41-0_375",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (41%)",
+        "Strong Heart (37%)",
+        "",
+        "Very Unlike: Square, Oval, Oblong, Round, Pear (4%/4%/4%/4%/4%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_41-0_375",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (41 %)",
+        "Corazón Fuerte (37 %)",
+        "",
+        "Muy diferente de: Cuadrada, Ovalada, Oblonga, Redonda, Pera (4 %/4 %/4 %/4 %/4 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_41-0_385",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (41%)",
+        "Very Strong Heart (39%)",
+        "",
+        "Very Unlike: Square, Oval, Oblong, Round, Pear (4%/4%/4%/4%/4%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/promote-0_41-0_385",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (41 %)",
+        "Corazón Muy Fuerte (39 %)",
+        "",
+        "Muy diferente de: Cuadrada, Ovalada, Oblonga, Redonda, Pera (4 %/4 %/4 %/4 %/4 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (53%)",
+        "Very Strong Square (47%)",
+        "",
+        "Very Unlike: Diamond, Oblong, Oval, Pear, Round (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (53 %)",
+        "Cuadrado Muy Fuerte (47 %)",
+        "",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Pera, Redonda (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Oblong (34%)",
+        "Square (22%)",
+        "Diamond (19%)",
+        "Slightly: Heart(15%)",
+        "",
+        "Unlike: Oval (10%)",
+        "Very Unlike: Pear, Round (0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Fuerte (34 %)",
+        "Cuadrada (22 %)",
+        "Diamante (19 %)",
+        "Ligeramente: Corazón(15 %)",
+        "",
+        "A diferencia de: Ovalada (10 %)",
+        "Muy diferente de: Pera, Redonda (0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pear (30%)",
+        "Heart (25%)",
+        "Oval (24%)",
+        "Slightly: Square(19%)",
+        "",
+        "Very Unlike: Diamond, Oblong, Round (2%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera (30 %)",
+        "Corazón (25 %)",
+        "Ovalada (24 %)",
+        "Ligeramente: Cuadrada(19 %)",
+        "",
+        "Muy diferente de: Diamante, Oblonga, Redonda (2 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (100%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Pear, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Square (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Pear, Round (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Pera, Redonda (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Square (38%)",
+        "Strong Heart (33%)",
+        "Pear (25%)",
+        "",
+        "Very Unlike: Oval, Diamond, Oblong, Round (4%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Fuerte (38 %)",
+        "Corazón Fuerte (33 %)",
+        "Pera (25 %)",
+        "",
+        "Muy diferente de: Ovalada, Diamante, Oblonga, Redonda (4 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Square (53%)",
+        "Diamond (27%)",
+        "Slightly: Oval(20%)",
+        "",
+        "Very Unlike: Round, Heart, Oblong, Pear (1%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Muy Fuerte (53 %)",
+        "Diamante (27 %)",
+        "Ligeramente: Ovalada(20 %)",
+        "",
+        "Muy diferente de: Redonda, Corazón, Oblonga, Pera (1 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (53%)",
+        "Very Strong Square (47%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear, Round (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (53 %)",
+        "Cuadrado Muy Fuerte (47 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera, Redonda (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (67%)",
+        "Strong Diamond (33%)",
+        "",
+        "Very Unlike: Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (67 %)",
+        "Diamante Fuerte (33 %)",
+        "",
+        "Muy diferente de: Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (65%)",
+        "Strong Round (32%)",
+        "",
+        "Very Unlike: Oblong, Diamond, Heart, Oval, Square (3%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (65 %)",
+        "Redondo Fuerte (32 %)",
+        "",
+        "Muy diferente de: Oblonga, Diamante, Corazón, Ovalada, Cuadrada (3 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (55%)",
+        "Very Strong Pear (45%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oval, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (55 %)",
+        "Pera Muy Fuerte (45 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (61%)",
+        "Strong Oval (39%)",
+        "",
+        "Very Unlike: Diamond, Heart, Pear, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (61 %)",
+        "Ovalado Fuerte (39 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Square (46%)",
+        "Strong Diamond (31%)",
+        "Round (23%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Muy Fuerte (46 %)",
+        "Diamante Fuerte (31 %)",
+        "Redonda (23 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-16",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oval (46%)",
+        "Strong Square (38%)",
+        "Slightly: Oblong(16%)",
+        "",
+        "Very Unlike: Diamond, Heart, Pear, Round (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-16",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalado Muy Fuerte (46 %)",
+        "Cuadrado Fuerte (38 %)",
+        "Ligeramente: Oblonga(16 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Pera, Redonda (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-17",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (46%)",
+        "Heart (25%)",
+        "",
+        "Unlike: Diamond, Round (13%/12%)",
+        "Very Unlike: Square, Oblong, Oval (4%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-17",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (46 %)",
+        "Corazón (25 %)",
+        "",
+        "A diferencia de: Diamante, Redonda (13 %/12 %)",
+        "Muy diferente de: Cuadrada, Oblonga, Ovalada (4 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-18",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (47%)",
+        "Strong Oblong (31%)",
+        "Slightly: Square(17%)",
+        "",
+        "Very Unlike: Round, Diamond, Heart, Oval (5%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-18",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (47 %)",
+        "Oblongo Fuerte (31 %)",
+        "Ligeramente: Cuadrada(17 %)",
+        "",
+        "Muy diferente de: Redonda, Diamante, Corazón, Ovalada (5 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-19",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (42%)",
+        "Strong Round (30%)",
+        "Strong Diamond (28%)",
+        "",
+        "Very Unlike: Heart, Oval, Pear, Square (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-19",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (42 %)",
+        "Redondo Fuerte (30 %)",
+        "Diamante Fuerte (28 %)",
+        "",
+        "Muy diferente de: Corazón, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-20",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (62%)",
+        "Square (28%)",
+        "",
+        "Unlike: Heart (10%)",
+        "Very Unlike: Diamond, Oblong, Oval, Pear (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-20",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (62 %)",
+        "Cuadrada (28 %)",
+        "",
+        "A diferencia de: Corazón (10 %)",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Pera (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-21",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (89%)",
+        "",
+        "Unlike: Round (11%)",
+        "Very Unlike: Diamond, Heart, Oval, Pear, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-21",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (89 %)",
+        "",
+        "A diferencia de: Redonda (11 %)",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-22",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (63%)",
+        "Heart (25%)",
+        "",
+        "Unlike: Oblong (13%)",
+        "Very Unlike: Diamond, Oval, Pear, Square (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-22",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (63 %)",
+        "Corazón (25 %)",
+        "",
+        "A diferencia de: Oblonga (13 %)",
+        "Muy diferente de: Diamante, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-23",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (64%)",
+        "Strong Heart (36%)",
+        "",
+        "Very Unlike: Diamond, Oblong, Oval, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-23",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (64 %)",
+        "Corazón Fuerte (36 %)",
+        "",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-24",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (54%)",
+        "Very Strong Pear (46%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-24",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (54 %)",
+        "Pera Muy Fuerte (46 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-25",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-25",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-26",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Oblong (36%)",
+        "Heart (30%)",
+        "Diamond (23%)",
+        "",
+        "Unlike: Round (12%)",
+        "Very Unlike: Oval, Pear, Square (0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-26",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Fuerte (36 %)",
+        "Corazón (30 %)",
+        "Diamante (23 %)",
+        "",
+        "A diferencia de: Redonda (12 %)",
+        "Muy diferente de: Ovalada, Pera, Cuadrada (0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-27",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strong Pear (31%)",
+        "Round (27%)",
+        "Slightly: Heart, Oval(20%/18%)",
+        "",
+        "Very Unlike: Oblong, Diamond, Square (4%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-27",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Fuerte (31 %)",
+        "Redonda (27 %)",
+        "Ligeramente: Corazón, Ovalada(20 %/18 %)",
+        "",
+        "Muy diferente de: Oblonga, Diamante, Cuadrada (4 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-28",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oval (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-28",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalado Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-29",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oval (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-29",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Ovalado Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-30",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (46%)",
+        "Strong Pear (36%)",
+        "Slightly: Round(15%)",
+        "",
+        "Very Unlike: Diamond, Oblong, Oval, Square (3%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-30",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (46 %)",
+        "Pera Fuerte (36 %)",
+        "Ligeramente: Redonda(15 %)",
+        "",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Cuadrada (3 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-31",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (83%)",
+        "Slightly: Heart(17%)",
+        "",
+        "Very Unlike: Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-31",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (83 %)",
+        "Ligeramente: Corazón(17 %)",
+        "",
+        "Muy diferente de: Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-32",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (81%)",
+        "Slightly: Square(19%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear, Round (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-32",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (81 %)",
+        "Ligeramente: Cuadrada(19 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera, Redonda (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-33",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Oblong (67%)",
+        "Strong Pear (33%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oval, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-33",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Oblongo Muy Fuerte (67 %)",
+        "Pera Fuerte (33 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-34",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Pear (58%)",
+        "Strong Oval (37%)",
+        "",
+        "Very Unlike: Round, Diamond, Heart, Oblong, Square (5%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-34",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Pera Muy Fuerte (58 %)",
+        "Ovalado Fuerte (37 %)",
+        "",
+        "Muy diferente de: Redonda, Diamante, Corazón, Oblonga, Cuadrada (5 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-35",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Square (50%)",
+        "Strong Pear (39%)",
+        "",
+        "Unlike: Heart (11%)",
+        "Very Unlike: Diamond, Oblong, Oval, Round (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-35",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Cuadrado Muy Fuerte (50 %)",
+        "Pera Fuerte (39 %)",
+        "",
+        "A diferencia de: Corazón (11 %)",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Redonda (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-36",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (50%)",
+        "Strong Oval (31%)",
+        "Slightly: Square(16%)",
+        "",
+        "Very Unlike: Round, Diamond, Oblong, Pear (3%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-36",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (50 %)",
+        "Ovalado Fuerte (31 %)",
+        "Ligeramente: Cuadrada(16 %)",
+        "",
+        "Muy diferente de: Redonda, Diamante, Oblonga, Pera (3 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-37",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (64%)",
+        "Pear (23%)",
+        "",
+        "Unlike: Square (13%)",
+        "Very Unlike: Diamond, Oblong, Oval, Round (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-37",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (64 %)",
+        "Pera (23 %)",
+        "",
+        "A diferencia de: Cuadrada (13 %)",
+        "Muy diferente de: Diamante, Oblonga, Ovalada, Redonda (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-38",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (100%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oblong, Oval, Pear, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-38",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Oblonga, Ovalada, Pera, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-39",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Round (42%)",
+        "Strong Oblong (32%)",
+        "Square (26%)",
+        "",
+        "Very Unlike: Diamond, Heart, Oval, Pear (0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-39",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Redondo Muy Fuerte (42 %)",
+        "Oblongo Fuerte (32 %)",
+        "Cuadrada (26 %)",
+        "",
+        "Muy diferente de: Diamante, Corazón, Ovalada, Pera (0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-40",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (100%)",
+        "",
+        "Very Unlike: Heart, Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/random-40",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (100 %)",
+        "",
+        "Muy diferente de: Corazón, Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/slight-only",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamond (19%)",
+        "Heart (18%)",
+        "Oblong (17%)",
+        "Oval (16%)",
+        "Pear (15%)",
+        "",
+        "Unlike: Round, Square (8%/7%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/slight-only",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante (19 %)",
+        "Corazón (18 %)",
+        "Oblonga (17 %)",
+        "Ovalada (16 %)",
+        "Pera (15 %)",
+        "",
+        "A diferencia de: Redonda, Cuadrada (8 %/7 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Heart (59%)",
+        "Very Strong Diamond (41%)",
+        "",
+        "Very Unlike: Oblong, Oval, Pear, Round, Square (0%/0%/0%/0%/0%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Corazón Muy Fuerte (59 %)",
+        "Diamante Muy Fuerte (41 %)",
+        "",
+        "Muy diferente de: Oblonga, Ovalada, Pera, Redonda, Cuadrada (0 %/0 %/0 %/0 %/0 %)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/very-strong-only",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Very Strong Diamond (90%)",
+        "",
+        "Very Unlike: Heart, Oval, Oblong, Pear, Square, Round (2%/2%/2%/2%/1%/1%)"
+      ]
+    },
+    {
+      "id": "face-shape/synthetic/very-strong-only",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Diamante Muy Fuerte (90 %)",
+        "",
+        "Muy diferente de: Corazón, Ovalada, Oblonga, Pera, Cuadrada, Redonda (2 %/2 %/2 %/2 %/1 %/1 %)"
+      ]
+    }
+  ]
+}

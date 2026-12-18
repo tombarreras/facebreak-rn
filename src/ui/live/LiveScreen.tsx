@@ -1,7 +1,7 @@
 // FaceBreak's live camera screen, the launcher screen (contracts/live-screen.md). A thin adapter:
 // every decision comes from the core (liveScreenReducer, LivePipeline, AnnouncementGate).
 import type { Size } from '@facebreak/core';
-import { isMirrored } from '@facebreak/core';
+import { framingLines, isMirrored } from '@facebreak/core';
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -30,6 +30,8 @@ export function LiveScreen({ env, focused = true }: LiveScreenProps) {
   const { mode, view, state, settings, messages } = { ...session, messages: env.messages };
   const cameraShown = mode === 'live' || mode === 'analysis-unavailable';
   useAnnouncements(view, { sessionKey: session.sessionKey, enabled: cameraShown });
+  // 003 FR-029 to FR-031: the framing follows the shown lines (they are cleared on a classifier change).
+  const framing = framingLines(session.classifier.id, view.lines.length).map((key) => ({ key, text: messages(key) }));
 
   if (isFixtureError(state.sourceError) && state.sourceError) return <FrameSourceErrorScreen error={state.sourceError} />;
 
@@ -83,6 +85,7 @@ export function LiveScreen({ env, focused = true }: LiveScreenProps) {
             fontScale={settings.fontScale}
             availableWidth={previewSize?.width ?? 0}
             availableHeight={previewSize?.height ?? 0}
+            framing={framing}
           />
         )}
         {view.noFace && (

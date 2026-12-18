@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "classifier": "eye-color",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (85%/15%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown-Green (79%/21%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón-Verde (79 %/21 %)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No eyes detected"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectaron ojos"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green-Blue (91%/9%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde-Azul (91 %/9 %)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Grey (69%/31%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Gris (69 %/31 %)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Blue (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green-Grey (49%/30%)",
+        "Trace of Blue (20%)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde-Gris (49 %/30 %)",
+        "Rastro de Azul (20 %)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (92%/8%)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (92 %/8 %)"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No eyes detected"
+      ]
+    },
+    {
+      "id": "eye-color/pipeline/eye-color-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectaron ojos"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (NaN)",
+        "Trace of Brown (NaN)",
+        "Trace of Green (NaN)",
+        "Trace of Grey (NaN)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (NaN)",
+        "Rastro de Marrón (NaN)",
+        "Rastro de Verde (NaN)",
+        "Rastro de Gris (NaN)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/blue-then-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (55%)",
+        "Trace of Brown (45%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/blue-then-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (55 %)",
+        "Rastro de Marrón (45 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/brown-then-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown (55%)",
+        "Trace of Blue (45%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/brown-then-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón (55 %)",
+        "Rastro de Azul (45 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No eyes detected"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectaron ojos"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-0_5-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-second",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/closed-second",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/four-colours",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (30%/25%)",
+        "Trace of Grey (25%)",
+        "Trace of Brown (20%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/four-colours",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (30 %/25 %)",
+        "Rastro de Gris (25 %)",
+        "Rastro de Marrón (20 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/green-grey",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green-Grey (55%/45%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/green-grey",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde-Gris (55 %/45 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/one-colour",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Green (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/one-colour",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-blue-eyes",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Blue (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-blue-eyes",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-brown-eyes",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-brown-eyes",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-closed-eyes",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No eyes detected"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-closed-eyes",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectaron ojos"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-green-eyes",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Green (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-green-eyes",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-grey-eyes",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Grey (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/only-grey-eyes",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green-Brown (69%/31%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde-Marrón (69 %/31 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Grey (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (55%)",
+        "Trace of Brown (45%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (55 %)",
+        "Rastro de Marrón (45 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (57%/43%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (57 %/43 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Green (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No eyes detected"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectaron ojos"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey-Brown (62%/38%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris-Marrón (62 %/38 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown-Green (74%/26%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón-Verde (74 %/26 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (54%/46%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (54 %/46 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Grey (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green-Blue (69%/31%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde-Azul (69 %/31 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey-Green (60%/40%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris-Verde (60 %/40 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Blue (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Blue (100%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Puro (100 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (92%/8%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/stop-0_85-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (92 %/8 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/three-colours",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Green (40%/35%)",
+        "Trace of Grey (25%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/three-colours",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul-Verde (40 %/35 %)",
+        "Rastro de Gris (25 %)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (50%)",
+        "Trace of Brown (50%)"
+      ]
+    },
+    {
+      "id": "eye-color/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (50 %)",
+        "Rastro de Marrón (50 %)"
+      ]
+    }
+  ]
+}

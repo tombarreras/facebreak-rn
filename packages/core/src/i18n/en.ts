@@ -1,13 +1,11 @@
-// English strings (contracts/live-screen.md § Strings), reviewed under "Delegated reviews" in
-// specs/002-live-camera-classification/research.md. 008 translates them.
-import type { MessageTable } from './messages.ts';
+// English strings: the app's own (002 contracts/live-screen.md § Strings, reviewed under "Delegated
+// reviews" in specs/002-live-camera-classification/research.md; 003 FR-003, FR-029, FR-030) and the
+// display strings imported from the native app (en-results.ts). 008 translates them.
+import { EN_RESULTS } from './en-results.ts';
+import type { AppMessageKey, MessageTable } from './messages.ts';
 import { createMessages } from './messages.ts';
 
-export const EN_MESSAGES: MessageTable = {
-  'classifier.age': 'Age',
-  'age.apparent': 'Apparent age:',
-  'age.years': 'years',
-  'age.to': 'to',
+const APP_EN: Readonly<Record<AppMessageKey, string>> = {
   'live.noFace': 'No face detected',
   'permission.explain.title': 'Camera access',
   'permission.explain.body':
@@ -24,12 +22,16 @@ export const EN_MESSAGES: MessageTable = {
   'analysis.unavailable': 'Analysis unavailable',
   'common.tryAgain': 'Try again',
   'picker.label': 'Classifier',
-  'picker.locked': 'locked, premium',
+  'picker.premium': 'premium',
   'picker.hint': 'Opens the list of classifiers',
   'lens.switch': 'Switch camera',
   'lens.front': 'Front camera',
   'lens.back': 'Back camera',
+  'framing.entertainment': 'Just for fun! FaceBreak is astonishingly confident and not remotely scientific.',
+  'framing.ancestry': 'A guess from a face, not a DNA test.',
 };
+
+export const EN_MESSAGES: MessageTable = { ...EN_RESULTS, ...APP_EN };
 
 /** The English Messages function. */
 export const EN: ReturnType<typeof createMessages> = createMessages(EN_MESSAGES);

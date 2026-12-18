@@ -30,7 +30,7 @@ describe('ClassifierPicker', () => {
     expect(screen.getByText('Age')).toBeTruthy();
   });
 
-  it('lists the catalogue as menu items with the selected state and the premium marker on locked entries', async () => {
+  it('lists the catalogue as menu items with the selected state and the crown on locked premium entries (T079)', async () => {
     const h = testCatalogueHarness();
     await render(<LiveScreen env={h.env} />);
     await settle();
@@ -39,7 +39,24 @@ describe('ClassifierPicker', () => {
     expect(age.props.accessibilityRole).toBe('menuitem');
     expect(age.props.accessibilityState).toEqual({ selected: true });
     expect(screen.getByTestId('classifier-option-test-top-label').props.accessibilityState).toEqual({ selected: false });
-    expect(screen.getByTestId('classifier-option-test-locked')).toHaveTextContent('* Test locked');
+    const locked = screen.getByTestId('classifier-option-test-locked');
+    expect(locked).toHaveTextContent(/^Test locked/);
+    expect(locked).not.toHaveTextContent('*', { exact: false });
+    expect(locked.props.accessibilityLabel).toBe('Test locked, premium');
+    const crown = screen.getByTestId('classifier-option-test-locked-premium', { includeHiddenElements: true });
+    // The row's label already says "premium"; the crown is not a separate element (research A-24).
+    expect(crown.props.importantForAccessibility).toBe('no');
+    expect(crown.props.accessibilityElementsHidden).toBe(true);
+    expect(screen.queryByTestId('classifier-option-test-top-label-premium', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('classifier-option-age-premium', { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByTestId('classifier-option-test-top-label').props.accessibilityLabel).toBe('Test top label');
+  });
+
+  it('the picker button label stays "Classifier, <name>" (research A-17)', async () => {
+    const h = testCatalogueHarness();
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toBe('Classifier, Age');
   });
 
   it('switches classifier: clears the result, resets the window and shows the new display (US3 AC2)', async () => {

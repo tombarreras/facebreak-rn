@@ -1,6 +1,6 @@
 // Launch arguments of the test and development builds (contracts/test-build-launch.md), read with
 // react-native-launch-arguments. The production variant ignores all of them.
-import type { AppVariant, CameraSet, FrameSourceConfig } from '@facebreak/core';
+import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FrameSourceConfig } from '@facebreak/core';
 import { FrameSourceConfigError, parseFrameSourceConfig } from '@facebreak/core';
 import { LaunchArguments } from 'react-native-launch-arguments';
 
@@ -13,6 +13,8 @@ export type PermissionAnswerArgument = 'grant' | 'deny' | 'deny-permanently';
 /** Injected cameras, or `real` for the device's cameras. */
 export type CamerasArgument = 'real' | CameraSet;
 export type CatalogueArgument = 'default' | 'test';
+/** The entitlement status behind the default catalogue's premium lock (003 contracts/test-launch.md). */
+export type EntitlementArgument = EntitlementStatus;
 
 /** The live screen's test-only launch arguments (002 contracts/test-launch.md). */
 export interface LiveLaunchOptions {
@@ -20,9 +22,13 @@ export interface LiveLaunchOptions {
   readonly permissionAnswer: PermissionAnswerArgument;
   readonly cameras: CamerasArgument;
   readonly catalogue: CatalogueArgument;
+  /** 003: premium status for the default catalogue; production is always free (research A-7). */
+  readonly entitlement: EntitlementArgument;
+  /** 003: display locale; production is always en (research A-5). */
+  readonly locale: AppLocale;
 }
 
-export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default' };
+export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en' };
 
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
@@ -85,6 +91,8 @@ export function parseLiveOptions(raw: RawArgs, fake: boolean): LiveLaunchOptions
     permissionAnswer: oneOf<PermissionAnswerArgument>(raw, 'permissionAnswer', ['grant', 'deny', 'deny-permanently'], 'grant'),
     cameras: parseCameras(raw, fake),
     catalogue: oneOf<CatalogueArgument>(raw, 'catalogue', ['default', 'test'], 'default'),
+    entitlement: oneOf<EntitlementArgument>(raw, 'entitlement', ['free', 'pending', 'premium'], 'free'),
+    locale: oneOf<AppLocale>(raw, 'locale', ['en', 'es'], 'en'),
   };
 }
 

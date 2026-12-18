@@ -27,7 +27,8 @@ This feature defines:
 - every display rule, as pure functions from a score vector to result lines (Appendix A)
 - golden parity: model-level scores (from 001) plus display-text parity against the native
   formatter
-- Spanish masculine/feminine wording selection via the Gender model
+- masculine/feminine wording selection via the Gender model, in Spanish and the other gendered
+  locales (FR-037)
 - the entertainment framing and disclaimer
 - persistence of the chosen classifier
 
@@ -60,6 +61,15 @@ accurate analysis"; the joke is the gap between that confidence and what a face 
 - **Ancestry** (premium): a playful guess at regional origin. It is the most sensitive classifier;
   its framing must make clear it is a guess from appearance, not a statement of anyone's heritage
   (see FR-030 and Risks).
+
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: FR-026 and User Story 6 say the feminine form is chosen only when the app is in Spanish, but FR-037 makes every locale whose feminine strings differ a gendered locale; which one decides when GenderModel2 runs for wording? → A: FR-037. The feminine form can be chosen, and GenderModel2 runs for wording, in every gendered locale (Spanish is one of them); in all other locales the masculine form is used and the model does not run for wording. FR-026 and User Story 6 are reworded to match (answered from FR-037, the maintainer's decision of 2026-11-25, and 008 FR-021).
+- Q: When the Gender classifier itself is shown in a gendered locale, is GenderModel2 run a second time to choose the wording form, or is that frame's own output reused? → A: The frame's own unaveraged GenderModel2 output on that crop is reused; the model is not run twice. Native runs it again on the identical input, which gives the same scores, so the result is the same. The form can therefore disagree with the averaged Gender lines on a borderline face, as in native (answered from native `GenderClassifier.kt` and `FaceClassifierProcessor.kt`).
+- Q: 002 FR-028 says locked picker entries are "announced as locked", while FR-003 here gives the spoken label "Ancestry, premium"; what does a screen reader say for a locked premium entry? → A: The name followed by "premium" (for example "Ancestry, premium"); that spoken premium label is the locked announcement 002 FR-028 asks for, and no separate "locked" word is added. Entitled users hear only the name (answered from FR-003 and D2 of this spec, which 002 FR-028 defers to for the marker).
+- Q: What happens if the saved classifier cannot be read at launch, or saving it fails? → A: An unreadable saved value is treated like no saved value, so Age is selected (FR-034). A failed save is silent: the chosen classifier stays selected for the current session and no error is shown (answered from FR-034 and the native app, which never saved the selection and showed no errors for it).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -228,8 +238,9 @@ again without clearing state → assert the picker shows Emotions and an Emotion
 ### User Story 6 - Spanish wording agrees with the face (Priority: P3)
 
 A user with the app in Spanish sees "Honesta" for a face the Gender model reads as female and
-"Honesto" for one it reads as male. Users in every other language see the single (masculine/neutral)
-form, and the Gender model is not run for this purpose.
+"Honesto" for one it reads as male. The same applies in every other gendered locale (FR-037).
+Users in all other locales see the single (masculine/neutral) form, and the Gender model is not
+run for this purpose.
 
 **Why this priority**: it is a parity detail for one language, but getting it wrong is visible and
 awkward for Spanish speakers. The wording itself is 008; this spec defines when each form is used.
@@ -245,11 +256,11 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 
 **Acceptance Scenarios**:
 
-1. **Given** the app language is Spanish (any region), **When** a gendered classifier shows results,
-   **Then** the feminine form is used if and only if the Gender model's top label on that frame's
-   crop is "Female" (FR-026).
-2. **Given** any other language, **When** any classifier shows results, **Then** the masculine form
-   is used and the Gender model is not run for wording.
+1. **Given** the app language is Spanish (any region) or another gendered locale (FR-037), **When**
+   a gendered classifier shows results, **Then** the feminine form is used if and only if the
+   Gender model's top label on that frame's crop is "Female" (FR-026).
+2. **Given** a locale that is not gendered, **When** any classifier shows results, **Then** the
+   masculine form is used and the Gender model is not run for wording.
 3. **Given** a non-gendered classifier (for example Hair Color), **When** results show in Spanish,
    **Then** the Gender model is not run for wording.
 
@@ -292,8 +303,9 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 - **FR-002**: The picker MUST list them in that order (native order). Names are localized (008).
 - **FR-003**: Ancestry and Character Flaws are premium (constitution). For a user who is not
   entitled (free or pending, as defined by 006), each MUST carry a visible premium marker that is
-  also announced by screen readers (for example "Ancestry, premium"). Entitled users MUST see no
-  marker.
+  also announced by screen readers as the name followed by "premium" (for example "Ancestry,
+  premium"). This spoken label is the locked announcement required by 002 FR-028; no separate
+  "locked" word is added. Entitled users MUST see no marker and hear only the name.
 - **FR-004**: Each classifier MUST use exactly these models:
 
   | Classifier | Model(s) | Tier |
@@ -383,12 +395,16 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 
 **Spanish gendered wording**
 
-- **FR-026**: When the app's display language is Spanish (any region), and the classifier's lines
-  include a gendered label (Character, Character Flaws, Emotions, Gender), the gender form MUST be
-  chosen by running GenderModel2 once, unaveraged, on the same crop and frame as the classifier:
-  feminine if its top label is "Female", masculine otherwise. A Female/Male tie resolves to
-  "Female" (label order), as in native. In every other language, and for non-gendered classifiers,
-  the masculine form MUST be used and GenderModel2 MUST NOT run for this purpose.
+- **FR-026**: When the app's display language is a gendered locale (FR-037; Spanish, any region,
+  is one), and the classifier's lines include a gendered label (Character, Character Flaws,
+  Emotions, Gender), the gender form MUST be chosen by running GenderModel2 once, unaveraged, on
+  the same crop and frame as the classifier: feminine if its top label is "Female", masculine
+  otherwise. A Female/Male tie resolves to "Female" (label order), as in native. For the Gender
+  classifier, that frame's own unaveraged GenderModel2 output MUST be reused for the form rather
+  than running the model again (same input, same result as native's second run); the form may
+  therefore disagree with the averaged Gender lines on a borderline face, as in native. In every
+  locale that is not gendered, and for non-gendered classifiers, the masculine form MUST be used
+  and GenderModel2 MUST NOT run for this purpose.
 - **FR-027**: The gender-form choice MUST be a plain input to the display rules (FR-008), so it
   can be fixed in unit tests and display goldens.
 - **FR-028**: The masculine/feminine string pairs themselves are defined by 008. Where a language
@@ -415,7 +431,9 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
 
 - **FR-033**: The chosen classifier MUST be saved on the device whenever the user changes it, and
   restored at launch. It MUST NOT leave the device (constitution, Privacy).
-- **FR-034**: With no saved value, or an unrecognized one, the app MUST select Age.
+- **FR-034**: With no saved value, an unrecognized one, or one that cannot be read, the app MUST
+  select Age. If saving the selection fails, the chosen classifier MUST stay selected for the
+  current session and no error is shown.
 - **FR-035**: If the saved classifier is premium and the user is not entitled at launch, Age MUST
   be shown without opening the premium flow. If 006 confirms entitlement later in the same launch
   and the user has not chosen another classifier meanwhile, the saved classifier MUST then be

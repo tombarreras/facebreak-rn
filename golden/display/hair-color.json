@@ -1,0 +1,2645 @@
+{
+  "version": 1,
+  "classifier": "hair-color",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Black (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Blond (57% Brown / 43% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Oscuro (57 % Marrón / 43 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown (87%)",
+        "Touch of Blond (13%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón (87 %)",
+        "Un toque deRubio (13 %)"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Black (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blond (63%)",
+        "Touch of Cinnamon (19% Brown / 19% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/pipeline/hair-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio (63 %)",
+        "Un toque deCanela (19 % Marrón / 19 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue-Black (62% Black / 38% Blue)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Azulado (62 % Negro / 38 % Azul)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown-Black (62% Black / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Oscuro Negro (62 % Negro / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Violet Black (62% Black / 38% Purple)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-black-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Violeta (62 % Negro / 38 % Púrpura)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Medium Blond (62% Blond / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Medio (62 % Rubio / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Golden Blond (62% Blond / 38% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Dorado Claro (62 % Rubio / 38 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Strawberry Blond (62% Blond / 38% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Fresa (62 % Rubio / 38 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Blond (62% Blond / 38% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Claro (62 % Rubio / 38 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-yellow",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Yellow Blond (62% Blond / 38% Yellow)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-blond-yellow",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Amarillo Claro (62 % Rubio / 38 % Amarillo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Brown (62% Brown / 38% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Oscuro (62 % Marrón / 38 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Brown (62% Brown / 38% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Claro (62 % Marrón / 38 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Golden Brown (62% Brown / 38% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Dorado Oscuro (62 % Marrón / 38 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Plum Brown (62% Brown / 38% Purple)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Ciruela (62 % Marrón / 38 % Púrpura)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Red Brown (62% Brown / 38% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Rojizo (62 % Marrón / 38 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-yellow",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Honey Brown (62% Brown / 38% Yellow)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-brown-yellow",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Miel Oscuro (62 % Marrón / 38 % Amarillo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-grey-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Grey (62% Grey / 38% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-grey-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris Claro (62 % Gris / 38 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-hint-green-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green with a hint of Blue (62% Green / 38% Blue)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-hint-green-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde con un toque de Azul (62 % Verde / 38 % Azul)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-neon-red-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Flaming Red (62% Neon Red / 38% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-neon-red-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Llamativo (62 % Rojo Neón / 38 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-neon-red-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brilliant Red (62% Neon Red / 38% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-neon-red-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Brillante (62 % Rojo Neón / 38 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Golden Blond (62% Orange / 38% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Dorado Brillante (62 % Naranja / 38 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Golden Brown (62% Orange / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Dorado (62 % Naranja / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brilliant Red-Orange (62% Orange / 38% Neon Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Naranja Brillante (62 % Naranja / 38 % Rojo Neón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brilliant Strawberry Blond (62% Orange / 38% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-orange-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Fresa Brillante (62 % Naranja / 38 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Red (62% Red / 38% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Oscuro (62 % Rojo / 38 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Natural Red (62% Red / 38% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Natural (62 % Rojo / 38 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Auburn Red (62% Red / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Cobrizo (62 % Rojo / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brilliant Red (62% Red / 38% Neon Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Brillante (62 % Rojo / 38 % Rojo Neón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Red-Orange (62% Red / 38% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Naranja (62 % Rojo / 38 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-pink",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Raspberry Red (62% Red / 38% Pink)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-pink",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Frambuesa (62 % Rojo / 38 % Rosa)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Crimson Red (62% Red / 38% Purple)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-red-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Carmesí (62 % Rojo / 38 % Púrpura)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow Blond (62% Yellow / 38% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Amarillo (62 % Amarillo / 38 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Honey Yellow (62% Yellow / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo Miel (62 % Amarillo / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Yellow (62% Yellow / 38% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a71-yellow-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo Claro (62 % Amarillo / 38 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-and-blond-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blond and Black (55% Blond / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-and-blond-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio y Negro (55 % Rubio / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Midnight Blue (55% Black / 45% Blue)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Medianoche (55 % Negro / 45 % Azul)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown (55% Black / 45% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Intenso (55 % Negro / 45 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-grey",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Salt and Pepper (55% Black / 45% Grey)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-grey",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canoso (55 % Negro / 45 % Gris)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Neon Red (55% Black / 45% Neon Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Neón Oscuro (55 % Negro / 45 % Rojo Neón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Orange (55% Black / 45% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja Intenso (55 % Negro / 45 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Purple (55% Black / 45% Purple)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Morado Oscuro (55 % Negro / 45 % Púrpura)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Red (55% Black / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Intenso (55 % Negro / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Salt and Pepper (55% Black / 45% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-black-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canoso (55 % Negro / 45 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Blond (55% Blond / 45% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Oscuro (55 % Rubio / 45 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Golden Blond (55% Blond / 45% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Dorado (55 % Rubio / 45 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Red (55% Blond / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Claro (55 % Rubio / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Platinum Blond (55% Blond / 45% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Platino (55 % Rubio / 45 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-yellow",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Blond (55% Blond / 45% Yellow)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blond-yellow",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Brillante (55 % Rubio / 45 % Amarillo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blue-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Midnight Blue (55% Blue / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-blue-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul Medianoche (55 % Azul / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown (55% Brown / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Intenso (55 % Marrón / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Blond (55% Brown / 45% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Oscuro (55 % Marrón / 45 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Cinnamon (55% Brown / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-brown-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canela (55 % Marrón / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-grey-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Salt and Pepper (55% Grey / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-grey-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canoso (55 % Gris / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-grey-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grayish White (55% Grey / 45% White)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-grey-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco Grisáceo (55 % Gris / 45 % Blanco)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-neon-red-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Neon Red (55% Neon Red / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-neon-red-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Neón Oscuro (55 % Rojo Neón / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-neon-red-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Red (55% Neon Red / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-neon-red-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Brillante (55 % Rojo Neón / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Orange (55% Orange / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja Intenso (55 % Naranja / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Golden Blond (55% Orange / 45% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Dorado (55 % Naranja / 45 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Red-Orange (55% Orange / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-orange-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Naranja Brillante (55 % Naranja / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-pink-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Pink (55% Pink / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-pink-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa Oscuro (55 % Rosa / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-purple-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Purple (55% Purple / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-purple-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Morado Oscuro (55 % Púrpura / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-purple-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Maroon Red (55% Purple / 45% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-purple-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Granate (55 % Púrpura / 45 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Red (55% Red / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Intenso (55 % Rojo / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Light Red (55% Red / 45% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Claro (55 % Rojo / 45 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Cinnamon (55% Red / 45% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canela (55 % Rojo / 45 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Red (55% Red / 45% Neon Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Brillante (55 % Rojo / 45 % Rojo Neón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Red-Orange (55% Red / 45% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Naranja Brillante (55 % Rojo / 45 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-pink",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Pink (55% Red / 45% Pink)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-pink",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa Oscuro (55 % Rojo / 45 % Rosa)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Maroon Red (55% Red / 45% Purple)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-red-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Granate (55 % Rojo / 45 % Púrpura)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Salt and Pepper (55% White / 45% Black)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Canoso (55 % Blanco / 45 % Negro)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Platinum Blond (55% White / 45% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Platino (55 % Blanco / 45 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-grey",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grayish White (55% White / 45% Grey)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-white-grey",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco Grisáceo (55 % Blanco / 45 % Gris)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-yellow-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Bright Blond (55% Yellow / 45% Blond)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/a72-yellow-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Brillante (55 % Amarillo / 45 % Rubio)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/bald-0_5-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (89%)",
+        "Touch of Brown (11%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (89 %)",
+        "Un toque deMarrón (11 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (80%)",
+        "Touch of Cinnamon (10% Brown / 10% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (80 %)",
+        "Un toque deCanela (10 % Marrón / 10 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (89%)",
+        "Touch of Red (11%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/keep-0_1-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (89 %)",
+        "Un toque deRojo (11 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/one-dominant-2x-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (60%)",
+        "Touch of Brown (30%)",
+        "Trace of Red (10%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/one-dominant-2x-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (60 %)",
+        "Un toque deMarrón (30 %)",
+        "Trazas de Rojo (10 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/one-dominant-2x-below",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown-Black (59% Black / 30% Brown)",
+        "Touch of Red (11%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/one-dominant-2x-below",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Oscuro Negro (59 % Negro / 30 % Marrón)",
+        "Un toque deRojo (11 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-bald",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-bald",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Black (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Blond (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-green",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-green",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-grey",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-grey",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Neon Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Neón (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-pink",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pink (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-pink",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Purple (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Púrpura (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "White (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-yellow",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/only-yellow",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green (48%)",
+        "Touch of Maroon Red (27% Purple / 25% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde (48 %)",
+        "Un toque deRojo Granate (27 % Púrpura / 25 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pink (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "White and Brown (36% White / 35% Brown)",
+        "Touch of Yellow with a hint of Orange (18% Yellow / 11% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco y Marrón (36 % Blanco / 35 % Marrón)",
+        "Un toque deAmarillo con un toque de Naranja (18 % Amarillo / 11 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange (55%)",
+        "Touch of Cinnamon (24% Red / 21% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja (55 %)",
+        "Un toque deCanela (24 % Rojo / 21 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Purple (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Púrpura (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow (80%)",
+        "Touch of Blue (20%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo (80 %)",
+        "Un toque deAzul (20 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "White (63%)",
+        "Touch of Neon Red with a hint of Grey (23% Neon Red / 14% Grey)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco (63 %)",
+        "Un toque deRojo Neón con un toque de Gris (23 % Rojo Neón / 14 % Gris)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blond and Green (40% Blond / 36% Green)",
+        "Touch of Neon Red (23%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio y Verde (40 % Rubio / 36 % Verde)",
+        "Un toque deRojo Neón (23 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow (74%)",
+        "Touch of Neon Red (26%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo (74 %)",
+        "Un toque deRojo Neón (26 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green and Grey (45% Green / 40% Grey)",
+        "Touch of Purple (15%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde y Gris (45 % Verde / 40 % Gris)",
+        "Un toque dePúrpura (15 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pink (37%)",
+        "Blond (34%)",
+        "Blue (29%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa (37 %)",
+        "Rubio (34 %)",
+        "Azul (29 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Red with a hint of Green (60% Red / 40% Green)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo con un toque de Verde (60 % Rojo / 40 % Verde)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black and Green (51% Black / 49% Green)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro y Verde (51 % Negro / 49 % Verde)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-16",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown (61%)",
+        "Touch of Yellow and Orange (22% Yellow / 18% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-16",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón (61 %)",
+        "Un toque deAmarillo y Naranja (22 % Amarillo / 18 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-17",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-17",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-18",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey (41%)",
+        "Green (31%)",
+        "Brown (29%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-18",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris (41 %)",
+        "Verde (31 %)",
+        "Marrón (29 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-19",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Blond (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-19",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-20",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey (52%)",
+        "Touch of Deep Brown (27% Black / 20% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-20",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris (52 %)",
+        "Un toque deMarrón Intenso (27 % Negro / 20 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-21",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Flaming Red (62% Neon Red / 38% Orange)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-21",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Llamativo (62 % Rojo Neón / 38 % Naranja)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-22",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey (88%)",
+        "Touch of Blue (12%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-22",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris (88 %)",
+        "Un toque deAzul (12 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-23",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-23",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-24",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (74%)",
+        "Touch of Purple (26%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-24",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (74 %)",
+        "Un toque dePúrpura (26 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-25",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange and Green (43% Orange / 36% Green)",
+        "Touch of Brown (22%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-25",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja y Verde (43 % Naranja / 36 % Verde)",
+        "Un toque deMarrón (22 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-26",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue and Pink (41% Blue / 35% Pink)",
+        "Touch of Neon Red (24%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-26",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul y Rosa (41 % Azul / 35 % Rosa)",
+        "Un toque deRojo Neón (24 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-27",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey and Red (39% Grey / 37% Red)",
+        "Touch of White (24%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-27",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris y Rojo (39 % Gris / 37 % Rojo)",
+        "Un toque deBlanco (24 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-28",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-28",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-29",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "White (89%)",
+        "Touch of Yellow (11%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-29",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco (89 %)",
+        "Un toque deAmarillo (11 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-30",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-30",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-31",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Dark Pink (56% Pink / 44% Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-31",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa Oscuro (56 % Rosa / 44 % Rojo)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-32",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (74%)",
+        "Touch of Neon Red (26%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-32",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (74 %)",
+        "Un toque deRojo Neón (26 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-33",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Red (59%)",
+        "Touch of Blue with a hint of Grey (26% Blue / 15% Grey)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-33",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo (59 %)",
+        "Un toque deAzul con un toque de Gris (26 % Azul / 15 % Gris)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-34",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "No hair detected"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-34",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-35",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Red (60%)",
+        "Touch of Green and Grey (22% Green / 18% Grey)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-35",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo (60 %)",
+        "Un toque deVerde y Gris (22 % Verde / 18 % Gris)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-36",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green with a hint of Brown (62% Green / 38% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-36",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde con un toque de Marrón (62 % Verde / 38 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-37",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black with a hint of Neon Red (66% Black / 34% Neon Red)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-37",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro con un toque de Rojo Neón (66 % Negro / 34 % Rojo Neón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-38",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-38",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-39",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-39",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-40",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/random-40",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/rest-touch-trace",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Brown (50%)",
+        "Touch of Black (20%)",
+        "Touch of Blond (15%)",
+        "Touch of Red (15%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/rest-touch-trace",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón (50 %)",
+        "Un toque deNegro (20 %)",
+        "Un toque deRubio (15 %)",
+        "Un toque deRojo (15 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/second-prominent-1_5x-above",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown-Black (61% Black / 39% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/second-prominent-1_5x-above",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Oscuro Negro (61 % Negro / 39 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/second-prominent-1_5x-at",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Deep Brown-Black (60% Black / 40% Brown)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/second-prominent-1_5x-at",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Oscuro Negro (60 % Negro / 40 % Marrón)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-black",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Black (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-black",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-blond",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Blond (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-blond",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rubio Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-blue",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Blue (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-blue",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Azul (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-brown",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Brown (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-brown",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Marrón Puro (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-green",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Green (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-green",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Verde (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-grey",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Grey (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-grey",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Gris (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-neon-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Neon Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-neon-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Neón (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-orange",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Orange (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-orange",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Naranja (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-pink",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pink (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-pink",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rosa (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-purple",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Purple (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-purple",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Púrpura (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-red",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "True Red (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-red",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Rojo Verdadero (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-white",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "White (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-white",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Blanco (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-yellow",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Yellow (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/solo-yellow",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Amarillo (100 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/three-dominant",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Black (34%)",
+        "Brown (33%)",
+        "Red (33%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/three-dominant",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro (34 %)",
+        "Marrón (33 %)",
+        "Rojo (33 %)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Pure Black (100%)"
+      ]
+    },
+    {
+      "id": "hair-color/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Negro Puro (100 %)"
+      ]
+    }
+  ]
+}

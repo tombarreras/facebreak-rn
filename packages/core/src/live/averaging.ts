@@ -1,5 +1,7 @@
 // Sliding-window averaging per model and label (FR-017, FR-039; data-model.md AveragingWindow),
-// ported from the native ClassificationTracker.merge.
+// ported from the native ClassificationTracker.merge. Like native, scores are summed and divided in
+// float32 (Kotlin Float: `score += p; score /= history.size`), so live results equal native's for the
+// same samples (003 research A-10).
 
 interface Sample {
   readonly timestampMs: number;
@@ -24,9 +26,11 @@ export class AveragingWindow {
     const averaged: Record<string, number> = {};
     for (const [label, score] of Object.entries(scores)) {
       const kept = (labels.get(label) ?? []).filter((s) => s.timestampMs >= oldest);
-      kept.push({ timestampMs: nowMs, score });
+      kept.push({ timestampMs: nowMs, score: Math.fround(score) });
       labels.set(label, kept);
-      averaged[label] = kept.reduce((sum, s) => sum + s.score, 0) / kept.length;
+      let sum = Math.fround(0);
+      for (const sample of kept) sum = Math.fround(sum + sample.score);
+      averaged[label] = Math.fround(sum / kept.length);
     }
     return averaged;
   }

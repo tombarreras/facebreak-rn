@@ -56,6 +56,22 @@
       "kind": "code",
       "markers": ["FACEBREAK_TEST_DIAGNOSTICS"],
       "modules": ["test-diagnostics.tsx"]
+    },
+    {
+      "name": "test-entitlement",
+      "spec": "003-all-classifiers",
+      "requirement": "FR-003, FR-005",
+      "kind": "code",
+      "markers": ["FACEBREAK_TEST_ENTITLEMENT"],
+      "modules": ["test-entitlement.ts"]
+    },
+    {
+      "name": "test-locale",
+      "spec": "003-all-classifiers",
+      "requirement": "FR-026",
+      "kind": "code",
+      "markers": ["FACEBREAK_TEST_LOCALE"],
+      "modules": ["test-locale.ts"]
     }
   ]
 }

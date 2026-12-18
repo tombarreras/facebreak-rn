@@ -2,6 +2,8 @@
 // A minimal central-directory reader; only stored (uncompressed) entries are supported, which is
 // what every shipped model uses.
 
+import type { ModelName } from './model-names.ts';
+
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_SIGNATURE = 0x02014b50;
 const LOCAL_SIGNATURE = 0x04034b50;
@@ -126,3 +128,24 @@ export function extractLabels(modelBytes: Uint8Array): string[] {
  * sorted as strings. The Age display rule breaks score ties in this order (002 research A-8).
  */
 export const AGE_MODEL5_LABELS: readonly string[] = ['Infant', ...Array.from({ length: 100 }, (_, i) => String(i + 1))].sort();
+
+/**
+ * Every model's labels in output-tensor order, copied from golden/models.lock.json (a repo test
+ * checks they stay equal). Display rules build score vectors and break ties in this order (FR-010).
+ */
+export const MODEL_LABELS: Readonly<Record<ModelName, readonly string[]>> = {
+  AgeModel5: AGE_MODEL5_LABELS,
+  AncestryModel9: ['Central and South America', 'China', 'East Africa (Somalia, Kenya, Ethiopia, Eritrea)', 'Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)', 'England', 'Ireland, Scotland and Wales', 'Japan and Korea', 'North Africa and the Middle East', 'North America', 'North India', 'Polynesia', 'Scandinavia', 'South India', 'Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)', 'Southern Europe (Spain, Italy, Greece and the Balkans)', 'West Africa (Nigeria, Ghana, Congo, Angola, Namibia)', 'Western Europe (France and Germany)'],
+  CharacterFlawsModel3: ['Bossy', 'Confused', 'Cranky', 'Flirty', 'Grumpy', 'Impulsive', 'Irritating', 'Lazy', 'Melodramatic', 'Pompous', 'Proud', 'Rebellious', 'Spoiled', 'Timid', 'Uninhibited', 'Vain', 'Wild'],
+  CharacterModel4: ['Adorable', 'Angelic', 'Beautiful', 'Compassionate', 'Creative', 'Free Spirited', 'Honest', 'Kind', 'Naturally Beautiful', 'Passionate', 'Resourceful', 'Responsible', 'Rugged', 'Strong', 'Virtuous', 'Wise'],
+  EmotionsModel1600: ['Angry', 'Disgusted', 'Happy', 'Sad', 'Scared', 'Serious', 'Silly', 'Stern', 'Surprised', 'Suspicious'],
+  EyeColorModel3: ['Blue Eyes', 'Brown Eyes', 'Closed Eyes', 'Green Eyes', 'Grey Eyes'],
+  EyebrowsModel: ['Medium Eyebrows', 'No Eyebrows', 'Thick Eyebrows', 'Thin Eyebrows'],
+  FaceShapeModel1000d: ['Diamond', 'Heart', 'Oblong', 'Oval', 'Pear', 'Round', 'Square'],
+  FeaturesFaceModel5: ['Bindi', 'Clear', 'Earrings', 'Glasses', 'Sunglasses'],
+  GenderModel2: ['Female', 'Male'],
+  HairColorModel8: ['Bald', 'Black', 'Blond', 'Blue', 'Brown', 'Green', 'Grey', 'Neon Red', 'Orange', 'Pink', 'Purple', 'Red', 'White', 'Yellow'],
+  HairStyleModel4: ['Afro', 'Bald', 'Bob', 'Braided Pig Tails', 'Braids', 'Buzz Cut', 'Curly', 'Hair Bun', 'Head Covered', 'Long', "Men's Medium", 'Mohawk', 'Mullet', 'Pig Tails', 'Pixie', "Women's Medium", "Women's Short"],
+  HeadwearModel3: ['Baseball Cap', 'Clear', 'Cowboy Hat', 'Hat', 'Headscarf'],
+  JawModel5: ['Acne', 'Beard', 'Clear', 'Dark Lips', 'Dimples', 'Freckles', 'Full Lips', 'Goatee', 'Mask', 'Moustache', 'Pink Lips', 'Red Lips', 'Stubble'],
+};

@@ -1,0 +1,1849 @@
+{
+  "version": 1,
+  "classifier": "gender",
+  "recordedAt": "2026-12-18T17:14:14.530926400Z",
+  "recorder": "tools/golden-recorder/DisplayGoldenRecorderTest.kt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7"
+  },
+  "jdk": "17.0.21.1",
+  "outputs": [
+    {
+      "id": "gender/model/gender-model-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (96%)",
+        "Female (4%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (96%)",
+        "Male (4%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (96 %)",
+        "Masculina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (96 %)",
+        "Masculino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (98%)",
+        "Female (2%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (98 %)",
+        "Femenina (2 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (98 %)",
+        "Femenino (2 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-05",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (94%)",
+        "Male (6%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (94 %)",
+        "Masculina (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (94 %)",
+        "Masculino (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (93%)",
+        "Female (7%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (93 %)",
+        "Femenina (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (93 %)",
+        "Femenino (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (98%)",
+        "Female (2%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (98 %)",
+        "Femenina (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/age-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (98 %)",
+        "Femenino (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (96%)",
+        "Female (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (86%)",
+        "Male (14%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (86 %)",
+        "Masculina (14 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/ancestry-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (86 %)",
+        "Masculino (14 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-flaws-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (96%)",
+        "Male (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-flaws-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (96 %)",
+        "Masculina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-flaws-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (96 %)",
+        "Masculino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (76%)",
+        "Male (24%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (76 %)",
+        "Masculina (24 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (76 %)",
+        "Masculino (24 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (55%)",
+        "Male (45%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (55 %)",
+        "Masculina (45 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/character-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (55 %)",
+        "Masculino (45 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (91%)",
+        "Male (9%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (91 %)",
+        "Masculina (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (91 %)",
+        "Masculino (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (98%)",
+        "Male (2%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (98 %)",
+        "Masculina (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/emotions-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (98 %)",
+        "Masculino (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (97%)",
+        "Male (3%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (97 %)",
+        "Masculina (3 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (97 %)",
+        "Masculino (3 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (98%)",
+        "Female (2%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (98 %)",
+        "Femenina (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (98 %)",
+        "Femenino (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (93%)",
+        "Male (7%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (93 %)",
+        "Masculina (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eye-color-pipeline-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (93 %)",
+        "Masculino (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (84%)",
+        "Male (16%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (84 %)",
+        "Masculina (16 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (84 %)",
+        "Masculino (16 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (87%)",
+        "Male (13%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (87 %)",
+        "Masculina (13 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/eyebrows-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (87 %)",
+        "Masculino (13 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (94%)",
+        "Female (6%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (94 %)",
+        "Femenina (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (94 %)",
+        "Femenino (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (92%)",
+        "Male (8%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (92 %)",
+        "Masculina (8 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/face-shape-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (92 %)",
+        "Masculino (8 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (94%)",
+        "Female (6%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (94 %)",
+        "Femenina (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (94 %)",
+        "Femenino (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (83%)",
+        "Male (17%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (83 %)",
+        "Masculina (17 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (83 %)",
+        "Masculino (17 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (91%)",
+        "Male (9%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (91 %)",
+        "Masculina (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/features-face-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (91 %)",
+        "Masculino (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (95%)",
+        "Male (5%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (98%)",
+        "Female (2%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (98 %)",
+        "Femenina (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (98 %)",
+        "Femenino (2 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (83%)",
+        "Male (17%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (83 %)",
+        "Masculina (17 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/gender-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (83 %)",
+        "Masculino (17 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (76%)",
+        "Female (24%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (76 %)",
+        "Femenina (24 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (76 %)",
+        "Femenino (24 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (96%)",
+        "Male (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (96 %)",
+        "Masculina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (96 %)",
+        "Masculino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (96%)",
+        "Female (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-color-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (84%)",
+        "Male (16%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (84 %)",
+        "Masculina (16 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (84 %)",
+        "Masculino (16 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (93%)",
+        "Male (7%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (93 %)",
+        "Masculina (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (93 %)",
+        "Masculino (7 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (94%)",
+        "Male (6%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (94 %)",
+        "Masculina (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/hair-style-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (94 %)",
+        "Masculino (6 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (87%)",
+        "Female (13%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (87 %)",
+        "Femenina (13 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (87 %)",
+        "Femenino (13 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (96%)",
+        "Female (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (91%)",
+        "Male (9%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (91 %)",
+        "Masculina (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/headwear-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (91 %)",
+        "Masculino (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (91%)",
+        "Male (9%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (91 %)",
+        "Masculina (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (91 %)",
+        "Masculino (9 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (96%)",
+        "Female (4%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (99%)",
+        "Male (1%)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (99 %)",
+        "Masculina (1 %)"
+      ]
+    },
+    {
+      "id": "gender/pipeline/jaw-pipeline-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (99 %)",
+        "Masculino (1 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (NaN)",
+        "Male (NaN)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (NaN)",
+        "Masculina (NaN)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (NaN)",
+        "Masculino (NaN)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_25",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (75%)",
+        "Female (25%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_25",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (75 %)",
+        "Femenina (25 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_25",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (75 %)",
+        "Femenino (25 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_5",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (50%)",
+        "Male (50%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_5",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (50 %)",
+        "Masculina (50 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_5",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (50 %)",
+        "Masculino (50 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_501",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (50%)",
+        "Male (50%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_501",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (50 %)",
+        "Masculina (50 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_501",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (50 %)",
+        "Masculino (50 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_75",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (75%)",
+        "Male (25%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_75",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (75 %)",
+        "Masculina (25 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_75",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (75 %)",
+        "Masculino (25 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_995",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (100%)",
+        "Male (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_995",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (100 %)",
+        "Masculina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/female-0_995",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (100 %)",
+        "Masculino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-female",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (100%)",
+        "Male (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-female",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (100 %)",
+        "Masculina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-female",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (100 %)",
+        "Masculino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-male",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-male",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/only-male",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-01",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (100%)",
+        "Male (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-01",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (100 %)",
+        "Masculina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-01",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (100 %)",
+        "Masculino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-02",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (100%)",
+        "Male (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-02",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (100 %)",
+        "Masculina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-02",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (100 %)",
+        "Masculino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-03",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-03",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-03",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-04",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-04",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-04",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-05",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-05",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-05",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-06",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (56%)",
+        "Female (44%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-06",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (56 %)",
+        "Femenina (44 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-06",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (56 %)",
+        "Femenino (44 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-07",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (90%)",
+        "Male (10%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-07",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (90 %)",
+        "Masculina (10 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-07",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (90 %)",
+        "Masculino (10 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-08",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-08",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-08",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-09",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (100%)",
+        "Male (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-09",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (100 %)",
+        "Masculina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-09",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (100 %)",
+        "Masculino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-10",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-10",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-10",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-11",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (60%)",
+        "Female (40%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-11",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (60 %)",
+        "Femenina (40 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-11",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (60 %)",
+        "Femenino (40 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-12",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-12",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-12",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-13",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-13",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-13",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-14",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (87%)",
+        "Female (13%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-14",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (87 %)",
+        "Femenina (13 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-14",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (87 %)",
+        "Femenino (13 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-15",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Male (100%)",
+        "Female (0%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-15",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Masculina (100 %)",
+        "Femenina (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/random-15",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Masculino (100 %)",
+        "Femenino (0 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/tie-first-two",
+      "locale": "en-US",
+      "form": "masculine",
+      "nativeLines": [
+        "Female (50%)",
+        "Male (50%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "feminine",
+      "nativeLines": [
+        "Femenina (50 %)",
+        "Masculina (50 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/tie-first-two",
+      "locale": "es",
+      "form": "masculine",
+      "nativeLines": [
+        "Femenino (50 %)",
+        "Masculino (50 %)"
+      ]
+    }
+  ]
+}

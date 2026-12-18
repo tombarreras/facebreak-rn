@@ -1,0 +1,100 @@
+# 003 US5 (contracts/test-launch.md § classifier-persistence.yaml; SC-006): the chosen classifier is
+# restored after a relaunch, a cleared install starts on Age, and a saved premium classifier is not
+# restored while it is locked (the premium entry point is not opened by the app itself).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: classifier-persistence
+---
+# Step 1: a fresh install starts on Age; choose Emotions.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: \\d+( years \\(\\d+ to \\d+\\))?"
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Emotions\\. .+ \\(\\d+%\\)\\. .+ \\(\\d+%\\)"
+    timeout: 5000
+# Step 2: relaunch without clearing: Emotions is restored with its two lines.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: classifier-picker
+      text: ".*Emotions.*"
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Emotions\\. .+ \\(\\d+%\\)\\. .+ \\(\\d+%\\)"
+    timeout: 10000
+# Step 3: clearing the app's data starts on Age again.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: \\d+( years \\(\\d+ to \\d+\\))?"
+    timeout: 60000
+# Step 4: a premium user saves Ancestry; relaunched as a free user, Age is shown and premium is not
+# opened (US5 AC2).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: premium
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+- tapOn:
+    id: classifier-option-ancestry
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Ancestry\\. .+ \\(\\d+%\\).*"
+    timeout: 10000
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: free
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 60000
+- assertVisible:
+    id: premium-requests
+    text: "0"
+- assertVisible:
+    id: classifier-picker
+    text: ".*Age.*"
+- takeScreenshot: classifier-persistence-end

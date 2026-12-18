@@ -1,8 +1,8 @@
 // The test catalogue and premium entry-point double (002 FR-040; contracts/test-launch.md
 // `catalogue`). Test-only: production builds replace this module with
-// src/testing-stub/test-catalogue.ts, which returns the 002 catalogue and no premium double.
-import type { Catalogue, ClassifierDefinition, Entitlements, OpenPremium } from '@facebreak/core';
-import { AGE, CATALOGUE_002, lockedIds, NOTHING_LOCKED } from '@facebreak/core';
+// src/testing-stub/test-catalogue.ts, which returns the production catalogue and no premium double.
+import type { Catalogue, ClassifierDefinition, EntitlementStatusSource, Entitlements, OpenPremium } from '@facebreak/core';
+import { AGE, CATALOGUE, CONSTANT_FREE, formatPercent, lockedIds, premiumEntitlements } from '@facebreak/core';
 
 import type { CatalogueArgument } from '../adapters/launch-args';
 
@@ -24,24 +24,29 @@ export const TEST_TOP_LABEL: ClassifierDefinition = {
   fixedName: 'Test top label',
   models: AGE.models,
   primaryCropMode: AGE.primaryCropMode,
-  display(averaged) {
+  tier: 'free',
+  gendered: false,
+  display(averaged, ctx) {
     const scores = averaged.get('AgeModel5') ?? {};
     let best: [string, number] | undefined;
     for (const entry of Object.entries(scores)) if (!best || entry[1] > best[1]) best = entry;
-    return best ? [`${best[0]}: ${Math.round(best[1] * 100)}%`] : [];
+    return best ? [`${best[0]}: ${formatPercent(best[1], ctx.locale)}`] : [];
   },
 };
 
 /** Locked: choosing it calls the premium entry point (US3 AC3). */
-export const TEST_LOCKED: ClassifierDefinition = { ...TEST_TOP_LABEL, id: 'test-locked', fixedName: 'Test locked' };
+export const TEST_LOCKED: ClassifierDefinition = { ...TEST_TOP_LABEL, id: 'test-locked', fixedName: 'Test locked', tier: 'premium' };
 
 export const TEST_CATALOGUE: Catalogue = [AGE, TEST_TOP_LABEL, TEST_LOCKED];
 
 /**
- * The catalogue for the `catalogue` launch argument. With `test`, `onPremium` is called each time
- * the premium entry point is opened (the diagnostics strip counts the calls).
+ * The catalogue for the `catalogue` launch argument. `default` is the production catalogue, with
+ * premium classifiers locked unless `status` says premium (003 research A-7; the `entitlement`
+ * launch argument supplies `status` in test builds). In both, `onPremium` is the premium entry-point
+ * double, called each time a locked entry is chosen (the diagnostics strip counts the calls,
+ * 003 contracts/test-launch.md `classifiers-premium.yaml`).
  */
-export function createCatalogueSetup(choice: CatalogueArgument, onPremium: () => void = () => undefined): CatalogueSetup {
-  if (choice === 'default') return { kind: 'default', catalogue: CATALOGUE_002, entitlements: NOTHING_LOCKED };
+export function createCatalogueSetup(choice: CatalogueArgument, onPremium: () => void = () => undefined, status: EntitlementStatusSource = CONSTANT_FREE): CatalogueSetup {
+  if (choice === 'default') return { kind: 'default', catalogue: CATALOGUE, entitlements: premiumEntitlements(status, CATALOGUE), openPremium: onPremium };
   return { kind: TEST_CATALOGUE_KIND, catalogue: TEST_CATALOGUE, entitlements: lockedIds([TEST_LOCKED.id]), openPremium: onPremium };
 }

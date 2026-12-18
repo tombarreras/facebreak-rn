@@ -3,7 +3,10 @@
 The React Native and Expo rewrite of the FaceBreak Android app. This repository holds the test and CI
 foundation (feature `001-test-ci-foundation`), the verify gate every later feature is judged by, and
 the live camera screen (feature `002-live-camera-classification`): the camera preview with a face box
-and the apparent-age result, worked out on the device. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
+and the apparent-age result, worked out on the device), and all eleven classifiers (feature
+`003-all-classifiers`): Ancestry, Age, Character, Character Flaws, Emotions, Eye Color, Face Shape,
+Gender, Hair Color, Hair Style and Physical Features, with the native app's result wording in English
+and Spanish, premium marking, the entertainment framing and the saved choice. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
 [constitution](.specify/memory/constitution.md).
 
 ## Layout
@@ -119,6 +122,25 @@ example a new model version or a runtime upgrade), as required by constitution P
 reference whose model checksum no longer matches the lock fails `golden-preflight` with
 "reference is stale".
 
+### Display goldens (003)
+
+The classifiers' result wording is checked against the native Android formatter, with no device:
+
+- `npm run golden:display-cases` writes `golden/display/cases.json` from the committed references and
+  synthetic vectors around every threshold (`-- --check` fails when it is stale).
+- `npm run golden:record-display -- --native <path to facebreak>` clones the native checkout into a
+  temporary directory (the given checkout is never written), runs
+  `tools/golden-recorder/DisplayGoldenRecorderTest.kt` under Robolectric with JDK 17 and writes one
+  `golden/display/<classifier>.json` per classifier, then prints `git diff --stat golden/display`.
+  In CI: `gh workflow run record-references.yml -f set=display` and download `references-display`.
+  Re-record after a change to the cases or to the native app, and commit the result with the reason.
+- `npx jest tests/golden/display` replays every case through the TypeScript rules and names the
+  classifier, case, locale, form, vectors and first differing line on a mismatch.
+- `npm run golden:e2e-lines` writes `e2e/flows/expected-lines.json`, the first lines the Maestro
+  parity flows assert (`-- --check` fails when it is stale).
+- `npm run i18n:import-display -- --native <path to facebreak>` regenerates the English and Spanish
+  result strings in `packages/core/src/i18n/{en,es}-results.ts` from the native resources.
+
 ### Fixtures and models
 
 - `npm run fixtures:select -- --dataset <dataset root>` chooses the fixtures deterministically and
@@ -157,9 +179,16 @@ The live screen adds these arguments
 | `permissionAnswer` | `grant`, `deny`, `deny-permanently` (what the fake system prompt answers) | `grant` |
 | `cameras` | `front,back`, `front`, `back`, `none` | `front,back` with the fake source, the device's cameras with the camera |
 | `catalogue` | `default`, `test` (adds an unlocked and a locked test classifier) | `default` |
+| `entitlement` | `free`, `pending`, `premium` (the premium status the app sees; 003) | `free` |
+| `locale` | `en`, `es` (the display language; 003) | `en` |
+
+Production builds ignore `entitlement` and `locale`: they stay free and English until later features add the store
+and the device locale.
 
 With `frameSource=camera` the default rate is 30 fps (the fake source keeps 5). Test builds also show
 a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-requests`,
 `first-result-ms`, `results-per-second`) that production builds do not contain. The Maestro flows
 `live-age`, `live-permission`, `live-controls` and `live-offline` (airplane mode on Android, SC-009)
-drive the live screen on the fake camera.
+drive the live screen on the fake camera. The 003 flows `classifiers-free`, `classifiers-free-2`, `classifiers-premium`,
+`classifiers-parity`, `classifiers-parity-2`, `classifiers-spanish` and `classifier-persistence`
+cover every classifier, the premium marking, the framing, the Spanish wording and the saved choice.

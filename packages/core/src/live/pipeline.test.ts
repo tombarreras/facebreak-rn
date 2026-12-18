@@ -8,6 +8,9 @@ import type { Rect } from '../geometry/face-box-expander.ts';
 import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
 import { DEFAULT_CAMERA_FPS } from '../frames/config.ts';
 import { EN } from '../i18n/en.ts';
+import type { AppLocale } from '../i18n/messages.ts';
+import { messagesFor } from '../i18n/locales.ts';
+import type { DisplayContext } from '../classifiers/rules/common.ts';
 import { AGE_MODEL5_LABELS } from '../models/labels.ts';
 import { buildInputTensor } from '../models/input-tensor.ts';
 import type { ModelName } from '../models/model-names.ts';
@@ -33,6 +36,8 @@ const ECHO: ClassifierDefinition = {
   fixedName: 'Echo',
   models: [{ model: 'AgeModel5', cropMode: 'shoulders' }],
   primaryCropMode: 'shoulders',
+  tier: 'free',
+  gendered: false,
   display: (averaged) => Object.entries(averaged.get('AgeModel5') ?? {}).map(([label, score]) => `${label}=${score}`),
 };
 
@@ -43,7 +48,9 @@ interface Harness {
   states: LiveViewState[];
 }
 
-function harness(options: { classifier?: ClassifierDefinition; faces?: Rect[]; scores?: Scores; analysisTimeS?: number; now?: () => number } = {}): Harness {
+function harness(
+  options: { classifier?: ClassifierDefinition; faces?: Rect[]; scores?: Scores; analysisTimeS?: number; now?: () => number; locale?: AppLocale; genderedLocale?: boolean } = {},
+): Harness {
   const detect = jest.fn<(frame: Frame) => Promise<Rect[]>>(() => Promise.resolve(options.faces ?? [FACE]));
   const classify = jest.fn<(model: ModelName, tensor: Uint8Array) => Promise<Scores>>(() => Promise.resolve(options.scores ?? { a: 1 }));
   const ports: LivePipelinePorts = { detectFaces: detect, classify };
@@ -51,6 +58,8 @@ function harness(options: { classifier?: ClassifierDefinition; faces?: Rect[]; s
     classifier: options.classifier ?? ECHO,
     settings: { ...DEFAULT_LIVE_SETTINGS, analysisTimeS: options.analysisTimeS ?? 5 },
     messages: EN,
+    ...(options.locale ? { locale: options.locale } : {}),
+    ...(options.genderedLocale !== undefined ? { genderedLocale: options.genderedLocale } : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   const states: LiveViewState[] = [];
@@ -348,10 +357,10 @@ describe('LivePipeline top labels (FR-039)', () => {
     const h = harness({ classifier: { ...ECHO, topLabels: 2 } });
     h.classify.mockResolvedValueOnce({ a: 0.5, b: 0.3, c: 0.2 });
     await h.pipeline.process(frame(0));
-    expect(h.pipeline.state.lines).toEqual(['a=0.5', 'b=0.3']);
+    expect(h.pipeline.state.lines).toEqual(['a=0.5', `b=${Math.fround(0.3)}`]);
     h.classify.mockResolvedValueOnce({ a: 0.1, b: 0.3, c: 0.6 });
     await h.pipeline.process(frame(100));
-    expect(h.pipeline.state.lines).toEqual(['b=0.3', 'c=0.6']);
+    expect(h.pipeline.state.lines).toEqual([`b=${Math.fround(0.3)}`, `c=${Math.fround(0.6)}`]);
   });
 
   it('keepTopLabels keeps the highest scores in their original order', () => {
@@ -445,5 +454,102 @@ describe('LivePipeline analysis errors (A-3, A-24)', () => {
     // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- a non-Error rejection must be handled too
     h.classify.mockImplementationOnce(() => Promise.reject('not an Error'));
     await expect(h.pipeline.process(frame(100))).resolves.toBe('failed');
+  });
+});
+
+describe('LivePipeline multi-model classifiers and display context (003 contracts/classifiers.md § Pipeline)', () => {
+  const TWO: ClassifierDefinition = {
+    ...ECHO,
+    id: 'two',
+    models: [
+      { model: 'HeadwearModel3', cropMode: 'shoulders' },
+      { model: 'JawModel5', cropMode: 'shoulders' },
+    ],
+    display: (averaged) => [...averaged.keys()].map((m) => `${m}:${Object.keys(averaged.get(m) ?? {}).join(',')}`),
+  };
+
+  it('runs every model on one tensor built from the primary crop, and averages each model separately', async () => {
+    const h = harness({ classifier: TWO });
+    h.classify.mockImplementation((model) => Promise.resolve<Scores>(model === 'HeadwearModel3' ? { Hat: 1 } : { Beard: 1 }));
+    await expect(h.pipeline.process(frame(0))).resolves.toBe('classified');
+    expect(h.classify.mock.calls.map((c) => c[0])).toEqual(['HeadwearModel3', 'JawModel5']);
+    const tensor = buildInputTensor(cropFace(frame(0), FACE, 'shoulders'));
+    for (const call of h.classify.mock.calls) expect(call[1]).toEqual(tensor);
+    expect(h.pipeline.state.box).toEqual(expandedBoundingBox(FACE, W, H, 'shoulders'));
+    expect(h.pipeline.state.lines).toEqual(['HeadwearModel3:Hat', 'JawModel5:Beard']);
+  });
+
+  it('fails the frame when any model fails', async () => {
+    const h = harness({ classifier: TWO });
+    h.classify.mockImplementation((model) => (model === 'JawModel5' ? Promise.reject(new Error('jaw')) : Promise.resolve({ Hat: 1 })));
+    await expect(h.pipeline.process(frame(0))).resolves.toBe('failed');
+  });
+
+  function capturing(gendered: boolean): { classifier: ClassifierDefinition; seen: DisplayContext[] } {
+    const seen: DisplayContext[] = [];
+    return { seen, classifier: { ...ECHO, gendered, display: (_a, c) => (seen.push(c), ['x']) } };
+  }
+
+  it('passes messages, locale and the masculine form when the locale is not gendered (FR-026)', async () => {
+    const { classifier, seen } = capturing(true);
+    const h = harness({ classifier, locale: 'en' });
+    await h.pipeline.process(frame(0));
+    expect(h.classify.mock.calls.map((c) => c[0])).toEqual(['AgeModel5']);
+    expect(seen[0]).toMatchObject({ locale: 'en', form: 'masculine' });
+    expect(seen[0]?.messages('classifier.age')).toBe('Age');
+  });
+
+  it('defaults the locale to en', async () => {
+    const { classifier, seen } = capturing(false);
+    const h = harness({ classifier });
+    await h.pipeline.process(frame(0));
+    expect(seen[0]?.locale).toBe('en');
+  });
+
+  it.each([
+    [{ Female: 0.8, Male: 0.2 }, 'feminine'],
+    [{ Female: 0.2, Male: 0.8 }, 'masculine'],
+  ] as const)('in a gendered locale, runs GenderModel2 on the same tensor and picks the form from %o (T109)', async (gender, form) => {
+    const { classifier, seen } = capturing(true);
+    const h = harness({ classifier, locale: 'es', genderedLocale: true });
+    h.classify.mockImplementation((model) => Promise.resolve<Scores>(model === 'GenderModel2' ? { ...gender } : { a: 1 }));
+    await h.pipeline.process(frame(0));
+    expect(h.classify.mock.calls.map((c) => c[0])).toEqual(['AgeModel5', 'GenderModel2']);
+    expect(h.classify.mock.calls[1]?.[1]).toEqual(h.classify.mock.calls[0]?.[1]);
+    expect(seen[0]).toMatchObject({ locale: 'es', form });
+  });
+
+  it('reuses the classifier own GenderModel2 output instead of running it twice', async () => {
+    const seen: DisplayContext[] = [];
+    const gender: ClassifierDefinition = { ...ECHO, gendered: true, models: [{ model: 'GenderModel2', cropMode: 'shoulders' }], display: (_a, c) => (seen.push(c), ['x']) };
+    const h = harness({ classifier: gender, locale: 'es', genderedLocale: true });
+    h.classify.mockResolvedValue({ Female: 0.9, Male: 0.1 });
+    await h.pipeline.process(frame(0));
+    expect(h.classify).toHaveBeenCalledTimes(1);
+    expect(seen[0]?.form).toBe('feminine');
+  });
+
+  it('does not run GenderModel2 for ungendered classifiers in a gendered locale', async () => {
+    const { classifier, seen } = capturing(false);
+    const h = harness({ classifier, locale: 'es', genderedLocale: true });
+    await h.pipeline.process(frame(0));
+    expect(h.classify.mock.calls.map((c) => c[0])).toEqual(['AgeModel5']);
+    expect(seen[0]?.form).toBe('masculine');
+  });
+
+  it('fails the frame when the gender-form model fails', async () => {
+    const { classifier } = capturing(true);
+    const h = harness({ classifier, locale: 'es', genderedLocale: true });
+    h.classify.mockImplementation((model) => (model === 'GenderModel2' ? Promise.reject(new Error('g')) : Promise.resolve({ a: 1 })));
+    await expect(h.pipeline.process(frame(0))).resolves.toBe('failed');
+  });
+
+  it('renders real Spanish results through the Age rule', async () => {
+    const pipeline = new LivePipeline(
+      { detectFaces: () => Promise.resolve([FACE]), classify: () => Promise.resolve(Object.fromEntries(AGE_MODEL5_LABELS.map((l) => [l, l === '30' ? 0.9 : 0]))) },
+      { classifier: AGE, settings: DEFAULT_LIVE_SETTINGS, messages: messagesFor('es'), locale: 'es', genderedLocale: true },
+    );
+    await pipeline.process(frame(0));
+    expect(pipeline.state.lines).toEqual(['Edad aparente: 30']);
   });
 });

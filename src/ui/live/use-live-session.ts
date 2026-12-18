@@ -1,6 +1,7 @@
 // Wires the live screen (002 research §1, §7): frame source + LivePipeline + liveScreenReducer.
 // All decisions are in the core; this hook only feeds events in and runs the adapters.
 import type {
+  AppLocale,
   BuiltFeature,
   CameraSet,
   Catalogue,
@@ -19,6 +20,7 @@ import type {
   OpenPremium,
   PermissionAnswer,
   PickerEntry,
+  PreferenceStore,
   Rect,
   ResetReason,
   Scores,
@@ -26,15 +28,18 @@ import type {
 } from '@facebreak/core';
 import {
   bottomBarEntries,
-  chooseClassifier,
   findClassifier,
   INITIAL_LIVE_SCREEN_STATE,
   isFrameSourceError,
+  isGenderedLocale,
   LivePipeline,
   mapPermission,
+  MemoryPreferenceStore,
+  modelsToLoad,
   liveScreenReducer,
   pickerEntries,
   screenMode,
+  SelectionController,
   shouldRunCamera,
 } from '@facebreak/core';
 import type { ReactNode } from 'react';
@@ -78,6 +83,10 @@ export interface LiveEnvironment {
   readonly openPremium?: OpenPremium;
   readonly settings: SettingsSource;
   readonly messages: Messages;
+  /** The display locale (003 FR-009, FR-026); default en. Gendered wording follows isGenderedLocale. */
+  readonly locale?: AppLocale;
+  /** 003: where the chosen classifier is saved (FR-032); default in-memory (nothing persists). */
+  readonly preferences?: PreferenceStore;
   readonly built: ReadonlySet<BuiltFeature>;
   renderPreview(props: PreviewProps): ReactNode;
   renderDiagnostics(props: DiagnosticsProps): ReactNode;
@@ -205,18 +214,52 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   useEffect(() => {
     ports.setDetector(detect);
   }, [ports, detect]);
-  const [pipeline] = useState(() => new LivePipeline({ detectFaces: ports.detectFaces, classify: ports.classify }, { classifier, settings, messages: env.messages }));
+  const locale: AppLocale = env.locale ?? 'en';
+  const genderedLocale = isGenderedLocale(locale);
+  const [pipeline] = useState(
+    () => new LivePipeline({ detectFaces: ports.detectFaces, classify: ports.classify }, { classifier, settings, messages: env.messages, locale, genderedLocale }),
+  );
   const view = useSyncExternalStore(
     useCallback((listener: () => void) => pipeline.subscribe(listener), [pipeline]),
     () => pipeline.state,
   );
 
+  // --- saved selection (003 contracts/selection-persistence.md § Live screen) ----------------
+  // Nothing is loaded or classified until the saved selection is read, so the first classifier
+  // is the restored one (FR-032); the screen shows its normal starting state meanwhile.
+  const [selection] = useState(() => new SelectionController(env.catalogue, env.entitlements, env.preferences ?? new MemoryPreferenceStore()));
+  const [ready, setReady] = useState(false);
+  const readyRef = useRef(false);
+  useEffect(() => {
+    const switchTo = (id: string) => {
+      const next = findClassifier(env.catalogue, id);
+      if (!next) return;
+      dispatch({ type: 'classifier-selected', classifierId: next.id });
+      pipeline.setClassifier(next);
+    };
+    const off = selection.subscribe(switchTo);
+    let cancelled = false;
+    void selection.start().then(() => {
+      if (cancelled) return;
+      readyRef.current = true;
+      setReady(true);
+    });
+    return () => {
+      cancelled = true;
+      off();
+    };
+  }, [selection, env.catalogue, pipeline]);
+  // A pending saved premium classifier is applied when the entitlement arrives (FR-035, A-8).
+  useEffect(() => env.entitlements.subscribe(() => selection.entitlementsChanged()), [env.entitlements, selection]);
+
   // Models: loaded once per mount and per new classifier (research §4); a failure shows
   // "Analysis unavailable" at once (A-24); retry loads again (A-23).
   const modelFailed = useRef(false);
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
-    const missing = classifier.models.map((m) => m.model).filter((m) => !ports.hasModel(m));
+    // The classifier's models, plus GenderModel2 for gendered wording in a gendered locale (FR-026).
+    const missing = modelsToLoad(classifier, genderedLocale).filter((m) => !ports.hasModel(m));
     if (missing.length === 0) return;
     Promise.all(
       missing.map(async (name) => {
@@ -238,7 +281,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     return () => {
       cancelled = true;
     };
-  }, [classifier, env, pipeline, ports, modelToken]);
+  }, [ready, classifier, genderedLocale, env, pipeline, ports, modelToken]);
 
   useEffect(() => {
     dispatch({ type: view.analysisError ? 'analysis-error' : 'analysis-recovered' });
@@ -331,7 +374,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     let stopped = false;
     const offFrames = next.subscribe((frame) => {
       camera.frame(next);
-      void pipeline.process(frame);
+      if (readyRef.current) void pipeline.process(frame);
     });
     const onFailure = (error: FrameSourceError) => {
       if (stopped) return;
@@ -371,24 +414,27 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   const switchLens = useCallback(() => dispatch({ type: 'switch-lens' }), []);
   const choose = useCallback(
     (classifierId: string) => {
-      const result = chooseClassifier(state.classifierId, classifierId, env.entitlements);
-      if (result.openPremium) {
-        if (env.openPremium) {
-          env.openPremium();
-          setPremiumRequests((n) => n + 1);
-        }
-        return;
+      // The controller saves the choice and reports the switch through its subscription (FR-033).
+      const result = selection.userChose(classifierId);
+      if (result.openPremium && env.openPremium) {
+        env.openPremium();
+        setPremiumRequests((n) => n + 1);
       }
-      const next = findClassifier(env.catalogue, result.selectedId);
-      if (!next || result.selectedId === state.classifierId) return;
-      dispatch({ type: 'classifier-selected', classifierId: next.id });
-      pipeline.setClassifier(next);
     },
-    [state.classifierId, env, pipeline],
+    [selection, env],
   );
   const sourceFailed = useCallback((message: string) => dispatch({ type: 'source-error', error: { code: 'camera-unavailable', message } }), []);
 
-  const picker = useMemo(() => pickerEntries(env.catalogue, env.entitlements, state.classifierId, env.messages), [env, state.classifierId]);
+  // Entitlement changes (e.g. a purchase) re-render the picker (contracts/classifiers.md § Entitlements).
+  const entitlementVersion = useSyncExternalStore(
+    useCallback((listener: () => void) => env.entitlements.subscribe(listener), [env.entitlements]),
+    useCallback(() => env.catalogue.map((c) => (env.entitlements.isLocked(c.id) ? '1' : '0')).join(''), [env.catalogue, env.entitlements]),
+  );
+  const picker = useMemo(
+    () => pickerEntries(env.catalogue, env.entitlements, state.classifierId, env.messages),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- entitlementVersion changes when isLocked does
+    [env, state.classifierId, entitlementVersion],
+  );
   const bottomBar = useMemo(() => bottomBarEntries(state, env.built), [state, env.built]);
 
   return {

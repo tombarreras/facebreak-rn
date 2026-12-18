@@ -1,6 +1,6 @@
 // The live screen with an injected frame source, detector and model (002 tasks T025, T075, T088).
 import { expandedBoundingBox, frameRectToView } from '@facebreak/core';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
 import { AppState, StyleSheet } from 'react-native';
 
@@ -325,6 +325,8 @@ describe('LiveScreen: rotation (US6)', () => {
     expect(screen.getByTestId('active-lens')).toHaveTextContent('back');
     expect(screen.getByTestId('live-result-line-0')).toHaveTextContent('Apparent age: 8');
     expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toBe('Classifier, Age');
-    expect(StyleSheet.flatten(screen.getByTestId('live-result').props.style as object)).toMatchObject({ position: 'absolute', bottom: 12, start: 12 });
+    // The result area (live-result and, under it, the 003 framing) keeps its bottom-start placement.
+    expect(StyleSheet.flatten(screen.getByTestId('live-result-area').props.style as object)).toMatchObject({ position: 'absolute', bottom: 12, start: 12 });
+    expect(within(screen.getByTestId('live-result-area')).getByTestId('live-result')).toBeTruthy();
   });
 });
