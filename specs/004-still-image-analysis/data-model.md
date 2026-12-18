@@ -35,7 +35,9 @@ interface ImageSource {
 
 Script for the test adapter: `parseImageScript("age/pipeline-01,cancel,error")` →
 `ImageScriptStep[]` (`{ type: 'fixture', fixtureId } | { type: 'cancel' } | { type: 'error' }`).
-Empty items are rejected with a `LaunchArgumentsError` naming the argument; an exhausted script
+`parseImageScript` rejects an empty item with an `ImageScriptError` naming the item position
+(contracts/image-source.md); `src/adapters/launch-args.ts` reports it as a `LaunchArgumentsError` naming
+the argument (`stillLibrary` or `stillCapture`). An exhausted script
 answers `cancel`.
 
 ## Still image
