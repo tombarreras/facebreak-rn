@@ -23,7 +23,7 @@ name: classifiers-premium
     visible:
       id: live-result
       text: "Age\\. Apparent age: .*"
-    timeout: 5000
+    timeout: 10000
 - tapOn:
     id: classifier-picker
 - scrollUntilVisible:
@@ -183,7 +183,7 @@ name: classifiers-premium
     visible:
       id: live-result
       text: "Age\\. Apparent age: .*"
-    timeout: 5000
+    timeout: 10000
 - tapOn:
     id: classifier-picker
 - scrollUntilVisible:
@@ -236,7 +236,7 @@ name: classifiers-premium
     visible:
       id: live-result
       text: "Age\\. Apparent age: .*"
-    timeout: 5000
+    timeout: 10000
 - tapOn:
     id: classifier-picker
 - scrollUntilVisible:

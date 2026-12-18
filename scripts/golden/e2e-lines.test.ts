@@ -46,7 +46,11 @@ describe('golden:e2e-lines (003 T060)', () => {
       if ('patternOnly' in entry) continue;
       expect(entry.en.exact || entry.en.text.endsWith(' (')).toBe(true);
     }
-    expect(lines.spanish.female.character).toBeDefined();
+    expect(lines.spanish.female.feminine).toBeDefined();
+    // Research A-31: the Spanish fixtures have a clear GenderModel2 margin; the Gender lines are prefixes.
+    expect(lines.spanish.female.fixture).not.toBe('character/pipeline-02');
+    expect(lines.spanish.female.gender).toEqual({ text: 'Femenina (', exact: false });
+    expect(lines.spanish.male.gender).toEqual({ text: 'Masculino (', exact: false });
     expect(lines.spanish.female.fixture).not.toBe(lines.spanish.male.fixture);
   });
 

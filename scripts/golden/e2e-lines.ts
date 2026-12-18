@@ -5,7 +5,8 @@
 // (default, x86_64, ios). When only the percentages differ between sets, the line's text up to its
 // first " (" is reported instead (`exact: false`, research A-25): the flows assert that the result
 // contains it. Classifiers without either are pattern-only. Spanish: a female and a male
-// GenderModel2 fixture, and the feminine Character line on the female fixture. Writes
+// GenderModel2 fixture with a clear margin (research A-31), and the feminine line of a gendered
+// classifier on the female fixture (Character when it has such a fixture, else Emotions). Writes
 // e2e/flows/expected-lines.json (deterministic); `--check` fails when the committed file is stale.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -13,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import type { AppLocale, ClassifierDefinition, FixtureManifest, GenderForm, ModelName, ReferenceFile, Scores } from '@facebreak/core';
-import { CATALOGUE, e2eFixtures, findClassifier, genderFormOf, keepTopLabels, messagesFor, toScoreVector } from '@facebreak/core';
+import { CATALOGUE, e2eFixtures, findClassifier, genderFormOf, keepTopLabels, messagesFor, topLabelMargin, toScoreVector } from '@facebreak/core';
 
 import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
 
@@ -33,9 +34,19 @@ export interface SpanishFixture {
   readonly fixture: string;
   /** The Gender result's first line in es (its own output picks the form). */
   readonly gender: StableLine;
-  /** The Character first line in es with the fixture's form (female fixture only). */
-  readonly character?: StableLine;
+  /** A gendered classifier's first line in es with the fixture's form (female fixture only). */
+  readonly feminine?: { readonly classifier: string; readonly line: StableLine };
 }
+
+/**
+ * The GenderModel2 top-label margin a Spanish fixture needs in every reference set (research A-31).
+ * The live screen detects faces in fast mode (native parity) while the references use accurate-mode
+ * stills, so the live box differs a little; a Female 0.55 to 0.71 fixture read as Male 57 % live.
+ */
+export const SPANISH_FORM_MARGIN = 0.5;
+
+/** The gendered classifiers tried, in order, for the feminine line on the female fixture. */
+const FEMININE_LINE_CLASSIFIERS = ['character', 'emotions'] as const;
 
 export interface ExpectedLines {
   readonly version: 1;
@@ -126,24 +137,47 @@ export function expectedLines(manifest: FixtureManifest, sets: Sets): ExpectedLi
     classifiers[classifier.id] = chosen ?? { patternOnly: true, reason: 'no e2e-stable fixture with the same first line in every reference set (research A-13)' };
   }
 
-  // Spanish (US6): GenderModel2-stable fixtures; the female one must also give a stable Character line.
+  // Spanish (US6): GenderModel2 fixtures with a clear margin in every set (research A-31); the female
+  // one must also give a stable feminine line for a gendered classifier (Character first).
   const gender = findClassifier(CATALOGUE, 'gender');
-  const character = findClassifier(CATALOGUE, 'character');
-  if (!gender || !character) throw new Error('the catalogue has no Gender or Character classifier');
-  const genderFixtures = e2eFixtures(manifest, sets, 'GenderModel2');
-  const pick = (want: GenderForm, needCharacter: boolean): SpanishFixture => {
-    for (const fixture of genderFixtures) {
-      const forms = sets.map((set) => genderFormIn(fixture)(set));
-      if (!forms.every((f) => f === want)) continue;
-      const genderLine = stableLine(gender, sets, fixture, 'es', want);
-      if (genderLine === undefined) continue;
-      if (!needCharacter) return { fixture, gender: genderLine };
-      const characterLine = stableLine(character, sets, fixture, 'es', genderFormIn(fixture));
-      if (characterLine !== undefined) return { fixture, gender: genderLine, character: characterLine };
-    }
-    throw new Error(`no e2e-stable ${want} GenderModel2 fixture${needCharacter ? ' with a stable Character line' : ''}`);
+  if (!gender) throw new Error('the catalogue has no Gender classifier');
+  const genderFixtures = e2eFixtures(manifest, sets, 'GenderModel2').filter((fixture) =>
+    sets.every((set) => {
+      const scores = scoresIn(set, 'GenderModel2', fixture);
+      return scores === undefined || topLabelMargin({ scores }) > SPANISH_FORM_MARGIN;
+    }),
+  );
+  // Only the worded label is asserted ("Femenina (", contracts/test-launch.md): the live percentage
+  // can differ from the stills' by a point or two (research A-31).
+  const candidate = (want: GenderForm, fixture: string): StableLine | undefined => {
+    const forms = sets.map((set) => genderFormIn(fixture)(set));
+    const line = forms.every((f) => f === want) ? stableLine(gender, sets, fixture, 'es', want) : undefined;
+    const prefix = line && prefixOf(line.text);
+    return prefix === undefined ? undefined : { text: prefix, exact: false };
   };
-  return { version: 1, generatedBy: 'npm run golden:e2e-lines', classifiers, spanish: { female: pick('feminine', true), male: pick('masculine', false) } };
+  const male = genderFixtures.map((fixture) => ({ fixture, gender: candidate('masculine', fixture) })).find((c) => c.gender !== undefined);
+  let female: SpanishFixture | undefined;
+  for (const id of FEMININE_LINE_CLASSIFIERS) {
+    const classifier = findClassifier(CATALOGUE, id);
+    if (!classifier?.gendered) throw new Error(`the catalogue has no gendered ${id} classifier`);
+    for (const fixture of genderFixtures) {
+      const genderLine = candidate('feminine', fixture);
+      const line = genderLine && stableLine(classifier, sets, fixture, 'es', 'feminine');
+      if (genderLine && line) {
+        female = { fixture, gender: genderLine, feminine: { classifier: id, line } };
+        break;
+      }
+    }
+    if (female) break;
+  }
+  if (!female) throw new Error('no clear feminine GenderModel2 fixture with a stable gendered classifier line');
+  if (!male?.gender) throw new Error('no clear masculine GenderModel2 fixture');
+  return {
+    version: 1,
+    generatedBy: 'npm run golden:e2e-lines',
+    classifiers,
+    spanish: { female, male: { fixture: male.fixture, gender: male.gender } },
+  };
 }
 
 export function expectedLinesText(repoRoot: string): string {

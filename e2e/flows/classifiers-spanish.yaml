@@ -1,8 +1,9 @@
-# 003 US6 (contracts/test-launch.md § classifiers-spanish.yaml): with locale es, Gender and Character are
-# worded for the face's gender (GenderModel2), with the Spanish percent pattern. The fixtures and lines
-# are computed by `npm run golden:e2e-lines` (e2e/flows/expected-lines.json): a fixture whose
-# GenderModel2 top label is Female in every reference set (character/pipeline-02) and one where it
-# is Male (age/pipeline-03).
+# 003 US6 (contracts/test-launch.md § classifiers-spanish.yaml): with locale es, Gender and a gendered
+# classifier are worded for the face's gender (GenderModel2), with the Spanish percent pattern. The
+# fixtures and lines are computed by `npm run golden:e2e-lines` (e2e/flows/expected-lines.json): a
+# fixture whose GenderModel2 top label is Female with a clear margin in every reference set
+# (emotions/pipeline-01) and one where it is Male (age/pipeline-03); the feminine line is Emotions',
+# as no fixture with Character references has a clear Female margin (research A-31).
 appId: com.thomasjbarrerasconsulting.faces.test
 name: classifiers-spanish
 ---
@@ -11,7 +12,7 @@ name: classifiers-spanish
     clearState: true
     arguments:
       frameSource: fake
-      fixture: character/pipeline-02
+      fixture: emotions/pipeline-01
       fps: "15"
       locale: es
 - extendedWaitUntil:
@@ -32,20 +33,20 @@ name: classifiers-spanish
       id: live-result
       text: ".*Femenina \\(.*"
     timeout: 10000
-# Character on the same fixture: the feminine wording.
+# Emotions on the same fixture: the feminine wording.
 - tapOn:
     id: classifier-picker
 - scrollUntilVisible:
     element:
-      id: classifier-option-character
+      id: classifier-option-emotions
     direction: UP
     timeout: 5000
 - tapOn:
-    id: classifier-option-character
+    id: classifier-option-emotions
 - extendedWaitUntil:
     visible:
       id: live-result
-      text: ".*\\. Creativa \\(.*"
+      text: ".*\\. Enojada \\(.*"
     timeout: 10000
 # Gender on the male fixture.
 - launchApp:
@@ -71,6 +72,6 @@ name: classifiers-spanish
 - extendedWaitUntil:
     visible:
       id: live-result
-      text: ".*Masculino \\(93 %\\).*"
+      text: ".*Masculino \\(.*"
     timeout: 10000
 - takeScreenshot: classifiers-spanish-end

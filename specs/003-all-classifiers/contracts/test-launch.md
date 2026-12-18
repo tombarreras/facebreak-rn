@@ -78,7 +78,9 @@ Features use patterns. Split into two files if a run exceeds the 3-minute Androi
 ### `classifiers-spanish.yaml` (US6)
 `locale: es`, a fixture whose GenderModel2 top label is Female *(computed)* → choose Gender →
 `live-result` contains `Femenina (` → relaunch (clearState) with a Male fixture → `Masculino (`. Then
-Character on the female fixture → first line equals the *(computed)* feminine es line.
+Character on the female fixture → first line equals the *(computed)* feminine es line. Both fixtures
+have a GenderModel2 margin above 0.5 in every reference set; when no fixture with Character references
+qualifies, the next gendered classifier with a stable line (Emotions) is used instead (research A-31).
 
 Existing flows: `live-controls.yaml` keeps using `catalogue: test`; flows that expect Age at launch use
 `clearState` on their first launch (already true for 002's flows; checked by the repo test).

@@ -223,7 +223,10 @@ describe('003 classifier flows', () => {
 
   const expected = JSON.parse(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8')) as {
     classifiers: Record<string, { fixture?: string; en?: { text: string }; patternOnly?: boolean }>;
-    spanish: { female: { fixture: string; gender: { text: string }; character: { text: string } }; male: { fixture: string; gender: { text: string } } };
+    spanish: {
+      female: { fixture: string; gender: { text: string }; feminine: { classifier: string; line: { text: string } } };
+      male: { fixture: string; gender: { text: string } };
+    };
   };
   const unescape = (pattern: string) => pattern.replace(/\\(.)/g, '$1');
 
@@ -257,7 +260,12 @@ describe('003 classifier flows', () => {
     const texts = resultWaits(steps).map((w) => unescape(w.visible?.text ?? ''));
     expect(texts[0]).toContain(expected.spanish.female.gender.text);
     expect(texts[0]).toContain('Femenina (');
-    expect(texts[1]).toContain(expected.spanish.female.character.text);
+    expect(tapped(steps).filter((id) => id?.startsWith('classifier-option-'))).toEqual([
+      'classifier-option-gender',
+      `classifier-option-${expected.spanish.female.feminine.classifier}`,
+      'classifier-option-gender',
+    ]);
+    expect(texts[1]).toContain(expected.spanish.female.feminine.line.text);
     expect(texts[2]).toContain(expected.spanish.male.gender.text);
     expect(texts[2]).toContain('Masculino (');
   });

@@ -463,7 +463,24 @@ pattern-only assertions everywhere (would not prove parity, US2).
   Age pattern and framing, and keeps every per-classifier wait at 2000 ms (SC-004 unchanged). The
   first Age wait after the main screen appears was 5 s and failed once while the result was on screen
   (first-result-ms 2541 plus slow hierarchy dumps); the contract sets no limit for the launch result,
-  so it now uses the parity flows' 10 s.
+  so it now uses the parity flows' 10 s. The same applies to the three launch Age waits in
+  `classifiers-premium.yaml` (they also failed at 5 s with the result on screen); the 5 s launch
+  bound of 002 SC-001 stays in `live-age.yaml`, which is where it is proven.
+
+- **A-31 The Spanish fixtures need a clear GenderModel2 margin; the feminine line may be Emotions'**
+  (CI finding, run 50355622411). `classifiers-spanish.yaml` used character/pipeline-02, whose
+  GenderModel2 Female score is 0.55 / 0.64 / 0.71 in the default / x86_64 / iOS sets: above the 0.02
+  e2e margin, but the live screen detects faces in fast mode (native parity) while the references are
+  accurate-mode stills, and the slightly different box read it as "Masculino (57 %)" on the emulator.
+  The spec asks for fixtures "chosen so the top result has a clear margin", so `golden:e2e-lines` now
+  only picks Spanish fixtures whose GenderModel2 margin is above 0.5 in every set. The only fixtures
+  with Character references (character/pipeline-01, -02) do not qualify, so the feminine-line check
+  falls back to the next gendered classifier with a stable line: Emotions on emotions/pipeline-01
+  (Female 0.95 in every set) → "Enojada (". It proves the same thing (a gendered classifier's line takes
+  the feminine form chosen by GenderModel2). The Spanish Gender lines are asserted as "Femenina (" and
+  "Masculino (" as the contract states; the earlier exact "Masculino (93 %)" is dropped because live
+  percentages can differ from the stills' by a point (percentages stay covered by the parity flows'
+  patterns and the golden display tests).
 
 ## Delegated reviews
 

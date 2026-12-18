@@ -103,21 +103,24 @@
   },
   "spanish": {
     "female": {
-      "fixture": "character/pipeline-02",
+      "fixture": "emotions/pipeline-01",
       "gender": {
         "text": "Femenina (",
         "exact": false
       },
-      "character": {
-        "text": "Creativa (",
-        "exact": false
+      "feminine": {
+        "classifier": "emotions",
+        "line": {
+          "text": "Enojada (",
+          "exact": false
+        }
       }
     },
     "male": {
       "fixture": "age/pipeline-03",
       "gender": {
-        "text": "Masculino (93 %)",
-        "exact": true
+        "text": "Masculino (",
+        "exact": false
       }
     }
   }
