@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { createE2eCheck } from '../checks/e2e-device.ts';
+import { createE2eCheck, parseShard, shardFlows } from '../checks/e2e-device.ts';
 import type { CommandResult } from '../run-command.ts';
 import { fakeContext, result } from '../test-support/fake-context.ts';
 import type { FlowRunnerDeps } from './maestro-runner.ts';
@@ -218,6 +218,22 @@ describe('combineFlows and failingStep', () => {
   });
 });
 
+describe('e2e shards (005 A-40)', () => {
+  it('parses k/n and rejects anything else', () => {
+    expect(parseShard(undefined)).toBeUndefined();
+    expect(parseShard('')).toBeUndefined();
+    expect(parseShard('2/2')).toEqual({ index: 2, count: 2 });
+    for (const bad of ['0/2', '3/2', '1/0', 'x', '1-2']) expect(() => parseShard(bad)).toThrow(/FACEBREAK_E2E_SHARD/);
+  });
+
+  it('splits the flows so every flow runs in exactly one shard', () => {
+    const flows = ['a', 'b', 'c', 'd', 'e'];
+    expect(shardFlows(flows, { index: 1, count: 2 })).toEqual(['a', 'c', 'e']);
+    expect(shardFlows(flows, { index: 2, count: 2 })).toEqual(['b', 'd']);
+    expect(shardFlows(flows, undefined)).toEqual(flows);
+  });
+});
+
 describe('e2e check', () => {
   let root: string;
   beforeEach(() => {
@@ -270,6 +286,23 @@ describe('e2e check', () => {
     const ctx = fakeContext({ id: 'e2e-android', repoRoot: root, answer: ({ args }) => (args[0] === 'test' ? { exitCode: 1, output: 'device offline' } : {}) });
     const outcome = await createE2eCheck('android', () => driver)(ctx);
     expect(outcome).toMatchObject({ status: 'fail', attempts: 3, reason: 'smoke.yaml: device offline' });
+  });
+
+  it('runs only its shard of the flows when FACEBREAK_E2E_SHARD is set', async () => {
+    writeFileSync(join(root, 'e2e', 'flows', 'zeta.yaml'), 'appId: x\n---\n- launchApp\n');
+    const ran: string[] = [];
+    const ctx = fakeContext({
+      id: 'e2e-android',
+      repoRoot: root,
+      env: { FACEBREAK_E2E_SHARD: '2/2' },
+      answer: ({ args }) => {
+        if (args[0] === 'test') ran.push(String(args[1]).split(/[\\/]/).at(-1) ?? '');
+        return {};
+      },
+    });
+    const outcome = await createE2eCheck('android', () => driver)(ctx);
+    expect(outcome.status).toBe('pass');
+    expect(ran).toEqual(['zeta.yaml']);
   });
 
   it('fails with the device step when preparing the device fails', async () => {

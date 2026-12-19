@@ -43,6 +43,24 @@ export const PAGE_SIZE_16KB = 16384;
 /** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
 export const TIMINGS_FILE = 'timings.json';
 
+/**
+ * FACEBREAK_E2E_SHARD="k/n": the main Android lane runs as n CI jobs, the k-th running every n-th flow
+ * from the k-th, so each job fits the 30-minute limit (001 SC-003; 005 A-40). Undefined when unset.
+ */
+export function parseShard(value: string | undefined): { index: number; count: number } | undefined {
+  if (value === undefined || value.trim() === '') return undefined;
+  const match = /^(\d+)\/(\d+)$/.exec(value.trim());
+  const index = Number(match?.[1]);
+  const count = Number(match?.[2]);
+  if (!match || count < 1 || index < 1 || index > count) throw new Error(`FACEBREAK_E2E_SHARD must be k/n with 1 <= k <= n, got ${JSON.stringify(value)}`);
+  return { index, count };
+}
+
+/** The flows of one shard: every count-th flow, starting at the index-th. */
+export function shardFlows(flows: readonly string[], shard: { index: number; count: number } | undefined): string[] {
+  return shard ? flows.filter((_, i) => i % shard.count === shard.index - 1) : [...flows];
+}
+
 export function listFlows(repoRoot: string): string[] {
   const dir = join(repoRoot, 'e2e', 'flows');
   if (!existsSync(dir)) return [];
@@ -71,7 +89,15 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
     const maestro = await findMaestro(ctx);
     if (!maestro) return { status: 'fail', reason: MAESTRO_INSTALL_HELP };
     const all = listFlows(ctx.repoRoot);
-    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : all;
+    let shard: { index: number; count: number } | undefined;
+    try {
+      // The 16 KB lane is one job; only the main lane is sharded.
+      shard = options.tag ? undefined : parseShard(ctx.env.FACEBREAK_E2E_SHARD);
+    } catch (error) {
+      return { status: 'fail', reason: error instanceof Error ? error.message : String(error) };
+    }
+    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : shardFlows(all, shard);
+    if (shard) ctx.log(`[e2e-${platform}] shard ${shard.index}/${shard.count}: ${flows.length} of ${all.length} flows\n`);
     if (flows.length === 0) return { status: 'fail', reason: options.tag ? `no flows tagged ${options.tag}` : 'no flows found in e2e/flows/' };
     const driver = makeDriver(ctx);
     try {

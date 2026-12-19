@@ -228,10 +228,17 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
+  # 005 A-40: two shards, each on its own emulator, so each job stays under 30 minutes (001 SC-003).
+  # Both run every golden check; shard k runs every other e2e flow from the k-th. The gate reads the
+  # combined result: a failure in either shard fails the android job.
   android:
     needs: android-build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The emulator's userdata partition needs ~7.4 GB. Remove preinstalled toolchains this job
@@ -287,14 +294,17 @@ jobs:
           disk-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: npm run verify -- --job android
+        env:
+          FACEBREAK_E2E_SHARD: ${{ matrix.shard }}/2
       - name: Step summary
         if: always()
         run: node scripts/ci/step-summary.ts android
+      # Shard 1 keeps the name verify-android (README, golden:record-share); shard 2 adds -2.
       - name: Upload verify-android
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: verify-android
+          name: verify-android${{ matrix.shard == 2 && '-2' || '' }}
           path: |
             artifacts/verify/
             artifacts/golden/android/

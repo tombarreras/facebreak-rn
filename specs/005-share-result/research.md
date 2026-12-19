@@ -202,6 +202,15 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
   identical image) and were reverted. On iOS the long-result case wraps a lone ")" onto its own
   line because the system font is wider than Android's; that is the 002 wrap rule working and
   nothing is cut off.
+- **A-40 The android job runs as two shards** (CI finding, run 50487940823: the job was cancelled at
+  its 30-minute limit 22 minutes into e2e-android). 005's four share flows took the lane to 24 flows
+  and about 18 minutes of flow time (run 50482157615), plus about 8 minutes of setup and 5 of
+  goldens, so a run with a few retries no longer fits 001 SC-003 ("every CI job finishes in under 30
+  minutes"). The job is now a matrix of two shards, each on its own emulator: both run every golden
+  check, and `FACEBREAK_E2E_SHARD=k/2` makes e2e-android run every other flow from the k-th, so every
+  flow still runs exactly once per CI run. The gate reads the combined result, so a failure in either
+  shard fails the android job. Shard 1 still uploads `verify-android`; shard 2 uploads
+  `verify-android-2`. The 16 KB lane is not sharded.
 
 ## §1 Share hand-off library
 

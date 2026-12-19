@@ -113,7 +113,7 @@ describe('.github/workflows/ci.yml', () => {
       ['static', 'verify-static'],
       ['android-build', 'verify-android-build'],
       ['android-build', 'android-apk'],
-      ['android', 'verify-android'],
+      ['android', "verify-android${{ matrix.shard == 2 && '-2' || '' }}"],
       ['android-16kb', 'verify-android-16kb'],
       ['ios', 'verify-ios'],
     ]);
@@ -121,6 +121,13 @@ describe('.github/workflows/ci.yml', () => {
       expect(step.if).toBe('always()');
       expect(step.with?.['retention-days']).toBe(14);
     }
+  });
+
+  it('runs the android job as two shards, each verify step told its shard (005 A-40)', () => {
+    const android = workflow.jobs.android as Job & { strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } } };
+    expect(android.strategy).toEqual({ 'fail-fast': false, matrix: { shard: [1, 2] } });
+    const verify = android.steps.find((s) => s.name === 'Verify (Android device checks)');
+    expect(verify?.env).toEqual({ FACEBREAK_E2E_SHARD: '${{ matrix.shard }}/2' });
   });
 
   it('pins every third-party action to a 40-hex commit SHA with a version comment', () => {
