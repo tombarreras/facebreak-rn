@@ -70,7 +70,7 @@ file), 1 config mod, 1 route + 3 components, ~36 strings, 1 test-only surface (r
 `test-entitlement`), 9 launch arguments, 8 Maestro flows, 1 repo test.
 
 No NEEDS CLARIFICATION remains: every open point is settled in [research.md](research.md) (§1–§14,
-clarify assumptions A1–A5, plan assumptions A-6 to A-24).
+clarify assumptions A1–A5, plan and task assumptions A-6 to A-27).
 
 ## Constitution Check
 
@@ -78,7 +78,7 @@ clarify assumptions A1–A5, plan assumptions A-6 to A-24).
 
 | Principle | Requirement | How this plan complies | Status |
 |-----------|-------------|------------------------|--------|
-| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | `spec.md` is clarified (Session 2026-12-19, A1–A5) with its checklist. The plan adds no behaviour beyond it; interpretations (library choice, Android refunds via FR-008, iOS pending expiry, ack after the write settles, key at prebuild, notice placement, `entitlement` shorthand) are A-6 to A-24, each tied to a requirement | PASS |
+| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | `spec.md` is clarified (Session 2026-12-19, A1–A5) with its checklist. The plan adds no behaviour beyond it; interpretations (library choice, Android refunds via FR-008, iOS pending expiry, ack after the write settles, key at prebuild, notice placement, `entitlement` shorthand, fake-store acknowledgement, icon densities, Settings entry) are A-6 to A-27, each tied to a requirement | PASS |
 | **II. Pure TypeScript Core** | Logic in the core; no RN/Expo/native imports; Jest in Node; thin adapters; every core module tested | Entitlement rules, verification decisions (package, product, state), outcome grouping, cache format, streak and pending rules, query schedule, view models and the fake-store script parser live in `packages/core/src/premium/`, each with `*.test.ts`. Kotlin does only the RSA check and Play calls; Swift only StoreKit calls; adapters only map types. `core-boundary` enforces imports | PASS |
 | **III. Injectable Camera Pipeline** | Injected frames through the same interface; camera features testable without a camera | No camera change. Every premium flow runs on the fake camera (US1 and US3 assert premium classifier results on a fixture); the store is injected the same way through `StorePort` | PASS |
 | **IV. Golden-Output Model Tests** | Shipped models have golden tests; pass before runtime/preprocessing changes merge | No model, runtime, preprocessing or display change; model, pipeline, display and share goldens stay unchanged and gate as before | PASS |
@@ -121,7 +121,7 @@ Still PASS. Known risks, tracked and not exceptions:
 specs/006-premium-purchase-restore/
 ├── spec.md
 ├── plan.md              # this file
-├── research.md          # decisions §1-§14, A1-A5, A-6..A-24, delegated reviews
+├── research.md          # decisions §1-§14, A1-A5, A-6..A-27, delegated reviews
 ├── data-model.md        # record, transactions, outcomes, controller state, fake script
 ├── quickstart.md        # validation guide
 ├── contracts/
