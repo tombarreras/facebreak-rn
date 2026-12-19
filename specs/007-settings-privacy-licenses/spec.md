@@ -29,6 +29,16 @@ Out of scope, handled by other specs:
 - Translation of every string in this feature, including the privacy notice: **008**.
 - The merge gates (type check, lint, Jest, Maestro on both platforms) this feature relies on: **001**.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Once a classifier-change streak has reached 6 but a time rule blocked the request, does a 7th, 8th, ... consecutive change trigger the request as soon as the time rules are met? → A: Yes. The streak stops growing at 6 and every further consecutive classifier change re-checks the rules, until a request or another interaction resets it. (answered from the native app, `Review.kt`: the count is capped at 6 and each later change re-checks)
+- Q: Does sending the app to the background, locking the screen, or rotating the device reset the review streak? → A: No. Only the interactions listed in FR-071, a review request, or a cold start (new session) reset it. (answered from the native app: `onPause`/`onResume` never reset the count; only taps on other controls do)
+- Q: Are the numeric settings (box line width, analysis time) entered by typing into a text field, or may a slider or stepper be used instead? → A: A text field with a numeric keyboard that validates when the user confirms, as in native; no slider or stepper. (answered from the native app, which uses `EditTextPreference` with `numberDecimal`, and from this spec's own Maestro scenario, which types "abc")
+- Q: What happens when a box line width with more than one decimal place (for example "7.55") is entered? → A: It is refused with the allowed-range message, like any other invalid value; it is not rounded. (answered from the skill's recommended option; native has no rule, and FR-017 already defines refusal behaviour)
+- Q: What contact channel does the privacy notice give for privacy questions? → A: One configured developer contact email, the same address as the store listings' developer contact, held in app configuration next to the policy URL and shown in both the in-app notice and the hosted policy. The actual address is entered at release time. (answered from the skill's recommended option; native has no privacy notice, and both stores require a developer contact on the listing)
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Customise how results look on the overlay (Priority: P1)
@@ -239,6 +249,12 @@ the clock by an hour → assert no further request.
 5. **Given** a request was made 30 minutes ago (in this or an earlier session), **When** the streak reaches
    6, **Then** no request is made.
 6. **Given** In-app review is off, **When** any streak occurs, **Then** no request is ever made.
+7. **Given** the streak reached 6 while the app had been running for only 4 minutes, **When** the user
+   keeps changing classifier with no other interaction and a change happens after the 5-minute mark,
+   **Then** that change makes one review request.
+8. **Given** a streak of 4, **When** the user sends the app to the background and returns (without a cold
+   start) and changes classifier twice more, **Then** the streak is 6 and a request is made if the time
+   rules hold.
 
 ---
 
@@ -263,6 +279,8 @@ the clock by an hour → assert no further request.
   still counts as made.
 - **Locked classifier picked while free** (opens Premium, 006): counts as an interaction other than a
   classifier change and resets the streak.
+- **App backgrounded, screen locked, or device rotated mid-streak**: the streak is kept; only a cold start
+  begins a new session with a streak of 0.
 - **Clock moved backwards** by the user: a "last request" or "first launch" time in the future is treated
   as "now" so the user is not prompted early and the prompt is not blocked forever.
 
@@ -293,7 +311,8 @@ the clock by an hour → assert no further request.
 **Individual settings** (defaults match native, inventory section 6)
 
 - **FR-010**: **Box line width** MUST default to 5 and accept numbers from 1 to 20 inclusive, with at most
-  one decimal place. The unit is device-independent points (dp on Android, pt on iOS), not raw pixels as in
+  one decimal place; an entry with more than one decimal place (for example "7.55") is refused, not
+  rounded. The unit is device-independent points (dp on Android, pt on iOS), not raw pixels as in
   native (decided by the maintainer, 2026-11-25), so the default looks the same on every screen density. Input MUST accept either "." or the current locale's decimal separator.
 - **FR-011**: **Box colour** MUST default to Green and offer exactly these 11 options: Red, Green, Blue,
   Yellow, Black, White, Dark Gray, Light Gray, Cyan, Magenta, Transparent.
@@ -304,6 +323,8 @@ the clock by an hour → assert no further request.
   even more accurate" (native labels, kept for their tone; translations per 008).
 - **FR-015**: **Analysis time** MUST default to 5 seconds and accept whole numbers from 1 to 30 inclusive.
 - **FR-016**: **In-app review** MUST be an on/off switch that defaults to on.
+- **FR-016a**: Box line width and analysis time MUST be entered in a text field with a numeric keyboard
+  that validates when the user confirms the entry (native parity); a slider or stepper MUST NOT replace it.
 - **FR-017**: A refused numeric entry MUST leave the previous value in place and show a message, announced
   once to screen readers (002 FR-042), that states the allowed range.
 - **FR-018**: Every Settings control MUST have an accessible label, and its current value MUST be
@@ -339,7 +360,9 @@ the clock by an hour → assert no further request.
   - the camera permission is used only for on-device classification; photos are chosen through the
     system photo picker, which gives the app only the chosen photo, and no photo-library permission
     is requested (004 FR-002);
-  - how to contact the developer about privacy.
+  - how to contact the developer about privacy: a single configured developer contact email, the same
+    address listed as the developer contact on both store listings, stored in app configuration beside
+    the policy URL and used by both the in-app notice and the hosted policy.
 - **FR-041**: The privacy notice MUST link to a hosted privacy policy at a single configured URL whose
   content says the same as the in-app notice. The URL is hosted on **GitHub Pages** (decided by the
   maintainer, 2026-11-25). The source page lives in this repository, so the policy and the in-app notice
@@ -380,14 +403,16 @@ the clock by an hour → assert no further request.
 - **FR-070**: The app MUST request the platform's native in-app review prompt (Play In-App Review on
   Android, the system review request on iOS) only when all of these hold:
   - the In-app review setting is on;
-  - the user has just made their 6th consecutive classifier change, with no other user interaction since
-    the streak began;
+  - the user has just made a classifier change that is their 6th or later consecutive one, with no other
+    user interaction since the streak began (the streak stops growing at 6, and each further consecutive
+    change re-checks these rules);
   - at least 1 hour has passed since the first launch of this app;
   - at least 5 minutes have passed since the app was started (cold start);
   - at least 1 hour has passed since the last review request.
 - **FR-071**: Any user interaction other than choosing a classifier (any button, opening Settings, Share,
   Gallery, Take Picture, camera toggle, zoom or pan, or choosing a locked classifier that opens Premium)
-  MUST reset the streak to 0. A request MUST also reset the streak to 0.
+  MUST reset the streak to 0. A request MUST also reset the streak to 0. Sending the app to the
+  background, locking the screen, and rotating the device MUST NOT reset the streak.
 - **FR-072**: The first-launch time and the last-request time MUST persist across restarts. The streak and
   app-start time are per session.
 - **FR-073**: The trigger MUST be a pure core state machine whose clock is injected, with Jest tests for
@@ -449,13 +474,13 @@ the clock by an hour → assert no further request.
 - Ranges: box line width 1–20 (native default 5; 0 would hide the box, which Transparent already does) and
   analysis time 1–30 whole seconds (native default 5; 30 s is already a very slow overlay).
 - The line-width unit is whatever unit 002 uses for the overlay box; this spec only fixes the number.
-- Numeric settings are entered through a field that validates on confirm; a slider or stepper limited to
-  the same range is an acceptable design choice instead, as long as FR-010 and FR-015 hold.
+- Numeric settings are entered through a text field that validates on confirm (FR-016a, native parity).
 - Transparent stays available for font colour as well as box colour, for parity, even though it hides the
   results.
 - The Performance mode labels keep the native wording and its tongue-in-cheek tone.
-- The privacy notice names the developer's contact channel as listed on the store pages; the exact address
-  is chosen at release time.
+- The privacy notice names the developer's contact email as listed on the store pages (FR-040); the exact
+  address is a configuration value entered at release time, and the release checklist (FR-044) confirms it
+  matches both listings.
 - The user-initiated system share (005) and the stores' own handling of purchases are not "data
   collection" under either store's definitions, so "Data Not Collected" and "no data collected or shared"
   are accurate.
