@@ -556,3 +556,16 @@ describe('005 share flows', () => {
     expect(steps.slice(-3).some((s) => 'assertNotVisible' in s && json(s).includes('share-failed'))).toBe(true);
   });
 });
+
+// 002 contracts/test-launch.md § live-age.yaml step 2, 005 research A-36: SC-001's CI bound is
+// asserted on first-result-ms (first face frame to first lines), after the launch result shows.
+describe('live-age.yaml SC-001 bound', () => {
+  it('copies first-result-ms after the first Age result and asserts it is under 5000 ms', () => {
+    const steps = stepsOf('live-age.yaml');
+    const firstWait = steps.findIndex((s) => 'extendedWaitUntil' in s && json(s).includes('Apparent age'));
+    const copy = steps.findIndex((s) => 'copyTextFrom' in s && json(s).includes('"first-result-ms"'));
+    expect(firstWait).toBeGreaterThan(-1);
+    expect(copy).toBeGreaterThan(firstWait);
+    expect(json(steps[copy + 1])).toContain('Number(maestro.copiedText) < 5000');
+  });
+});

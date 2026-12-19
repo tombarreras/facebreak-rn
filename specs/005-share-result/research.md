@@ -168,6 +168,15 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
 - **A-35 E2E time budget unchanged**. The last green CI run on main took 12 of 30 minutes in the
   `android` job and 15 of 45 in `ios`. The four share flows (each well under a minute) and the
   `golden-share-*` steps fit inside the existing budgets, so no budget or job split is changed.
+- **A-36 live-age.yaml asserts SC-001 on `first-result-ms`** (CI finding, run 50460370008; the same
+  failure made main red in runs 50389947497 and 50452034849). On the 16 KB emulator the step-2 wait
+  (`live-result` "Apparent age", timeout 5000) failed after 2.6 s with the result on screen;
+  Maestro shortens a visibility wait by the time since its last interaction (here the launch), so
+  the wait measured app start-up, not SC-001. SC-001 is "within 5 seconds of the first frame
+  containing a face", which is exactly `first-result-ms` (002 data model: first face frame to first
+  lines; 1955 ms in that run). The flow now waits up to 30 s for the result and then asserts
+  `first-result-ms` < 5000, as `still-gallery.yaml` does for 004's SC-001. The bound itself is
+  unchanged; the 002 contract (`contracts/test-launch.md` § live-age.yaml step 2) is updated to match.
 
 ## §1 Share hand-off library
 
@@ -417,7 +426,30 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
   - they use joining letters, so the reference image shows Arabic shaping;
   - no user data is involved.
   Decision: approved.
-- **Pending (T081, after the first CI run)**: the six share reference cases (§12, twelve images) once recorded from CI: check that
-  each shows the header with italic "FaceBreak", the box, every result line and the disclaimer, with
-  nothing cut off or overlapping, the mirrored case mirrored only in the photo, and the `rtl` case right to left with the Latin
-  italic logo.
+- **2026-12-19, CI stage: Android share references** (T081, §12, SC-003). Reviewed: the six JPEGs
+  that the `golden-share-android` step wrote in CI run 50460370008 (artifact `verify-android`,
+  `golden/android/share/`), recorded with `npm run golden:record-share` into
+  `golden/references/share/android/*.png`. Checked each image:
+  - `still-fit`: header "Age prediction brought to you by *FaceBreak*" with the logo in italics,
+    the checkerboard fitted between grey fill bands, the green box, "Apparent age: 35"
+    and the two-line disclaimer on its band; nothing cut off.
+  - `still-zoom-pan`: the zoomed gradient with grey fill above and to the left (two sides), and the
+    box at the same place on screen.
+  - `live-front-mirrored`: the gradient mirrored (pink at the top left) and the box, near the frame's
+    left edge, drawn at the right edge and cut by the cover crop as on screen; the text is not mirrored.
+  - `long-result`: the narrow view at font scale 1.5; the header wraps over four lines; all five
+    Face Shape lines wrap with a hanging indent and are all present; the blank line is kept; the
+    disclaimer wraps over three lines. The result lines are drawn over the photo as on screen.
+  - `ancestry`: the three ancestry lines wrap and all show; the disclaimer block has both lines
+    (entertainment and "A guess from a face, not a DNA test.").
+  - `rtl`: header, result and disclaimer are right-aligned and read right to left; the Arabic is
+    shaped (joined letters), "FaceBreak" stays Latin, italic in the header.
+  - None of the images shows a real face (synthetic fixtures only, A-18); EXIF was checked absent by
+    the same step.
+  Decision: approved; approvedBy "claude (delegated by tombarreras)".
+- **Pending (T081, iOS)**: the six iOS share references. The `ios` job did not run for this pull
+  request (it runs for ready-for-review pull requests, `workflow_dispatch` and pushes to main), so
+  there are no iOS images to record yet; they are reviewed against the same checklist once an iOS run
+  writes them. Check that each shows the header with italic "FaceBreak", the box, every result line
+  and the disclaimer, with nothing cut off or overlapping, the mirrored case mirrored only in the
+  photo, and the `rtl` case right to left with the Latin italic logo.
