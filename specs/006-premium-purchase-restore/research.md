@@ -175,7 +175,11 @@ Implement-stage assumptions (2026-12-19, unattended implement stage):
   entry point opens the Premium screen, so `classifiers-premium` and `still-reclassify` tap
   `premium-back` before asserting `premium-requests` = 1 (same assertions, new behaviour);
   `classifier-persistence` and `classifiers-parity` need no change (their `entitlement` launches
-  mean the same through the shorthand, A-15).
+  mean the same through the shorthand, A-15). CI (PR #12, run 50520496476) showed 002's
+  `live-controls` also chooses a locked classifier (the test catalogue's `test-locked`), so it now
+  waits for `premium-status-free` and taps `premium-back` before the same `premium-requests` = 1
+  assertion. `premium-purchase` scrolls to `premium-purchase-reason` before asserting it: on the CI
+  emulator the footer success message pushes the reason below the fold (A-36).
 - **A-41 Tests changed because the spec changed** (none weakened):
   `src/testing/test-catalogue.test.ts` (the production stub now follows the passed status and
   returns the real entry point, contracts/premium-ui.md § Wiring), `src/config/built-features.test.ts`
