@@ -1,5 +1,17 @@
 # Research: Share Result
 
+Phase 0 of the plan. Decisions are numbered §1 to §14; assumptions recorded during clarify keep
+their names; plan-stage assumptions are A-6 onwards. Nothing in the Technical Context of
+[plan.md](plan.md) is left as NEEDS CLARIFICATION.
+
+Sources read: spec.md; specs/native-app-inventory.md §2–§4, §7; native `ShareUtils.kt`,
+`LivePreviewActivity.startShareIntent` / `saveCurrentImageToCache` / `getBitmapOfDisplayedImage` /
+`onPause`, `ImageUtils.saveImageToCache`, `strings.xml` (en, es); the 002, 003 and 004 plans,
+research and contracts; the current code (`packages/core/src/live`, `still`, `i18n`;
+`src/ui/live`, `src/ui/still`; `src/adapters/still`; `modules/still-image`; launch arguments;
+release guard; verify checks); `expo-sharing` 58.0.24 (package sources, Android manifest, iOS module);
+`react-native-vision-camera` 5.2.5 `PreviewView.takeSnapshot`.
+
 ## Assumptions
 
 Recorded during the unattended clarify stage (2026-12-18). Each is also in spec.md under
@@ -23,6 +35,290 @@ Clarifications.
   `Review.resetLaunchInAppReviewCount()`, and 007 FR-071 already lists Share among resetting
   interactions.
 
+Plan-stage assumptions (2026-12-18, unattended plan stage):
+
+- **A-6 Live photo = the frame the displayed result came from** (§2). The live overlay's box and
+  lines belong to the last classified frame; the snapshot pairs exactly that frame with exactly that
+  box and those lines. The camera preview may already show a newer frame (a few tens of ms), but the
+  box drawn on screen was computed from the classified frame, so this is the only pairing in which
+  box, text and pixels agree. It is also the only one that is deterministic under the fake camera
+  (SC-002).
+- **A-7 Live share resolution** (§2). The classified frame's longest side is 480 px (002 A-12, native
+  analysed 480x360) from a 640x480 preview-sized camera buffer; it is scaled with filtering to the
+  preview area's device-pixel size with cover fit. The photo is therefore softer than native's
+  preview bitmap; the overlay text and box are drawn at full output resolution and stay sharp. A
+  sharper frame would mean a second, larger conversion per camera frame on the frame thread, which 002
+  A-48 showed is the live screen's bottleneck. Revisit after the reference-device check if the photo
+  looks too soft.
+- **A-8 Output size cap 4096 px**. FR-017's "on-screen area in device pixels" is honoured exactly on
+  every phone and tablet in use (all below 4096 px per side). If a side would exceed 4096 px the
+  image is scaled down uniformly to fit, to bound memory (64 MB per bitmap). Never hit in practice.
+- **A-9 Still photo is re-rendered from the working copy at output size** (§3), with the same
+  viewport plan maths as 004 (`renderPlan`) but a 4096-px cap instead of the 2048-px classification
+  cap, so the shared image has the screen's device-pixel size even on phones whose viewport is taller
+  than 2048 px. The box is scaled from the classified frame to the output (same aspect ratio).
+- **A-10 When Share is enabled** (FR-003). Live: the screen is in `live` mode, the displayed state has
+  a box and at least one result line, and no analysis error. Still: `stillView` shows a box (no
+  gesture, no stale box) and at least one line, and the screen is not loading. Everywhere else it is
+  disabled. The still screen briefly disables Share during a pinch or pan because the box is hidden
+  then (004 FR-015): what would be shared is not what is on screen.
+- **A-11 While a share is in progress the control stays visually enabled** but reports
+  `accessibilityState.busy = true` and ignores taps (FR-021). Greying it out for the half second of
+  composition would flicker; on iOS the sheet covers the screen anyway.
+- **A-12 Failure message is an in-app banner, not a system toast** (FR-023). React Native has a toast
+  only on Android; the same banner (`share-failed`) on both platforms is shown for 4 s (Android
+  `Toast.LENGTH_LONG` is 3.5 s), announced once to screen readers, and does not block the screen.
+- **A-13 The share sheet pause keeps the averaging window** (FR-009, US2 AC3). On Android the chooser
+  pauses the activity and React Native reports `background`; the live screen stops the camera as it
+  does for any pause (native `onPause` stops the preview too, and the camera must not run while the
+  app is hidden). The pause is marked as caused by the share, and the restart that follows does not
+  reset the pipeline. Samples older than the window age out by timestamp as usual. iOS presents the
+  sheet over the app without backgrounding it, so the camera keeps running.
+- **A-14 "Dismissed" and "completed" are indistinguishable in production**. `expo-sharing` resolves
+  once when the sheet closes, whatever the user did (Android `OnActivityResult`, iOS
+  `completionWithItemsHandler` resolves unconditionally). Neither shows a message (FR-022). Only the
+  recording fake reports `completed` and `cancelled` separately, for tests.
+- **A-15 App-own English strings only** (`bar.share`, `share.header`, `share.chooserTitle`,
+  `share.failed`). As in 002–004, app-own keys have English text and fall back to English in other
+  locales until 008 translates them. The header is a template with `{classifier}` and `{logo}`
+  placeholders so translators can reorder it (native concatenated fragments, which 008 calls out as a
+  defect; native Spanish "Presentado por Prediction" is a mistranslation and is not imported).
+- **A-16 RTL reference image deferred to 008**. The rewrite has only `en` and `es` today (003), so
+  no RTL locale can be launched yet. The core layout takes a `direction` and is unit-tested for
+  `rtl` now (positions, alignment, italic run order); the rendered RTL reference case is added by 008
+  together with its first RTL locale. Recorded in the plan as a tracked gap, not an exception.
+- **A-17 Review streak hook**. 007 owns the review streak (FR-070 to FR-075) and is not built yet.
+  005 adds an `InteractionSink` port with `nonClassifierInteraction()` to the shared app services,
+  called on every Share tap whatever the outcome; until 007 it is a no-op whose calls are counted in
+  test builds.
+- **A-18 Reference images are committed** (§12). They are composed only from synthetic photos
+  (`fixtures/synthetic/*`, already committed) with fixed boxes and text, contain no faces, and are a
+  few hundred KB each. They live in `golden/references/share/<platform>/` like 002's per-platform
+  goldens, and are recorded from the CI device run's results, not by hand.
+- **A-19 Text measurement by words**. The core wraps text from word widths measured natively at a
+  reference size (§6); widths scale linearly with font size. Inter-word kerning is ignored and a 2%
+  safety margin is kept. A single word wider than the line is broken by character widths, also
+  measured natively.
+- **A-20 Shadow on result lines and box, none on banded text**. The result lines and box are drawn
+  exactly as on screen (002 A-9, A-10: black shadow offset (-2, 2) dp radius 3 dp; box shadow (-5, 5)
+  px at 60% black). Header and disclaimer sit on their band and have no shadow.
+- **A-21 Margins**. Result and disclaimer blocks use the on-screen inset of 12 dp (scaled to pixels);
+  the header uses native's x = 0.5 x size and 1.5 x size line pitch. Bands span the full image width
+  and their text block with 0.25 x size padding above and below.
+- **A-22 Ancestry line placement**. The disclaimer block is 003's framing lines in `framingLines`
+  order (entertainment, then Ancestry when applicable), each starting on its own line.
+- **A-23 Last-resort fit**. If header, result lines and disclaimer still do not fit after the
+  on-screen shrink rules (only possible on very small or very wide images), every text size is
+  scaled down by the same factor until they fit, never below 8 px. A Jest test proves FR-016 for
+  each classifier's longest result on a 320x320 dp image at ratio 1, and on the smallest landscape
+  viewport.
+- **A-24 Test-only share script**. The recording fake is driven by a launch argument
+  `shareScript` (steps `complete`, `cancel`, `fail`, `compose-fail`), like 004's `stillLibrary`. An
+  exhausted script answers `complete`. Test builds without the argument use the real share sheet so
+  manual testing still works; every Maestro flow sets it, so automation never opens the real sheet
+  (spec Verification).
+
+## §1 Share hand-off library
+
+- **Decision**: `expo-sharing` **58.0.24** (current stable for SDK 58), `shareAsync(fileUri, {
+  mimeType: 'image/jpeg', UTI: 'public.jpeg', dialogTitle: messages('share.chooserTitle') })`. No
+  config plugin is added (the plugin only configures the experimental "share into the app"
+  extension, which FaceBreak does not offer).
+- **Rationale**: it is the Expo SDK's share module. On Android it shares through its own
+  `FileProvider` (`${applicationId}.SharingFileProvider`, cache path included) with `ACTION_SEND`,
+  `EXTRA_STREAM`, `FLAG_GRANT_READ_URI_PERMISSION` and `Intent.createChooser(…, dialogTitle)`, which
+  is exactly native's intent minus the explicit type lookup; it attaches no text or subject (FR-020).
+  On iOS it presents `UIActivityViewController` with the file URL only. It adds no permission;
+  its manifest adds a `<queries>` entry for `ACTION_SEND`, which is not a permission (004's
+  `permissions` check stays green).
+- **Alternatives considered**: React Native's `Share` (Android shares only text or a URL string, no
+  file); `react-native-share` (third-party, larger surface, attaches text unless configured, extra
+  native code); a hand-written intent in a local module (duplicates `expo-sharing`'s FileProvider
+  and chooser handling on two platforms).
+- **Not used**: `getSharedPayloads`, `getResolvedSharedPayloadsAsync` (may use the network),
+  `useIncomingShare`, `clearSharedPayloads`. A repo test forbids them (§11).
+
+## §2 Which pixels the live share uses
+
+- **Decision**: the RGBA `Frame` whose result is displayed (A-6), kept by `LivePipeline` as a
+  reference in `LiveViewState.frame` (no copy; frames are immutable), scaled to the preview area's
+  device-pixel size with cover fit and mirrored for the front lens exactly as the preview shows it
+  (`frameRectToView` maths; frames are always unmirrored, 002 FR-008). Text is never mirrored.
+- **Rationale**: FR-005/FR-006 demand frame, box and lines from one instant; SC-002 demands 100% in
+  automation. The pipeline already publishes box and lines with their frame size; adding the frame
+  reference makes the pairing exact. Memory: one 480x360 RGBA frame (≈ 0.7 MB) retained.
+- **Alternatives considered**: VisionCamera `PreviewView.takeSnapshot()` (Android only, taken after
+  the tap, unpaired with the result, and unavailable for the fake preview); keeping a ring of
+  full-resolution frames (memory and frame-thread cost, 002 A-48); freezing the preview on tap
+  (changes the live screen, and the spec keeps the preview running).
+
+## §3 Which pixels the still share uses
+
+- **Decision**: the working copy (004 `cache/still/<token>.jpg`), cropped and scaled natively by the
+  share module with a `renderPlan(image, view, viewport, pixelRatio, 4096)` plan (A-9), on a
+  `#444444` fill, at the visible viewport's device-pixel size. The box comes from the displayed
+  `StillOutcome` (classified frame coordinates) scaled to the output.
+- **Rationale**: identical geometry to what the classifier saw and what the screen shows (FR-007),
+  at the screen's resolution, without sending megabytes of RGBA through JavaScript. The share module
+  decodes only the source rectangle (Android `BitmapRegionDecoder` with `inSampleSize`; iOS
+  `CGImageSource` + `cropping(to:)`), so memory stays bounded.
+- **Alternatives considered**: the classified frame (≤ 2048 px: smaller than the screen on tall
+  phones); `still-image`'s `renderViewport` at 4096 px returned to JS and passed back (two ~10 MB
+  copies through Hermes); sharing a handle across modules (couples two native modules).
+
+## §4 Composition is a core data structure (FR-018)
+
+- **Decision**: `composeShare(snapshot, metrics) → ShareComposition` in
+  `packages/core/src/share/compose.ts`, pure: output size, photo layer, box (rect, radius, colour,
+  width, shadow), and text runs (text, x, baseline y, size, colour, weight, italic, alignment,
+  shadow) plus bands (rect, colour). Native code only draws it in order (FR-010).
+- **Rationale**: Principle II; every layout rule (header, wrap, shrink, non-overlap, RTL, mirroring)
+  becomes a Jest test without rendering.
+- **Alternatives considered**: drawing with native text layout (`StaticLayout` / CoreText frames):
+  the wrap and shrink rules would live in two native codebases and be untestable in Node.
+
+## §5 Rendering and encoding: a new local Expo module `modules/share-image`
+
+- **Decision**: a third local module, same layout as `face-detector` and `still-image`, with two
+  functions: `measureText` (sync, batch) and `composeShareImage(composition, photoBytes?, destPath)`
+  (async). Android: `Bitmap` ARGB_8888 + `Canvas`, `Paint` with `Typeface.DEFAULT` /
+  `DEFAULT_BOLD` / italic, `setShadowLayer`, `RectF` round rect, `Bitmap.compress(JPEG, 100)` to a
+  temporary name then rename. iOS: `CGContext` (sRGB, no alpha) + Core Text (`CTLine`,
+  system font, italic trait, `NSShadow`-equivalent `setShadow`), `CGImageDestination`
+  `public.jpeg`, quality 1.0, no properties dictionary. Frame bytes arrive as `ByteArray` /
+  `Data` (002 A-43, A-45).
+- **Rationale**: no image library is in the dependency set that draws text with platform fonts on
+  both platforms (`react-native-nitro-image` and `expo-image-manipulator` do not draw text); Skia
+  would add ~6 MB and a new native library. Framework APIs only; no `.so` (16 KB check unaffected).
+  Neither encoder writes EXIF, GPS or maker notes (FR-017); the device step checks it (§12).
+- **Alternatives considered**: `@shopify/react-native-skia` (size, new native lib, still needs
+  JPEG export plumbing); `react-native-view-shot` of an off-screen view (rasterizes at screen scale
+  only, layout in React, hard to guarantee pixel size and metadata; captures by view, not by data).
+
+## §6 Text measurement for wrapping
+
+- **Decision**: the core lists the distinct words (and, for over-long words, characters) of every
+  text block with their style (`regular`, `semibold`, `italic`); the adapter measures them in one
+  synchronous `measureText` call at a reference size of 100 px; `composeShare` scales widths
+  linearly and wraps greedily (A-19). Space width is measured too.
+- **Rationale**: keeps wrapping in the core with one native call per share (≈ 50–200 strings).
+- **Alternatives considered**: a fixed per-character width table (wrong for proportional fonts and
+  non-Latin scripts); an async measurer called per candidate line (hundreds of bridge calls).
+
+## §7 Layout rules (FR-012 to FR-016)
+
+Units: `s` = output pixels per view point (the snapshot's `pixelRatio`, or output width / view width
+when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
+
+1. **Result size**: `resultFontSize(lineCount, availableHeightDp, fontScale) × s` (002 A-9), where
+   the available height is the image height minus the header block and disclaimer block (in dp).
+2. **Header** (FR-013): size = result size; template `share.header` with `{classifier}` = the
+   localized display name (003 FR-003, no premium marker) and `{logo}` = "FaceBreak" (italic,
+   untranslated); greedy wrap to `width − 2 × 0.5 × size`; first baseline at `1.25 × size`, then
+   every `1.5 × size` (native); start-aligned; band from y = 0 to last baseline + 0.5 × size.
+3. **Disclaimer** (FR-014): `framingLines(classifierId, lineCount)` texts, size = 0.75 × result size;
+   if any line is wider than `width − 2 × 12s`, shrink down to `RESULT_FONT_SIZE_SMALL × fontScale ×
+   s` then wrap; bottom-aligned with 12s bottom inset; line pitch 1.25 × size; band spans the block.
+4. **Result lines** (FR-012): the displayed lines, user colour, semibold, shadow (A-20); each line
+   wraps with continuation lines indented by one font size (002 FR-024); stacked upward directly
+   above the disclaimer band, start-aligned with 12s inset.
+5. **Fit** (FR-016): if header bottom > result top, apply A-23.
+6. **Direction**: `ltr` start = left; `rtl` start = right, runs right-aligned, the italic logo run
+   placed at the logical end of the last header line (visually left of the rest in RTL).
+7. **Box** (FR-011): live: `frameRectToView(box, frame, output, { fit: 'cover', mirrored })`;
+   still: box × (output / frameSize). The on-screen box width, radius (10) and shadow offset
+   (-5, 5) are in device pixels (002 A-9), and output pixels are device pixels, so they are drawn
+   unchanged; only when the A-8 cap applies are they multiplied by the cap factor `k = s /
+   pixelRatio`. Colour = settings, shadow 60% black. A `Transparent` colour (alpha 0) is drawn as
+   given (Edge Cases).
+
+## §8 Files and clean-up (FR-025, FR-026)
+
+- **Decision**: `Paths.cache/share/<token>.jpg`. Before each share the controller deletes every file
+  in `cache/share/` (then writes the new one); the cold-start sweep (`src/ui/cold-start.ts`) adds
+  `cache/share/`. The native module writes `<token>.jpg.part` then renames; on failure it deletes the
+  part file and the adapter deletes the destination too. The current image is kept after the sheet
+  closes (receivers may read late).
+- **Rationale**: at most one share image at any moment (SC-004); app-private; covered by
+  `expo-sharing`'s FileProvider `cache-path`.
+- **Alternatives considered**: deleting on sheet close (breaks late readers, spec assumption);
+  a fixed file name like native (a receiver still reading the previous image could get the new one).
+
+## §9 Share controller (state machine)
+
+- **Decision**: a pure reducer `shareReducer` in the core: `idle → composing → sheet → idle`, with
+  effects `interaction`, `clear-files`, `compose`, `hand-off`, `delete-file`, `show-failed`. Taps in
+  `composing` or `sheet` are ignored (FR-021). Outcomes: `completed`, `cancelled` → nothing shown;
+  `failed` (compose or hand-off) → `show-failed` once and delete the file (FR-023). The snapshot is
+  taken synchronously in the tap handler before the event is dispatched (FR-005).
+- **Rationale**: double-tap guard, clean-up and message rules become Jest tests (spec Verification).
+
+## §10 Share target port and recording fake (FR-024, FR-028)
+
+- **Decision**: core port `ShareTarget { share(request: { fileUri, mimeType: 'image/jpeg',
+  chooserTitle }): Promise<'completed' | 'cancelled'> }` (rejects on failure). The request type has
+  no text, subject or URL field, so nothing else can be attached (FR-020). Production:
+  `src/adapters/share/system-share-target.ts` (expo-sharing). Test: `src/testing/recording-share-target.ts`
+  (marker `FACEBREAK_RECORDING_SHARE_TARGET`, stub → the system target), driven by `shareScript`
+  (A-24), records each request (file exists, size, attachment count, the snapshot summary) for the
+  diagnostics. Registered in `scripts/verify/release-guard/surfaces.json` in the same change.
+- **`compose-fail`**: the fake also wraps the composer: on a `compose-fail` step the composer writes a
+  partial file and throws, so the flow proves partial files are removed.
+
+## §11 Privacy checks (FR-025, FR-027)
+
+- **Decision**: `tests/repo/share-privacy.test.ts` scans `src/ui/share/`, `src/adapters/share/`,
+  `modules/share-image/`, `packages/core/src/share/` and fails on: `expo-media-library`,
+  `MediaStore`, `PHPhotoLibrary`, `UIImageWriteToSavedPhotosAlbum`, `fetch(`, `XMLHttpRequest`,
+  `WebSocket`, `console.log` of share data, `getSharedPayloads`, `getResolvedSharedPayloadsAsync`,
+  `useIncomingShare`, and any `message`/`subject`/`url` option passed to `shareAsync`. 004's
+  `permissions` check already fails on photo-library permissions in the built apps.
+- **No analytics**: none exists in the app (constitution); nothing in share code logs.
+
+## §12 Rendered reference images (spec Verification, SC-003)
+
+- **Decision**: a `goldenLevel: share` device step, like 004's still mode. The test build composes
+  the core's `SHARE_REFERENCE_CASES` with the real `modules/share-image` and writes each JPEG
+  (base64) and its EXIF presence into `files/golden-results.json`; `golden-device` reads it, decodes
+  with `sharp`, and compares with `golden/references/share/<platform>/<case>.png`: same dimensions
+  and ≤ 1% of pixels with any channel differing by more than 24 (004's per-channel tolerance). It
+  also fails if any JPEG carries EXIF/GPS/XMP (FR-017). `npm run golden:record-share -- --from
+  <artifact dir>` (re)records references; a changed reference must be called out in the PR
+  (Principle IV style).
+- **Cases** (all synthetic, A-18): `still-fit` (checkerboard working copy, fit), `still-zoom-pan`
+  (zoomed and panned so grey fill shows on two sides), `live-front-mirrored` (gradient frame,
+  front lens, asymmetric box), `long-result` (Face Shape style 6-line result at fontScale 1.5 on a
+  narrow image), `ancestry` (two disclaimer lines). RTL deferred to 008 (A-16).
+- **Bootstrap**: the first CI run has no references; the step reports `fail` with
+  "no reference for <case>" and uploads results; the implement stage records them from that artifact,
+  reviews each picture (recorded under "Delegated reviews"), commits, and re-runs.
+
+## §13 Maestro observability
+
+- **Decision**: test diagnostics (`src/testing/share-test-diagnostics.tsx`, part of the
+  `recording-share-target` surface): `share-count` (hand-offs recorded), `share-attachments`
+  (`images=<n> texts=<n>` of the last request), `share-outcome` (last outcome), `share-files` (files
+  in `cache/share`), `share-frame-match` (`yes` when the last composed snapshot's frame sequence
+  equals the sequence displayed at the tap, live only, else `n/a`), `share-interactions` (review
+  streak resets, A-17).
+- **Flows**: `share-still`, `share-live`, `share-availability`, `share-failure` (contracts/test-launch.md).
+
+## §14 Performance (SC-001 ≤ 1 s to the sheet)
+
+- **Decision**: budget on a mid-range device: measure ≤ 30 ms, compose + encode 1080x2200 JPEG q100
+  ≈ 150–300 ms (Android `Bitmap.compress` at q100 is the largest part), still region decode
+  ≤ 200 ms, `shareAsync` presentation ≈ 200 ms. CI bound in the flows: tap → `share-count`
+  incremented < 3 s. Reference-device measurement after merge, as in 004 §13.
+
 ## Delegated reviews
 
-None in this stage: clarify added no user-facing wording, translations or fixtures.
+- **2026-12-18, plan stage: English share strings** (FR-004, FR-013, FR-019, FR-023). Reviewed:
+  `bar.share` "Share"; `share.header` "{classifier} prediction brought to you by {logo}";
+  `share.chooserTitle` "Send to…"; `share.failed` "Failed to share image". Checked: native
+  `strings.xml` wording (`send_to_title`, `failed_to_share_image_exception`, `brought_to_you_by`) is
+  kept verbatim except that the header becomes one template with placeholders (A-15); "Send to…"
+  uses the single ellipsis character as native; "FaceBreak" is a placeholder, never in a translatable
+  string; no technical detail in the failure text. Decision: approved as written.
+- **Pending for implement**: the five share reference images (§12) once recorded from CI: check that
+  each shows the header with italic "FaceBreak", the box, every result line and the disclaimer, with
+  nothing cut off or overlapping, and the mirrored case mirrored only in the photo.
