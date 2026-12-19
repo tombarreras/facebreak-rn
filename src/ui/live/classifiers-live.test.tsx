@@ -232,6 +232,9 @@ describe('LiveScreen framing (US4)', () => {
   });
 });
 
+// 007 (FR-070, FR-072) also records review.firstLaunchAt on the first session, so these tests look only at the selection key.
+const selectionWrites = (store: MemoryPreferenceStore) => store.writes.filter((w) => w.key === SELECTED_CLASSIFIER_KEY);
+
 describe('LiveScreen saved selection (US5)', () => {
   it('starts on the saved classifier: nothing loads or classifies as Age first (FR-032)', async () => {
     const preferences = new MemoryPreferenceStore({ [SELECTED_CLASSIFIER_KEY]: 'emotions' });
@@ -242,7 +245,7 @@ describe('LiveScreen saved selection (US5)', () => {
     await emitFrame(h.latest(), 0);
     expect(h.loaded).toEqual(['EmotionsModel1600']);
     expect(h.runs.map((r) => r.model)).toEqual(['EmotionsModel1600']);
-    expect(preferences.writes).toEqual([]);
+    expect(selectionWrites(preferences)).toEqual([]);
   });
 
   it('saves a choice (FR-033)', async () => {
@@ -251,9 +254,9 @@ describe('LiveScreen saved selection (US5)', () => {
     await render(<LiveScreen env={h.env} />);
     await settle();
     await choose('hair-color');
-    expect(preferences.writes).toEqual([{ key: SELECTED_CLASSIFIER_KEY, value: 'hair-color' }]);
+    expect(selectionWrites(preferences)).toEqual([{ key: SELECTED_CLASSIFIER_KEY, value: 'hair-color' }]);
     await choose('ancestry');
-    expect(preferences.writes).toHaveLength(1);
+    expect(selectionWrites(preferences)).toHaveLength(1);
   });
 
   it('a saved premium classifier waits for the entitlement and is applied when it arrives (FR-035, A-8)', async () => {
@@ -275,7 +278,7 @@ describe('LiveScreen saved selection (US5)', () => {
     expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toBe('Classifier, Ancestry');
     await press('classifier-picker');
     expect(screen.queryByTestId('classifier-option-ancestry-premium', { includeHiddenElements: true })).toBeNull();
-    expect(preferences.writes).toEqual([]);
+    expect(selectionWrites(preferences)).toEqual([]);
   });
 
   it('a failing store still lets the user switch, with no error shown (FR-034)', async () => {

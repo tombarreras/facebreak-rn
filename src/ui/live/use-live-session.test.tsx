@@ -140,3 +140,56 @@ describe('useLiveSession share (005 US2)', () => {
     expect(screen.queryByTestId('live-result')).toBeNull();
   });
 });
+
+// 007 FR-021, FR-022 (tasks T040, T066): stored settings changes reach the running session.
+describe('useLiveSession with the stored settings (007)', () => {
+  function stored() {
+    const { SettingsController, MemoryPreferenceStore } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    return new SettingsController({}, new MemoryPreferenceStore());
+  }
+
+  it('an analysis time change restarts the averaging window with the new length; an equal value does not (US2 AC3, A-10)', async () => {
+    const core = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    const reset = jest.spyOn(core.LivePipeline.prototype, 'reset');
+    const settings = stored();
+    const h = liveHarness({ settings });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('averaging-window-s')).toHaveTextContent('5');
+    reset.mockClear();
+    await act(() => {
+      settings.set('analysisTime', 10);
+    });
+    await settle();
+    expect(reset).toHaveBeenCalledWith('analysis-time-changed');
+    expect(screen.getByTestId('averaging-window-s')).toHaveTextContent('10');
+    reset.mockClear();
+    await act(() => {
+      settings.set('analysisTime', 10);
+    });
+    await settle();
+    expect(reset).not.toHaveBeenCalled();
+  });
+
+  it('a performance mode change applies to the next processed frame without restarting the session (US4 AC1)', async () => {
+    const settings = stored();
+    const fast = jest.fn((_f: unknown) => Promise.resolve([FACE] as Rect[]));
+    const accurate = jest.fn((_f: unknown) => Promise.resolve([FACE] as Rect[]));
+    const h = liveHarness({ settings, createDetector: (mode) => (mode === 'accurate' ? accurate : fast) });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await emitFrame(h.latest(), 0);
+    expect(fast).toHaveBeenCalled();
+    const sources = h.sources.length;
+    await act(() => {
+      settings.set('performanceMode', 'accurate');
+    });
+    await settle();
+    expect(screen.getByTestId('detector-mode')).toHaveTextContent('accurate');
+    await emitFrame(h.latest(), 400);
+    expect(accurate).toHaveBeenCalledTimes(1);
+    // The camera session was not restarted.
+    expect(h.sources.length).toBe(sources);
+  });
+});

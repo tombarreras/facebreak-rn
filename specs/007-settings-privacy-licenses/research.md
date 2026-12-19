@@ -153,6 +153,50 @@ Tasks-stage assumptions (2026-12-19, unattended tasks stage).
   Analysis time; US3 Privacy; US4 Performance mode; US5 Licenses; US6 Premium Status and About; US7
   the In-app review switch. The "row set equals the layout table" test is completed in Polish, while
   the "no retired entry" assertion (FR-003) holds from US1 on.
+- **A-35 Implementation-stage assumptions (iteration 1).** Decisions made while building, none of
+  which changes a requirement:
+  - Each Settings row shows its current value as a sibling `Text` with testID `<row>-value`, so
+    Maestro can read the value without parsing the row's whole accessibility label.
+  - The choice and number dialogs render inside the Settings screen (A-27), not as separate routes;
+    the number dialog sits at the top of the screen so the keyboard never covers OK.
+  - `ReviewTrigger.sessionStarted(at?)` takes an optional start time so the test seam can seed
+    `reviewAppStartAgoMin`; production passes nothing and the trigger reads its clock.
+  - The fake review controls (`review-requests`, `review-streak`, `test-review-advance-hour`) are
+    rendered in the existing tappable test-controls area of both screens, next to the fake store
+    controls, and are absent from production by the release guard (`fake-review` surface).
+  - Share is counted through 005's `InteractionCounter`, which now reports each counted share to the
+    review trigger as `share`, so a share is never counted twice.
+  - "The classifier changed" is decided in `AppServices.choose` (the selected id before and after),
+    because only there are the saved selection and the premium lock both known; a locked choice
+    counts as an interaction that opens Premium, not as a change.
+  - The decimal separator for the number dialog comes from `Intl.NumberFormat` for the app's
+    locale, falling back to "." when Intl is missing; both "." and the locale separator are accepted.
+- **A-36 Empty pod licence texts fall back to the SPDX text.** Some pods' acknowledgements give a
+  licence type with an empty text; when the type is a known SPDX id the bundled
+  `scripts/licenses/texts/<id>.txt` is used, as A-20 does for npm packages.
+- **A-37 The contact email is enforced at prebuild, not at config evaluation** (A-17). A production
+  `app.config.ts` evaluation without `FACEBREAK_PRIVACY_EMAIL` uses the placeholder so `expo export`
+  (release guard) and `expo config` still work; the Android manifest and iOS Info.plist mods throw
+  for a production prebuild without a valid address, without echoing the value. Two 006 tests of the
+  production and debuggable configs now set the variable (named spec change, FR-040).
+- **A-38 Implementation notes for licences.** (a) `scripts/licenses/generate.test.ts` builds a
+  temporary fixture repository at test time instead of committing `scripts/licenses/__fixtures__/`,
+  because fixture `node_modules` directories are gitignored. (b) The release bundle is Hermes
+  bytecode, so `assert-bundled` looks for the generated list's marker strings (the `generatedFrom`
+  input and a platform entry id) rather than parsing JSON. (c) `settings-licenses.yaml` opens
+  `@babel/code-frame` instead of `react-native`: it is near the top of the alphabetical list, so the
+  flow does not scroll past hundreds of rows on slow emulators; it is an MIT npm entry like
+  `react-native`, so the check (licence name and full text shown) is the same.
+- **A-39 Pages enablement is left to the maintainer** (A-16, T061). Enabling Pages through
+  `gh api repos/.../pages` was refused by the unattended run's permission policy, so the workflow is
+  committed and the one-time "Settings → Pages → Source: GitHub Actions" step, plus the
+  `FACEBREAK_PRIVACY_EMAIL` repository variable, are listed in `docs/release-checklist.md` § Privacy.
+  The workflow's job has only `pages: write` and `id-token: write`; checkout of a public repository
+  needs no `contents: read`.
+- **A-40 Saved-selection tests look only at the selection key.** The review trigger now writes
+  `review.firstLaunchAt` on the first session (FR-070, FR-072), so 003's US5 tests in
+  `src/ui/live/classifiers-live.test.tsx` filter the store's writes to `selectedClassifier` before
+  asserting them (named spec change; the assertions about the selection are unchanged).
 
 ## §1 Settings model in the core
 
@@ -251,3 +295,20 @@ and clock (A-25); diagnostics fields (A-24). Seven flows (contracts/test-launch.
   - About uses 003's existing `framing.entertainment` and `framing.ancestry` strings unchanged.
   Decision: approved as written. Legal sign-off of the policy is not claimed; the notice is factual
   product description, and the release checklist leaves any legal review to the maintainer.
+- **2026-12-19, implement stage: Spanish Settings, privacy notice and About strings** (FR-014,
+  FR-040; packages/core/src/i18n/es.ts). Reviewed every new es string against its en source. Checked:
+  colour and size names match common Spanish UI usage ("Rojo", "Amarillo", "Muy grande"); the
+  privacy notice keeps every factual claim of the en text and adds none; refusal messages keep the
+  allowed ranges. Decision: approved as written.
+- **2026-12-19, implement stage: production dependency privacy review** (FR-040 to FR-043;
+  scripts/licenses/privacy-reviewed.json). Reviewed all 35 production dependencies for network use,
+  storage, identifiers and tracking. Checked: no analytics, ads or tracking SDK; network only through
+  the store billing library and user-initiated share; expo-store-review uses the platform review UI.
+  Google ML Kit's bundled face detector may send usage and diagnostics metrics to Google; this is
+  recorded in the dependency's note and in docs/release-checklist.md § Privacy as an item the
+  maintainer must reconcile with the store data declarations and the notice wording before release
+  (legal sign-off is not claimed). Decision: approved, with that release item.
+- **2026-12-19, implement stage: attribution wording** (FR-051, FR-052; assets/attributions.json).
+  Checked the two Flaticon credits against the native `icon attributions.txt` ("Crown icons created
+  by Freepik - Flaticon", "Face id icons created by inipagistudio - Flaticon") and the model credit
+  against A-21. Decision: approved as written.

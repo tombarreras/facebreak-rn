@@ -11,6 +11,8 @@ const CONTRACT = [
   ['unit', ['fast', 'full'], false, [], 'static'],
   ['release-guard', ['fast', 'full'], false, [], 'static'],
   ['secrets', ['fast', 'full'], false, [], 'static'],
+  // 007 contracts/licenses-build.md § Verify check.
+  ['licenses', ['fast', 'full'], false, [], 'static'],
   ['golden-preflight', ['fast', 'full'], false, [], 'android-build'],
   ['build-android', ['full'], false, [], 'android-build'],
   ['native-16kb', ['full'], false, ['build-android'], 'android-build'],
@@ -95,7 +97,7 @@ describe('CI jobs', () => {
   });
 
   it('puts the six static checks in the static job', () => {
-    expect(checksForJob('static').map((c) => c.id)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets']);
+    expect(checksForJob('static').map((c) => c.id)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets', 'licenses']);
   });
 });
 

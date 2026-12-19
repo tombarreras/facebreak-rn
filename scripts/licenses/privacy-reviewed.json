@@ -1,0 +1,145 @@
+{
+  "$comment": "007 FR-044, A-28: every production dependency, privacy-reviewed against FR-040 to FR-043 (no data collection, no tracking, store-only network). Add a dependency here only after re-checking the notice, the store declarations and docs/release-checklist.md § Privacy.",
+  "reviewed": {
+    "@expo/log-box": {
+      "date": "2026-12-19",
+      "note": "Development error overlay; no network use in release builds."
+    },
+    "@expo/metro-runtime": {
+      "date": "2026-12-19",
+      "note": "Metro bundle runtime; connects only to a local Metro server in development."
+    },
+    "@expo/vector-icons": {
+      "date": "2026-12-19",
+      "note": "Bundled icon fonts; no network."
+    },
+    "@facebreak/core": {
+      "date": "2026-12-19",
+      "note": "This repository's pure TypeScript core; no I/O."
+    },
+    "@react-native-ml-kit/face-detection": {
+      "date": "2026-12-19",
+      "note": "On-device face detection (bundled ML Kit model). ML Kit may send API usage metrics to Google; see the release checklist § Privacy."
+    },
+    "expo": {
+      "date": "2026-12-19",
+      "note": "Expo runtime; no telemetry in the app (EXPO_NO_TELEMETRY applies to the CLI only, the runtime has none)."
+    },
+    "expo-application": {
+      "date": "2026-12-19",
+      "note": "Reads the app version and build number from the bundle; no network."
+    },
+    "expo-asset": {
+      "date": "2026-12-19",
+      "note": "Bundled assets; no network for embedded assets."
+    },
+    "expo-build-properties": {
+      "date": "2026-12-19",
+      "note": "Build-time config plugin only."
+    },
+    "expo-constants": {
+      "date": "2026-12-19",
+      "note": "Reads the embedded app config; no network."
+    },
+    "expo-crypto": {
+      "date": "2026-12-19",
+      "note": "On-device hashing; no network."
+    },
+    "expo-dev-client": {
+      "date": "2026-12-19",
+      "note": "Development builds only (not in test or production builds); connects to a local Metro server."
+    },
+    "expo-file-system": {
+      "date": "2026-12-19",
+      "note": "Local app storage (settings, temporary images); no network."
+    },
+    "expo-font": {
+      "date": "2026-12-19",
+      "note": "Embedded fonts; no network."
+    },
+    "expo-image-picker": {
+      "date": "2026-12-19",
+      "note": "System photo picker and capture UI; no photo-library permission (004)."
+    },
+    "expo-linking": {
+      "date": "2026-12-19",
+      "note": "Opens URLs the user taps (hosted policy, mailto) in other apps."
+    },
+    "expo-router": {
+      "date": "2026-12-19",
+      "note": "Navigation; no network."
+    },
+    "expo-sharing": {
+      "date": "2026-12-19",
+      "note": "System share sheet; the user picks the receiving app (005)."
+    },
+    "expo-status-bar": {
+      "date": "2026-12-19",
+      "note": "Status bar styling; no network."
+    },
+    "expo-store-review": {
+      "date": "2026-12-19",
+      "note": "Asks the store or system to show its own review prompt; the app sends nothing (007 FR-074)."
+    },
+    "fast-png": {
+      "date": "2026-12-19",
+      "note": "PNG encoding and decoding in JS; no network."
+    },
+    "react": {
+      "date": "2026-12-19",
+      "note": "UI library; no network."
+    },
+    "react-dom": {
+      "date": "2026-12-19",
+      "note": "Web renderer required by Expo Router typing; not used on device."
+    },
+    "react-native": {
+      "date": "2026-12-19",
+      "note": "Runtime; no telemetry."
+    },
+    "react-native-fast-tflite": {
+      "date": "2026-12-19",
+      "note": "On-device TFLite inference of the bundled models; no network."
+    },
+    "react-native-gesture-handler": {
+      "date": "2026-12-19",
+      "note": "Touch gestures; no network."
+    },
+    "react-native-launch-arguments": {
+      "date": "2026-12-19",
+      "note": "Reads launch arguments (test builds); no network."
+    },
+    "react-native-nitro-image": {
+      "date": "2026-12-19",
+      "note": "On-device image buffers; no network."
+    },
+    "react-native-nitro-modules": {
+      "date": "2026-12-19",
+      "note": "Native module bridge; no network."
+    },
+    "react-native-reanimated": {
+      "date": "2026-12-19",
+      "note": "Animations; no network."
+    },
+    "react-native-safe-area-context": {
+      "date": "2026-12-19",
+      "note": "Safe-area insets; no network."
+    },
+    "react-native-screens": {
+      "date": "2026-12-19",
+      "note": "Native screens for navigation; no network."
+    },
+    "react-native-vision-camera": {
+      "date": "2026-12-19",
+      "note": "Camera frames processed on device; no recording, no audio, no network."
+    },
+    "react-native-vision-camera-worklets": {
+      "date": "2026-12-19",
+      "note": "Frame-processor worklets; no network."
+    },
+    "react-native-worklets": {
+      "date": "2026-12-19",
+      "note": "Worklet runtime; no network."
+    }
+  }
+}

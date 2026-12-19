@@ -1,0 +1,64 @@
+# 007 US5 (contracts/test-launch.md § Maestro flows; AC1, AC3, FR-051, FR-052, FR-054): the bundled
+# licence list shows the icon credits first, and an entry opens its full licence text. The flow opens
+# the first npm entry (an MIT package at the top of the list) rather than react-native, which sits
+# several hundred rows down (research A-38).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-licenses
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-licenses
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: settings-licenses
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: licenses-list
+    timeout: 10000
+- assertVisible:
+    text: ".*Face id.*"
+- assertVisible:
+    text: ".*inipagistudio.*"
+- assertVisible:
+    text: ".*Crown.*"
+- assertVisible:
+    text: ".*Freepik.*"
+- scrollUntilVisible:
+    element:
+      id: "license-npm:@babel/code-frame@.*"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "license-npm:@babel/code-frame@.*"
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: license-detail-text
+      text: "(?s).*MIT License.*"
+    timeout: 10000
+- assertVisible:
+    id: license-detail-licence
+    text: "MIT"
+- tapOn:
+    id: license-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: licenses-list
+    timeout: 5000
+- takeScreenshot: settings-licenses-end

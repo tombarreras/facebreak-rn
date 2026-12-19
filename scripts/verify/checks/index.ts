@@ -12,6 +12,7 @@ import { createGoldenDeviceCheck, createShareReferenceCheck, createStillOrientat
 import { goldenPreflight } from './golden-preflight.ts';
 import { releaseGuard } from '../release-guard/release-guard.ts';
 import { secrets } from './secrets.ts';
+import { licenses } from './licenses.ts';
 import { lint } from './lint.ts';
 import { native16kb } from './native-16kb.ts';
 import { permissionsAndroid, permissionsIos } from './permissions.ts';
@@ -25,6 +26,7 @@ export const RUNNERS: RunnerRegistry = {
   unit,
   'release-guard': releaseGuard,
   secrets,
+  licenses,
   'golden-preflight': (ctx) => goldenPreflight(ctx),
   'build-android': (ctx) => buildAndroid(ctx),
   'native-16kb': (ctx) => native16kb(ctx),

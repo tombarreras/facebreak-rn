@@ -2,7 +2,7 @@
 // the shared app services, the system picker and capture UI (or, in test builds, the scripted image
 // source), 002's camera permission and camera set. Production builds get the stubs of every
 // src/testing/ module (metro.config.js), so nothing here can inject anything there (FR-020).
-import { CONSTANT_SETTINGS, messagesFor } from '@facebreak/core';
+import { messagesFor } from '@facebreak/core';
 
 import { detectCameraSet } from '../../adapters/camera/camera-devices';
 import { visionCameraPermissions } from '../../adapters/camera/permissions';
@@ -11,6 +11,7 @@ import { createPickerImageSource } from '../../adapters/still/picker-image-sourc
 import { BUILT_FEATURES } from '../../config/built-features';
 import { createCameraEnvironment } from '../../testing/fake-camera-environment';
 import { createImageSource } from '../../testing/scripted-image-source';
+import { ReviewTestControls } from '../../testing/review-test-controls';
 import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillTestControls } from '../../testing/still-test-controls';
 import { testLocale } from '../../testing/test-locale';
@@ -33,7 +34,8 @@ export function createStillEnvironment(config: LaunchConfig): StillEnvironment {
     imageSource,
     permissions: camera.permissions,
     detectCameras: () => camera.detectCameras(),
-    settings: CONSTANT_SETTINGS,
+    // 007: the stored settings, shared by both screens (contracts/settings-core.md § Adapter).
+    settings: services.settings,
     messages: messagesFor(locale),
     locale,
     built: BUILT_FEATURES,
@@ -42,6 +44,7 @@ export function createStillEnvironment(config: LaunchConfig): StillEnvironment {
       <>
         <StillTestControls {...props} />
         <ShareTestDiagnostics services={share} />
+        <ReviewTestControls fake={services.reviewFake ?? null} trigger={services.reviewTrigger} />
       </>
     ),
     share: share.environment,

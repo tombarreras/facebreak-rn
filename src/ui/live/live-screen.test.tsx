@@ -623,3 +623,110 @@ describe('LiveScreen: premium notice (006 US5, US7)', () => {
     expect(screen.queryByTestId('premium-notice')).toBeNull();
   });
 });
+
+// 007 contracts/settings-ui.md § Entry points (tasks T028; FR-001, A-26).
+describe('LiveScreen: Settings gear (007 US1)', () => {
+  it('with settings built, the gear sits in the top end corner and opens Settings', async () => {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['settings']) });
+    const onOpenSettings = jest.fn();
+    await render(<LiveScreen env={h.env} onOpenSettings={onOpenSettings} />);
+    await settle();
+    expect(StyleSheet.flatten(screen.getByTestId('top-bar-end').props.style as object)).toMatchObject({ position: 'absolute', top: 8, end: 8 });
+    const gear = within(screen.getByTestId('top-bar-end')).getByTestId('settings-button');
+    expect(gear.props.accessibilityLabel).toBe('Settings');
+    await act(async () => fireEvent.press(gear));
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('no gear when settings is not built or there is no handler', async () => {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['settings']) });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    expect(screen.queryByTestId('settings-button')).toBeNull();
+    const plain = liveHarness();
+    await render(<LiveScreen env={plain.env} onOpenSettings={jest.fn()} />);
+    await settle();
+    expect(screen.queryByTestId('settings-button')).toBeNull();
+  });
+
+  it('a stored setting change applies to the overlay when the screen returns to focus (US1 AC3)', async () => {
+    const { SettingsController, MemoryPreferenceStore } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    const store = new MemoryPreferenceStore();
+    const settings = new SettingsController({}, store);
+    const h = liveHarness({ settings });
+    const view = await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    expect(StyleSheet.flatten(screen.getByTestId('face-box-line').props.style as object)).toMatchObject({ borderColor: '#00FF00', borderWidth: 5 });
+    await act(() => {
+      settings.set('boxColor', 'red');
+      settings.set('boxLineWidth', 10);
+    });
+    await view.rerender(<LiveScreen env={h.env} focused={false} />);
+    await settle();
+    await view.rerender(<LiveScreen env={h.env} focused />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 200);
+    expect(StyleSheet.flatten(screen.getByTestId('face-box-line').props.style as object)).toMatchObject({ borderColor: '#FF0000', borderWidth: 10 });
+  });
+});
+
+// 007 contracts/review.md § Wiring (T100; FR-071, A-11): every control reports its interaction.
+describe('LiveScreen: review interactions (007 US7)', () => {
+  const status = { get: () => 'free' as const, subscribe: () => () => undefined };
+
+  async function renderWithSpy() {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['gallery', 'take-picture', 'premium-status', 'settings']), premiumStatus: status });
+    const services = createAppServices({
+      catalogue: h.env.catalogue,
+      entitlements: h.env.entitlements,
+      loadModel: (name) => h.env.loadModel(name),
+      createDetector: (mode) => h.env.createDetector(mode),
+      ...(h.env.openPremium ? { openPremium: h.env.openPremium } : {}),
+    });
+    const interaction = jest.spyOn(services.review, 'interaction');
+    const chosen = jest.spyOn(services.review, 'classifierChosen');
+    await render(<LiveScreen env={{ ...h.env, services }} onOpenStill={jest.fn()} onOpenSettings={jest.fn()} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    return { interaction, chosen };
+  }
+
+  it('Gallery, Take Picture, lens switch, Premium indicator and the Settings gear each report their kind', async () => {
+    const { interaction } = await renderWithSpy();
+    const taps: [string, string][] = [
+      ['bar-gallery', 'gallery'],
+      ['bar-take-picture', 'takePicture'],
+      ['switch-lens', 'lensSwitch'],
+      ['premium-indicator', 'premium'],
+      ['settings-button', 'settings'],
+    ];
+    for (const [testID, kind] of taps) {
+      interaction.mockClear();
+      await act(async () => fireEvent.press(screen.getByTestId(testID)));
+      expect({ testID, calls: interaction.mock.calls }).toEqual({ testID, calls: [[kind]] });
+    }
+  });
+
+  it('opening and dismissing the classifier picker reports nothing (A-11); a different classifier is a change', async () => {
+    const { interaction, chosen } = await renderWithSpy();
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-picker')));
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-picker-backdrop', { includeHiddenElements: true })));
+    expect(interaction).not.toHaveBeenCalled();
+    expect(chosen).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-picker')));
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-option-gender')));
+    expect(chosen).toHaveBeenCalledWith({ changed: true, openPremium: false });
+  });
+
+  it('AppState changes and rotation report nothing (FR-071)', async () => {
+    const { interaction, chosen } = await renderWithSpy();
+    await setAppState('background');
+    await setAppState('active');
+    await layout(FRAME_H, FRAME_W);
+    expect(interaction).not.toHaveBeenCalled();
+    expect(chosen).not.toHaveBeenCalled();
+  });
+});

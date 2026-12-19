@@ -1,7 +1,8 @@
 # 004 US4 (contracts/test-launch.md § still-reclassify.yaml; FR-018, A-18): a classifier change on
 # the still screen re-classifies the photo, the choice is shared with the live screen, and a locked
 # classifier opens premium and keeps the result (since 006 premium is the Premium screen, so the flow
-# presses Back). (The Settings return step is added by 007, A-16.)
+# presses Back). 007 adds the Settings step deferred by 004 A-16: Settings opened from the still
+# screen, a new performance mode, and the result redrawn on return (004 §9).
 appId: com.thomasjbarrerasconsulting.faces.test
 name: still-reclassify
 ---
@@ -53,6 +54,28 @@ name: still-reclassify
       id: still-result
       text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
     timeout: 10000
+# 007 (004 A-16): Settings from the still screen; a new performance mode re-classifies on return.
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-performance-mode
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-option-accurate
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: still-screen
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Gender\\. (Female|Male) \\(\\d+%\\).*"
+    timeout: 30000
 # The selection is app-wide (FR-018).
 - tapOn:
     id: bar-live

@@ -1,0 +1,118 @@
+# 007 US6 (contracts/test-launch.md § Maestro flows; AC1-AC3, FR-030, FR-060, FR-061): the Premium
+# Status row shows 006's wording and opens the Premium screen; About shows the installed version and
+# build and the entertainment disclaimer. Repeated with entitlement premium for the premium wording.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-about
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: free
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-premium-status
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: settings-premium-status-value
+    text: "You are using the Free version"
+- tapOn:
+    id: settings-premium-status
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-screen
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: settings-about
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: settings-about
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: about-app-name
+      text: "FaceBreak"
+    timeout: 10000
+- assertVisible:
+    id: about-version
+    text: "Version .* \\(\\d+\\)"
+- assertVisible:
+    id: about-disclaimer-entertainment
+    text: "Just for fun!.*"
+- assertVisible:
+    id: about-disclaimer-ancestry
+    text: "A guess from a face, not a DNA test\\."
+- tapOn:
+    id: about-licenses
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: licenses-list
+    timeout: 10000
+- tapOn:
+    id: licenses-back
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: about-privacy
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: privacy-notice
+    timeout: 10000
+- tapOn:
+    id: privacy-back
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: about-back
+    waitToSettleTimeoutMs: 1000
+# Premium: the row shows the premium wording (US6 AC1).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: premium
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-premium-status
+    direction: DOWN
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: settings-premium-status-value
+      text: "You are using the Premium version"
+    timeout: 10000
+- takeScreenshot: settings-about-end

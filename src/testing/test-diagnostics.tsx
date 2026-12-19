@@ -1,7 +1,9 @@
 // Test-only diagnostics strip (002 research A-20, contracts/live-screen.md): 001's frame-source-id
-// and frame-count, plus active-lens, premium-requests and the live metrics. Production builds
+// and frame-count, plus active-lens, premium-requests and the live metrics; 007 adds the settings in
+// use as stable keys (overlay-style, detector-mode, averaging-window-s; A-24). Production builds
 // replace this module with src/testing-stub/test-diagnostics.tsx, which renders nothing.
-import type { Lens, LiveMetricsSnapshot } from '@facebreak/core';
+import type { Lens, LiveMetricsSnapshot, LiveSettings } from '@facebreak/core';
+import { analysisWindowMs, describeOverlayStyle } from '@facebreak/core';
 import { StyleSheet, Text, View } from 'react-native';
 
 /** Release-guard marker (scripts/verify/release-guard/surfaces.json): a runtime value. Do not remove or rename. */
@@ -13,9 +15,11 @@ export interface TestDiagnosticsProps {
   readonly lens: Lens | null;
   readonly premiumRequests: number;
   readonly metrics: LiveMetricsSnapshot;
+  /** 007 A-24: the settings in use (overlay-style, detector-mode, averaging-window-s). */
+  readonly settings?: LiveSettings;
 }
 
-export function TestDiagnostics({ sourceId, frameCount, lens, premiumRequests, metrics }: TestDiagnosticsProps) {
+export function TestDiagnostics({ sourceId, frameCount, lens, premiumRequests, metrics, settings }: TestDiagnosticsProps) {
   return (
     <View nativeID={TEST_DIAGNOSTICS_KIND} style={styles.strip} pointerEvents="none">
       <Text testID="frame-source-id" style={styles.text}>
@@ -36,6 +40,19 @@ export function TestDiagnostics({ sourceId, frameCount, lens, premiumRequests, m
       <Text testID="results-per-second" style={styles.text}>
         {metrics.resultsPerSecond.toFixed(1)}
       </Text>
+      {settings && (
+        <>
+          <Text testID="overlay-style" style={styles.text}>
+            {describeOverlayStyle(settings)}
+          </Text>
+          <Text testID="detector-mode" style={styles.text}>
+            {settings.performanceMode}
+          </Text>
+          <Text testID="averaging-window-s" style={styles.text}>
+            {String(analysisWindowMs(settings) / 1000)}
+          </Text>
+        </>
+      )}
     </View>
   );
 }

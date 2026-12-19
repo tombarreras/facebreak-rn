@@ -34,7 +34,7 @@ describe('planRun', () => {
       'golden-share-ios': 'fast mode',
       'e2e-ios': 'fast mode',
     });
-    expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets', 'golden-preflight']);
+    expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets', 'licenses', 'golden-preflight']);
   });
 
   it('full mode on a host without iOS marks every iOS check not-run, never run', () => {
@@ -98,9 +98,10 @@ describe('planRun', () => {
 });
 
 describe('planRun --job (009 contracts/verify-cli-amendments.md)', () => {
-  it('--job static runs the six static checks in full mode, with no platform', () => {
+  // 007 adds the licenses check to the static job (a spec change: seven static checks).
+  it('--job static runs the seven static checks in full mode, with no platform', () => {
     const plan = planRun({ mode: 'fast', host: windows, job: 'static' });
-    expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets']);
+    expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets', 'licenses']);
     expect(plan.mode).toBe('full');
     expect(plan.job).toBe('static');
     expect(plan.platform).toBeUndefined();

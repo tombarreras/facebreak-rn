@@ -13,7 +13,8 @@ export interface UseAnnouncementsOptions {
   readonly now?: () => number;
 }
 
-function announce(text: string | null | undefined): void {
+/** 002's announcement helper (FR-042): one polite announcement; 007's number dialog uses it too. */
+export function announce(text: string | null | undefined): void {
   if (text) AccessibilityInfo.announceForAccessibilityWithOptions(text, { queue: true });
 }
 

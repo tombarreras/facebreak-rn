@@ -1,0 +1,54 @@
+# Hosted privacy policy (007 contracts/privacy.md § Hosted page; FR-041, A-16, A-18). Renders the
+# core's privacy notice to static HTML and deploys it to GitHub Pages at
+# https://tombarreras.github.io/facebreak-rn/privacy/. Third-party actions are pinned by full commit
+# SHA, with the release tag in a comment, like ci.yml.
+name: privacy-policy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/core/src/privacy/**
+      - packages/core/src/i18n/en.ts
+      - scripts/privacy/**
+  workflow_dispatch:
+
+concurrency:
+  group: privacy-policy
+  cancel-in-progress: false
+
+permissions:
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Require the contact email
+        env:
+          FACEBREAK_PRIVACY_EMAIL: ${{ vars.FACEBREAK_PRIVACY_EMAIL }}
+        run: |
+          if [ -z "$FACEBREAK_PRIVACY_EMAIL" ]; then
+            echo "::error::Set the repository variable FACEBREAK_PRIVACY_EMAIL (the developer contact email) before publishing the privacy policy."
+            exit 1
+          fi
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+      - name: Build the privacy page
+        env:
+          FACEBREAK_PRIVACY_EMAIL: ${{ vars.FACEBREAK_PRIVACY_EMAIL }}
+        run: node scripts/privacy/build-page.ts
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: artifacts/privacy-site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

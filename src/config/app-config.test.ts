@@ -3,6 +3,8 @@ import type { ConfigContext } from 'expo/config';
 import type { AndroidConfig } from 'expo/config-plugins';
 
 import { generateKeyPairSync } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import appConfig, {
   addPlayPublicKey,
@@ -13,6 +15,10 @@ import appConfig, {
   makeApplicationDebuggable,
   PLAY_PUBLIC_KEY_ENV,
   PLAY_PUBLIC_KEY_META_DATA,
+  PRIVACY_EMAIL_ENV,
+  PRIVACY_EMAIL_PLACEHOLDER,
+  PRIVACY_POLICY_URL,
+  privacyContactEmail,
   withDebuggableTestBuild,
 } from '../../app.config';
 
@@ -129,7 +135,8 @@ describe('app.config.ts', () => {
   it('makes only the test build debuggable (the manifest mods set android:debuggable on the test variant only)', async () => {
     expect((await runManifestMods(evaluate('test'))).manifest.application?.[0]?.$['android:debuggable']).toBe('true');
     for (const variant of ['production', 'development', undefined]) {
-      const manifest = await runManifestMods(evaluate(variant), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY });
+      // 007 A-17: production prebuilds also need the privacy contact email.
+      const manifest = await runManifestMods(evaluate(variant), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY, [PRIVACY_EMAIL_ENV]: 'someone@example.com' });
       expect(manifest.manifest.application?.[0]?.$).not.toHaveProperty('android:debuggable');
     }
   });
@@ -247,7 +254,8 @@ describe('app.config.ts withPlayPublicKey (006)', () => {
   });
 
   it('production with a valid key: exactly one meta-data entry', async () => {
-    const manifest = await runManifestMods(evaluate('production'), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY });
+    // Since 007 (A-17) a production prebuild also needs the privacy contact email.
+    const manifest = await runManifestMods(evaluate('production'), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY, [PRIVACY_EMAIL_ENV]: 'someone@example.com' });
     expect(keyEntries(manifest)).toEqual([{ $: { 'android:name': 'com.thomasjbarrerasconsulting.faces.PLAY_PUBLIC_KEY', 'android:value': SYNTHETIC_KEY } }]);
     expect(keyEntries(addPlayPublicKey(manifest, 'production', SYNTHETIC_KEY))).toHaveLength(1);
   });
@@ -266,5 +274,166 @@ describe('app.config.ts withPlayPublicKey (006)', () => {
     } finally {
       if (saved !== undefined) process.env[PLAY_PUBLIC_KEY_ENV] = saved;
     }
+  });
+});
+
+// 007 contracts/privacy.md § Configuration and § iOS privacy manifest (T048; FR-040, FR-043, A-16, A-17, A-29).
+describe('app.config.ts privacy (007)', () => {
+  function withEnv<T>(env: Record<string, string | undefined>, run: () => T): T {
+    const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
+    for (const [name, value] of Object.entries(env)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    try {
+      return run();
+    } finally {
+      for (const [name, value] of Object.entries(saved)) {
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
+      }
+    }
+  }
+
+  it('the policy URL is https and ends in /privacy/', () => {
+    expect(PRIVACY_POLICY_URL).toMatch(/^https:\/\/.+\/privacy\/$/);
+  });
+
+  it.each([
+    ['missing', undefined],
+    ['invalid', 'not-an-address'],
+    ['with spaces', 'some one@example.com'],
+  ])('production with the email %s: throws without echoing the value', (_name, value) => {
+    let error: unknown;
+    try {
+      privacyContactEmail('production', value);
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toMatch(/FACEBREAK_PRIVACY_EMAIL/);
+    if (value) expect((error as Error).message).not.toContain(value);
+  });
+
+  it('production with a valid email returns it', () => {
+    expect(privacyContactEmail('production', 'someone@example.com')).toBe('someone@example.com');
+  });
+
+  it.each(['test', 'development'] as const)('%s without an email uses the placeholder', (variant) => {
+    expect(privacyContactEmail(variant, undefined)).toBe(PRIVACY_EMAIL_PLACEHOLDER);
+    expect(PRIVACY_EMAIL_PLACEHOLDER).toBe('privacy@example.invalid');
+  });
+
+  it.each(['development', 'test', 'production'])('%s: extra carries the policy URL and the contact email', (variant) => {
+    const config = withEnv({ [PRIVACY_EMAIL_ENV]: 'someone@example.com' }, () => evaluate(variant));
+    expect(config.extra?.privacyPolicyUrl).toBe(PRIVACY_POLICY_URL);
+    expect(config.extra?.privacyContactEmail).toBe('someone@example.com');
+  });
+
+  it('test without the variable: extra carries the placeholder', () => {
+    const config = withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => evaluate('test'));
+    expect(config.extra?.privacyContactEmail).toBe(PRIVACY_EMAIL_PLACEHOLDER);
+  });
+
+  it('a production prebuild without the email fails (Android manifest mod), with the Play key present', async () => {
+    const config = withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => evaluate('production'));
+    await expect(runManifestMods(config, { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY, [PRIVACY_EMAIL_ENV]: undefined })).rejects.toThrow(/FACEBREAK_PRIVACY_EMAIL/);
+  });
+
+  it('a production prebuild without the email fails (iOS Info.plist mod)', async () => {
+    const config = withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => evaluate('production')) as unknown as { mods?: { ios?: { infoPlist?: (c: unknown) => Promise<unknown> } } };
+    const mod = config.mods?.ios?.infoPlist;
+    expect(mod).toBeDefined();
+    await expect(withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => mod!({ ...config, modResults: {}, modRequest: { platform: 'ios', modName: 'infoPlist' } }))).rejects.toThrow(/FACEBREAK_PRIVACY_EMAIL/);
+  });
+
+  it('evaluating the production config (as expo export does) does not need the email', () => {
+    expect(() => withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => evaluate('production'))).not.toThrow();
+  });
+
+  it.each(['development', 'test', 'production'])('%s: the iOS privacy manifest declares no tracking and no collected data', (variant) => {
+    const manifests = evaluate(variant).ios?.privacyManifests;
+    expect(manifests?.NSPrivacyTracking).toBe(false);
+    expect(manifests?.NSPrivacyTrackingDomains).toEqual([]);
+    expect(manifests?.NSPrivacyCollectedDataTypes).toEqual([]);
+    const reasons = Object.fromEntries((manifests?.NSPrivacyAccessedAPITypes ?? []).map((entry) => [entry.NSPrivacyAccessedAPIType, entry.NSPrivacyAccessedAPITypeReasons]));
+    expect(reasons).toEqual({
+      NSPrivacyAccessedAPICategoryUserDefaults: ['CA92.1'],
+      NSPrivacyAccessedAPICategoryFileTimestamp: ['C617.1'],
+      NSPrivacyAccessedAPICategorySystemBootTime: ['35F9.1'],
+      NSPrivacyAccessedAPICategoryDiskSpace: ['E174.1'],
+    });
+  });
+});
+
+// 007 contracts/licenses-build.md § Native hooks (T077): plugins/with-license-report.ts.
+describe('plugins/with-license-report (007)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const plugin = require('../../plugins/with-license-report.ts') as typeof import('../../plugins/with-license-report');
+  const { addGradleApply, addIosBuildPhase, GRADLE_APPLY_LINE, IOS_BUNDLE_PHASE_NAME, IOS_PHASE_NAME, IOS_PHASE_SCRIPT } = plugin;
+
+  it.each(['development', 'test', 'production'])('%s: registers the Gradle and Xcode mods', (variant) => {
+    const env = process.env as Record<string, string | undefined>;
+    const saved = env.FACEBREAK_PRIVACY_EMAIL;
+    env.FACEBREAK_PRIVACY_EMAIL = 'someone@example.com';
+    try {
+      const config = evaluate(variant) as unknown as { mods?: { android?: Record<string, unknown>; ios?: Record<string, unknown> } };
+      expect(typeof config.mods?.android?.appBuildGradle).toBe('function');
+      expect(typeof config.mods?.android?.dangerous).toBe('function');
+      expect(typeof config.mods?.ios?.xcodeproj).toBe('function');
+    } finally {
+      if (saved === undefined) delete env.FACEBREAK_PRIVACY_EMAIL;
+      else env.FACEBREAK_PRIVACY_EMAIL = saved;
+    }
+  });
+
+  it('appends the apply line to android/app/build.gradle once', () => {
+    const once = addGradleApply('apply plugin: "com.android.application"\n');
+    expect(once).toBe(`apply plugin: "com.android.application"\n\n${GRADLE_APPLY_LINE}\n`);
+    expect(addGradleApply(once)).toBe(once);
+  });
+
+  it('the Gradle script makes preBuild and every createBundle*JsAndAssets task depend on facebreakLicenseReport', () => {
+    const gradle = readFileSync(join(__dirname, '..', '..', 'scripts', 'licenses', 'android-licenses.gradle'), 'utf8');
+    expect(gradle).toMatch(/tasks\.register\("facebreakLicenseReport"\)/);
+    expect(gradle).toMatch(/configurations\.getByName\("releaseRuntimeClasspath"\)/);
+    expect(gradle).toMatch(/MavenModule, MavenPomArtifact/);
+    expect(gradle).toMatch(/tasks\.named\("preBuild"\)\.configure \{ dependsOn\(facebreakLicenseReport\) \}/);
+    expect(gradle).toMatch(/it\.name\.startsWith\("createBundle"\) && it\.name\.endsWith\("JsAndAssets"\)/);
+    expect(gradle).toMatch(/"--platform", "android", "--maven-report"/);
+  });
+
+  function fakeXcodeProject(phases: { value: string; comment: string }[]) {
+    const target = { buildPhases: phases };
+    const added: { type: string; comment: string; options: Record<string, unknown> }[] = [];
+    return {
+      phases,
+      added,
+      project: {
+        getFirstTarget: () => ({ uuid: 'APP', firstTarget: target }),
+        pbxNativeTargetSection: () => ({ APP: target, APP_comment: 'FaceBreak' }),
+        addBuildPhase(_files: string[], type: string, comment: string, _target: string, options: Record<string, unknown>) {
+          added.push({ type, comment, options });
+          target.buildPhases.push({ value: 'NEW', comment });
+          return { uuid: 'NEW' };
+        },
+      },
+    };
+  }
+
+  it('adds the "Generate licence list" phase immediately before the React Native bundle phase, once', () => {
+    const fake = fakeXcodeProject([
+      { value: 'A', comment: '[CP] Check Pods Manifest.lock' },
+      { value: 'B', comment: 'Sources' },
+      { value: 'C', comment: IOS_BUNDLE_PHASE_NAME },
+      { value: 'D', comment: 'Resources' },
+    ]);
+    addIosBuildPhase(fake.project);
+    addIosBuildPhase(fake.project);
+    expect(fake.phases.map((p) => p.comment)).toEqual(['[CP] Check Pods Manifest.lock', 'Sources', IOS_PHASE_NAME, IOS_BUNDLE_PHASE_NAME, 'Resources']);
+    expect(fake.added).toEqual([{ type: 'PBXShellScriptBuildPhase', comment: IOS_PHASE_NAME, options: { shellPath: '/bin/sh', shellScript: IOS_PHASE_SCRIPT } }]);
+    expect(IOS_PHASE_SCRIPT).toContain('scripts/licenses/generate.ts" --platform ios');
+    expect(IOS_PHASE_SCRIPT).toContain('Pods-$TARGET_NAME-acknowledgements.plist');
+    expect(IOS_PHASE_SCRIPT).toContain('Podfile.lock');
   });
 });

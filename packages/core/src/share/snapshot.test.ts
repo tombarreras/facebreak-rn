@@ -17,7 +17,7 @@ import { frame } from './test-data.ts';
 const BUILT: ReadonlySet<BuiltFeature> = new Set(['share']);
 const AGE = CATALOGUE.find((c) => c.id === 'age')!;
 const ANCESTRY = CATALOGUE.find((c) => c.id === 'ancestry')!;
-const SETTINGS = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPx: 7, textColor: '#00FF00', fontScale: 1.5 };
+const SETTINGS = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPt: 7, textColor: '#00FF00', fontScale: 1.5 };
 
 function liveView(overrides: Partial<LiveViewState> = {}): LiveViewState {
   const f = frame(480, 360, 42);
@@ -102,7 +102,7 @@ describe('liveShareSnapshot (FR-005, FR-006, FR-008, FR-009)', () => {
     expect(snapshot.classifierName).toBe('Age');
     expect(snapshot.framing).toEqual([{ key: 'framing.entertainment', text: EN('framing.entertainment') }]);
     expect(snapshot.headerTemplate).toBe(EN('share.header'));
-    expect(snapshot.style).toEqual({ boxColor: '#FF0000', boxWidthPx: 7, textColor: '#00FF00', fontScale: 1.5 });
+    expect(snapshot.style).toEqual({ boxColor: '#FF0000', boxWidthPt: 7, textColor: '#00FF00', fontScale: 1.5 });
     expect(snapshot.viewSize).toEqual({ width: 360, height: 640 });
     expect(snapshot.pixelRatio).toBe(3);
     expect(snapshot.direction).toBe('ltr');
@@ -176,6 +176,6 @@ describe('stillShareSnapshot (FR-005, FR-007, FR-009)', () => {
     expect(snapshot.lines).toBe(view.lines);
     expect(snapshot.viewSize).toEqual({ width: 300, height: 400 });
     expect(snapshot.pixelRatio).toBe(2);
-    expect(snapshot.style.boxWidthPx).toBe(7);
+    expect(snapshot.style.boxWidthPt).toBe(7);
   });
 });

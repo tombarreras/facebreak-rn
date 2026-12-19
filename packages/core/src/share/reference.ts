@@ -50,7 +50,7 @@ const PHONE: Size = { width: 360, height: 640 };
 const PIXEL_RATIO = 2;
 const style = (fontScale = DEFAULT_LIVE_SETTINGS.fontScale) => ({
   boxColor: DEFAULT_LIVE_SETTINGS.boxColor,
-  boxWidthPx: DEFAULT_LIVE_SETTINGS.boxWidthPx,
+  boxWidthPt: DEFAULT_LIVE_SETTINGS.boxWidthPt,
   textColor: DEFAULT_LIVE_SETTINGS.textColor,
   fontScale,
 });

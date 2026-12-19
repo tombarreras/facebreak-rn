@@ -6,6 +6,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { generateFixtureMap } from '../../fixtures/generate-map.ts';
+import { assertBundled } from '../../licenses/assert-bundled.ts';
 import type { CheckContext, CheckOutcome } from '../types.ts';
 import { exited, nodeTool } from './tool.ts';
 
@@ -56,6 +57,8 @@ export function simulatorArchOrder(podNames: readonly string[]): readonly ('arm6
 
 export interface BuildIosDeps {
   readonly list?: (dir: string) => string[];
+  /** 007 A-32: problems with the licence list in the built app (scripts/licenses/assert-bundled.ts). */
+  readonly assertBundled?: (appPath: string, platform: 'android' | 'ios') => string[];
 }
 
 export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Promise<CheckOutcome> {
@@ -89,6 +92,9 @@ export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Prom
       const app = findApp(join(derivedData, 'Build', 'Products', 'Release-iphonesimulator'), deps.list);
       if (!app) return { status: 'fail', reason: 'xcodebuild succeeded but no .app was found' };
       ctx.log(`[build-ios] built ${app} for ${arch}${attempts.length > 0 ? ` after ${attempts.join('; ')}` : ''}\n`);
+      // 007 FR-050, A-32: the app must carry the iOS licence list, not prepare's js-only one.
+      const licenceProblems = (deps.assertBundled ?? assertBundled)(app, 'ios');
+      if (licenceProblems.length > 0) return { status: 'fail', reason: `licence list: ${licenceProblems[0] ?? ''}`, details: licenceProblems };
       return { status: 'pass', details: [ctx.rel(app)] };
     }
     const error = build.output.split(/\r?\n/).find((l) => /error:/.test(l))?.trim() ?? build.tail.split('\n').at(-1) ?? '';

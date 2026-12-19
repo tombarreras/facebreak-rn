@@ -1,0 +1,51 @@
+# 007 US4 (contracts/test-launch.md § Maestro flows; AC1, FR-021): the performance mode applies to the
+# next frames without restarting the session; the detector in use is observed through detector-mode.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-detection
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: detector-mode
+      text: "fast"
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- assertVisible:
+    id: settings-performance-mode-value
+    text: "Fast and accurate"
+- tapOn:
+    id: settings-performance-mode
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-option-accurate
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-performance-mode-value
+      text: "Slow and even more accurate"
+    timeout: 5000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: detector-mode
+      text: "accurate"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Apparent age.*"
+    timeout: 30000
+- takeScreenshot: settings-detection-end

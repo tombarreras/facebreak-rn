@@ -1,0 +1,65 @@
+# 007 US3 (contracts/test-launch.md § Maestro flows; AC1, AC2, SC-004): the privacy notice is complete
+# with the device offline (on Android the flow turns airplane mode on, as live-offline does;
+# onFlowComplete turns it off again even when a step fails). Maestro cannot switch networking off on
+# the iOS simulator, so there the same notice is checked with the network on; the Jest test asserts the
+# screen makes no network request.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-privacy
+onFlowComplete:
+  - runFlow:
+      when:
+        platform: Android
+      commands:
+        - setAirplaneMode: disabled
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - setAirplaneMode: enabled
+      # adb can drop for a moment when airplane mode switches on (002 research A-CI-4).
+      - runScript: ../scripts/wait-for-adb.js
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-privacy
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: settings-privacy
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: privacy-notice
+    timeout: 10000
+- assertVisible:
+    text: ".*never leave your device.*"
+- assertVisible:
+    text: ".*no advertising, no analytics and no tracking.*"
+- scrollUntilVisible:
+    element:
+      id: privacy-view-online
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: privacy-section-contact
+- tapOn:
+    id: privacy-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-screen
+    timeout: 5000
+- takeScreenshot: settings-privacy-end

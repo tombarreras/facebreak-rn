@@ -1,6 +1,8 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 import type { AndroidConfig, ConfigPlugin } from 'expo/config-plugins';
-import { withAndroidManifest } from 'expo/config-plugins';
+import { withAndroidManifest, withInfoPlist } from 'expo/config-plugins';
+
+import { withLicenseReport } from './plugins/with-license-report.ts';
 
 // Build variants (research §3). The default is production so that a build without APP_VARIANT
 // can never contain test-only code.
@@ -137,7 +139,60 @@ export function withPlayPublicKey(variant: AppVariant, readKey: () => string | u
     });
 }
 
-export default function appConfig({ config }: ConfigContext): ExpoConfig {
+/** 007 contracts/privacy.md § Configuration (A-16, A-17): the hosted policy and the developer contact. */
+export const PRIVACY_POLICY_URL = 'https://tombarreras.github.io/facebreak-rn/privacy/';
+export const PRIVACY_EMAIL_ENV = 'FACEBREAK_PRIVACY_EMAIL';
+export const PRIVACY_EMAIL_PLACEHOLDER = 'privacy@example.invalid';
+export const PRIVACY_EMAIL_REQUIRED = 'FACEBREAK_PRIVACY_EMAIL must be a valid email address for production builds (007 FR-040, A-17)';
+
+/** A plain mailbox address: one @, no spaces, a dotted domain. */
+export function isEmailAddress(value: string | undefined): value is string {
+  return value !== undefined && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+/**
+ * The privacy contact shown in the notice. Production requires a valid address (the error never
+ * echoes the value); test and development builds use the placeholder unless a valid one is set.
+ */
+export function privacyContactEmail(variant: AppVariant, value: string | undefined): string {
+  if (isEmailAddress(value)) return value.trim();
+  if (variant === 'production') throw new Error(PRIVACY_EMAIL_REQUIRED);
+  return PRIVACY_EMAIL_PLACEHOLDER;
+}
+
+/**
+ * 007 A-17: a production prebuild fails without a valid contact email, like 006's Play key. The
+ * check runs in the native mods (prebuild) rather than when the config is read, so a production
+ * `expo export` (the release guard's bundle check) still works; that export is never shipped.
+ */
+export function withPrivacyEmailRequired(variant: AppVariant, readEmail: () => string | undefined): ConfigPlugin {
+  return (config) =>
+    withInfoPlist(
+      withAndroidManifest(config, (c) => {
+        privacyContactEmail(variant, readEmail());
+        return c;
+      }),
+      (c) => {
+        privacyContactEmail(variant, readEmail());
+        return c;
+      },
+    );
+}
+
+/** 007 FR-043, A-29: the iOS privacy manifest. No tracking, no collected data, required-reason APIs only. */
+export const IOS_PRIVACY_MANIFESTS = {
+  NSPrivacyTracking: false,
+  NSPrivacyTrackingDomains: [] as string[],
+  NSPrivacyCollectedDataTypes: [] as { NSPrivacyCollectedDataType: string; NSPrivacyCollectedDataTypeLinked: boolean; NSPrivacyCollectedDataTypeTracking: boolean; NSPrivacyCollectedDataTypePurposes: string[] }[],
+  NSPrivacyAccessedAPITypes: [
+    { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults', NSPrivacyAccessedAPITypeReasons: ['CA92.1'] },
+    { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp', NSPrivacyAccessedAPITypeReasons: ['C617.1'] },
+    { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime', NSPrivacyAccessedAPITypeReasons: ['35F9.1'] },
+    { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryDiskSpace', NSPrivacyAccessedAPITypeReasons: ['E174.1'] },
+  ],
+};
+
+export default function appConfig({ config, projectRoot }: ConfigContext): ExpoConfig {
   // Expo's and Node's ProcessEnv declarations conflict and make indexed access `any`, so read
   // the environment through an explicit record type.
   const env = process.env as Record<string, string | undefined>;
@@ -149,6 +204,8 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
 
   // CI's iOS test build compiles C, C++ and Objective-C through ccache (009 FR-036, research R-9).
   // Only CI sets FACEBREAK_IOS_CCACHE, and never for production.
+  // Production without a valid address fails at prebuild (withPrivacyEmailRequired below).
+  const contactEmail = privacyContactEmail(variant === 'production' && !isEmailAddress(env[PRIVACY_EMAIL_ENV]) ? 'test' : variant, env[PRIVACY_EMAIL_ENV]);
   const iosCcache = variant === 'test' && env.FACEBREAK_IOS_CCACHE === '1';
   const plugins: NonNullable<ExpoConfig['plugins']> = [
     'expo-router',
@@ -180,14 +237,20 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       infoPlist: {
         NSCameraUsageDescription: CAMERA_USAGE_DESCRIPTION,
       },
+      privacyManifests: IOS_PRIVACY_MANIFESTS,
     },
     plugins,
     extra: {
       ...config.extra,
       appVariant: variant,
+      privacyPolicyUrl: PRIVACY_POLICY_URL,
+      privacyContactEmail: contactEmail,
     },
   };
   // A function plugin is applied directly: ExpoConfig['plugins'] holds only named plugins.
-  const withKey = withPlayPublicKey(variant, () => env[PLAY_PUBLIC_KEY_ENV])(result);
-  return variant === 'test' ? withDebuggableTestBuild(withKey) : withKey;
+  const withEmail = withPrivacyEmailRequired(variant, () => env[PRIVACY_EMAIL_ENV])(result);
+  const withKey = withPlayPublicKey(variant, () => env[PLAY_PUBLIC_KEY_ENV])(withEmail);
+  // 007 FR-050: the native licence-list hooks, for every variant.
+  const withLicences = withLicenseReport(projectRoot ?? process.cwd())(withKey);
+  return variant === 'test' ? withDebuggableTestBuild(withLicences) : withLicences;
 }

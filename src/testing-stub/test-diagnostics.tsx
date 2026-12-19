@@ -1,6 +1,6 @@
 // Production replacement for src/testing/test-diagnostics.tsx (metro.config.js, 001 research A-34).
 // Same exports; renders nothing.
-import type { Lens, LiveMetricsSnapshot } from '@facebreak/core';
+import type { Lens, LiveMetricsSnapshot, LiveSettings } from '@facebreak/core';
 
 /** Not the test-only marker: production bundles must never contain it. */
 export const TEST_DIAGNOSTICS_KIND = 'test-diagnostics-stub';
@@ -11,6 +11,8 @@ export interface TestDiagnosticsProps {
   readonly lens: Lens | null;
   readonly premiumRequests: number;
   readonly metrics: LiveMetricsSnapshot;
+  /** 007 A-24: the settings in use (overlay-style, detector-mode, averaging-window-s). */
+  readonly settings?: LiveSettings;
 }
 
 export function TestDiagnostics(_props: TestDiagnosticsProps) {

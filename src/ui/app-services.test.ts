@@ -287,3 +287,128 @@ describe('AppServices premium lost (006 T079, US7)', () => {
     expect(services.selection.selectedId).toBe('ancestry');
   });
 });
+
+describe('AppServices settings (007 contracts/settings-core.md § Adapter; tasks T012)', () => {
+  afterEach(() => resetAppServices());
+
+  it('builds one SettingsController from the synchronous read, before the first frame (A-8, SC-002)', () => {
+    const preferences = new MemoryPreferenceStore({ 'settings.boxColor': 'red', 'settings.boxLineWidth': '12' });
+    const readAll = jest.spyOn(preferences, 'readAllSync');
+    const services = getAppServices(() => createAppServices(deps({ preferences })));
+    // No await: the value is there synchronously.
+    expect(services.settings.get().boxColor).toBe('#FF0000');
+    expect(services.settings.get().boxWidthPt).toBe(12);
+    expect(readAll).toHaveBeenCalledTimes(1);
+    expect(getAppServices(() => createAppServices(deps())).settings).toBe(services.settings);
+  });
+
+  it('writes changes to the preference store', async () => {
+    const preferences = new MemoryPreferenceStore();
+    const services = createAppServices(deps({ preferences }));
+    services.settings.set('fontColor', 'yellow');
+    await Promise.resolve();
+    expect(preferences.writes).toContainEqual({ key: 'settings.fontColor', value: 'yellow' });
+  });
+
+  it('uses the defaults when the store cannot be read synchronously', () => {
+    const preferences = new MemoryPreferenceStore({ 'settings.boxColor': 'red' });
+    jest.spyOn(preferences, 'readAllSync').mockImplementation(() => {
+      throw new Error('unreadable');
+    });
+    const services = createAppServices(deps({ preferences }));
+    expect(services.settings.values().boxColor).toBe('green');
+    const plain = createAppServices(deps({ preferences: { read: () => Promise.resolve(null), write: () => Promise.resolve() } }));
+    expect(plain.settings.values().boxColor).toBe('green');
+  });
+});
+
+// 007 contracts/review.md § Wiring (T104 services part; FR-070 to FR-073).
+describe('AppServices review trigger (007)', () => {
+  afterEach(() => resetAppServices());
+
+  const HOUR = 3_600_000;
+  const NOW = 1_800_000_000_000;
+  const SIX = ['emotions', 'gender', 'hair-color', 'eye-color', 'face-shape', 'hair-style'];
+
+  function reviewServices(options: { stored?: Record<string, string>; seeded?: boolean } = {}) {
+    let now = NOW;
+    const clock = { now: () => now };
+    const port = { request: jest.fn(() => Promise.resolve()) };
+    const preferences = new MemoryPreferenceStore(options.stored ?? {});
+    const services = createAppServices(
+      deps({
+        preferences,
+        review: {
+          port,
+          clock,
+          ...(options.seeded === false ? {} : { snapshot: { 'review.firstLaunchAt': String(NOW - 2 * HOUR) }, appStartAt: NOW - 10 * 60_000 }),
+        },
+      }),
+    );
+    return { services, port, preferences, advance: (ms: number) => (now += ms) };
+  }
+
+  it('starts one trigger per cold start, with a zero streak, and records the first launch', async () => {
+    const { services, preferences } = reviewServices({ seeded: false });
+    expect(services.reviewTrigger.streak).toBe(0);
+    await Promise.resolve();
+    expect(await preferences.read('review.firstLaunchAt')).toBe(String(NOW));
+    expect(getAppServices(() => services).reviewTrigger).toBe(getAppServices(() => createAppServices(deps())).reviewTrigger);
+  });
+
+  it('six different classifiers ask the review port once (US7 AC1)', async () => {
+    const { services, port } = reviewServices();
+    await services.startSelection();
+    for (const id of SIX) services.choose(id);
+    expect(port.request).toHaveBeenCalledTimes(1);
+    expect(services.reviewTrigger.streak).toBe(0);
+  });
+
+  it('choosing the current classifier does not count (A-11)', async () => {
+    const { services, port } = reviewServices();
+    await services.startSelection();
+    services.choose('emotions');
+    services.choose('emotions');
+    expect(services.reviewTrigger.streak).toBe(1);
+    expect(port.request).not.toHaveBeenCalled();
+  });
+
+  it('a Share tap (005 InteractionCounter) starts the streak again (FR-071)', async () => {
+    const { services } = reviewServices();
+    await services.startSelection();
+    services.choose('emotions');
+    services.choose('gender');
+    services.interactions.nonClassifierInteraction();
+    expect(services.reviewTrigger.streak).toBe(0);
+  });
+
+  it('a locked classifier starts the streak again', async () => {
+    const { services } = reviewServices();
+    await services.startSelection();
+    services.choose('emotions');
+    expect(services.choose('character-flaws')).toEqual({ openedPremium: true });
+    expect(services.reviewTrigger.streak).toBe(0);
+  });
+
+  it('the In-App review setting turned off: never asks (FR-016)', async () => {
+    const { services, port } = reviewServices();
+    services.settings.set('inAppReview', false);
+    await services.startSelection();
+    for (const id of SIX) services.choose(id);
+    expect(port.request).not.toHaveBeenCalled();
+  });
+
+  it('a fresh install (first launch now) does not ask within the first hour', async () => {
+    const { services, port, advance } = reviewServices({ seeded: false });
+    advance(30 * 60_000);
+    await services.startSelection();
+    for (const id of SIX) services.choose(id);
+    expect(port.request).not.toHaveBeenCalled();
+  });
+
+  it('without a review setup, the system clock and no port are used', () => {
+    const services = createAppServices(deps());
+    expect(services.reviewFake).toBeNull();
+    expect(() => services.review.interaction('button')).not.toThrow();
+  });
+});

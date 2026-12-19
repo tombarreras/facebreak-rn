@@ -36,3 +36,25 @@ describe('TestDiagnostics production stub', () => {
     expect(stub.TEST_DIAGNOSTICS_KIND).not.toMatch(/^FACEBREAK_/);
   });
 });
+
+// 007 A-24 (tasks T029, T041, T067).
+describe('TestDiagnostics settings fields (007)', () => {
+  it('shows overlay-style, detector-mode and averaging-window-s from the settings in use and updates on change', async () => {
+    const { DEFAULT_LIVE_SETTINGS } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    const view = await render(<TestDiagnostics sourceId="x" frameCount={0} lens={null} premiumRequests={0} metrics={EMPTY_METRICS} settings={DEFAULT_LIVE_SETTINGS} />);
+    expect(screen.getByTestId('overlay-style')).toHaveTextContent('color=green width=5 text=white size=medium');
+    expect(screen.getByTestId('detector-mode')).toHaveTextContent('fast');
+    expect(screen.getByTestId('averaging-window-s')).toHaveTextContent('5');
+    const changed = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPt: 10, textColor: '#FFFF00', fontScale: 1.5, performanceMode: 'accurate' as const, analysisTimeS: 10 };
+    await view.rerender(<TestDiagnostics sourceId="x" frameCount={0} lens={null} premiumRequests={0} metrics={EMPTY_METRICS} settings={changed} />);
+    expect(screen.getByTestId('overlay-style')).toHaveTextContent('color=red width=10 text=yellow size=veryLarge');
+    expect(screen.getByTestId('detector-mode')).toHaveTextContent('accurate');
+    expect(screen.getByTestId('averaging-window-s')).toHaveTextContent('10');
+  });
+
+  it('the production stub renders none of them', async () => {
+    const { DEFAULT_LIVE_SETTINGS } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    await render(<stub.TestDiagnostics sourceId="x" frameCount={1} lens="back" premiumRequests={0} metrics={EMPTY_METRICS} settings={DEFAULT_LIVE_SETTINGS} />);
+    for (const id of ['overlay-style', 'detector-mode', 'averaging-window-s']) expect(screen.queryByTestId(id)).toBeNull();
+  });
+});

@@ -20,5 +20,6 @@ export function createPremiumEnvironment(config: LaunchConfig, variant: AppVaria
     selection: services.selection,
     messages: messagesFor(locale),
     renderTestControls: () => <FakeStoreControls setup={premium.setup} />,
+    onInteraction: () => services.review.interaction('premium'),
   };
 }
