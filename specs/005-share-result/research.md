@@ -83,10 +83,15 @@ Plan-stage assumptions (2026-12-18, unattended plan stage):
   locales until 008 translates them. The header is a template with `{classifier}` and `{logo}`
   placeholders so translators can reorder it (native concatenated fragments, which 008 calls out as a
   defect; native Spanish "Presentado por Prediction" is a mistranslation and is not imported).
-- **A-16 RTL reference image deferred to 008**. The rewrite has only `en` and `es` today (003), so
-  no RTL locale can be launched yet. The core layout takes a `direction` and is unit-tested for
-  `rtl` now (positions, alignment, italic run order); the rendered RTL reference case is added by 008
-  together with its first RTL locale. Recorded in the plan as a tracked gap, not an exception.
+- **A-16 RTL reference image from test-only strings** (revised at analyze, 2026-12-18). The rewrite
+  has only `en` and `es` today (003), so no RTL locale can be launched yet. The spec's Verification
+  section and SC-003 nevertheless require a rendered RTL reference image on both platforms, and a
+  reference case is a fixed snapshot, not a launched locale. So 005 adds an `rtl` reference case
+  whose snapshot has `direction: 'rtl'` and fixed test-only Arabic strings for the header template
+  (with `{classifier}` and `{logo}`), classifier name and result lines. These strings are test data
+  only, never shown to users and not product translations (008 owns those). The core layout is also
+  unit-tested for `rtl` (positions, alignment, italic run order). When 008 adds RTL locales it may
+  switch the case to real translations and re-record the reference (called out per Principle IV).
 - **A-17 Review streak hook**. 007 owns the review streak (FR-070 to FR-075) and is not built yet.
   005 adds an `InteractionSink` port with `nonClassifierInteraction()` to the shared app services,
   called on every Share tap whatever the outcome; until 007 it is a no-op whose calls are counted in
@@ -288,7 +293,8 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
 - **Cases** (all synthetic, A-18): `still-fit` (checkerboard working copy, fit), `still-zoom-pan`
   (zoomed and panned so grey fill shows on two sides), `live-front-mirrored` (gradient frame,
   front lens, asymmetric box), `long-result` (Face Shape style 6-line result at fontScale 1.5 on a
-  narrow image), `ancestry` (two disclaimer lines). RTL deferred to 008 (A-16).
+  narrow image), `ancestry` (two disclaimer lines), `rtl` (right-to-left layout with test-only Arabic strings and
+  the Latin italic logo, A-16).
 - **Bootstrap**: the first CI run has no references; the step reports `fail` with
   "no reference for <case>" and uploads results; the implement stage records them from that artifact,
   reviews each picture (recorded under "Delegated reviews"), commits, and re-runs.
@@ -319,6 +325,7 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
   kept verbatim except that the header becomes one template with placeholders (A-15); "Send to…"
   uses the single ellipsis character as native; "FaceBreak" is a placeholder, never in a translatable
   string; no technical detail in the failure text. Decision: approved as written.
-- **Pending for implement**: the five share reference images (§12) once recorded from CI: check that
+- **Pending for implement**: the six share reference cases (§12, twelve images) once recorded from CI: check that
   each shows the header with italic "FaceBreak", the box, every result line and the disclaimer, with
-  nothing cut off or overlapping, and the mirrored case mirrored only in the photo.
+  nothing cut off or overlapping, the mirrored case mirrored only in the photo, and the `rtl` case right to left with the Latin
+  italic logo.

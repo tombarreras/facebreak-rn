@@ -70,8 +70,9 @@ type ShareSnapshot = LiveShareSnapshot | StillShareSnapshot;
 
 Builders (pure):
 - `liveShareSnapshot(view: LiveViewState, ctx): LiveShareSnapshot | null` — null unless
-  `liveShareAvailability(...)` is `enabled`.
-- `stillShareSnapshot(state: StillState, view: StillView, ctx): StillShareSnapshot | null`.
+  `liveShareControl(...)` is `enabled`.
+- `stillShareSnapshot(state: StillState, view: StillView, ctx): StillShareSnapshot | null` — null
+  unless `stillShareControl(...)` is `enabled`.
 
 Rules: building a snapshot never mutates live or still state (FR-009); the lines array is the one
 displayed (identity, no reformatting).
@@ -233,7 +234,7 @@ Part of `AppServices`; no-op until 007 connects the review streak.
 
 ```ts
 interface ShareReferenceCase {
-  readonly id: 'still-fit' | 'still-zoom-pan' | 'live-front-mirrored' | 'long-result' | 'ancestry';
+  readonly id: 'still-fit' | 'still-zoom-pan' | 'live-front-mirrored' | 'long-result' | 'ancestry' | 'rtl';
   readonly photo: { readonly fixtureId: string };   // synthetic fixture
   readonly snapshot: Omit<ShareSnapshot, 'frame' | 'image'>;  // filled with the decoded fixture on device
 }

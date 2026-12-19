@@ -66,7 +66,7 @@ check); per-flow Maestro budget 3 min Android / 6 min iOS.
 **Scale/Scope**: 7 core modules (`share/snapshot`, `header`, `text-layout`, `compose`, `controller`,
 `files`, `reference`), 2 small core changes (`LiveViewState.frame`, share pause flag), 1 native
 module (2 functions), 3 adapters, 1 hook + 1 banner, 4 strings, 1 test-only surface, 1 launch
-argument, 4 Maestro flows, 1 device golden step, 1 repo test, 5 × 2 reference images.
+argument, 4 Maestro flows, 1 device golden step, 1 repo test, 6 × 2 reference images.
 
 No NEEDS CLARIFICATION remains: every open point is settled in [research.md](research.md) (§1–§14,
 clarify assumptions, A-6 to A-24).
@@ -77,7 +77,7 @@ clarify assumptions, A-6 to A-24).
 
 | Principle | Requirement | How this plan complies | Status |
 |-----------|-------------|------------------------|--------|
-| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | `spec.md` is clarified (Session 2026-12-18) with its checklist; the plan adds no behaviour beyond it. Interpretations (live pixels = the classified frame, still re-render at 4096 cap, banner instead of toast, share pause keeps the window, RTL reference deferred to 008, review-streak hook) are A-6 to A-24 in research.md, each tied to a requirement | PASS |
+| **I. Spec First** | Spec, plan and tasks before production code; behaviour changes update the spec first | `spec.md` is clarified (Session 2026-12-18) with its checklist; the plan adds no behaviour beyond it. Interpretations (live pixels = the classified frame, still re-render at 4096 cap, banner instead of toast, share pause keeps the window, RTL reference rendered from test-only strings until 008, review-streak hook) are A-6 to A-24 in research.md, each tied to a requirement | PASS |
 | **II. Pure TypeScript Core** | Logic in the core; no RN/Expo/native imports; Jest in Node; thin adapters; every core module tested | Snapshot, enabled rules, header template, wrapping and shrinking, layout and non-overlap, mirroring, output size, controller (double tap, clean-up, failure message, interaction), file naming and reference comparison live in `packages/core/src/share/`, each with `*.test.ts`. The native module only measures and draws a given composition; adapters only move data. `core-boundary` enforces imports | PASS |
 | **III. Injectable Camera Pipeline** | Injected frames through the same interface; camera features testable without a camera | Live shares use the `Frame` that came through the `FrameSource` interface, so the fake camera drives every live share in Jest, emulators, simulators and CI; still shares use 004's scripted image source. No path needs a physical camera | PASS |
 | **IV. Golden-Output Model Tests** | Shipped models have golden tests; pass before runtime/preprocessing changes merge; intentional changes called out | No model, runtime, preprocessing or display-rule change; model, pipeline and display goldens stay unchanged and gate on both platforms. `LiveViewState.frame` adds a field without changing outputs. The new share reference images follow the same discipline: recorded from CI, any change called out in the PR | PASS |
@@ -111,7 +111,8 @@ Still PASS. Known risks, tracked and not exceptions:
 - **`measureText` sync call on iOS/Android** costs one bridge round trip per share (≈ 100–200
   strings); within budget. If it is slow on the reference device, it moves to an async batch with no
   core change.
-- **RTL rendering** is unit-tested only until 008 adds an RTL locale and its reference case (A-16).
+- **RTL rendering** is unit-tested in the core and rendered on both platforms by the `rtl` reference
+  case, built from fixed test-only Arabic strings because no RTL locale exists before 008 (A-16).
 - **Reference-device criteria** (SC-001 device figure) are "not measured" until recorded after merge.
 
 ## Project Structure
