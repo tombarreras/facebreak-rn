@@ -10,7 +10,7 @@ import StoreKit
 public final class StoreBillingModule: Module {
   private let lock = NSLock()
   /// Verified transactions reported to JS, by token, so finish(token) can finish them (FR-017).
-  private var held: [String: Transaction] = [:]
+  private var held: [String: StoreKit.Transaction] = [:]
   private var updates: Task<Void, Never>?
 
   public func definition() -> ModuleDefinition {
@@ -54,7 +54,7 @@ public final class StoreBillingModule: Module {
     AsyncFunction("loadProduct") { (productId: String, promise: Promise) in
       Task {
         do {
-          guard let product = try await Product.products(for: [productId]).first else {
+          guard let product = try await StoreKit.Product.products(for: [productId]).first else {
             promise.resolve(nil)
             return
           }
@@ -83,7 +83,7 @@ public final class StoreBillingModule: Module {
     updates = Task.detached { [weak self] in
       // Pending purchases completing, Ask to Buy approvals, refunds, revocations and Family Sharing
       // changes, including those that happened while the app was closed (FR-011).
-      for await result in Transaction.updates {
+      for await result in StoreKit.Transaction.updates {
         guard let self else { return }
         self.sendEvent("onTransaction", self.transaction(result, acknowledged: false))
       }
@@ -92,19 +92,19 @@ public final class StoreBillingModule: Module {
 
   private func queryOwned() async -> [String: Any] {
     var unfinished = Set<UInt64>()
-    for await result in Transaction.unfinished {
+    for await result in StoreKit.Transaction.unfinished {
       unfinished.insert(result.unsafePayloadValue.id)
     }
     var transactions: [[String: Any]] = []
     var entitled = Set<String>()
-    for await result in Transaction.currentEntitlements {
+    for await result in StoreKit.Transaction.currentEntitlements {
       let payload = result.unsafePayloadValue
       entitled.insert(payload.productID)
       transactions.append(transaction(result, acknowledged: !unfinished.contains(payload.id)))
     }
     // A revocation that happened while the app was closed is reported as an explicit revocation.
-    var latest: [String: VerificationResult<Transaction>] = [:]
-    for await result in Transaction.all {
+    var latest: [String: VerificationResult<StoreKit.Transaction>] = [:]
+    for await result in StoreKit.Transaction.all {
       let payload = result.unsafePayloadValue
       if entitled.contains(payload.productID) { continue }
       if let previous = latest[payload.productID], previous.unsafePayloadValue.purchaseDate >= payload.purchaseDate { continue }
@@ -118,7 +118,7 @@ public final class StoreBillingModule: Module {
 
   private func purchase(_ productId: String) async -> [String: Any] {
     do {
-      guard let product = try await Product.products(for: [productId]).first else {
+      guard let product = try await StoreKit.Product.products(for: [productId]).first else {
         return ["kind": "failed", "failure": "unavailable"]
       }
       let result = try await product.purchase()
@@ -126,7 +126,7 @@ public final class StoreBillingModule: Module {
       case .success(let verification):
         return ["kind": "purchased", "transaction": transaction(verification, acknowledged: false)]
       case .pending:
-        // Ask to Buy or a deferred payment (FR-025); the outcome arrives through Transaction.updates.
+        // Ask to Buy or a deferred payment (FR-025); the outcome arrives through StoreKit.Transaction.updates.
         return ["kind": "pending"]
       case .userCancelled:
         return ["kind": "failed", "failure": "canceled"]
@@ -143,7 +143,7 @@ public final class StoreBillingModule: Module {
       await held.finish()
       return true
     }
-    for await result in Transaction.unfinished {
+    for await result in StoreKit.Transaction.unfinished {
       if case .verified(let transaction) = result, String(transaction.id) == token {
         await transaction.finish()
         return true
@@ -153,20 +153,20 @@ public final class StoreBillingModule: Module {
     return true
   }
 
-  private func hold(_ transaction: Transaction) {
+  private func hold(_ transaction: StoreKit.Transaction) {
     lock.lock()
     held[String(transaction.id)] = transaction
     lock.unlock()
   }
 
-  private func take(_ token: String) -> Transaction? {
+  private func take(_ token: String) -> StoreKit.Transaction? {
     lock.lock()
     defer { lock.unlock() }
     return held.removeValue(forKey: token)
   }
 
-  private func transaction(_ result: VerificationResult<Transaction>, acknowledged: Bool) -> [String: Any] {
-    let payload: Transaction
+  private func transaction(_ result: VerificationResult<StoreKit.Transaction>, acknowledged: Bool) -> [String: Any] {
+    let payload: StoreKit.Transaction
     let verified: Bool
     switch result {
     case .verified(let transaction):
@@ -189,7 +189,7 @@ public final class StoreBillingModule: Module {
 
   /// research §4 and A5: the module reports a failure code; the core groups it into an outcome.
   private func failure(_ error: Error) -> String {
-    if let purchaseError = error as? Product.PurchaseError {
+    if let purchaseError = error as? StoreKit.Product.PurchaseError {
       switch purchaseError {
       case .purchaseNotAllowed, .productUnavailable:
         return "unavailable"

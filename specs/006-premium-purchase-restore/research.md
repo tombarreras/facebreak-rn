@@ -208,6 +208,18 @@ Implement-stage assumptions (2026-12-19, unattended implement stage):
     screen renders, and asserts that opening the screen calls `queryOwned` and `loadProduct` once
     each (the old spies were installed after the fact and could not fail).
 
+- **A-44 CI fixes after the PR was marked ready** (run 50531580166, head 531c386):
+  - iOS did not compile: `'Transaction' is ambiguous for type lookup` in
+    `modules/store-billing/ios/StoreBillingModule.swift`, because another imported module also
+    declares a `Transaction`. The StoreKit types are now written `StoreKit.Transaction` and
+    `StoreKit.Product`. The draft-PR runs skipped iOS, so this was the module's first iOS build.
+  - Android shard 1 was cancelled at 30 minutes: from the second flow on, a "Pixel Launcher isn't
+    responding" dialog covered the app in every attempt. 010 A-44 already sets
+    `hide_error_dialogs`, but the system reads it only at boot or on a configuration change, so on
+    a running emulator it had no effect. The Android e2e driver now follows the setting with a
+    night-mode round trip (a configuration change; the original mode is restored) and logs
+    `mShowDialogs`. A test-harness fix; no check was weakened.
+
 ## §1 Store library
 
 **Decision**: a local Expo module `modules/store-billing` (Kotlin over Play Billing, Swift over

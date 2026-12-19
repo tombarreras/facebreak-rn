@@ -25,6 +25,10 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
       // A slow emulator's launcher can stop responding, and its "isn't responding" dialog then covers
       // the app (counted run 49885561106, 010 A-44). Test devices hide system error dialogs.
       await device.adbRun(['shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'], { timeoutMs: 30_000 });
+      // The system reads that setting only at boot or on a configuration change, so on a running
+      // emulator it did nothing: the dialog came back (run 50531580166, 006 A-44). A night-mode
+      // round trip is a configuration change; the original mode is put back.
+      await applyHideErrorDialogs(device, ctx);
       await device.install(testApkPath(ctx.artifactsDir));
       // A freshly booted emulator is still busy with first-boot work; let it settle (010 A-39).
       const readings = await device.waitForIdle();
@@ -38,4 +42,18 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
     },
     startRecording: (dir) => startAndroidRecording(device.adb, device.serial, dir, { run: (c, a, o) => ctx.run(c, a, o) }),
   };
+}
+
+const NIGHT_MODE = /Night mode:\s*(\w+)/i;
+
+/** Forces a configuration change so hide_error_dialogs takes effect, then logs the system's flag. */
+async function applyHideErrorDialogs(device: AndroidDevice, ctx: CheckContext): Promise<void> {
+  const before = await device.adbRun(['shell', 'cmd', 'uimode', 'night'], { timeoutMs: 30_000 });
+  const original = NIGHT_MODE.exec(before.output)?.[1]?.toLowerCase();
+  const restore = original === 'yes' || original === 'auto' ? original : 'no';
+  await device.adbRun(['shell', 'cmd', 'uimode', 'night', restore === 'yes' ? 'no' : 'yes'], { timeoutMs: 30_000 });
+  await device.adbRun(['shell', 'cmd', 'uimode', 'night', restore], { timeoutMs: 30_000 });
+  const dump = await device.adbRun(['shell', 'dumpsys', 'activity'], { timeoutMs: 30_000 });
+  const flag = /mShowDialogs=(\w+)/.exec(dump.output)?.[1] ?? 'unreadable';
+  ctx.log(`[${ctx.id}] system error dialogs: mShowDialogs=${flag} (night mode ${original ?? 'unreadable'} restored)\n`);
 }
