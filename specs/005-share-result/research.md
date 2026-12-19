@@ -177,6 +177,15 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
   lines; 1955 ms in that run). The flow now waits up to 30 s for the result and then asserts
   `first-result-ms` < 5000, as `still-gallery.yaml` does for 004's SC-001. The bound itself is
   unchanged; the 002 contract (`contracts/test-launch.md` § live-age.yaml step 2) is updated to match.
+- **A-37 A flow that only lost the device gets one deferred attempt** (CI finding, run 50467453389;
+  the same flow failed in run 50442937549). Both attempts of the first flow, `classifier-persistence`,
+  failed within 250 ms of starting with Maestro's `device offline` / `DeviceServerDiedException`,
+  while `adb` worked before and after and every later flow passed; the retry's recovery wait (010
+  A-38) did not help because the connection was dropping again within seconds. The e2e check now
+  gives a flow whose every attempt failed that way (read from Maestro's output or `commands.json`;
+  never a timeout or a failed step) one more attempt, `attempt-3`, after the other flows and after
+  the same recovery wait. If it passes, the flow is reported **flaky**, as any retry pass is; if it
+  fails, the flow fails. No step, wait or bound changes, so the check is not weakened.
 
 ## §1 Share hand-off library
 

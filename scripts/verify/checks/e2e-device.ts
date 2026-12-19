@@ -9,6 +9,7 @@ import type { GoldenPlatform, TimingsFile } from '@facebreak/core';
 import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
+import type { FlowOutcome, FlowRunnerDeps } from '../e2e/maestro-runner.ts';
 import { combineFlows, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 
@@ -91,20 +92,32 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
       }
     }
     const platformDir = join(ctx.artifactsDir, 'e2e', options.dirName ?? platform);
-    const outcomes = [];
-    for (const [index, flow] of flows.entries()) {
+    const outcomes: FlowOutcome[] = [];
+    const flowDeps = (index: number): FlowRunnerDeps => {
       // 010 R-5 option a: on iOS the first flow installs Maestro's XCTest driver; later flows keep it.
       const extraArgs = [...(options.tag ? ['--include-tags', options.tag] : []), ...(platform === 'ios' && index > 0 ? ['--no-reinstall-driver'] : [])];
-      outcomes.push(
-        await runFlow(flow, platformDir, {
-          maestro,
-          run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
-          startRecording: (dir) => driver.startRecording(dir),
-          ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
-          timeoutMs: flowTimeoutMs(platform),
-          ...(extraArgs.length > 0 ? { extraArgs } : {}),
-        }),
-      );
+      return {
+        maestro,
+        run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
+        startRecording: (dir) => driver.startRecording(dir),
+        ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
+        timeoutMs: flowTimeoutMs(platform),
+        ...(extraArgs.length > 0 ? { extraArgs } : {}),
+      };
+    };
+    for (const [index, flow] of flows.entries()) outcomes.push(await runFlow(flow, platformDir, flowDeps(index)));
+    // 005 A-37: a flow whose every attempt failed only because Maestro lost the device gets one more
+    // attempt after the other flows, once the device has recovered. Its steps must still pass.
+    for (const [index, outcome] of outcomes.entries()) {
+      if (outcome.status !== 'fail' || !outcome.deviceLost) continue;
+      if (driver.beforeRetry) await driver.beforeRetry();
+      const flow = flows[index] ?? '';
+      const deferred = await runFlow(flow, platformDir, { ...flowDeps(index), firstAttempt: outcome.attempts + 1, attempts: 1 });
+      const timings = [...outcome.timings, ...deferred.timings];
+      outcomes[index] =
+        deferred.status === 'fail'
+          ? { ...deferred, timings }
+          : { ...deferred, status: 'flaky', reason: `${deferred.flow}.yaml passed on a deferred retry ${deferred.attempts} after the device was lost`, timings };
     }
     const name = options.dirName ?? platform;
     // 010 R-5, contracts/flow-timings.md: per-attempt timings, inside the existing verify artifact.
