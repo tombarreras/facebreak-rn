@@ -21,6 +21,7 @@ name: classifiers-spanish
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -28,6 +29,7 @@ name: classifiers-spanish
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -36,6 +38,7 @@ name: classifiers-spanish
 # Emotions on the same fixture: the feminine wording.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-emotions
@@ -43,6 +46,7 @@ name: classifiers-spanish
     timeout: 5000
 - tapOn:
     id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -62,6 +66,7 @@ name: classifiers-spanish
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -69,6 +74,7 @@ name: classifiers-spanish
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result

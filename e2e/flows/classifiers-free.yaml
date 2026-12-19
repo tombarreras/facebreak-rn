@@ -30,6 +30,7 @@ name: classifiers-free
 # Character.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-character
@@ -37,6 +38,7 @@ name: classifiers-free
     timeout: 5000
 - tapOn:
     id: classifier-option-character
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -52,6 +54,7 @@ name: classifiers-free
 # Emotions.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-emotions
@@ -59,6 +62,7 @@ name: classifiers-free
     timeout: 5000
 - tapOn:
     id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -74,6 +78,7 @@ name: classifiers-free
 # Eye Color.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-eye-color
@@ -81,6 +86,7 @@ name: classifiers-free
     timeout: 5000
 - tapOn:
     id: classifier-option-eye-color
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -96,6 +102,7 @@ name: classifiers-free
 # Face Shape.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-face-shape
@@ -103,6 +110,7 @@ name: classifiers-free
     timeout: 5000
 - tapOn:
     id: classifier-option-face-shape
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result

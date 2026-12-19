@@ -1,10 +1,11 @@
 // Launch arguments of the test and development builds (contracts/test-build-launch.md), read with
 // react-native-launch-arguments. The production variant ignores all of them.
-import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FrameSourceConfig } from '@facebreak/core';
-import { FrameSourceConfigError, parseFrameSourceConfig } from '@facebreak/core';
+import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FrameSourceConfig, Viewport } from '@facebreak/core';
+import { FrameSourceConfigError, ImageScriptError, parseFrameSourceConfig, parseImageScript } from '@facebreak/core';
 import { LaunchArguments } from 'react-native-launch-arguments';
 
-export type GoldenLevel = 'model' | 'pipeline' | 'all';
+/** `still` runs the 004 still-orientation step (SC-005 device part) instead of the model goldens. */
+export type GoldenLevel = 'model' | 'pipeline' | 'all' | 'still';
 
 /** Injected camera permission (002 contracts/test-launch.md, A-19); `real` uses the OS permission. */
 export type InjectedPermission = 'real' | 'not-asked' | 'granted' | 'denied' | 'permanently-denied';
@@ -30,10 +31,22 @@ export interface LiveLaunchOptions {
 
 export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en' };
 
+/** The still screen's test-only launch arguments (004 contracts/test-launch.md § New launch arguments). */
+export interface StillLaunchOptions {
+  /** `stillLibrary`: the scripted Gallery steps, validated; unset → the real picker. */
+  readonly library?: string;
+  /** `stillCapture`: the scripted Take Picture steps, validated; unset → the real capture UI. */
+  readonly capture?: string;
+  /** `stillViewports`: viewport presets for the hidden `still-viewport-<n>` buttons. */
+  readonly viewports: readonly Viewport[];
+}
+
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
   readonly frameSource: FrameSourceConfig;
   readonly live: LiveLaunchOptions;
+  /** 004: present only when a still argument is set; production never has it. */
+  readonly still?: StillLaunchOptions;
   /** Set when mode is golden. */
   readonly golden?: { readonly level: GoldenLevel; readonly models?: readonly string[] };
 }
@@ -96,6 +109,41 @@ export function parseLiveOptions(raw: RawArgs, fake: boolean): LiveLaunchOptions
   };
 }
 
+function imageScript(raw: RawArgs, name: 'stillLibrary' | 'stillCapture'): string | undefined {
+  const value = text(raw, name);
+  if (value === undefined) return undefined;
+  try {
+    parseImageScript(value);
+  } catch (error) {
+    if (error instanceof ImageScriptError) throw new LaunchArgumentsError(name, error.message);
+    throw error;
+  }
+  return value;
+}
+
+function viewportPresets(raw: RawArgs): Viewport[] {
+  const value = text(raw, 'stillViewports');
+  if (value === undefined || value === '') return [];
+  return value.split(';').map((preset, index) => {
+    const parts = preset.split(',').map((p) => p.trim());
+    const numbers = parts.map((p) => (p === '' ? Number.NaN : Number(p)));
+    const [zoom, panX, panY] = numbers;
+    if (numbers.length !== 3 || zoom === undefined || panX === undefined || panY === undefined || !numbers.every(Number.isFinite) || !(zoom > 0)) {
+      throw new LaunchArgumentsError('stillViewports', `preset ${index + 1} must be "zoom,panX,panY" with a zoom above 0 (got "${preset}")`);
+    }
+    return { zoom, panX, panY };
+  });
+}
+
+/** The still screen's arguments, or undefined when none is set. */
+export function parseStillOptions(raw: RawArgs): StillLaunchOptions | undefined {
+  const library = imageScript(raw, 'stillLibrary');
+  const capture = imageScript(raw, 'stillCapture');
+  const viewports = viewportPresets(raw);
+  if (library === undefined && capture === undefined && viewports.length === 0) return undefined;
+  return { ...(library !== undefined ? { library } : {}), ...(capture !== undefined ? { capture } : {}), viewports };
+}
+
 /** Parses raw launch arguments into a typed configuration, with the contract defaults. */
 export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig {
   if (variant === 'production') return PRODUCTION_LAUNCH_CONFIG;
@@ -122,12 +170,13 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
     throw new LaunchArgumentsError('fixture', `a fixture list must not have empty IDs (got "${frameSource.fixtureId}")`);
   }
   const live = parseLiveOptions(raw, frameSource.kind === 'fake');
+  const still = parseStillOptions(raw);
 
-  if (mode === 'app') return { mode, frameSource, live };
+  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}) };
 
   const level = text(raw, 'goldenLevel') ?? 'all';
-  if (level !== 'model' && level !== 'pipeline' && level !== 'all') {
-    throw new LaunchArgumentsError('goldenLevel', `expected model, pipeline or all (got "${level}")`);
+  if (level !== 'model' && level !== 'pipeline' && level !== 'all' && level !== 'still') {
+    throw new LaunchArgumentsError('goldenLevel', `expected model, pipeline, all or still (got "${level}")`);
   }
   const models = text(raw, 'goldenModels')
     ?.split(',')

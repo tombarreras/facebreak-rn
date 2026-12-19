@@ -1,0 +1,111 @@
+# 004 US5 (contracts/test-launch.md § still-survival.yaml; FR-019, FR-022): the photo, zoom and
+# result survive going home and coming back and a rotation; Live discards them; a new process starts
+# with no copy left behind.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: still-survival
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: "age/pipeline-04,cancel"
+      stillViewports: "2,0,0"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- tapOn:
+    id: still-viewport-0
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    notVisible:
+      id: still-last-result-ms
+      text: "-"
+    timeout: 5000
+- copyTextFrom:
+    id: still-seq
+- evalScript: ${output.seq = maestro.copiedText}
+# Home and back, in the same process: the same image, result and sequence (FR-019).
+- pressKey: Home
+- launchApp:
+    stopApp: false
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: "age/pipeline-04,cancel"
+      stillViewports: "2,0,0"
+- extendedWaitUntil:
+    visible:
+      id: still-screen
+    timeout: 10000
+- assertVisible:
+    id: still-result
+- copyTextFrom:
+    id: still-seq
+- assertTrue:
+    condition: ${maestro.copiedText == output.seq}
+    label: coming back shows the same result without classifying again
+# Rotation: the result is recomputed for the new view (US5 AC2).
+- setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 3000
+- setOrientation: PORTRAIT
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 3000
+# Live discards the photo; Gallery cancelled with nothing held returns to live (US5 AC4).
+- tapOn:
+    id: bar-live
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- assertNotVisible:
+    id: still-screen
+# A new process (launchApp stops the app first): the cold-start sweep leaves no copy (US5 AC3).
+- launchApp:
+    stopApp: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: cancel
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-preview
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: still-cache-files
+      text: "0"
+    timeout: 5000
+- takeScreenshot: still-survival-end

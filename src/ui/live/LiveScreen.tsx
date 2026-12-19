@@ -1,6 +1,6 @@
 // FaceBreak's live camera screen, the launcher screen (contracts/live-screen.md). A thin adapter:
 // every decision comes from the core (liveScreenReducer, LivePipeline, AnnouncementGate).
-import type { Size } from '@facebreak/core';
+import type { ImageSourceKind, Size } from '@facebreak/core';
 import { framingLines, isMirrored } from '@facebreak/core';
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
@@ -22,9 +22,11 @@ export interface LiveScreenProps {
   readonly env: LiveEnvironment;
   /** False while another screen covers this one (FR-036). */
   readonly focused?: boolean;
+  /** 004: Gallery and Take Picture open the still screen (`/still?source=library|camera`). */
+  readonly onOpenStill?: (source: ImageSourceKind) => void;
 }
 
-export function LiveScreen({ env, focused = true }: LiveScreenProps) {
+export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps) {
   const session = useLiveSession(env, focused);
   const [previewSize, setPreviewSize] = useState<Size | null>(null);
   const { mode, view, state, settings, messages } = { ...session, messages: env.messages };
@@ -124,7 +126,14 @@ export function LiveScreen({ env, focused = true }: LiveScreenProps) {
           })}
         </View>
       </View>
-      <BottomBar entries={session.bottomBar} picker={picker} lens={state.lens} messages={messages} onSwitchLens={session.switchLens} />
+      <BottomBar
+        entries={session.bottomBar}
+        picker={picker}
+        lens={state.lens}
+        messages={messages}
+        onSwitchLens={session.switchLens}
+        actions={onOpenStill ? { gallery: () => onOpenStill('library'), 'take-picture': () => onOpenStill('camera') } : {}}
+      />
     </SafeAreaView>
   );
 }

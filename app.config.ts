@@ -37,6 +37,24 @@ export const ANDROID_PROGUARD_RULES = [
 /** iOS camera usage text (002 contracts/live-screen.md § Strings, reviewed under Delegated reviews). */
 export const CAMERA_USAGE_DESCRIPTION = 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.';
 
+/**
+ * Permissions no library may add (004 contracts/image-source.md § Config; FR-002, FR-003, SC-006):
+ * the system photo picker and capture UI need no photo-library or storage permission, and the app
+ * never records audio. expo-image-picker's manifest declares the storage pair; these are stripped.
+ */
+export const BLOCKED_ANDROID_PERMISSIONS = [
+  'android.permission.READ_EXTERNAL_STORAGE',
+  'android.permission.WRITE_EXTERNAL_STORAGE',
+  'android.permission.READ_MEDIA_IMAGES',
+  'android.permission.READ_MEDIA_VIDEO',
+  'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+  'android.permission.ACCESS_MEDIA_LOCATION',
+  'android.permission.RECORD_AUDIO',
+] as const;
+
+/** expo-image-picker plugin options: no photo-library or microphone permission (004 research §1). */
+export const IMAGE_PICKER_PLUGIN_OPTIONS = { photosPermission: false, cameraPermission: CAMERA_USAGE_DESCRIPTION, microphonePermission: false } as const;
+
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
   if (value === 'development' || value === 'test' || value === 'production') return value;
@@ -86,6 +104,8 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     'expo-router',
     ['expo-build-properties', { android: { minSdkVersion: ANDROID_MIN_SDK, extraProguardRules: ANDROID_PROGUARD_RULES }, ios: iosCcache ? { ccacheEnabled: true } : {} }],
     'react-native-fast-tflite',
+    // 004: the system photo picker and capture UI, with no photo-library permission (FR-002, FR-003).
+    ['expo-image-picker', IMAGE_PICKER_PLUGIN_OPTIONS],
   ];
   if (variant === 'development') plugins.push('expo-dev-client');
 
@@ -102,6 +122,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       package: appId,
       versionCode: ANDROID_VERSION_CODE,
       permissions: ['android.permission.CAMERA'],
+      blockedPermissions: [...BLOCKED_ANDROID_PERMISSIONS],
     },
     ios: {
       bundleIdentifier: appId,

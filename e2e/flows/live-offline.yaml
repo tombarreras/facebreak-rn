@@ -27,11 +27,16 @@ onFlowComplete:
       platform: Android
     commands:
       - setAirplaneMode: enabled
-- launchApp:
-    arguments:
-      frameSource: fake
-      fixture: age/pipeline-03
-      fps: "15"
+      # adb can drop for a moment when airplane mode switches on (research A-CI-4).
+      - runScript: ../scripts/wait-for-adb.js
+- retry:
+    maxRetries: 2
+    commands:
+      - launchApp:
+          arguments:
+            frameSource: fake
+            fixture: age/pipeline-03
+            fps: "15"
 - extendedWaitUntil:
     visible:
       id: live-result

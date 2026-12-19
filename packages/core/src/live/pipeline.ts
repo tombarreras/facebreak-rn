@@ -1,18 +1,14 @@
 // The live classification pipeline (contracts/live-pipeline.md; data-model.md LivePipeline).
 // Platform-free: camera and fake frames both enter here, and the ports do the native work.
-import { GENDER_FORM_MODEL } from '../classifiers/catalogue.ts';
 import type { ClassifierDefinition, Scores } from '../classifiers/definition.ts';
 import { classifierName } from '../classifiers/definition.ts';
-import { genderFormOf } from '../classifiers/gender-form.ts';
-import type { GenderForm } from '../classifiers/rules/common.ts';
-import { toScoreVector } from '../classifiers/rules/common.ts';
+import type { ClassifierRun } from '../classifiers/run.ts';
+import { runClassifier } from '../classifiers/run.ts';
 import type { Frame } from '../frames/frame-source.ts';
-import { cropFace } from '../geometry/bitmap-cropper.ts';
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
 import type { AppLocale, Messages } from '../i18n/messages.ts';
-import { buildInputTensor } from '../models/input-tensor.ts';
-import type { CropMode, ModelName } from '../models/model-names.ts';
+import type { ModelName } from '../models/model-names.ts';
 import { AveragingWindow } from './averaging.ts';
 import type { LiveMetricsSnapshot } from './metrics.ts';
 import { LiveMetrics } from './metrics.ts';
@@ -75,19 +71,7 @@ export interface LiveViewState {
 
 export const DEFAULT_THROTTLE_MS = 100;
 
-/** Keeps the `count` highest-scoring labels (FR-039), in their original order. */
-export function keepTopLabels(scores: Scores, count: number): Record<string, number> {
-  const keep = new Set(
-    Object.entries(scores)
-      .map(([label, score], index) => ({ label, score, index }))
-      .sort((a, b) => b.score - a.score || a.index - b.index)
-      .slice(0, Math.max(0, count))
-      .map((e) => e.label),
-  );
-  const out: Record<string, number> = {};
-  for (const [label, score] of Object.entries(scores)) if (keep.has(label)) out[label] = score;
-  return out;
-}
+export { keepTopLabels } from '../classifiers/run.ts';
 
 interface ClassifyJob {
   readonly frame: Frame;
@@ -277,42 +261,22 @@ export class LivePipeline {
   private async classifyFace(frame: Frame, face: Rect, classifier: ClassifierDefinition, generation: number): Promise<FrameOutcome> {
     const averaged = new Map<ModelName, Scores>();
     const windowMs = analysisWindowMs(this.settings);
-    const merged: { model: ModelName; scores: Scores }[] = [];
-    // Every model of a classifier runs on the one crop that is also the drawn box (FR-006, FR-007).
-    const cropMode: CropMode = classifier.primaryCropMode;
-    let tensor: Uint8Array | null = null;
-    const input = (): Uint8Array => (tensor ??= buildInputTensor(cropFace(frame, face, cropMode)));
-    const raw = new Map<ModelName, Scores>();
-    for (const { model } of classifier.models) {
-      let scores: Scores;
-      try {
-        scores = await this.ports.classify(model, input());
-      } catch {
-        if (generation !== this.generation) return 'dropped';
-        return this.fail(frame);
-      }
+    // The model stage is shared with the still screen (004 research §4): one crop, every model, the
+    // top labels and GenderModel2's form; a frame from before a reset runs no further model.
+    let run: ClassifierRun;
+    try {
+      run = await runClassifier(frame, face, classifier, this.ports, {
+        genderedLocale: this.genderedLocale,
+        cancelled: () => generation !== this.generation,
+      });
+    } catch {
       if (generation !== this.generation) return 'dropped';
-      raw.set(model, scores);
-      merged.push({ model, scores: classifier.topLabels !== undefined ? keepTopLabels(scores, classifier.topLabels) : scores });
+      return this.fail(frame);
     }
-    // The wording form (FR-026): GenderModel2's unaveraged output on this frame's crop. Gender reuses
-    // its own output (A-2); a failed form run fails the frame like any classification (A-9).
-    let form: GenderForm = 'masculine';
-    if (classifier.gendered && this.genderedLocale) {
-      let genderScores = raw.get(GENDER_FORM_MODEL);
-      if (genderScores === undefined) {
-        try {
-          genderScores = await this.ports.classify(GENDER_FORM_MODEL, input());
-        } catch {
-          if (generation !== this.generation) return 'dropped';
-          return this.fail(frame);
-        }
-        if (generation !== this.generation) return 'dropped';
-      }
-      form = genderFormOf(toScoreVector(GENDER_FORM_MODEL, genderScores));
-    }
+    if (generation !== this.generation) return 'dropped';
+    const { form } = run;
     // Merge only after every model succeeded, so a failed frame adds no partial sample.
-    for (const { model, scores } of merged) averaged.set(model, this.window.merge(model, scores, frame.timestampMs, windowMs));
+    for (const [model, scores] of run.scores) averaged.set(model, this.window.merge(model, scores, frame.timestampMs, windowMs));
 
     const lines = classifier.display(averaged, { messages: this.messages, locale: this.locale, form });
     this.throttle.record(frame.timestampMs);

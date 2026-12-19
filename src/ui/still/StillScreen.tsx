@@ -1,0 +1,209 @@
+// The still-image screen (004 contracts/still-screen.md): a thin adapter over the core's
+// stillReducer / stillView, with 002's layout, bottom bar, result text, face box and permission
+// screens. Every decision (when to acquire, classify, delete, leave) comes from the core.
+import type { ImageSourceKind, Rect, Size, Viewport } from '@facebreak/core';
+import { framingLines, frameBoxToView } from '@facebreak/core';
+import { useCallback, useEffect } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
+import { ActivityIndicator, BackHandler, PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { BottomBar } from '../live/BottomBar';
+import { ClassifierPicker } from '../live/ClassifierPicker';
+import { FaceBoxOverlay } from '../live/FaceBoxOverlay';
+import { PermissionScreens } from '../live/PermissionScreens';
+import { ResultText } from '../live/ResultText';
+import { StillImageView } from './StillImageView';
+import type { RemovalSubscription, StillController } from './use-still-session';
+import { useStillSession } from './use-still-session';
+
+export interface StillScreenProps {
+  readonly controller: StillController;
+  /** The route's `source`: acquired on the first focus of a fresh session. */
+  readonly source: ImageSourceKind | null;
+  /** Back to the live screen (`exit-to-live`). */
+  readonly onExit: () => void;
+  /** False while another screen covers this one. */
+  readonly focused?: boolean;
+  /** The route's removal (navigation `removed`): leaving any way discards the image (FR-009). */
+  readonly subscribeRemoval?: RemovalSubscription;
+}
+
+/** The still frame's box in view points: the frame is the view scaled (renderPlan), so this is a scale. */
+const stillBoxToView = (box: Rect, frameSize: Size, view: Size): Rect | null => frameBoxToView(box, { frameWidth: frameSize.width, frameHeight: frameSize.height }, view);
+
+export function StillScreen({ controller, source, onExit, focused = true, subscribeRemoval }: StillScreenProps) {
+  const session = useStillSession(controller, source, onExit, focused, subscribeRemoval);
+  const { env } = controller;
+  const { messages } = env;
+  const { state, view, dispatch, settings } = session;
+  const viewSize = state.viewSize;
+
+  const onLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      const { width, height } = event.nativeEvent.layout;
+      dispatch({ type: 'view-resized', size: { width, height }, pixelRatio: PixelRatio.get() });
+    },
+    [dispatch],
+  );
+
+  // Android back = Live (contracts/still-screen.md § Lifecycle), only while this route is focused:
+  // a screen pushed over /still must get its own back press (T093).
+  useEffect(() => {
+    if (!focused) return undefined;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      dispatch({ type: 'live-tapped' });
+      return true;
+    });
+    return () => subscription.remove();
+  }, [dispatch, focused]);
+
+  const onGestureStart = useCallback(() => dispatch({ type: 'gesture-started' }), [dispatch]);
+  const onGestureEnd = useCallback((viewport: Viewport) => dispatch({ type: 'gesture-ended', viewport }), [dispatch]);
+  const framing = framingLines(state.classifierId, view.lines.length).map((key) => ({ key, text: messages(key) }));
+  const picker = <ClassifierPicker entries={session.picker} label={messages('picker.label')} hint={messages('picker.hint')} onChoose={session.choose} />;
+
+  return (
+    <SafeAreaView testID="still-screen" style={styles.root} edges={['top', 'bottom', 'left', 'right']}>
+      <View testID="still-image-area" style={styles.area} onLayout={onLayout}>
+        {view.image && viewSize && (
+          <StillImageView image={view.image} viewSize={viewSize} viewport={view.viewport} onGestureStart={onGestureStart} onGestureEnd={onGestureEnd} />
+        )}
+        {view.box && (
+          <FaceBoxOverlay
+            testID="still-face-box"
+            box={view.box.rect}
+            frameSize={view.box.frameSize}
+            viewSize={viewSize}
+            lens={null}
+            color={settings.boxColor}
+            widthPx={settings.boxWidthPx}
+            toView={stillBoxToView}
+          />
+        )}
+        <ResultText
+          testID="still-result"
+          lines={view.lines}
+          accessibleText={view.accessibleText}
+          textColor={settings.textColor}
+          fontScale={settings.fontScale}
+          availableWidth={viewSize?.width ?? 0}
+          availableHeight={viewSize?.height ?? 0}
+          framing={framing}
+        />
+        {view.noFace !== null && (
+          // Spec difference 3 (FR-012): the still screen says so in the result position.
+          <View style={styles.resultPosition} pointerEvents="none">
+            <Text testID="still-no-face" accessible accessibilityRole="text" accessibilityLabel={view.noFace} style={styles.noFace}>
+              {view.noFace}
+            </Text>
+          </View>
+        )}
+        {view.analysisUnavailable && (
+          <View style={styles.banner} accessibilityLiveRegion="polite">
+            <Text testID="still-analysis-unavailable" style={styles.bannerText}>
+              {messages('analysis.unavailable')}
+            </Text>
+            <Pressable
+              testID="still-analysis-retry"
+              accessibilityRole="button"
+              accessibilityLabel={messages('common.tryAgain')}
+              onPress={() => dispatch({ type: 'retry-tapped' })}
+              style={styles.bannerButton}
+            >
+              <Text style={styles.bannerButtonText}>{messages('common.tryAgain')}</Text>
+            </Pressable>
+          </View>
+        )}
+        {view.loading && (
+          <View testID="still-loading" style={styles.centred} accessibilityLiveRegion="polite">
+            <ActivityIndicator size="large" color="#FFFFFF" />
+            <Text style={styles.bannerText}>{messages('still.loading')}</Text>
+            <Pressable
+              testID="still-loading-cancel"
+              accessibilityRole="button"
+              accessibilityLabel={messages('still.cancel')}
+              onPress={() => dispatch({ type: 'loading-cancelled' })}
+              style={styles.bannerButton}
+            >
+              <Text style={styles.bannerButtonText}>{messages('still.cancel')}</Text>
+            </Pressable>
+          </View>
+        )}
+        {view.openFailed === 'panel' && (
+          <View testID="still-open-failed" style={styles.centred} accessibilityLiveRegion="polite">
+            <Text style={styles.bannerText}>{messages('still.openFailed')}</Text>
+            <Pressable
+              testID="still-open-failed-ok"
+              accessibilityRole="button"
+              accessibilityLabel={messages('common.ok')}
+              onPress={() => dispatch({ type: 'open-failed-dismissed' })}
+              style={styles.bannerButton}
+            >
+              <Text style={styles.bannerButtonText}>{messages('common.ok')}</Text>
+            </Pressable>
+          </View>
+        )}
+        {view.openFailed === 'banner' && (
+          <Pressable
+            testID="still-open-failed"
+            accessibilityRole="button"
+            accessibilityLabel={messages('still.openFailed')}
+            accessibilityLiveRegion="polite"
+            onPress={() => dispatch({ type: 'open-failed-dismissed' })}
+            style={styles.banner}
+          >
+            <Text style={styles.bannerText}>{messages('still.openFailed')}</Text>
+          </Pressable>
+        )}
+        {view.permissionOverlay && (
+          <View style={styles.overlay}>
+            <PermissionScreens
+              mode={session.permissionMode}
+              requestingFromExplanation={session.permissionMode === 'explain' || session.permissionMode === 'requesting'}
+              galleryBuilt={env.built.has('gallery')}
+              messages={messages}
+              onContinue={session.continueToPrompt}
+              onAskAgain={session.askAgain}
+              onOpenSettings={session.openSettings}
+            />
+            <Pressable
+              testID="still-permission-close"
+              accessibilityRole="button"
+              accessibilityLabel={messages('still.permission.close')}
+              onPress={() => dispatch({ type: 'permission-closed' })}
+              style={styles.closeButton}
+            >
+              <Text style={styles.bannerButtonText}>{messages('still.permission.close')}</Text>
+            </Pressable>
+          </View>
+        )}
+        <View style={styles.diagnostics}>{env.renderControls(session.controls)}</View>
+      </View>
+      <BottomBar
+        entries={session.bottomBar}
+        picker={picker}
+        lens={null}
+        messages={messages}
+        onSwitchLens={() => undefined}
+        actions={{ live: () => dispatch({ type: 'live-tapped' }), gallery: session.gallery, 'take-picture': session.takePicture }}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#000000' },
+  // #444444 behind and around the image (FR-016, FR-024: the fill the classified frame also uses).
+  area: { flex: 1, overflow: 'hidden', backgroundColor: '#444444' },
+  diagnostics: { position: 'absolute', top: 0, start: 0, end: 0 },
+  resultPosition: { position: 'absolute', start: 12, end: 12, bottom: 12, alignItems: 'flex-start' },
+  noFace: { color: '#FFFFFF', fontSize: 17, fontWeight: '600', textShadowColor: '#000000', textShadowOffset: { width: -2, height: 2 }, textShadowRadius: 3 },
+  banner: { position: 'absolute', top: 48, start: 16, end: 16, padding: 12, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.75)', alignItems: 'center' },
+  centred: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24, backgroundColor: 'rgba(0,0,0,0.6)' },
+  bannerText: { color: '#FFFFFF', fontSize: 17, textAlign: 'center' },
+  bannerButton: { marginTop: 8, minHeight: 48, minWidth: 120, paddingHorizontal: 16, borderRadius: 24, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  bannerButtonText: { color: '#000000', fontSize: 16, fontWeight: '600' },
+  overlay: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: '#000000' },
+  closeButton: { position: 'absolute', top: 16, end: 16, minHeight: 48, minWidth: 96, paddingHorizontal: 16, borderRadius: 24, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+});

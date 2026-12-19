@@ -15,17 +15,21 @@ export interface FaceBoxOverlayProps {
   readonly lens: Lens | null;
   readonly color: string;
   readonly widthPx: number;
+  /** 004: the still screen's ID (`still-face-box`); default `face-box`. */
+  readonly testID?: string;
+  /** 004: maps the box to view points; default 002's cover mapping of the camera preview. */
+  readonly toView?: (box: Rect, frameSize: Size, viewSize: Size) => Rect | null;
 }
 
-export function FaceBoxOverlay({ box, frameSize, viewSize, lens, color, widthPx }: FaceBoxOverlayProps) {
+export function FaceBoxOverlay({ box, frameSize, viewSize, lens, color, widthPx, testID = 'face-box', toView }: FaceBoxOverlayProps) {
   if (!box || !frameSize || !viewSize) return null;
-  const rect = frameRectToView(box, frameSize, viewSize, { fit: 'cover', mirrored: isMirrored(lens) });
+  const rect = toView ? toView(box, frameSize, viewSize) : frameRectToView(box, frameSize, viewSize, { fit: 'cover', mirrored: isMirrored(lens) });
   if (!rect) return null;
   const ratio = PixelRatio.get();
   const position = { left: rect.left, top: rect.top, width: rect.right - rect.left, height: rect.bottom - rect.top };
   const border = { borderWidth: widthPx / ratio, borderRadius: BOX_RADIUS_PX / ratio };
   return (
-    <View testID="face-box" collapsable={false} pointerEvents="none" style={[styles.box, position]}>
+    <View testID={testID} collapsable={false} pointerEvents="none" style={[styles.box, position]}>
       <View
         testID="face-box-shadow"
         style={[StyleSheet.absoluteFill, styles.shadow, border, { transform: [{ translateX: SHADOW_OFFSET_PX.x / ratio }, { translateY: SHADOW_OFFSET_PX.y / ratio }] }]}

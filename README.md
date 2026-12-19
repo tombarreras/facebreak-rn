@@ -6,16 +6,19 @@ the live camera screen (feature `002-live-camera-classification`): the camera pr
 and the apparent-age result, worked out on the device), and all eleven classifiers (feature
 `003-all-classifiers`): Ancestry, Age, Character, Character Flaws, Emotions, Eye Color, Face Shape,
 Gender, Hair Color, Hair Style and Physical Features, with the native app's result wording in English
-and Spanish, premium marking, the entertainment framing and the saved choice. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
+and Spanish, premium marking, the entertainment framing and the saved choice, and the still screen
+(feature `004-still-image-analysis`): a photo from the gallery or the camera, classified on the device,
+with pinch-zoom and pan to pick the face. Specs, plans and tasks live in [`specs/`](specs/); the rules are in the
 [constitution](.specify/memory/constitution.md).
 
 ## Layout
 
 | Path | What it is |
 |------|------------|
-| `app/` | expo-router routes: the live camera screen and the golden runner route |
-| `src/` | app code: adapters (camera, TFLite, face detection, launch arguments), UI (`src/ui/live/`), and `src/testing/` (test-only code, stubbed out of production builds) |
+| `app/` | expo-router routes: the live camera screen, the still screen (`app/still.tsx`) and the golden runner route |
+| `src/` | app code: adapters (camera, TFLite, face detection, launch arguments), UI (`src/ui/live/`, `src/ui/still/`), and `src/testing/` (test-only code, stubbed out of production builds) |
 | `modules/face-detector/` | local Expo module: ML Kit face detection on live RGBA frames (Kotlin and Swift) |
+| `modules/still-image/` | local Expo module: decodes, orients and downscales a still photo into a working copy and renders a viewport of it to RGBA (Kotlin and Swift) |
 | `packages/core/` | `@facebreak/core`, the platform-free TypeScript core (no React Native, Expo or Node imports) |
 | `scripts/` | Node 24 tooling run directly from TypeScript: the verify harness, asset and fixture tools, golden recording, CI helpers |
 | `tests/` | repository tests (`tests/repo/`) and the golden input-parity tests (`tests/golden/`) |
@@ -61,6 +64,12 @@ runner, and it runs in its CI job. Test-only code under `src/testing/` must be r
 release guard: see [scripts/verify/release-guard/README.md](scripts/verify/release-guard/README.md).
 Android native libraries are checked for 16 KB pages by `native-16kb` (after `build-android`), and
 flows tagged `16kb` also run on a 16 KB-page emulator in the CI job `android-16kb`.
+`permissions-android` (after `build-android`, from `aapt2 dump xmltree` of the test APK's manifest)
+and `permissions-ios` (after `build-ios`, from the simulator build's `Info.plist`) fail when the app
+asks for a photo-library, media or microphone permission (004 SC-006): Gallery uses the system picker
+and Take Picture uses the system camera, so the app needs neither. `golden-still-android` and
+`golden-still-ios` run the still screen's `prepareImage` on the eight EXIF orientations on the device
+and compare each working copy with the upright decode (004 SC-005).
 
 A change is done when **both** hold:
 
@@ -192,3 +201,26 @@ a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-r
 drive the live screen on the fake camera. The 003 flows `classifiers-free`, `classifiers-free-2`, `classifiers-premium`,
 `classifiers-parity`, `classifiers-parity-2`, `classifiers-spanish` and `classifier-persistence`
 cover every classifier, the premium marking, the framing, the Spanish wording and the saved choice.
+
+### Still screen (004)
+
+Gallery and Take Picture in the live screen's bottom bar open the still screen
+([004 contracts/still-screen.md](specs/004-still-image-analysis/contracts/still-screen.md)). The photo
+comes from the system photo picker or the system camera; the app asks for no photo-library or
+microphone permission, and **Take Picture never writes to the photo library**: the picture goes to the
+app's cache, is copied into a downscaled working copy (`Paths.cache/still/`) and deleted when the
+screen is left or the app starts cold. Image bytes never leave the device
+(`tests/repo/still-privacy.test.ts` scans the still code for library writes and network calls).
+
+Test builds replace the system picker and camera with scripts (contracts/image-source.md):
+
+| Argument | Values | Default |
+|---|---|---|
+| `stillLibrary` | comma-separated steps for Gallery requests: a fixture ID (`age/pipeline-01`, `still/exif-6`), `cancel`, `error` | unset (the real picker) |
+| `stillCapture` | the same, for Take Picture requests | unset (the real camera) |
+| `stillViewports` | `;`-separated `zoom,panX,panY` presets (relative to a 360 x 640 pt view), applied with the `still-viewport-<n>` buttons | none |
+
+The still screen's test diagnostics (`still-requests`, `still-library-writes`, `still-missing-fixtures`, `still-seq`,
+`still-box-centred`, `still-first-result-ms`, `still-last-result-ms`, `still-cache-files`) are absent from production builds. The Maestro flows
+`still-gallery`, `still-capture`, `still-zoom`, `still-reclassify`, `still-survival` and `still-large`
+(tag `large`; it needs the private `still/50mp` fixture and records a skip without it) drive it.

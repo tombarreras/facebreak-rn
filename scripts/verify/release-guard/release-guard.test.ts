@@ -15,16 +15,20 @@ const MARKERS = [
   'FACEBREAK_FAKE_FRAME_SOURCE',
   'FACEBREAK_FAKE_PREVIEW',
   'FACEBREAK_GOLDEN_RUNNER',
+  'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
+  'FACEBREAK_STILL_TEST_CONTROLS',
   'FACEBREAK_TEST_ASSET_MAP',
   'FACEBREAK_TEST_CATALOGUE',
   'FACEBREAK_TEST_DIAGNOSTICS',
   'FACEBREAK_TEST_ENTITLEMENT',
   'FACEBREAK_TEST_LOCALE',
 ];
-/** The 002 and 003 surfaces (contracts/test-launch.md): module and marker. */
+/** The 002, 003 and 004 surfaces (contracts/test-launch.md): module and marker. */
 const LIVE_SURFACE_MODULES: Record<string, string> = {
   'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
   'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
+  'scripted-image-source.ts': 'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
+  'still-test-controls.tsx': 'FACEBREAK_STILL_TEST_CONTROLS',
   'test-catalogue.ts': 'FACEBREAK_TEST_CATALOGUE',
   'test-diagnostics.tsx': 'FACEBREAK_TEST_DIAGNOSTICS',
   'test-entitlement.ts': 'FACEBREAK_TEST_ENTITLEMENT',
@@ -193,6 +197,8 @@ describe('release-guard', () => {
         'fake-frame-source',
         'fake-preview',
         'golden-runner',
+        'scripted-image-source',
+        'still-test-controls',
         'test-asset-maps',
         'test-catalogue',
         'test-diagnostics',

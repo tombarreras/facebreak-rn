@@ -2,7 +2,7 @@ import type { ConfigContext } from 'expo/config';
 
 import type { AndroidConfig } from 'expo/config-plugins';
 
-import appConfig, { ANDROID_VERSION_CODE, BASE_APP_ID, makeApplicationDebuggable, withDebuggableTestBuild } from '../../app.config';
+import appConfig, { ANDROID_VERSION_CODE, BASE_APP_ID, CAMERA_USAGE_DESCRIPTION, makeApplicationDebuggable, withDebuggableTestBuild } from '../../app.config';
 
 const context = { config: {} } as unknown as ConfigContext;
 const manifestMod = (config: unknown) => (config as { mods?: { android?: { manifest?: unknown } } }).mods?.android?.manifest;
@@ -122,5 +122,32 @@ describe('app.config.ts', () => {
     it('throws when the manifest has no <application>', () => {
       expect(() => makeApplicationDebuggable({ manifest: { $: { 'xmlns:android': 'x' }, queries: [] } })).toThrow(/<application>/);
     });
+  });
+
+  // 004 contracts/image-source.md § Config (FR-002, FR-003, SC-006).
+  it.each(['development', 'test', 'production'])('%s: expo-image-picker has no photo-library or microphone permission', (variant) => {
+    const plugins = evaluate(variant).plugins ?? [];
+    const picker = plugins.find((p) => Array.isArray(p) && p[0] === 'expo-image-picker');
+    expect(picker).toEqual(['expo-image-picker', { photosPermission: false, microphonePermission: false, cameraPermission: CAMERA_USAGE_DESCRIPTION }]);
+    expect(CAMERA_USAGE_DESCRIPTION).toBe('FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.');
+  });
+
+  it.each(['development', 'test', 'production'])('%s: blocks every photo-library, storage and audio permission on Android', (variant) => {
+    expect(evaluate(variant).android?.blockedPermissions).toEqual([
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+      'android.permission.ACCESS_MEDIA_LOCATION',
+      'android.permission.RECORD_AUDIO',
+    ]);
+    expect(evaluate(variant).android?.permissions).not.toEqual(expect.arrayContaining(['android.permission.READ_MEDIA_IMAGES']));
+  });
+
+  it.each(['development', 'test', 'production'])('%s: iOS declares no photo-library usage', (variant) => {
+    const infoPlist = evaluate(variant).ios?.infoPlist ?? {};
+    expect(infoPlist).not.toHaveProperty('NSPhotoLibraryUsageDescription');
+    expect(infoPlist).not.toHaveProperty('NSPhotoLibraryAddUsageDescription');
   });
 });

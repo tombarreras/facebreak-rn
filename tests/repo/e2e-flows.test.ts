@@ -6,7 +6,11 @@ import { join, resolve } from 'node:path';
 
 import { parseAllDocuments } from 'yaml';
 
+import type { ReferenceFile } from '@facebreak/core';
+
 import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
+import { presetText, secondFacePreset } from '../../scripts/golden/e2e-fixtures.ts';
+import { readGoldenFiles } from '../../scripts/verify/checks/golden-inputs.ts';
 
 const flowsDir = join(resolve(__dirname, '..', '..'), 'e2e', 'flows');
 const CONTRACT_IDS_001 = ['main-screen', 'frame-source-id', 'frame-count', 'frame-source-error', 'golden-runner', 'golden-progress', 'golden-done'];
@@ -39,8 +43,40 @@ const DIAGNOSTICS_IDS = ['active-lens', 'premium-requests', 'first-result-ms', '
 // 003 contracts/test-launch.md § Live screen additions.
 const CLASSIFIER_IDS = ['ancestry', 'age', 'character', 'character-flaws', 'emotions', 'eye-color', 'face-shape', 'gender', 'hair-color', 'hair-style', 'physical-features'];
 const IDS_003 = [...CLASSIFIER_IDS.map((id) => `classifier-option-${id}`), ...CLASSIFIER_IDS.map((id) => `classifier-option-${id}-premium`), 'framing-entertainment', 'framing-ancestry'];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003];
+// 004 contracts/still-screen.md § testIDs and contracts/test-launch.md § Still diagnostics.
+const STILL_IDS = [
+  'still-screen',
+  'still-image-area',
+  'still-image',
+  'still-face-box',
+  'still-result',
+  'still-no-face',
+  'still-analysis-unavailable',
+  'still-analysis-retry',
+  'still-loading',
+  'still-loading-cancel',
+  'still-open-failed',
+  'still-open-failed-ok',
+  'still-permission-close',
+  'bar-live',
+  'bar-gallery',
+  'bar-take-picture',
+  'still-requests',
+  'still-library-writes',
+  'still-missing-fixtures',
+  'still-seq',
+  'still-box-centred',
+  'still-first-result-ms',
+  'still-last-result-ms',
+  'still-cache-files',
+  'still-viewport-0',
+  'still-viewport-1',
+  'still-viewport-2',
+];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
+/** Maestro's settle wait after a tap, capped (the live preview never settles). */
+const TAP_SETTLE_MS = 1000;
 
 function ids(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(ids);
@@ -51,7 +87,7 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows, the 002 live flows and the 003 classifier flows', () => {
+  it('has the 001 flows, the 002 live flows, the 003 classifier flows and the 004 still flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
       'classifiers-free-2.yaml',
@@ -67,6 +103,12 @@ describe('e2e/flows', () => {
       'live-permission.yaml',
       'missing-fixture.yaml',
       'smoke.yaml',
+      'still-capture.yaml',
+      'still-gallery.yaml',
+      'still-large.yaml',
+      'still-reclassify.yaml',
+      'still-survival.yaml',
+      'still-zoom.yaml',
     ]);
   });
 
@@ -79,7 +121,10 @@ describe('e2e/flows', () => {
     ];
     const text = (value: unknown) => JSON.stringify(value);
     const offlineAt = steps.findIndex((s) => text(s).includes('"setAirplaneMode":"enabled"'));
-    const relaunchAt = steps.findIndex((s, i) => i > offlineAt && 'launchApp' in s);
+    // The relaunch sits in a Maestro `retry` (004 research A-CI-4: adb can drop as airplane mode switches on).
+    const relaunchAt = steps.findIndex((s, i) => i > offlineAt && text(s).includes('"launchApp"'));
+    expect(text(steps[relaunchAt])).toContain('"frameSource":"fake"');
+    expect(text(steps[offlineAt])).toContain('"runScript":"../scripts/wait-for-adb.js"');
     const resultAt = steps.findIndex((s) => 'extendedWaitUntil' in s && text(s).includes('"live-result"'));
     expect(offlineAt).toBeGreaterThan(0);
     expect(relaunchAt).toBeGreaterThan(offlineAt);
@@ -117,9 +162,11 @@ describe('e2e/flows', () => {
   });
 });
 
-// 009 FR-004, contracts/native-16kb.md: flows join the 16 KB lane with the `16kb` tag.
+// 009 FR-004, contracts/native-16kb.md: flows join the 16 KB lane with the `16kb` tag. 004
+// contracts/test-launch.md § still-large.yaml: the 50 MP memory flow carries the `large` tag (it still
+// runs in every e2e lane; the tag lets a lane select or leave out the large-image flows).
 describe('e2e/flows tags', () => {
-  const DOCUMENTED_TAGS = ['16kb'];
+  const DOCUMENTED_TAGS = ['16kb', 'large'];
   const config = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[0]?.toJS() as { tags?: unknown };
 
   it('tags smoke.yaml 16kb, so it runs on the 16 KB-page emulator', () => {
@@ -128,6 +175,10 @@ describe('e2e/flows tags', () => {
 
   it('tags live-age.yaml 16kb: the camera, detector and model path runs on 16 KB pages (002 FR-038)', () => {
     expect(config('live-age.yaml').tags).toEqual(expect.arrayContaining(['16kb']));
+  });
+
+  it('tags still-large.yaml large (004 T086)', () => {
+    expect(config('still-large.yaml').tags).toEqual(['large']);
   });
 
   it.each(flows)('%s uses only documented tags', (flow) => {
@@ -268,5 +319,159 @@ describe('003 classifier flows', () => {
     expect(texts[1]).toContain(expected.spanish.female.feminine.line.text);
     expect(texts[2]).toContain(expected.spanish.male.gender.text);
     expect(texts[2]).toContain('Masculino (');
+  });
+});
+
+// --- 004 still flows (contracts/test-launch.md § Maestro flows; tasks T049, T060, T068, T075, T081, T086)
+
+describe('004 still flows', () => {
+  const stillLines = (JSON.parse(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8')) as { still: Record<string, { fixture: string; en?: { text: string } }> }).still;
+  const waitsFor = (steps: Steps, id: string) =>
+    steps
+      .filter((s) => 'extendedWaitUntil' in s)
+      .map((s) => s.extendedWaitUntil as { visible?: { id?: string; text?: string }; notVisible?: { id?: string; text?: string }; timeout: number })
+      .filter((w) => w.visible?.id === id || w.notVisible?.id === id);
+
+  it('still-gallery.yaml: the scripted library steps, the 5 s first-result bound, cancel, no face, open failure, Live, cancel back to live (T049)', () => {
+    const steps = stepsOf('still-gallery.yaml');
+    const l = launches(steps);
+    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-04,cancel,still/exif-6,synthetic/checkerboard,still/corrupt' });
+    expect(l[1]?.arguments?.stillLibrary).toBe('cancel');
+    expect(stillLines['still-gallery']?.fixture).toBe('age/pipeline-04');
+    const text = json(steps);
+    expect(text).toContain('"id":"still-result","text":"Age\\\\. Apparent age.*"');
+    expect(text).toContain('Number(maestro.copiedText) < 5000');
+    expect(text).toContain('{"assertNotVisible":{"id":"still-face-box"}}');
+    expect(waitsFor(steps, 'still-open-failed')).toHaveLength(1);
+    expect(text).toContain('"id":"still-cache-files","text":"0"');
+    expect(tapped(steps).filter((id) => id === 'bar-gallery')).toHaveLength(6);
+  });
+
+  it('still-capture.yaml: Emotions by capture with the computed first line, no library write, no camera, denied (T060)', () => {
+    const steps = stepsOf('still-capture.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => x.arguments?.stillCapture ?? x.arguments?.stillLibrary)).toEqual(['emotions/pipeline-03,cancel', 'age/pipeline-04', 'age/pipeline-04']);
+    expect(l[1]?.arguments?.cameras).toBe('none');
+    expect(l[2]?.arguments?.cameraPermission).toBe('denied');
+    const expected = stillLines['still-capture'];
+    expect(expected?.fixture).toBe('emotions/pipeline-03');
+    // Research A-CI-2: the label is not predictable from the references; the spec asks for two lines.
+    const first = waitsFor(steps, 'still-result')[0]?.visible?.text ?? '';
+    expect(expected?.en).toBeUndefined();
+    expect(first).toBe('Emotions\\. .+ \\(\\d+%\\)\\. .+ \\(\\d+%\\)');
+    const text = json(steps);
+    expect(text).toContain('"id":"still-library-writes","text":"0"');
+    expect(text).toContain('"id":"still-requests","text":"library=0 camera=1"');
+    expect(text).toContain('{"assertNotVisible":{"id":"bar-take-picture"}}');
+    expect(tapped(steps)).toContain('still-permission-close');
+  });
+
+  it('still-zoom.yaml: still/two-faces, the computed second-face preset, the zoom-out and off-image presets, a swipe (T068)', () => {
+    const steps = stepsOf('still-zoom.yaml');
+    const args = launches(steps)[0]?.arguments;
+    expect(args?.stillLibrary).toBe('still/two-faces');
+    const inputs = readGoldenFiles(resolve(__dirname, '..', '..'));
+    const sets = Object.values(inputs.referenceSets).filter((x): x is ReferenceFile[] => x !== undefined);
+    expect(args?.stillViewports).toBe(`${presetText(secondFacePreset(inputs.manifest, sets))};0.1,0,0;10,4000,0`);
+    expect(steps.some((s) => 'swipe' in s)).toBe(true);
+    expect(waitsFor(steps, 'still-box-centred')[0]).toMatchObject({ visible: { text: 'yes' }, timeout: 3000 });
+    expect(json(steps)).toContain('Number(maestro.copiedText) < 3000');
+    expect(tapped(steps)).toEqual(expect.arrayContaining(['still-viewport-0', 'still-viewport-1', 'still-viewport-2']));
+    // SC-008: preset 0 is applied twice and the result text compared.
+    expect(tapped(steps).filter((id) => id === 'still-viewport-0')).toHaveLength(2);
+    expect(json(steps)).toContain('maestro.copiedText == output.preset0');
+  });
+
+  it('still-reclassify.yaml: Hair Color, then Gender on the still screen, shared with live, premium asked for Ancestry (T075)', () => {
+    const steps = stepsOf('still-reclassify.yaml');
+    expect(launches(steps)[0]?.arguments).toMatchObject({ entitlement: 'free', stillLibrary: 'hair-color/pipeline-01,hair-color/pipeline-01' });
+    const texts = waitsFor(steps, 'still-result').map((w) => w.visible?.text);
+    expect(texts[0]).toMatch(/^Hair Color/);
+    expect(texts[1]).toContain('(Female|Male)');
+    const text = json(steps);
+    expect(text).toContain('"id":"classifier-picker","text":".*Gender.*"');
+    expect(text).toContain('"id":"premium-requests","text":"1"');
+    expect(tapped(steps)).toContain('classifier-option-ancestry');
+  });
+
+  it('still-survival.yaml: preset zoom 2, Home and back without stopping, rotation, Live, a new process with no copy (T081)', () => {
+    const steps = stepsOf('still-survival.yaml');
+    const l = launches(steps);
+    expect(l[0]?.arguments?.stillViewports).toBe('2,0,0');
+    expect((steps.find((s) => 'launchApp' in s && (s.launchApp as { stopApp?: boolean }).stopApp === false) as unknown) !== undefined).toBe(true);
+    expect(l.filter((x) => x.clearState === true)).toHaveLength(1);
+    const text = json(steps);
+    expect(text).toContain('{"pressKey":"Home"}');
+    expect(text).toContain('{"setOrientation":"LANDSCAPE_LEFT"}');
+    expect(l.at(-1)).toMatchObject({ stopApp: true });
+    expect(text).toContain('"id":"still-cache-files","text":"0"');
+  });
+
+  it('still-large.yaml: five still/50mp loads, each within 20 s, then Live (T086, A-22)', () => {
+    const steps = stepsOf('still-large.yaml');
+    expect(launches(steps)[0]?.arguments?.stillLibrary).toBe(Array(5).fill('still/50mp').join(','));
+    const text = json(steps);
+    expect(text.match(/"tapOn":\{"id":"bar-gallery"[,}]/g)).toHaveLength(5);
+    const waits: { notVisible?: { id?: string }; timeout: number }[] = [];
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') {
+        const wait = (value as { extendedWaitUntil?: { notVisible?: { id?: string }; timeout: number } }).extendedWaitUntil;
+        if (wait?.notVisible?.id === 'still-seq') waits.push(wait);
+        Object.values(value).forEach(walk);
+      }
+    };
+    walk(steps);
+    expect(waits).toHaveLength(5);
+    for (const wait of waits) expect(wait.timeout).toBeLessThanOrEqual(20_000);
+    expect(text).toContain('"id":"live-preview"');
+  });
+
+  // Review finding: a failed 50 MP load must fail the flow, not read as a skipped private fixture.
+  it('still-large.yaml skips only on a missing fixture; a failed load fails the flow', () => {
+    const steps = stepsOf('still-large.yaml');
+    const branches = steps.filter((s) => 'runFlow' in s).map((s) => s.runFlow as { when?: Record<string, { id?: string; text?: string }>; commands: unknown[] });
+    const loads = branches.find((b) => json(b.commands).includes('"still-seq"'));
+    const skip = branches.find((b) => json(b.commands).includes('output.skipped'));
+    expect(loads?.when).toEqual({ visible: { id: 'still-missing-fixtures', text: '0' } });
+    expect(skip?.when).toEqual({ notVisible: { id: 'still-missing-fixtures', text: '0' } });
+    expect(loads?.commands[0]).toEqual({ assertNotVisible: { id: 'still-open-failed' } });
+    // still-open-failed never decides whether the loads run.
+    for (const b of branches) expect(json(b.when ?? {})).not.toContain('still-open-failed');
+  });
+
+  // CI finding: still flows scripted age/pipeline-01, which 010 removed from the manifest, so the
+  // build never bundled it and the device showed "Couldn't open this image".
+  it.each(flows.filter((f) => f !== 'missing-fixture.yaml'))('%s launches only fixtures in the manifest or synthetic.json', (flow) => {
+    const repoRoot = resolve(__dirname, '..', '..');
+    const synthetic = JSON.parse(readFileSync(join(repoRoot, 'fixtures', 'synthetic', 'synthetic.json'), 'utf8')) as { fixtures: { id: string }[]; stills?: { id: string }[] };
+    const manifest = JSON.parse(readFileSync(join(repoRoot, 'golden', 'fixtures.manifest.json'), 'utf8')) as { fixtures: { id: string }[] };
+    const known = new Set([...synthetic.fixtures, ...(synthetic.stills ?? []), ...manifest.fixtures].map((f) => f.id));
+    const used = launches(stepsOf(flow)).flatMap((l) =>
+      ['fixture', 'stillLibrary', 'stillCapture'].flatMap((key) => (l.arguments?.[key] ?? '').split(',').map((id) => id.trim())),
+    );
+    const unknown = used.filter((id) => id !== '' && id !== 'cancel' && id !== 'error' && !known.has(id));
+    expect(unknown).toEqual([]);
+  });
+
+  // CI finding: the live preview never settles, so each tap waited Maestro's full settle timeout
+  // twice (~10 s); with the still flows the android job passed its 30-minute limit (001 SC-003).
+  // Physical Features runs four models: on the emulator its first result takes longer than the 2 s
+  // result wait, which before this change started only after the full settle wait. Its option tap
+  // keeps Maestro's default settle wait, so that step is timed as before (research A-CI-3).
+  it.each(flows)('%s caps the settle wait of every tap but the Physical Features option', (flow) => {
+    const taps: { id?: string }[] = [];
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') {
+        if ('tapOn' in value) taps.push(value.tapOn as { id?: string });
+        Object.values(value).forEach(walk);
+      }
+    };
+    walk(stepsOf(flow));
+    for (const tap of taps) {
+      if (tap.id === 'classifier-option-physical-features') expect(tap).not.toHaveProperty('waitToSettleTimeoutMs');
+      else expect(tap).toMatchObject({ waitToSettleTimeoutMs: TAP_SETTLE_MS });
+    }
   });
 });

@@ -1,0 +1,18 @@
+// Local Expo module (004 contracts/still-image-module.md). Framework APIs only (BitmapFactory,
+// android.media.ExifInterface, Canvas): no third-party dependency and no native library of its own,
+// so the 16 KB check is unaffected.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.stillimage'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.stillimage"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}

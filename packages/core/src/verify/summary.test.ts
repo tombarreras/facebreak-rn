@@ -113,3 +113,14 @@ describe('formatDuration', () => {
     expect(formatDuration(ms)).toBe(text);
   });
 });
+
+describe('formatSummary with long check IDs (004)', () => {
+  it('widens the CHECK column so the longest ID keeps a gap before STATUS', () => {
+    const run = { ...fullRun, checks: [...fullRun.checks, r({ id: 'golden-still-android', status: 'not-run', reason: 'fast mode' })] };
+    const lines = formatSummary(run).split('\n');
+    const header = lines.find((l) => l.includes('DETAILS')) ?? '';
+    const row = lines.find((l) => l.startsWith('  golden-still-android')) ?? '';
+    expect(row.indexOf('not-run')).toBe(header.indexOf('STATUS'));
+    expect(row.slice(0, row.indexOf('not-run'))).toMatch(/golden-still-android {2}$/);
+  });
+});

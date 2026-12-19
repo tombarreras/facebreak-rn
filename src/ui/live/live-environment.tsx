@@ -20,12 +20,33 @@ import { FakePreview } from '../../testing/fake-preview';
 import { createCatalogueSetup } from '../../testing/test-catalogue';
 import { createTestEntitlementSource } from '../../testing/test-entitlement';
 import { testLocale } from '../../testing/test-locale';
+import { StillCacheFiles } from '../../testing/still-test-controls';
 import { TestDiagnostics } from '../../testing/test-diagnostics';
+import type { AppServices } from '../app-services';
+import { createAppServices, getAppServices } from '../app-services';
 import type { LiveEnvironment } from './use-live-session';
+
+/**
+ * The process-wide services both screens share (004 research §8): the catalogue and entitlement of
+ * the launch configuration, the saved selection, the bundled models and the ML Kit detector.
+ */
+export function sharedAppServices(config: LaunchConfig): AppServices {
+  return getAppServices(() => {
+    const catalogue = createCatalogueSetup(config.live.catalogue, undefined, createTestEntitlementSource(config.live.entitlement));
+    return createAppServices({
+      catalogue: catalogue.catalogue,
+      entitlements: catalogue.entitlements,
+      ...(catalogue.openPremium ? { openPremium: catalogue.openPremium } : {}),
+      preferences: new FilePreferenceStore(),
+      loadModel: loadBundledModel,
+      createDetector: createLiveDetector,
+    });
+  });
+}
 
 export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant): LiveEnvironment {
   const camera = createCameraEnvironment(config.live, { kind: 'real', permissions: visionCameraPermissions, detectCameras: () => detectCameraSet() });
-  const catalogue = createCatalogueSetup(config.live.catalogue, undefined, createTestEntitlementSource(config.live.entitlement));
+  const services = sharedAppServices(config);
   const { locale } = testLocale(config.live.locale);
   const sourceConfig = config.frameSource;
   return {
@@ -33,15 +54,14 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
     createSource: (lens: Lens) => createFrameSource(sourceConfig, variant, lens),
     permissions: camera.permissions,
     detectCameras: () => camera.detectCameras(),
-    createDetector: createLiveDetector,
+    createDetector: (mode) => services.createDetector(mode),
     loadModel: loadBundledModel,
-    catalogue: catalogue.catalogue,
-    entitlements: catalogue.entitlements,
-    ...(catalogue.openPremium ? { openPremium: catalogue.openPremium } : {}),
+    catalogue: services.catalogue,
+    entitlements: services.entitlements,
+    services,
     settings: CONSTANT_SETTINGS,
     messages: messagesFor(locale),
     locale,
-    preferences: new FilePreferenceStore(),
     built: BUILT_FEATURES,
     renderPreview: ({ source, lens, mirrored, onError }) =>
       source instanceof CameraFrameSource ? (
@@ -49,6 +69,11 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
       ) : (
         <FakePreview source={source} mirrored={mirrored} />
       ),
-    renderDiagnostics: (props) => <TestDiagnostics {...props} />,
+    renderDiagnostics: (props) => (
+      <>
+        <TestDiagnostics {...props} />
+        <StillCacheFiles />
+      </>
+    ),
   };
 }

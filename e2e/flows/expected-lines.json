@@ -123,5 +123,29 @@
         "exact": false
       }
     }
+  },
+  "still": {
+    "still-capture": {
+      "classifier": "emotions",
+      "fixture": "emotions/pipeline-03",
+      "patternOnly": true,
+      "reason": "the still frame is a view render, and EmotionsModel1600 labels it differently from the reference input"
+    },
+    "still-gallery": {
+      "classifier": "age",
+      "fixture": "age/pipeline-04",
+      "en": {
+        "text": "Apparent age: 40 years (",
+        "exact": false
+      }
+    },
+    "still-reclassify": {
+      "classifier": "hair-color",
+      "fixture": "hair-color/pipeline-01",
+      "en": {
+        "text": "No hair detected",
+        "exact": true
+      }
+    }
   }
 }

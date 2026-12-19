@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 import type { AppStateStatus } from 'react-native';
 import { AppState, StyleSheet } from 'react-native';
 
+import { createAppServices } from '../app-services';
 import { LiveScreen } from './LiveScreen';
 import { ageScores, emitFrame, FACE, FRAME_H, FRAME_W, liveHarness, settle } from './test-support/live-env';
 
@@ -43,6 +44,33 @@ function expectedBox(face = FACE, view = { width: FRAME_W, height: FRAME_H }, mi
   if (!r) throw new Error('box not visible');
   return { left: r.left, top: r.top, width: r.right - r.left, height: r.bottom - r.top };
 }
+
+describe('LiveScreen with shared AppServices (004 research §8, tasks T018)', () => {
+  it('uses the shared selection, models and detector and behaves as before', async () => {
+    const h = liveHarness();
+    const services = createAppServices({
+      catalogue: h.env.catalogue,
+      entitlements: h.env.entitlements,
+      loadModel: (name) => h.env.loadModel(name),
+      createDetector: (mode) => h.env.createDetector(mode),
+      ...(h.env.openPremium ? { openPremium: h.env.openPremium } : {}),
+    });
+    await render(<LiveScreen env={{ ...h.env, services }} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('live-result-line-0')).toHaveTextContent('Apparent age: 8');
+    expect(services.models.has('AgeModel5')).toBe(true);
+    expect(h.loadModel).toHaveBeenCalledTimes(1);
+    // A selection made elsewhere (the still screen) applies here too (FR-018).
+    await act(async () => {
+      services.choose('gender');
+      await Promise.resolve();
+    });
+    await settle();
+    expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toContain('Gender');
+  });
+});
 
 describe('LiveScreen: live result (US1)', () => {
   it('draws the box and shows "Apparent age" for a face (US1 AC1)', async () => {
@@ -328,5 +356,32 @@ describe('LiveScreen: rotation (US6)', () => {
     // The result area (live-result and, under it, the 003 framing) keeps its bottom-start placement.
     expect(StyleSheet.flatten(screen.getByTestId('live-result-area').props.style as object)).toMatchObject({ position: 'absolute', bottom: 12, start: 12 });
     expect(within(screen.getByTestId('live-result-area')).getByTestId('live-result')).toBeTruthy();
+  });
+});
+
+describe('LiveScreen: still screen entry points (004 US1, US2; tasks T048)', () => {
+  it('with gallery and take-picture built, the bar opens the still screen with library or camera', async () => {
+    const h = liveHarness({ built: new Set(['gallery', 'take-picture']) });
+    const onOpenStill = jest.fn();
+    await render(<LiveScreen env={h.env} onOpenStill={onOpenStill} />);
+    await settle();
+    await act(async () => fireEvent.press(screen.getByTestId('bar-gallery')));
+    expect(onOpenStill).toHaveBeenLastCalledWith('library');
+    await act(async () => fireEvent.press(screen.getByTestId('bar-take-picture')));
+    expect(onOpenStill).toHaveBeenLastCalledWith('camera');
+    expect(screen.getByTestId('bar-gallery').props.accessibilityLabel).toBe('Choose a photo');
+    expect(screen.getByTestId('bar-take-picture').props.accessibilityLabel).toBe('Take a picture');
+    expect(screen.queryByTestId('bar-live')).toBeNull();
+  });
+
+  it('Gallery stays reachable from the denied permission screen', async () => {
+    const h = liveHarness({ built: new Set(['gallery', 'take-picture']), permission: { status: 'denied' } });
+    const onOpenStill = jest.fn();
+    await render(<LiveScreen env={h.env} onOpenStill={onOpenStill} />);
+    await settle();
+    expect(screen.getByTestId('permission-blocked')).toBeTruthy();
+    expect(screen.queryByTestId('bar-take-picture')).toBeNull();
+    await act(async () => fireEvent.press(screen.getByTestId('bar-gallery')));
+    expect(onOpenStill).toHaveBeenCalledWith('library');
   });
 });

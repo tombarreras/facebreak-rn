@@ -2,7 +2,10 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { EXPECTED_LINES_PATH, type ExpectedLines, expectedLinesText, runE2eLines } from './e2e-lines.ts';
+import type { ReferenceFile } from '@facebreak/core';
+
+import { EXPECTED_LINES_PATH, type ExpectedLines, expectedLinesText, runE2eLines, STILL_FLOW_LINES, stillLines } from './e2e-lines.ts';
+import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
 
 const repoRoot = resolve(__dirname, '..', '..');
 
@@ -52,6 +55,31 @@ describe('golden:e2e-lines (003 T060)', () => {
     expect(lines.spanish.female.gender).toEqual({ text: 'Femenina (', exact: false });
     expect(lines.spanish.male.gender).toEqual({ text: 'Masculino (', exact: false });
     expect(lines.spanish.female.fixture).not.toBe(lines.spanish.male.fixture);
+  });
+
+  it('still mode: one run on the full image, the single-frame line of the recorded scores (004 T023)', () => {
+    const lines = JSON.parse(expectedLinesText(root)) as ExpectedLines;
+    expect(Object.keys(lines.still)).toEqual(STILL_FLOW_LINES.map((l) => l.flow));
+    // Research A-CI-2: the Emotions label on the still screen is not the references' label.
+    expect(lines.still['still-capture']).toMatchObject({ classifier: 'emotions', fixture: 'emotions/pipeline-03', patternOnly: true });
+    const age = lines.still['still-gallery'];
+    // Age's number differs between sets: the flow asserts its pattern (Apparent age.*).
+    expect(age && 'en' in age ? age.en.text : 'Apparent age').toMatch(/^Apparent age/);
+  });
+
+  it('still mode follows the scores: no averaging with anything earlier, one set disagreeing makes it pattern-only', () => {
+    const sets = Object.values(readGoldenFiles(root).referenceSets).filter((s): s is ReferenceFile[] => s !== undefined);
+    const swap = (set: readonly ReferenceFile[], winner: string) =>
+      set.map((r) =>
+        r.model !== 'EmotionsModel1600' || r.level !== 'pipeline'
+          ? r
+          : { ...r, outputs: r.outputs.map((o) => (o.fixtureId === 'emotions/pipeline-03' ? { ...o, scores: { ...Object.fromEntries(Object.keys(o.scores).map((k) => [k, 0.01])), [winner]: 0.9 } } : o)) },
+      );
+    const flows = [{ flow: 'emotions-still', classifier: 'emotions', fixture: 'emotions/pipeline-03' }];
+    const sad = stillLines(sets.map((s) => swap(s, 'Sad')), flows);
+    expect(sad['emotions-still']).toMatchObject({ en: { text: 'Sad (', exact: false } });
+    const split = stillLines([swap(sets[0] ?? [], 'Happy'), swap(sets[0] ?? [], 'Sad')], flows);
+    expect(split['emotions-still']).toMatchObject({ patternOnly: true });
   });
 
   it('the committed file is current', () => {

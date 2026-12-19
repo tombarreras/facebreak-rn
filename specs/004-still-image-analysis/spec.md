@@ -71,6 +71,18 @@ cover the following, which other specs own:
    is removed. The rewrite deletes its working copy when the image is replaced, when the user goes
    back to live, and at the next cold start.
 
+## Clarifications
+
+### Session 2026-12-18
+
+Answered non-interactively under the constitution's Autopilot rule; each answer names its source.
+
+- Q: Is the classifier chosen on the still screen the same app-wide selection as on the live screen, or a separate one? → A: One app-wide selection. Changing it on the still screen also changes it on live (and vice versa), and it is saved and restored as 003 FR-033 to FR-035 define. (answered from the native app, where `FaceClassifierProcessor.classifier` is a single global, and 003 FR-033)
+- Q: Around which point does a pinch zoom the image, and how fast does zoom follow the fingers? → A: Zoom scales about the centre of the displayed image and leaves the pan offset unchanged; it is not anchored on the pinch point. Each pinch step changes zoom by one tenth of the pinch's own scale change (native damping), clamped to 0.1x–10x. (answered from the native app, `StillImageActivity.kt` `ScaleListener`, which sets `scaleX`/`scaleY` about the view's own centre with `1 ± 0.1 × (s − 1)` damping)
+- Q: Is panning limited, or can the image be dragged fully out of view? → A: Panning is not limited, as in native. If the image is dragged fully out of view, the classified region is entirely dark grey, so the no-face message is shown; the user can drag back or pick another image. (answered from the native app, `PanListener.onScroll`, which moves the image without bounds)
+- Q: During a pan or pinch, what happens to the face box and the result text? → A: The box is hidden from the moment a gesture starts until the new result arrives; the result text stays where it is (bottom start corner, 002) until the new result replaces it. (answered from the skill's recommended option; native leaves the old box in place, detached from the face, which User Story 3 scenario 5 rules out)
+- Q: What does the still screen show when classifying the viewport fails (for example a model fails to run)? → A: The image stays on screen with no box, and the result is replaced by the same localized "Analysis unavailable" message as 002's classification error state, with a retry button that classifies the current viewport again. Any later successful classification (gesture end, classifier change, return from Settings) clears it. The app does not crash. (answered from 002's clarification of its classification error state; native shows an alert dialog)
+
 ## User Scenarios & Testing *(mandatory)*
 
 All Maestro flows in this spec run against a test build in which the image source is scripted
@@ -88,12 +100,12 @@ it, users who don't want to point a camera at someone, or who want to classify a
 cannot use the app.
 
 **Independent Test**: in a test build, script the image source to return a single-face fixture
-(for example `age/pipeline-01`), then tap Gallery. Check that the still screen shows the image,
+(for example `age/pipeline-04`), then tap Gallery. Check that the still screen shows the image,
 the box, and result text matching the output that 003's rules give for that fixture and the
 selected classifier. No real library is needed.
 
 **Maestro primary scenario**: launch the test build → script the source to return
-`age/pipeline-01` → tap Gallery → assert the still screen is visible, the Live, Gallery, Take
+`age/pipeline-04` → tap Gallery → assert the still screen is visible, the Live, Gallery, Take
 Picture, classifier picker and Share controls are visible, and a result line starting with the
 localized "Apparent age" text is visible → tap Live → assert the live screen is visible.
 
@@ -135,7 +147,7 @@ Take Picture. Check that the still screen classifies it as in Story 1, and that 
 source reports no write to the photo library.
 
 **Maestro primary scenario**: launch the test build → script the capture source to return
-`emotions/pipeline-01` → select Emotions → tap Take Picture → assert the still screen shows a
+`emotions/pipeline-03` → select Emotions → tap Take Picture → assert the still screen shows a
 two-line Emotions result → assert no "saved to gallery" side effect was recorded by the test
 source.
 
@@ -184,7 +196,8 @@ newly visible face and the result has updated.
    to an edge), **When** re-classification runs, **Then** the uncovered parts are filled with
    dark grey, both on screen and in the region sent for classification.
 5. **Given** a gesture is in progress, **Then** no box is shown detached from its face: the box
-   either moves with the image or is hidden until the new result arrives.
+   is hidden from the start of the gesture until the new result arrives, and the result text stays
+   unchanged until it is replaced.
 6. **Given** the user zooms in until no face is visible, **When** they release, **Then** the
    no-face message appears.
 
@@ -274,6 +287,10 @@ back → assert the same.
   produce the visible result; out-of-date results are never shown over newer ones.
 - **A picker or camera result arriving after the user has left the still screen**: it is ignored
   or applied consistently, and never crashes the app.
+- **Image panned fully out of view**: panning is not limited (FR-015), so the classified region can
+  be all dark grey; the no-face message is shown and the user can drag back.
+- **Classification fails** (for example a model fails to run): the image stays, no box is shown,
+  and 002's "Analysis unavailable" message with a retry button replaces the result (FR-027).
 - **Grayscale or transparent images**: transparent areas are treated as dark grey, like the
   out-of-image fill.
 
@@ -328,7 +345,12 @@ back → assert the same.
 **Zoom, pan and re-classification**
 
 - **FR-015**: Users MUST be able to pinch-zoom from 0.1x to 10x of the fit-centred scale and drag
-  to pan. Values outside that range MUST be clamped.
+  to pan. Zoom values outside that range MUST be clamped. Zoom MUST scale about the centre of the
+  displayed image, leaving the pan offset unchanged, and each pinch step MUST change zoom by one
+  tenth of the pinch's scale change (native damping: new zoom = zoom × (1 + 0.1 × (s − 1)) for a
+  step ratio s). Pan MUST NOT be limited; the image may be dragged partly or fully out of view.
+  While a gesture is in progress the face box MUST be hidden; the result text stays until the next
+  result replaces it.
 - **FR-016**: When any pan or pinch gesture ends (all fingers lifted), the app MUST classify
   exactly the visible viewport once. Areas of the viewport not covered by the image MUST be filled
   with a single fixed dark-grey colour, both on screen and in the classified region.
@@ -336,7 +358,9 @@ back → assert the same.
   changes; the user returns from Settings; the viewport changes because of rotation. Only the
   result of the most recent request may be shown.
 - **FR-018**: Picking a premium classifier while free MUST behave as 006 defines, and MUST NOT
-  change the still image, viewport or current result.
+  change the still image, viewport or current result. The classifier selection is the one
+  app-wide selection shared with the live screen and persisted by 003 (FR-033 to FR-035): a change
+  on the still screen also applies on live, and vice versa.
 
 **State and privacy**
 
@@ -371,6 +395,10 @@ back → assert the same.
   announces its result (prefixed with the classifier name, as in 002 FR-030), or the no-face
   message, once and politely. Only the latest request's outcome is announced; superseded results
   (FR-017) are never announced.
+- **FR-027**: If classifying the viewport fails, the still screen MUST keep the image, show no box,
+  and replace the result with 002's localized "Analysis unavailable" message and a retry button
+  that classifies the current viewport again. The next successful classification of any kind
+  MUST clear it. A failure MUST NOT crash the app.
 
 ### Key Entities
 

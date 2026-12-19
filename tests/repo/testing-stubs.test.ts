@@ -78,3 +78,25 @@ describe('production stubs for src/testing/ (research A-34)', () => {
     expect(runtimeExports(stub)).toEqual(runtimeExports(join(testingDir, module)));
   });
 });
+
+// 004 contracts/test-launch.md § Test-only surfaces (FR-020): each is registered with the release
+// guard, its module (with the marker) is under src/testing/, and it has a production stub without it.
+const STILL_SURFACES: readonly { name: string; marker: string; module: string }[] = [
+  { name: 'scripted-image-source', marker: 'FACEBREAK_SCRIPTED_IMAGE_SOURCE', module: 'scripted-image-source.ts' },
+  { name: 'still-test-controls', marker: 'FACEBREAK_STILL_TEST_CONTROLS', module: 'still-test-controls.tsx' },
+];
+
+describe('004 test-only surfaces', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'scripts', 'verify', 'release-guard', 'surfaces.json'), 'utf8')) as {
+    surfaces: { name: string; spec: string; requirement: string; markers: string[]; modules: string[] }[];
+  };
+
+  it.each(STILL_SURFACES)('$name is registered, has its marker and a stub', ({ name, marker, module }) => {
+    const entry = registry.surfaces.find((s) => s.name === name);
+    expect(entry).toMatchObject({ spec: '004-still-image-analysis', requirement: 'FR-020', markers: [marker], modules: [module] });
+    expect(readFileSync(join(testingDir, module), 'utf8')).toContain(`'${marker}'`);
+    const stub = join(stubDir, module);
+    expect(existsSync(stub)).toBe(true);
+    expect(readFileSync(stub, 'utf8')).not.toContain(marker);
+  });
+});

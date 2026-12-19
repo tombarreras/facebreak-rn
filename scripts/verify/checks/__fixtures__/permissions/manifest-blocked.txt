@@ -1,0 +1,10 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: manifest (line=2)
+    A: package="com.thomasjbarrerasconsulting.faces.test" (Raw: "com.thomasjbarrerasconsulting.faces.test")
+    E: uses-permission (line=11)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+    E: uses-permission (line=12)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.READ_MEDIA_IMAGES" (Raw: "android.permission.READ_MEDIA_IMAGES")
+    E: uses-permission (line=13)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.RECORD_AUDIO" (Raw: "android.permission.RECORD_AUDIO")
+      A: http://schemas.android.com/apk/res/android:maxSdkVersion(0x01010271)=32
