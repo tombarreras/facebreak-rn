@@ -754,20 +754,22 @@ describe('006 premium flows', () => {
     expect(asserted(steps, 'premium-purchase')).toEqual([{ id: 'premium-purchase', enabled: true }]);
   });
 
-  it('premium-outcome-failures.yaml: declined, error, already-owned; unverified free with no ack; the unavailable product (T065)', () => {
+  it('premium-outcome-failures.yaml: declined, error, store unavailable, already-owned; unverified free with no ack; the unavailable product (T065)', () => {
     const steps = stepsOf('premium-outcome-failures.yaml');
     const l = launches(steps);
     expect(l.map((x) => x.clearState)).toEqual([true, true, true]);
-    expect(l[0]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storePurchase: 'declined,error,already-owned' });
+    expect(l[0]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storePurchase: 'declined,error,unavailable,already-owned' });
     expect(l[1]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storePurchase: 'unverified' });
     expect(l[2]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storeProduct: 'unavailable' });
     const [first, second, third] = parts(steps) as [Steps, Steps, Steps];
-    expect(tapped(first).filter((id) => id === 'premium-purchase')).toHaveLength(3);
-    const outcomes = ['declined', 'error', 'already-owned'].map((o) => reached(first, `premium-message-${o}`)[0] ?? -1);
+    expect(tapped(first).filter((id) => id === 'premium-purchase')).toHaveLength(4);
+    const outcomes = ['declined', 'error', 'unavailable', 'already-owned'].map((o) => reached(first, `premium-message-${o}`)[0] ?? -1);
     expect(outcomes.every((i) => i > -1)).toBe(true);
     expect([...outcomes].sort((a, b) => a - b)).toEqual(outcomes);
-    expect(reached(first.slice(outcomes[2]), 'premium-status-premium').length).toBeGreaterThan(0);
+    expect(reached(first.slice(outcomes[3]), 'premium-status-premium').length).toBeGreaterThan(0);
     expect(reached(first.slice(outcomes[0], outcomes[1]), 'premium-status-free').length).toBeGreaterThan(0);
+    // FR-016 store unavailable (SC-003): the purchase outcome, not the unavailable product; status stays free.
+    expect(reached(first.slice(outcomes[2], outcomes[3]), 'premium-status-free').length).toBeGreaterThan(0);
     expect(reached(second, 'premium-message-unverified').length).toBeGreaterThan(0);
     expect(asserted(second, 'store-acks')).toEqual([{ id: 'store-acks', text: '0' }]);
     expect(waitedText(third, 'premium-price')).toEqual(['Unavailable']);

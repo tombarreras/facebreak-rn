@@ -34,7 +34,7 @@ async function settle(ms = 60) {
   });
 }
 
-async function open(args: Record<string, string> = {}, options: { from?: string; start?: boolean } = {}) {
+async function open(args: Record<string, string> = {}, options: { from?: string; start?: boolean; beforeRender?: (store: object) => void } = {}) {
   const setup = createStoreSetup({ store: { script: parseFakeStoreScript(args) }, variant: 'test' }, () => {
     throw new Error('no real store in tests');
   }, new MemoryCache());
@@ -47,6 +47,8 @@ async function open(args: Record<string, string> = {}, options: { from?: string;
     expected: { productId: 'premium', packageName: setup.packageName },
   });
   if (options.start !== false) premium.start();
+  await settle();
+  options.beforeRender?.(setup.store);
   const selection = { premiumGranted: jest.fn((id: string) => id) };
   const onBack = jest.fn();
   const env: PremiumRouteEnvironment = { premium, selection, messages: EN, renderTestControls: () => <FakeStoreControls setup={setup} /> };
@@ -92,12 +94,19 @@ describe('Premium screen: layout and purchase (006 US2; T054)', () => {
   });
 
   it('opening the screen queries the store and loads the product (FR-011)', async () => {
-    const { store } = await open();
-    const query = jest.spyOn(store, 'queryOwned');
-    const load = jest.spyOn(store, 'loadProduct');
+    // The spies go in after premium.start() has settled and before the screen renders, so they
+    // count only the calls the screen opening makes.
+    let query: jest.SpyInstance | undefined;
+    let load: jest.SpyInstance | undefined;
+    await open({}, {
+      beforeRender: (store) => {
+        query = jest.spyOn(store as { queryOwned: () => Promise<unknown> }, 'queryOwned');
+        load = jest.spyOn(store as { loadProduct: () => Promise<unknown> }, 'loadProduct');
+      },
+    });
+    expect(query).toHaveBeenCalledTimes(1);
+    expect(load).toHaveBeenCalledTimes(1);
     expect(text('store-queries')).toBe('2');
-    expect(query).not.toHaveBeenCalled();
-    expect(load).not.toHaveBeenCalled();
   });
 
   it('Purchase: one store call, busy until the answer, then premium with the success message (US2 AC2, AC3)', async () => {

@@ -185,6 +185,24 @@ Implement-stage assumptions (2026-12-19, unattended implement stage):
 - **A-42 CI time** (T086). The eight flows add roughly 8 to 10 minutes to the iOS lane and half of
   that to each Android shard; this could not be measured here (no device on the implement host). If
   a lane passes its pinned budget, the CI stage shards or splits the flows and records the change.
+- **A-43 Review fixes** (review stage, 2026-12-19):
+  - `StoreBillingModule.withClient` now decides "ready now" or "queue a waiter and connect" once,
+    inside the lock. Before, it re-read `isReady` after the lock; if the client had reconnected by
+    itself (`enableAutoServiceReconnection`) in between, it ran `ready` directly, left its waiter
+    queued and `connecting` stuck at true, so later purchase, restore, finish and loadProduct calls
+    could hang or resolve twice. The module has no JVM unit-test harness (Play Billing classes are
+    final and need a device), so the fix is proven by inspection and by the device flows that drive
+    the real store path in release smoke tests; no new Kotlin test framework was added for one line.
+  - `premium-outcome-failures.yaml` now drives the FR-016 "store unavailable" purchase outcome
+    (`storePurchase: declined,error,unavailable,already-owned`, asserting
+    `premium-message-unavailable` with the status still free). The unavailable-product relaunch
+    stays, as US2 AC4 coverage; it never was the purchase outcome.
+  - `tests/repo/e2e-flows.test.ts` now requires the four outcome taps in that order, the
+    unavailable message and the free status between it and already-owned (the flow was changed, so
+    the structural check was tightened, not loosened).
+  - The FR-011 screen test now installs its spies after `premium.start()` settles and before the
+    screen renders, and asserts that opening the screen calls `queryOwned` and `loadProduct` once
+    each (the old spies were installed after the fact and could not fail).
 
 ## §1 Store library
 
@@ -392,7 +410,7 @@ and the fake store only. The android job's two shards absorb the added time (abo
   | error | `premium-screen.test.tsx` outcomes `error` | `premium-outcome-failures` |
   | already-owned | `reducer.test.ts` A-20; `premium-screen.test.tsx` "already-owned" | `premium-outcome-failures` |
   | unverified | `verify.test.ts`; `premium-screen.test.tsx` "unverified" (no ack) | `premium-outcome-failures` (`store-acks` 0) |
-  | unavailable | `premium-screen.test.tsx` outcomes `unavailable`, "product unavailable" | `premium-outcome-failures` (unavailable product) |
+  | unavailable | `premium-screen.test.tsx` outcomes `unavailable`, "product unavailable" | `premium-outcome-failures` (third Purchase tap, `storePurchase: …,unavailable,…` → `premium-message-unavailable`; the unavailable-product relaunch covers US2 AC4 separately) |
   | pending completed | `premium-screen.test.tsx` "fake-store-pending-completes"; `reducer.test.ts` | `premium-pending` |
   | pending declined | `premium-screen.test.tsx` "fake-store-pending-declined"; `premium-notice-banner.test.tsx` | `premium-pending` |
   | revocation | `fake-store.test.ts` integration; `app-services.test.ts` premium lost | `premium-revoke` |

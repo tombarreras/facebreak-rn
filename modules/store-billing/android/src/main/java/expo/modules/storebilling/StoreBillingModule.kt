@@ -231,6 +231,11 @@ class StoreBillingModule : Module() {
   /** Runs `ready` with a connected client; a connection failure calls `onError` instead. Never throws. */
   private fun withClient(onError: (BillingResult?) -> Unit, ready: (BillingClient) -> Unit) {
     val billing: BillingClient
+    // The ready/connect decision is taken once, inside the lock. Re-reading isReady outside the
+    // lock could run `ready` directly after a waiter was queued (the client can reconnect by
+    // itself via enableAutoServiceReconnection), leaving `connecting` stuck at true and the
+    // queued waiter to call `ready` a second time.
+    val readyNow: Boolean
     synchronized(lock) {
       val existing = client ?: try {
         BillingClient.newBuilder(context)
@@ -247,13 +252,14 @@ class StoreBillingModule : Module() {
         return
       }
       billing = existing
-      if (!billing.isReady) {
+      readyNow = billing.isReady
+      if (!readyNow) {
         waiters.add { result -> if (result != null && result.responseCode == BillingResponseCode.OK) runSafely(onError) { ready(billing) } else onError(result) }
         if (connecting) return
         connecting = true
       }
     }
-    if (billing.isReady) {
+    if (readyNow) {
       runSafely(onError) { ready(billing) }
       return
     }
