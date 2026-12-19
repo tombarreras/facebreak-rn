@@ -19,7 +19,7 @@
     },
     "@react-native-ml-kit/face-detection": {
       "date": "2026-12-19",
-      "note": "On-device face detection (bundled ML Kit model). ML Kit may send API usage metrics to Google; see the release checklist § Privacy."
+      "note": "On-device face detection (bundled ML Kit model). ML Kit sends API usage metrics to Google; datatransport uploads are disabled on Android, Play services and iOS telemetry are not (007 research A-41). Release blocker; see the release checklist § Privacy."
     },
     "expo": {
       "date": "2026-12-19",

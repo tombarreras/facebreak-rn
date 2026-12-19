@@ -11,6 +11,7 @@ import appConfig, {
   ANDROID_VERSION_CODE,
   BASE_APP_ID,
   CAMERA_USAGE_DESCRIPTION,
+  DATATRANSPORT_BACKEND_DISCOVERY,
   isPlayPublicKey,
   makeApplicationDebuggable,
   PLAY_PUBLIC_KEY_ENV,
@@ -19,6 +20,7 @@ import appConfig, {
   PRIVACY_EMAIL_PLACEHOLDER,
   PRIVACY_POLICY_URL,
   privacyContactEmail,
+  removeDatatransportBackends,
   withDebuggableTestBuild,
 } from '../../app.config';
 
@@ -363,6 +365,37 @@ describe('app.config.ts privacy (007)', () => {
       NSPrivacyAccessedAPICategorySystemBootTime: ['35F9.1'],
       NSPrivacyAccessedAPICategoryDiskSpace: ['E174.1'],
     });
+  });
+});
+
+// 007 FR-040, research A-41: ML Kit's datatransport (Firelog) metrics are never uploaded.
+describe('app.config.ts datatransport uploads (007)', () => {
+  const discovery = (manifest: AndroidConfig.Manifest.AndroidManifest) =>
+    (manifest.manifest.application?.[0]?.service ?? []).filter((service) => service.$['android:name'] === DATATRANSPORT_BACKEND_DISCOVERY);
+
+  it('names the service transport-runtime and transport-backend-cct declare', () => {
+    expect(DATATRANSPORT_BACKEND_DISCOVERY).toBe('com.google.android.datatransport.runtime.backends.TransportBackendDiscovery');
+  });
+
+  it.each(['development', 'test', 'production'])('%s: the manifest mods remove the backend discovery service', async (variant) => {
+    const manifest = await runManifestMods(evaluate(variant), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY, [PRIVACY_EMAIL_ENV]: 'someone@example.com' });
+    expect(discovery(manifest)).toEqual([{ $: { 'android:name': DATATRANSPORT_BACKEND_DISCOVERY, 'tools:node': 'remove' } }]);
+    expect(manifest.manifest.$['xmlns:tools']).toBe('http://schemas.android.com/tools');
+  });
+
+  it('replaces an existing declaration, keeps other services and is idempotent', () => {
+    const manifest = emptyManifest();
+    manifest.manifest.application![0]!.service = [
+      { $: { 'android:name': DATATRANSPORT_BACKEND_DISCOVERY, 'android:exported': 'false' } },
+      { $: { 'android:name': 'com.example.Other' } },
+    ];
+    const twice = removeDatatransportBackends(removeDatatransportBackends(manifest));
+    expect(discovery(twice)).toEqual([{ $: { 'android:name': DATATRANSPORT_BACKEND_DISCOVERY, 'tools:node': 'remove' } }]);
+    expect(twice.manifest.application?.[0]?.service?.map((service) => service.$['android:name'])).toContain('com.example.Other');
+  });
+
+  it('throws without an <application> element', () => {
+    expect(() => removeDatatransportBackends({ manifest: { $: { 'xmlns:android': 'x' }, queries: [] } })).toThrow(/<application>/);
   });
 });
 

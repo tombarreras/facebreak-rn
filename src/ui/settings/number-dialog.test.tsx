@@ -98,6 +98,8 @@ describe('NumberDialog: refusals (US2, FR-017; tasks T038)', () => {
     expect(screen.getByTestId('settings-number-error')).toHaveTextContent('Enter a number from 1 to 20, with at most one decimal place.');
     expect(announce).toHaveBeenCalledTimes(1);
     expect(announce).toHaveBeenCalledWith('Enter a number from 1 to 20, with at most one decimal place.');
+    // The explicit announce() is the only announcement: the error text is not a live region, which would repeat it.
+    expect(screen.getByTestId('settings-number-error').props.accessibilityLiveRegion).toBe('none');
     expect(settings.values().boxLineWidth).toBe(5);
     expect(store.writes).toEqual([]);
     // Back on the list, the row still says 5.

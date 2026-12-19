@@ -197,6 +197,24 @@ Tasks-stage assumptions (2026-12-19, unattended tasks stage).
   `review.firstLaunchAt` on the first session (FR-070, FR-072), so 003's US5 tests in
   `src/ui/live/classifiers-live.test.tsx` filter the store's writes to `selectedClassifier` before
   asserting them (named spec change; the assertions about the selection are unchanged).
+- **A-41 ML Kit telemetry: what the app can switch off, and what it cannot** (FR-040, FR-043,
+  SC-005; review finding on the privacy notice). Google's ML Kit data disclosures
+  (developers.google.com/ml-kit/android-data-disclosure and /ios-data-disclosure) list per-install
+  identifiers, device and app details, performance metrics and error codes as collected by the SDK
+  for diagnostics and usage analytics, sent to Google over HTTPS, with no documented opt-out. The
+  shipped bundled detector reaches Google two ways on Android: (1) datatransport ("Firelog"), and
+  (2) Google Play services' `TelemetryLoggingClient` (referenced from the bundled
+  face-detection classes), which hands events to the Play services process. Decision: `app.config.ts`
+  `withoutDatatransportUploads` removes datatransport's `TransportBackendDiscovery` service
+  (`tools:node="remove"`) for every variant. Checked against transport-runtime 3.1.8:
+  `MetadataBackendRegistry` catches the missing service (NameNotFoundException, "Application info
+  not found."), and the `Uploader` then deletes every queued batch ("Unknown backend for %s,
+  deleting event batch") without a network call; ML Kit only enqueues events, so detection is
+  unaffected. Path (2) and the iOS SDK (GoogleMLKit 8.0.0 via GoogleDataTransport) have no switch the
+  app can set. The notice text, the store answers and the iOS privacy manifest are therefore left
+  unchanged and **not** approved: making them accurate means either disclosing ML Kit diagnostics
+  (which the constitution's Privacy principle forbids without an amendment, and which is a legal
+  statement) or replacing the detector; both are the maintainer's decision, reported as a blocker.
 
 ## §1 Settings model in the core
 
@@ -304,10 +322,14 @@ and clock (A-25); diagnostics fields (A-24). Seven flows (contracts/test-launch.
   scripts/licenses/privacy-reviewed.json). Reviewed all 35 production dependencies for network use,
   storage, identifiers and tracking. Checked: no analytics, ads or tracking SDK; network only through
   the store billing library and user-initiated share; expo-store-review uses the platform review UI.
-  Google ML Kit's bundled face detector may send usage and diagnostics metrics to Google; this is
-  recorded in the dependency's note and in docs/release-checklist.md § Privacy as an item the
-  maintainer must reconcile with the store data declarations and the notice wording before release
-  (legal sign-off is not claimed). Decision: approved, with that release item.
+  Google ML Kit's bundled face detector sends usage and diagnostics metrics to Google (Google's ML
+  Kit data disclosures). Decision (revised after review, A-41): all other dependencies approved;
+  ML Kit **not approved**. Its datatransport uploads are disabled on Android; its Play services
+  telemetry and its iOS telemetry cannot be disabled from the app, so the notice's "no analytics" and
+  "only network use" claims, the "Data Not Collected" answers and the empty
+  NSPrivacyCollectedDataTypes are not true as shipped. Resolving this (disclose and amend the
+  constitution, or replace the detector) is a legal and product decision left to the maintainer and
+  reported as a blocker; release is gated on it in docs/release-checklist.md § Privacy.
 - **2026-12-19, implement stage: attribution wording** (FR-051, FR-052; assets/attributions.json).
   Checked the two Flaticon credits against the native `icon attributions.txt` ("Crown icons created
   by Freepik - Flaticon", "Face id icons created by inipagistudio - Flaticon") and the model credit

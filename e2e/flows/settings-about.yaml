@@ -50,6 +50,9 @@ name: settings-about
       id: settings-about
     direction: DOWN
     timeout: 10000
+# SC-007: the end of Settings has no consent, usage-data or ads entry.
+- assertNotVisible:
+    text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
 - tapOn:
     id: settings-about
     waitToSettleTimeoutMs: 1000
@@ -58,6 +61,9 @@ name: settings-about
       id: about-app-name
       text: "FaceBreak"
     timeout: 10000
+# SC-007: nor does the About screen.
+- assertNotVisible:
+    text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
 - assertVisible:
     id: about-version
     text: "Version .* \\(\\d+\\)"

@@ -70,8 +70,9 @@ export function NumberDialog({ name, title, message, value, decimalSeparator, me
           onSubmitEditing={confirm}
           style={styles.input}
         />
+        {/* No live region: announce() in confirm() is the one announcement (FR-017); a live region would repeat it. */}
         {error !== null && (
-          <Text testID="settings-number-error" accessibilityLiveRegion="polite" style={styles.error}>
+          <Text testID="settings-number-error" accessibilityLiveRegion="none" style={styles.error}>
             {error}
           </Text>
         )}

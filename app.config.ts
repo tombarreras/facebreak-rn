@@ -139,6 +139,34 @@ export function withPlayPublicKey(variant: AppVariant, readKey: () => string | u
     });
 }
 
+/**
+ * 007 FR-040, FR-043 (research A-41): Google's datatransport ("Firelog") uploads ML Kit's usage and
+ * performance metrics. It finds its upload backend through this service's meta-data, which
+ * transport-backend-cct merges into the manifest. Removing the service leaves the registry empty
+ * (MetadataBackendRegistry catches NameNotFoundException), so the Uploader deletes every queued
+ * batch ("Unknown backend ... deleting event batch") without opening a connection. ML Kit's other
+ * telemetry path (Google Play services TelemetryLogging) and the iOS SDK cannot be switched off
+ * from the app; see research A-41.
+ */
+export const DATATRANSPORT_BACKEND_DISCOVERY = 'com.google.android.datatransport.runtime.backends.TransportBackendDiscovery';
+
+export function removeDatatransportBackends(manifest: AndroidConfig.Manifest.AndroidManifest): AndroidConfig.Manifest.AndroidManifest {
+  const root = manifest.manifest;
+  const application = root.application?.[0];
+  if (!application) throw new Error('AndroidManifest.xml has no <application> element');
+  root.$['xmlns:tools'] ??= 'http://schemas.android.com/tools';
+  const services = (application.service ?? []).filter((service) => service.$['android:name'] !== DATATRANSPORT_BACKEND_DISCOVERY);
+  services.push({ $: { 'android:name': DATATRANSPORT_BACKEND_DISCOVERY, 'tools:node': 'remove' } });
+  application.service = services;
+  return manifest;
+}
+
+export const withoutDatatransportUploads: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (c) => {
+    c.modResults = removeDatatransportBackends(c.modResults);
+    return c;
+  });
+
 /** 007 contracts/privacy.md § Configuration (A-16, A-17): the hosted policy and the developer contact. */
 export const PRIVACY_POLICY_URL = 'https://tombarreras.github.io/facebreak-rn/privacy/';
 export const PRIVACY_EMAIL_ENV = 'FACEBREAK_PRIVACY_EMAIL';
@@ -251,6 +279,8 @@ export default function appConfig({ config, projectRoot }: ConfigContext): ExpoC
   const withEmail = withPrivacyEmailRequired(variant, () => env[PRIVACY_EMAIL_ENV])(result);
   const withKey = withPlayPublicKey(variant, () => env[PLAY_PUBLIC_KEY_ENV])(withEmail);
   // 007 FR-050: the native licence-list hooks, for every variant.
-  const withLicences = withLicenseReport(projectRoot ?? process.cwd())(withKey);
+  // 007 FR-040, A-41: no ML Kit datatransport uploads, for every variant.
+  const withoutUploads = withoutDatatransportUploads(withKey);
+  const withLicences = withLicenseReport(projectRoot ?? process.cwd())(withoutUploads);
   return variant === 'test' ? withDebuggableTestBuild(withLicences) : withLicences;
 }

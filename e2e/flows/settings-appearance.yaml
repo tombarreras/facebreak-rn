@@ -42,6 +42,19 @@ name: settings-appearance
 # SC-007: no consent, usage-data or personalised-ads entry.
 - assertNotVisible:
     text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
+# SC-007: the lower groups (Privacy, About), where native kept those entries, after scrolling to the end.
+- scrollUntilVisible:
+    element:
+      id: settings-about
+    direction: DOWN
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
+- scrollUntilVisible:
+    element:
+      id: settings-box-color
+    direction: UP
+    timeout: 10000
 # Box color → Red (one tap saves, FR-023).
 - tapOn:
     id: settings-box-color
@@ -137,7 +150,31 @@ name: settings-appearance
       text: "Rojo"
     timeout: 10000
 - assertNotVisible:
-    text: "(?i).*(GDPR|consentimiento|consent|usage data|personali[sz]ed ads|anuncios personalizados).*"
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+# SC-007 in Spanish: the end of Settings and the About screen.
+- scrollUntilVisible:
+    element:
+      id: settings-about
+    direction: DOWN
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+- tapOn:
+    id: settings-about
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: about-app-name
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+- tapOn:
+    id: about-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-screen
+    timeout: 5000
 - tapOn:
     id: settings-back
     waitToSettleTimeoutMs: 1000

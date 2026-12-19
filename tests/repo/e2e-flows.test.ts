@@ -922,6 +922,33 @@ describe('007 settings flows', () => {
     expect(json(steps)).toContain('Rojo');
   });
 
+  // SC-007: the retired consent, usage-data and ads entries sat in native's lower Privacy group, so
+  // the absence check must run after scrolling Settings to the end, and on the About screen.
+  const retiredCheck = (s: Steps[number]) => 'assertNotVisible' in s && /GDPR/.test(json(s.assertNotVisible));
+  const scrolledTo = (s: Steps[number], id: string) => 'scrollUntilVisible' in s && json(s.scrollUntilVisible).includes(`"id":"${id}"`) && json(s.scrollUntilVisible).includes('DOWN');
+  const shown = (s: Steps[number], id: string) => 'extendedWaitUntil' in s && json(s.extendedWaitUntil).includes(`"id":"${id}"`);
+  /** Indexes of retired-entry checks that immediately follow an anchor step. */
+  const checksAfter = (steps: Steps, isAnchor: (s: Steps[number]) => boolean) =>
+    steps.flatMap((s, i) => (isAnchor(s) && steps[i + 1] !== undefined && retiredCheck(steps[i + 1]!) ? [i + 1] : []));
+
+  it.each([
+    ['settings-appearance.yaml', 2, 1],
+    ['settings-about.yaml', 1, 1],
+  ] as const)('%s checks SC-007 at the end of Settings and on About (en and es together cover both)', (flow, endOfSettings, about) => {
+    const steps = stepsOf(flow);
+    expect(checksAfter(steps, (s) => scrolledTo(s, 'settings-about')).length).toBeGreaterThanOrEqual(endOfSettings);
+    expect(checksAfter(steps, (s) => shown(s, 'about-app-name')).length).toBeGreaterThanOrEqual(about);
+  });
+
+  it('settings-appearance.yaml checks SC-007 in Spanish at the end of Settings and on About', () => {
+    const steps = stepsOf('settings-appearance.yaml');
+    const es = steps.findIndex((s) => 'launchApp' in s && json(s).includes('"locale":"es"'));
+    const tail = steps.slice(es);
+    const spanish = (i: number) => /anuncios personalizados/.test(json(tail[i]));
+    expect(checksAfter(tail, (s) => scrolledTo(s, 'settings-about')).filter(spanish)).toHaveLength(1);
+    expect(checksAfter(tail, (s) => shown(s, 'about-app-name')).filter(spanish)).toHaveLength(1);
+  });
+
   it('settings-numeric.yaml refuses bad input with a message and accepts valid values (T041)', () => {
     const steps = stepsOf('settings-numeric.yaml');
     const inputs = steps.filter((s) => 'inputText' in s).map((s) => s.inputText);
