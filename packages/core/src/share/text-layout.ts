@@ -136,16 +136,18 @@ function lineWidth(items: readonly Placed[], measure: Measure): number {
 
 function segmentsOf(items: readonly Placed[], measure: Measure): LineSegment[] {
   const segments: { text: string; italic: boolean; offset: number }[] = [];
-  let x = 0;
   items.forEach((item, i) => {
     const gap = i > 0 && !item.glued ? measure(' ', item.italic) : 0;
     const last = segments.at(-1);
     if (last && last.italic === item.italic) {
       last.text += (item.glued ? '' : ' ') + item.text;
     } else {
-      segments.push({ text: item.text, italic: item.italic, offset: x + gap });
+      // A segment starts after the previous segment as drawn: its joined text measured whole, not the
+      // sum of its words. On iOS the spaces inside Arabic text take the fallback font's wider space,
+      // so the summed widths fell short and the logo touched the header (005 A-39).
+      const offset = last ? last.offset + measure(last.text, last.italic) : 0;
+      segments.push({ text: item.text, italic: item.italic, offset: offset + gap });
     }
-    x += gap + measure(item.text, item.italic);
   });
   return segments.map((s) => ({ ...s, width: measure(s.text, s.italic) }));
 }

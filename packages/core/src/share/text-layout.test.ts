@@ -90,6 +90,16 @@ describe('wrapWords', () => {
     ]);
     expect(line?.segments[1]?.offset).toBeCloseTo(mono(10)('by you') + 1.1 * mono(10)(' '));
   });
+
+  it('starts a segment after the previous segment measured whole, not its summed words (005 A-39)', () => {
+    // Spaces inside a run measure wider than a lone space, as Arabic text does on iOS.
+    const measure = (text: string) => (text === ' ' ? 10 : text.replace(/ /g, '').length * 10 + (text.split(' ').length - 1) * 15);
+    const [line] = wrapWords([{ text: 'aa', italic: false }, { text: 'bb', italic: false }, { text: 'Logo', italic: true }], measure, 1000);
+    expect(line?.segments.map((s) => [s.text, s.offset])).toEqual([
+      ['aa bb', 0],
+      ['Logo', 55 + 10],
+    ]);
+  });
 });
 
 describe('fitDisclaimer', () => {

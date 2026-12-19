@@ -186,6 +186,20 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
   never a timeout or a failed step) one more attempt, `attempt-3`, after the other flows and after
   the same recovery wait. If it passes, the flow is reported **flaky**, as any retry pass is; if it
   fails, the flow fails. No step, wait or bound changes, so the check is not weakened.
+- **A-38 iOS strips the Exif and Photoshop segments ImageIO adds** (CI finding, run 50471688996:
+  golden-share-ios failed all six cases on FR-017). With no metadata dictionary, `CGImageDestination`
+  still writes a 76-byte APP1 Exif segment (pixel dimensions, colour space) and a 56-byte APP13
+  Photoshop segment; nothing from the source photo or device. `modules/share-image` now encodes to
+  memory and drops every APP1 and APP13 segment before writing the file; the pixels are unchanged.
+  The check (any APP1 Exif or XMP fails) is unchanged.
+- **A-39 A header segment starts after the previous segment measured whole** (CI finding, same run:
+  on iOS the rtl case drew "FaceBreak" touching "من"). The logo's offset was the sum of the
+  separately measured words plus lone-space widths, but the platform draws the words as one string;
+  on iOS the spaces inside Arabic text take the fallback font's wider space, so the drawn phrase was
+  wider than the sum and covered the gap. `segmentsOf` now offsets each segment by the previous
+  segment's joined text measured whole, which is exactly what is drawn. Wrapping still uses the
+  summed widths. On iOS the long-result case wraps a lone ")" onto its own line because the system
+  font is wider than Android's; that is the 002 wrap rule working and nothing is cut off.
 
 ## §1 Share hand-off library
 

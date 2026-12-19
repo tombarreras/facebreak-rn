@@ -92,6 +92,26 @@ private func line(_ text: String, font: CTFont, color: CGColor? = nil) -> CTLine
 }
 
 public final class ShareImageModule: Module {
+  /// Copies a JPEG without its APP1 (Exif, XMP) and APP13 (Photoshop, IPTC) segments; everything from
+  /// the first SOS marker on is copied unchanged. Returns the input if it is not a well-formed JPEG.
+  static func stripMetadata(_ jpeg: Data) -> Data {
+    let bytes = [UInt8](jpeg)
+    guard bytes.count > 4, bytes[0] == 0xFF, bytes[1] == 0xD8 else { return jpeg }
+    var out = Data([0xFF, 0xD8])
+    var i = 2
+    while i + 4 <= bytes.count, bytes[i] == 0xFF {
+      let marker = bytes[i + 1]
+      if marker == 0xDA { break }
+      let length = (Int(bytes[i + 2]) << 8) | Int(bytes[i + 3])
+      let end = i + 2 + length
+      guard length >= 2, end <= bytes.count else { return jpeg }
+      if marker != 0xE1 && marker != 0xED { out.append(contentsOf: bytes[i..<end]) }
+      i = end
+    }
+    out.append(contentsOf: bytes[i...])
+    return out
+  }
+
   private static func fileURL(_ pathOrUri: String) -> URL {
     if let url = URL(string: pathOrUri), url.scheme != nil { return url }
     return URL(fileURLWithPath: pathOrUri)
@@ -250,14 +270,21 @@ public final class ShareImageModule: Module {
       } catch {
         throw ShareWriteException(error.localizedDescription)
       }
-      // Quality 1.0 and no metadata dictionary: no EXIF, GPS or XMP (FR-017).
-      guard let destination = CGImageDestinationCreateWithURL(part as CFURL, UTType.jpeg.identifier as CFString, 1, nil) else {
+      // Quality 1.0 and no metadata dictionary. ImageIO still writes a small Exif (APP1) and
+      // Photoshop (APP13) segment, so they are dropped before the file is written (FR-017, A-38).
+      let encoded = NSMutableData()
+      guard let destination = CGImageDestinationCreateWithData(encoded as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil) else {
         throw ShareWriteException("Could not create the share image")
       }
       CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 1.0] as CFDictionary)
       guard CGImageDestinationFinalize(destination) else {
-        try? FileManager.default.removeItem(at: part)
         throw ShareWriteException("Could not write the share image")
+      }
+      do {
+        try Self.stripMetadata(encoded as Data).write(to: part)
+      } catch {
+        try? FileManager.default.removeItem(at: part)
+        throw ShareWriteException(error.localizedDescription)
       }
       do {
         if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
