@@ -72,6 +72,37 @@ From `specs/native-app-inventory.md` §5, and §1 and §2 for the gate:
   screen and keeps the current classifier.
 - Debug builds only: a long-press consumes the purchase.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: What counts as one "app session" for the two-session downgrade rule (FR-008)? → A: One
+  process launch (a cold start). Resumes and repeat queries within the same launch count as that
+  one session, and a session counts at most once. (answered from the native app: `BillingHandler`
+  never removes premium on an empty refresh within a process lifetime)
+- Q: When a store query lists `premium` as owned but the purchase fails verification, how is it
+  treated? → A: As not owned: it never grants premium, is never acknowledged, and a successful
+  query whose only `premium` purchase is unverified counts towards the FR-008 downgrade rule like
+  an empty answer. (answered from the native app: `refreshInAppPurchases` drops purchases whose
+  signature check fails before using the list)
+- Q: Where does the "pending purchase didn't go through" message appear when the pending purchase
+  is declined or expires while the user is not on the Premium screen? → A: On whichever screen is
+  showing: on the Premium screen as its outcome message, otherwise as the same brief message the
+  camera screen uses for a downgrade (FR-010). It is shown once. (answered from the native app:
+  the "payment declined" toast appears whatever screen is open)
+- Q: Does a cached premium or pending entitlement expire if the store can't confirm it for a long
+  time? → A: No. The cache never expires on its own; only the store's answers (FR-008, FR-009) or
+  a revocation change it. "Last confirmed" is kept for diagnostics and tests only. (answered from
+  the constitution, Release & Migration Constraints: paying users must keep premium, and from
+  FR-007)
+- Q: How are store errors that are not a cancel, pending or already-owned result grouped into the
+  "declined", "store unavailable" and "error" outcomes? → A: "store unavailable" when the store
+  says purchases can't be made here at all (billing unavailable or not supported, purchases
+  restricted on the device, product not available in this storefront); "declined" only when the
+  store explicitly reports that the payment itself failed; every other failure (network, service
+  disconnected or unavailable, unknown) is "error". (answered from the skill's recommended option;
+  native logged all of these without a message)
+
 ## User Scenarios & Testing *(mandatory)*
 
 Every story is tested with the **fake store** (FR-030 to FR-033) together with the **fake
@@ -263,8 +294,8 @@ Repeat with "pending declined" and confirm the app returns to free with an expla
 3. **Given** a pending purchase, **When** the app is closed and the purchase completes before
    the next launch, **Then** the next launch shows premium.
 4. **Given** a pending purchase, **When** the store reports it declined, canceled or expired,
-   **Then** the app returns to free and the Premium screen says the pending purchase didn't go
-   through.
+   **Then** the app returns to free and a message says the pending purchase didn't go through:
+   on the Premium screen if it is open, otherwise as the camera screen's brief message.
 5. **Given** a pending purchase, **When** the app is restarted with the store unreachable,
    **Then** it still shows pending, not free.
 
@@ -360,6 +391,9 @@ assert the free indicator and the locked marker on Ancestry.
   ships with verification turned off (FR-019).
 - **The price string is very long or uses an RTL currency format**: it wraps without truncation.
   Layout follows the RTL rules from 008.
+- **A query lists `premium` but it fails verification** (for example, a tampered purchase): it
+  never grants premium and is not acknowledged. It counts as "not owned" for the downgrade rule
+  (FR-008), so a cached premium survives one such session but not two in a row.
 - **Pending on one device, completed on another**: the next query on the first device picks up
   the owned purchase.
 - **Purchase interrupted by a crash**: on next launch the store reports the transaction as
@@ -400,14 +434,21 @@ assert the free indicator and the locked marker on Ancestry.
   and Character Flaws are unlocked only in the premium status. Pending does not unlock them.
 - **FR-006**: The app MUST store the entitlement status (premium or pending, plus when it was
   last confirmed) on the device, and read it before the main screen's first frame. A cold start
-  MUST use the cached status until the store gives an authoritative answer.
+  MUST use the cached status until the store gives an authoritative answer. The cache MUST NOT
+  expire on its own: only store answers (FR-008, FR-009) and revocations change it. "Last
+  confirmed" is for diagnostics and tests, not for expiry.
 - **FR-007**: A failed, timed-out or offline store query MUST NOT change the entitlement status.
 - **FR-008**: Without an explicit revocation, premium MUST be removed only after successful store
   queries in **two separate app sessions** in a row both report `premium` as not owned.
+  An app session is one process launch (cold start); any number of not-owned answers within one
+  launch count once, and an owned answer resets the count. A `premium` purchase that fails
+  verification (FR-018) counts as not owned.
   An explicit revocation or refund from the store MUST remove premium immediately.
 - **FR-009**: Pending MUST become premium when the store reports the purchase as completed and
   verified. It MUST become free when the store reports it declined, canceled or expired, or when
-  a successful query no longer lists it.
+  a successful query no longer lists it. When pending becomes free, the "didn't go through"
+  message is shown once, on the Premium screen if it is open, otherwise on the camera screen in
+  the same way as the FR-010 message.
 - **FR-010**: When the entitlement is lost while a premium classifier is selected, the selection
   MUST fall back to Age (the default from 003 FR-034), and a brief message MUST say why. The
   fall-back does not overwrite the saved selection (003 FR-039), so a later restore within the same
@@ -448,6 +489,12 @@ assert the free indicator and the locked marker on Ancestry.
   | already owned | restored | premium |
   | verification failed | try Restore, or contact support through the store | unchanged |
   | store unavailable | try later | unchanged |
+
+  Store failures map to outcomes as follows: **store unavailable** when the store says purchases
+  can't be made here at all (billing unavailable or not supported, purchases restricted on the
+  device, product not sold in this storefront); **declined** only when the store explicitly
+  reports that the payment failed; **error** for every other failure (network, service
+  disconnected or unavailable, unknown).
 
   Messages MUST be readable by screen readers and localizable (008), and MUST NOT include raw
   error codes.
