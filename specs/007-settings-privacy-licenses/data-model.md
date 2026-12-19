@@ -109,8 +109,8 @@ interface LicenceList { version: 1; platform: 'android' | 'ios' | 'js-only'; gen
 
 Rules: `entries` sorted attributions first (FR-051 shown alongside), then by name; deduped on
 `source+name+version`; empty `licence` or `text` is a generator error naming the component (FR-053).
-`platform: 'js-only'` exists only in `prepare`/Jest builds; the release guard fails a production
-bundle that has it (contracts/licenses-build.md).
+`platform: 'js-only'` exists only in `prepare`/Jest builds; `assert-bundled` fails a built APK or
+app that has it (contracts/licenses-build.md § Built-app assertion, research A-32).
 
 ## AttributionRecord (`assets/attributions.json`, FR-051, FR-052)
 
