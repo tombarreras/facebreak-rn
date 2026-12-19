@@ -1,0 +1,22 @@
+// Local Expo module (006 contracts/store-billing-module.md): Google Play Billing (research §2, A-7).
+// The billing library is Java/Kotlin only: no native library, so the 16 KB check is unaffected. It
+// adds the com.android.vending.BILLING permission, which is not a blocked permission.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.storebilling'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.storebilling"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}
+
+dependencies {
+  implementation "com.android.billingclient:billing:9.2.1"
+}

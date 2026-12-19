@@ -1,0 +1,55 @@
+# 006 US4 AC1 (contracts/test-launch.md § Maestro flows; FR-016): a canceled purchase shows a neutral
+# message, the status stays free and Purchase can be tapped again.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-outcome-canceled
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storePurchase: canceled
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-canceled
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: premium-purchase
+    enabled: true
+- assertNotVisible:
+    id: premium-purchase-reason
+- takeScreenshot: premium-outcome-canceled-end

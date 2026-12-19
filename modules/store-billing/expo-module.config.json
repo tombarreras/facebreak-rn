@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["StoreBillingModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.storebilling.StoreBillingModule"]
+  }
+}

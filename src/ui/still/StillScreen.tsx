@@ -16,6 +16,7 @@ import { FaceBoxOverlay } from '../live/FaceBoxOverlay';
 import { PermissionScreens } from '../live/PermissionScreens';
 import { ResultText } from '../live/ResultText';
 import { NO_SHARE } from '../share/share-environment';
+import { PremiumNoticeBanner, useNoticeSource } from '../premium/PremiumNoticeBanner';
 import { ShareFailedBanner } from '../share/ShareFailedBanner';
 import { useShare } from '../share/use-share';
 import { StillImageView } from './StillImageView';
@@ -43,6 +44,8 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
   const { messages } = env;
   const { state, view, dispatch, settings } = session;
   const viewSize = state.viewSize;
+  // 006 A-17: premium notices (lost, pending failed) while this screen is in front.
+  const notices = useNoticeSource(env.services);
 
   const onLayout = useCallback(
     (event: LayoutChangeEvent) => {
@@ -194,6 +197,7 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
         )}
         <ShareFailedBanner notice={sharing.failedNotice} messages={messages} />
         <View style={styles.diagnostics}>{env.renderControls(session.controls)}</View>
+        <PremiumNoticeBanner source={notices} focused={focused} messages={messages} />
       </View>
       <BottomBar
         entries={session.bottomBar}

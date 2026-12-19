@@ -75,7 +75,49 @@ const STILL_IDS = [
 ];
 // 005 contracts/share-ui.md and contracts/test-launch.md § Share diagnostics.
 const SHARE_IDS = ['bar-share', 'share-failed', 'share-count', 'share-attachments', 'share-outcome', 'share-files', 'share-frame-match', 'share-interactions', 'share-last-ms'];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS];
+// 006 contracts/premium-ui.md (indicator, Premium screen, notice) and contracts/test-launch.md
+// (fake-store controls and diagnostics).
+const PREMIUM_OUTCOMES = ['success', 'pending', 'canceled', 'declined', 'error', 'already-owned', 'unverified', 'unavailable'];
+const PREMIUM_IDS = [
+  'premium-indicator',
+  'premium-indicator-free',
+  'premium-indicator-pending',
+  'premium-indicator-premium',
+  'premium-screen',
+  'premium-status',
+  'premium-status-free',
+  'premium-status-pending',
+  'premium-status-premium',
+  'premium-status-checking',
+  'premium-description',
+  'premium-entertainment',
+  'premium-product',
+  'premium-price',
+  'premium-purchase',
+  'premium-purchase-reason',
+  'premium-restore',
+  'premium-message',
+  ...PREMIUM_OUTCOMES.map((o) => `premium-message-${o}`),
+  'premium-message-restore-found',
+  'premium-message-restore-none',
+  'premium-message-restore-unreachable',
+  'premium-message-pending-failed',
+  'premium-back',
+  'premium-notice',
+  'premium-notice-lost',
+  'premium-notice-lost-switched',
+  'premium-notice-pending-failed',
+  'fake-store-pending-completes',
+  'fake-store-pending-declined',
+  'fake-store-revoke',
+  'fake-store-online',
+  'fake-store-reset',
+  'store-kind',
+  'store-acks',
+  'store-queries',
+  'entitlement-cache',
+];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS, ...PREMIUM_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 /** Maestro's settle wait after a tap, capped (the live preview never settles). */
 const TAP_SETTLE_MS = 1000;
@@ -89,7 +131,7 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows, the 002 live flows, the 003 classifier flows, the 004 still flows and the 005 share flows', () => {
+  it('has the 001 flows, the 002 live flows, the 003 classifier flows, the 004 still flows, the 005 share flows and the 006 premium flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
       'classifiers-free-2.yaml',
@@ -104,6 +146,14 @@ describe('e2e/flows', () => {
       'live-offline.yaml',
       'live-permission.yaml',
       'missing-fixture.yaml',
+      'premium-first-launch.yaml',
+      'premium-locked-classifier.yaml',
+      'premium-outcome-canceled.yaml',
+      'premium-outcome-failures.yaml',
+      'premium-pending.yaml',
+      'premium-purchase.yaml',
+      'premium-restore.yaml',
+      'premium-revoke.yaml',
       'share-availability.yaml',
       'share-failure.yaml',
       'share-live.yaml',
@@ -567,5 +617,225 @@ describe('live-age.yaml SC-001 bound', () => {
     expect(firstWait).toBeGreaterThan(-1);
     expect(copy).toBeGreaterThan(firstWait);
     expect(json(steps[copy + 1])).toContain('Number(maestro.copiedText) < 5000');
+  });
+});
+
+// --- 006 premium flows (contracts/test-launch.md § Maestro flows) --------------------------------
+
+describe('006 premium flows', () => {
+  type Wait = { visible?: { id?: string; text?: string; enabled?: boolean }; notVisible?: { id?: string; text?: string }; timeout: number };
+  const waits = (steps: Steps) => steps.filter((s) => 'extendedWaitUntil' in s).map((s) => s.extendedWaitUntil as Wait);
+  const waitedFor = (steps: Steps, id: string) => waits(steps).filter((w) => w.visible?.id === id);
+  const waitedText = (steps: Steps, id: string) => waits(steps).flatMap((w) => (w.visible?.id === id && w.visible.text !== undefined ? [w.visible.text] : []));
+  const asserted = (steps: Steps, id: string) =>
+    steps.filter((s) => 'assertVisible' in s).map((s) => s.assertVisible as { id?: string; text?: string; enabled?: boolean }).filter((a) => a.id === id);
+  /** The step index where `id` is first waited for or asserted visible. */
+  const seenAt = (steps: Steps, id: string, from = 0) =>
+    steps.findIndex((s, i) => i >= from && ((('extendedWaitUntil' in s) && (s.extendedWaitUntil as Wait).visible?.id === id) || ('assertVisible' in s && (s.assertVisible as { id?: string }).id === id)));
+  /** Splits the steps at each launch. */
+  const parts = (steps: Steps) => {
+    const starts = steps.flatMap((s, i) => ('launchApp' in s ? [i] : []));
+    return starts.map((start, k) => steps.slice(start, starts[k + 1] ?? steps.length));
+  };
+  const DEFAULT_LAUNCH = { frameSource: 'fake', fixture: 'age/pipeline-03' };
+
+  it('premium-first-launch.yaml: owned → premium in 5 s and acknowledged before any tap, Ancestry; cache on relaunch; retry to premium (T049)', () => {
+    const steps = stepsOf('premium-first-launch.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(3);
+    expect(l[0]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storeOwned: 'owned' } });
+    expect(l[1]?.clearState).toBeUndefined();
+    expect(l[1]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storeQuery: 'fail' });
+    expect(l[2]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storeQuery: 'fail', storeRetrySeconds: '2' } });
+    const [first, second, third] = parts(steps) as [Steps, Steps, Steps];
+    // US1 AC1, AC4: premium within 5 s and one acknowledgement, with no Purchase or Restore tap.
+    expect(waitedFor(first, 'premium-indicator-premium')[0]?.timeout).toBeLessThanOrEqual(5000);
+    expect(waitedText(first, 'store-acks')).toEqual(['1']);
+    expect(tapped(steps)).not.toContain('premium-purchase');
+    expect(tapped(steps)).not.toContain('premium-restore');
+    expect(tapped(first)).toContain('classifier-option-ancestry');
+    expect(waitedText(first, 'live-result').some((t) => t.startsWith('Ancestry'))).toBe(true);
+    // AC2: premium from the cache on the first assertion after the screen shows.
+    const shown = seenAt(second, 'main-screen');
+    expect(second[shown + 1]).toEqual({ assertVisible: { id: 'premium-indicator-premium' } });
+    // AC3: free, then fake-store-online is the only tap before premium.
+    const free = seenAt(third, 'premium-indicator-free');
+    const premium = seenAt(third, 'premium-indicator-premium');
+    expect(free).toBeGreaterThan(-1);
+    expect(premium).toBeGreaterThan(free);
+    expect(tapped(third.slice(free, premium))).toEqual(['fake-store-online']);
+    expect(waits(third)[waits(third).length - 1]?.timeout).toBeLessThanOrEqual(5000);
+    expect(asserted(steps, 'premium-indicator-premium')).toHaveLength(1);
+  });
+
+  it('premium-purchase.yaml: indicator → free screen with price and Restore → one Purchase tap → premium, success, disabled with reason, one ack → back to premium (T056)', () => {
+    const steps = stepsOf('premium-purchase.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ clearState: true, arguments: DEFAULT_LAUNCH });
+    for (const key of Object.keys(l[0]?.arguments ?? {})) expect(key.startsWith('store')).toBe(false);
+    const order = ['premium-status-free', 'premium-price', 'premium-restore', 'premium-status-premium', 'premium-message-success', 'premium-indicator-premium'];
+    const at = order.map((id) => (id === 'premium-message-success' ? steps.findIndex((s) => json(s).includes(id)) : seenAt(steps, id)));
+    expect(at.every((i) => i > -1)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(waitedText(steps, 'premium-price')).toEqual(['\\$1\\.99 \\(USD\\)']);
+    expect(tapped(steps)[0]).toBe('premium-indicator');
+    // SC-004: Purchase is the only tap between the free screen and the result.
+    const free = seenAt(steps, 'premium-status-free');
+    const premium = seenAt(steps, 'premium-status-premium');
+    expect(tapped(steps.slice(free, premium))).toEqual(['premium-purchase']);
+    expect(asserted(steps, 'premium-purchase')).toEqual([{ id: 'premium-purchase', enabled: false }]);
+    expect(asserted(steps, 'premium-purchase-reason')).toHaveLength(1);
+    expect(waitedText(steps, 'store-acks')).toEqual(['1']);
+    expect(tapped(steps)).toContain('premium-back');
+  });
+
+  it('premium-locked-classifier.yaml: a locked choice opens Premium and keeps Age; a purchase during the visit selects it (T061)', () => {
+    const steps = stepsOf('premium-locked-classifier.yaml');
+    expect(launches(steps)).toEqual([{ clearState: true, arguments: { ...DEFAULT_LAUNCH, fps: '15' } }]);
+    const taps = tapped(steps);
+    expect(taps.filter((id) => id === 'classifier-option-character-flaws')).toHaveLength(2);
+    const firstBack = taps.indexOf('premium-back');
+    const purchase = taps.indexOf('premium-purchase');
+    expect(firstBack).toBeGreaterThan(taps.indexOf('classifier-option-character-flaws'));
+    expect(purchase).toBeGreaterThan(firstBack);
+    expect(taps.lastIndexOf('premium-back')).toBeGreaterThan(purchase);
+    expect(waitedText(steps, 'classifier-picker')).toEqual(['.*Age.*']);
+    expect(waitedText(steps, 'live-result').at(-1)).toBe('Character Flaws\\. .+');
+    expect(waitedFor(steps, 'premium-status-free')).toHaveLength(2);
+    expect(waitedFor(steps, 'premium-status-premium')).toHaveLength(1);
+  });
+
+  // contracts/test-launch.md: each locked choice now also opens the Premium screen, so the flow
+  // presses Back after each one (a flow edit that follows the new behaviour, not a weaker assertion).
+  it('classifiers-premium.yaml presses Back on the Premium screen after each locked choice (T061)', () => {
+    const steps = stepsOf('classifiers-premium.yaml');
+    const taps = tapped(steps);
+    for (const locked of ['classifier-option-ancestry', 'classifier-option-character-flaws']) {
+      const at = steps.findIndex((s) => 'tapOn' in s && (s.tapOn as { id?: string }).id === locked);
+      const backAt = steps.findIndex((s, i) => i > at && 'tapOn' in s && (s.tapOn as { id?: string }).id === 'premium-back');
+      const countAt = steps.findIndex((s, i) => i > at && json(s).includes('"id":"premium-requests","text":"1"'));
+      expect(backAt).toBeGreaterThan(at);
+      expect(countAt).toBeGreaterThan(backAt);
+    }
+    expect(taps.filter((id) => id === 'premium-back')).toHaveLength(2);
+    expect(waitedFor(steps, 'premium-status-free')).toHaveLength(1);
+    expect(waitedFor(steps, 'premium-status-pending')).toHaveLength(1);
+  });
+
+  it('still-reclassify.yaml presses Back on the Premium screen before counting the request, the still result kept (T085)', () => {
+    const steps = stepsOf('still-reclassify.yaml');
+    const at = steps.findIndex((s) => 'tapOn' in s && (s.tapOn as { id?: string }).id === 'classifier-option-ancestry');
+    const screenAt = seenAt(steps, 'premium-status-free', at);
+    const backAt = steps.findIndex((s, i) => i > screenAt && 'tapOn' in s && (s.tapOn as { id?: string }).id === 'premium-back');
+    const countAt = steps.findIndex((s, i) => i > backAt && json(s).includes('"id":"premium-requests","text":"1"'));
+    expect(screenAt).toBeGreaterThan(at);
+    expect(backAt).toBeGreaterThan(screenAt);
+    expect(countAt).toBeGreaterThan(backAt);
+    expect(steps.slice(countAt).some((s) => 'assertVisible' in s && json(s).includes('"id":"still-result"'))).toBe(true);
+  });
+
+  /** Steps that wait for or scroll to `id` (scrollUntilVisible waits while it scrolls). */
+  const reached = (steps: Steps, id: string) =>
+    steps.flatMap((s, i) => {
+      if ('extendedWaitUntil' in s && (s.extendedWaitUntil as Wait).visible?.id === id) return [i];
+      if ('scrollUntilVisible' in s && (s.scrollUntilVisible as { element?: { id?: string } }).element?.id === id) return [i];
+      if ('assertVisible' in s && (s.assertVisible as { id?: string }).id === id) return [i];
+      return [];
+    });
+
+  it('premium-outcome-canceled.yaml: canceled → its message, status free, Purchase enabled (T065)', () => {
+    const steps = stepsOf('premium-outcome-canceled.yaml');
+    expect(launches(steps)).toEqual([{ clearState: true, arguments: { ...DEFAULT_LAUNCH, fps: '15', storePurchase: 'canceled' } }]);
+    const purchaseAt = steps.findIndex((s) => 'tapOn' in s && json(s).includes('premium-purchase'));
+    const messageAt = reached(steps, 'premium-message-canceled')[0] ?? -1;
+    expect(messageAt).toBeGreaterThan(purchaseAt);
+    expect(asserted(steps, 'premium-status-free').length + reached(steps.slice(messageAt), 'premium-status-free').length).toBeGreaterThan(0);
+    expect(asserted(steps, 'premium-purchase')).toEqual([{ id: 'premium-purchase', enabled: true }]);
+  });
+
+  it('premium-outcome-failures.yaml: declined, error, store unavailable, already-owned; unverified free with no ack; the unavailable product (T065)', () => {
+    const steps = stepsOf('premium-outcome-failures.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => x.clearState)).toEqual([true, true, true]);
+    expect(l[0]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storePurchase: 'declined,error,unavailable,already-owned' });
+    expect(l[1]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storePurchase: 'unverified' });
+    expect(l[2]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storeProduct: 'unavailable' });
+    const [first, second, third] = parts(steps) as [Steps, Steps, Steps];
+    expect(tapped(first).filter((id) => id === 'premium-purchase')).toHaveLength(4);
+    const outcomes = ['declined', 'error', 'unavailable', 'already-owned'].map((o) => reached(first, `premium-message-${o}`)[0] ?? -1);
+    expect(outcomes.every((i) => i > -1)).toBe(true);
+    expect([...outcomes].sort((a, b) => a - b)).toEqual(outcomes);
+    expect(reached(first.slice(outcomes[3]), 'premium-status-premium').length).toBeGreaterThan(0);
+    expect(reached(first.slice(outcomes[0], outcomes[1]), 'premium-status-free').length).toBeGreaterThan(0);
+    // FR-016 store unavailable (SC-003): the purchase outcome, not the unavailable product; status stays free.
+    expect(reached(first.slice(outcomes[2], outcomes[3]), 'premium-status-free').length).toBeGreaterThan(0);
+    expect(reached(second, 'premium-message-unverified').length).toBeGreaterThan(0);
+    expect(asserted(second, 'store-acks')).toEqual([{ id: 'store-acks', text: '0' }]);
+    expect(waitedText(third, 'premium-price')).toEqual(['Unavailable']);
+    expect(asserted(third, 'premium-purchase')).toEqual([{ id: 'premium-purchase', enabled: false }]);
+    expect(asserted(third, 'premium-purchase-reason')).toHaveLength(1);
+    expect(asserted(third, 'premium-restore')).toHaveLength(1);
+    // FR-016: every non-success outcome is covered by this flow, the canceled flow or Jest.
+    for (const o of ['declined', 'error', 'already-owned', 'unverified']) expect(json(steps)).toContain(`premium-message-${o}`);
+  });
+
+  it('premium-pending.yaml: pending → completes → premium with one ack; pending → declined → notice and free; cached pending on relaunch (T071)', () => {
+    const steps = stepsOf('premium-pending.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(3);
+    expect(l[0]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storePurchase: 'pending' } });
+    expect(l[1]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storePurchase: 'pending' } });
+    expect(l[2]?.clearState).toBeUndefined();
+    expect(l[2]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, entitlement: 'pending', storeQuery: 'fail' });
+    const [first, second, third] = parts(steps) as [Steps, Steps, Steps];
+    expect(reached(first, 'premium-status-pending').length).toBeGreaterThan(0);
+    expect(reached(first, 'premium-message-pending').length).toBeGreaterThan(0);
+    expect(asserted(first, 'premium-purchase')).toEqual([{ id: 'premium-purchase', enabled: false }]);
+    const completes = first.findIndex((s) => json(s).includes('"tapOn":{"id":"fake-store-pending-completes"'));
+    expect(completes).toBeGreaterThan(seenAt(first, 'premium-indicator-pending'));
+    expect(seenAt(first, 'premium-indicator-premium', completes)).toBeGreaterThan(completes);
+    expect(waitedText(first, 'store-acks')).toEqual(['1']);
+    const declined = second.findIndex((s) => json(s).includes('"tapOn":{"id":"fake-store-pending-declined"'));
+    expect(declined).toBeGreaterThan(seenAt(second, 'premium-indicator-pending'));
+    expect(seenAt(second, 'premium-notice-pending-failed', declined)).toBeGreaterThan(declined);
+    expect(seenAt(second, 'premium-indicator-free', declined)).toBeGreaterThan(declined);
+    expect(seenAt(third, 'premium-indicator-pending')).toBeGreaterThan(-1);
+  });
+
+  it('premium-restore.yaml: found → premium; none and error → their messages, status unchanged (T076)', () => {
+    const steps = stepsOf('premium-restore.yaml');
+    const l = launches(steps);
+    expect(l.map((x) => x.arguments?.storeRestore)).toEqual(['found', 'none', 'error']);
+    expect(l[0]?.arguments).toMatchObject({ ...DEFAULT_LAUNCH, storeOwned: 'owned', storeQuery: 'fail' });
+    for (const x of l) expect(x.clearState).toBe(true);
+    const [found, none, error] = parts(steps) as [Steps, Steps, Steps];
+    for (const [part, id, after] of [
+      [found, 'restore-found', 'premium'],
+      [none, 'restore-none', 'free'],
+      [error, 'restore-unreachable', 'free'],
+    ] as const) {
+      const tap = part.findIndex((s) => 'tapOn' in s && json(s).includes('premium-restore'));
+      expect(tap).toBeGreaterThan(seenAt(part, 'premium-status-free'));
+      const message = reached(part, `premium-message-${id}`)[0] ?? -1;
+      expect(message).toBeGreaterThan(tap);
+      expect(reached(part.slice(message), `premium-status-${after}`).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('premium-revoke.yaml: premium → Ancestry → revoke → free, switched notice, Age, crown back; family → premium (T081)', () => {
+    const steps = stepsOf('premium-revoke.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(2);
+    expect(l[0]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storeOwned: 'owned' } });
+    expect(l[1]).toMatchObject({ clearState: true, arguments: { ...DEFAULT_LAUNCH, storeOwned: 'family' } });
+    const [owned, family] = parts(steps) as [Steps, Steps];
+    const revoke = owned.findIndex((s) => json(s).includes('"tapOn":{"id":"fake-store-revoke"'));
+    expect(revoke).toBeGreaterThan(owned.findIndex((s) => json(s).includes('"tapOn":{"id":"classifier-option-ancestry"')));
+    expect(revoke).toBeGreaterThan(seenAt(owned, 'premium-indicator-premium'));
+    for (const id of ['premium-notice-lost-switched', 'premium-indicator-free']) expect(seenAt(owned, id, revoke)).toBeGreaterThan(revoke);
+    expect(waitedText(owned.slice(revoke), 'classifier-picker')).toEqual(['.*Age.*']);
+    expect(json(owned.slice(revoke))).toContain('{"assertVisible":{"id":"classifier-option-ancestry-premium"}}');
+    expect(seenAt(family, 'premium-indicator-premium')).toBeGreaterThan(-1);
   });
 });

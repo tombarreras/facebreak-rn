@@ -1,6 +1,7 @@
 # 003 US3, US4 (contracts/test-launch.md § classifiers-premium.yaml; SC-005, SC-007): premium
 # classifiers are listed with a crown for free and pending users, and choosing one keeps Age and
-# calls the premium entry point (the test double counts it in premium-requests); premium users get
+# calls the premium entry point (the diagnostics count it in premium-requests; since 006 it opens the
+# Premium screen, so the flow presses Back after each locked choice); premium users get
 # no crown and the Ancestry result with both framing lines. The crown is checked on Android only:
 # on iOS it sits inside the entry's single accessibility element, which XCUITest does not descend
 # into (research A-24; the entry's "<name>, premium" label is the iOS-visible marker).
@@ -158,6 +159,18 @@ name: classifiers-premium
     waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
       id: premium-requests
       text: "1"
     timeout: 5000
@@ -213,6 +226,18 @@ name: classifiers-premium
           id: classifier-option-character-flaws-premium
 - tapOn:
     id: classifier-option-character-flaws
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-pending
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
     waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:

@@ -1,7 +1,7 @@
 // Launch arguments of the test and development builds (contracts/test-build-launch.md), read with
 // react-native-launch-arguments. The production variant ignores all of them.
-import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FrameSourceConfig, Viewport } from '@facebreak/core';
-import { FrameSourceConfigError, ImageScriptError, parseFrameSourceConfig, parseImageScript } from '@facebreak/core';
+import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FakeStoreScript, FrameSourceConfig, Viewport } from '@facebreak/core';
+import { FakeStoreScriptError, FrameSourceConfigError, ImageScriptError, parseFakeStoreScript, parseFrameSourceConfig, parseImageScript } from '@facebreak/core';
 import { LaunchArguments } from 'react-native-launch-arguments';
 
 /** `still` runs the 004 still-orientation step (SC-005 device part) instead of the model goldens. */
@@ -46,6 +46,16 @@ export type ShareScriptStep = 'complete' | 'cancel' | 'fail' | 'compose-fail';
 
 export const SHARE_SCRIPT_STEPS: readonly ShareScriptStep[] = ['complete', 'cancel', 'fail', 'compose-fail'];
 
+/** 006 contracts/test-launch.md § New launch arguments: which store, and the fake store's script. */
+export interface StoreLaunchOptions {
+  /** `store`; unset → fake in the test variant, real in development (A-14). */
+  readonly kind?: 'fake' | 'real';
+  readonly script: FakeStoreScript;
+}
+
+/** The arguments that make up `LaunchConfig.store` (the `entitlement` shorthand included, A-15). */
+export const STORE_ARGUMENTS = ['store', 'storeOwned', 'storeProduct', 'storePrice', 'storeQuery', 'storePurchase', 'storeRestore', 'storeAck', 'storeRetrySeconds', 'entitlement'] as const;
+
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
   readonly frameSource: FrameSourceConfig;
@@ -54,6 +64,8 @@ export interface LaunchConfig {
   readonly still?: StillLaunchOptions;
   /** 005: `shareScript`, present only when set; production never has it (A-24). */
   readonly shareScript?: readonly ShareScriptStep[];
+  /** 006: present only when a store argument is set; production never has it. */
+  readonly store?: StoreLaunchOptions;
   /** Set when mode is golden. */
   readonly golden?: { readonly level: GoldenLevel; readonly models?: readonly string[] };
 }
@@ -164,6 +176,21 @@ export function parseShareScript(raw: RawArgs): ShareScriptStep[] | undefined {
   });
 }
 
+/** The store arguments, or undefined when none is set (the variant's default store, A-14). */
+export function parseStoreOptions(raw: RawArgs): StoreLaunchOptions | undefined {
+  const args: Record<string, string | undefined> = {};
+  for (const name of STORE_ARGUMENTS) args[name] = text(raw, name);
+  if (STORE_ARGUMENTS.every((name) => args[name] === undefined || args[name] === '')) return undefined;
+  const kind = oneOf<'fake' | 'real' | ''>(raw, 'store', ['fake', 'real'], '');
+  try {
+    const script = parseFakeStoreScript(args);
+    return { ...(kind !== '' ? { kind } : {}), script };
+  } catch (error) {
+    if (error instanceof FakeStoreScriptError) throw new LaunchArgumentsError(error.argument, error.message);
+    throw error;
+  }
+}
+
 /** Parses raw launch arguments into a typed configuration, with the contract defaults. */
 export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig {
   if (variant === 'production') return PRODUCTION_LAUNCH_CONFIG;
@@ -192,8 +219,9 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
   const live = parseLiveOptions(raw, frameSource.kind === 'fake');
   const still = parseStillOptions(raw);
   const shareScript = parseShareScript(raw);
+  const store = parseStoreOptions(raw);
 
-  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}), ...(shareScript ? { shareScript } : {}) };
+  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}), ...(shareScript ? { shareScript } : {}), ...(store ? { store } : {}) };
 
   const level = text(raw, 'goldenLevel') ?? 'all';
   if (level !== 'model' && level !== 'pipeline' && level !== 'all' && level !== 'still' && level !== 'share') {

@@ -53,6 +53,15 @@ describe('chooseClassifier (FR-005)', () => {
     expect(chooseClassifier('age', 'locked', entitlements)).toEqual({ selectedId: 'age', openPremium: true });
   });
 
+  it('a locked choice opens premium with the chosen ID (006 research §9)', () => {
+    const opened: (string | undefined)[] = [];
+    const openPremium: core.OpenPremium = (requestedId) => opened.push(requestedId);
+    const result = chooseClassifier('age', 'locked', entitlements);
+    if (result.openPremium) openPremium('locked');
+    openPremium();
+    expect(opened).toEqual(['locked', undefined]);
+  });
+
   it('keeps the current ID when the current entry is chosen again', () => {
     expect(chooseClassifier('age', 'age', entitlements)).toEqual({ selectedId: 'age', openPremium: false });
   });

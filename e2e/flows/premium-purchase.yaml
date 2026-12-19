@@ -1,0 +1,78 @@
+# 006 US2 (contracts/test-launch.md § Maestro flows; AC1-AC3, SC-004): a free user opens Premium from
+# the indicator, sees the price and Restore, and buys with one tap. The purchase is acknowledged once
+# and the indicator shows premium back on the camera screen.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-purchase
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: premium-price
+      text: "\\$1\\.99 \\(USD\\)"
+    timeout: 5000
+- assertVisible:
+    id: premium-restore
+# SC-004: the only tap between the free screen and the result.
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-premium
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: store-acks
+      text: "1"
+    timeout: 5000
+# The success message in the footer shrinks the scroll area: scroll to the button and its reason (A-36).
+- scrollUntilVisible:
+    element:
+      id: premium-purchase-reason
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: premium-purchase
+    enabled: false
+- assertVisible:
+    id: premium-purchase-reason
+- scrollUntilVisible:
+    element:
+      id: premium-message-success
+    direction: DOWN
+    timeout: 5000
+- assertNotVisible:
+    id: premium-restore
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- takeScreenshot: premium-purchase-end

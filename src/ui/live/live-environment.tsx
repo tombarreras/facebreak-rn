@@ -15,16 +15,18 @@ import type { LaunchConfig } from '../../adapters/launch-args';
 import { loadBundledModel } from '../../adapters/models/bundled-models';
 import { FilePreferenceStore } from '../../adapters/storage/file-preferences';
 import { BUILT_FEATURES } from '../../config/built-features';
+import { appVariant } from '../../config/variant';
 import { createCameraEnvironment } from '../../testing/fake-camera-environment';
 import { FakePreview } from '../../testing/fake-preview';
 import { createCatalogueSetup } from '../../testing/test-catalogue';
-import { createTestEntitlementSource } from '../../testing/test-entitlement';
+import { FakeStoreControls } from '../../testing/fake-store-controls';
 import { testLocale } from '../../testing/test-locale';
 import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillCacheFiles } from '../../testing/still-test-controls';
 import { TestDiagnostics } from '../../testing/test-diagnostics';
 import type { AppServices } from '../app-services';
 import { createAppServices, getAppServices } from '../app-services';
+import { openPremium, sharedPremium } from '../premium/premium-services';
 import { sharedShareServices } from '../share/share-services';
 import type { LiveEnvironment } from './use-live-session';
 
@@ -32,12 +34,16 @@ import type { LiveEnvironment } from './use-live-session';
  * The process-wide services both screens share (004 research §8): the catalogue and entitlement of
  * the launch configuration, the saved selection, the bundled models and the ML Kit detector.
  */
-export function sharedAppServices(config: LaunchConfig): AppServices {
+export function sharedAppServices(config: LaunchConfig, variant: AppVariant = appVariant()): AppServices {
   return getAppServices(() => {
-    const catalogue = createCatalogueSetup(config.live.catalogue, undefined, createTestEntitlementSource(config.live.entitlement));
+    // 006: the premium controller is the entitlement status behind the default catalogue; in test
+    // builds the fake store (seeded by the `entitlement` shorthand, A-15) answers it.
+    const premium = sharedPremium(config, variant).controller;
+    const catalogue = createCatalogueSetup(config.live.catalogue, openPremium, premium);
     return createAppServices({
       catalogue: catalogue.catalogue,
       entitlements: catalogue.entitlements,
+      premium,
       ...(catalogue.openPremium ? { openPremium: catalogue.openPremium } : {}),
       preferences: new FilePreferenceStore(),
       loadModel: loadBundledModel,
@@ -48,7 +54,8 @@ export function sharedAppServices(config: LaunchConfig): AppServices {
 
 export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant): LiveEnvironment {
   const camera = createCameraEnvironment(config.live, { kind: 'real', permissions: visionCameraPermissions, detectCameras: () => detectCameraSet() });
-  const services = sharedAppServices(config);
+  const services = sharedAppServices(config, variant);
+  const premium = sharedPremium(config, variant);
   const share = sharedShareServices(config, services.interactions);
   const { locale } = testLocale(config.live.locale);
   const sourceConfig = config.frameSource;
@@ -61,7 +68,10 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
     loadModel: loadBundledModel,
     catalogue: services.catalogue,
     entitlements: services.entitlements,
+    openPremium,
     services,
+    premiumStatus: premium.controller,
+    renderTestControls: () => <FakeStoreControls setup={premium.setup} />,
     settings: CONSTANT_SETTINGS,
     messages: messagesFor(locale),
     locale,

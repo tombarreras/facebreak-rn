@@ -3,13 +3,15 @@
 // 005: Share composes the frame whose result is displayed at the tap (contracts/share-ui.md § Live
 // screen; FR-005, FR-006, FR-008); the share sheet's pause keeps the averaging window (A-13).
 import type { ImageSourceKind, Size } from '@facebreak/core';
-import { framingLines, isMirrored, liveShareControl, liveShareSnapshot } from '@facebreak/core';
+import { framingLines, isMirrored, liveShareControl, liveShareSnapshot, topBarEntries } from '@facebreak/core';
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FrameSourceErrorScreen } from '../FrameSourceErrorScreen';
+import { PremiumIndicator } from '../premium/PremiumIndicator';
+import { PremiumNoticeBanner, useNoticeSource } from '../premium/PremiumNoticeBanner';
 import { NO_SHARE } from '../share/share-environment';
 import { ShareFailedBanner } from '../share/ShareFailedBanner';
 import { useShare } from '../share/use-share';
@@ -48,6 +50,8 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
     messages,
     onSheetChange: session.shareSheet,
   });
+  // 006 A-17: premium notices (lost, pending failed) while this screen is in front.
+  const notices = useNoticeSource(env.services);
   const shareControl = liveShareControl({ built: env.built, mode, cameraRunning: cameraShown, view, busy: sharing.busy });
 
   if (isFixtureError(state.sourceError) && state.sourceError) return <FrameSourceErrorScreen error={state.sourceError} />;
@@ -131,6 +135,8 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
     );
   }
 
+  const showIndicator = topBarEntries(env.built).some((entry) => entry.id === 'premium-status' && entry.visible);
+
   const picker = (
     <ClassifierPicker entries={session.picker} label={messages('picker.label')} hint={messages('picker.hint')} onChoose={session.choose} />
   );
@@ -140,6 +146,7 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
       <View testID="live-preview" style={styles.preview} onLayout={onLayout}>
         {content}
         <ShareFailedBanner notice={sharing.failedNotice} messages={messages} />
+        <PremiumNoticeBanner source={notices} focused={focused} messages={messages} />
         <View style={styles.diagnostics} pointerEvents="none">
           {env.renderDiagnostics({
             sourceId: session.source?.id ?? env.sourceId,
@@ -149,6 +156,17 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
             metrics: view.metrics,
           })}
         </View>
+        {env.renderTestControls && (
+          <View style={styles.testControls} pointerEvents="box-none">
+            {env.renderTestControls()}
+          </View>
+        )}
+        {showIndicator && env.premiumStatus && (
+          // 006 FR-020, 002 FR-033: the top start corner, in portrait and landscape.
+          <View testID="top-bar" style={styles.topBar} pointerEvents="box-none">
+            <PremiumIndicator source={env.premiumStatus} messages={messages} onPress={() => env.openPremium?.()} />
+          </View>
+        )}
       </View>
       <BottomBar
         entries={session.bottomBar}
@@ -167,6 +185,8 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000000' },
   preview: { flex: 1, overflow: 'hidden', backgroundColor: '#000000' },
   diagnostics: { position: 'absolute', top: 0, start: 0, end: 0 },
+  testControls: { position: 'absolute', top: 56, end: 0, maxWidth: '75%' },
+  topBar: { position: 'absolute', top: 8, start: 8 },
   noFace: { position: 'absolute', top: 0, start: 0, width: 1, height: 1 },
   banner: { position: 'absolute', top: 48, start: 16, end: 16, padding: 12, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.75)', alignItems: 'center' },
   bannerText: { color: '#FFFFFF', fontSize: 17, textAlign: 'center' },

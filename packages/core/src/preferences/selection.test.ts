@@ -148,6 +148,28 @@ describe('SelectionController entitlement events', () => {
     expect(store.writes).toEqual([]);
   });
 
+  it('a regain after entitlementLost selects the lost classifier again, without writing (006 US7, 003 FR-035)', async () => {
+    const { controller, store, source } = setup(null, 'premium');
+    await controller.start();
+    controller.userChose('ancestry');
+    source.set('free');
+    expect(controller.entitlementLost()).toBe('age');
+    expect(controller.entitlementsChanged()).toBe('age');
+    source.set('premium');
+    expect(controller.entitlementsChanged()).toBe('ancestry');
+    expect(store.writes).toEqual([{ key: SELECTED_CLASSIFIER_KEY, value: 'ancestry' }]);
+  });
+
+  it('a user choice after entitlementLost is kept on a regain', async () => {
+    const { controller, source } = setup('ancestry', 'premium');
+    await controller.start();
+    source.set('free');
+    controller.entitlementLost();
+    controller.userChose('gender');
+    source.set('premium');
+    expect(controller.entitlementsChanged()).toBe('gender');
+  });
+
   it('entitlementLost keeps an unlocked selection', async () => {
     const { controller, source } = setup('gender', 'premium');
     await controller.start();

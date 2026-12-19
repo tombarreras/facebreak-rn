@@ -17,8 +17,11 @@ export interface PickerEntry {
   readonly selected: boolean;
 }
 
-/** The premium entry point (owned by 006). */
-export type OpenPremium = () => void;
+/**
+ * The premium entry point (006 research §9): a locked classifier passes its ID so the Premium screen
+ * can select it after a purchase (FR-028); the indicator and Settings pass none.
+ */
+export type OpenPremium = (requestedId?: string) => void;
 
 /** The picker list: catalogue order, current selection marked, locked entries marked premium. */
 export function pickerEntries(catalogue: Catalogue, entitlements: Entitlements, selectedId: string, messages: Messages): PickerEntry[] {

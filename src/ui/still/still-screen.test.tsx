@@ -17,6 +17,7 @@ import { createShareTestSetup } from '../../testing/recording-share-target';
 import { InteractionCounter } from '../app-services';
 import { createShareServices } from '../share/share-services';
 import type { ShareEnvironment } from '../share/share-environment';
+import { lostPremium } from '../premium/test-support/premium-fixture';
 import { StillScreen } from './StillScreen';
 import { FACE, mock, pickedImage, settle, stillHarness, VIEW } from './test-support/still-env';
 import type { StillHarness } from './test-support/still-env';
@@ -715,5 +716,25 @@ describe('StillScreen share failures (005 US4)', () => {
     expect(countShareFiles()).toBe(0);
     await tapShare();
     expect(countShareFiles()).toBe(1);
+  });
+});
+
+// 006 A-17 (tasks T070): the premium notice shows on the still screen too.
+describe('StillScreen premium notice (006 US5, US7)', () => {
+  it('shows a queued lost notice while focused', async () => {
+    const premium = await lostPremium();
+    const h = stillHarness({ premium });
+    await openWith(h);
+    expect(screen.getByTestId('premium-notice-lost')).toBeTruthy();
+    expect(premium.state.notices).toHaveLength(0);
+  });
+
+  it('takes nothing while another screen covers it', async () => {
+    const premium = await lostPremium();
+    const h = stillHarness({ premium });
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} focused={false} />));
+    await settle();
+    expect(screen.queryByTestId('premium-notice')).toBeNull();
+    expect(premium.state.notices).toHaveLength(1);
   });
 });

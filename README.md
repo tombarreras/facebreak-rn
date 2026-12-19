@@ -189,11 +189,11 @@ The live screen adds these arguments
 | `permissionAnswer` | `grant`, `deny`, `deny-permanently` (what the fake system prompt answers) | `grant` |
 | `cameras` | `front,back`, `front`, `back`, `none` | `front,back` with the fake source, the device's cameras with the camera |
 | `catalogue` | `default`, `test` (adds an unlocked and a locked test classifier) | `default` |
-| `entitlement` | `free`, `pending`, `premium` (the premium status the app sees; 003) | `free` |
+| `entitlement` | `free`, `pending`, `premium`: since 006 a shorthand for the fake store (ownership and the cached status; see Premium below) | unset (free) |
 | `locale` | `en`, `es` (the display language; 003) | `en` |
 
-Production builds ignore `entitlement` and `locale`: they stay free and English until later features add the store
-and the device locale.
+Production builds ignore `entitlement` and `locale`: the premium status comes from the real store
+(006), and the language stays English until a later feature adds the device locale.
 
 With `frameSource=camera` the default rate is 30 fps (the fake source keeps 5). Test builds also show
 a diagnostics strip (`frame-source-id`, `frame-count`, `active-lens`, `premium-requests`,
@@ -263,3 +263,57 @@ more than 1 % of pixels differing by more than 24, or any EXIF/XMP metadata. To 
 references, download the CI device-lane artifact (`gh run download <run id> -n verify-android -D <dir>`,
 likewise `verify-ios`), run `npm run golden:record-share -- --from <dir>`, review the PNGs it writes,
 and commit them with the reason.
+
+### Premium (006)
+
+The **premium indicator** in the live screen's top start corner shows Free, Pending or Premium (the
+native app's icons) and opens the **Premium screen** (`/premium`): status, the product with its
+store price, **Purchase Premium!** (disabled with a reason while premium, pending, busy or when the
+store has no product), **Restore Purchases**, the outcome message and Back. Choosing a locked
+classifier opens the same screen and selects that classifier if premium arrives during the visit
+([006 contracts](specs/006-premium-purchase-restore/contracts/)). One non-consumable product,
+`premium`, bought through Google Play Billing 9.2.1 or StoreKit 2 in the local module
+`modules/store-billing`; the decisions (verification, pending, refunds, the two-launch downgrade,
+retries) live in `@facebreak/core` (`packages/core/src/premium`). The last known status is cached in
+`entitlement.json` in the app's documents, so an owner is premium offline from the first frame.
+Nothing about a purchase leaves the device besides the store's own calls
+(`tests/repo/premium-privacy.test.ts`).
+
+Test builds use a **fake store** by default (development builds the real one; production always the
+real one) with these launch arguments
+([006 contracts/test-launch.md](specs/006-premium-purchase-restore/contracts/test-launch.md)):
+
+| Argument | Values | Default |
+|---|---|---|
+| `store` | `fake`, `real` | `fake` in test builds, `real` in development |
+| `storeOwned` | `none`, `owned`, `family`, `pending` | `none` |
+| `storeProduct` | `available`, `unavailable` | `available` |
+| `storePrice` | `<price>,<ISO currency>` | `$1.99,USD` |
+| `storeQuery` | comma list of `ok`, `fail`, `delay:<ms>` (the last repeats) | `ok` |
+| `storePurchase` | comma list of `success`, `pending`, `canceled`, `declined`, `error`, `already-owned`, `unverified`, `unavailable` (one per tap, the last repeats) | `success` |
+| `storeRestore` | `auto`, `found`, `none`, `error` | `auto` |
+| `storeAck` | `ok`, `fail` | `ok` |
+| `storeRetrySeconds` | 1 to 600 | `60` |
+
+The fake store's controls (`fake-store-pending-completes`, `fake-store-pending-declined`,
+`fake-store-revoke`, `fake-store-online`, `fake-store-reset`) and diagnostics (`store-kind`,
+`store-acks`, `store-queries`, `entitlement-cache`) show on the live and Premium screens of test
+builds only (release-guard surface `fake-store`). The Maestro flows `premium-first-launch`,
+`premium-purchase`, `premium-locked-classifier`, `premium-outcome-canceled`,
+`premium-outcome-failures`, `premium-pending`, `premium-restore` and `premium-revoke` cover every
+story on both platforms with the fake store.
+
+**Play public key.** Android verifies each purchase's signature with the app's Play licensing public
+key, read at build time from the environment variable `FACEBREAK_PLAY_PUBLIC_KEY` (Play Console →
+the app → Monetize → Monetization setup → Licensing, the base64 key). It is required for production
+prebuilds only (the build fails without it), optional otherwise, and **never committed**. No CI job
+needs it.
+
+**Maintainer steps before a store release** (not automated; they need store accounts):
+
+1. App Store Connect: create the non-consumable in-app purchase `premium` with Family Sharing on.
+2. Set `FACEBREAK_PLAY_PUBLIC_KEY` in the release build environment.
+3. Run the real-store spot checks in
+   [quickstart §5](specs/006-premium-purchase-restore/quickstart.md#5-real-store-spot-checks-maintainer-before-each-store-release-not-ci):
+   Play purchase, pending, refund; the native 1.54 upgrade; iOS purchase, Ask to Buy, restore,
+   Family Sharing and a sandbox refund.

@@ -1,0 +1,182 @@
+# 006 US4 AC2-AC5 (contracts/test-launch.md § Maestro flows; FR-016, FR-017): declined, error,
+# store unavailable and already-owned on four Purchase taps, each with its own message and status
+# (already-owned → premium; the others stay free); an unverified purchase stays free and is never acknowledged; an unavailable product shows
+# "Unavailable", a disabled Purchase with its reason, and Restore.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-outcome-failures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storePurchase: declined,error,unavailable,already-owned
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-declined
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-error
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+# FR-016 'store unavailable' purchase outcome (distinct from the unavailable-product case below).
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-unavailable
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-already-owned
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-premium
+    direction: UP
+    timeout: 10000
+# AC5: unverified → free, no acknowledgement.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storePurchase: unverified
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-unverified
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+- assertVisible:
+    id: store-acks
+    text: "0"
+# The product is unavailable: no price, Purchase disabled with its reason, Restore still offered.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeProduct: unavailable
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: premium-price
+      text: "Unavailable"
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: premium-restore
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: premium-purchase
+    enabled: false
+- assertVisible:
+    id: premium-purchase-reason
+- assertVisible:
+    id: premium-restore
+- takeScreenshot: premium-outcome-failures-end

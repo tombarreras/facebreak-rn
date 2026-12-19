@@ -127,3 +127,33 @@ describe('005 test-only surface recording-share-target', () => {
     expect(runtimeExports(stub)).toEqual(runtimeExports(join(testingDir, module)));
   });
 });
+
+// 006 contracts/test-launch.md § Test-only surfaces (FR-031 to FR-033): the fake store and its
+// controls are one surface with two markers; neither stub has either marker. It replaces 003's
+// test-entitlement surface (research A-15), whose module and stub are deleted.
+describe('006 test-only surface fake-store', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'scripts', 'verify', 'release-guard', 'surfaces.json'), 'utf8')) as {
+    surfaces: { name: string; spec: string; requirement: string; markers: string[]; modules: string[] }[];
+  };
+  const modules: Record<string, string> = { 'fake-store.ts': 'FACEBREAK_FAKE_STORE', 'fake-store-controls.tsx': 'FACEBREAK_FAKE_STORE_CONTROLS' };
+
+  it('is registered with its requirement, both markers and both modules', () => {
+    expect(registry.surfaces.find((s) => s.name === 'fake-store')).toMatchObject({
+      spec: '006-premium-purchase-restore',
+      requirement: 'FR-031, FR-032, FR-033',
+      markers: ['FACEBREAK_FAKE_STORE', 'FACEBREAK_FAKE_STORE_CONTROLS'],
+      modules: Object.keys(modules),
+    });
+    expect(registry.surfaces.find((s) => s.name === 'test-entitlement')).toBeUndefined();
+    expect(existsSync(join(testingDir, 'test-entitlement.ts'))).toBe(false);
+    expect(existsSync(join(stubDir, 'test-entitlement.ts'))).toBe(false);
+  });
+
+  it.each(Object.entries(modules))('%s has its marker, and a stub with the same exports and no marker', (module, marker) => {
+    expect(readFileSync(join(testingDir, module), 'utf8')).toContain(`'${marker}'`);
+    const stub = join(stubDir, module);
+    expect(existsSync(stub)).toBe(true);
+    expect(readFileSync(stub, 'utf8')).not.toContain('FACEBREAK_FAKE_STORE');
+    expect(runtimeExports(stub)).toEqual(runtimeExports(join(testingDir, module)));
+  });
+});

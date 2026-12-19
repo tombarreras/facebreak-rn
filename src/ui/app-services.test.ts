@@ -1,5 +1,8 @@
 // The services shared by the live and still screens (004 research §8; tasks T018).
-import { CATALOGUE, CONSTANT_FREE, MemoryPreferenceStore, premiumEntitlements } from '@facebreak/core';
+import type { EntitlementCachePort, EntitlementRecord } from '@facebreak/core';
+import { CATALOGUE, CONSTANT_FREE, MemoryPreferenceStore, parseFakeStoreScript, premiumEntitlements, PremiumController, SELECTED_CLASSIFIER_KEY } from '@facebreak/core';
+
+import { createStoreSetup } from '../testing/fake-store';
 
 import type { AppServicesDeps } from './app-services';
 import { createAppServices, getAppServices, resetAppServices } from './app-services';
@@ -111,5 +114,176 @@ describe('AppServices interactions (005 FR-029, A-17; tasks T017)', () => {
     expect(d.loadModel).not.toHaveBeenCalled();
     expect(d.openPremium).not.toHaveBeenCalled();
     expect(getAppServices(() => createAppServices(deps())).interactions).toBe(services.interactions);
+  });
+});
+
+// --- 006 (contracts/premium-ui.md § Wiring; tasks T046, T060, T079) ---------------------------------
+
+class MemoryCache implements EntitlementCachePort {
+  value: EntitlementRecord | null = null;
+  read(): EntitlementRecord | null {
+    return this.value;
+  }
+  write(record: EntitlementRecord | null): Promise<void> {
+    this.value = record;
+    return Promise.resolve();
+  }
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
+
+/** A controller over the fake store, as test builds have it. */
+function premiumFor(args: Record<string, string> = {}, cache: EntitlementCachePort = new MemoryCache()) {
+  const setup = createStoreSetup({ store: { script: parseFakeStoreScript(args) }, variant: 'test' }, () => {
+    throw new Error('no real store in tests');
+  }, cache);
+  if (!setup.controls) throw new Error('expected the fake store');
+  const premium = new PremiumController({
+    store: setup.store,
+    cache: setup.cache,
+    clock: { now: () => Date.now(), setTimer: () => () => undefined },
+    sessionId: 's1',
+    expected: { productId: 'premium', packageName: setup.packageName },
+  });
+  return { premium, controls: setup.controls };
+}
+
+function premiumServices(args: Record<string, string> = {}, saved: string | null = null) {
+  const { premium, controls } = premiumFor(args);
+  const d = deps({
+    entitlements: premiumEntitlements(premium, CATALOGUE),
+    premium,
+    preferences: new MemoryPreferenceStore(saved === null ? {} : { [SELECTED_CLASSIFIER_KEY]: saved }),
+  });
+  const services = createAppServices(d);
+  return { services, premium, controls, d };
+}
+
+describe('AppServices premium wiring (006 T046)', () => {
+  afterEach(() => resetAppServices());
+
+  it('exposes the controller; without one the services have none and no notices', () => {
+    const { services, premium } = premiumServices();
+    expect(services.premium).toBe(premium);
+    const plain = createAppServices(deps());
+    expect(plain.premium).toBeNull();
+    expect(plain.consumeNotice()).toBeNull();
+  });
+
+  it('a premium classifier saved earlier comes back once premium arrives, with no screen mounted (003 FR-035)', async () => {
+    const { services, premium } = premiumServices({ storeOwned: 'owned' }, 'ancestry');
+    expect(await services.startSelection()).toBe('age');
+    premium.start();
+    await settle();
+    expect(premium.get()).toBe('premium');
+    expect(services.selection.selectedId).toBe('ancestry');
+  });
+
+  it('a cached premium status unlocks Ancestry before any store answer', async () => {
+    const { services, premium } = premiumServices({ entitlement: 'premium', storeQuery: 'fail' }, 'ancestry');
+    expect(premium.get()).toBe('premium');
+    expect(services.entitlements.isLocked('ancestry')).toBe(false);
+    expect(await services.startSelection()).toBe('ancestry');
+  });
+});
+
+describe('AppServices locked classifier → Premium (006 T060, US3)', () => {
+  afterEach(() => resetAppServices());
+
+  it('choose(character-flaws) while free opens premium with the ID, keeps Age and counts the request', async () => {
+    const { services, d, premium } = premiumServices();
+    premium.start();
+    await services.startSelection();
+    await settle();
+    expect(services.choose('character-flaws')).toEqual({ openedPremium: true });
+    expect(d.openPremium).toHaveBeenCalledWith('character-flaws');
+    expect(services.selection.selectedId).toBe('age');
+    expect(services.premiumRequests.get()).toBe(1);
+  });
+
+  it('premium during the visit + close selects the requested classifier (US3 AC3); close without premium keeps Age (AC2)', async () => {
+    const bought = premiumServices({ storePurchase: 'success' });
+    bought.premium.start();
+    await bought.services.startSelection();
+    await settle();
+    bought.services.choose('character-flaws');
+    bought.premium.openScreen('character-flaws');
+    await settle();
+    bought.premium.purchase();
+    await settle();
+    expect(bought.premium.get()).toBe('premium');
+    const id = bought.premium.closeScreen();
+    expect(id).toBe('character-flaws');
+    if (id) bought.services.selection.premiumGranted(id);
+    expect(bought.services.selection.selectedId).toBe('character-flaws');
+
+    const left = premiumServices();
+    left.premium.start();
+    await left.services.startSelection();
+    left.premium.openScreen('character-flaws');
+    expect(left.premium.closeScreen()).toBeNull();
+    expect(left.services.selection.selectedId).toBe('age');
+  });
+});
+
+describe('AppServices premium lost (006 T079, US7)', () => {
+  afterEach(() => resetAppServices());
+
+  it('a loss switches a premium selection to Age without overwriting the saved one, with a switched notice', async () => {
+    const { services, premium, controls } = premiumServices({ storeOwned: 'owned' });
+    premium.start();
+    await services.startSelection();
+    await settle();
+    services.choose('ancestry');
+    expect(services.selection.selectedId).toBe('ancestry');
+    const prefs = services.selection;
+    controls.revoke();
+    await settle();
+    expect(premium.get()).toBe('free');
+    expect(prefs.selectedId).toBe('age');
+    expect(services.consumeNotice()).toEqual({ kind: 'lost', switched: true });
+    expect(services.consumeNotice()).toBeNull();
+  });
+
+  it('the saved selection is not overwritten by the switch (003 FR-039)', async () => {
+    const preferences = new MemoryPreferenceStore();
+    const { premium, controls } = premiumFor({ storeOwned: 'owned' });
+    const services = createAppServices(deps({ entitlements: premiumEntitlements(premium, CATALOGUE), premium, preferences }));
+    premium.start();
+    await services.startSelection();
+    await settle();
+    services.choose('ancestry');
+    controls.revoke();
+    await settle();
+    expect(services.selection.selectedId).toBe('age');
+    expect(await preferences.read(SELECTED_CLASSIFIER_KEY)).toBe('ancestry');
+  });
+
+  it('a loss while a free classifier is selected says not switched', async () => {
+    const { services, premium, controls } = premiumServices({ storeOwned: 'owned' });
+    premium.start();
+    await services.startSelection();
+    await settle();
+    services.choose('gender');
+    controls.revoke();
+    await settle();
+    expect(services.selection.selectedId).toBe('gender');
+    expect(services.consumeNotice()).toEqual({ kind: 'lost', switched: false });
+  });
+
+  it('a later regain in the same launch restores the saved classifier (003 FR-035)', async () => {
+    const { services, premium, controls } = premiumServices({ storeOwned: 'owned', storeRestore: 'found' });
+    premium.start();
+    await services.startSelection();
+    await settle();
+    services.choose('ancestry');
+    controls.revoke();
+    await settle();
+    expect(services.selection.selectedId).toBe('age');
+    premium.openScreen();
+    premium.restore();
+    await settle();
+    expect(premium.get()).toBe('premium');
+    expect(services.selection.selectedId).toBe('ancestry');
   });
 });

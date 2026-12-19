@@ -39,6 +39,15 @@ describe('androidE2eDriver (010 A-39)', () => {
     const hide = ctx.commands.findIndex((c) => c.args.join(' ').includes('settings put global hide_error_dialogs 1'));
     expect(hide).toBeGreaterThan(-1);
     expect(hide).toBeLessThan(ctx.commands.findIndex((c) => c.args.includes('install')));
+    // 006 A-44: the setting only takes effect on a configuration change, so a night-mode round trip
+    // follows it, before the install, and the original mode is put back.
+    const lines = ctx.commands.map((c) => c.args.join(' '));
+    const toggled = lines.findIndex((l) => l.endsWith('cmd uimode night yes'));
+    const restored = lines.findIndex((l) => l.endsWith('cmd uimode night no'));
+    expect(toggled).toBeGreaterThan(hide);
+    expect(restored).toBeGreaterThan(toggled);
+    expect(restored).toBeLessThan(ctx.commands.findIndex((c) => c.args.includes('install')));
+    expect(readFileSync(ctx.logPath, 'utf8')).toContain('system error dialogs: mShowDialogs=');
     expect(driver.maestroEnv).toMatchObject({ ANDROID_SERIAL: 'emulator-5554', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(MAESTRO_ANDROID_DRIVER_TIMEOUT_MS) });
   });
 });

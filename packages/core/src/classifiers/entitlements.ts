@@ -1,6 +1,5 @@
 // Entitlements (003 contracts/classifiers.md § Entitlements; data-model.md Entitlements,
-// EntitlementStatus). 006 supplies the real status source; production uses CONSTANT_FREE until then
-// (research A-7).
+// EntitlementStatus). 006's PremiumController (premium/controller.ts) is the real status source.
 import type { Catalogue } from './definition.ts';
 
 export interface Entitlements {
@@ -28,7 +27,7 @@ export interface EntitlementStatusSource {
   subscribe(listener: () => void): () => void;
 }
 
-/** Production until 006: always free, never changes. */
+/** Always free, never changes: kept for tests; production uses 006's PremiumController. */
 export const CONSTANT_FREE: EntitlementStatusSource = {
   get: () => 'free',
   subscribe: () => () => undefined,

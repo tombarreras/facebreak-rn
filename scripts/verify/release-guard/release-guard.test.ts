@@ -14,6 +14,8 @@ const MARKERS = [
   'FACEBREAK_FAKE_CAMERA_ENV',
   'FACEBREAK_FAKE_FRAME_SOURCE',
   'FACEBREAK_FAKE_PREVIEW',
+  'FACEBREAK_FAKE_STORE',
+  'FACEBREAK_FAKE_STORE_CONTROLS',
   'FACEBREAK_GOLDEN_RUNNER',
   'FACEBREAK_RECORDING_SHARE_TARGET',
   'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
@@ -21,19 +23,22 @@ const MARKERS = [
   'FACEBREAK_TEST_ASSET_MAP',
   'FACEBREAK_TEST_CATALOGUE',
   'FACEBREAK_TEST_DIAGNOSTICS',
-  'FACEBREAK_TEST_ENTITLEMENT',
   'FACEBREAK_TEST_LOCALE',
 ];
-/** The 002 to 005 surfaces (contracts/test-launch.md): module and marker. */
+/**
+ * The 002 to 006 surfaces (contracts/test-launch.md): module and marker. 006 replaced 003's
+ * test-entitlement surface with fake-store (006 research A-15): a design change, not a weakened check.
+ */
 const LIVE_SURFACE_MODULES: Record<string, string> = {
   'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
   'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
+  'fake-store.ts': 'FACEBREAK_FAKE_STORE',
+  'fake-store-controls.tsx': 'FACEBREAK_FAKE_STORE_CONTROLS',
   'recording-share-target.ts': 'FACEBREAK_RECORDING_SHARE_TARGET',
   'scripted-image-source.ts': 'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
   'still-test-controls.tsx': 'FACEBREAK_STILL_TEST_CONTROLS',
   'test-catalogue.ts': 'FACEBREAK_TEST_CATALOGUE',
   'test-diagnostics.tsx': 'FACEBREAK_TEST_DIAGNOSTICS',
-  'test-entitlement.ts': 'FACEBREAK_TEST_ENTITLEMENT',
   'test-locale.ts': 'FACEBREAK_TEST_LOCALE',
 };
 /** A test-variant bundle that contains every marker. */
@@ -200,6 +205,7 @@ describe('release-guard', () => {
         'fake-camera-environment',
         'fake-frame-source',
         'fake-preview',
+        'fake-store',
         'golden-runner',
         'recording-share-target',
         'scripted-image-source',
@@ -207,7 +213,6 @@ describe('release-guard', () => {
         'test-asset-maps',
         'test-catalogue',
         'test-diagnostics',
-        'test-entitlement',
         'test-locale',
       ]);
       expect(report.surfaces.find((s) => s.name === 'fake-frame-source')).toEqual({
@@ -222,7 +227,39 @@ describe('release-guard', () => {
       expect(report).toMatchObject({ unregisteredModules: [], fixturesInProduction: [], native: 'not-applicable' });
       const log = readFileSync(join(root, 'artifacts', 'verify', 'release-guard.log'), 'utf8');
       expect(log).toContain('[release-guard] golden-runner: coverage pass, test pass, production clean');
-      expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(MARKERS.length);
+      // One line per surface (fake-store has two markers, so this is not MARKERS.length).
+      expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(report.surfaces.length);
+      expect(report.surfaces).toHaveLength(12);
+    });
+
+    // 006 contracts/test-launch.md § Test-only surfaces (FR-031 to FR-033, SC-007).
+    it('registers fake-store with both markers, required in both test bundles and absent from production', async () => {
+      const outcome = await releaseGuard(exporter(clean));
+      expect(outcome.status).toBe('pass');
+      expect(readReport().surfaces.find((s) => s.name === 'fake-store')).toEqual({
+        name: 'fake-store',
+        spec: '006-premium-purchase-restore',
+        requirement: 'FR-031, FR-032, FR-033',
+        markers: ['FACEBREAK_FAKE_STORE', 'FACEBREAK_FAKE_STORE_CONTROLS'],
+        coverage: 'pass',
+        testBundle: { android: 'pass', ios: 'pass' },
+        productionBundle: { android: 'pass', ios: 'pass' },
+      });
+      expect(readReport().surfaces.map((s) => s.name)).not.toContain('test-entitlement');
+    });
+
+    it('fails when the fake store controls reach a production bundle', async () => {
+      const outcome = await releaseGuard(exporter({ '_expo/static/js/android/index.hbc': 'clean', '_expo/static/js/ios/index.hbc': 'x FACEBREAK_FAKE_STORE_CONTROLS y' }));
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toContain('surface fake-store (006-premium-purchase-restore FR-031, FR-032, FR-033)');
+      expect(readReport().surfaces.find((s) => s.name === 'fake-store')?.productionBundle).toEqual({ android: 'pass', ios: 'fail' });
+    });
+
+    it('fails when the fake store is missing from a test bundle', async () => {
+      const testFiles = { '_expo/static/js/android/index.hbc': TEST_BUNDLE, '_expo/static/js/ios/index.hbc': MARKERS.filter((m) => !m.startsWith('FACEBREAK_FAKE_STORE')).join(' ') };
+      const outcome = await releaseGuard(exporter(clean, 0, testFiles));
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toContain('surface fake-store: marker FACEBREAK_FAKE_STORE is missing from the ios test bundle');
     });
 
     it('names surface, spec, requirement and file for a marker found in production, with the count of further problems', async () => {

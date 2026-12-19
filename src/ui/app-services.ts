@@ -1,8 +1,8 @@
 // What the live and still screens share (004 research §8): one classifier selection, one model
 // cache, one detector per performance mode and one premium-request count, created once per process
 // (module singleton) so a change on either screen applies on both (FR-018) and models load once.
-import type { Catalogue, Entitlements, Frame, InteractionSink, LiveSettings, ModelName, OpenPremium, PreferenceStore, Rect, Scores } from '@facebreak/core';
-import { MemoryPreferenceStore, SelectionController } from '@facebreak/core';
+import type { Catalogue, Entitlements, Frame, InteractionSink, LiveSettings, MainNotice, ModelName, OpenPremium, PremiumController, PreferenceStore, Rect, Scores } from '@facebreak/core';
+import { DEFAULT_CLASSIFIER_ID, MemoryPreferenceStore, SelectionController } from '@facebreak/core';
 
 /** A loaded model: one [1, 224, 224, 3] uint8 input in, scores per label out. */
 export interface LoadedModel {
@@ -101,6 +101,8 @@ export interface AppServicesDeps {
   readonly catalogue: Catalogue;
   readonly entitlements: Entitlements;
   readonly openPremium?: OpenPremium;
+  /** 006: the entitlement controller behind `entitlements` (contracts/premium-ui.md § Wiring). */
+  readonly premium?: PremiumController;
   readonly preferences?: PreferenceStore;
   loadModel(name: ModelName): Promise<LoadedModel>;
   createDetector(performanceMode: LiveSettings['performanceMode']): Detector;
@@ -120,6 +122,13 @@ export interface AppServices {
   createDetector(performanceMode: LiveSettings['performanceMode']): Detector;
   /** The user picked a classifier on either screen: saved and applied, or premium opened (FR-018). */
   choose(classifierId: string): { readonly openedPremium: boolean };
+  /** 006: the premium controller, when the app has one. */
+  readonly premium: PremiumController | null;
+  /**
+   * 006 A-17: the oldest camera-screen notice, once. A `lost` notice says whether the selection
+   * switched from a premium classifier to Age (FR-010, A-16).
+   */
+  consumeNotice(): MainNotice | null;
 }
 
 export function createAppServices(deps: AppServicesDeps): AppServices {
@@ -129,6 +138,18 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
   const interactions = new InteractionCounter();
   const detectors = new Map<string, Detector>();
   let started: Promise<string> | null = null;
+  const premium = deps.premium ?? null;
+  // FR-010, A-16: whether the last loss switched the selection to Age.
+  let lostSwitched = false;
+  if (premium) {
+    // 003 FR-035: a premium classifier saved earlier comes back once premium arrives.
+    deps.entitlements.subscribe(() => selection.entitlementsChanged());
+    premium.onLost(() => {
+      const before = selection.selectedId;
+      const after = selection.entitlementLost();
+      lostSwitched = before !== after && after === DEFAULT_CLASSIFIER_ID;
+    });
+  }
   return {
     catalogue: deps.catalogue,
     entitlements: deps.entitlements,
@@ -148,11 +169,17 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
     choose(classifierId) {
       const result = selection.userChose(classifierId);
       if (result.openPremium && deps.openPremium) {
-        deps.openPremium();
+        deps.openPremium(classifierId);
         premiumRequests.increment();
         return { openedPremium: true };
       }
       return { openedPremium: false };
+    },
+    premium,
+    consumeNotice() {
+      const notice = premium?.consumeNotice() ?? null;
+      if (notice?.kind === 'lost') return { kind: 'lost', switched: lostSwitched };
+      return notice;
     },
   };
 }

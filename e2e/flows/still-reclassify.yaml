@@ -1,6 +1,7 @@
 # 004 US4 (contracts/test-launch.md § still-reclassify.yaml; FR-018, A-18): a classifier change on
 # the still screen re-classifies the photo, the choice is shared with the live screen, and a locked
-# classifier opens premium and keeps the result. (The Settings return step is added by 007, A-16.)
+# classifier opens premium and keeps the result (since 006 premium is the Premium screen, so the flow
+# presses Back). (The Settings return step is added by 007, A-16.)
 appId: com.thomasjbarrerasconsulting.faces.test
 name: still-reclassify
 ---
@@ -82,6 +83,18 @@ name: still-reclassify
     timeout: 5000
 - tapOn:
     id: classifier-option-ancestry
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
     waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:

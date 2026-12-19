@@ -87,6 +87,56 @@ export const withDebuggableTestBuild: ConfigPlugin = (config) =>
     return c;
   });
 
+/** 006 research §8, A-12: the Play public key's manifest meta-data, read by modules/store-billing. */
+export const PLAY_PUBLIC_KEY_META_DATA = 'com.thomasjbarrerasconsulting.faces.PLAY_PUBLIC_KEY';
+export const PLAY_PUBLIC_KEY_ENV = 'FACEBREAK_PLAY_PUBLIC_KEY';
+export const PLAY_PUBLIC_KEY_REQUIRED = 'FACEBREAK_PLAY_PUBLIC_KEY is required for production builds (006 FR-019)';
+
+/** A base64 X.509 public key as Play Console shows it: valid base64 that decodes to an ASN.1 SEQUENCE. */
+export function isPlayPublicKey(value: string | undefined): value is string {
+  if (value === undefined) return false;
+  const compact = value.replace(/\s+/g, '');
+  if (compact.length < 64 || compact.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(compact)) return false;
+  const bytes = Buffer.from(compact, 'base64');
+  // DER: SEQUENCE (0x30) with a long-form length covering the rest of the key.
+  if (bytes[0] !== 0x30 || bytes.length < 32) return false;
+  const lengthByte = bytes[1] ?? 0;
+  if (lengthByte < 0x80) return lengthByte + 2 === bytes.length;
+  const count = lengthByte & 0x7f;
+  if (count < 1 || count > 4) return false;
+  let length = 0;
+  for (let i = 0; i < count; i += 1) length = length * 256 + (bytes[2 + i] ?? 0);
+  return length + 2 + count === bytes.length;
+}
+
+/**
+ * 006 FR-019, A-12: puts the Play public key into the manifest. Production without a valid key
+ * throws, so every production prebuild (and therefore every release build) fails; the error never
+ * contains the value. Test and development builds without it get no entry, and every real-store
+ * Android purchase is then unverified (never premium).
+ */
+export function addPlayPublicKey(manifest: AndroidConfig.Manifest.AndroidManifest, variant: AppVariant, key: string | undefined): AndroidConfig.Manifest.AndroidManifest {
+  const valid = isPlayPublicKey(key);
+  if (!valid) {
+    if (variant === 'production') throw new Error(PLAY_PUBLIC_KEY_REQUIRED);
+    return manifest;
+  }
+  const application = manifest.manifest.application?.[0];
+  if (!application) throw new Error('AndroidManifest.xml has no <application> element');
+  const entries = (application['meta-data'] ?? []).filter((entry) => entry.$['android:name'] !== PLAY_PUBLIC_KEY_META_DATA);
+  entries.push({ $: { 'android:name': PLAY_PUBLIC_KEY_META_DATA, 'android:value': key.replace(/\s+/g, '') } });
+  application['meta-data'] = entries;
+  return manifest;
+}
+
+export function withPlayPublicKey(variant: AppVariant, readKey: () => string | undefined): ConfigPlugin {
+  return (config) =>
+    withAndroidManifest(config, (c) => {
+      c.modResults = addPlayPublicKey(c.modResults, variant, readKey());
+      return c;
+    });
+}
+
 export default function appConfig({ config }: ConfigContext): ExpoConfig {
   // Expo's and Node's ProcessEnv declarations conflict and make indexed access `any`, so read
   // the environment through an explicit record type.
@@ -138,5 +188,6 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     },
   };
   // A function plugin is applied directly: ExpoConfig['plugins'] holds only named plugins.
-  return variant === 'test' ? withDebuggableTestBuild(result) : result;
+  const withKey = withPlayPublicKey(variant, () => env[PLAY_PUBLIC_KEY_ENV])(result);
+  return variant === 'test' ? withDebuggableTestBuild(withKey) : withKey;
 }

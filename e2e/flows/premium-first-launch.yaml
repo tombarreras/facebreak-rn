@@ -1,0 +1,89 @@
+# 006 US1 (contracts/test-launch.md § Maestro flows; AC1-AC4, SC-002): an existing buyer is premium
+# automatically. The owned purchase starts unacknowledged on the fake store, so store-acks = 1 shows
+# it was acknowledged (AC4, research A-25) with no tap on Purchase or Restore. A relaunch with the
+# store unreachable is premium from the cache at once; a cleared install with the store unreachable
+# is free until the store comes back, then premium with no tap (retry every 2 s, A-19).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-first-launch
+---
+# Step 1: owned on a fresh install → premium within 5 s, acknowledged once; Ancestry works.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeOwned: owned
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: store-acks
+      text: "1"
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 10000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Ancestry\\. .+ \\(\\d+%\\).*"
+    timeout: 5000
+# Step 2: relaunch, store unreachable: premium from the cache on the first assertion (AC2).
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeQuery: fail
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- assertVisible:
+    id: premium-indicator-premium
+# Step 3: cleared install, store unreachable: free; the store comes back → premium with no tap (AC3).
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeOwned: owned
+      storeQuery: fail
+      storeRetrySeconds: "2"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 5000
+- tapOn:
+    id: fake-store-online
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- takeScreenshot: premium-first-launch-end
