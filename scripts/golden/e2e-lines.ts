@@ -57,12 +57,12 @@ export type StillLine =
 
 /**
  * The classifier and fixture each still flow opens (004 contracts/test-launch.md): `still-capture`
- * takes `emotions/pipeline-01`, `still-gallery` and `still-survival` `age/pipeline-01`,
+ * takes `emotions/pipeline-03`, `still-gallery` and `still-survival` `age/pipeline-04`,
  * `still-reclassify` `hair-color/pipeline-01`.
  */
 export const STILL_FLOW_LINES: readonly { readonly flow: string; readonly classifier: string; readonly fixture: string }[] = [
-  { flow: 'still-capture', classifier: 'emotions', fixture: 'emotions/pipeline-01' },
-  { flow: 'still-gallery', classifier: 'age', fixture: 'age/pipeline-01' },
+  { flow: 'still-capture', classifier: 'emotions', fixture: 'emotions/pipeline-03' },
+  { flow: 'still-gallery', classifier: 'age', fixture: 'age/pipeline-04' },
   { flow: 'still-reclassify', classifier: 'hair-color', fixture: 'hair-color/pipeline-01' },
 ];
 

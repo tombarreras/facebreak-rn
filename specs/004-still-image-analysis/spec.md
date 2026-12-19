@@ -100,12 +100,12 @@ it, users who don't want to point a camera at someone, or who want to classify a
 cannot use the app.
 
 **Independent Test**: in a test build, script the image source to return a single-face fixture
-(for example `age/pipeline-01`), then tap Gallery. Check that the still screen shows the image,
+(for example `age/pipeline-04`), then tap Gallery. Check that the still screen shows the image,
 the box, and result text matching the output that 003's rules give for that fixture and the
 selected classifier. No real library is needed.
 
 **Maestro primary scenario**: launch the test build → script the source to return
-`age/pipeline-01` → tap Gallery → assert the still screen is visible, the Live, Gallery, Take
+`age/pipeline-04` → tap Gallery → assert the still screen is visible, the Live, Gallery, Take
 Picture, classifier picker and Share controls are visible, and a result line starting with the
 localized "Apparent age" text is visible → tap Live → assert the live screen is visible.
 
@@ -147,7 +147,7 @@ Take Picture. Check that the still screen classifies it as in Story 1, and that 
 source reports no write to the photo library.
 
 **Maestro primary scenario**: launch the test build → script the capture source to return
-`emotions/pipeline-01` → select Emotions → tap Take Picture → assert the still screen shows a
+`emotions/pipeline-03` → select Emotions → tap Take Picture → assert the still screen shows a
 two-line Emotions result → assert no "saved to gallery" side effect was recorded by the test
 source.
 

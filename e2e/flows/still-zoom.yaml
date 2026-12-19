@@ -19,6 +19,7 @@ name: still-zoom
     timeout: 60000
 - tapOn:
     id: bar-gallery
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-face-box
@@ -45,6 +46,7 @@ name: still-zoom
 # Preset 0: the second face, centred (SC-002 CI bound: gesture end → result < 3 s).
 - tapOn:
     id: still-viewport-0
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-box-centred
@@ -63,6 +65,7 @@ name: still-zoom
 # Preset 1: zoomed out to 0.1, a result or the no-face message within 3 s.
 - tapOn:
     id: still-viewport-1
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     notVisible:
       id: still-last-result-ms
@@ -71,6 +74,7 @@ name: still-zoom
 # Preset 2: panned fully off the image: only grey is classified (A-3).
 - tapOn:
     id: still-viewport-2
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-no-face
@@ -80,6 +84,7 @@ name: still-zoom
 # SC-008: the same viewport again gives the same result text.
 - tapOn:
     id: still-viewport-0
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-box-centred

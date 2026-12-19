@@ -19,6 +19,7 @@ name: classifiers-parity-2
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-face-shape
@@ -26,6 +27,7 @@ name: classifiers-parity-2
     timeout: 5000
 - tapOn:
     id: classifier-option-face-shape
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -44,6 +46,7 @@ name: classifiers-parity-2
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -51,6 +54,7 @@ name: classifiers-parity-2
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -69,6 +73,7 @@ name: classifiers-parity-2
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-hair-color
@@ -76,6 +81,7 @@ name: classifiers-parity-2
     timeout: 5000
 - tapOn:
     id: classifier-option-hair-color
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -94,6 +100,7 @@ name: classifiers-parity-2
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-hair-style
@@ -101,6 +108,7 @@ name: classifiers-parity-2
     timeout: 5000
 - tapOn:
     id: classifier-option-hair-style
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -119,6 +127,7 @@ name: classifiers-parity-2
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-physical-features
@@ -126,6 +135,7 @@ name: classifiers-parity-2
     timeout: 5000
 - tapOn:
     id: classifier-option-physical-features
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result

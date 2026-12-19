@@ -18,6 +18,7 @@ name: still-reclassify
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-hair-color
@@ -25,8 +26,10 @@ name: still-reclassify
     timeout: 5000
 - tapOn:
     id: classifier-option-hair-color
+    waitToSettleTimeoutMs: 2000
 - tapOn:
     id: bar-gallery
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -35,6 +38,7 @@ name: still-reclassify
 # Gender on the still screen re-classifies the same photo.
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -42,6 +46,7 @@ name: still-reclassify
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -50,6 +55,7 @@ name: still-reclassify
 # The selection is app-wide (FR-018).
 - tapOn:
     id: bar-live
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-preview
@@ -60,6 +66,7 @@ name: still-reclassify
 # A locked classifier while free: premium is asked for, the Gender result stays.
 - tapOn:
     id: bar-gallery
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -67,6 +74,7 @@ name: still-reclassify
     timeout: 30000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-ancestry
@@ -74,6 +82,7 @@ name: still-reclassify
     timeout: 5000
 - tapOn:
     id: classifier-option-ancestry
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: premium-requests

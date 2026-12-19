@@ -75,6 +75,8 @@ const STILL_IDS = [
 ];
 const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
+/** Maestro's settle wait after a tap, capped (the live preview never settles). */
+const TAP_SETTLE_MS = 2000;
 
 function ids(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(ids);
@@ -330,9 +332,9 @@ describe('004 still flows', () => {
   it('still-gallery.yaml: the scripted library steps, the 5 s first-result bound, cancel, no face, open failure, Live, cancel back to live (T049)', () => {
     const steps = stepsOf('still-gallery.yaml');
     const l = launches(steps);
-    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt' });
+    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-04,cancel,still/exif-6,synthetic/checkerboard,still/corrupt' });
     expect(l[1]?.arguments?.stillLibrary).toBe('cancel');
-    expect(stillLines['still-gallery']?.fixture).toBe('age/pipeline-01');
+    expect(stillLines['still-gallery']?.fixture).toBe('age/pipeline-04');
     const text = json(steps);
     expect(text).toContain('"id":"still-result","text":"Age\\\\. Apparent age.*"');
     expect(text).toContain('Number(maestro.copiedText) < 5000');
@@ -345,11 +347,11 @@ describe('004 still flows', () => {
   it('still-capture.yaml: Emotions by capture with the computed first line, no library write, no camera, denied (T060)', () => {
     const steps = stepsOf('still-capture.yaml');
     const l = launches(steps);
-    expect(l.map((x) => x.arguments?.stillCapture ?? x.arguments?.stillLibrary)).toEqual(['emotions/pipeline-01,cancel', 'age/pipeline-01', 'age/pipeline-01']);
+    expect(l.map((x) => x.arguments?.stillCapture ?? x.arguments?.stillLibrary)).toEqual(['emotions/pipeline-03,cancel', 'age/pipeline-04', 'age/pipeline-04']);
     expect(l[1]?.arguments?.cameras).toBe('none');
     expect(l[2]?.arguments?.cameraPermission).toBe('denied');
     const expected = stillLines['still-capture'];
-    expect(expected?.fixture).toBe('emotions/pipeline-01');
+    expect(expected?.fixture).toBe('emotions/pipeline-03');
     const first = waitsFor(steps, 'still-result')[0]?.visible?.text ?? '';
     expect(first.replace(/\\(.)/g, '$1')).toContain(`Emotions. ${expected?.en?.text ?? '(missing)'}`);
     const text = json(steps);
@@ -404,7 +406,7 @@ describe('004 still flows', () => {
     const steps = stepsOf('still-large.yaml');
     expect(launches(steps)[0]?.arguments?.stillLibrary).toBe(Array(5).fill('still/50mp').join(','));
     const text = json(steps);
-    expect(text.match(/"tapOn":\{"id":"bar-gallery"\}/g)).toHaveLength(5);
+    expect(text.match(/"tapOn":\{"id":"bar-gallery"[,}]/g)).toHaveLength(5);
     const waits: { notVisible?: { id?: string }; timeout: number }[] = [];
     const walk = (value: unknown): void => {
       if (Array.isArray(value)) value.forEach(walk);
@@ -431,5 +433,34 @@ describe('004 still flows', () => {
     expect(loads?.commands[0]).toEqual({ assertNotVisible: { id: 'still-open-failed' } });
     // still-open-failed never decides whether the loads run.
     for (const b of branches) expect(json(b.when ?? {})).not.toContain('still-open-failed');
+  });
+
+  // CI finding: still flows scripted age/pipeline-01, which 010 removed from the manifest, so the
+  // build never bundled it and the device showed "Couldn't open this image".
+  it.each(flows.filter((f) => f !== 'missing-fixture.yaml'))('%s launches only fixtures in the manifest or synthetic.json', (flow) => {
+    const repoRoot = resolve(__dirname, '..', '..');
+    const synthetic = JSON.parse(readFileSync(join(repoRoot, 'fixtures', 'synthetic', 'synthetic.json'), 'utf8')) as { fixtures: { id: string }[]; stills?: { id: string }[] };
+    const manifest = JSON.parse(readFileSync(join(repoRoot, 'golden', 'fixtures.manifest.json'), 'utf8')) as { fixtures: { id: string }[] };
+    const known = new Set([...synthetic.fixtures, ...(synthetic.stills ?? []), ...manifest.fixtures].map((f) => f.id));
+    const used = launches(stepsOf(flow)).flatMap((l) =>
+      ['fixture', 'stillLibrary', 'stillCapture'].flatMap((key) => (l.arguments?.[key] ?? '').split(',').map((id) => id.trim())),
+    );
+    const unknown = used.filter((id) => id !== '' && id !== 'cancel' && id !== 'error' && !known.has(id));
+    expect(unknown).toEqual([]);
+  });
+
+  // CI finding: the live preview never settles, so each tap waited Maestro's full settle timeout
+  // twice (~10 s); with the still flows the android job passed its 30-minute limit (001 SC-003).
+  it.each(flows)('%s caps the settle wait of every tap', (flow) => {
+    const taps: unknown[] = [];
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') {
+        if ('tapOn' in value) taps.push(value.tapOn);
+        Object.values(value).forEach(walk);
+      }
+    };
+    walk(stepsOf(flow));
+    for (const tap of taps) expect(tap).toMatchObject({ waitToSettleTimeoutMs: TAP_SETTLE_MS });
   });
 });

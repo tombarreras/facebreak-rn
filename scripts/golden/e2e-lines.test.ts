@@ -60,7 +60,7 @@ describe('golden:e2e-lines (003 T060)', () => {
   it('still mode: one run on the full image, the single-frame line of the recorded scores (004 T023)', () => {
     const lines = JSON.parse(expectedLinesText(root)) as ExpectedLines;
     expect(Object.keys(lines.still)).toEqual(STILL_FLOW_LINES.map((l) => l.flow));
-    expect(lines.still['still-capture']).toEqual({ classifier: 'emotions', fixture: 'emotions/pipeline-01', en: { text: 'Angry (', exact: false } });
+    expect(lines.still['still-capture']).toEqual({ classifier: 'emotions', fixture: 'emotions/pipeline-03', en: { text: 'Happy (', exact: false } });
     const age = lines.still['still-gallery'];
     // Age's number differs between sets: the flow asserts its pattern (Apparent age.*).
     expect(age && 'en' in age ? age.en.text : 'Apparent age').toMatch(/^Apparent age/);
@@ -72,10 +72,10 @@ describe('golden:e2e-lines (003 T060)', () => {
       set.map((r) =>
         r.model !== 'EmotionsModel1600' || r.level !== 'pipeline'
           ? r
-          : { ...r, outputs: r.outputs.map((o) => (o.fixtureId === 'emotions/pipeline-01' ? { ...o, scores: { ...Object.fromEntries(Object.keys(o.scores).map((k) => [k, 0.01])), [winner]: 0.9 } } : o)) },
+          : { ...r, outputs: r.outputs.map((o) => (o.fixtureId === 'emotions/pipeline-03' ? { ...o, scores: { ...Object.fromEntries(Object.keys(o.scores).map((k) => [k, 0.01])), [winner]: 0.9 } } : o)) },
       );
-    const happy = stillLines(sets.map((s) => swap(s, 'Happy')));
-    expect(happy['still-capture']).toMatchObject({ en: { text: 'Happy (', exact: false } });
+    const sad = stillLines(sets.map((s) => swap(s, 'Sad')));
+    expect(sad['still-capture']).toMatchObject({ en: { text: 'Sad (', exact: false } });
     const split = stillLines([swap(sets[0] ?? [], 'Happy'), swap(sets[0] ?? [], 'Sad')]);
     expect(split['still-capture']).toMatchObject({ patternOnly: true });
   });

@@ -442,7 +442,7 @@ Recorded by the implement stage (iteration 1) on 2026-12-18.
 - **A-37 Still result lines in `expected-lines.json` are prefixes.** The still screen classifies a
   view-sized render, not the fixture file, so scores differ slightly from the pipeline references: the
   flows assert the line up to the first ` (` (exact for no-score lines such as "No hair detected"), and
-  only a pattern when the reference sets disagree on the top label (`age/pipeline-01`).
+  only a pattern when the reference sets disagree on the top label (A-CI-1).
 
 - **A-38 Leaving the still route any way is `live-tapped` (T092).** The iOS edge swipe-back is turned off
   for `/still` (`gestureEnabled: false`, set from `app/still.tsx`), which also keeps it from competing
@@ -476,6 +476,28 @@ Recorded by the implement stage (iteration 1) on 2026-12-18.
   e2e flows the requests come from the core's `imageRequest`, and no picker or camera call can save to
   the library, so SC-006's evidence is the literal `saveToLibrary: false` type and unit tests, the
   `permissions` checks and the privacy repo test.
+- **A-CI-1 The still flows open `age/pipeline-04`, not `age/pipeline-01` (CI stage).** 010 (T029)
+  removed `age/pipeline-01` from `golden/fixtures.manifest.json` in favour of `age/pipeline-04`, so the
+  test build never bundled it: on the CI emulator `still-gallery` showed "Couldn't open this image"
+  (`still-missing-fixtures` 1). `still-gallery`, `still-capture` (steps 2 and 3) and `still-survival`
+  now use `age/pipeline-04`, the fixture 010 chose instead. Its still line is stable in every reference
+  set (`Apparent age: 40 years (`); the flows still assert only `Apparent age.*`. A repo test
+  (`tests/repo/e2e-flows.test.ts`) now fails when a flow launches a fixture that is in neither the
+  manifest nor `synthetic.json`.
+- **A-CI-2 `still-capture` uses `emotions/pipeline-03` (Happy), not `emotions/pipeline-01` (CI stage).**
+  The still screen classifies the visible view, with the `#444444` fill around the image (native
+  parity, §4). The reference pipeline clamps the expanded face box to the image edge
+  (`expandedBoundingBox`); in the view the same box extends into the fill instead. For
+  `emotions/pipeline-01` the larger face touches the top edge, so the two crops differ and the device
+  showed Sad 70 % where the references say Angry 76 %. The still-mode expected line is only valid when
+  the expanded face box lies inside the image; `emotions/pipeline-03` (one face, Happy 0.63 with a clear
+  margin) meets that, so `still-capture` waits for `Emotions. Happy (`.
+- **A-CI-3 Every Maestro `tapOn` caps its settle wait at 2 s (CI stage).** The live preview (and the
+  diagnostics strip) changes every frame, so Maestro's hierarchy never settles and each tap waited its
+  default settle timeout before and after the tap (about 10 s a tap). With the seven still flows the
+  `android` job passed its 30-minute limit (001 SC-003) and was cancelled. Every tap in `e2e/flows/` now
+  sets `waitToSettleTimeoutMs: 2000`; the steps after a tap still wait for their own elements
+  (`extendedWaitUntil`, `assertVisible`), so no assertion is weakened. A repo test pins the cap.
 
 ### Scripted-source fixture choices (implement stage, 2026-12-18)
 
@@ -484,11 +506,11 @@ Checked against `npm run golden:e2e-fixtures` (top-label margin above 0.02 in ev
 
 | Flow | Script | Why |
 |---|---|---|
-| still-gallery | `age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt` | as contracts/test-launch.md; Age is asserted by pattern only (`Apparent age.*`) because the sets disagree on its top label (only `age/pipeline-03` is stable for AgeModel5) |
-| still-capture | `emotions/pipeline-01,cancel` | stable for EmotionsModel1600 (first line `Angry (`) |
+| still-gallery | `age/pipeline-04,cancel,still/exif-6,synthetic/checkerboard,still/corrupt` | as contracts/test-launch.md; Age is asserted by pattern only (`Apparent age.*`) (A-CI-1) |
+| still-capture | `emotions/pipeline-03,cancel` | stable for EmotionsModel1600 (first line `Happy (`; its expanded face box lies inside the image (A-CI-2)) |
 | still-zoom | `still/two-faces` | shares its file with `eye-color/pipeline-04`, whose census has a clear second face; preset `2.48,-275.51,-101.14` |
 | still-reclassify | `hair-color/pipeline-01` | stable for HairColorModel8 ("No hair detected") and GenderModel2 |
-| still-survival | `age/pipeline-01,cancel` | any face works: the flow compares `still-seq` before and after leaving, not a fixed line |
+| still-survival | `age/pipeline-04,cancel` | any face works: the flow compares `still-seq` before and after leaving, not a fixed line |
 | still-large | `still/50mp` x 5 | the only 50 MP fixture (A-22) |
 
 ## Validation log

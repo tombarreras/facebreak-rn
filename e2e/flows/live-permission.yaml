@@ -19,6 +19,7 @@ name: live-permission
     timeout: 60000
 - tapOn:
     id: permission-continue
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result

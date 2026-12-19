@@ -20,6 +20,7 @@ name: classifiers-parity
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-ancestry
@@ -27,6 +28,7 @@ name: classifiers-parity
     timeout: 5000
 - tapOn:
     id: classifier-option-ancestry
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -61,6 +63,7 @@ name: classifiers-parity
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-character
@@ -68,6 +71,7 @@ name: classifiers-parity
     timeout: 5000
 - tapOn:
     id: classifier-option-character
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -87,6 +91,7 @@ name: classifiers-parity
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-character-flaws
@@ -94,6 +99,7 @@ name: classifiers-parity
     timeout: 5000
 - tapOn:
     id: classifier-option-character-flaws
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -112,6 +118,7 @@ name: classifiers-parity
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-emotions
@@ -119,6 +126,7 @@ name: classifiers-parity
     timeout: 5000
 - tapOn:
     id: classifier-option-emotions
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -137,6 +145,7 @@ name: classifiers-parity
     timeout: 60000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-eye-color
@@ -144,6 +153,7 @@ name: classifiers-parity
     timeout: 5000
 - tapOn:
     id: classifier-option-eye-color
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result

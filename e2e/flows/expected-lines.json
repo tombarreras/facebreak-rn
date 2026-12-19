@@ -127,17 +127,19 @@
   "still": {
     "still-capture": {
       "classifier": "emotions",
-      "fixture": "emotions/pipeline-01",
+      "fixture": "emotions/pipeline-03",
       "en": {
-        "text": "Angry (",
+        "text": "Happy (",
         "exact": false
       }
     },
     "still-gallery": {
       "classifier": "age",
-      "fixture": "age/pipeline-01",
-      "patternOnly": true,
-      "reason": "the first line differs between reference sets"
+      "fixture": "age/pipeline-04",
+      "en": {
+        "text": "Apparent age: 40 years (",
+        "exact": false
+      }
     },
     "still-reclassify": {
       "classifier": "hair-color",

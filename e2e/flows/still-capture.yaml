@@ -12,7 +12,7 @@ name: still-capture
       frameSource: fake
       fixture: age/pipeline-03
       fps: "15"
-      stillCapture: "emotions/pipeline-01,cancel"
+      stillCapture: "emotions/pipeline-03,cancel"
 - extendedWaitUntil:
     visible:
       id: main-screen
@@ -24,6 +24,7 @@ name: still-capture
     timeout: 30000
 - tapOn:
     id: classifier-picker
+    waitToSettleTimeoutMs: 2000
 - scrollUntilVisible:
     element:
       id: classifier-option-emotions
@@ -31,12 +32,14 @@ name: still-capture
     timeout: 5000
 - tapOn:
     id: classifier-option-emotions
+    waitToSettleTimeoutMs: 2000
 - tapOn:
     id: bar-take-picture
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
-      text: "Emotions\\. Angry \\(\\d+%\\)\\. .+ \\(\\d+%\\)"
+      text: "Emotions\\. Happy \\(\\d+%\\)\\. .+ \\(\\d+%\\)"
     timeout: 30000
 - assertVisible:
     id: still-library-writes
@@ -47,6 +50,7 @@ name: still-capture
 # A cancelled capture keeps the image and the result (US2 AC3 with an image held).
 - tapOn:
     id: bar-take-picture
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -59,13 +63,14 @@ name: still-capture
       fixture: age/pipeline-03
       fps: "15"
       cameras: none
-      stillLibrary: age/pipeline-01
+      stillLibrary: age/pipeline-04
 - extendedWaitUntil:
     visible:
       id: main-screen
     timeout: 60000
 - tapOn:
     id: bar-gallery
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -81,13 +86,14 @@ name: still-capture
       fixture: age/pipeline-03
       fps: "15"
       cameraPermission: denied
-      stillLibrary: age/pipeline-01
+      stillLibrary: age/pipeline-04
 - extendedWaitUntil:
     visible:
       id: main-screen
     timeout: 60000
 - tapOn:
     id: bar-gallery
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -95,12 +101,14 @@ name: still-capture
     timeout: 30000
 - tapOn:
     id: bar-take-picture
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: permission-denied
     timeout: 5000
 - tapOn:
     id: still-permission-close
+    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: still-result

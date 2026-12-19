@@ -56,7 +56,7 @@ first launch. Waits ≤ 60 s; 3 min Android / 6 min iOS per flow. Expected first
 the frame), checked by `tests/repo/e2e-flows.test.ts`.
 
 ### `still-gallery.yaml` (US1, SC-001 CI bound, SC-005, FR-005, FR-007, FR-012)
-1. `stillLibrary: "age/pipeline-01,cancel,still/exif-6,synthetic/checkerboard,still/corrupt"` → tap
+1. `stillLibrary: "age/pipeline-04,cancel,still/exif-6,synthetic/checkerboard,still/corrupt"` → tap
    `bar-gallery` → `still-screen`, `still-image`, `still-face-box`, `bar-live`, `bar-gallery`,
    `bar-take-picture`, `classifier-picker` visible; `still-result` matches `Apparent age.*` within
    5 s; `still-first-result-ms` < 5000.
@@ -70,10 +70,10 @@ the frame), checked by `tests/repo/e2e-flows.test.ts`.
 7. Relaunch with `stillLibrary: "cancel"` → tap `bar-gallery` → `live-preview` visible (US1 AC3).
 
 ### `still-capture.yaml` (US2, SC-006)
-`stillCapture: "emotions/pipeline-01,cancel"` → choose Emotions → tap `bar-take-picture` →
+`stillCapture: "emotions/pipeline-03,cancel"` → choose Emotions → tap `bar-take-picture` →
 `still-result` has two lines matching `.+ \(\d+%\)` *(first line computed)* →
 `still-library-writes` = `0`, `still-requests` = `library=0 camera=1`. Relaunch with
-`cameras: none` → open the still screen through Gallery (`stillLibrary: age/pipeline-01`) →
+`cameras: none` → open the still screen through Gallery (`stillLibrary: age/pipeline-04`) →
 `bar-take-picture` not visible, Gallery works (US2 AC4). Relaunch with `cameraPermission: denied` →
 Gallery → tap `bar-take-picture` → 002's denied screen visible → `still-permission-close` → image and
 result still visible (US2 AC5, A-12).
@@ -94,7 +94,7 @@ label contains "Gender" (FR-018) → with `entitlement: free`, Gallery again, ch
 007, A-16.)
 
 ### `still-survival.yaml` (US5, FR-019, FR-022)
-`stillLibrary: age/pipeline-01`, `stillViewports: "2,0,0"` → tap `still-viewport-0` → result →
+`stillLibrary: age/pipeline-04`, `stillViewports: "2,0,0"` → tap `still-viewport-0` → result →
 `pressKey: Home` → `launchApp` without `clearState` and without `stopApp` → `still-screen` visible with
 `still-result` and `still-seq` unchanged → `setOrientation: LANDSCAPE_LEFT` → `still-result` visible
 within 3 s → `PORTRAIT` → `bar-live` → Gallery with `cancel` → `live-preview` (US5 AC4). Then
