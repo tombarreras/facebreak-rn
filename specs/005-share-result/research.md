@@ -192,17 +192,16 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
   Photoshop segment; nothing from the source photo or device. `modules/share-image` now encodes to
   memory and drops every APP1 and APP13 segment before writing the file; the pixels are unchanged.
   The check (any APP1 Exif or XMP fails) is unchanged.
-- **A-39 A header segment starts after the previous segment measured whole** (CI finding, same run:
-  on iOS the rtl case drew "FaceBreak" touching "من"). The logo's offset was the sum of the
-  separately measured words plus lone-space widths, but the platform draws the words as one string;
-  on iOS the spaces inside Arabic text take the fallback font's wider space, so the drawn phrase was
-  wider than the sum and covered the gap. `segmentsOf` now offsets each segment by the previous
-  segment's joined text measured whole, which is exactly what is drawn, and `textToMeasure` asks
-  the platform for every run of consecutive same-style header words joined (a first attempt changed
-  only `segmentsOf`; with only words, spaces and characters measured, a joined run still resolved to
-  the summed width, and run 50477479469 drew the same touching header). Wrapping still uses the
-  summed widths. On iOS the long-result case wraps a lone ")" onto its own line because the system
-  font is wider than Android's; that is the 002 wrap rule working and nothing is cut off.
+- **A-39 iOS right-aligns a run by its ink** (CI finding, run 50471688996: on iOS the rtl case drew
+  "FaceBreak" 3 px from "من"; the left-to-right "by FaceBreak" gap is 12 px and Android's is 16–17 px
+  both ways). An italic run's ink leans past its advance width on the right. In an RTL header the
+  logo's right edge faces the Arabic text, so the overhang ate most of the space. In
+  `modules/share-image` (iOS), a right-aligned run now ends at its x by its image bounds
+  (`CTLineGetImageBounds`) when they extend past the advance; upright runs are unchanged. Two
+  earlier attempts changed the core's measuring instead (runs 50477479469 and 50482157615 drew the
+  identical image) and were reverted. On iOS the long-result case wraps a lone ")" onto its own
+  line because the system font is wider than Android's; that is the 002 wrap rule working and
+  nothing is cut off.
 
 ## §1 Share hand-off library
 

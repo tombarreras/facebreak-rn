@@ -197,7 +197,14 @@ public final class ShareImageModule: Module {
     let width = CGFloat(CTLineGetTypographicBounds(ctLine, nil, nil, nil))
     let x = try number(run, "x")
     let baseline = try number(run, "baseline")
-    let start = (run["align"] as? String) == "right" ? x - width : x
+    var start = x
+    if (run["align"] as? String) == "right" {
+      // Right-aligned (RTL) runs end at x by their ink, not their advance: an italic run's ink leans
+      // past its advance on the right, and in an RTL header that edge faces the text before the logo,
+      // where it ate most of the space (005 A-39). Upright text has no such overhang.
+      let overhang = max(0, CTLineGetImageBounds(ctLine, nil).maxX - width)
+      start = x - width - overhang
+    }
     context.saveGState()
     if let shadow = run["shadow"] as? [String: Any], let shadowColour = shadow["color"] as? String {
       // Shadow offsets are in the base space (y up), unaffected by the flipped CTM.
