@@ -45,6 +45,12 @@ name: premium-purchase
       id: store-acks
       text: "1"
     timeout: 5000
+# The success message in the footer shrinks the scroll area: scroll to the button and its reason (A-36).
+- scrollUntilVisible:
+    element:
+      id: premium-purchase-reason
+    direction: DOWN
+    timeout: 5000
 - assertVisible:
     id: premium-purchase
     enabled: false

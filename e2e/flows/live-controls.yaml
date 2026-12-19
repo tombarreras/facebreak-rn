@@ -24,6 +24,19 @@ name: live-controls
 - tapOn:
     id: classifier-option-test-locked
     waitToSettleTimeoutMs: 1000
+# Since 006 the premium entry point opens the Premium screen (research.md A-40): press Back first.
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: premium-requests
