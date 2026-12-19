@@ -37,6 +37,7 @@ import {
   modelsToLoad,
   liveScreenReducer,
   pickerEntries,
+  resumeKeepsWindow,
   screenMode,
   shouldRunCamera,
 } from '@facebreak/core';
@@ -47,6 +48,7 @@ import { AppState } from 'react-native';
 import type { PermissionAdapter } from '../../adapters/camera/permissions';
 import type { AppServices, LoadedModel, ModelCache } from '../app-services';
 import { createAppServices } from '../app-services';
+import type { ShareEnvironment } from '../share/share-environment';
 
 export type { LoadedModel };
 
@@ -92,6 +94,8 @@ export interface LiveEnvironment {
   readonly services?: AppServices;
   renderPreview(props: PreviewProps): ReactNode;
   renderDiagnostics(props: DiagnosticsProps): ReactNode;
+  /** 005: the share composer, target, files and review-streak sink (shared with the still screen). */
+  readonly share?: ShareEnvironment;
 }
 
 export interface LiveSession {
@@ -116,6 +120,8 @@ export interface LiveSession {
   readonly switchLens: () => void;
   readonly choose: (classifierId: string) => void;
   readonly sourceFailed: (message: string) => void;
+  /** 005: the share sheet opened (true) or closed (false); a pause while open keeps the averaging window (A-13). */
+  readonly shareSheet: (open: boolean) => void;
 }
 
 /** The adapters the pipeline calls: the current detector and the shared loaded models. */
@@ -364,14 +370,26 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   const running = shouldRunCamera(state);
   const lens = state.lens;
   const lastStart = useRef<{ lens: Lens; token: number } | null>(null);
+  // 005 A-13: read by the restart below (this effect runs first in the same commit).
+  const keepWindow = useRef(false);
+  useEffect(() => {
+    keepWindow.current = resumeKeepsWindow(state);
+  }, [state]);
   useEffect(() => {
     if (!running || lens === null) return;
     let reason: ResetReason = 'camera-restarted';
     if (lastStart.current && lastStart.current.lens !== lens) reason = 'lens-switched';
     else if (lastStart.current && lastStart.current.token !== restartToken) reason = 'retry';
+    const resumingShare = reason === 'camera-restarted' && lastStart.current !== null && keepWindow.current;
     lastStart.current = { lens, token: restartToken };
-    if (reason !== 'camera-restarted') pipeline.reset('camera-restarted');
-    pipeline.reset(reason);
+    if (resumingShare) {
+      // The share sheet paused the camera: the restart keeps the averaging window (FR-009, A-13).
+      keepWindow.current = false;
+      dispatch({ type: 'share-pause-resumed' });
+    } else {
+      if (reason !== 'camera-restarted') pipeline.reset('camera-restarted');
+      pipeline.reset(reason);
+    }
 
     const next = env.createSource(lens);
     camera.begin(next);
@@ -416,6 +434,7 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     if (modelFailed.current) setModelToken((t) => t + 1);
   }, []);
   const switchLens = useCallback(() => dispatch({ type: 'switch-lens' }), []);
+  const shareSheet = useCallback((open: boolean) => dispatch({ type: open ? 'share-started' : 'share-ended' }), []);
   const choose = useCallback(
     (classifierId: string) => {
       // The controller saves the choice and reports the switch through its subscription (FR-033);
@@ -459,5 +478,6 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     switchLens,
     choose,
     sourceFailed,
+    shareSheet,
   };
 }

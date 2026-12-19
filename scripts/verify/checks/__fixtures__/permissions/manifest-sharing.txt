@@ -1,0 +1,26 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: manifest (line=2)
+    A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=55
+    A: package="com.thomasjbarrerasconsulting.faces.test" (Raw: "com.thomasjbarrerasconsulting.faces.test")
+    E: uses-sdk (line=7)
+      A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=24
+    E: uses-permission (line=11)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+    E: uses-permission (line=12)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+    E: queries (line=14)
+      E: intent (line=15)
+        E: action (line=16)
+          A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.media.action.IMAGE_CAPTURE" (Raw: "android.media.action.IMAGE_CAPTURE")
+      E: intent (line=18)
+        E: action (line=19)
+          A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.SEND" (Raw: "android.intent.action.SEND")
+        E: data (line=20)
+          A: http://schemas.android.com/apk/res/android:mimeType(0x01010026)="*/*" (Raw: "*/*")
+    E: application (line=24)
+      A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.thomasjbarrerasconsulting.faces.MainApplication" (Raw: "com.thomasjbarrerasconsulting.faces.MainApplication")
+      E: provider (line=30)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="expo.modules.sharing.SharingFileProvider" (Raw: "expo.modules.sharing.SharingFileProvider")
+        A: http://schemas.android.com/apk/res/android:exported(0x01010010)=(type 0x12)0x0
+        A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.thomasjbarrerasconsulting.faces.test.SharingFileProvider" (Raw: "com.thomasjbarrerasconsulting.faces.test.SharingFileProvider")
+        A: http://schemas.android.com/apk/res/android:grantUriPermissions(0x0101001b)=(type 0x12)0xffffffff

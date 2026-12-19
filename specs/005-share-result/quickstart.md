@@ -43,7 +43,7 @@ Push the branch; the `gate` check runs `npm run verify` on both platforms:
   flow, on Android and iOS.
 
 First run only: `golden-share` fails with "no reference for <case>". Download the device-lane
-artifact, run `npm run golden:record-share -- --from <dir>` for each platform, review the five
+artifact, run `npm run golden:record-share -- --from <dir>` for each platform, review the six
 images per platform (research § Delegated reviews), commit them, and push again.
 
 Expected: all pass; `share-last-ms` < 3000 in the flow logs.

@@ -51,6 +51,7 @@ import type { PermissionAdapter } from '../../adapters/camera/permissions';
 import { cacheRootUri, deleteFile, workingCopyPath } from '../../adapters/still/still-files';
 import { renderStillFrame } from '../../adapters/still/still-renderer';
 import type { AppServices } from '../app-services';
+import type { ShareEnvironment } from '../share/share-environment';
 import type { StillSnapshot } from './still-store';
 import { StillStore } from './still-store';
 
@@ -85,6 +86,8 @@ export interface StillEnvironment {
   readonly presets: readonly Viewport[];
   readonly now?: () => number;
   renderControls(props: StillControlsProps): ReactNode;
+  /** 005: the share composer, target, files and review-streak sink (shared with the live screen). */
+  readonly share?: ShareEnvironment;
 }
 
 const SETTINGS_KEY = (env: StillEnvironment): string => env.settings.get().performanceMode;

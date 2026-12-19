@@ -1,12 +1,24 @@
 // The bottom bar (FR-033, FR-034; inventory §2): fixed order, hidden entries collapse, 60 dp, black.
 // 002 shows the classifier picker and, with two cameras, the lens switch (A-14). 004 adds the still
 // screen's `live` entry and the Gallery and Take Picture actions, each with a screen-reader label.
+// 005 adds Share's label and the per-action control state (enabled, busy; contracts/share-ui.md
+// § Bottom bar): a disabled entry is drawn at 40 % opacity and ignores presses (FR-003, FR-004).
 import type { BottomBarEntry, Lens, MessageKey, Messages } from '@facebreak/core';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-type ActionId = 'live' | 'gallery' | 'take-picture' | 'share';
+export type ActionId = 'live' | 'gallery' | 'take-picture' | 'share';
+
+export interface ActionControl {
+  readonly enabled: boolean;
+  readonly busy: boolean;
+}
+
+/** Actions that are disabled unless their `controls` entry enables them (005: share). */
+const DISABLED_WITHOUT_CONTROL: ReadonlySet<ActionId> = new Set(['share']);
+
+export const DISABLED_OPACITY = 0.4;
 
 export interface BottomBarProps {
   readonly entries: readonly BottomBarEntry[];
@@ -16,6 +28,8 @@ export interface BottomBarProps {
   readonly onSwitchLens: () => void;
   /** Handlers of the action entries (004 live, gallery, take-picture; 005 share). */
   readonly actions?: Partial<Record<ActionId, () => void>>;
+  /** Enabled and busy state of the action entries (005 share). Without an entry: enabled, except share. */
+  readonly controls?: Partial<Record<ActionId, ActionControl>>;
 }
 
 const ACTION_ICONS: Readonly<Record<ActionId, 'videocam' | 'photo-library' | 'camera' | 'share'>> = {
@@ -25,14 +39,15 @@ const ACTION_ICONS: Readonly<Record<ActionId, 'videocam' | 'photo-library' | 'ca
   share: 'share',
 };
 
-/** Screen-reader labels (004 contracts/still-screen.md § Bottom bar); share's arrives with 005. */
+/** Screen-reader labels (004 contracts/still-screen.md § Bottom bar; 005 FR-004). */
 const ACTION_LABELS: Readonly<Partial<Record<ActionId, MessageKey>>> = {
   live: 'bar.live',
   gallery: 'bar.gallery',
   'take-picture': 'bar.takePicture',
+  share: 'bar.share',
 };
 
-export function BottomBar({ entries, picker, lens, messages, onSwitchLens, actions = {} }: BottomBarProps) {
+export function BottomBar({ entries, picker, lens, messages, onSwitchLens, actions = {}, controls = {} }: BottomBarProps) {
   return (
     <View testID="bottom-bar" style={styles.bar}>
       {entries
@@ -60,16 +75,21 @@ export function BottomBar({ entries, picker, lens, messages, onSwitchLens, actio
               </Pressable>
             );
           }
-          const onPress = actions[entry.id];
           const label = ACTION_LABELS[entry.id];
+          const control = controls[entry.id];
+          const enabled = control ? control.enabled : !DISABLED_WITHOUT_CONTROL.has(entry.id);
+          const busy = control?.busy ?? false;
+          const onPress = enabled ? actions[entry.id] : undefined;
+          const stateful = control !== undefined || DISABLED_WITHOUT_CONTROL.has(entry.id);
           return (
             <Pressable
               key={entry.id}
               testID={`bar-${entry.id}`}
               accessibilityRole="button"
               {...(label !== undefined ? { accessibilityLabel: messages(label) } : {})}
+              {...(stateful ? { accessibilityState: { disabled: !enabled, busy }, disabled: !enabled } : {})}
               onPress={onPress}
-              style={({ pressed }) => [styles.icon, pressed ? styles.pressed : null]}
+              style={({ pressed }) => [styles.icon, !enabled ? styles.disabled : pressed ? styles.pressed : null]}
             >
               <MaterialIcons name={ACTION_ICONS[entry.id]} size={28} color="#FFFFFF" />
             </Pressable>
@@ -86,4 +106,5 @@ const styles = StyleSheet.create({
   slot: { minHeight: 44, justifyContent: 'center' },
   icon: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6 },
+  disabled: { opacity: DISABLED_OPACITY },
 });

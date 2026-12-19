@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { DEFAULT_CLASSIFIER_ID } from '../classifiers/definition.ts';
 import type { BuiltFeature, LiveScreenEvent, LiveScreenState } from './screen-state.ts';
-import { bottomBarEntries, INITIAL_LIVE_SCREEN_STATE, liveScreenReducer, screenMode, shouldRunCamera, topBarEntries } from './screen-state.ts';
+import { bottomBarEntries, INITIAL_LIVE_SCREEN_STATE, liveScreenReducer, resumeKeepsWindow, screenMode, shouldRunCamera, topBarEntries } from './screen-state.ts';
 
 const BOTH = { front: true, back: true };
 const run = (state: LiveScreenState, ...events: LiveScreenEvent[]) => events.reduce(liveScreenReducer, state);
@@ -27,6 +27,9 @@ describe('initial state (data-model.md LiveScreenState, A-25)', () => {
       sourceError: null,
       analysisError: false,
       classifierId: DEFAULT_CLASSIFIER_ID,
+      // 005 data-model.md § Live screen additions: two new fields, both false initially.
+      sharing: false,
+      pausedForShare: false,
     });
     expect(screenMode(INITIAL_LIVE_SCREEN_STATE)).toBe('checking');
   });
@@ -208,5 +211,47 @@ describe('classifier selection (US3 AC1)', () => {
     expect(granted.classifierId).toBe('age');
     expect(run(granted, { type: 'classifier-selected', classifierId: 'x' }).classifierId).toBe('x');
     expect(run(granted, { type: 'classifier-selected', classifierId: 'age' })).toBe(granted);
+  });
+});
+
+// 005 data-model.md § Live screen additions; research A-13 (tasks T051).
+describe('share pause keeps the averaging window (005 A-13)', () => {
+  const live = granted;
+
+  it('share-started sets sharing; share-ended clears it; neither changes the mode', () => {
+    const s = run(live, { type: 'share-started' });
+    expect(s.sharing).toBe(true);
+    expect(screenMode(s)).toBe('live');
+    expect(run(s, { type: 'share-started' })).toBe(s);
+    const e = run(s, { type: 'share-ended' });
+    expect(e.sharing).toBe(false);
+    expect(run(e, { type: 'share-ended' })).toBe(e);
+  });
+
+  it('app-background while sharing sets pausedForShare; resumeKeepsWindow is true exactly then', () => {
+    const paused = run(live, { type: 'share-started' }, { type: 'app-background' });
+    expect(paused.pausedForShare).toBe(true);
+    expect(screenMode(paused)).toBe('paused');
+    expect(resumeKeepsWindow(paused)).toBe(true);
+    // The sheet closing does not clear the flag: the restart that follows still keeps the window.
+    const back = run(paused, { type: 'share-ended' }, { type: 'app-foreground' });
+    expect(shouldRunCamera(back)).toBe(true);
+    expect(resumeKeepsWindow(back)).toBe(true);
+    const cleared = run(back, { type: 'share-pause-resumed' });
+    expect(cleared.pausedForShare).toBe(false);
+    expect(resumeKeepsWindow(cleared)).toBe(false);
+    expect(run(cleared, { type: 'share-pause-resumed' })).toBe(cleared);
+  });
+
+  it('an ordinary background does not set pausedForShare', () => {
+    const s = run(live, { type: 'app-background' });
+    expect(s.pausedForShare).toBe(false);
+    expect(resumeKeepsWindow(run(s, { type: 'app-foreground' }))).toBe(false);
+    expect(resumeKeepsWindow(live)).toBe(false);
+  });
+
+  it('a share that starts while already in the background does not mark the pause', () => {
+    const s = run(live, { type: 'app-background' }, { type: 'share-started' });
+    expect(s.pausedForShare).toBe(false);
   });
 });

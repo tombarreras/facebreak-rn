@@ -38,6 +38,11 @@ export const APP_MESSAGE_KEYS = [
   'bar.live',
   'bar.gallery',
   'bar.takePicture',
+  // 005 contracts/share-ui.md § Strings
+  'bar.share',
+  'share.header',
+  'share.chooserTitle',
+  'share.failed',
 ] as const;
 
 export type AppMessageKey = (typeof APP_MESSAGE_KEYS)[number];

@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import * as stillImage from '../../../../modules/still-image';
 import { FAKE_CACHE_ROOT, fakeFs } from '../../../adapters/still/fake-file-system';
 import { createAppServices } from '../../app-services';
+import type { ShareEnvironment } from '../../share/share-environment';
 import { ageScores } from '../../live/test-support/live-env';
 import { StillController } from '../use-still-session';
 import type { StillControlsProps, StillEnvironment } from '../use-still-session';
@@ -52,7 +53,9 @@ export interface StillHarness {
   respond(result: ImageSourceResult): Promise<void>;
 }
 
-export function stillHarness(overrides: { cameras?: CameraSet; permission?: Partial<FakeCameraPermission>; previouslyRefused?: boolean; now?: () => number; settings?: SettingsSource } = {}): StillHarness {
+export function stillHarness(
+  overrides: { cameras?: CameraSet; permission?: Partial<FakeCameraPermission>; previouslyRefused?: boolean; now?: () => number; settings?: SettingsSource; share?: ShareEnvironment } = {},
+): StillHarness {
   const pending: ((result: ImageSourceResult) => void)[] = [];
   const acquire = jest.fn<Promise<ImageSourceResult>, [ImageRequest]>(
     () =>
@@ -91,7 +94,9 @@ export function stillHarness(overrides: { cameras?: CameraSet; permission?: Part
     settings: overrides.settings ?? CONSTANT_SETTINGS,
     messages: EN,
     locale: 'en',
-    built: new Set(['gallery', 'take-picture']),
+    // 005: Share is built only when a test passes the share environment (earlier tests see no Share).
+    built: new Set(overrides.share ? ['gallery', 'take-picture', 'share'] : ['gallery', 'take-picture']),
+    ...(overrides.share ? { share: overrides.share } : {}),
     presets: [],
     ...(overrides.now ? { now: overrides.now } : {}),
     renderControls: (props) => {

@@ -177,3 +177,41 @@ describe('readLaunchConfig', () => {
     expect(readLaunchConfig('test')).toEqual({ mode: 'app', frameSource: { kind: 'camera', fps: 30 }, live: CAMERA_LIVE });
   });
 });
+
+describe('005 shareScript (contracts/test-launch.md § New launch argument; A-24; tasks T019)', () => {
+  it('parses comma-separated steps, trimming whitespace', () => {
+    expect(parseLaunchArgs({ frameSource: 'fake', fixture: 'age/pipeline-03', shareScript: ' complete, cancel ,fail,compose-fail ' }, 'test').shareScript).toEqual([
+      'complete',
+      'cancel',
+      'fail',
+      'compose-fail',
+    ]);
+  });
+
+  it('is absent when unset or empty', () => {
+    expect(parseLaunchArgs({}, 'test')).not.toHaveProperty('shareScript');
+    expect(parseLaunchArgs({ shareScript: '' }, 'test')).not.toHaveProperty('shareScript');
+  });
+
+  it.each(['complete,,cancel', 'complete,explode', 'Complete'])('rejects %p naming shareScript', (shareScript) => {
+    expect(() => parseLaunchArgs({ shareScript }, 'test')).toThrow(LaunchArgumentsError);
+    try {
+      parseLaunchArgs({ shareScript }, 'test');
+    } catch (error) {
+      expect((error as LaunchArgumentsError).argument).toBe('shareScript');
+      expect((error as Error).message).toMatch(/shareScript/);
+    }
+  });
+
+  it('production ignores it', () => {
+    expect(parseLaunchArgs({ shareScript: 'fail' }, 'production')).not.toHaveProperty('shareScript');
+  });
+});
+
+// 005 research §12 (tasks T073): the share reference step.
+describe('005 goldenLevel share', () => {
+  it('is accepted, and the error lists it', () => {
+    expect(parseLaunchArgs({ mode: 'golden', goldenLevel: 'share' }, 'test').golden).toEqual({ level: 'share' });
+    expect(() => parseLaunchArgs({ mode: 'golden', goldenLevel: 'everything' }, 'test')).toThrow(/model, pipeline, all, still or share/);
+  });
+});

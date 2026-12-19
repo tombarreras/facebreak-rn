@@ -58,6 +58,12 @@ export interface LiveViewState {
   readonly frameSize: { readonly width: number; readonly height: number } | null;
   /** The crop rectangle in frame coordinates; null when no face (FR-025). */
   readonly box: Rect | null;
+  /**
+   * 005: the frame whose detection produced `box` and `frameSize` (a reference, never a copy; frames
+   * are immutable), so a share pairs the displayed box and lines with their pixels (research A-6).
+   * Null exactly when `box` is null.
+   */
+  readonly frame: Frame | null;
   /** Display-rule output; empty when no face. */
   readonly lines: readonly string[];
   /** The last processed frame had no face. */
@@ -124,7 +130,7 @@ export class LivePipeline {
     this.throttle = new ScheduleThrottle(options.throttleMs ?? DEFAULT_THROTTLE_MS, options.throttleToleranceMs ?? DEFAULT_THROTTLE_TOLERANCE_MS);
     this.minFaceRatio = options.minFaceRatio ?? 0;
     this.now = options.now ?? (() => Date.now());
-    this.current = this.compose({ frameSize: null, box: null, lines: [], noFace: false, analysisError: false });
+    this.current = this.compose({ frameSize: null, box: null, frame: null, lines: [], noFace: false, analysisError: false });
   }
 
   get state(): LiveViewState {
@@ -206,7 +212,7 @@ export class LivePipeline {
     // A model-load failure belongs to the classifier that failed (T100): a retry or a switch clears
     // it, and the session sets it again if the new classifier's models fail to load too.
     if (reason === 'retry' || reason === 'classifier-changed') this.modelError = false;
-    this.publish({ box: null, lines: [], noFace: reason === 'no-face', analysisError: this.modelError });
+    this.publish({ box: null, frame: null, lines: [], noFace: reason === 'no-face', analysisError: this.modelError });
   }
 
   /** Switches the classifier; a different one resets the result (US3 AC2). */
@@ -253,7 +259,7 @@ export class LivePipeline {
     const box = expandedBoundingBox(face, frame.width, frame.height, classifier.primaryCropMode);
     this.hadFace = true;
     this.metrics.boxUpdated(frame.timestampMs);
-    this.publish({ frameSize, box, noFace: false });
+    this.publish({ frameSize, box, frame, noFace: false });
     return { face, classifier };
   }
 
@@ -307,6 +313,7 @@ export class LivePipeline {
     const next = this.compose({
       frameSize: patch.frameSize !== undefined ? patch.frameSize : this.current.frameSize,
       box: patch.box !== undefined ? patch.box : this.current.box,
+      frame: patch.frame !== undefined ? patch.frame : this.current.frame,
       // "Analysis unavailable" replaces the result (spec Edge Cases "Inference fails"); the box keeps tracking.
       lines: analysisError ? [] : (patch.lines ?? this.current.lines),
       noFace: patch.noFace ?? this.current.noFace,

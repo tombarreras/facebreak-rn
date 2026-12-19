@@ -1,13 +1,18 @@
 // FaceBreak's live camera screen, the launcher screen (contracts/live-screen.md). A thin adapter:
 // every decision comes from the core (liveScreenReducer, LivePipeline, AnnouncementGate).
+// 005: Share composes the frame whose result is displayed at the tap (contracts/share-ui.md § Live
+// screen; FR-005, FR-006, FR-008); the share sheet's pause keeps the averaging window (A-13).
 import type { ImageSourceKind, Size } from '@facebreak/core';
-import { framingLines, isMirrored } from '@facebreak/core';
+import { framingLines, isMirrored, liveShareControl, liveShareSnapshot } from '@facebreak/core';
 import { useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FrameSourceErrorScreen } from '../FrameSourceErrorScreen';
+import { NO_SHARE } from '../share/share-environment';
+import { ShareFailedBanner } from '../share/ShareFailedBanner';
+import { useShare } from '../share/use-share';
 import { BottomBar } from './BottomBar';
 import { ClassifierPicker } from './ClassifierPicker';
 import { FaceBoxOverlay } from './FaceBoxOverlay';
@@ -34,6 +39,16 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
   useAnnouncements(view, { sessionKey: session.sessionKey, enabled: cameraShown });
   // 003 FR-029 to FR-031: the framing follows the shown lines (they are cleared on a classifier change).
   const framing = framingLines(session.classifier.id, view.lines.length).map((key) => ({ key, text: messages(key) }));
+  const shareEnv = env.share ?? NO_SHARE;
+  const sharing = useShare({
+    composer: shareEnv.composer,
+    target: shareEnv.target,
+    files: shareEnv.files,
+    interactions: shareEnv.interactions,
+    messages,
+    onSheetChange: session.shareSheet,
+  });
+  const shareControl = liveShareControl({ built: env.built, mode, cameraRunning: cameraShown, view, busy: sharing.busy });
 
   if (isFixtureError(state.sourceError) && state.sourceError) return <FrameSourceErrorScreen error={state.sourceError} />;
 
@@ -41,6 +56,14 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
   const onLayout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setPreviewSize((previous) => (previous && previous.width === width && previous.height === height ? previous : { width, height }));
+  };
+
+  // The snapshot is built here, at the tap, from the view state rendered now (FR-005, FR-006).
+  const onShare = () => {
+    shareEnv.noteTap?.(view.frame?.sequence ?? null);
+    sharing.share(
+      liveShareSnapshot(view, { viewSize: previewSize, pixelRatio: PixelRatio.get(), classifier: session.classifier, messages, settings, direction: 'ltr', lens: state.lens, mode }),
+    );
   };
 
   let content: React.ReactNode = null;
@@ -116,6 +139,7 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
     <SafeAreaView testID="main-screen" style={styles.root} edges={['top', 'bottom', 'left', 'right']}>
       <View testID="live-preview" style={styles.preview} onLayout={onLayout}>
         {content}
+        <ShareFailedBanner notice={sharing.failedNotice} messages={messages} />
         <View style={styles.diagnostics} pointerEvents="none">
           {env.renderDiagnostics({
             sourceId: session.source?.id ?? env.sourceId,
@@ -132,7 +156,8 @@ export function LiveScreen({ env, focused = true, onOpenStill }: LiveScreenProps
         lens={state.lens}
         messages={messages}
         onSwitchLens={session.switchLens}
-        actions={onOpenStill ? { gallery: () => onOpenStill('library'), 'take-picture': () => onOpenStill('camera') } : {}}
+        actions={onOpenStill ? { gallery: () => onOpenStill('library'), 'take-picture': () => onOpenStill('camera'), share: onShare } : { share: onShare }}
+        controls={{ share: { enabled: shareControl.enabled, busy: shareControl.busy } }}
       />
     </SafeAreaView>
   );

@@ -8,7 +8,7 @@ import { iosE2eDriver, iosGoldenDriver } from '../device/ios-drivers.ts';
 import { buildIos } from './build-ios.ts';
 import { createE2e16kbCheck, createE2eCheck } from './e2e-device.ts';
 import { coreBoundary } from './core-boundary.ts';
-import { createGoldenDeviceCheck, createStillOrientationCheck } from './golden-device.ts';
+import { createGoldenDeviceCheck, createShareReferenceCheck, createStillOrientationCheck } from './golden-device.ts';
 import { goldenPreflight } from './golden-preflight.ts';
 import { releaseGuard } from '../release-guard/release-guard.ts';
 import { secrets } from './secrets.ts';
@@ -31,12 +31,14 @@ export const RUNNERS: RunnerRegistry = {
   'permissions-android': (ctx) => permissionsAndroid(ctx),
   'golden-android': createGoldenDeviceCheck('android', androidGoldenDriver),
   'golden-still-android': createStillOrientationCheck('android', androidGoldenDriver),
+  'golden-share-android': createShareReferenceCheck('android', androidGoldenDriver),
   'e2e-android': createE2eCheck('android', androidE2eDriver),
   'e2e-android-16kb': createE2e16kbCheck(androidE2eDriver),
   'build-ios': (ctx) => buildIos(ctx),
   'permissions-ios': (ctx) => permissionsIos(ctx),
   'golden-ios': createGoldenDeviceCheck('ios', iosGoldenDriver),
   'golden-still-ios': createStillOrientationCheck('ios', iosGoldenDriver),
+  'golden-share-ios': createShareReferenceCheck('ios', iosGoldenDriver),
   'e2e-ios': createE2eCheck('ios', iosE2eDriver),
 };
 

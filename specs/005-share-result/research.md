@@ -123,6 +123,52 @@ Plan-stage assumptions (2026-12-18, unattended plan stage):
   manual testing still works; every Maestro flow sets it, so automation never opens the real sheet
   (spec Verification).
 
+Recorded during the unattended implement stage (2026-12-18, iteration 1):
+
+- **A-25 Disclaimer size**. The disclaimer is drawn at `DISCLAIMER_SCALE` = 0.75 x the result
+  text size (FR-015: smaller than the results but still legible), so the last-resort fit (A-23)
+  shrinks it in step with the results.
+- **A-26 Composition crosses the bridge as JSON**. `modules/share-image` receives the core
+  composition as one JSON string (photo, box, text runs with absolute positions, bands) rather than
+  as many typed arguments, so Kotlin and Swift draw from the same tested data structure (FR-018).
+  Each `TextRun` carries `group`, the index of the source text it came from (result line or
+  framing line; 0 for the header), so tests can check that a wrapped line stays with its source.
+- **A-27 Interaction counter in production**. The `InteractionCounter` that counts share taps
+  (and that the test diagnostics read) runs in production builds too. It holds a number in memory,
+  sends nothing and stores nothing, and it keeps one code path for tests and release.
+- **A-28 The live share frame is the detection frame**. The live share composes the frame whose
+  detection produced the boxes and lines on screen (`LiveViewState.frame`), never a newer preview
+  frame, so the box and the lines always match the photo (spec US2). The test-only
+  `share-frame-match` diagnostic compares the composed frame's sequence with the one shown at the
+  tap.
+- **A-29 A separate event for resuming after the share sheet**. The live screen state gains
+  `share-started`, `share-ended` and `share-pause-resumed`. Going to the background while the sheet
+  is open sets `pausedForShare`; on return `resumeKeepsWindow` keeps the result window (lines stay)
+  and skips the pipeline reset that an ordinary background-and-return does (native `onPause` keeps
+  the last result while the chooser is shown). The initial-state test in `screen-state.test.ts` was
+  extended with the two new fields; no assertion was removed.
+- **A-30 share-live fixture pair**. `share-live.yaml` alternates `age/pipeline-03` and
+  `age/pipeline-02`. Only one Age fixture passes the e2e margin rule, so the pair is chosen by
+  `shareLiveFixtures` as the first two face fixtures whose top labels differ on every platform set
+  (default, x86_64, ios), without the margin rule. The flow only needs the two frames to give
+  different lines, which the frame-match check then pairs with the shared photo.
+- **A-31 Reference JPEGs go through the share cache**. The golden-share device run writes each
+  composed JPEG to `cache/share/reference-<case>.jpg` (the module accepts only destinations inside
+  the share cache), reads it back as base64, and deletes it, so the reference path exercises the
+  same file rules as a real share.
+- **A-32 The recorder records without a script**. In test builds without `shareScript`, the real
+  share sheet is used, but the recording wrapper still counts and records outcomes, so manual
+  testing shows the same diagnostics as automation.
+- **A-33 Screens without share services**. A screen rendered without a share environment (unit
+  tests of other features) gets an inert `NO_SHARE` environment; Share is then not built and never
+  shown.
+- **A-34 Share is a built feature**. `src/config/built-features.ts` now lists `share`. The 004 test
+  that asserted Share was hidden (004 deferred it to this feature) was replaced by tests that Share is
+  built and that every build variant agrees; this is the spec change, not a weakened check.
+- **A-35 E2E time budget unchanged**. The last green CI run on main took 12 of 30 minutes in the
+  `android` job and 15 of 45 in `ios`. The four share flows (each well under a minute) and the
+  `golden-share-*` steps fit inside the existing budgets, so no budget or job split is changed.
+
 ## §1 Share hand-off library
 
 - **Decision**: `expo-sharing` **58.0.24** (current stable for SDK 58), `shareAsync(fileUri, {
@@ -316,6 +362,35 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
   ≤ 200 ms, `shareAsync` presentation ≈ 200 ms. CI bound in the flows: tap → `share-count`
   incremented < 3 s. Reference-device measurement after merge, as in 004 §13.
 
+## Validation log
+
+- **2026-12-18, implement stage, iteration 1 (Windows host)**: `npx tsc -b` clean;
+  `npx eslint . --max-warnings 0` clean; full Jest 208 suites, 2875 tests pass (core, app, tooling,
+  golden); `npm run verify:fast` PASS (typecheck, lint, core-boundary, unit, release-guard with the
+  `recording-share-target` surface, golden-preflight; `secrets` not run because gitleaks is not
+  installed on this host; device checks not run in fast mode; iOS unavailable on Windows).
+- **Quickstart §1–§3 walk (T085)**: every scenario-map row has a passing test or flow.
+  - US1: `share-still.yaml`, the StillScreen share tests, and the composition tests.
+  - US2: `share-live.yaml` with `share-frame-match`, the pipeline `frame` pairing test, and the
+    `use-live-session` test (50 taps paired, window kept across a share pause).
+  - US3: `share-availability.yaml` and the `liveShareControl`/`stillShareControl` tests.
+  - US4: `share-failure.yaml`, the controller tests, the privacy repo test, and the `permissions`
+    fixture test.
+  - SC rows: `share-still.yaml` asserts `share-last-ms` < 3000; the ten-share reducer invariant
+    test covers SC-004; the FR-016 longest-result tests cover SC-005; `share-availability.yaml` keeps
+    `share-count` at 0 (SC-006).
+  - quickstart §2 said "five images per platform"; corrected to six (six cases).
+- **SC status after iteration 1**:
+  - SC-002, SC-004, SC-005 and SC-006: proven in Jest; Maestro confirmation comes with the CI run.
+  - SC-003: pending. `golden-share-*` will fail with "no reference" on the first CI run until the
+    references are recorded (T081).
+  - SC-001: CI bound `share-last-ms` < 3000 ms is not yet observed (no CI run yet). The device
+    figure is "not measured" until the reference-device check (quickstart §4).
+- **Not done in this stage (CI-dependent, not maintainer-blocked)**:
+  - T080: EXIF scan on device, done by `golden-share-*` in the first CI run.
+  - T081: record and review the twelve reference images from that run's artifacts.
+  - T083: the CI run itself, which belongs to the pipeline's CI stage.
+
 ## Delegated reviews
 
 - **2026-12-18, plan stage: English share strings** (FR-004, FR-013, FR-019, FR-023). Reviewed:
@@ -325,7 +400,24 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
   kept verbatim except that the header becomes one template with placeholders (A-15); "Send to…"
   uses the single ellipsis character as native; "FaceBreak" is a placeholder, never in a translatable
   string; no technical detail in the failure text. Decision: approved as written.
-- **Pending for implement**: the six share reference cases (§12, twelve images) once recorded from CI: check that
+- **2026-12-18, implement stage: share-live fixture pair** (A-30, 005 US2). Reviewed: the output of
+  `shareLiveFixtures` on the committed manifest and reference sets, `age/pipeline-03` then
+  `age/pipeline-02`. Checked:
+  - both are synthetic or consented fixtures already in tombarreras/faces-ml-models; no new image
+    is added;
+  - both contain a face in the default, x86_64 and ios pipeline sets;
+  - their AgeModel5 top labels differ in every set (100 against 8, 8 and 12), so alternating them
+    changes the lines every frame.
+  Decision: approved; approvedBy "claude (delegated by tombarreras)".
+- **2026-12-18, implement stage: test-only RTL strings** (`RTL_TEST_STRINGS` in
+  `packages/core/src/share/reference.ts`, A-16). Reviewed: the fixed Arabic header template,
+  classifier name and result lines used only by the `rtl` reference case. Checked:
+  - they are not shipped as a translation;
+  - they include the `{logo}` placeholder, so "FaceBreak" stays Latin italic;
+  - they use joining letters, so the reference image shows Arabic shaping;
+  - no user data is involved.
+  Decision: approved.
+- **Pending (T081, after the first CI run)**: the six share reference cases (§12, twelve images) once recorded from CI: check that
   each shows the header with italic "FaceBreak", the box, every result line and the disclaimer, with
   nothing cut off or overlapping, the mirrored case mirrored only in the photo, and the `rtl` case right to left with the Latin
   italic logo.

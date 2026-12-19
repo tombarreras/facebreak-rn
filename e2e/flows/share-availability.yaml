@@ -1,0 +1,72 @@
+# 005 US3 (contracts/test-launch.md § share-availability.yaml; FR-002, FR-003, SC-006): no Share on
+# the live screen without camera access, while the still screen's Share still works; Share is shown
+# but disabled with no result on either screen, and a tap on it never reaches the share target.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: share-availability
+---
+# Step 1 (US3 AC1): camera permission denied → no Share on live; the still screen's Share works.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      cameraPermission: denied
+      stillLibrary: age/pipeline-04
+- extendedWaitUntil:
+    visible:
+      id: permission-denied
+    timeout: 60000
+- assertNotVisible:
+    id: bar-share
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+# Step 2 (US3 AC2): no face on live → Share shown, disabled, and inert.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: synthetic/gradient
+      fps: "15"
+      shareScript: complete
+      stillLibrary: synthetic/checkerboard
+- extendedWaitUntil:
+    visible:
+      id: no-face
+    timeout: 60000
+- assertVisible:
+    id: bar-share
+    enabled: false
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- assertVisible:
+    id: share-count
+    text: "0"
+# Step 3 (A-10): no face on the still screen → Share disabled and inert.
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: still-no-face
+    timeout: 30000
+- assertVisible:
+    id: bar-share
+    enabled: false
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- assertVisible:
+    id: share-count
+    text: "0"
+- takeScreenshot: share-availability-end

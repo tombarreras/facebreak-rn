@@ -9,7 +9,7 @@ import { parseAllDocuments } from 'yaml';
 import type { ReferenceFile } from '@facebreak/core';
 
 import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
-import { presetText, secondFacePreset } from '../../scripts/golden/e2e-fixtures.ts';
+import { presetText, secondFacePreset, shareLiveFixtures } from '../../scripts/golden/e2e-fixtures.ts';
 import { readGoldenFiles } from '../../scripts/verify/checks/golden-inputs.ts';
 
 const flowsDir = join(resolve(__dirname, '..', '..'), 'e2e', 'flows');
@@ -73,7 +73,9 @@ const STILL_IDS = [
   'still-viewport-1',
   'still-viewport-2',
 ];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS];
+// 005 contracts/share-ui.md and contracts/test-launch.md § Share diagnostics.
+const SHARE_IDS = ['bar-share', 'share-failed', 'share-count', 'share-attachments', 'share-outcome', 'share-files', 'share-frame-match', 'share-interactions', 'share-last-ms'];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 /** Maestro's settle wait after a tap, capped (the live preview never settles). */
 const TAP_SETTLE_MS = 1000;
@@ -87,7 +89,7 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows, the 002 live flows, the 003 classifier flows and the 004 still flows', () => {
+  it('has the 001 flows, the 002 live flows, the 003 classifier flows, the 004 still flows and the 005 share flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
       'classifiers-free-2.yaml',
@@ -102,6 +104,10 @@ describe('e2e/flows', () => {
       'live-offline.yaml',
       'live-permission.yaml',
       'missing-fixture.yaml',
+      'share-availability.yaml',
+      'share-failure.yaml',
+      'share-live.yaml',
+      'share-still.yaml',
       'smoke.yaml',
       'still-capture.yaml',
       'still-gallery.yaml',
@@ -473,5 +479,80 @@ describe('004 still flows', () => {
       if (tap.id === 'classifier-option-physical-features') expect(tap).not.toHaveProperty('waitToSettleTimeoutMs');
       else expect(tap).toMatchObject({ waitToSettleTimeoutMs: TAP_SETTLE_MS });
     }
+  });
+});
+
+// --- 005 share flows (contracts/test-launch.md § Maestro flows; tasks T045, T054, T062, T067) -----
+
+describe('005 share flows', () => {
+  type Wait = { visible?: { id?: string; text?: string; enabled?: boolean }; notVisible?: { id?: string; text?: string }; timeout: number };
+  const waits = (steps: Steps) => steps.filter((s) => 'extendedWaitUntil' in s).map((s) => s.extendedWaitUntil as Wait);
+  const waitedText = (steps: Steps, id: string) => waits(steps).flatMap((w) => (w.visible?.id === id && w.visible.text !== undefined ? [w.visible.text] : []));
+  const asserted = (steps: Steps, id: string) =>
+    steps.filter((s) => 'assertVisible' in s).map((s) => s.assertVisible as { id?: string; text?: string; enabled?: boolean }).filter((a) => a.id === id);
+  const notVisible = (steps: Steps, id: string) =>
+    steps.some((s) => 'assertNotVisible' in s && (s.assertNotVisible as { id?: string }).id === id) || waits(steps).some((w) => w.notVisible?.id === id);
+
+  it('share-still.yaml: complete then cancel; one image, no text, one file, one interaction, < 3 s, no message on cancel (T045)', () => {
+    const steps = stepsOf('share-still.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ clearState: true, arguments: { frameSource: 'fake', fixture: 'age/pipeline-03', stillLibrary: 'age/pipeline-04', shareScript: 'complete,cancel' } });
+    expect(waitedText(steps, 'still-result')[0]).toMatch(/Apparent age/);
+    expect(tapped(steps).filter((id) => id === 'bar-share')).toHaveLength(2);
+    expect(waitedText(steps, 'share-count')).toEqual(['1']);
+    expect(asserted(steps, 'share-attachments')).toEqual([{ id: 'share-attachments', text: 'images=1 texts=0' }]);
+    expect(waitedText(steps, 'share-outcome')).toEqual(['completed', 'cancelled']);
+    expect(waitedText(steps, 'share-files')).toEqual(['1', '1']);
+    expect(asserted(steps, 'share-interactions')).toEqual([{ id: 'share-interactions', text: '1' }]);
+    expect(json(steps)).toContain('Number(maestro.copiedText) < 3000');
+    expect(notVisible(steps, 'share-failed')).toBe(true);
+    const cancelAt = steps.findIndex((s) => json(s).includes('"text":"cancelled"'));
+    expect(steps.slice(cancelAt).some((s) => 'assertNotVisible' in s && json(s).includes('share-failed'))).toBe(true);
+  });
+
+  it('share-live.yaml: the census pair at 15 fps, one share, frame match, the result again within 5 s (T054)', () => {
+    const steps = stepsOf('share-live.yaml');
+    const l = launches(steps);
+    const inputs = readGoldenFiles(resolve(__dirname, '..', '..'));
+    const sets = Object.values(inputs.referenceSets).filter((s): s is ReferenceFile[] => s !== undefined);
+    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: shareLiveFixtures(inputs.manifest, sets).join(','), fps: '15', shareScript: 'complete' });
+    expect(waitedText(steps, 'share-count')).toEqual(['1']);
+    expect(asserted(steps, 'share-frame-match')).toEqual([{ id: 'share-frame-match', text: 'yes' }]);
+    const shareAt = steps.findIndex((s) => 'tapOn' in s && json(s).includes('bar-share'));
+    const again = steps.slice(shareAt).map((s) => ('extendedWaitUntil' in s ? (s.extendedWaitUntil as Wait) : null)).filter((w) => w?.visible?.id === 'live-result');
+    expect(again).toHaveLength(1);
+    expect(again[0]?.timeout).toBeLessThanOrEqual(5000);
+  });
+
+  it('share-availability.yaml: denied → no Share on live, still Share enabled; no face on live and still → disabled, share-count 0 (T062)', () => {
+    const steps = stepsOf('share-availability.yaml');
+    const l = launches(steps);
+    expect(l).toHaveLength(2);
+    expect(l[0]?.arguments).toMatchObject({ cameraPermission: 'denied', stillLibrary: 'age/pipeline-04' });
+    expect(l[1]?.arguments).toMatchObject({ fixture: 'synthetic/gradient', shareScript: 'complete', stillLibrary: 'synthetic/checkerboard' });
+    const deniedPart = steps.slice(0, steps.findIndex((s, i) => i > 0 && 'launchApp' in s));
+    expect(notVisible(deniedPart, 'bar-share')).toBe(true);
+    expect(waits(deniedPart).some((w) => w.visible?.id === 'bar-share' && w.visible.enabled === true)).toBe(true);
+    expect(asserted(steps, 'bar-share').filter((a) => a.enabled === false)).toHaveLength(2);
+    expect(asserted(steps, 'share-count')).toEqual([
+      { id: 'share-count', text: '0' },
+      { id: 'share-count', text: '0' },
+    ]);
+    expect(json(steps)).toContain('"id":"no-face"');
+    expect(json(steps)).toContain('"id":"still-no-face"');
+  });
+
+  it('share-failure.yaml: fail, compose-fail, complete; the banner each failure, no file after failures, one after success (T067)', () => {
+    const steps = stepsOf('share-failure.yaml');
+    expect(launches(steps)[0]?.arguments).toMatchObject({ fixture: 'age/pipeline-03', shareScript: 'fail,compose-fail,complete' });
+    expect(tapped(steps).filter((id) => id === 'bar-share')).toHaveLength(3);
+    expect(waitedText(steps, 'share-failed')).toEqual(['Failed to share image']);
+    expect(waits(steps).filter((w) => w.visible?.id === 'share-failed')).toHaveLength(2);
+    expect(waits(steps).filter((w) => w.notVisible?.id === 'share-failed')).toHaveLength(2);
+    expect(waitedText(steps, 'share-files')).toEqual(['0', '0', '1']);
+    expect(waitedText(steps, 'share-outcome')).toEqual(['completed']);
+    expect(asserted(steps, 'live-result')).toHaveLength(1);
+    expect(steps.slice(-3).some((s) => 'assertNotVisible' in s && json(s).includes('share-failed'))).toBe(true);
   });
 });

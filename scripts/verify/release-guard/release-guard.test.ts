@@ -15,6 +15,7 @@ const MARKERS = [
   'FACEBREAK_FAKE_FRAME_SOURCE',
   'FACEBREAK_FAKE_PREVIEW',
   'FACEBREAK_GOLDEN_RUNNER',
+  'FACEBREAK_RECORDING_SHARE_TARGET',
   'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
   'FACEBREAK_STILL_TEST_CONTROLS',
   'FACEBREAK_TEST_ASSET_MAP',
@@ -23,10 +24,11 @@ const MARKERS = [
   'FACEBREAK_TEST_ENTITLEMENT',
   'FACEBREAK_TEST_LOCALE',
 ];
-/** The 002, 003 and 004 surfaces (contracts/test-launch.md): module and marker. */
+/** The 002 to 005 surfaces (contracts/test-launch.md): module and marker. */
 const LIVE_SURFACE_MODULES: Record<string, string> = {
   'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
   'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
+  'recording-share-target.ts': 'FACEBREAK_RECORDING_SHARE_TARGET',
   'scripted-image-source.ts': 'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
   'still-test-controls.tsx': 'FACEBREAK_STILL_TEST_CONTROLS',
   'test-catalogue.ts': 'FACEBREAK_TEST_CATALOGUE',
@@ -60,6 +62,8 @@ describe('release-guard', () => {
     for (const [module, marker] of Object.entries(LIVE_SURFACE_MODULES)) {
       writeFileSync(join(root, 'src', 'testing', module), `export const KIND = '${marker}';`);
     }
+    // 005: the recording-share-target surface's second module (its marker is in the first).
+    writeFileSync(join(root, 'src', 'testing', 'share-test-diagnostics.tsx'), 'export {};');
   });
   afterEach(() => {
     rmSync(root, { recursive: true, force: true });
@@ -197,6 +201,7 @@ describe('release-guard', () => {
         'fake-frame-source',
         'fake-preview',
         'golden-runner',
+        'recording-share-target',
         'scripted-image-source',
         'still-test-controls',
         'test-asset-maps',
