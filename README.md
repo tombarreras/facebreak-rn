@@ -69,7 +69,8 @@ and `permissions-ios` (after `build-ios`, from the simulator build's `Info.plist
 asks for a photo-library, media or microphone permission (004 SC-006): Gallery uses the system picker
 and Take Picture uses the system camera, so the app needs neither. `golden-still-android` and
 `golden-still-ios` run the still screen's `prepareImage` on the eight EXIF orientations on the device
-and compare each working copy with the upright decode (004 SC-005).
+and compare each working copy with the upright decode (004 SC-005). `golden-share-android` and
+`golden-share-ios` compare the composed share images with recorded references (005, see Share below).
 
 A change is done when **both** hold:
 
@@ -224,3 +225,41 @@ The still screen's test diagnostics (`still-requests`, `still-library-writes`, `
 `still-box-centred`, `still-first-result-ms`, `still-last-result-ms`, `still-cache-files`) are absent from production builds. The Maestro flows
 `still-gallery`, `still-capture`, `still-zoom`, `still-reclassify`, `still-survival` and `still-large`
 (tag `large`; it needs the private `still/50mp` fixture and records a skip without it) drive it.
+
+### Share (005)
+
+**Share** in the bottom bar of the live and still screens sends the result as one JPEG through the
+system share sheet ([005 contracts](specs/005-share-result/contracts/)). The image is the photo or
+live frame on screen with the box and result lines, a header ("<classifier> prediction brought to
+you by *FaceBreak*") and the entertainment disclaimer. It is composed natively by the local module
+`modules/share-image` from a layout computed in `@facebreak/core` (`packages/core/src/share`).
+Share is hidden on the live screen without camera access, and disabled while there is no result or
+while a share is in progress.
+
+Share images stay in the app's private cache: `Paths.cache/share/` holds **at most one** file. It
+is replaced by the next share, deleted after a failure, and swept at cold start. Nothing is saved to
+the photo library, the image carries no EXIF, GPS or XMP metadata, and only the image is shared, with
+no text or link (`tests/repo/share-privacy.test.ts` scans the share code for library writes, network
+calls and extra share fields).
+
+Test builds take one more launch argument
+([005 contracts/test-launch.md](specs/005-share-result/contracts/test-launch.md)):
+
+| Argument | Values | Default |
+|---|---|---|
+| `shareScript` | comma-separated steps answered by the recording share target, one per share: `complete`, `cancel`, `fail`, `compose-fail`; an exhausted script answers `complete` | unset (the real share sheet, still recorded) |
+
+The share diagnostics (`share-count`, `share-attachments`, `share-outcome`, `share-files`,
+`share-frame-match`, `share-interactions`, `share-last-ms`) come from `src/testing/` and are
+absent from production builds (release-guard surface `recording-share-target`). The Maestro flows
+`share-still`, `share-live`, `share-availability` and `share-failure` drive Share on both
+platforms and never open the real sheet.
+
+`golden-share-android` and `golden-share-ios` (device lanes, `goldenLevel=share`) compose the six
+reference cases (`still-fit`, `still-zoom-pan`, `live-front-mirrored`, `long-result`,
+`ancestry`, `rtl`) on the device and compare each JPEG with
+`golden/references/share/<platform>/<case>.png`: they fail on a missing reference, a size mismatch,
+more than 1 % of pixels differing by more than 24, or any EXIF/XMP metadata. To record or refresh the
+references, download the CI device-lane artifact (`gh run download <run id> -n verify-android -D <dir>`,
+likewise `verify-ios`), run `npm run golden:record-share -- --from <dir>`, review the PNGs it writes,
+and commit them with the reason.

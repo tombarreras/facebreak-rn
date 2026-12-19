@@ -42,6 +42,15 @@ describe('permission parsing', () => {
   });
 });
 
+// 005 research §1, FR-025 (tasks T013): expo-sharing's manifest adds a <queries> ACTION_SEND entry and its
+// FileProvider, neither of which is a permission; the check stays green.
+describe('permissions with expo-sharing (005)', () => {
+  it('a manifest with expo-sharing\'s queries entry and FileProvider has no blocked permission', () => {
+    expect(manifestPermissions(fixture('manifest-sharing.txt'))).toEqual(['android.permission.CAMERA', 'android.permission.INTERNET']);
+    expect(blockedAndroidPermissions(fixture('manifest-sharing.txt'))).toEqual([]);
+  });
+});
+
 describe('permissions runners', () => {
   let root: string;
   beforeEach(() => {

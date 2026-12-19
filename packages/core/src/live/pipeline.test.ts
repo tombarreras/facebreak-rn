@@ -553,3 +553,41 @@ describe('LivePipeline multi-model classifiers and display context (003 contract
     expect(pipeline.state.lines).toEqual(['Edad aparente: 30']);
   });
 });
+
+describe('LivePipeline displayed frame (005 data-model.md § Live screen additions, research A-6; tasks T010)', () => {
+  const numbered = (sequence: number): Frame => ({ ...frame(sequence * 100, sequence), sequence });
+
+  it('publishes the exact frame whose detection produced the box and frame size, null with no box', async () => {
+    const h = harness();
+    expect(h.pipeline.state.frame).toBeNull();
+    const f0 = numbered(0);
+    await h.pipeline.process(f0);
+    expect(h.pipeline.state.frame).toBe(f0);
+    expect(h.pipeline.state.frameSize).toEqual({ width: f0.width, height: f0.height });
+    expect(h.pipeline.state.box).not.toBeNull();
+    for (const state of h.states) expect(state.frame === null).toBe(state.box === null);
+    h.detect.mockResolvedValueOnce([]);
+    await h.pipeline.process(numbered(1));
+    expect(h.pipeline.state).toMatchObject({ box: null, frame: null });
+    h.pipeline.reset('retry');
+    expect(h.pipeline.state.frame).toBeNull();
+  });
+
+  it('pairs the published frame with the frame that produced the lines when the result changes every frame (SC-002)', async () => {
+    let n = 0;
+    const h = harness();
+    // Each classification gives a different score, so the lines change on every frame.
+    h.classify.mockImplementation(() => Promise.resolve({ [`seq${n}`]: 1 }));
+    const producedBy = new Map<string, number>();
+    for (let i = 0; i < 20; i++) {
+      n = i;
+      const f = numbered(i);
+      await expect(h.pipeline.process(f)).resolves.toBe('classified');
+      const { lines, frame: shown } = h.pipeline.state;
+      producedBy.set(lines.join('|'), i);
+      expect(shown?.sequence).toBe(i);
+      expect(lines.some((l) => l.startsWith(`seq${i}=`))).toBe(true);
+    }
+    expect(producedBy.size).toBe(20);
+  });
+});

@@ -132,6 +132,7 @@ describe('--job (009 contracts/verify-cli-amendments.md)', () => {
     expect(summary?.checks.map((c) => [c.id, c.status])).toEqual([
       ['golden-android', 'pass'],
       ['golden-still-android', 'pass'],
+      ['golden-share-android', 'pass'],
       ['e2e-android', 'pass'],
     ]);
   });

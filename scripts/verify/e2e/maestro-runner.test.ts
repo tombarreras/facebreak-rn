@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { createE2eCheck } from '../checks/e2e-device.ts';
+import { createE2eCheck, parseShard, shardFlows } from '../checks/e2e-device.ts';
 import type { CommandResult } from '../run-command.ts';
 import { fakeContext, result } from '../test-support/fake-context.ts';
 import type { FlowRunnerDeps } from './maestro-runner.ts';
@@ -81,6 +81,26 @@ describe('runFlow', () => {
     const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);
     expect(outcome).toMatchObject({ status: 'flaky', attempts: 2, reason: 'smoke.yaml passed on retry 2/2' });
     expect(calls[1]?.args).toContain(join(platformDir, 'smoke', 'attempt-2'));
+  });
+
+  it('marks a failure as deviceLost only when every attempt lost the device (005 A-37)', async () => {
+    const lost = await runFlow('e2e/flows/smoke.yaml', platformDir, deps([{ exitCode: 1, output: 'device offline' }, { exitCode: 1, output: 'x' }]).d);
+    expect(lost).toMatchObject({ status: 'fail', attempts: 2 });
+    expect(lost.deviceLost).toBeUndefined();
+    const fromCommands = await runFlow('e2e/flows/smoke.yaml', platformDir, {
+      ...deps([{ exitCode: 1, output: 'Launch app...' }, { exitCode: 1, output: 'Launch app...' }]).d,
+      readCommands: () => [{ status: 'FAILED', error: { message: 'Command failed (host:transport:emulator-5554): device offline' } }],
+    });
+    expect(fromCommands).toMatchObject({ status: 'fail', attempts: 2, deviceLost: true });
+    const timedOut = await runFlow('e2e/flows/smoke.yaml', platformDir, deps([{ exitCode: null, timedOut: true, output: 'device offline' }, { exitCode: 1, output: 'device offline' }]).d);
+    expect(timedOut.deviceLost).toBeUndefined();
+  });
+
+  it('numbers attempts from firstAttempt and runs the given count', async () => {
+    const { d, calls } = deps([{}]);
+    const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, { ...d, firstAttempt: 3, attempts: 1 });
+    expect(outcome).toMatchObject({ status: 'flaky', attempts: 3 });
+    expect(calls[0]?.args.at(-1)).toBe(join(platformDir, 'smoke', 'attempt-3'));
   });
 
   it('fails after two failures, naming the failing step', async () => {
@@ -198,6 +218,22 @@ describe('combineFlows and failingStep', () => {
   });
 });
 
+describe('e2e shards (005 A-40)', () => {
+  it('parses k/n and rejects anything else', () => {
+    expect(parseShard(undefined)).toBeUndefined();
+    expect(parseShard('')).toBeUndefined();
+    expect(parseShard('2/2')).toEqual({ index: 2, count: 2 });
+    for (const bad of ['0/2', '3/2', '1/0', 'x', '1-2']) expect(() => parseShard(bad)).toThrow(/FACEBREAK_E2E_SHARD/);
+  });
+
+  it('splits the flows so every flow runs in exactly one shard', () => {
+    const flows = ['a', 'b', 'c', 'd', 'e'];
+    expect(shardFlows(flows, { index: 1, count: 2 })).toEqual(['a', 'c', 'e']);
+    expect(shardFlows(flows, { index: 2, count: 2 })).toEqual(['b', 'd']);
+    expect(shardFlows(flows, undefined)).toEqual(flows);
+  });
+});
+
 describe('e2e check', () => {
   let root: string;
   beforeEach(() => {
@@ -224,6 +260,49 @@ describe('e2e check', () => {
     const outcome = await createE2eCheck('android', () => driver)(ctx);
     expect(outcome).toMatchObject({ status: 'fail', attempts: 2, reason: 'smoke.yaml: Assert that id: main-screen is visible... FAILED' });
     expect(outcome.details).toEqual(['artifacts/e2e/android/smoke']);
+  });
+
+  it('gives a flow that only lost the device one deferred attempt after the other flows (005 A-37)', async () => {
+    writeFileSync(join(root, 'e2e', 'flows', 'zeta.yaml'), 'appId: x\n---\n- launchApp\n');
+    const order: string[] = [];
+    const ctx = fakeContext({
+      id: 'e2e-android',
+      repoRoot: root,
+      answer: ({ args }) => {
+        if (args[0] !== 'test') return {};
+        const dir = String(args.at(-1));
+        order.push(dir.split(/[\\/]/).slice(-2).join('/'));
+        return dir.includes('smoke') && !dir.endsWith('attempt-3') ? { exitCode: 1, output: 'device offline' } : {};
+      },
+    });
+    let recoveries = 0;
+    const outcome = await createE2eCheck('android', () => ({ ...driver, beforeRetry: () => Promise.resolve(void recoveries++) }))(ctx);
+    expect(order).toEqual(['smoke/attempt-1', 'smoke/attempt-2', 'zeta/attempt-1', 'smoke/attempt-3']);
+    expect(recoveries).toBe(2);
+    expect(outcome).toMatchObject({ status: 'flaky', attempts: 3, reason: 'smoke.yaml passed on a deferred retry 3 after the device was lost' });
+  });
+
+  it('fails a flow whose deferred attempt also fails', async () => {
+    const ctx = fakeContext({ id: 'e2e-android', repoRoot: root, answer: ({ args }) => (args[0] === 'test' ? { exitCode: 1, output: 'device offline' } : {}) });
+    const outcome = await createE2eCheck('android', () => driver)(ctx);
+    expect(outcome).toMatchObject({ status: 'fail', attempts: 3, reason: 'smoke.yaml: device offline' });
+  });
+
+  it('runs only its shard of the flows when FACEBREAK_E2E_SHARD is set', async () => {
+    writeFileSync(join(root, 'e2e', 'flows', 'zeta.yaml'), 'appId: x\n---\n- launchApp\n');
+    const ran: string[] = [];
+    const ctx = fakeContext({
+      id: 'e2e-android',
+      repoRoot: root,
+      env: { FACEBREAK_E2E_SHARD: '2/2' },
+      answer: ({ args }) => {
+        if (args[0] === 'test') ran.push(String(args[1]).split(/[\\/]/).at(-1) ?? '');
+        return {};
+      },
+    });
+    const outcome = await createE2eCheck('android', () => driver)(ctx);
+    expect(outcome.status).toBe('pass');
+    expect(ran).toEqual(['zeta.yaml']);
   });
 
   it('fails with the device step when preparing the device fails', async () => {

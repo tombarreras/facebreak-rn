@@ -1,0 +1,18 @@
+// Local Expo module (005 contracts/share-image-module.md). Framework APIs only (Canvas, Paint,
+// BitmapRegionDecoder, Bitmap.compress): no third-party dependency and no native library of its own,
+// so the 16 KB check is unaffected.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.shareimage'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.shareimage"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}

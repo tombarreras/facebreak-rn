@@ -3,4 +3,4 @@
 // take-picture (004), share (005), premium-status (006), settings (007).
 import type { BuiltFeature } from '@facebreak/core';
 
-export const BUILT_FEATURES: ReadonlySet<BuiltFeature> = new Set<BuiltFeature>(['gallery', 'take-picture']);
+export const BUILT_FEATURES: ReadonlySet<BuiltFeature> = new Set<BuiltFeature>(['gallery', 'take-picture', 'share']);

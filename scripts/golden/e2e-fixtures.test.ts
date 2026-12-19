@@ -3,7 +3,7 @@ import { MODEL_NAMES } from '@facebreak/core';
 
 import { resolve } from 'node:path';
 
-import { e2eFixtureLines, PRESET_REFERENCE_VIEW, presetText, SECOND_FACE_VIEW_FRACTION, secondFacePreset, TWO_FACES_SECOND_FACE_CENTRE, viewPointOf } from './e2e-fixtures.ts';
+import { e2eFixtureLines, PRESET_REFERENCE_VIEW, presetText, SECOND_FACE_VIEW_FRACTION, secondFacePreset, SHARE_LIVE_MODEL, shareLiveFixtures, TWO_FACES_SECOND_FACE_CENTRE, viewPointOf } from './e2e-fixtures.ts';
 import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
 
 const fixture = (id: string, model: 'GenderModel2' | 'JawModel5'): FixtureManifest['fixtures'][number] => ({
@@ -83,5 +83,83 @@ describe('golden:e2e-fixtures second-face preset (004 T023, still-zoom.yaml)', (
   it('fails when the census has no second face', () => {
     const oneFace = sets.map((set) => set.map((r) => ({ ...r, outputs: r.outputs.map((o) => ({ ...o, faceAreas: o.faceAreas?.slice(0, 1) })) })));
     expect(() => secondFacePreset(inputs.manifest, oneFace)).toThrow(/no second face/);
+  });
+});
+
+// 005 contracts/test-launch.md § share-live.yaml (tasks T054, T058): a two-frame Age sequence whose
+// result changes between consecutive frames, chosen deterministically from the census.
+describe('golden:e2e-fixtures share-live sequence (005 T054)', () => {
+  const ageFixture = (id: string): FixtureManifest['fixtures'][number] => ({
+    id,
+    level: 'pipeline',
+    models: ['AgeModel5'],
+    origin: { folder: 'age', fileName: 'a.jpg', license: 'bing-license-filter-unverified' },
+    file: `${id}.png`,
+    sha256: 'f'.repeat(64),
+    width: 512,
+    height: 384,
+  });
+  const ageRef = (outputs: { id: string; scores: Record<string, number>; faceFound?: boolean }[]): ReferenceFile => ({
+    version: 1,
+    model: 'AgeModel5',
+    level: 'pipeline',
+    modelSha256: 'a'.repeat(64),
+    recordedAt: '2026-11-30T00:00:00Z',
+    recorder: 'r',
+    runtimeVersion: '1',
+    device: 'd',
+    outputs: outputs.map((o) => ({ fixtureId: o.id, inputSha256: 'b'.repeat(64), faceFound: o.faceFound ?? true, topLabels: ['A'], scores: o.scores })),
+  });
+  const manifest = (ids: string[]): FixtureManifest => ({
+    version: 1,
+    dataset: 'E:\\mldata',
+    selectedAt: '2026-11-30T00:00:00Z',
+    approvedBy: 'tombarreras',
+    privateSource: { repo: 'tombarreras/faces-ml-models', path: 'facebreak-rn-fixtures' },
+    fixtures: ids.map(ageFixture),
+  });
+
+  it('picks the e2e-suitable fixture first, then the first fixture with a face and a different top label in every set', () => {
+    const m = manifest(['age/pipeline-01', 'age/pipeline-02', 'age/pipeline-03', 'age/pipeline-04']);
+    const android = ageRef([
+      { id: 'age/pipeline-01', scores: { '30': 0.3, '31': 0.29 } },
+      { id: 'age/pipeline-02', scores: { '40': 0.2, '30': 0.19 } },
+      { id: 'age/pipeline-03', scores: { '30': 0.9, '31': 0.05 } },
+      { id: 'age/pipeline-04', scores: { '30': 0.2 }, faceFound: false },
+    ]);
+    const ios = ageRef([
+      { id: 'age/pipeline-01', scores: { '30': 0.3, '31': 0.29 } },
+      { id: 'age/pipeline-02', scores: { '41': 0.2, '30': 0.19 } },
+      { id: 'age/pipeline-03', scores: { '30': 0.9, '31': 0.05 } },
+    ]);
+    // 03 is the only e2e-suitable one; 01 has the same top label (30); 02 differs in both sets; 04 has no face.
+    expect(shareLiveFixtures(m, [[android], [ios]])).toEqual(['age/pipeline-03', 'age/pipeline-02']);
+    expect(shareLiveFixtures(m, [[android], [ios]])).toEqual(shareLiveFixtures(m, [[android], [ios]]));
+  });
+
+  it('fails when no two fixtures differ', () => {
+    const m = manifest(['age/pipeline-01', 'age/pipeline-02']);
+    const same = ageRef([
+      { id: 'age/pipeline-01', scores: { '30': 0.9, '31': 0.05 } },
+      { id: 'age/pipeline-02', scores: { '30': 0.8, '31': 0.05 } },
+    ]);
+    expect(() => shareLiveFixtures(m, [[same]])).toThrow(/different top labels/);
+  });
+
+  it('on the committed census, the pair has faces and different Age top labels in every reference set', () => {
+    const inputs = readGoldenFiles(resolve(__dirname, '..', '..'));
+    const sets = Object.values(inputs.referenceSets).filter((s): s is ReferenceFile[] => s !== undefined);
+    const [a, b] = shareLiveFixtures(inputs.manifest, sets);
+    expect(a).not.toBe(b);
+    for (const set of sets) {
+      const ref = set.find((r) => r.level === 'pipeline' && r.model === SHARE_LIVE_MODEL);
+      if (!ref) continue;
+      const top = (id: string) => {
+        const o = ref.outputs.find((x) => x.fixtureId === id);
+        expect(o?.faceFound).toBe(true);
+        return Object.entries(o?.scores ?? {}).sort((x, y) => y[1] - x[1])[0]?.[0];
+      };
+      expect(top(a)).not.toBe(top(b));
+    }
   });
 });

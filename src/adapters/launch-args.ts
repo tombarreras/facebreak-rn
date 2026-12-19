@@ -5,7 +5,7 @@ import { FrameSourceConfigError, ImageScriptError, parseFrameSourceConfig, parse
 import { LaunchArguments } from 'react-native-launch-arguments';
 
 /** `still` runs the 004 still-orientation step (SC-005 device part) instead of the model goldens. */
-export type GoldenLevel = 'model' | 'pipeline' | 'all' | 'still';
+export type GoldenLevel = 'model' | 'pipeline' | 'all' | 'still' | 'share';
 
 /** Injected camera permission (002 contracts/test-launch.md, A-19); `real` uses the OS permission. */
 export type InjectedPermission = 'real' | 'not-asked' | 'granted' | 'denied' | 'permanently-denied';
@@ -41,12 +41,19 @@ export interface StillLaunchOptions {
   readonly viewports: readonly Viewport[];
 }
 
+/** 005 contracts/test-launch.md § New launch argument: what the recording share target does per tap. */
+export type ShareScriptStep = 'complete' | 'cancel' | 'fail' | 'compose-fail';
+
+export const SHARE_SCRIPT_STEPS: readonly ShareScriptStep[] = ['complete', 'cancel', 'fail', 'compose-fail'];
+
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
   readonly frameSource: FrameSourceConfig;
   readonly live: LiveLaunchOptions;
   /** 004: present only when a still argument is set; production never has it. */
   readonly still?: StillLaunchOptions;
+  /** 005: `shareScript`, present only when set; production never has it (A-24). */
+  readonly shareScript?: readonly ShareScriptStep[];
   /** Set when mode is golden. */
   readonly golden?: { readonly level: GoldenLevel; readonly models?: readonly string[] };
 }
@@ -144,6 +151,19 @@ export function parseStillOptions(raw: RawArgs): StillLaunchOptions | undefined 
   return { ...(library !== undefined ? { library } : {}), ...(capture !== undefined ? { capture } : {}), viewports };
 }
 
+/** `shareScript`: comma-separated steps; unset or empty → the real share sheet (A-24). */
+export function parseShareScript(raw: RawArgs): ShareScriptStep[] | undefined {
+  const value = text(raw, 'shareScript');
+  if (value === undefined || value === '') return undefined;
+  return value.split(',').map((item) => {
+    const step = item.trim();
+    if (!(SHARE_SCRIPT_STEPS as readonly string[]).includes(step)) {
+      throw new LaunchArgumentsError('shareScript', `expected steps from ${SHARE_SCRIPT_STEPS.join(', ')} (got "${step}" in "${value}")`);
+    }
+    return step as ShareScriptStep;
+  });
+}
+
 /** Parses raw launch arguments into a typed configuration, with the contract defaults. */
 export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig {
   if (variant === 'production') return PRODUCTION_LAUNCH_CONFIG;
@@ -171,12 +191,13 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
   }
   const live = parseLiveOptions(raw, frameSource.kind === 'fake');
   const still = parseStillOptions(raw);
+  const shareScript = parseShareScript(raw);
 
-  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}) };
+  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}), ...(shareScript ? { shareScript } : {}) };
 
   const level = text(raw, 'goldenLevel') ?? 'all';
-  if (level !== 'model' && level !== 'pipeline' && level !== 'all' && level !== 'still') {
-    throw new LaunchArgumentsError('goldenLevel', `expected model, pipeline, all or still (got "${level}")`);
+  if (level !== 'model' && level !== 'pipeline' && level !== 'all' && level !== 'still' && level !== 'share') {
+    throw new LaunchArgumentsError('goldenLevel', `expected model, pipeline, all, still or share (got "${level}")`);
   }
   const models = text(raw, 'goldenModels')
     ?.split(',')

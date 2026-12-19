@@ -57,6 +57,8 @@ const config: Config = {
         '(.*)/modules/face-detector$': '<rootDir>/modules/face-detector/__mocks__/index.ts',
         // 004: the still-image module likewise (contracts/still-image-module.md § Jest mock).
         '(.*)/modules/still-image$': '<rootDir>/modules/still-image/mock.ts',
+        // 005: the share-image module likewise (contracts/share-image-module.md § Jest mock).
+        '(.*)/modules/share-image$': '<rootDir>/modules/share-image/mock.ts',
       },
       // Reanimated 4 / Worklets: resolve their web implementations under Jest (their documented setup).
       resolver: 'react-native-reanimated/jest/resolver',

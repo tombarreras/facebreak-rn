@@ -1,0 +1,91 @@
+# 005 US4 (contracts/test-launch.md § share-failure.yaml; FR-023, FR-025, FR-026): a failed hand-off
+# and a failed composition each show "Failed to share image" once, leave the live screen as it was
+# and leave no file behind; the next share succeeds and keeps exactly one file.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: share-failure
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      shareScript: "fail,compose-fail,complete"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+# Step 1: the hand-off fails.
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-failed
+      text: "Failed to share image"
+    timeout: 10000
+- assertVisible:
+    id: live-result
+- extendedWaitUntil:
+    visible:
+      id: share-files
+      text: "0"
+    timeout: 5000
+# The banner goes after 4 s.
+- extendedWaitUntil:
+    notVisible:
+      id: share-failed
+    timeout: 10000
+# Step 2: the composition fails; its partial file is removed.
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-failed
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: share-files
+      text: "0"
+    timeout: 5000
+- extendedWaitUntil:
+    notVisible:
+      id: share-failed
+    timeout: 10000
+# Step 3: the next share succeeds and keeps one file.
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-outcome
+      text: "completed"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: share-files
+      text: "1"
+    timeout: 5000
+- assertNotVisible:
+    id: share-failed
+- takeScreenshot: share-failure-end

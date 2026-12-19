@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { FixtureManifest, ReferenceFile, Size, Viewport } from '@facebreak/core';
-import { displayedRect, E2E_MARGIN, e2eFixtures, fitScale, MODEL_NAMES, PRESET_REFERENCE_VIEW } from '@facebreak/core';
+import { activePipelineFixtures, displayedRect, E2E_MARGIN, e2eFixtures, fitScale, MODEL_NAMES, PRESET_REFERENCE_VIEW } from '@facebreak/core';
 
 import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
 
@@ -60,6 +60,55 @@ export function secondFacePreset(manifest: FixtureManifest, referenceSets: reado
   return { zoom, panX: round2(-(c.x - still.width / 2) * scale), panY: round2(-(c.y - still.height / 2) * scale) };
 }
 
+/** The model whose fixtures make share-live.yaml's sequence (005 T058): Age, the default classifier. */
+export const SHARE_LIVE_MODEL = 'AgeModel5' as const;
+
+/** The top label of a fixture's output for a model in a reference set, or undefined when it is not recorded. */
+function topLabel(set: readonly ReferenceFile[], model: string, fixtureId: string): string | undefined {
+  const output = set.find((r) => r.level === 'pipeline' && r.model === model)?.outputs.find((o) => o.fixtureId === fixtureId);
+  if (!output?.faceFound) return undefined;
+  let best: string | undefined;
+  let bestScore = -Infinity;
+  for (const [label, score] of Object.entries(output.scores)) {
+    if (score > bestScore) {
+      best = label;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+/**
+ * share-live.yaml's fixture sequence (005 contracts/test-launch.md § share-live.yaml, tasks T058): two
+ * active Age pipeline fixtures with a face in every reference set and different top labels in every
+ * set, so the result changes between consecutive frames of the looped two-frame sequence. The flow
+ * asserts no result text, so the 0.02 margin of 003's flows is not needed; e2e-suitable fixtures come
+ * first, then the rest, each in manifest order. Deterministic: the same census gives the same pair.
+ */
+export function shareLiveFixtures(manifest: FixtureManifest, referenceSets: readonly (readonly ReferenceFile[])[]): readonly [string, string] {
+  const suitable = e2eFixtures(manifest, referenceSets, SHARE_LIVE_MODEL);
+  const withFace = activePipelineFixtures(manifest)
+    .filter((f) => f.models.includes(SHARE_LIVE_MODEL))
+    .map((f) => f.id)
+    .filter((id) => referenceSets.every((set) => !set.some((r) => r.level === 'pipeline' && r.model === SHARE_LIVE_MODEL) || topLabel(set, SHARE_LIVE_MODEL, id) !== undefined));
+  const ids = [...suitable, ...withFace.filter((id) => !suitable.includes(id))];
+  for (let i = 0; i < ids.length; i += 1) {
+    for (let j = i + 1; j < ids.length; j += 1) {
+      const a = ids[i];
+      const b = ids[j];
+      if (a === undefined || b === undefined) continue;
+      const differ = referenceSets.every((set) => {
+        const la = topLabel(set, SHARE_LIVE_MODEL, a);
+        const lb = topLabel(set, SHARE_LIVE_MODEL, b);
+        return la === undefined || lb === undefined || la !== lb;
+      });
+      const recorded = referenceSets.some((set) => topLabel(set, SHARE_LIVE_MODEL, a) !== undefined && topLabel(set, SHARE_LIVE_MODEL, b) !== undefined);
+      if (differ && recorded) return [a, b];
+    }
+  }
+  throw new Error(`no two e2e-suitable ${SHARE_LIVE_MODEL} fixtures have different top labels`);
+}
+
 /** `zoom,panX,panY` as `stillViewports` takes it. */
 export const presetText = (vp: Viewport): string => `${vp.zoom},${vp.panX},${vp.panY}`;
 
@@ -76,5 +125,6 @@ if (import.meta.main) {
   const sets = Object.values(inputs.referenceSets).filter((s): s is ReferenceFile[] => s !== undefined);
   console.log(`golden:e2e-fixtures: pipeline fixtures with a top-label margin above ${E2E_MARGIN} in every reference set (${Object.keys(inputs.referenceSets).join(', ')})`);
   for (const line of e2eFixtureLines(inputs.manifest, sets)) console.log(line);
+  console.log(`share-live fixture (${SHARE_LIVE_MODEL}, result changes every frame): ${shareLiveFixtures(inputs.manifest, sets).join(',')}`);
   console.log(`${TWO_FACES_FIXTURE} second-face preset (${PRESET_REFERENCE_VIEW.width}x${PRESET_REFERENCE_VIEW.height} pt): ${presetText(secondFacePreset(inputs.manifest, sets))}`);
 }

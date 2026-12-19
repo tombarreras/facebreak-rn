@@ -1,8 +1,10 @@
 // The still-image screen (004 contracts/still-screen.md): a thin adapter over the core's
 // stillReducer / stillView, with 002's layout, bottom bar, result text, face box and permission
 // screens. Every decision (when to acquire, classify, delete, leave) comes from the core.
+// 005: Share composes the displayed view (contracts/share-ui.md § Still screen); it never changes
+// the viewport, classifier, result or awayRoute and never re-classifies (FR-009).
 import type { ImageSourceKind, Rect, Size, Viewport } from '@facebreak/core';
-import { framingLines, frameBoxToView } from '@facebreak/core';
+import { findClassifier, framingLines, frameBoxToView, stillShareControl, stillShareSnapshot } from '@facebreak/core';
 import { useCallback, useEffect } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { ActivityIndicator, BackHandler, PixelRatio, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -13,6 +15,9 @@ import { ClassifierPicker } from '../live/ClassifierPicker';
 import { FaceBoxOverlay } from '../live/FaceBoxOverlay';
 import { PermissionScreens } from '../live/PermissionScreens';
 import { ResultText } from '../live/ResultText';
+import { NO_SHARE } from '../share/share-environment';
+import { ShareFailedBanner } from '../share/ShareFailedBanner';
+import { useShare } from '../share/use-share';
 import { StillImageView } from './StillImageView';
 import type { RemovalSubscription, StillController } from './use-still-session';
 import { useStillSession } from './use-still-session';
@@ -61,6 +66,15 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
   const onGestureStart = useCallback(() => dispatch({ type: 'gesture-started' }), [dispatch]);
   const onGestureEnd = useCallback((viewport: Viewport) => dispatch({ type: 'gesture-ended', viewport }), [dispatch]);
   const framing = framingLines(state.classifierId, view.lines.length).map((key) => ({ key, text: messages(key) }));
+  const shareEnv = env.share ?? NO_SHARE;
+  const sharing = useShare({ composer: shareEnv.composer, target: shareEnv.target, files: shareEnv.files, interactions: shareEnv.interactions, messages });
+  const shareControl = stillShareControl({ built: env.built, state, view, busy: sharing.busy });
+  // The snapshot is built here, at the tap, from what is displayed (FR-005, FR-007).
+  const onShare = () => {
+    const classifier = findClassifier(env.services.catalogue, state.classifierId);
+    shareEnv.noteTap?.(null);
+    sharing.share(classifier ? stillShareSnapshot(state, view, { viewSize, pixelRatio: PixelRatio.get(), classifier, messages, settings, direction: 'ltr' }) : null);
+  };
   const picker = <ClassifierPicker entries={session.picker} label={messages('picker.label')} hint={messages('picker.hint')} onChoose={session.choose} />;
 
   return (
@@ -178,6 +192,7 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
             </Pressable>
           </View>
         )}
+        <ShareFailedBanner notice={sharing.failedNotice} messages={messages} />
         <View style={styles.diagnostics}>{env.renderControls(session.controls)}</View>
       </View>
       <BottomBar
@@ -186,7 +201,8 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
         lens={null}
         messages={messages}
         onSwitchLens={() => undefined}
-        actions={{ live: () => dispatch({ type: 'live-tapped' }), gallery: session.gallery, 'take-picture': session.takePicture }}
+        actions={{ live: () => dispatch({ type: 'live-tapped' }), gallery: session.gallery, 'take-picture': session.takePicture, share: onShare }}
+        controls={{ share: { enabled: shareControl.enabled, busy: shareControl.busy } }}
       />
     </SafeAreaView>
   );

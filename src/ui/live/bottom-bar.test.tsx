@@ -74,3 +74,43 @@ describe('BottomBar', () => {
     expect(takePicture).toHaveBeenCalledTimes(1);
   });
 });
+
+// 005 contracts/share-ui.md § Bottom bar (FR-003, FR-004; tasks T022).
+describe('BottomBar share control', () => {
+  const opacity = (id: string) => (StyleSheet.flatten(screen.getByTestId(id).props.style as object) as { opacity?: number }).opacity;
+
+  it('labels Share and calls back when enabled', async () => {
+    const share = jest.fn();
+    await render(<BottomBar entries={entries({ share: true })} picker={null} lens={null} messages={EN} onSwitchLens={() => undefined} actions={{ share }} controls={{ share: { enabled: true, busy: false } }} />);
+    const button = screen.getByTestId('bar-share');
+    expect(button.props.accessibilityLabel).toBe('Share');
+    expect(button.props.accessibilityState).toMatchObject({ disabled: false, busy: false });
+    expect(screen.getByTestId('icon-share')).toBeTruthy();
+    expect(opacity('bar-share')).not.toBe(0.4);
+    await fireEvent.press(button);
+    expect(share).toHaveBeenCalledTimes(1);
+  });
+
+  it('when disabled: accessibilityState.disabled, 40 % opacity, and no press', async () => {
+    const share = jest.fn();
+    await render(<BottomBar entries={entries({ share: true })} picker={null} lens={null} messages={EN} onSwitchLens={() => undefined} actions={{ share }} controls={{ share: { enabled: false, busy: false } }} />);
+    const button = screen.getByTestId('bar-share');
+    expect(button.props.accessibilityState).toMatchObject({ disabled: true, busy: false });
+    expect(opacity('bar-share')).toBe(0.4);
+    await fireEvent.press(button);
+    expect(share).not.toHaveBeenCalled();
+  });
+
+  it('reports busy while a share is in progress', async () => {
+    await render(<BottomBar entries={entries({ share: true })} picker={null} lens={null} messages={EN} onSwitchLens={() => undefined} actions={{ share: () => undefined }} controls={{ share: { enabled: true, busy: true } }} />);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false, busy: true });
+  });
+
+  it('a share entry without a controls entry renders disabled', async () => {
+    const share = jest.fn();
+    await render(<BottomBar entries={entries({ share: true })} picker={null} lens={null} messages={EN} onSwitchLens={() => undefined} actions={{ share }} />);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+    await fireEvent.press(screen.getByTestId('bar-share'));
+    expect(share).not.toHaveBeenCalled();
+  });
+});

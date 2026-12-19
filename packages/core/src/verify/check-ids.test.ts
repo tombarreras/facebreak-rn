@@ -17,12 +17,15 @@ const CONTRACT = [
   ['permissions-android', ['full'], false, ['build-android'], 'android-build'],
   ['golden-android', ['full'], false, ['golden-preflight', 'build-android'], 'android'],
   ['golden-still-android', ['full'], false, ['build-android'], 'android'],
+  // 005 contracts/test-launch.md § Verify additions.
+  ['golden-share-android', ['full'], false, ['build-android'], 'android'],
   ['e2e-android', ['full'], false, ['build-android'], 'android'],
   ['e2e-android-16kb', ['full'], false, ['build-android'], 'android-16kb'],
   ['build-ios', ['full'], true, [], 'ios'],
   ['permissions-ios', ['full'], true, ['build-ios'], 'ios'],
   ['golden-ios', ['full'], true, ['golden-preflight', 'build-ios'], 'ios'],
   ['golden-still-ios', ['full'], true, ['build-ios'], 'ios'],
+  ['golden-share-ios', ['full'], true, ['build-ios'], 'ios'],
   ['e2e-ios', ['full'], true, ['build-ios'], 'ios'],
 ] as const;
 
@@ -55,10 +58,12 @@ describe('CHECKS', () => {
     expect(CHECKS.filter((c) => c.device).map((c) => c.id)).toEqual([
       'golden-android',
       'golden-still-android',
+      'golden-share-android',
       'e2e-android',
       'e2e-android-16kb',
       'golden-ios',
       'golden-still-ios',
+      'golden-share-ios',
       'e2e-ios',
     ]);
     expect(checkById('build-ios').platform).toBe('ios');

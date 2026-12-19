@@ -15,3 +15,11 @@ describe('RUNNERS (009 FR-031)', () => {
     expect(runnerProblems(CHECK_IDS, { ...RUNNERS, demo: () => undefined })).toEqual(['demo has no definition']);
   });
 });
+
+// 005 contracts/test-launch.md § Verify additions (tasks T075).
+describe('005 golden-share registrations', () => {
+  it.each(['golden-share-android', 'golden-share-ios'])('%s has a definition and a runner', (id) => {
+    expect(CHECK_IDS).toContain(id);
+    expect(typeof RUNNERS[id as keyof typeof RUNNERS]).toBe('function');
+  });
+});

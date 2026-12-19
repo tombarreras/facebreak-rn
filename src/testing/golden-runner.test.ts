@@ -2,10 +2,23 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { FixtureManifest, ModelsLock } from '@facebreak/core';
-import { buildInputTensor, decodePngToRgba, inputSha256, parseGoldenResults, parseStillOrientationResults, STILL_FILL, STILL_ORIENTATION_FIXTURES, WORKING_MAX_SIDE } from '@facebreak/core';
+import {
+  buildInputTensor,
+  decodePngToRgba,
+  inputSha256,
+  parseGoldenResults,
+  parseShareReferenceResults,
+  parseStillOrientationResults,
+  SHARE_REFERENCE_CASES,
+  STILL_FILL,
+  STILL_ORIENTATION_FIXTURES,
+  WORKING_MAX_SIDE,
+} from '@facebreak/core';
 
-import type { GoldenRunnerDeps, StillOrientationDeps } from './golden-runner';
-import { GOLDEN_RUNNER_MARKER, runGolden, runStillOrientation } from './golden-runner';
+import * as shareImageModule from '../../modules/share-image';
+import { composeShareFile } from '../adapters/share/share-composer';
+import type { GoldenRunnerDeps, ShareReferenceDeps, StillOrientationDeps } from './golden-runner';
+import { GOLDEN_RUNNER_MARKER, runGolden, runShareReferences, runStillOrientation } from './golden-runner';
 
 const png = readFileSync(join(resolve(__dirname, '..', '..'), 'fixtures', 'synthetic', 'gradient.png'));
 const SHA = 'e'.repeat(64);
@@ -264,6 +277,77 @@ describe('runStillOrientation', () => {
     const results = await runStillOrientation({ platform: 'ios', appVariant: 'test' }, base);
     expect(results).toMatchObject({ platform: 'ios', error: 'ERR_IMAGE_RENDER', results: [] });
     expect(calls).toContain('close');
+    expect(written).toHaveLength(1);
+  });
+});
+
+// 005 golden-device share mode (research §12; tasks T073).
+describe('runShareReferences', () => {
+  const shareImage = shareImageModule as unknown as typeof import('../../modules/share-image/mock');
+  const { fakeFs, FAKE_CACHE_ROOT } = jest.requireActual<typeof import('../adapters/still/fake-file-system')>('../adapters/still/fake-file-system');
+
+  function shareDeps(overrides: Partial<ShareReferenceDeps> = {}) {
+    const calls: string[] = [];
+    const written: string[] = [];
+    const base: ShareReferenceDeps = {
+      fixtureUri: (id) => Promise.resolve(`asset://${id}`),
+      fixturePng: () => Promise.resolve(new Uint8Array(png)),
+      workPath: (id) => `${FAKE_CACHE_ROOT}share-reference/${id}-work.jpg`,
+      outPath: (id) => `${FAKE_CACHE_ROOT}share/reference-${id}.jpg`,
+      prepareImage: (uri, path, opts) => {
+        calls.push(`prepare ${uri} -> ${path} ${opts.maxSide}`);
+        return Promise.resolve({ width: 64, height: 64 });
+      },
+      composeShare: (snapshot, dest) => composeShareFile(snapshot, dest),
+      readFile: (path) => {
+        const bytes = fakeFs.files.get(path);
+        return bytes ? Promise.resolve(bytes) : Promise.reject(new Error(`no ${path}`));
+      },
+      deleteFile: (path) => {
+        calls.push(`delete ${path}`);
+        fakeFs.files.delete(path);
+      },
+      writeResults: (json) => Promise.resolve(void written.push(json)),
+      now: () => new Date('2026-01-01T00:00:00.000Z'),
+      ...overrides,
+    };
+    return { base, calls, written };
+  }
+
+  beforeEach(() => {
+    fakeFs.reset();
+    shareImage.resetShareImageMock();
+  });
+
+  it('composes every reference case with the share module and writes each JPEG as base64 with its EXIF flag', async () => {
+    const { base, calls, written } = shareDeps();
+    const results = await runShareReferences({ platform: 'android', appVariant: 'test' }, base);
+    expect(results.error).toBeNull();
+    expect(results.results.map((r) => r.caseId)).toEqual(SHARE_REFERENCE_CASES.map((c) => c.id));
+    for (const entry of results.results) {
+      expect(entry.jpegBase64).toBe(Buffer.from(shareImage.MARKER_BYTES).toString('base64'));
+      expect(entry.exif).toBe(false);
+      expect(entry.width).toBeGreaterThan(0);
+    }
+    // The live case uses the decoded fixture as its frame; still cases the prepared working copy.
+    const live = shareImage.composed.find((c) => c.composition.photo.kind === 'frame');
+    expect(live?.frameRgba).toHaveLength(64 * 64 * 4);
+    expect(calls.filter((c) => c.startsWith('prepare'))).toHaveLength(SHARE_REFERENCE_CASES.filter((c) => c.snapshot.source === 'still').length);
+    expect(fakeFs.files.size).toBe(0);
+    expect(parseShareReferenceResults(JSON.parse(written[0] ?? ''))).toEqual(results);
+  });
+
+  it('flags a JPEG with EXIF', async () => {
+    const exifJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 0x00, 0x08, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0xff, 0xda, 0, 2, 0xff, 0xd9]);
+    const { base } = shareDeps({ readFile: () => Promise.resolve(exifJpeg) });
+    const results = await runShareReferences({ platform: 'ios', appVariant: 'test' }, base);
+    expect(results.results.every((r) => r.exif)).toBe(true);
+  });
+
+  it('writes a failure as error', async () => {
+    const { base, written } = shareDeps({ composeShare: () => Promise.reject(new Error('ERR_SHARE_RENDER')) });
+    const results = await runShareReferences({ platform: 'android', appVariant: 'test' }, base);
+    expect(results).toMatchObject({ error: 'ERR_SHARE_RENDER', results: [] });
     expect(written).toHaveLength(1);
   });
 });

@@ -46,8 +46,10 @@ All launch the `.test` app with `frameSource: fake`. Waits ≤ 60 s each; the ha
 ### `live-age.yaml` (US1, US5, US6; tag `16kb`, FR-038, SC-008)
 
 1. `launchApp` `clearState`, `fixture: age/pipeline-03`, `fps: "15"`.
-2. `extendedWaitUntil` `live-result` visible, text matches `Apparent age.*`, timeout 5000 after
-   `main-screen` is visible (SC-001 CI bound); assert `face-box` visible.
+2. `extendedWaitUntil` `live-result` visible, text matches `Apparent age.*`, timeout 30000 after
+   `main-screen` is visible; assert `face-box` visible; copy `first-result-ms` and assert it is
+   < 5000 (SC-001 CI bound: first face frame to first result). Maestro shortens a wait by the time
+   since its last interaction, so a 5000 ms wait failed with the result on screen (005 research A-36).
 3. Copy `live-result` text; assert the accessibility label of `live-result` contains it (US5).
 4. `setOrientation: LANDSCAPE_LEFT` → assert `live-result` and `face-box` visible within 1 s → back to
    `PORTRAIT` → same (US6).

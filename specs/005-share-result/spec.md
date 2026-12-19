@@ -32,6 +32,16 @@ Sharing is the **only** route by which a photo, frame or result may leave the de
 Privacy). This spec therefore treats "nothing leaves or lingers except the image the user chose to
 share" as a core requirement, not an afterthought.
 
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: Where on the shared image is the header drawn, and how does it wrap? → A: At the top start corner, wrapped to the image width over as many lines as needed, with "FaceBreak" in italics at the end of the last line (answered from the native app, `ShareUtils.drawClassifierAndLogo`).
+- Q: What pixel size and JPEG quality does the shared image have? → A: The pixel size of the on-screen area that was shared (live preview area or still visible viewport, in device pixels), JPEG quality 100 (answered from the native app, `LivePreviewActivity.getBitmapOfDisplayedImage` and `ImageUtils.saveImageToCache`).
+- Q: What is the "fixed legible styling" of the header and disclaimer? → A: White text on a black band at 50% opacity behind each text block; header text is the same size as the result lines (user font-size setting, as native), disclaimer text is 75% of that size (answered from the spec's own legibility rule FR-015 plus native header sizing; the skill's recommended option for the colours).
+- Q: What happens when the disclaimer does not fit on one line? → A: It shrinks to fit the image width down to the minimum result-text size, then wraps onto further lines; result lines stack upward directly above the disclaimer block (answered from FR-016 and 002's wrap-and-shrink rules; the skill's recommended option).
+- Q: Does tapping Share reset the in-app review streak? → A: Yes, whatever the share outcome (answered from the native app, `Review.resetLaunchInAppReviewCount` in `startShareIntent`, and specs/007-settings-privacy-licenses/spec.md FR-071).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Share a still image result (Priority: P1)
@@ -232,19 +242,29 @@ result, tap Share, assert the failure message is visible and the result is still
   start corner (bottom left in left-to-right locales, bottom right in right-to-left locales, as in
   002 FR-023 and 008 FR-017) and stacked upward, using the user's font colour and size setting and the on-screen wrap and
   shrink rules (002), scaled proportionally to the image size.
-- **FR-013**: The header MUST read "<Classifier> prediction brought to you by FaceBreak", where
+- **FR-013**: The header MUST be drawn at the top start corner of the image (top left in
+  left-to-right locales, top right in right-to-left locales), wrapped to the image width over as many
+  lines as needed, with "FaceBreak" at the end of its last line (native parity, `ShareUtils`). It MUST read "<Classifier> prediction brought to you by FaceBreak", where
   <Classifier> is the selected classifier's localized display name without any premium marker
   (003 FR-003; native's free-user "* " prefix), and the word "FaceBreak" is rendered in italics and never translated (native parity,
   inventory §4, §7).
 - **FR-014**: The composed image MUST carry 003's entertainment line (003 FR-029, verbatim and
-  localized) as a single line at the bottom edge, and, when the shared result is Ancestry, 003's
+  localized) at the bottom edge, and, when the shared result is Ancestry, 003's
   Ancestry line (003 FR-030) directly after it (placement per 003 FR-032), so the result is presented as entertainment wherever it is
-  forwarded (constitution, Technology & Platform Constraints).
+  forwarded (constitution, Technology & Platform Constraints). The disclaimer MUST be one line when it
+  fits; otherwise it shrinks to fit the image width down to the minimum result-text size and then
+  wraps onto further lines. The result lines (FR-012) stack upward directly above the disclaimer
+  block.
 - **FR-015**: The header and disclaimer MUST remain legible regardless of the user's box and text
-  colour settings, including on very light or very dark photos.
+  colour settings, including on very light or very dark photos: each is drawn in white on a black
+  band at 50% opacity spanning its text block. Header text is the same size as the result lines
+  (user font-size setting, 002 FR-024, scaled to the image, as native); disclaimer text is 75% of
+  that size.
 - **FR-016**: Header, result lines and disclaimer MUST NOT overlap one another and MUST lie entirely
   within the image bounds for every classifier's longest expected result.
-- **FR-017**: The composed image MUST be a single standard photo file (JPEG) that common messaging,
+- **FR-017**: The composed image MUST be a single standard photo file (JPEG, quality 100 as native)
+  whose pixel size equals the on-screen area that was shared (the live preview area or the still
+  screen's visible viewport, in device pixels, as native), in a format that common messaging,
   email and social apps on both platforms accept, with no location or other metadata copied from
   the source photo or device.
 - **FR-018**: The layout of the composed image MUST be produced as a platform-free description
@@ -281,6 +301,11 @@ result, tap Share, assert the failure message is visible and the result is still
 - **FR-028**: The recording share fake (FR-024) MUST exist only in test and development builds and
   MUST be selectable only through 001's launch arguments; 001's `release-guard` check MUST be
   extended to fail if a production build contains it.
+
+**Other interactions**
+
+- **FR-029**: Tapping Share MUST count as a non-classifier interaction that resets the in-app review
+  streak (007 FR-071; native `Review.resetLaunchInAppReviewCount`), whatever the share outcome.
 
 ### Key Entities
 
@@ -356,8 +381,6 @@ result, tap Share, assert the failure message is visible and the result is still
   header already brands the image. Revisit only if store-listing links become a goal.
 - The disclaimer wording comes from 003 (FR-029, and FR-030 for Ancestry); this spec only places
   it on the image. There is no separate "short form".
-- The composed image is at least the resolution of the displayed frame or visible view, with text
-  sized relative to the image so it stays legible; the exact output size is a plan decision.
 - On iOS, "Share" uses the standard system share sheet with its default set of actions; the app does
   not exclude actions (such as Save Image) that the user chooses themselves. A user explicitly
   saving via the sheet is a user-initiated share, not the app saving to the library.

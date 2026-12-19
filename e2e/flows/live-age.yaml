@@ -18,14 +18,23 @@ tags:
     visible:
       id: main-screen
     timeout: 60000
-# Step 2: SC-001's CI bound, 5 s after the screen shows.
+# Step 2: SC-001's CI bound: the first result within 5 s of the first frame containing a face.
+# first-result-ms is that interval (LiveMetrics, first face frame to first lines). Maestro shortens
+# a wait's timeout by the time since its last interaction, so a 5000 ms wait here failed with the
+# result on screen on the slow 16 KB emulator (005 research A-36); the bound is asserted on the
+# metric instead, as still-gallery.yaml does for 004.
 - extendedWaitUntil:
     visible:
       id: live-result
       text: ".*Apparent age.*"
-    timeout: 5000
+    timeout: 30000
 - assertVisible:
     id: face-box
+- copyTextFrom:
+    id: first-result-ms
+- assertTrue:
+    condition: ${Number(maestro.copiedText) < 5000}
+    label: first face frame → first result within 5 s (SC-001 CI bound)
 # Step 3 (US5): screen readers get the result. live-result is one accessible element whose label is
 # the accessible text ("Age. Apparent age: …"), which is what Maestro reads on both platforms (the
 # line elements are hidden inside it on iOS).

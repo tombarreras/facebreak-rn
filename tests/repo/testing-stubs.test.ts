@@ -100,3 +100,30 @@ describe('004 test-only surfaces', () => {
     expect(readFileSync(stub, 'utf8')).not.toContain(marker);
   });
 });
+
+// 005 contracts/test-launch.md § Test-only surface (FR-024, FR-028): the recording share target and
+// its diagnostics are one surface; the marker is in the target module, and neither stub has it.
+describe('005 test-only surface recording-share-target', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'scripts', 'verify', 'release-guard', 'surfaces.json'), 'utf8')) as {
+    surfaces: { name: string; spec: string; requirement: string; markers: string[]; modules: string[] }[];
+  };
+  const marker = 'FACEBREAK_RECORDING_SHARE_TARGET';
+  const modules = ['recording-share-target.ts', 'share-test-diagnostics.tsx'];
+
+  it('is registered with its requirement, marker and both modules', () => {
+    expect(registry.surfaces.find((s) => s.name === 'recording-share-target')).toMatchObject({
+      spec: '005-share-result',
+      requirement: '005 FR-024, FR-028',
+      markers: [marker],
+      modules,
+    });
+    expect(readFileSync(join(testingDir, 'recording-share-target.ts'), 'utf8')).toContain(`'${marker}'`);
+  });
+
+  it.each(modules)('%s has a stub with the same exports and without the marker', (module) => {
+    const stub = join(stubDir, module);
+    expect(existsSync(stub)).toBe(true);
+    expect(readFileSync(stub, 'utf8')).not.toContain(marker);
+    expect(runtimeExports(stub)).toEqual(runtimeExports(join(testingDir, module)));
+  });
+});

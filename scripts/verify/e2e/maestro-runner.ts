@@ -17,6 +17,22 @@ export const FLOW_TIMEOUT_MS = 3 * 60_000;
  */
 export const IOS_FLOW_TIMEOUT_MS = 6 * 60_000;
 export const MAX_ATTEMPTS = 2;
+/**
+ * Maestro lost its connection to the device or its on-device driver: the flow's own steps did not
+ * fail. In run 50467453389 the first flow's two attempts both died this way within 250 ms of
+ * starting, while adb itself worked and every later flow passed (005 research A-37).
+ */
+export const DEVICE_LOST = /device offline|DeviceServerDiedException|Device server died/i;
+
+/** Whether an attempt failed because Maestro lost the device, from its output or commands.json. */
+export function lostDevice(output: string, commands: unknown): boolean {
+  if (DEVICE_LOST.test(output)) return true;
+  try {
+    return commands !== undefined && DEVICE_LOST.test(JSON.stringify(commands));
+  } catch {
+    return false;
+  }
+}
 
 export function flowTimeoutMs(platform: 'android' | 'ios'): number {
   return platform === 'ios' ? IOS_FLOW_TIMEOUT_MS : FLOW_TIMEOUT_MS;
@@ -39,6 +55,10 @@ export interface FlowRunnerDeps {
   readonly readCommands?: (attemptDir: string) => unknown;
   /** Called once before each retry, never before the first attempt (010 A-38). */
   readonly beforeRetry?: () => Promise<void>;
+  /** Number of the first attempt (default 1); a deferred retry continues the numbering (A-37). */
+  readonly firstAttempt?: number;
+  /** Attempts to run (default MAX_ATTEMPTS). */
+  readonly attempts?: number;
 }
 
 export interface FlowOutcome {
@@ -50,6 +70,8 @@ export interface FlowOutcome {
   readonly dir: string;
   /** One entry per attempt (010 R-5, data-model.md "Flow attempt timing"). */
   readonly timings: readonly FlowAttemptTiming[];
+  /** True when the flow failed and every attempt failed because Maestro lost the device (A-37). */
+  readonly deviceLost?: boolean;
 }
 
 /** The first `commands-*.json` (Maestro 2.12: `commands.json`, 010 A-36) under the attempt folder, parsed; undefined when absent or unreadable (A-12). */
@@ -94,9 +116,12 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
   let lastReason = '';
   const now = deps.now ?? Date.now;
   const timings: FlowAttemptTiming[] = [];
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  const first = deps.firstAttempt ?? 1;
+  const last = first + (deps.attempts ?? MAX_ATTEMPTS) - 1;
+  let allLost = true;
+  for (let attempt = first; attempt <= last; attempt++) {
     const attemptDir = join(dir, `attempt-${attempt}`);
-    if (attempt > 1 && deps.beforeRetry) await deps.beforeRetry();
+    if (attempt > first && deps.beforeRetry) await deps.beforeRetry();
     const recording = deps.startRecording(attemptDir);
     let result: CommandResult;
     const startedMs = now();
@@ -113,7 +138,8 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
     }
     const durationMs = Math.max(0, Math.round(endedMs - startedMs));
     const passed = result.exitCode === 0 && !result.timedOut;
-    const phases = flowPhases((deps.readCommands ?? readMaestroCommands)(attemptDir), durationMs, startedMs);
+    const commands = (deps.readCommands ?? readMaestroCommands)(attemptDir);
+    const phases = flowPhases(commands, durationMs, startedMs);
     timings.push({
       attempt,
       startedAt: new Date(startedMs).toISOString(),
@@ -124,11 +150,12 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
     if (passed) {
       return attempt === 1
         ? { flow, status: 'pass', attempts: 1, dir, timings }
-        : { flow, status: 'flaky', attempts: attempt, reason: `${flow}.yaml passed on retry ${attempt}/${MAX_ATTEMPTS}`, dir, timings };
+        : { flow, status: 'flaky', attempts: attempt, reason: `${flow}.yaml passed on retry ${attempt}/${last}`, dir, timings };
     }
+    if (result.timedOut || !lostDevice(result.output, commands)) allLost = false;
     lastReason = result.timedOut ? `timed out after ${Math.round((deps.timeoutMs ?? FLOW_TIMEOUT_MS) / 60_000)}m` : result.spawnError ? `maestro could not start: ${result.spawnError}` : failingStep(result.output);
   }
-  return { flow, status: 'fail', attempts: MAX_ATTEMPTS, reason: `${flow}.yaml: ${lastReason}`, dir, timings };
+  return { flow, status: 'fail', attempts: last, reason: `${flow}.yaml: ${lastReason}`, dir, timings, ...(allLost ? { deviceLost: true } : {}) };
 }
 
 /** Combines the flow outcomes into one check result: any fail fails, else any flaky is flaky. */

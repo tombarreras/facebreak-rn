@@ -24,12 +24,14 @@ describe('planRun', () => {
       'permissions-android': 'fast mode',
       'golden-android': 'fast mode',
       'golden-still-android': 'fast mode',
+      'golden-share-android': 'fast mode',
       'e2e-android': 'fast mode',
       'e2e-android-16kb': 'fast mode',
       'build-ios': 'fast mode',
       'permissions-ios': 'fast mode',
       'golden-ios': 'fast mode',
       'golden-still-ios': 'fast mode',
+      'golden-share-ios': 'fast mode',
       'e2e-ios': 'fast mode',
     });
     expect(toRun(plan)).toEqual(['typecheck', 'lint', 'core-boundary', 'unit', 'release-guard', 'secrets', 'golden-preflight']);
@@ -42,6 +44,7 @@ describe('planRun', () => {
       'permissions-ios': 'iOS unavailable on this host',
       'golden-ios': 'iOS unavailable on this host',
       'golden-still-ios': 'iOS unavailable on this host',
+      'golden-share-ios': 'iOS unavailable on this host',
       'e2e-ios': 'iOS unavailable on this host',
     });
     expect(toRun(plan)).toContain('e2e-android');
@@ -113,7 +116,7 @@ describe('planRun --job (009 contracts/verify-cli-amendments.md)', () => {
 
   it('--job ios selects the iOS checks with platform ios', () => {
     const plan = planRun({ mode: 'full', host: mac, job: 'ios' });
-    expect(toRun(plan)).toEqual(['build-ios', 'permissions-ios', 'golden-ios', 'golden-still-ios', 'e2e-ios']);
+    expect(toRun(plan)).toEqual(['build-ios', 'permissions-ios', 'golden-ios', 'golden-still-ios', 'golden-share-ios', 'e2e-ios']);
     expect(plan.platform).toBe('ios');
   });
 

@@ -91,3 +91,25 @@ describe('AppServices', () => {
     expect(services.selection.selectedId).toBe('age');
   });
 });
+
+describe('AppServices interactions (005 FR-029, A-17; tasks T017)', () => {
+  afterEach(() => resetAppServices());
+
+  it('is an InteractionSink shared by both screens; a call only counts (no-op until 007)', () => {
+    const d = deps();
+    const services = getAppServices(() => createAppServices(d));
+    const listener = jest.fn();
+    services.interactions.subscribe(listener);
+    expect(services.interactions.get()).toBe(0);
+    const sink: { nonClassifierInteraction(): void } = services.interactions;
+    sink.nonClassifierInteraction();
+    sink.nonClassifierInteraction();
+    expect(services.interactions.get()).toBe(2);
+    expect(listener).toHaveBeenCalledTimes(2);
+    // Nothing else reacts: no premium request, no model load, no premium screen.
+    expect(services.premiumRequests.get()).toBe(0);
+    expect(d.loadModel).not.toHaveBeenCalled();
+    expect(d.openPremium).not.toHaveBeenCalled();
+    expect(getAppServices(() => createAppServices(deps())).interactions).toBe(services.interactions);
+  });
+});

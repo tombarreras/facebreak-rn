@@ -1,6 +1,6 @@
 // The still screen (004 contracts/still-screen.md; tasks T047, T057, T067, T074) with React Native
 // Testing Library, the still-image module mock, a fake file system and fake ports.
-import type { LiveSettings, SettingsSource } from '@facebreak/core';
+import type { LiveSettings, SettingsSource, ShareRequest, ShareSnapshot, ShareTarget } from '@facebreak/core';
 import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -9,7 +9,14 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import type { ReactElement } from 'react';
 
+import type { ShareScriptStep } from '../../adapters/launch-args';
+import type { ShareComposer } from '../../adapters/share/share-composer';
+import { countShareFiles, SHARE_FILES } from '../../adapters/share/share-files';
 import { FAKE_CACHE_ROOT, fakeFs } from '../../adapters/still/fake-file-system';
+import { createShareTestSetup } from '../../testing/recording-share-target';
+import { InteractionCounter } from '../app-services';
+import { createShareServices } from '../share/share-services';
+import type { ShareEnvironment } from '../share/share-environment';
 import { StillScreen } from './StillScreen';
 import { FACE, mock, pickedImage, settle, stillHarness, VIEW } from './test-support/still-env';
 import type { StillHarness } from './test-support/still-env';
@@ -509,5 +516,204 @@ describe('StillScreen (part 4, US4)', () => {
       await Promise.resolve();
     });
     expect(boxLine()).toMatchObject({ borderColor: '#0000FF' });
+  });
+});
+
+// 005 contracts/share-ui.md § Still screen (US1; FR-005, FR-007, FR-009, FR-022, FR-029; tasks T042).
+describe('StillScreen share (005 US1)', () => {
+  function shareEnv(outcome: 'completed' | 'cancelled' = 'completed') {
+    const compose = jest.fn((_snapshot: ShareSnapshot, token: number) => Promise.resolve(`${FAKE_CACHE_ROOT}share/${token}.jpg`));
+    const share = jest.fn((_request: ShareRequest) => Promise.resolve(outcome));
+    const clear = jest.fn();
+    const remove = jest.fn();
+    const noteTap = jest.fn();
+    const interactions = { nonClassifierInteraction: jest.fn() };
+    const env: ShareEnvironment = {
+      composer: { compose },
+      target: { share },
+      files: { pathFor: (token) => `${FAKE_CACHE_ROOT}share/${token}.jpg`, clear, delete: remove, count: () => 0 },
+      interactions,
+      noteTap,
+    };
+    return { env, compose, share, clear, remove, noteTap, interactions };
+  }
+
+  it('Share is last in the bar, labelled, and enabled with a result shown', async () => {
+    const s = shareEnv();
+    await openWith(stillHarness({ share: s.env }));
+    const ids = screen.getAllByTestId(/^(bar-live|bar-gallery|bar-take-picture|classifier-picker|bar-share)$/).map((n) => n.props.testID as string);
+    expect(ids).toEqual(['bar-live', 'bar-gallery', 'bar-take-picture', 'classifier-picker', 'bar-share']);
+    const button = screen.getByTestId('bar-share');
+    expect(button.props.accessibilityLabel).toBe('Share');
+    expect(button.props.accessibilityState).toMatchObject({ disabled: false, busy: false });
+  });
+
+  it('a tap builds the snapshot of what is displayed, synchronously, and hands one image off', async () => {
+    const s = shareEnv();
+    const h = stillHarness({ share: s.env });
+    await openWith(h);
+    const before = h.controller.store.getState();
+    const runs = h.run.mock.calls.length;
+    const lines = h.controller.store.getState().outcome;
+    let composedAtTap = false;
+    s.compose.mockImplementationOnce((_snapshot, token) => {
+      // Called from the tap handler itself: no render or effect ran between the tap and the snapshot (FR-005).
+      composedAtTap = true;
+      return Promise.resolve(`${FAKE_CACHE_ROOT}share/${token}.jpg`);
+    });
+    await fireEvent.press(screen.getByTestId('bar-share'));
+    expect(composedAtTap).toBe(true);
+    expect(s.compose).toHaveBeenCalledTimes(1);
+    const snapshot = s.compose.mock.calls[0]?.[0];
+    expect(snapshot).toMatchObject({
+      source: 'still',
+      viewSize: VIEW,
+      pixelRatio: 1,
+      viewport: before.viewport,
+      classifierId: before.classifierId,
+      classifierName: 'Age',
+      headerTemplate: EN('share.header'),
+      direction: 'ltr',
+      image: { path: before.image?.path, width: before.image?.width, height: before.image?.height },
+    });
+    expect(snapshot?.lines.length).toBeGreaterThan(0);
+    expect(snapshot?.lines.join(' ')).toMatch(/Apparent age: 35/);
+    if (lines?.type === 'face') expect(snapshot && 'frameSize' in snapshot ? snapshot.frameSize : null).toEqual(lines.frameSize);
+    expect(s.noteTap).toHaveBeenCalledWith(null);
+    await settle();
+    expect(s.share).toHaveBeenCalledTimes(1);
+    expect(s.share).toHaveBeenCalledWith({ fileUri: `${FAKE_CACHE_ROOT}share/1.jpg`, mimeType: 'image/jpeg', chooserTitle: EN('share.chooserTitle') });
+    expect(s.interactions.nonClassifierInteraction).toHaveBeenCalledTimes(1);
+    // Nothing on the screen changed and nothing was classified again (FR-009).
+    expect(h.controller.store.getState()).toEqual(before);
+    expect(h.run.mock.calls.length).toBe(runs);
+    expect(screen.getByTestId('still-result')).toHaveTextContent(/Apparent age: 35/);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false, busy: false });
+  });
+
+  it('a cancelled share shows no message (US1 AC4, FR-022)', async () => {
+    const s = shareEnv('cancelled');
+    await openWith(stillHarness({ share: s.env }));
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    await settle();
+    expect(s.share).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('share-failed')).toBeNull();
+    expect(s.remove).not.toHaveBeenCalled();
+  });
+
+  it('Share is disabled while no result is shown (no face), and a tap does nothing', async () => {
+    const s = shareEnv();
+    const h = stillHarness({ share: s.env });
+    h.detect.mockResolvedValue([]);
+    await openWith(h);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    await settle();
+    expect(s.compose).not.toHaveBeenCalled();
+    expect(s.interactions.nonClassifierInteraction).not.toHaveBeenCalled();
+  });
+});
+
+// 005 US3 on the still screen (tasks T061; FR-003, A-10).
+describe('StillScreen share availability (005 US3)', () => {
+  const inert = (): ShareEnvironment & { compose: jest.Mock } => {
+    const compose = jest.fn(() => Promise.resolve(`${FAKE_CACHE_ROOT}share/1.jpg`));
+    return {
+      compose,
+      composer: { compose },
+      target: { share: () => Promise.resolve('completed') },
+      files: { pathFor: (t) => `${FAKE_CACHE_ROOT}share/${t}.jpg`, clear: () => undefined, delete: () => undefined, count: () => 0 },
+      interactions: { nonClassifierInteraction: () => undefined },
+    };
+  };
+
+  it('with camera permission denied, Share still works for a loaded image (US3 AC1)', async () => {
+    const s = inert();
+    await openWith(stillHarness({ share: s, permission: { status: 'denied' } }));
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false });
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    await settle();
+    expect(s.compose).toHaveBeenCalledTimes(1);
+  });
+
+  it('while loading, and after a failed analysis, Share is disabled and inert (A-10)', async () => {
+    const s = inert();
+    const h = stillHarness({ share: s });
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} />));
+    await settle();
+    await layout();
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    expect(s.compose).not.toHaveBeenCalled();
+    h.detect.mockRejectedValueOnce(new Error('detector'));
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    expect(screen.getByTestId('still-analysis-unavailable')).toBeTruthy();
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    expect(s.compose).not.toHaveBeenCalled();
+    // A result shown: enabled.
+    await act(async () => fireEvent.press(screen.getByTestId('still-analysis-retry')));
+    await settle();
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false });
+  });
+});
+
+// 005 US4 on the still screen with the recording target and the fake file system (tasks T066;
+// FR-023, FR-025, FR-026, SC-004).
+describe('StillScreen share failures (005 US4)', () => {
+  const writingComposer: ShareComposer = {
+    compose: (_snapshot, token) => {
+      const uri = SHARE_FILES.pathFor(token);
+      fakeFs.files.set(uri, new Uint8Array([0xff, 0xd8, 0xff]));
+      return Promise.resolve(uri);
+    },
+  };
+  const system: ShareTarget = { share: () => Promise.resolve('completed') };
+
+  async function openWithScript(script: ShareScriptStep[]) {
+    const services = createShareServices(createShareTestSetup(script, system), new InteractionCounter(), writingComposer);
+    const h = stillHarness({ share: services.environment });
+    await openWith(h);
+    return { h, services };
+  }
+
+  async function tapShare() {
+    await act(async () => fireEvent.press(screen.getByTestId('bar-share')));
+    await settle();
+  }
+
+  it('fail: the banner once, result and viewport unchanged, no file left', async () => {
+    const { h, services } = await openWithScript(['fail']);
+    const before = h.controller.store.getState();
+    await tapShare();
+    expect(screen.getByTestId('share-failed')).toHaveTextContent('Failed to share image');
+    expect(screen.getAllByTestId('share-failed')).toHaveLength(1);
+    expect(services.recorder?.getSnapshot().outcome).toBe('failed');
+    expect(h.controller.store.getState()).toEqual(before);
+    expect(screen.getByTestId('still-result')).toHaveTextContent(/Apparent age: 35/);
+    expect(countShareFiles()).toBe(0);
+  });
+
+  it('compose-fail: the banner once, the partial file removed, no file left, no hand-off', async () => {
+    const { services } = await openWithScript(['compose-fail']);
+    await tapShare();
+    expect(screen.getByTestId('share-failed')).toBeTruthy();
+    expect(services.recorder?.getSnapshot().count).toBe(0);
+    expect(countShareFiles()).toBe(0);
+    expect([...fakeFs.files.keys()].some((k) => k.includes('/share/'))).toBe(false);
+  });
+
+  it('ten consecutive shares with mixed outcomes leave at most one file after each (SC-004)', async () => {
+    const script: ShareScriptStep[] = ['complete', 'fail', 'cancel', 'compose-fail', 'complete', 'complete', 'fail', 'cancel', 'complete', 'compose-fail'];
+    const { services } = await openWithScript(script);
+    for (let n = 0; n < script.length; n += 1) {
+      await tapShare();
+      expect(countShareFiles()).toBeLessThanOrEqual(1);
+    }
+    expect(services.interactions.get()).toBe(10);
+    expect(countShareFiles()).toBe(0);
+    await tapShare();
+    expect(countShareFiles()).toBe(1);
   });
 });

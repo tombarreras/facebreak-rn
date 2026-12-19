@@ -9,6 +9,7 @@ import type { GoldenPlatform, TimingsFile } from '@facebreak/core';
 import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
+import type { FlowOutcome, FlowRunnerDeps } from '../e2e/maestro-runner.ts';
 import { combineFlows, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 
@@ -42,6 +43,24 @@ export const PAGE_SIZE_16KB = 16384;
 /** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
 export const TIMINGS_FILE = 'timings.json';
 
+/**
+ * FACEBREAK_E2E_SHARD="k/n": the main Android lane runs as n CI jobs, the k-th running every n-th flow
+ * from the k-th, so each job fits the 30-minute limit (001 SC-003; 005 A-40). Undefined when unset.
+ */
+export function parseShard(value: string | undefined): { index: number; count: number } | undefined {
+  if (value === undefined || value.trim() === '') return undefined;
+  const match = /^(\d+)\/(\d+)$/.exec(value.trim());
+  const index = Number(match?.[1]);
+  const count = Number(match?.[2]);
+  if (!match || count < 1 || index < 1 || index > count) throw new Error(`FACEBREAK_E2E_SHARD must be k/n with 1 <= k <= n, got ${JSON.stringify(value)}`);
+  return { index, count };
+}
+
+/** The flows of one shard: every count-th flow, starting at the index-th. */
+export function shardFlows(flows: readonly string[], shard: { index: number; count: number } | undefined): string[] {
+  return shard ? flows.filter((_, i) => i % shard.count === shard.index - 1) : [...flows];
+}
+
 export function listFlows(repoRoot: string): string[] {
   const dir = join(repoRoot, 'e2e', 'flows');
   if (!existsSync(dir)) return [];
@@ -70,7 +89,15 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
     const maestro = await findMaestro(ctx);
     if (!maestro) return { status: 'fail', reason: MAESTRO_INSTALL_HELP };
     const all = listFlows(ctx.repoRoot);
-    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : all;
+    let shard: { index: number; count: number } | undefined;
+    try {
+      // The 16 KB lane is one job; only the main lane is sharded.
+      shard = options.tag ? undefined : parseShard(ctx.env.FACEBREAK_E2E_SHARD);
+    } catch (error) {
+      return { status: 'fail', reason: error instanceof Error ? error.message : String(error) };
+    }
+    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : shardFlows(all, shard);
+    if (shard) ctx.log(`[e2e-${platform}] shard ${shard.index}/${shard.count}: ${flows.length} of ${all.length} flows\n`);
     if (flows.length === 0) return { status: 'fail', reason: options.tag ? `no flows tagged ${options.tag}` : 'no flows found in e2e/flows/' };
     const driver = makeDriver(ctx);
     try {
@@ -91,20 +118,32 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
       }
     }
     const platformDir = join(ctx.artifactsDir, 'e2e', options.dirName ?? platform);
-    const outcomes = [];
-    for (const [index, flow] of flows.entries()) {
+    const outcomes: FlowOutcome[] = [];
+    const flowDeps = (index: number): FlowRunnerDeps => {
       // 010 R-5 option a: on iOS the first flow installs Maestro's XCTest driver; later flows keep it.
       const extraArgs = [...(options.tag ? ['--include-tags', options.tag] : []), ...(platform === 'ios' && index > 0 ? ['--no-reinstall-driver'] : [])];
-      outcomes.push(
-        await runFlow(flow, platformDir, {
-          maestro,
-          run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
-          startRecording: (dir) => driver.startRecording(dir),
-          ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
-          timeoutMs: flowTimeoutMs(platform),
-          ...(extraArgs.length > 0 ? { extraArgs } : {}),
-        }),
-      );
+      return {
+        maestro,
+        run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
+        startRecording: (dir) => driver.startRecording(dir),
+        ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
+        timeoutMs: flowTimeoutMs(platform),
+        ...(extraArgs.length > 0 ? { extraArgs } : {}),
+      };
+    };
+    for (const [index, flow] of flows.entries()) outcomes.push(await runFlow(flow, platformDir, flowDeps(index)));
+    // 005 A-37: a flow whose every attempt failed only because Maestro lost the device gets one more
+    // attempt after the other flows, once the device has recovered. Its steps must still pass.
+    for (const [index, outcome] of outcomes.entries()) {
+      if (outcome.status !== 'fail' || !outcome.deviceLost) continue;
+      if (driver.beforeRetry) await driver.beforeRetry();
+      const flow = flows[index] ?? '';
+      const deferred = await runFlow(flow, platformDir, { ...flowDeps(index), firstAttempt: outcome.attempts + 1, attempts: 1 });
+      const timings = [...outcome.timings, ...deferred.timings];
+      outcomes[index] =
+        deferred.status === 'fail'
+          ? { ...deferred, timings }
+          : { ...deferred, status: 'flaky', reason: `${deferred.flow}.yaml passed on a deferred retry ${deferred.attempts} after the device was lost`, timings };
     }
     const name = options.dirName ?? platform;
     // 010 R-5, contracts/flow-timings.md: per-attempt timings, inside the existing verify artifact.

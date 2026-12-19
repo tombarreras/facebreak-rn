@@ -1,7 +1,7 @@
 // What the live and still screens share (004 research §8): one classifier selection, one model
 // cache, one detector per performance mode and one premium-request count, created once per process
 // (module singleton) so a change on either screen applies on both (FR-018) and models load once.
-import type { Catalogue, Entitlements, Frame, LiveSettings, ModelName, OpenPremium, PreferenceStore, Rect, Scores } from '@facebreak/core';
+import type { Catalogue, Entitlements, Frame, InteractionSink, LiveSettings, ModelName, OpenPremium, PreferenceStore, Rect, Scores } from '@facebreak/core';
 import { MemoryPreferenceStore, SelectionController } from '@facebreak/core';
 
 /** A loaded model: one [1, 224, 224, 3] uint8 input in, scores per label out. */
@@ -75,6 +75,28 @@ export class PremiumRequestCounter {
   }
 }
 
+/**
+ * 005 FR-029, A-17: the review streak's non-classifier interactions (every Share tap). Nothing reacts
+ * to them until 007 connects the review streak, so in production a call has no effect; the count is
+ * what test builds show (`share-interactions`).
+ */
+export class InteractionCounter implements InteractionSink {
+  private count = 0;
+  private readonly listeners = new Set<() => void>();
+
+  readonly get = (): number => this.count;
+
+  readonly subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  };
+
+  readonly nonClassifierInteraction = (): void => {
+    this.count += 1;
+    for (const listener of [...this.listeners]) listener();
+  };
+}
+
 export interface AppServicesDeps {
   readonly catalogue: Catalogue;
   readonly entitlements: Entitlements;
@@ -90,6 +112,8 @@ export interface AppServices {
   readonly selection: SelectionController;
   readonly models: ModelCache;
   readonly premiumRequests: PremiumRequestCounter;
+  /** 005: Share taps for the review streak (FR-029); counted, no other effect until 007. */
+  readonly interactions: InteractionCounter;
   /** Reads the saved selection once; every later call returns the same promise. */
   startSelection(): Promise<string>;
   /** One detector per performance mode (FR-025). */
@@ -102,6 +126,7 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
   const selection = new SelectionController(deps.catalogue, deps.entitlements, deps.preferences ?? new MemoryPreferenceStore());
   const models = new ModelCache((name) => deps.loadModel(name));
   const premiumRequests = new PremiumRequestCounter();
+  const interactions = new InteractionCounter();
   const detectors = new Map<string, Detector>();
   let started: Promise<string> | null = null;
   return {
@@ -110,6 +135,7 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
     selection,
     models,
     premiumRequests,
+    interactions,
     startSelection: () => (started ??= selection.start()),
     createDetector(performanceMode) {
       let detector = detectors.get(performanceMode);
