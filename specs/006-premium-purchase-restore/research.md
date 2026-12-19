@@ -445,6 +445,12 @@ and the fake store only. The android job's two shards absorb the added time (abo
 - 2026-12-19, plan stage: confirmed `expo-file-system` 58.0.14 has `File.textSync()` and
   `File.move()`; Play Billing 9.2.1 is the newest on Google Maven (metadata updated 2026-12-08);
   `@expo/vector-icons` not needed for the indicator (native PNGs reused).
+- 2026-12-19, CI stage (T094): run 50536126664 on 275101b, `gate` PASS. Android shard 1 15m34s
+  (16 flows, 16 attempts), shard 2 12m30s (one flaky retry), 16 KB lane passed. iOS built the
+  test app with the StoreKit module; `golden-ios` timed out on launch and the rest on install
+  (failure kind `infra`), so the iOS premium flows did not run. The driver logged
+  `mShowDialogs=unreadable`: the flag is not in `dumpsys activity` on this image, so A-44's
+  dialog fix is unconfirmed beyond shard 1 passing without retries.
 
 ## Delegated reviews
 
