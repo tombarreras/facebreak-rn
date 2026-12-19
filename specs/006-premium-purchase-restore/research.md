@@ -1,5 +1,22 @@
 # Research: Premium Purchase & Restore
 
+Phase 0 of the plan. Decisions are numbered §1 to §14. Assumptions recorded during clarify keep
+their names (A1 to A5); plan-stage assumptions are A-6 onwards. Nothing in the Technical Context of
+[plan.md](plan.md) is left as NEEDS CLARIFICATION.
+
+Sources read: spec.md; specs/native-app-inventory.md §1, §2, §5; native `BillingHandler.kt`,
+`Premium.kt`, `Security.java`, `PremiumStatus.kt`, `PremiumStatusActivity.kt`,
+`activity_premium_status.xml`, `strings.xml` (premium and message strings), `app/build.gradle`
+(Play Billing 8.0.0, `BASE64_ENCODED_PUBLIC_KEY` from `local.properties`); the 002, 003, 004 and 005
+plans, research and contracts; the current code (`packages/core/src/classifiers/entitlements.ts`,
+`picker.ts`, `preferences/selection.ts`, `live/screen-state.ts` top bar, `i18n/messages.ts`;
+`src/ui/app-services.ts`, `src/ui/live/*`, `src/ui/still/use-still-session.ts`;
+`src/testing/test-entitlement.ts`, `test-catalogue.ts` and their stubs; `src/adapters/launch-args.ts`,
+`storage/file-preferences.ts`; `app.config.ts`; `metro.config.js`; the release guard and its
+`surfaces.json`; the `permissions` check); `expo-file-system` 58.0.14 type declarations (`textSync`,
+`move`); Google Maven metadata for `com.android.billingclient:billing`; npm metadata for `expo-iap`
+6.7.4 and `react-native-iap` 17.6.3.
+
 ## Assumptions
 
 Recorded during the unattended clarify stage (2026-12-19). Each is also in spec.md under
@@ -21,6 +38,283 @@ Clarifications, Session 2026-12-19.
   "declined" only for an explicit payment failure; everything else is "error". Source: the
   clarify skill's recommended option (native logged these without a message).
 
+Plan-stage assumptions (2026-12-19, unattended plan stage):
+
+- **A-6 A local Expo module, not an IAP library** (§1). The store adapters are a fourth local
+  module, `modules/store-billing`, over Play Billing and StoreKit 2. `expo-iap` and
+  `react-native-iap` ship optional verification against a hosted non-store service and other stores'
+  code paths, which FR-003 and the constitution's network rule forbid in the binary even if unused,
+  and they hide the response codes FR-016 needs to group.
+- **A-7 Play Billing Library 9.2.1** (§2), the newest stable release on Google Maven (native used
+  8.0.0). If an API this plan uses has moved in 9.x, the implement stage pins the newest 8.x
+  (8.3.0) instead and records it here; nothing outside the Kotlin file changes.
+- **A-8 Android refunds have no push** (§3). Play does not notify an app of a refund or a
+  revocation; a refunded purchase just stops being listed. On Android, refunds are therefore
+  handled by the FR-008 two-session rule. Explicit revocation (US7 AC1) comes from iOS
+  (`revocationDate`, Family Sharing stopped) and from the fake store.
+- **A-9 iOS pending resolves by transaction or after 24 hours** (§4). StoreKit 2 never lists a
+  pending (Ask to Buy) purchase and never reports a decline. On a store that cannot list pending
+  purchases, a not-owned answer does not end pending until 24 hours after it began, which is when
+  Apple expires an Ask to Buy request; then it becomes free with the "didn't go through" message
+  (FR-009 "expired"). An approved request arrives as a verified transaction and becomes premium.
+  Android lists pending purchases, so there a successful query without it ends pending at once
+  (native parity).
+- **A-10 The cache file is separate and read synchronously** (§6). `entitlement.json` in the
+  document directory, read with `File.textSync()` while the main screen's environment is built, so
+  the first frame already has the cached status (FR-006, SC-002). It is not stored in
+  `preferences.json`, whose reads are asynchronous and which 007 owns.
+- **A-11 Acknowledge after the write settles** (§7). FR-017 says "only after the entitlement has
+  been recorded". The controller awaits the cache write and then acknowledges even if the write
+  failed: a failed write is a local I/O problem, and an unacknowledged Play purchase is refunded
+  automatically after three days, which would cost the user their purchase.
+- **A-12 The Play public key goes into the Android manifest at prebuild** (§8). `app.config.ts`
+  adds a `<meta-data>` entry from the `FACEBREAK_PLAY_PUBLIC_KEY` environment variable in a config
+  plugin mod. The mod throws for the production variant when the variable is missing or not a valid
+  base64 RSA key, so `expo prebuild` (and therefore every production build) fails, while
+  `expo export` (the release guard's production bundle, which never runs mods) is unaffected. Test
+  and development builds may omit it: with no key every real-store Android purchase is reported as
+  unverified, which never grants premium.
+- **A-13 Package and product checks in the core** (§5). Kotlin checks only the RSA signature
+  (`SHA1withRSA`, as native `Security.java`). The core parses the signed JSON and checks the product
+  ID, the package name (passed in from the module's `packageName`) and the purchase state, so those
+  rules have Jest tests.
+- **A-14 Test builds use the fake store by default** (§10). `store` launch argument: `fake` (default
+  in the test variant) or `real` (default in the development variant). Production always uses the
+  real store; the fake is stubbed out.
+- **A-15 `entitlement` stays as a shorthand** (§10). 003's `entitlement=free|pending|premium` now
+  scripts the fake store and seeds the cache to match (`free` clears it), so existing flows
+  (`classifiers-premium`, `classifier-persistence`, `classifiers-parity`, `still-reclassify`) keep
+  their meaning, including a relaunch with `entitlement: free` and no `clearState`. The 003
+  `test-entitlement` surface is replaced by the `fake-store` surface; its tests move to the fake
+  store's tests, which cover the same cases plus 006's.
+- **A-16 The downgrade message names Age only when it switched** (§9). Losing premium always shows
+  one brief message on the camera screen ("Premium is no longer active…"). When a premium classifier
+  was selected, the message also says FaceBreak switched to Age (FR-010). Both are announced once,
+  politely (FR-035).
+- **A-17 Main-screen notices show on live or still, once** (§9). The camera-screen messages (FR-009
+  pending failed, FR-010 lost) are queued in the controller and consumed by the first of the live or
+  still screen to be focused, so a user on the still screen also sees why their classifier changed.
+  When the Premium screen is open, the pending-failed message is its outcome message instead.
+- **A-18 Native premium icons are reused** (§11). `ic_free`, `ic_premium` and `ic_premium_pending`
+  from the native app (mdpi→@1x, xhdpi→@2x, xxhdpi→@3x) become `assets/images/premium/`. The
+  crown on the product card is `ic_premium`, as native. They are the maintainer's own artwork.
+- **A-19 Retry interval is a test argument** (§10). The 60-second retry (FR-012) is a constant in
+  production; test builds may shorten it with `storeRetrySeconds` so US1 AC3 runs in a Maestro
+  budget.
+- **A-20 "Already owned" is confirmed by a query** (§7). An already-owned purchase result starts an
+  owned query. A verified owned `premium` gives premium and the "already own, restored" message; any
+  other answer gives the "error" message, because the store contradicted itself.
+- **A-21 Product details retry** (§7). Product details are loaded at launch and each time the
+  Premium screen opens, and every 60 s while the Premium screen is open without them (native retried
+  every 60 s too). Without them, Purchase is disabled with the "unavailable" reason; Restore stays.
+- **A-22 Queries continue while premium** (§7). The FR-011 query schedule applies to every
+  status, including premium (native queried on resume only while free); otherwise refunds and account
+  changes would never be seen on Android.
+- **A-23 Product name and description are the app's** (D4). `premium.product.name` and
+  `premium.product.description`; the store's own title is never shown.
+- **A-24 Restore on iOS calls `AppStore.sync()`** (§4). Apple requires the restore control to sync
+  with the App Store, which may ask the user to sign in; on Android, Restore is an owned-purchase
+  query.
+
+## §1 Store library
+
+**Decision**: a local Expo module `modules/store-billing` (Kotlin over Play Billing, Swift over
+StoreKit 2) with one small JS API (contracts/store-billing-module.md), wrapped by a core
+`StorePort` (contracts/premium-core.md). No npm IAP dependency.
+
+**Rationale**:
+- FR-003 and the constitution allow network access only to the stores' purchase APIs. `expo-iap`
+  6.7.4 and `react-native-iap` 17.6.3 bundle OpenIAP's optional hosted verification and other
+  stores (Amazon, Horizon) as peer paths. Proving that unused code never calls out is harder than not
+  shipping it.
+- FR-016 needs Play response codes and the declined sub-response, and FR-018 needs the raw signed
+  JSON and signature on Android and the StoreKit 2 `VerificationResult` on iOS. The libraries
+  normalise or drop some of these.
+- The project already has three local modules (`face-detector`, `still-image`, `share-image`) with
+  mocks and CI builds; a fourth follows the same pattern. `react-native-iap` also pins
+  `react-native-nitro-modules` (>= 0.36.5), which vision-camera already pins at 0.37.2; avoiding a
+  second consumer avoids version coupling.
+- Neither Play Billing nor StoreKit adds a `.so`, so the 16 KB check is unaffected.
+
+**Alternatives considered**: `expo-iap` (above); `react-native-iap` (above, plus Nitro coupling);
+RevenueCat `react-native-purchases` (a non-store backend: forbidden by FR-003).
+
+## §2 Android: Play Billing
+
+**Decision**: `com.android.billingclient:billing:9.2.1` (A-7) in `modules/store-billing/android`.
+- `BillingClient` with `enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())`
+  (FR-026) and automatic service reconnection; one client per process.
+- Query: `queryPurchasesAsync(INAPP)`; product: `queryProductDetailsAsync` for `premium`
+  (`oneTimePurchaseOfferDetails.formattedPrice` and `priceCurrencyCode`).
+- Purchase: `launchBillingFlow`; results arrive in `PurchasesUpdatedListener` and are returned to the
+  JS promise of the pending `purchase()` call, or emitted as `purchasesUpdated` when no call is
+  waiting (a pending purchase completing later, FR-011).
+- Each purchase is reported with `originalJson`, `signature`, `signatureValid` (RSA check against the
+  manifest key, A-12, A-13), `purchaseState`, `isAcknowledged` and `purchaseToken`.
+- Acknowledge: `acknowledgePurchase(token)`. No consume call exists in the module (FR-032).
+- Response code mapping (FR-016, A5): `USER_CANCELED` → canceled; `ITEM_ALREADY_OWNED` →
+  already-owned; `BILLING_UNAVAILABLE`, `FEATURE_NOT_SUPPORTED`, `ITEM_UNAVAILABLE` → unavailable;
+  an error whose sub-response is `PAYMENT_DECLINED_DUE_TO_INSUFFICIENT_FUNDS` → declined; everything
+  else (`ERROR`, `NETWORK_ERROR`, `SERVICE_DISCONNECTED`, `SERVICE_UNAVAILABLE`, `DEVELOPER_ERROR`,
+  unknown) → error. The module returns a `StoreFailure` code; the core does the grouping.
+
+**Alternatives considered**: keep 8.0.0 as native (older; Play's deprecation window forces an update
+within this app's life anyway); verify signatures in TypeScript (needs an RSA implementation in the
+core; `java.security` is the standard, audited path and matches native).
+
+## §3 Android refunds and revocation
+
+**Decision**: no explicit revocation on Android (A-8). A refunded or revoked purchase disappears
+from `queryPurchasesAsync`; the core's FR-008 rule removes premium after two sessions in a row.
+Voided-purchase notifications exist only server-side (Real-time Developer Notifications), which FR-003
+rules out.
+
+## §4 iOS: StoreKit 2
+
+**Decision**: StoreKit 2 in `modules/store-billing/ios` (Expo 58's minimum is iOS 16.4, StoreKit 2
+needs 15).
+- Product: `Product.products(for: ["premium"])` → `displayPrice` and
+  `priceFormatStyle.currencyCode`.
+- Purchase: `product.purchase()` → `.success(VerificationResult)`, `.userCancelled`, `.pending` (Ask to
+  Buy, FR-025). Errors: `Product.PurchaseError.purchaseNotAllowed`, `.productUnavailable`,
+  `StoreKitError.notAvailableInStorefront` → unavailable; `StoreKitError.networkError`, `.systemError`,
+  `.unknown` and the rest → error. iOS has no explicit "declined" result; that outcome comes only from
+  Android and the fake.
+- Query: `Transaction.currentEntitlements` filtered to `premium`, plus `Transaction.latest(for:)` to
+  report a `revocationDate` that happened while the app was closed as an explicit revocation.
+- Updates: a `Transaction.updates` task started at module load; also `Transaction.unfinished` at
+  connect, so a transaction interrupted by a crash is handled at next launch (spec Edge Cases).
+- Verification (FR-018): `.verified` → `platformVerified: true`; `.unverified` → `false`. No key.
+- Family Sharing (FR-024): `ownershipType == .familyShared` → source `family`; a revocation when
+  sharing stops arrives through `Transaction.updates` with `revocationDate`.
+- Finish: `transaction.finish()` after the core says so (FR-017).
+- Restore (A-24): `AppStore.sync()` then the query.
+- Pending cannot be listed (A-9): the module reports `capabilities.listsPending = false`.
+
+**Alternatives considered**: StoreKit 1 (`SKPaymentQueue`; deprecated, needs receipt parsing to
+verify, which means a key or a server).
+
+## §5 Verification (FR-018, FR-019)
+
+**Decision**: the module reports facts, the core decides (`verifyPurchase` in
+contracts/premium-core.md):
+- Android: verified when `signatureValid` and the signed JSON's `packageName` equals the module's
+  `packageName`, its product ID (`productId` or `productIds[]`) is `premium`, and its `purchaseState`
+  agrees with the reported state (0 purchased, 4 pending).
+- iOS: verified when `platformVerified` and `productId` is `premium`.
+- The fake reports a verification flag directly, scripted by `unverified`.
+
+Trade-off as in spec D6: bypassable on a rooted or jailbroken device; acceptable.
+
+## §6 Entitlement cache (FR-006)
+
+**Decision**: `entitlement.json` in `Paths.document`, `{ "version": 1, ... }` with the fields of
+data-model.md § EntitlementRecord. Read once, synchronously (A-10); unreadable, missing or malformed
+→ no record (first-launch behaviour, spec Edge Cases "cleared app data"). Writes go through one
+serialized chain, written to `entitlement.json.part` and moved over the old file so a crash never
+leaves half a record. Tamper resistance is not a goal (D6 trade-off).
+
+## §7 The entitlement controller
+
+**Decision**: a pure reducer `entitlementReducer(state, event, ctx) → { state, effects }` (status,
+streak, pending, busy, outcome message, notices, next query time) and a thin `PremiumController`
+class in the core that owns the reducer state, runs effects against the `StorePort`, the cache port
+and a clock/timer port, and notifies subscribers. Same shape as 005's `shareReducer` and 003's
+`SelectionController`. Effects: `persist`, `acknowledge(token)`, `query(reason)`, `loadProduct`,
+`purchase`, `restore`, `scheduleQuery(atMs)`, `notice`. Timers only run in the foreground (FR-012).
+
+**Rationale**: every rule in FR-004 to FR-012 is then a table of reducer cases in Jest
+(FR-034), and the adapters only translate.
+
+## §8 Play public key (FR-019)
+
+**Decision**: A-12. Environment variable `FACEBREAK_PLAY_PUBLIC_KEY` (base64 X.509 RSA public key as
+shown in Play Console). Manifest meta-data name
+`com.thomasjbarrerasconsulting.faces.PLAY_PUBLIC_KEY`. Validated in the mod (base64, decodes to an
+ASN.1 SEQUENCE). The key is public, never logged as secret, but kept out of the repository by
+FR-019; it lives in the release build service's environment (maintainer action before the first
+Play release, not needed for any CI job).
+
+**Alternatives considered**: `BuildConfig` field via Gradle (needs a Gradle mod for the app module;
+the manifest is simpler and already modified by `app.config.ts`); JS `extra` (would put the key into
+the JS bundle and let the JS side choose the key).
+
+## §9 Locked classifier, return and downgrade (FR-010, FR-027, FR-028)
+
+**Decision**:
+- `OpenPremium` gains the requested classifier: `(requestedId?: string) => void`. `AppServices.choose`
+  passes the locked ID; the indicator and Settings (007) pass none.
+- `PremiumController.open(requestedId)` records it; `close()` returns it if the status became premium
+  during the visit; the route calls `selection.premiumGranted(id)` (003 already added it).
+- On premium → free, the controller emits `lost`; `AppServices` calls `selection.entitlementLost()`
+  (003, does not overwrite the saved selection) and queues the notice with `switched` set when the
+  selection changed (A-16, A-17). A later regain calls `selection.entitlementsChanged()`, which
+  restores the saved premium classifier (003 FR-035).
+
+## §10 Fake store and test launch arguments (FR-030 to FR-033)
+
+**Decision**: `src/testing/fake-store.ts` (marker `FACEBREAK_FAKE_STORE`) implements `StorePort`
+from a `FakeStoreScript` parsed in the core (`parseFakeStoreScript`, like 004's
+`parseImageScript`). Its hidden controls (`src/testing/fake-store-controls.tsx`) fire the later events
+and `reset to free`. Production gets stubs that return the real store and render nothing. Arguments
+and test IDs: contracts/test-launch.md.
+
+## §11 UI
+
+**Decision**:
+- Route `app/premium.tsx` (expo-router Stack push), so the live camera is released while it is open
+  (002 FR-036, existing focus handling). Query on open (FR-011).
+- Indicator `src/ui/premium/PremiumIndicator.tsx` in the live screen's top start corner (002 FR-033),
+  through `topBarEntries` with `premium-status` added to `BUILT_FEATURES`. 44×44 touch target, icon
+  from A-18, accessible label per status.
+- Premium screen `src/ui/premium/PremiumScreen.tsx`: content of FR-021 in a scroll view, wrapping
+  text (long prices, RTL from 008); the outcome message in a live region (FR-035, 002 FR-042).
+- Notice banner `src/ui/premium/PremiumNoticeBanner.tsx` on the live and still screens (A-17), styled
+  like 005's `ShareFailedBanner`.
+
+## §12 Release guard and privacy checks (FR-032, SC-007)
+
+**Decision**:
+- Surface `fake-store` (`fake-store.ts`, `fake-store-controls.tsx`) replaces `test-entitlement`.
+- New repo test `tests/repo/premium-privacy.test.ts`: the store module's native sources contain no
+  consume or reset call (`consumeAsync`, `consumePurchase`, StoreKit test APIs); no IAP npm package
+  is a dependency; the only `premium` product ID constant is in the core; no `FACEBREAK_PLAY_PUBLIC_KEY`
+  value is committed (a base64 RSA key pattern in tracked files fails).
+- `app-config` test: the production prebuild mod throws without a key; test and development do not.
+
+## §13 Maestro flows (FR-034, SC-003)
+
+**Decision**: eight flows: one per user story, with US4 split into a cancel flow and a failures flow,
+so every FR-016 outcome, pending completed / declined, revocation and the three restore results
+have a flow (SC-003). List and assertions in contracts/test-launch.md. Each flow uses the fake camera
+and the fake store only. The android job's two shards absorb the added time (about 1 min per flow).
+
+## §14 Performance
+
+- Cache read: one small synchronous file read (< 5 ms) before the first frame.
+- The 5-second "indicator shows premium after the store replies" (US1 AC1) is one reducer step and a
+  React update; Maestro asserts it within 5 s of the fake store's scripted reply.
+- No per-frame work is added to the camera pipeline.
+
+## Validation log
+
+- 2026-12-19, plan stage: confirmed `expo-file-system` 58.0.14 has `File.textSync()` and
+  `File.move()`; Play Billing 9.2.1 is the newest on Google Maven (metadata updated 2026-12-08);
+  `@expo/vector-icons` not needed for the indicator (native PNGs reused).
+
 ## Delegated reviews
 
-None in this stage.
+- **2026-12-19, plan stage: English Premium strings** (FR-016, FR-021 to FR-023, FR-035; the list in
+  contracts/premium-ui.md § Strings). Reviewed every new string. Checked:
+  - native wording is kept where it exists: "You are using the Free version", "You are using the
+    Premium version", "Your Premium purchase is pending", "Purchase Premium!", "Unavailable",
+    "Purchase canceled." and the "elite patron, the best of the best of the best! Of the best!" line
+    (FR-023);
+  - the native pending description's "Visit pay.google.com" is replaced by store-neutral wording,
+    because iOS has no such page;
+  - the free description keeps the tongue-in-cheek tone, names the two classifiers and makes no
+    accuracy claim; the screen adds 003's entertainment line, not new copy (FR-021, FR-023, D5);
+  - no message contains an error code, order ID or technical term (FR-016, D3);
+  - each outcome tells the user what to do next where there is something to do (US4);
+  - "Restore Purchases" uses Apple's expected wording for the control (SC-006).
+  Decision: approved as written in contracts/premium-ui.md.
