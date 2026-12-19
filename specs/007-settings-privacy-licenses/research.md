@@ -133,6 +133,27 @@ the plan or a conflict between sources; the native app was preferred wherever it
   the exact answers (contracts/privacy.md § Store declarations) and the release checklist. They do
   not block planning or implementing this feature.
 
+Tasks-stage assumptions (2026-12-19, unattended tasks stage).
+
+- **A-31 Models are matched by name, and their files by the same record** (FR-051). `assets/models/`
+  is gitignored and absent in CI's `static` lane, so model coverage uses the names in
+  `golden/models.lock.json`; the `facebreak-models` record also lists `files:
+  ["assets/models/*.tflite"]` so a checkout with private assets fetched still has every file under
+  `assets/` matched exactly once.
+- **A-32 The `js-only` licence list is caught by `assert-bundled`, not the release guard.**
+  data-model.md says the release guard fails a production bundle with `platform: 'js-only'`, but
+  contracts/licenses-build.md § Built-app assertion explains that the guard scans an `expo export`
+  bundle, which only ever has the js-only list. The contract wins: `assert-bundled` checks built APKs
+  and apps; the release guard is not changed for licences.
+- **A-33 Share references are re-recorded with 005's `golden:record-share`** (A-6). The plan names
+  the `record-references` workflow, but share references are recorded from the device lanes' CI
+  artifacts with `npm run golden:record-share -- --from <dir>` (005 T081); that is the mechanism used.
+- **A-34 Settings rows arrive with their story.** US1 builds the screen with the Display group (and
+  the number dialog's accept path, which its Maestro flow needs for width 10); US2 adds refusals and
+  Analysis time; US3 Privacy; US4 Performance mode; US5 Licenses; US6 Premium Status and About; US7
+  the In-app review switch. The "row set equals the layout table" test is completed in Polish, while
+  the "no retired entry" assertion (FR-003) holds from US1 on.
+
 ## §1 Settings model in the core
 
 **Decision**: `packages/core/src/settings/` holds the six value settings plus the review switch as
