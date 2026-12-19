@@ -1,0 +1,48 @@
+# 005 US2 (contracts/test-launch.md § share-live.yaml; SC-002, FR-006): on the live screen, Share
+# composes the frame whose result is displayed at the tap; classification continues afterwards. The
+# fixture is a two-frame Age sequence whose result changes every frame, chosen by
+# `npm run golden:e2e-fixtures` (scripts/golden/e2e-fixtures.ts shareLiveFixtures; research.md
+# "Delegated reviews"). The real share sheet is never opened.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: share-live
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: "age/pipeline-03,age/pipeline-02"
+      fps: "15"
+      shareScript: complete
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-count
+      text: "1"
+    timeout: 10000
+- assertVisible:
+    id: share-frame-match
+    text: "yes"
+- assertVisible:
+    id: share-attachments
+    text: "images=1 texts=0"
+# Classification continues (US2 AC3).
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 5000
+- takeScreenshot: share-live-end

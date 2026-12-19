@@ -1,6 +1,6 @@
 // Production replacement for src/testing/golden-runner.ts (metro.config.js, research A-34).
 // Same exports; every function throws.
-import type { GoldenResults, StillOrientationResults } from '@facebreak/core';
+import type { GoldenResults, ShareReferenceResults, StillOrientationResults } from '@facebreak/core';
 
 const MESSAGE = 'The golden runner is not available in production builds.';
 
@@ -27,5 +27,13 @@ export function runStillOrientation(..._args: unknown[]): Promise<StillOrientati
 }
 
 export function createDeviceStillOrientationDeps(): Promise<never> {
+  return Promise.reject(new Error(MESSAGE));
+}
+
+export function runShareReferences(..._args: unknown[]): Promise<ShareReferenceResults> {
+  return Promise.reject(new Error(MESSAGE));
+}
+
+export function createDeviceShareReferenceDeps(): Promise<never> {
   return Promise.reject(new Error(MESSAGE));
 }

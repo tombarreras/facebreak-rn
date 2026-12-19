@@ -21,6 +21,10 @@ export interface LiveScreenState {
   readonly sourceError: FrameSourceError | null;
   readonly analysisError: boolean;
   readonly classifierId: string;
+  /** 005: the share sheet is open (A-13). */
+  readonly sharing: boolean;
+  /** 005: the app went to the background while the share sheet was open; the next camera restart keeps the averaging window (A-13). */
+  readonly pausedForShare: boolean;
 }
 
 export const INITIAL_LIVE_SCREEN_STATE: LiveScreenState = {
@@ -34,6 +38,8 @@ export const INITIAL_LIVE_SCREEN_STATE: LiveScreenState = {
   sourceError: null,
   analysisError: false,
   classifierId: DEFAULT_CLASSIFIER_ID,
+  sharing: false,
+  pausedForShare: false,
 };
 
 export type LiveScreenEvent =
@@ -52,7 +58,12 @@ export type LiveScreenEvent =
   | { readonly type: 'analysis-error' }
   | { readonly type: 'analysis-recovered' }
   | { readonly type: 'retry-tapped' }
-  | { readonly type: 'classifier-selected'; readonly classifierId: string };
+  | { readonly type: 'classifier-selected'; readonly classifierId: string }
+  /** 005: the share sheet opens / closes (A-13). */
+  | { readonly type: 'share-started' }
+  | { readonly type: 'share-ended' }
+  /** 005: the camera restart after a share pause kept the window; the flag is cleared. */
+  | { readonly type: 'share-pause-resumed' };
 
 export type LiveScreenMode =
   | 'no-camera'
@@ -88,7 +99,8 @@ export function liveScreenReducer(state: LiveScreenState, event: LiveScreenEvent
     case 'app-foreground':
       return state.foreground ? state : { ...state, foreground: true };
     case 'app-background':
-      return state.foreground ? { ...state, foreground: false } : state;
+      if (!state.foreground) return state;
+      return { ...state, foreground: false, pausedForShare: state.pausedForShare || state.sharing };
     case 'focus':
       return state.focused ? state : { ...state, focused: true };
     case 'blur':
@@ -106,7 +118,18 @@ export function liveScreenReducer(state: LiveScreenState, event: LiveScreenEvent
       return { ...state, sourceError: null, analysisError: false };
     case 'classifier-selected':
       return state.classifierId === event.classifierId ? state : { ...state, classifierId: event.classifierId };
+    case 'share-started':
+      return state.sharing ? state : { ...state, sharing: true };
+    case 'share-ended':
+      return state.sharing ? { ...state, sharing: false } : state;
+    case 'share-pause-resumed':
+      return state.pausedForShare ? { ...state, pausedForShare: false } : state;
   }
+}
+
+/** 005 A-13: the camera restart that follows a share pause does not reset the pipeline. */
+export function resumeKeepsWindow(state: LiveScreenState): boolean {
+  return state.pausedForShare;
 }
 
 /** The screen to show (data-model.md, "Derived mode"); the first matching row wins. */

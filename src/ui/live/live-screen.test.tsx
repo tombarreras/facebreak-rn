@@ -1,10 +1,16 @@
 // The live screen with an injected frame source, detector and model (002 tasks T025, T075, T088).
+import type { BuiltFeature, ShareRequest, ShareSnapshot } from '@facebreak/core';
 import { expandedBoundingBox, frameRectToView } from '@facebreak/core';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
-import { AppState, StyleSheet } from 'react-native';
+import { AppState, PixelRatio, StyleSheet } from 'react-native';
 
-import { createAppServices } from '../app-services';
+import type { ShareComposer } from '../../adapters/share/share-composer';
+import type { ShareFiles } from '../../adapters/share/share-files';
+import { createShareTestSetup } from '../../testing/recording-share-target';
+import { createAppServices, InteractionCounter } from '../app-services';
+import { createShareServices } from '../share/share-services';
+import type { ShareEnvironment } from '../share/share-environment';
 import { LiveScreen } from './LiveScreen';
 import { ageScores, emitFrame, FACE, FRAME_H, FRAME_W, liveHarness, settle } from './test-support/live-env';
 
@@ -383,5 +389,160 @@ describe('LiveScreen: still screen entry points (004 US1, US2; tasks T048)', () 
     expect(screen.queryByTestId('bar-take-picture')).toBeNull();
     await act(async () => fireEvent.press(screen.getByTestId('bar-gallery')));
     expect(onOpenStill).toHaveBeenCalledWith('library');
+  });
+});
+
+// 005 contracts/share-ui.md § Bottom bar, § Live screen (tasks T044, T053, T060; FR-001 to FR-008).
+describe('LiveScreen: share (005 US2, US3)', () => {
+  function shareEnv() {
+    const compose = jest.fn((_snapshot: ShareSnapshot, token: number) => Promise.resolve(`file:///cache/share/${token}.jpg`));
+    const share = jest.fn((_request: ShareRequest) => Promise.resolve('completed' as const));
+    const env: ShareEnvironment = {
+      composer: { compose },
+      target: { share },
+      files: { pathFor: (t) => `file:///cache/share/${t}.jpg`, clear: () => undefined, delete: () => undefined, count: () => 0 },
+      interactions: { nonClassifierInteraction: () => undefined },
+    };
+    return { env, compose, share };
+  }
+  const built = new Set<BuiltFeature>(['gallery', 'take-picture', 'share']);
+
+  it('shows bar-share last while the camera runs, disabled until a result is shown (T044, FR-003)', async () => {
+    const s = shareEnv();
+    const h = liveHarness({ built, share: s.env });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    const ids = screen.getAllByTestId(/^(bar-gallery|bar-take-picture|classifier-picker|switch-lens|bar-share)$/).map((n) => n.props.testID as string);
+    expect(ids.at(-1)).toBe('bar-share');
+    expect(screen.getByTestId('bar-share').props.accessibilityLabel).toBe('Share');
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+  });
+
+  it('with a result, a tap passes the displayed frame, preview size, pixel ratio, mirroring and lines; classification continues (T053)', async () => {
+    jest.spyOn(PixelRatio, 'get').mockReturnValue(2.5);
+    const s = shareEnv();
+    const h = liveHarness({ built, share: s.env });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W * 2, FRAME_H * 2);
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false, busy: false });
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('bar-share'));
+    });
+    await settle();
+    expect(s.compose).toHaveBeenCalledTimes(1);
+    expect(s.compose.mock.calls[0]?.[0]).toMatchObject({
+      source: 'live',
+      viewSize: { width: FRAME_W * 2, height: FRAME_H * 2 },
+      pixelRatio: 2.5,
+      mirrored: true,
+      classifierId: 'age',
+      lines: ['Apparent age: 8'],
+      direction: 'ltr',
+      frame: { sequence: 0 },
+    });
+    expect(s.share).toHaveBeenCalledTimes(1);
+    h.run.mockResolvedValue(ageScores('40'));
+    await emitFrame(h.latest(), 2000);
+    expect(screen.getByTestId('live-result')).toBeTruthy();
+    expect(h.run.mock.calls.length).toBeGreaterThan(1);
+  });
+
+  it('the back lens is not mirrored (FR-008)', async () => {
+    const s = shareEnv();
+    const h = liveHarness({ built, share: s.env });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('switch-lens'));
+    });
+    await settle();
+    await emitFrame(h.latest(), 0);
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('bar-share'));
+    });
+    await settle();
+    expect(s.compose.mock.calls[0]?.[0]).toMatchObject({ source: 'live', mirrored: false });
+  });
+
+  it('permission denied or no camera: no bar-share (FR-002, US3 AC1)', async () => {
+    const denied = liveHarness({ built, share: shareEnv().env, permission: { status: 'denied' } });
+    const view = await render(<LiveScreen env={denied.env} />);
+    await settle();
+    expect(screen.queryByTestId('bar-share')).toBeNull();
+    await view.unmount();
+    const none = liveHarness({ built, share: shareEnv().env, cameras: { front: false, back: false } });
+    await render(<LiveScreen env={none.env} />);
+    await settle();
+    expect(screen.queryByTestId('bar-share')).toBeNull();
+  });
+
+  it('no face: bar-share present but disabled and inert; a face enables it with no other action (US3 AC2, AC3)', async () => {
+    const s = shareEnv();
+    const h = liveHarness({ built, share: s.env });
+    h.detect.mockResolvedValue([]);
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('no-face')).toBeTruthy();
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: true });
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('bar-share'));
+    });
+    await settle();
+    expect(s.compose).not.toHaveBeenCalled();
+    expect(s.share).not.toHaveBeenCalled();
+    h.detect.mockResolvedValue([FACE]);
+    await emitFrame(h.latest(), 500);
+    expect(screen.getByTestId('bar-share').props.accessibilityState).toMatchObject({ disabled: false });
+  });
+});
+
+// 005 US4 on the live screen with the recording target (tasks T066; FR-023, FR-026).
+describe('LiveScreen: share failures (005 US4)', () => {
+  function memoryFiles(): ShareFiles & { readonly stored: Set<string> } {
+    const stored = new Set<string>();
+    return {
+      stored,
+      pathFor: (t) => `file:///cache/share/${t}.jpg`,
+      clear: () => stored.clear(),
+      delete: (uri) => {
+        stored.delete(uri);
+        stored.delete(`${uri}.part`);
+      },
+      count: () => stored.size,
+    };
+  }
+
+  it('fail then complete: the banner once on the same screen, classification continues, at most one file', async () => {
+    const files = memoryFiles();
+    const composer: ShareComposer = {
+      compose: (_snapshot, token) => {
+        files.stored.add(files.pathFor(token));
+        return Promise.resolve(files.pathFor(token));
+      },
+    };
+    const services = createShareServices(createShareTestSetup(['fail', 'complete'], { share: () => Promise.resolve('completed') }), new InteractionCounter(), composer, files);
+    const h = liveHarness({ built: new Set<BuiltFeature>(['share']), share: services.environment });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('bar-share'));
+    });
+    await settle();
+    expect(screen.getByTestId('share-failed')).toHaveTextContent('Failed to share image');
+    expect(screen.getByTestId('live-result')).toBeTruthy();
+    expect(files.count()).toBe(0);
+    await act(async () => {
+      await fireEvent.press(screen.getByTestId('bar-share'));
+    });
+    await settle();
+    expect(services.recorder?.getSnapshot()).toMatchObject({ count: 2, outcome: 'completed', frameMatch: 'yes' });
+    expect(files.count()).toBe(1);
   });
 });

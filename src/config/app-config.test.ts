@@ -151,3 +151,25 @@ describe('app.config.ts', () => {
     expect(infoPlist).not.toHaveProperty('NSPhotoLibraryAddUsageDescription');
   });
 });
+
+// 005 research §1, FR-025 (tasks T013): expo-sharing needs no config plugin (its plugin only
+// configures the "share into the app" extension FaceBreak does not offer) and adds no permission.
+describe('app.config.ts with expo-sharing (005)', () => {
+  it.each(['development', 'test', 'production'])('%s: has no expo-sharing plugin entry', (variant) => {
+    const names = (evaluate(variant).plugins ?? []).map((p) => (Array.isArray(p) ? (p[0] as unknown) : p));
+    expect(names.filter((n) => typeof n === 'string' && n.startsWith('expo-sharing'))).toEqual([]);
+  });
+
+  it.each(['development', 'test', 'production'])('%s: declares no new permission and no photo-library usage text', (variant) => {
+    const config = evaluate(variant);
+    expect(config.android?.permissions).toEqual(['android.permission.CAMERA']);
+    const keys = Object.keys(config.ios?.infoPlist ?? {});
+    expect(keys).not.toContain('NSPhotoLibraryAddUsageDescription');
+    expect(keys).not.toContain('NSPhotoLibraryUsageDescription');
+  });
+
+  it('expo-sharing is pinned exactly to 58.0.24', () => {
+    const pkg = jest.requireActual<{ dependencies: Record<string, string> }>('../../package.json');
+    expect(pkg.dependencies['expo-sharing']).toBe('58.0.24');
+  });
+});

@@ -7,7 +7,14 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
-import { createDeviceGoldenDeps, createDeviceStillOrientationDeps, runGolden, runStillOrientation } from '../src/testing/golden-runner';
+import {
+  createDeviceGoldenDeps,
+  createDeviceShareReferenceDeps,
+  createDeviceStillOrientationDeps,
+  runGolden,
+  runShareReferences,
+  runStillOrientation,
+} from '../src/testing/golden-runner';
 
 export function GoldenScreen({ variant }: { readonly variant: AppVariant }) {
   const [progress, setProgress] = useState('0/0');
@@ -25,6 +32,12 @@ export function GoldenScreen({ variant }: { readonly variant: AppVariant }) {
         // 004 SC-005 device part (golden-device still mode).
         const still = await runStillOrientation({ platform, appVariant: variant }, { ...(await createDeviceStillOrientationDeps()), onProgress });
         if (!cancelled) setDone(still.error === null ? 'ok' : `error: ${still.error}`);
+        return;
+      }
+      if (golden.level === 'share') {
+        // 005 SC-003, FR-017 (golden-device share mode).
+        const share = await runShareReferences({ platform, appVariant: variant }, { ...(await createDeviceShareReferenceDeps()), onProgress });
+        if (!cancelled) setDone(share.error === null ? 'ok' : `error: ${share.error}`);
         return;
       }
       const deps = await createDeviceGoldenDeps();

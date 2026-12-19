@@ -39,6 +39,12 @@ const APP_EN: Readonly<Record<AppMessageKey, string>> = {
   'bar.live': 'Live camera',
   'bar.gallery': 'Choose a photo',
   'bar.takePicture': 'Take a picture',
+  // 005 contracts/share-ui.md § Strings (reviewed under "Delegated reviews" in 005 research.md);
+  // {logo} is the untranslated italic "FaceBreak" (FR-013).
+  'bar.share': 'Share',
+  'share.header': '{classifier} prediction brought to you by {logo}',
+  'share.chooserTitle': 'Send to…',
+  'share.failed': 'Failed to share image',
 };
 
 export const EN_MESSAGES: MessageTable = { ...EN_RESULTS, ...APP_EN };

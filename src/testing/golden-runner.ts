@@ -11,6 +11,9 @@ import type {
   GoldenResults,
   ModelsLock,
   Rect,
+  ShareReferenceEntry,
+  ShareReferenceResults,
+  ShareSnapshot,
   StillOrientationEntry,
   StillOrientationResults,
 } from '@facebreak/core';
@@ -26,6 +29,12 @@ import {
   selectFace,
   STILL_FILL,
   STILL_ORIENTATION_FIXTURES,
+  SHARE_CACHE_DIR,
+  SHARE_REFERENCE_CASES,
+  bytesToBase64,
+  jpegMetadata,
+  liveReferenceSnapshot,
+  stillReferenceSnapshot,
   topLabelsOf,
   WORKING_JPEG_QUALITY,
   WORKING_MAX_SIDE,
@@ -237,6 +246,119 @@ export async function runStillOrientation(options: Pick<GoldenRunOptions, 'platf
   };
   await deps.writeResults(`${JSON.stringify(output)}\n`);
   return output;
+}
+
+// --- share reference mode (005 SC-003, FR-017; research §12; tasks T074) ----------------------------
+
+/** What the share reference step needs: the bundled synthetic photos, 004's preparation and the share composer. */
+export interface ShareReferenceDeps {
+  /** A file URI of the bundled fixture image (still cases: prepared as 004's working copy). */
+  readonly fixtureUri: (fixtureId: string) => Promise<string>;
+  /** The bundled fixture's PNG bytes (live cases: decoded as the frame). */
+  readonly fixturePng: (fixtureId: string) => Promise<Uint8Array>;
+  /** Where a still case's working copy is written. */
+  readonly workPath: (caseId: string) => string;
+  /** Where a case's share JPEG is written: inside Paths.cache/share/, the only folder the share module writes to. */
+  readonly outPath: (caseId: string) => string;
+  readonly prepareImage: (sourceUri: string, destPath: string, options: { maxSide: number; fill: string; quality: number }) => Promise<{ width: number; height: number }>;
+  /** The share composer's path: measure, compose in the core, draw and encode natively; resolves with the output size. */
+  readonly composeShare: (snapshot: ShareSnapshot, destPath: string) => Promise<{ width: number; height: number }>;
+  readonly readFile: (path: string) => Promise<Uint8Array>;
+  readonly deleteFile: (path: string) => void;
+  readonly writeResults: (json: string) => Promise<void>;
+  readonly onProgress?: (done: number, total: number) => void;
+  readonly now?: () => Date;
+}
+
+/**
+ * 005 golden-device share mode: composes every SHARE_REFERENCE_CASES case with the real share module
+ * and writes each JPEG (base64) and whether it carries EXIF/XMP to golden-results.json.
+ */
+export async function runShareReferences(options: Pick<GoldenRunOptions, 'platform' | 'appVariant'>, deps: ShareReferenceDeps): Promise<ShareReferenceResults> {
+  const now = deps.now ?? (() => new Date());
+  const startedAt = now().toISOString();
+  const results: ShareReferenceEntry[] = [];
+  let error: string | null = null;
+  deps.onProgress?.(0, SHARE_REFERENCE_CASES.length);
+  try {
+    for (const [index, c] of SHARE_REFERENCE_CASES.entries()) {
+      const out = deps.outPath(c.id);
+      const work = deps.workPath(c.id);
+      try {
+        let snapshot: ShareSnapshot;
+        if (c.snapshot.source === 'live') {
+          const rgba = decodePngToRgba(await deps.fixturePng(c.photo.fixtureId));
+          snapshot = liveReferenceSnapshot(c.snapshot, { ...rgba, sequence: 0, timestampMs: 0, sourceId: c.photo.fixtureId });
+        } else {
+          const prepared = await deps.prepareImage(await deps.fixtureUri(c.photo.fixtureId), work, { maxSide: WORKING_MAX_SIDE, fill: STILL_FILL, quality: WORKING_JPEG_QUALITY });
+          snapshot = stillReferenceSnapshot(c.snapshot, { path: work, width: prepared.width, height: prepared.height });
+        }
+        const size = await deps.composeShare(snapshot, out);
+        const jpeg = await deps.readFile(out);
+        const meta = jpegMetadata(jpeg);
+        results.push({ caseId: c.id, width: size.width, height: size.height, jpegBase64: bytesToBase64(jpeg), exif: meta.exif || meta.xmp });
+      } finally {
+        deps.deleteFile(out);
+        deps.deleteFile(work);
+      }
+      deps.onProgress?.(index + 1, SHARE_REFERENCE_CASES.length);
+    }
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+  const output: ShareReferenceResults = {
+    version: 1,
+    kind: 'share-reference',
+    platform: options.platform,
+    appVariant: options.appVariant,
+    startedAt,
+    finishedAt: now().toISOString(),
+    error,
+    results,
+  };
+  await deps.writeResults(`${JSON.stringify(output)}\n`);
+  return output;
+}
+
+/** The share reference dependencies on a device: bundled fixtures, modules/still-image, modules/share-image, expo-file-system. */
+export async function createDeviceShareReferenceDeps(): Promise<Omit<ShareReferenceDeps, 'onProgress'>> {
+  const [{ Directory, File, Paths }, { FIXTURE_ASSETS }, { bundledFileUri }, assets, still, composer] = await Promise.all([
+    import('expo-file-system'),
+    import('./fixtures.generated'),
+    import('../adapters/assets/bundled-file'),
+    import('./fixture-assets'),
+    import('../../modules/still-image'),
+    import('../adapters/share/share-composer'),
+  ]);
+  const dir = new Directory(Paths.cache, 'share-reference');
+  if (!dir.exists) dir.create({ intermediates: true });
+  const asset = (fixtureId: string) => {
+    const id = FIXTURE_ASSETS[fixtureId]?.[0];
+    if (id === undefined) throw new Error(`fixture ${fixtureId} is not bundled: run npm run fixtures:map before building`);
+    return id;
+  };
+  return {
+    fixtureUri: (fixtureId) => bundledFileUri(asset(fixtureId)),
+    fixturePng: async (fixtureId) => new Uint8Array((await assets.readAssetWithUri(asset(fixtureId))).bytes),
+    workPath: (caseId) => new File(dir, `${caseId}-work.jpg`).uri,
+    // The share module writes only inside Paths.cache/share/ (FR-025).
+    outPath: (caseId) => new File(Paths.cache, SHARE_CACHE_DIR, `reference-${caseId}.jpg`).uri,
+    prepareImage: (uri, path, opts) => still.prepareImage(uri, path, opts),
+    composeShare: async (snapshot, destPath) => {
+      const { width, height } = await composer.composeShareFile(snapshot, destPath);
+      return { width, height };
+    },
+    readFile: async (path) => new File(path).bytes(),
+    deleteFile: (path) => {
+      try {
+        const file = new File(path);
+        if (file.exists) file.delete();
+      } catch {
+        // A leftover file in the cache is harmless.
+      }
+    },
+    writeResults: writeResultsFile,
+  };
 }
 
 async function writeResultsFile(json: string): Promise<void> {

@@ -42,6 +42,11 @@ const APP_CONTRACT: Record<(typeof APP_MESSAGE_KEYS)[number], string> = {
   'bar.live': 'Live camera',
   'bar.gallery': 'Choose a photo',
   'bar.takePicture': 'Take a picture',
+  // 005 contracts/share-ui.md § Strings.
+  'bar.share': 'Share',
+  'share.header': '{classifier} prediction brought to you by {logo}',
+  'share.chooserTitle': 'Send to…',
+  'share.failed': 'Failed to share image',
 };
 
 // The native classifier_* names (FR-002).
@@ -116,5 +121,20 @@ describe('messagesFor', () => {
     expect(es('framing.entertainment')).toBe(APP_CONTRACT['framing.entertainment']);
     expect(es('framing.ancestry')).toBe(APP_CONTRACT['framing.ancestry']);
     expect(es('picker.premium')).toBe('premium');
+  });
+});
+
+describe('005 share strings (contracts/share-ui.md § Strings; tasks T011)', () => {
+  it('has the English share keys exactly, with a single ellipsis character in "Send to…"', () => {
+    expect(EN_MESSAGES['bar.share']).toBe('Share');
+    expect(EN_MESSAGES['share.header']).toBe('{classifier} prediction brought to you by {logo}');
+    expect(EN_MESSAGES['share.chooserTitle']).toBe('Send to…');
+    expect(EN_MESSAGES['share.chooserTitle']).not.toContain('...');
+    expect(EN_MESSAGES['share.failed']).toBe('Failed to share image');
+  });
+
+  it('falls back to English in es (A-15; 008 translates)', () => {
+    const es = messagesFor('es');
+    for (const key of ['bar.share', 'share.header', 'share.chooserTitle', 'share.failed'] as const) expect(es(key)).toBe(EN_MESSAGES[key]);
   });
 });

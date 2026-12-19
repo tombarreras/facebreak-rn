@@ -20,10 +20,12 @@ import { FakePreview } from '../../testing/fake-preview';
 import { createCatalogueSetup } from '../../testing/test-catalogue';
 import { createTestEntitlementSource } from '../../testing/test-entitlement';
 import { testLocale } from '../../testing/test-locale';
+import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillCacheFiles } from '../../testing/still-test-controls';
 import { TestDiagnostics } from '../../testing/test-diagnostics';
 import type { AppServices } from '../app-services';
 import { createAppServices, getAppServices } from '../app-services';
+import { sharedShareServices } from '../share/share-services';
 import type { LiveEnvironment } from './use-live-session';
 
 /**
@@ -47,6 +49,7 @@ export function sharedAppServices(config: LaunchConfig): AppServices {
 export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant): LiveEnvironment {
   const camera = createCameraEnvironment(config.live, { kind: 'real', permissions: visionCameraPermissions, detectCameras: () => detectCameraSet() });
   const services = sharedAppServices(config);
+  const share = sharedShareServices(config, services.interactions);
   const { locale } = testLocale(config.live.locale);
   const sourceConfig = config.frameSource;
   return {
@@ -73,7 +76,9 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
       <>
         <TestDiagnostics {...props} />
         <StillCacheFiles />
+        <ShareTestDiagnostics services={share} />
       </>
     ),
+    share: share.environment,
   };
 }

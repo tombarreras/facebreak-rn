@@ -2,14 +2,24 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import type { GoldenResults, ModelsLock, ReferenceFile, RgbaImage, StillOrientationResults } from '@facebreak/core';
-import { bytesToHex, MODEL_NAMES, MODEL_SLUGS, STILL_ORIENTATION_FIXTURES, toCanonicalJson } from '@facebreak/core';
+import type { GoldenResults, ModelsLock, ReferenceFile, RgbaImage, ShareReferenceResults, StillOrientationResults } from '@facebreak/core';
+import { bytesToHex, MODEL_NAMES, MODEL_SLUGS, SHARE_REFERENCE_CASES, STILL_ORIENTATION_FIXTURES, toCanonicalJson } from '@facebreak/core';
 import sharp from 'sharp';
 
 import { fakeRepoFiles, writeGoldenInputs } from '../../test-support/golden-files.ts';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { GoldenDriver } from './golden-device.ts';
-import { createGoldenDeviceCheck, createStillOrientationCheck, GOLDEN_BUDGET_MS, hostUpright, STILL_BUDGET_MS } from './golden-device.ts';
+import {
+  createGoldenDeviceCheck,
+  createShareReferenceCheck,
+  createStillOrientationCheck,
+  GOLDEN_BUDGET_MS,
+  hostUpright,
+  SHARE_BUDGET_MS,
+  SHARE_RESULTS_FILE,
+  shareReferencePath,
+  STILL_BUDGET_MS,
+} from './golden-device.ts';
 import { goldenPreflight, measureStill, stillFindings } from './golden-preflight.ts';
 
 const SCORES = { A: 0.25, B: 0.75 };
@@ -528,5 +538,97 @@ describe('golden-still check (golden-device still mode)', () => {
   it('the host reference is the EXIF-aware upright decode', () => {
     expect([image('still/exif-1').width, image('still/exif-1').height]).toEqual([48, 32]);
     expect([image('still/exif-6').width, image('still/exif-6').height]).toEqual([32, 48]);
+  });
+});
+
+// 005 contracts/test-launch.md § Verify additions; research §12 (tasks T075).
+describe('golden-share check (golden-device share mode)', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-gsh-'));
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  const W = 40;
+  const H = 30;
+  const grey = (value: number): RgbaImage => ({ width: W, height: H, data: new Uint8Array(W * H * 4).fill(value).map((v, i) => (i % 4 === 3 ? 255 : v)) });
+  async function jpegOf(image: RgbaImage, exif = false): Promise<string> {
+    let pipeline = sharp(Buffer.from(image.data), { raw: { width: image.width, height: image.height, channels: 4 } }).jpeg({ quality: 100 });
+    if (exif) pipeline = pipeline.withMetadata({ exif: { IFD0: { Copyright: 'x' } } });
+    return (await pipeline.toBuffer()).toString('base64');
+  }
+  async function deviceResults(overrides: { exifCase?: string; drop?: string; big?: string } = {}): Promise<ShareReferenceResults> {
+    const results = [];
+    for (const c of SHARE_REFERENCE_CASES) {
+      if (c.id === overrides.drop) continue;
+      const image = c.id === overrides.big ? { width: W + 2, height: H, data: new Uint8Array((W + 2) * H * 4).fill(128) } : grey(128);
+      results.push({ caseId: c.id, width: image.width, height: image.height, jpegBase64: await jpegOf(image, c.id === overrides.exifCase), exif: false });
+    }
+    return { version: 1, kind: 'share-reference', platform: 'android', appVariant: 'test', startedAt: 'a', finishedAt: 'b', error: null, results };
+  }
+
+  function run(answers: (string | undefined)[], reference: (caseId: string) => RgbaImage | undefined, calls: string[] = []) {
+    const clock = { t: 0 };
+    const driver: GoldenDriver = {
+      prepare: () => Promise.resolve(void calls.push('prepare')),
+      clearResults: () => Promise.resolve(void calls.push('clear')),
+      launchGolden: (args) => Promise.resolve(void calls.push(`launch ${JSON.stringify(args)}`)),
+      readResults: () => Promise.resolve(answers.length > 1 ? answers.shift() : answers[0]),
+    };
+    const check = createShareReferenceCheck('android', () => driver, {
+      sleep: (ms) => {
+        clock.t += ms;
+        return Promise.resolve();
+      },
+      now: () => clock.t,
+      reference: (_root, _platform, caseId) => Promise.resolve(reference(caseId)),
+    });
+    return check(fakeContext({ id: 'golden-share-android', repoRoot: root }));
+  }
+
+  it('launches with goldenLevel=share and passes matching images, keeping the JPEGs and results for recording', async () => {
+    const calls: string[] = [];
+    const outcome = await run([undefined, JSON.stringify(await deviceResults())], () => grey(130), calls);
+    expect(outcome).toEqual({ status: 'pass', details: ['artifacts/golden/android/share/report.md', `artifacts/golden/android/share/${SHARE_RESULTS_FILE}`] });
+    expect(calls).toEqual(['prepare', 'clear', 'launch {"mode":"golden","goldenLevel":"share"}']);
+    const report = readFileSync(join(root, 'artifacts', 'golden', 'android', 'share', 'report.md'), 'utf8');
+    for (const c of SHARE_REFERENCE_CASES) {
+      expect(report).toContain(`PASS  ${c.id}: `);
+      expect(readFileSync(join(root, 'artifacts', 'golden', 'android', 'share', `${c.id}.jpg`)).subarray(0, 2)).toEqual(Buffer.from([0xff, 0xd8]));
+    }
+  });
+
+  it('fails a case with no reference, naming it (the bootstrap run)', async () => {
+    const outcome = await run([JSON.stringify(await deviceResults())], () => undefined);
+    expect(outcome.status).toBe('fail');
+    expect(outcome.reason).toMatch(/^still-fit: no reference for still-fit .*\(\+5 more\)$/);
+  });
+
+  it('fails a dimension mismatch and more than 1 % of pixels differing by more than 24', async () => {
+    const big = await run([JSON.stringify(await deviceResults({ big: 'rtl' }))], () => grey(128));
+    expect(big).toMatchObject({ status: 'fail', reason: 'rtl: size 42x30, expected 40x30' });
+    const off = await run([JSON.stringify(await deviceResults())], () => grey(160));
+    expect(off.status).toBe('fail');
+    expect(off.reason).toMatch(/^still-fit: 100\.00 % of pixels differ by more than 24/);
+  });
+
+  it('fails a JPEG with EXIF, whatever the device flag says (FR-017)', async () => {
+    const outcome = await run([JSON.stringify(await deviceResults({ exifCase: 'ancestry' }))], () => grey(128));
+    expect(outcome).toMatchObject({ status: 'fail', reason: 'ancestry: the shared JPEG carries EXIF/GPS/XMP metadata (FR-017)' });
+    const flagged = await deviceResults();
+    const withFlag = { ...flagged, results: flagged.results.map((r) => (r.caseId === 'still-fit' ? { ...r, exif: true } : r)) };
+    await expect(run([JSON.stringify(withFlag)], () => grey(128))).resolves.toMatchObject({ status: 'fail', reason: expect.stringMatching(/^still-fit: the shared JPEG carries EXIF/) as unknown });
+  });
+
+  it('fails a missing case, a device error, a wrong results file or a timeout', async () => {
+    await expect(run([JSON.stringify(await deviceResults({ drop: 'long-result' }))], () => grey(128))).resolves.toMatchObject({ status: 'fail', reason: 'long-result: missing from the device results' });
+    const failed = { ...(await deviceResults()), error: 'ERR_SHARE_RENDER', results: [] };
+    await expect(run([JSON.stringify(failed)], () => grey(128))).resolves.toMatchObject({ status: 'fail', reason: 'the device run failed: ERR_SHARE_RENDER' });
+    await expect(run([JSON.stringify({ version: 1, kind: 'still-orientation' })], () => grey(128))).resolves.toMatchObject({ status: 'fail', reason: expect.stringMatching(/not a share-reference result/) as unknown });
+    await expect(run([undefined], () => grey(128))).resolves.toMatchObject({ status: 'fail', reason: `share reference run timed out after ${SHARE_BUDGET_MS / 60_000}m (no golden-results.json on android)` });
+  });
+
+  it('reads committed references from golden/references/share/<platform>/<case>.png', () => {
+    expect(shareReferencePath('/repo', 'ios', 'rtl').replace(/\\/g, '/')).toBe('/repo/golden/references/share/ios/rtl.png');
   });
 });

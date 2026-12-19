@@ -1,0 +1,90 @@
+# 005 US1 (contracts/test-launch.md § share-still.yaml; FR-020, FR-022, FR-029, SC-001 CI bound): Share
+# on the still screen hands exactly one image and no text to the (recording) share target, leaves the
+# screen as it was, and a cancelled share shows nothing. The real share sheet is never opened.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: share-still
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      stillLibrary: age/pipeline-04
+      shareScript: "complete,cancel"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: bar-gallery
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: still-result
+      text: "Age\\. Apparent age.*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+# Step 1 (US1 AC1-AC3): one image, no text; the screen keeps its result.
+- copyTextFrom:
+    id: still-seq
+- evalScript: ${output.seq = maestro.copiedText}
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-count
+      text: "1"
+    timeout: 10000
+- assertVisible:
+    id: share-attachments
+    text: "images=1 texts=0"
+- extendedWaitUntil:
+    visible:
+      id: share-outcome
+      text: "completed"
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: share-files
+      text: "1"
+    timeout: 5000
+- assertVisible:
+    id: share-interactions
+    text: "1"
+- assertVisible:
+    id: still-result
+- copyTextFrom:
+    id: share-last-ms
+- assertTrue:
+    condition: ${Number(maestro.copiedText) < 3000}
+    label: tap → hand-off within 3 s (SC-001 CI bound)
+# Step 2 (US1 AC4, FR-022): a cancelled share shows no message and changes nothing.
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-outcome
+      text: "cancelled"
+    timeout: 10000
+- assertNotVisible:
+    id: share-failed
+- assertVisible:
+    id: still-result
+- copyTextFrom:
+    id: still-seq
+- assertTrue:
+    condition: ${maestro.copiedText == output.seq}
+    label: sharing never re-classifies (FR-009)
+- extendedWaitUntil:
+    visible:
+      id: share-files
+      text: "1"
+    timeout: 5000
+- takeScreenshot: share-still-end

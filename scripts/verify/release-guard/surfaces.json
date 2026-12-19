@@ -34,6 +34,14 @@
       "modules": ["golden-runner.ts"]
     },
     {
+      "name": "recording-share-target",
+      "spec": "005-share-result",
+      "requirement": "005 FR-024, FR-028",
+      "kind": "code",
+      "markers": ["FACEBREAK_RECORDING_SHARE_TARGET"],
+      "modules": ["recording-share-target.ts", "share-test-diagnostics.tsx"]
+    },
+    {
       "name": "scripted-image-source",
       "spec": "004-still-image-analysis",
       "requirement": "FR-020",
