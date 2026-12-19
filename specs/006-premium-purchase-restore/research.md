@@ -116,6 +116,21 @@ Plan-stage assumptions (2026-12-19, unattended plan stage):
   with the App Store, which may ask the user to sign in; on Android, Restore is an owned-purchase
   query.
 
+Task-stage assumptions (2026-12-19, unattended tasks stage):
+
+- **A-25 The fake store's owned purchase starts unacknowledged**. `storeOwned: owned` and `family`
+  script a purchase with `acknowledged: false`, like a native purchase that was never acknowledged
+  (spec Edge Cases "Native upgrade with an unacknowledged purchase"). The first launch therefore
+  acknowledges it, and `premium-first-launch.yaml` asserts `store-acks` = 1, which proves US1 AC4 in
+  Maestro as well as in Jest. A successful `finish` marks it acknowledged, so later queries do not
+  acknowledge it again.
+- **A-26 Native icons are copied at mdpi, xhdpi and xxhdpi**. The native `drawable-{mdpi,xhdpi,xxhdpi}`
+  PNGs of `ic_free`, `ic_premium` and `ic_premium_pending` become @1x, @2x and @3x in
+  `assets/images/premium/` (A-18); hdpi and xxxhdpi are not needed by React Native's density
+  selection.
+- **A-27 FR-029 is wired by 007**. 006 provides the `/premium` route and the `openPremium()`
+  callback; the Settings row that calls it is built in 007, which owns the Settings screen.
+
 ## §1 Store library
 
 **Decision**: a local Expo module `modules/store-billing` (Kotlin over Play Billing, Swift over
