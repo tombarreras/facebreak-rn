@@ -47,14 +47,16 @@ export function StillScreen({ controller, source, onExit, focused = true, subscr
     [dispatch],
   );
 
-  // Android back = Live (contracts/still-screen.md § Lifecycle).
+  // Android back = Live (contracts/still-screen.md § Lifecycle), only while this route is focused:
+  // a screen pushed over /still must get its own back press (T093).
   useEffect(() => {
+    if (!focused) return undefined;
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
       dispatch({ type: 'live-tapped' });
       return true;
     });
     return () => subscription.remove();
-  }, [dispatch]);
+  }, [dispatch, focused]);
 
   const onGestureStart = useCallback(() => dispatch({ type: 'gesture-started' }), [dispatch]);
   const onGestureEnd = useCallback((viewport: Viewport) => dispatch({ type: 'gesture-ended', viewport }), [dispatch]);

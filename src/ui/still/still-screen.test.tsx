@@ -242,6 +242,45 @@ describe('StillScreen (part 1, US1)', () => {
     }
   });
 
+  it('Android back is not taken while a screen is pushed over the still route (T093)', async () => {
+    const h = stillHarness();
+    const onExit = jest.fn();
+    const active = new Set<() => boolean | null | undefined>();
+    // Replaced by hand (not spied): restoring a spy on the RN Jest mock leaves it undefined.
+    const original = BackHandler.addEventListener.bind(BackHandler);
+    BackHandler.addEventListener = ((_event: string, listener: () => boolean | null | undefined) => {
+      active.add(listener);
+      return {
+        remove: () => {
+          active.delete(listener);
+        },
+      };
+    }) as typeof BackHandler.addEventListener;
+    const pressBack = async () => {
+      let consumed = false;
+      await act(async () => {
+        for (const listener of [...active]) consumed = Boolean(listener()) || consumed;
+        await Promise.resolve();
+      });
+      return consumed;
+    };
+    try {
+      const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} />));
+      await settle();
+      await layout();
+      await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+      await settle();
+      await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused={false} />));
+      expect(await pressBack()).toBe(false);
+      expect(onExit).not.toHaveBeenCalled();
+      await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused />));
+      expect(await pressBack()).toBe(true);
+      expect(onExit).toHaveBeenCalledTimes(1);
+    } finally {
+      BackHandler.addEventListener = original;
+    }
+  });
+
   it('a route removal without bar-live (iOS swipe back) is live-tapped; the next visit acquires afresh (FR-009, FR-022)', async () => {
     const h = stillHarness();
     const removal: (() => void)[] = [];
