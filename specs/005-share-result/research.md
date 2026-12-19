@@ -199,7 +199,9 @@ Recorded during the unattended implement stage (2026-12-18, iteration 1):
   `modules/share-image` (iOS), a right-aligned run now ends at its x by its image bounds
   (`CTLineGetImageBounds`) when they extend past the advance; upright runs are unchanged. Two
   earlier attempts changed the core's measuring instead (runs 50477479469 and 50482157615 drew the
-  identical image) and were reverted. On iOS the long-result case wraps a lone ")" onto its own
+  identical image) and were reverted. Run 50494006838 widened the gap from 3 px to 5 px; the rest is the
+  Arabic final letter's tail reaching left past its advance, left for 008 to tune with real
+  right-to-left locales. On iOS the long-result case wraps a lone ")" onto its own
   line because the system font is wider than Android's; that is the 002 wrap rule working and
   nothing is cut off.
 - **A-40 The android job runs as two shards** (CI finding, run 50487940823: the job was cancelled at
@@ -481,9 +483,18 @@ when capped, A-8). All on-screen sizes in dp are multiplied by `s`.
   - None of the images shows a real face (synthetic fixtures only, A-18); EXIF was checked absent by
     the same step.
   Decision: approved; approvedBy "claude (delegated by tombarreras)".
-- **Pending (T081, iOS)**: the six iOS share references. The `ios` job did not run for this pull
-  request (it runs for ready-for-review pull requests, `workflow_dispatch` and pushes to main), so
-  there are no iOS images to record yet; they are reviewed against the same checklist once an iOS run
-  writes them. Check that each shows the header with italic "FaceBreak", the box, every result line
-  and the disclaimer, with nothing cut off or overlapping, the mirrored case mirrored only in the
-  photo, and the `rtl` case right to left with the Latin italic logo.
+- **2026-12-19, CI stage: iOS share references** (T081, §12, SC-003). Reviewed: the six JPEGs that
+  `golden-share-ios` wrote in CI run 50494006838 (artifact `verify-ios`, `golden/ios/share/`), after
+  the A-38 and A-39 fixes, recorded with `npm run golden:record-share` into
+  `golden/references/share/ios/*.png`. Compared case by case with the approved Android set:
+  - `still-fit`, `still-zoom-pan`, `ancestry`: same layout as Android in the iOS system font; the
+    header with italic *FaceBreak*, the box, every result line and the disclaimer; nothing cut off.
+  - `live-front-mirrored`: mirrored in the photo only; the text reads normally.
+  - `long-result`: as Android, except that "(0%/0%/0%/0%)" breaks before its ")" because the iOS
+    font is wider (A-39); every line is present and nothing is cut off.
+  - `rtl`: right-aligned and shaped; *FaceBreak* is Latin italic with a narrow but visible space
+    before "من" (about 5 px, against 12 px for "by *FaceBreak*"); the rest of the gap is taken by the
+    final letter's tail, which 008 can tune with real right-to-left locales (A-39).
+  - No real faces (synthetic fixtures, A-18). The same run's step found no Exif, GPS or XMP in any of
+    the six JPEGs (FR-017, A-38).
+  Decision: approved; approvedBy "claude (delegated by tombarreras)".
