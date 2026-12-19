@@ -26,7 +26,7 @@ name: classifiers-premium
     timeout: 10000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-ancestry
@@ -155,7 +155,7 @@ name: classifiers-premium
     timeout: 5000
 - tapOn:
     id: classifier-option-ancestry
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: premium-requests
@@ -188,7 +188,7 @@ name: classifiers-premium
     timeout: 10000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-ancestry
@@ -213,7 +213,7 @@ name: classifiers-premium
           id: classifier-option-character-flaws-premium
 - tapOn:
     id: classifier-option-character-flaws
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: premium-requests
@@ -243,7 +243,7 @@ name: classifiers-premium
     timeout: 10000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-ancestry
@@ -273,7 +273,7 @@ name: classifiers-premium
     timeout: 5000
 - tapOn:
     id: classifier-option-ancestry
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -288,7 +288,7 @@ name: classifiers-premium
     id: framing-ancestry
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -296,7 +296,7 @@ name: classifiers-premium
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -308,7 +308,7 @@ name: classifiers-premium
     id: framing-ancestry
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-character-flaws
@@ -316,7 +316,7 @@ name: classifiers-premium
     timeout: 5000
 - tapOn:
     id: classifier-option-character-flaws
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result

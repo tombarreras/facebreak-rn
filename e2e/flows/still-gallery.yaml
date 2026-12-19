@@ -19,7 +19,7 @@ name: still-gallery
     timeout: 60000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-screen
@@ -50,7 +50,7 @@ name: still-gallery
 - evalScript: ${output.seq = maestro.copiedText}
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -63,7 +63,7 @@ name: still-gallery
 # Step 3: a synthetic photo with EXIF orientation 6 and no face.
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-no-face
@@ -76,7 +76,7 @@ name: still-gallery
 - evalScript: ${output.seq = maestro.copiedText}
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     notVisible:
       id: still-seq
@@ -91,7 +91,7 @@ name: still-gallery
 # Step 5 (FR-007): an unopenable file shows the message; the image is kept; dismiss it.
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-open-failed
@@ -100,13 +100,13 @@ name: still-gallery
     id: still-image
 - tapOn:
     id: still-open-failed
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - assertNotVisible:
     id: still-open-failed
 # Step 6 (US1 AC8, FR-022): Live returns to the camera and no working copy is left.
 - tapOn:
     id: bar-live
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview
@@ -133,7 +133,7 @@ name: still-gallery
     timeout: 60000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview

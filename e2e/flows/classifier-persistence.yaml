@@ -18,7 +18,7 @@ name: classifier-persistence
     timeout: 60000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-emotions
@@ -26,7 +26,7 @@ name: classifier-persistence
     timeout: 5000
 - tapOn:
     id: classifier-option-emotions
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -75,10 +75,10 @@ name: classifier-persistence
     timeout: 60000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - tapOn:
     id: classifier-option-ancestry
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result

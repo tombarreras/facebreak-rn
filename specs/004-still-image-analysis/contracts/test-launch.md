@@ -71,7 +71,7 @@ the frame), checked by `tests/repo/e2e-flows.test.ts`.
 
 ### `still-capture.yaml` (US2, SC-006)
 `stillCapture: "emotions/pipeline-03,cancel"` → choose Emotions → tap `bar-take-picture` →
-`still-result` has two lines matching `.+ \(\d+%\)` *(first line computed)* →
+`still-result` has two lines matching `.+ \(\d+%\)` *(any label, research A-CI-2)* →
 `still-library-writes` = `0`, `still-requests` = `library=0 camera=1`. Relaunch with
 `cameras: none` → open the still screen through Gallery (`stillLibrary: age/pipeline-04`) →
 `bar-take-picture` not visible, Gallery works (US2 AC4). Relaunch with `cameraPermission: denied` →

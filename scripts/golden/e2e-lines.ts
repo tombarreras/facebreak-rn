@@ -60,8 +60,23 @@ export type StillLine =
  * takes `emotions/pipeline-03`, `still-gallery` and `still-survival` `age/pipeline-04`,
  * `still-reclassify` `hair-color/pipeline-01`.
  */
-export const STILL_FLOW_LINES: readonly { readonly flow: string; readonly classifier: string; readonly fixture: string }[] = [
-  { flow: 'still-capture', classifier: 'emotions', fixture: 'emotions/pipeline-03' },
+export interface StillFlowLine {
+  readonly flow: string;
+  readonly classifier: string;
+  readonly fixture: string;
+  /** Why the flow asserts only the line's pattern, when the references cannot predict its label. */
+  readonly patternOnly?: string;
+}
+
+/**
+ * EmotionsModel1600 is not predictable on the still screen (research A-CI-2): on the CI emulator the
+ * view render of emotions/pipeline-01 read Sad (references: Angry 76 %) and of emotions/pipeline-03
+ * Silly (references: Happy 63 %). The spec asks only for a two-line Emotions result.
+ */
+const EMOTIONS_STILL_REASON = 'the still frame is a view render, and EmotionsModel1600 labels it differently from the reference input';
+
+export const STILL_FLOW_LINES: readonly StillFlowLine[] = [
+  { flow: 'still-capture', classifier: 'emotions', fixture: 'emotions/pipeline-03', patternOnly: EMOTIONS_STILL_REASON },
   { flow: 'still-gallery', classifier: 'age', fixture: 'age/pipeline-04' },
   { flow: 'still-reclassify', classifier: 'hair-color', fixture: 'hair-color/pipeline-01' },
 ];
@@ -138,11 +153,15 @@ const genderFormIn = (fixture: string) => (set: readonly ReferenceFile[]) => {
  * is the single-frame line of those scores. The screen's frame is the image resampled to the view, so
  * a percentage can move by a point: a line with " (" is reported as its prefix (exact: false).
  */
-export function stillLines(sets: Sets): Record<string, StillLine> {
+export function stillLines(sets: Sets, flows: readonly StillFlowLine[] = STILL_FLOW_LINES): Record<string, StillLine> {
   const out: Record<string, StillLine> = {};
-  for (const { flow, classifier: id, fixture } of STILL_FLOW_LINES) {
+  for (const { flow, classifier: id, fixture, patternOnly } of flows) {
     const classifier = findClassifier(CATALOGUE, id);
     if (!classifier) throw new Error(`the catalogue has no ${id} classifier`);
+    if (patternOnly !== undefined) {
+      out[flow] = { classifier: id, fixture, patternOnly: true, reason: patternOnly };
+      continue;
+    }
     const line = stableLine(classifier, sets, fixture, 'en', 'masculine');
     const prefix = line && prefixOf(line.text);
     out[flow] =

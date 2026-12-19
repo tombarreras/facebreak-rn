@@ -21,7 +21,7 @@ tags:
     timeout: 60000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-screen
@@ -50,7 +50,7 @@ tags:
       - evalScript: ${output.seq = maestro.copiedText}
       - tapOn:
           id: bar-gallery
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
       - extendedWaitUntil:
           notVisible:
             id: still-seq
@@ -61,7 +61,7 @@ tags:
       - evalScript: ${output.seq = maestro.copiedText}
       - tapOn:
           id: bar-gallery
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
       - extendedWaitUntil:
           notVisible:
             id: still-seq
@@ -72,7 +72,7 @@ tags:
       - evalScript: ${output.seq = maestro.copiedText}
       - tapOn:
           id: bar-gallery
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
       - extendedWaitUntil:
           notVisible:
             id: still-seq
@@ -83,7 +83,7 @@ tags:
       - evalScript: ${output.seq = maestro.copiedText}
       - tapOn:
           id: bar-gallery
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
       - extendedWaitUntil:
           notVisible:
             id: still-seq
@@ -99,7 +99,7 @@ tags:
       - evalScript: ${console.log('SKIPPED still-large - ' + output.skipped)}
       - tapOn:
           id: still-open-failed-ok
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
 - runFlow:
     when:
       visible:
@@ -107,7 +107,7 @@ tags:
     commands:
       - tapOn:
           id: bar-live
-          waitToSettleTimeoutMs: 2000
+          waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview

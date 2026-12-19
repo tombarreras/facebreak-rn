@@ -17,13 +17,13 @@ name: live-controls
     timeout: 60000
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - assertVisible:
     id: classifier-option-age
     selected: true
 - tapOn:
     id: classifier-option-test-locked
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: premium-requests
@@ -49,7 +49,7 @@ name: live-controls
     text: front
 - tapOn:
     id: switch-lens
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: active-lens

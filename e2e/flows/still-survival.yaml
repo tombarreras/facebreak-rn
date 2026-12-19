@@ -18,7 +18,7 @@ name: still-survival
     timeout: 60000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: still-result
@@ -26,7 +26,7 @@ name: still-survival
     timeout: 30000
 - tapOn:
     id: still-viewport-0
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     notVisible:
       id: still-last-result-ms
@@ -70,14 +70,14 @@ name: still-survival
 # Live discards the photo; Gallery cancelled with nothing held returns to live (US5 AC4).
 - tapOn:
     id: bar-live
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview
     timeout: 10000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview
@@ -98,7 +98,7 @@ name: still-survival
     timeout: 60000
 - tapOn:
     id: bar-gallery
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-preview

@@ -26,7 +26,7 @@ name: classifiers-free-2
 # Gender.
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-gender
@@ -34,7 +34,7 @@ name: classifiers-free-2
     timeout: 5000
 - tapOn:
     id: classifier-option-gender
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -50,7 +50,7 @@ name: classifiers-free-2
 # Hair Color.
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-hair-color
@@ -58,7 +58,7 @@ name: classifiers-free-2
     timeout: 5000
 - tapOn:
     id: classifier-option-hair-color
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -74,7 +74,7 @@ name: classifiers-free-2
 # Hair Style.
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-hair-style
@@ -82,7 +82,7 @@ name: classifiers-free-2
     timeout: 5000
 - tapOn:
     id: classifier-option-hair-style
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - extendedWaitUntil:
     visible:
       id: live-result
@@ -98,7 +98,7 @@ name: classifiers-free-2
 # Physical Features.
 - tapOn:
     id: classifier-picker
-    waitToSettleTimeoutMs: 2000
+    waitToSettleTimeoutMs: 1000
 - scrollUntilVisible:
     element:
       id: classifier-option-physical-features
@@ -106,7 +106,6 @@ name: classifiers-free-2
     timeout: 5000
 - tapOn:
     id: classifier-option-physical-features
-    waitToSettleTimeoutMs: 2000
 - extendedWaitUntil:
     visible:
       id: live-result

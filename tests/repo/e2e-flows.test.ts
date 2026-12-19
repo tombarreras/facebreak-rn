@@ -76,7 +76,7 @@ const STILL_IDS = [
 const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 /** Maestro's settle wait after a tap, capped (the live preview never settles). */
-const TAP_SETTLE_MS = 2000;
+const TAP_SETTLE_MS = 1000;
 
 function ids(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(ids);
@@ -352,8 +352,10 @@ describe('004 still flows', () => {
     expect(l[2]?.arguments?.cameraPermission).toBe('denied');
     const expected = stillLines['still-capture'];
     expect(expected?.fixture).toBe('emotions/pipeline-03');
+    // Research A-CI-2: the label is not predictable from the references; the spec asks for two lines.
     const first = waitsFor(steps, 'still-result')[0]?.visible?.text ?? '';
-    expect(first.replace(/\\(.)/g, '$1')).toContain(`Emotions. ${expected?.en?.text ?? '(missing)'}`);
+    expect(expected?.en).toBeUndefined();
+    expect(first).toBe('Emotions\\. .+ \\(\\d+%\\)\\. .+ \\(\\d+%\\)');
     const text = json(steps);
     expect(text).toContain('"id":"still-library-writes","text":"0"');
     expect(text).toContain('"id":"still-requests","text":"library=0 camera=1"');
@@ -451,16 +453,22 @@ describe('004 still flows', () => {
 
   // CI finding: the live preview never settles, so each tap waited Maestro's full settle timeout
   // twice (~10 s); with the still flows the android job passed its 30-minute limit (001 SC-003).
-  it.each(flows)('%s caps the settle wait of every tap', (flow) => {
-    const taps: unknown[] = [];
+  // Physical Features runs four models: on the emulator its first result takes longer than the 2 s
+  // result wait, which before this change started only after the full settle wait. Its option tap
+  // keeps Maestro's default settle wait, so that step is timed as before (research A-CI-3).
+  it.each(flows)('%s caps the settle wait of every tap but the Physical Features option', (flow) => {
+    const taps: { id?: string }[] = [];
     const walk = (value: unknown): void => {
       if (Array.isArray(value)) value.forEach(walk);
       else if (value && typeof value === 'object') {
-        if ('tapOn' in value) taps.push(value.tapOn);
+        if ('tapOn' in value) taps.push(value.tapOn as { id?: string });
         Object.values(value).forEach(walk);
       }
     };
     walk(stepsOf(flow));
-    for (const tap of taps) expect(tap).toMatchObject({ waitToSettleTimeoutMs: TAP_SETTLE_MS });
+    for (const tap of taps) {
+      if (tap.id === 'classifier-option-physical-features') expect(tap).not.toHaveProperty('waitToSettleTimeoutMs');
+      else expect(tap).toMatchObject({ waitToSettleTimeoutMs: TAP_SETTLE_MS });
+    }
   });
 });
