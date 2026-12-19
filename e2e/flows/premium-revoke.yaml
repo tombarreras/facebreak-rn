@@ -1,0 +1,92 @@
+# 006 US7 (contracts/test-launch.md § Maestro flows; AC1, AC3, AC4): a refund or revocation returns
+# the app to free at once, switches a premium classifier to Age with a notice saying so, and locks
+# the premium classifiers again; Family Sharing counts as premium. The crown is checked on Android
+# only (003 research A-24).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-revoke
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeOwned: owned
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-ancestry
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Ancestry\\. .+ \\(\\d+%\\).*"
+    timeout: 10000
+- tapOn:
+    id: fake-store-revoke
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-notice-lost-switched
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: classifier-picker
+      text: ".*Age.*"
+    timeout: 5000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-ancestry
+    direction: DOWN
+    timeout: 5000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: classifier-option-ancestry-premium
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: classifier-option-ancestry
+          text: ".*premium.*"
+# AC4: Family Sharing is premium.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeOwned: family
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- takeScreenshot: premium-revoke-end

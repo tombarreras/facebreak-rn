@@ -14,6 +14,8 @@ export class SelectionController {
   private current: string = DEFAULT_CLASSIFIER_ID;
   private pending: string | null = null;
   private chosen = false;
+  /** 006 FR-010: the premium classifier that entitlementLost replaced, restored on a regain (FR-035). */
+  private lost: string | null = null;
 
   constructor(catalogue: Catalogue, entitlements: Entitlements, store: PreferenceStore) {
     this.catalogue = catalogue;
@@ -56,6 +58,7 @@ export class SelectionController {
     if (this.entitlements.isLocked(id)) return { selectedId: this.current, openPremium: true };
     this.chosen = true;
     this.pending = null;
+    this.lost = null;
     if (id !== this.current) {
       this.set(id);
       this.save(id);
@@ -75,12 +78,21 @@ export class SelectionController {
       this.pending = null;
       this.set(pending);
     }
+    const lost = this.lost;
+    if (lost !== null && !this.entitlements.isLocked(lost)) {
+      this.lost = null;
+      this.set(lost);
+    }
     return this.current;
   }
 
   /** 006 FR-010: back to Age without saving when the selection is now locked (FR-039). */
   entitlementLost(): string {
-    if (this.entitlements.isLocked(this.current)) this.set(DEFAULT_CLASSIFIER_ID);
+    if (this.entitlements.isLocked(this.current)) {
+      // The saved selection stays; a regain in this launch selects it again (006 US7, 003 FR-035).
+      this.lost = this.current;
+      this.set(DEFAULT_CLASSIFIER_ID);
+    }
     return this.current;
   }
 

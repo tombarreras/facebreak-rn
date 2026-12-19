@@ -61,11 +61,23 @@ describe('createCatalogueSetup', () => {
 });
 
 describe('src/testing-stub/test-catalogue.ts', () => {
-  it('returns the production catalogue, premium locked and no premium double whatever is asked', () => {
-    const setup = stub.createCatalogueSetup('test', () => undefined, source('premium'));
-    expect(setup.catalogue).toBe(CATALOGUE);
-    expect(premiumIds(setup)).toEqual(['ancestry', 'character-flaws']);
-    expect(setup.openPremium).toBeUndefined();
+  // 006 contracts/premium-ui.md § Wiring (tasks T048): the stub used to ignore the status source and
+  // return no entry point (003 A-7). That spec behaviour changed: keeping it would lock paying users
+  // out in production, so the stub now follows the passed source and returns the real entry point.
+  it('returns the production catalogue whatever is asked, locked by the passed status source (006)', () => {
+    expect(stub.createCatalogueSetup('test').catalogue).toBe(CATALOGUE);
+    expect(premiumIds(stub.createCatalogueSetup('test'))).toEqual(['ancestry', 'character-flaws']);
+    expect(premiumIds(stub.createCatalogueSetup('test', undefined, source('free')))).toEqual(['ancestry', 'character-flaws']);
+    expect(premiumIds(stub.createCatalogueSetup('test', undefined, source('pending')))).toEqual(['ancestry', 'character-flaws']);
+    expect(premiumIds(stub.createCatalogueSetup('test', undefined, source('premium')))).toEqual([]);
+  });
+
+  it('returns the real premium entry point it is given (006)', () => {
+    const openPremium = jest.fn();
+    const setup = stub.createCatalogueSetup('default', openPremium, source('free'));
+    setup.openPremium?.('ancestry');
+    expect(openPremium).toHaveBeenCalledWith('ancestry');
+    expect(stub.createCatalogueSetup('default').openPremium).toBeUndefined();
   });
 
   it('does not contain the marker', () => {

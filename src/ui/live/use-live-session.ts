@@ -7,6 +7,7 @@ import type {
   Catalogue,
   ClassifierDefinition,
   Entitlements,
+  EntitlementStatusSource,
   Frame,
   FrameSource,
   FrameSourceError,
@@ -96,6 +97,10 @@ export interface LiveEnvironment {
   renderDiagnostics(props: DiagnosticsProps): ReactNode;
   /** 005: the share composer, target, files and review-streak sink (shared with the still screen). */
   readonly share?: ShareEnvironment;
+  /** 006: the entitlement status the premium indicator shows (FR-020); absent → no indicator. */
+  readonly premiumStatus?: EntitlementStatusSource;
+  /** 006: test builds' tappable controls (the fake store's); production renders nothing. */
+  renderTestControls?(): ReactNode;
 }
 
 export interface LiveSession {

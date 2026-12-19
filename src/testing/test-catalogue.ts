@@ -13,7 +13,7 @@ export interface CatalogueSetup {
   readonly kind: string;
   readonly catalogue: Catalogue;
   readonly entitlements: Entitlements;
-  /** The premium entry point; absent until 006 except in the test catalogue. */
+  /** The premium entry point (006: the real one, `openPremium` in src/ui/premium/premium-services.ts). */
   readonly openPremium?: OpenPremium;
 }
 
@@ -42,11 +42,11 @@ export const TEST_CATALOGUE: Catalogue = [AGE, TEST_TOP_LABEL, TEST_LOCKED];
 /**
  * The catalogue for the `catalogue` launch argument. `default` is the production catalogue, with
  * premium classifiers locked unless `status` says premium (003 research A-7; the `entitlement`
- * launch argument supplies `status` in test builds). In both, `onPremium` is the premium entry-point
+ * launch argument seeds the fake store behind `status` in test builds, 006 A-15). In both, `onPremium` is the premium entry point
  * double, called each time a locked entry is chosen (the diagnostics strip counts the calls,
  * 003 contracts/test-launch.md `classifiers-premium.yaml`).
  */
-export function createCatalogueSetup(choice: CatalogueArgument, onPremium: () => void = () => undefined, status: EntitlementStatusSource = CONSTANT_FREE): CatalogueSetup {
+export function createCatalogueSetup(choice: CatalogueArgument, onPremium: OpenPremium = () => undefined, status: EntitlementStatusSource = CONSTANT_FREE): CatalogueSetup {
   if (choice === 'default') return { kind: 'default', catalogue: CATALOGUE, entitlements: premiumEntitlements(status, CATALOGUE), openPremium: onPremium };
   return { kind: TEST_CATALOGUE_KIND, catalogue: TEST_CATALOGUE, entitlements: lockedIds([TEST_LOCKED.id]), openPremium: onPremium };
 }

@@ -1,9 +1,11 @@
 // 001's main-screen contract (contracts/test-build-launch.md) on the live screen that replaced the
 // placeholder (002 research A-20): main-screen is the root, frame-source-id and frame-count are in
 // the test-only diagnostics strip, and fixture errors still show frame-source-error.
-import { render, screen } from '@testing-library/react-native';
+import type { BuiltFeature } from '@facebreak/core';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { LiveScreen } from './live/LiveScreen';
+import { openPremium, premiumHref, setPremiumNavigator } from './premium/premium-services';
 import { emitFrame, liveHarness, settle } from './live/test-support/live-env';
 
 describe('LiveScreen keeps the 001 main-screen contract', () => {
@@ -45,5 +47,28 @@ describe('LiveScreen keeps the 001 main-screen contract', () => {
     expect(source.state).toBe('running');
     await view.unmount();
     expect(source.state).toBe('stopped');
+  });
+});
+
+// 006 contracts/premium-ui.md § Wiring (tasks T055): app/index.tsx sets the navigator, so the
+// indicator opens /premium and a locked classifier opens /premium?from=<id>.
+describe('LiveScreen opens the Premium screen (006)', () => {
+  afterEach(() => setPremiumNavigator(null));
+
+  it('the indicator pushes /premium; a locked classifier pushes /premium?from=<id>', async () => {
+    const push = jest.fn();
+    setPremiumNavigator((id) => {
+      push(premiumHref(id));
+    });
+    const status = { get: () => 'free' as const, subscribe: () => () => undefined };
+    const h = liveHarness({ built: new Set<BuiltFeature>(['premium-status']), premiumStatus: status, openPremium });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await act(async () => fireEvent.press(screen.getByTestId('premium-indicator')));
+    expect(push).toHaveBeenLastCalledWith('/premium');
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-picker')));
+    await act(async () => fireEvent.press(screen.getByTestId('classifier-option-ancestry')));
+    expect(push).toHaveBeenLastCalledWith('/premium?from=ancestry');
+    expect(premiumHref('character-flaws')).toBe('/premium?from=character-flaws');
   });
 });

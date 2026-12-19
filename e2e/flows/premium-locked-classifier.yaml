@@ -1,0 +1,83 @@
+# 006 US3 (contracts/test-launch.md § Maestro flows; AC1-AC3): choosing a locked classifier opens the
+# Premium screen and keeps Age; leaving without buying keeps Age; buying during the visit selects the
+# classifier that was chosen.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-locked-classifier
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Age\\. Apparent age: .*"
+    timeout: 60000
+# AC1, AC2: Character Flaws opens Premium; Back keeps Age.
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character-flaws
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: classifier-picker
+      text: ".*Age.*"
+    timeout: 5000
+# AC3: Character Flaws again, buy, Back → Character Flaws is selected and shows its result.
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character-flaws
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character-flaws
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-premium
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-back
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: "Character Flaws\\. .+"
+    timeout: 10000
+- takeScreenshot: premium-locked-classifier-end

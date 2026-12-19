@@ -2,10 +2,48 @@ import type { ConfigContext } from 'expo/config';
 
 import type { AndroidConfig } from 'expo/config-plugins';
 
-import appConfig, { ANDROID_VERSION_CODE, BASE_APP_ID, CAMERA_USAGE_DESCRIPTION, makeApplicationDebuggable, withDebuggableTestBuild } from '../../app.config';
+import { generateKeyPairSync } from 'node:crypto';
+
+import appConfig, {
+  addPlayPublicKey,
+  ANDROID_VERSION_CODE,
+  BASE_APP_ID,
+  CAMERA_USAGE_DESCRIPTION,
+  isPlayPublicKey,
+  makeApplicationDebuggable,
+  PLAY_PUBLIC_KEY_ENV,
+  PLAY_PUBLIC_KEY_META_DATA,
+  withDebuggableTestBuild,
+} from '../../app.config';
 
 const context = { config: {} } as unknown as ConfigContext;
 const manifestMod = (config: unknown) => (config as { mods?: { android?: { manifest?: unknown } } }).mods?.android?.manifest;
+
+/** A synthetic RSA public key generated at test time (never a real key; FR-019). */
+const SYNTHETIC_KEY = generateKeyPairSync('rsa', { modulusLength: 2048, publicKeyEncoding: { type: 'spki', format: 'der' }, privateKeyEncoding: { type: 'pkcs8', format: 'der' } }).publicKey.toString('base64');
+
+function emptyManifest(): AndroidConfig.Manifest.AndroidManifest {
+  return { manifest: { $: { 'xmlns:android': 'http://schemas.android.com/apk/res/android' }, queries: [], application: [{ $: { 'android:name': '.MainApplication' } }] } };
+}
+
+/** Runs the config's Android manifest mods on an empty manifest, with `env` set while they run. */
+async function runManifestMods(config: unknown, env: Record<string, string | undefined> = {}): Promise<AndroidConfig.Manifest.AndroidManifest> {
+  const mod = manifestMod(config) as ((c: unknown) => Promise<{ modResults: AndroidConfig.Manifest.AndroidManifest }>) | undefined;
+  if (!mod) return emptyManifest();
+  const saved = Object.fromEntries(Object.keys(env).map((name) => [name, process.env[name]]));
+  for (const [name, value] of Object.entries(env)) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
+  try {
+    return (await mod({ ...(config as object), modResults: emptyManifest(), modRequest: { platform: 'android', modName: 'manifest' } })).modResults;
+  } finally {
+    for (const [name, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+}
 
 function evaluate(variant: string | undefined) {
   const saved = process.env.APP_VARIANT;
@@ -85,11 +123,14 @@ describe('app.config.ts', () => {
   });
 
   // golden-android reads golden-results.json with `adb run-as`, which needs a debuggable package
-  // (research A-44); production and development must never get the plugin.
-  it('makes only the test build debuggable (an Android manifest mod on the test variant only)', () => {
-    expect(typeof manifestMod(evaluate('test'))).toBe('function');
+  // (research A-44); production and development must never get the plugin. Since 006 every variant
+  // has an Android manifest mod (the Play key, FR-019), so the mods are run and their result checked
+  // instead of checking that production has no mod at all (a spec change, not a weaker check).
+  it('makes only the test build debuggable (the manifest mods set android:debuggable on the test variant only)', async () => {
+    expect((await runManifestMods(evaluate('test'))).manifest.application?.[0]?.$['android:debuggable']).toBe('true');
     for (const variant of ['production', 'development', undefined]) {
-      expect(manifestMod(evaluate(variant))).toBeUndefined();
+      const manifest = await runManifestMods(evaluate(variant), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY });
+      expect(manifest.manifest.application?.[0]?.$).not.toHaveProperty('android:debuggable');
     }
   });
 
@@ -171,5 +212,59 @@ describe('app.config.ts with expo-sharing (005)', () => {
   it('expo-sharing is pinned exactly to 58.0.24', () => {
     const pkg = jest.requireActual<{ dependencies: Record<string, string> }>('../../package.json');
     expect(pkg.dependencies['expo-sharing']).toBe('58.0.24');
+  });
+});
+
+// 006 research §8, A-12; FR-019 (tasks T022, T087): the Play public key reaches the manifest at
+// prebuild from FACEBREAK_PLAY_PUBLIC_KEY; production cannot be prebuilt without it.
+describe('app.config.ts withPlayPublicKey (006)', () => {
+  const keyEntries = (manifest: AndroidConfig.Manifest.AndroidManifest) =>
+    (manifest.manifest.application?.[0]?.['meta-data'] ?? []).filter((entry) => entry.$['android:name'] === PLAY_PUBLIC_KEY_META_DATA);
+
+  it('accepts a base64 DER public key and rejects anything else', () => {
+    expect(isPlayPublicKey(SYNTHETIC_KEY)).toBe(true);
+    expect(isPlayPublicKey(undefined)).toBe(false);
+    expect(isPlayPublicKey('')).toBe(false);
+    expect(isPlayPublicKey('not base64 at all!')).toBe(false);
+    expect(isPlayPublicKey(Buffer.from('x'.repeat(300)).toString('base64'))).toBe(false);
+    expect(isPlayPublicKey(SYNTHETIC_KEY.slice(0, -8))).toBe(false);
+  });
+
+  it.each([
+    ['missing', undefined],
+    ['not base64', 'this is not a key'],
+    ['not ASN.1', Buffer.from('y'.repeat(294)).toString('base64')],
+  ])('production with the key %s: the manifest mod throws without echoing the value', async (_name, key) => {
+    let error: unknown;
+    try {
+      await runManifestMods(evaluate('production'), { [PLAY_PUBLIC_KEY_ENV]: key });
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(Error);
+    expect((error as Error).message).toBe('FACEBREAK_PLAY_PUBLIC_KEY is required for production builds (006 FR-019)');
+    if (key) expect((error as Error).message).not.toContain(key);
+  });
+
+  it('production with a valid key: exactly one meta-data entry', async () => {
+    const manifest = await runManifestMods(evaluate('production'), { [PLAY_PUBLIC_KEY_ENV]: SYNTHETIC_KEY });
+    expect(keyEntries(manifest)).toEqual([{ $: { 'android:name': 'com.thomasjbarrerasconsulting.faces.PLAY_PUBLIC_KEY', 'android:value': SYNTHETIC_KEY } }]);
+    expect(keyEntries(addPlayPublicKey(manifest, 'production', SYNTHETIC_KEY))).toHaveLength(1);
+  });
+
+  it.each(['test', 'development'])('%s without the key: no entry and no throw', async (variant) => {
+    const manifest = await runManifestMods(evaluate(variant), { [PLAY_PUBLIC_KEY_ENV]: undefined });
+    expect(keyEntries(manifest)).toEqual([]);
+  });
+
+  it('evaluating the production config (as expo export does) never needs the key (A-12)', () => {
+    const env = process.env as Record<string, string | undefined>;
+    const saved = env[PLAY_PUBLIC_KEY_ENV];
+    delete env[PLAY_PUBLIC_KEY_ENV];
+    try {
+      expect(() => evaluate('production')).not.toThrow();
+    } finally {
+      if (saved !== undefined) process.env[PLAY_PUBLIC_KEY_ENV] = saved;
+    }
   });
 });

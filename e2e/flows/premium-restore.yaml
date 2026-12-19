@@ -1,0 +1,128 @@
+# 006 US6 (contracts/test-launch.md § Maestro flows; AC1-AC3): Restore Purchases finds an owned
+# purchase the failed launch query missed (→ premium), finds none (status unchanged), or cannot reach
+# the store (status unchanged); each with its own message.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-restore
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeOwned: owned
+      storeQuery: fail
+      storeRestore: found
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-restore
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-restore
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-restore-found
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-premium
+    direction: UP
+    timeout: 10000
+# AC2: nothing to restore.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeRestore: none
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-restore
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-restore
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-restore-none
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+# AC3: the store cannot be reached.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storeRestore: error
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-restore
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-restore
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-restore-unreachable
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-free
+    direction: UP
+    timeout: 10000
+- takeScreenshot: premium-restore-end

@@ -59,6 +59,8 @@ const config: Config = {
         '(.*)/modules/still-image$': '<rootDir>/modules/still-image/mock.ts',
         // 005: the share-image module likewise (contracts/share-image-module.md § Jest mock).
         '(.*)/modules/share-image$': '<rootDir>/modules/share-image/mock.ts',
+        // 006: the store-billing module likewise (contracts/store-billing-module.md § Adapter).
+        '(.*)/modules/store-billing$': '<rootDir>/modules/store-billing/mock.ts',
       },
       // Reanimated 4 / Worklets: resolve their web implementations under Jest (their documented setup).
       resolver: 'react-native-reanimated/jest/resolver',

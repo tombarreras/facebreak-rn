@@ -1,5 +1,6 @@
 // The classifier picker on the live screen (002 task T064; FR-027 to FR-029, FR-031).
-import { lockedIds } from '@facebreak/core';
+import type { EntitlementStatus } from '@facebreak/core';
+import { CATALOGUE, lockedIds, premiumEntitlements } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { TEST_CATALOGUE, TEST_LOCKED } from '../../testing/test-catalogue';
@@ -98,5 +99,33 @@ describe('ClassifierPicker', () => {
     await press('classifier-option-age');
     expect(screen.getByTestId('live-result')).toBeTruthy();
     expect(h.loadModel).toHaveBeenCalledTimes(1);
+  });
+});
+
+// 006 US3 (tasks T060): the default catalogue over the premium status.
+describe('ClassifierPicker with the premium status (006 US3)', () => {
+  const source = (status: EntitlementStatus) => ({ get: () => status, subscribe: () => () => undefined });
+
+  it.each(['free', 'pending'] as const)('%s: Character Flaws carries the crown and "<name>, premium"; choosing it opens Premium with its ID and keeps Age (AC1)', async (status) => {
+    const h = liveHarness({ entitlements: premiumEntitlements(source(status), CATALOGUE) });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await press('classifier-picker');
+    expect(screen.getByTestId('classifier-option-character-flaws').props.accessibilityLabel).toBe('Character Flaws, premium');
+    expect(screen.getByTestId('classifier-option-character-flaws-premium', { includeHiddenElements: true })).toBeTruthy();
+    await press('classifier-option-character-flaws');
+    expect(h.openPremium).toHaveBeenCalledWith('character-flaws');
+    expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toBe('Classifier, Age');
+    expect(h.run).not.toHaveBeenCalledWith(expect.anything());
+  });
+
+  it('premium: no crown and no "premium" label (AC4)', async () => {
+    const h = liveHarness({ entitlements: premiumEntitlements(source('premium'), CATALOGUE) });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await press('classifier-picker');
+    expect(screen.getByTestId('classifier-option-character-flaws').props.accessibilityLabel).toBe('Character Flaws');
+    expect(screen.queryByTestId('classifier-option-character-flaws-premium', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('classifier-option-ancestry-premium', { includeHiddenElements: true })).toBeNull();
   });
 });

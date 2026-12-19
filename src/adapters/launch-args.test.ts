@@ -1,3 +1,5 @@
+import { DEFAULT_FAKE_STORE_SCRIPT } from '@facebreak/core';
+
 import { LaunchArgumentsError, parseLaunchArgs, PRODUCTION_LIVE_OPTIONS, readLaunchConfig } from './launch-args';
 
 // 002 contracts/test-launch.md defaults, plus 003's entitlement and locale.
@@ -213,5 +215,76 @@ describe('005 goldenLevel share', () => {
   it('is accepted, and the error lists it', () => {
     expect(parseLaunchArgs({ mode: 'golden', goldenLevel: 'share' }, 'test').golden).toEqual({ level: 'share' });
     expect(() => parseLaunchArgs({ mode: 'golden', goldenLevel: 'everything' }, 'test')).toThrow(/model, pipeline, all, still or share/);
+  });
+});
+
+describe('006 store launch arguments (contracts/test-launch.md § New launch arguments; tasks T018)', () => {
+  it('is absent when no store argument is set (the variant default store, A-14)', () => {
+    expect(parseLaunchArgs({ frameSource: 'fake', fixture: 'age/pipeline-03' }, 'test')).not.toHaveProperty('store');
+  });
+
+  it('parses store and every store* argument', () => {
+    const config = parseLaunchArgs(
+      {
+        store: 'fake',
+        storeOwned: 'family',
+        storeProduct: 'available',
+        storePrice: '€2,29,EUR',
+        storeQuery: 'fail,delay:500,ok',
+        storePurchase: 'declined,error,already-owned',
+        storeRestore: 'found',
+        storeAck: 'fail',
+        storeRetrySeconds: 2,
+      },
+      'test',
+    );
+    expect(config.store).toEqual({
+      kind: 'fake',
+      script: {
+        ownership: 'family',
+        product: { price: '€2,29', currency: 'EUR' },
+        queries: [
+          { result: 'fail', delayMs: 0 },
+          { result: 'ok', delayMs: 500 },
+        ],
+        purchases: ['declined', 'error', 'already-owned'],
+        restore: 'found',
+        acks: 'fail',
+        retryMs: 2000,
+        cacheSeed: null,
+      },
+    });
+    expect(parseLaunchArgs({ store: 'real' }, 'development').store).toEqual({ kind: 'real', script: DEFAULT_FAKE_STORE_SCRIPT });
+  });
+
+  it('the entitlement shorthand scripts the fake store and seeds the cache (A-15)', () => {
+    expect(parseLaunchArgs({ entitlement: 'premium' }, 'test').store).toEqual({ script: { ...DEFAULT_FAKE_STORE_SCRIPT, ownership: 'owned', cacheSeed: 'premium' } });
+    expect(parseLaunchArgs({ entitlement: 'pending', storeOwned: 'none' }, 'test').store?.script).toMatchObject({ ownership: 'none', cacheSeed: 'pending' });
+  });
+
+  it.each([
+    ['store', 'paypal'],
+    ['storeOwned', 'maybe'],
+    ['storeProduct', 'soon'],
+    ['storePrice', 'free'],
+    ['storeQuery', 'ok,never'],
+    ['storePurchase', 'refund'],
+    ['storeRestore', 'later'],
+    ['storeAck', 'maybe'],
+    ['storeRetrySeconds', '0'],
+  ])('an invalid %s raises LaunchArgumentsError naming it', (argument, value) => {
+    let error: unknown;
+    try {
+      parseLaunchArgs({ [argument]: value }, 'test');
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(LaunchArgumentsError);
+    expect((error as LaunchArgumentsError).argument).toBe(argument);
+    expect((error as Error).message).toContain(argument);
+  });
+
+  it('production ignores all of them', () => {
+    expect(parseLaunchArgs({ store: 'fake', storeOwned: 'owned', entitlement: 'premium' }, 'production')).not.toHaveProperty('store');
   });
 });

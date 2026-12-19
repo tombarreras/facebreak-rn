@@ -2,7 +2,7 @@
 // detector and model, an injectable permission, the still-image module mock and a fake file system
 // (Principle III). Not imported by the app. The test file mocks `expo-file-system` with
 // fakeExpoFileSystem() (src/adapters/still/fake-file-system.ts).
-import type { CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, Rect, Scores, SettingsSource } from '@facebreak/core';
+import type { CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, PremiumController, Rect, Scores, SettingsSource } from '@facebreak/core';
 import { CATALOGUE, CONSTANT_FREE, CONSTANT_SETTINGS, EN, MemoryPreferenceStore, premiumEntitlements } from '@facebreak/core';
 import { act } from '@testing-library/react-native';
 import { encode } from 'fast-png';
@@ -54,7 +54,16 @@ export interface StillHarness {
 }
 
 export function stillHarness(
-  overrides: { cameras?: CameraSet; permission?: Partial<FakeCameraPermission>; previouslyRefused?: boolean; now?: () => number; settings?: SettingsSource; share?: ShareEnvironment } = {},
+  overrides: {
+    cameras?: CameraSet;
+    permission?: Partial<FakeCameraPermission>;
+    previouslyRefused?: boolean;
+    now?: () => number;
+    settings?: SettingsSource;
+    share?: ShareEnvironment;
+    /** 006: the premium controller behind the entitlements (and the notice banner). */
+    premium?: PremiumController;
+  } = {},
 ): StillHarness {
   const pending: ((result: ImageSourceResult) => void)[] = [];
   const acquire = jest.fn<Promise<ImageSourceResult>, [ImageRequest]>(
@@ -70,8 +79,9 @@ export function stillHarness(
   const permission: FakeCameraPermission = { status: 'authorized', answer: 'grant', requests: 0, ...overrides.permission };
   const services = createAppServices({
     catalogue: CATALOGUE,
-    entitlements: premiumEntitlements(CONSTANT_FREE, CATALOGUE),
+    entitlements: premiumEntitlements(overrides.premium ?? CONSTANT_FREE, CATALOGUE),
     openPremium,
+    ...(overrides.premium ? { premium: overrides.premium } : {}),
     preferences: new MemoryPreferenceStore(),
     loadModel,
     createDetector: () => detect,

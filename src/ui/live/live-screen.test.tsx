@@ -1,9 +1,9 @@
 // The live screen with an injected frame source, detector and model (002 tasks T025, T075, T088).
 import type { BuiltFeature, ShareRequest, ShareSnapshot } from '@facebreak/core';
-import { expandedBoundingBox, frameRectToView } from '@facebreak/core';
+import { CATALOGUE, expandedBoundingBox, frameRectToView, premiumEntitlements } from '@facebreak/core';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
-import { AppState, PixelRatio, StyleSheet } from 'react-native';
+import { AppState, PixelRatio, StyleSheet, View } from 'react-native';
 
 import type { ShareComposer } from '../../adapters/share/share-composer';
 import type { ShareFiles } from '../../adapters/share/share-files';
@@ -11,6 +11,7 @@ import { createShareTestSetup } from '../../testing/recording-share-target';
 import { createAppServices, InteractionCounter } from '../app-services';
 import { createShareServices } from '../share/share-services';
 import type { ShareEnvironment } from '../share/share-environment';
+import { lostPremium } from '../premium/test-support/premium-fixture';
 import { LiveScreen } from './LiveScreen';
 import { ageScores, emitFrame, FACE, FRAME_H, FRAME_W, liveHarness, settle } from './test-support/live-env';
 
@@ -544,5 +545,81 @@ describe('LiveScreen: share failures (005 US4)', () => {
     await settle();
     expect(services.recorder?.getSnapshot()).toMatchObject({ count: 2, outcome: 'completed', frameMatch: 'yes' });
     expect(files.count()).toBe(1);
+  });
+});
+
+// 006 contracts/premium-ui.md § Status indicator, § Wiring (tasks T048; FR-020, FR-035, SC-002).
+describe('LiveScreen: premium indicator (006 US1)', () => {
+  const source = (status: 'free' | 'pending' | 'premium') => ({ get: () => status, subscribe: () => () => undefined });
+
+  it('with premium-status built, the indicator sits in the top start corner in portrait and landscape', async () => {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['premium-status']), premiumStatus: source('free') });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(200, 400);
+    expect(screen.getByTestId('premium-indicator-free')).toBeTruthy();
+    const corner = { position: 'absolute', top: 8, start: 8 };
+    expect(StyleSheet.flatten(screen.getByTestId('top-bar').props.style as object)).toMatchObject(corner);
+    await layout(400, 200);
+    expect(StyleSheet.flatten(screen.getByTestId('top-bar').props.style as object)).toMatchObject(corner);
+    expect(within(screen.getByTestId('top-bar')).getByTestId('premium-indicator')).toBeTruthy();
+  });
+
+  it('a cached premium status shows premium on the first render (SC-002)', async () => {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['premium-status']), premiumStatus: source('premium') });
+    await render(<LiveScreen env={h.env} />);
+    expect(screen.getByTestId('premium-indicator-premium')).toBeTruthy();
+  });
+
+  it('a tap opens Premium with no requested classifier (FR-020)', async () => {
+    const h = liveHarness({ built: new Set<BuiltFeature>(['premium-status']), premiumStatus: source('free') });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await act(async () => fireEvent.press(screen.getByTestId('premium-indicator')));
+    expect(h.openPremium).toHaveBeenCalledTimes(1);
+    expect(h.openPremium).toHaveBeenCalledWith();
+  });
+
+  it('no indicator when premium-status is not built or there is no status source', async () => {
+    const h = liveHarness({ premiumStatus: source('free') });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    expect(screen.queryByTestId('premium-indicator')).toBeNull();
+  });
+
+  it('renders the test controls (the fake store controls in test builds) in a tappable container', async () => {
+    const h = liveHarness({ renderTestControls: () => <View testID="test-controls-probe" /> });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    const probe = screen.getByTestId('test-controls-probe');
+    expect(probe.parent?.parent?.props.pointerEvents ?? probe.parent?.props.pointerEvents).toBe('box-none');
+  });
+});
+
+// 006 A-17 (tasks T070): the premium notice shows on the live screen.
+describe('LiveScreen: premium notice (006 US5, US7)', () => {
+  it('shows a queued lost notice while focused, once', async () => {
+    const premium = await lostPremium();
+    const h = liveHarness();
+    const services = createAppServices({
+      catalogue: CATALOGUE,
+      entitlements: premiumEntitlements(premium, CATALOGUE),
+      premium,
+      loadModel: h.loadModel,
+      createDetector: () => h.detect,
+    });
+    await render(<LiveScreen env={{ ...h.env, services }} />);
+    await settle();
+    expect(screen.getByTestId('premium-notice-lost')).toBeTruthy();
+    expect(services.consumeNotice()).toBeNull();
+  });
+
+  it('takes nothing while another screen covers it', async () => {
+    const premium = await lostPremium();
+    const h = liveHarness();
+    const services = createAppServices({ catalogue: CATALOGUE, entitlements: premiumEntitlements(premium, CATALOGUE), premium, loadModel: h.loadModel, createDetector: () => h.detect });
+    await render(<LiveScreen env={{ ...h.env, services }} focused={false} />);
+    await settle();
+    expect(screen.queryByTestId('premium-notice')).toBeNull();
   });
 });

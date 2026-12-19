@@ -131,6 +131,61 @@ Task-stage assumptions (2026-12-19, unattended tasks stage):
 - **A-27 FR-029 is wired by 007**. 006 provides the `/premium` route and the `openPremium()`
   callback; the Settings row that calls it is built in 007, which owns the Settings screen.
 
+Implement-stage assumptions (2026-12-19, unattended implement stage):
+
+- **A-28 Message test IDs**. The screen message IDs are `success`, `pending`, `canceled`,
+  `declined`, `error`, `already-owned`, `unverified` (the `verification-failed` outcome),
+  `unavailable`, `restore-found`, `restore-none`, `restore-unreachable` and `pending-failed`; each
+  renders as `premium-message-<id>` inside `premium-message`.
+- **A-29 `switched` is decided by the app services**. The reducer's `lost` notice carries no
+  selection knowledge; `AppServices` calls `selection.entitlementLost()` on `onLost` and reports
+  `switched` when the selection moved from a now-locked premium classifier to Age (A-16).
+- **A-30 The selection regains a lost classifier**. `SelectionController.entitlementLost()` keeps
+  the classifier it replaced; a regain in the same launch (restore, a new purchase) selects it again,
+  and any user choice forgets it (003 FR-035).
+- **A-31 `LaunchConfig.store` is present only when a store argument or `entitlement` is set**.
+  Otherwise the build's default store runs with the default script (A-14).
+- **A-32 Fake store details**. `already-owned` marks the fake ownership owned and acknowledged, so
+  the confirming query (A-20) finds it; a scripted `fail` query answers `network`; `reset` (FR-033)
+  deletes the file and emits a revocation, and for 1 s after it every cache write is a delete, so the
+  controller's own "free" write cannot recreate the file (`entitlement-cache` reads `none`).
+- **A-33 Play Billing 9.2.1 kept** (A-7). Checked against the 9.2.1 AAR with `javap`:
+  `enablePendingPurchases(PendingPurchasesParams)`, `enableAutoServiceReconnection()`,
+  `queryProductDetailsAsync` with `QueryProductDetailsResult.getProductDetailsList()`,
+  `getOneTimePurchaseOfferDetails()` and `BillingResult.getOnPurchasesUpdatedSubResponseCode()` all
+  exist, so no fallback to 8.3.0 was needed. A failure already returned by `launchBillingFlow`
+  suppresses the duplicate `onPurchaseFailed` that the listener would otherwise send.
+- **A-34 A query in flight cancels the retry timer**; it is set again from the query's result.
+- **A-35 The indicator overlays the preview's top start corner** rather than adding a top-bar row,
+  so the preview size, the result placement and the goldens do not change (002 FR-033). The status
+  image (`premium-indicator-<status>`) is a sibling of the button, not its child: iOS exposes no
+  element inside an accessible button to XCUITest (003 A-24), and the flows assert the state by it.
+- **A-36 The Premium screen's message and Back sit in a footer** below the scrolling content, in
+  the contract's order, so they stay on screen on small devices; the fake-store controls sit above
+  the content in test builds and never cover a control. Flows scroll to the status line and the
+  buttons (`scrollUntilVisible`) instead of assuming a screen height.
+- **A-37 Test controls on the live screen** are rendered in their own `box-none` container at the
+  top end of the preview, because 002's diagnostics container ignores touches.
+- **A-38 The camera-screen notice sits at the top of the preview** (below the indicator), so it
+  never overlaps 005's share failure banner at the bottom.
+- **A-39 One controller per process, created with the app services**. `sharedAppServices` creates
+  it on first use (live or still screen, or the Premium route); `AppState` `active` is foreground,
+  every other state is background (FR-007).
+- **A-40 Existing flows that choose a locked classifier press Back** (T085). Since 006 the premium
+  entry point opens the Premium screen, so `classifiers-premium` and `still-reclassify` tap
+  `premium-back` before asserting `premium-requests` = 1 (same assertions, new behaviour);
+  `classifier-persistence` and `classifiers-parity` need no change (their `entitlement` launches
+  mean the same through the shorthand, A-15).
+- **A-41 Tests changed because the spec changed** (none weakened):
+  `src/testing/test-catalogue.test.ts` (the production stub now follows the passed status and
+  returns the real entry point, contracts/premium-ui.md § Wiring), `src/config/built-features.test.ts`
+  (`premium-status` is built), `src/config/app-config.test.ts` (the debuggable check now runs the
+  manifest mods because the key mod applies to every variant), and the 003 `test-entitlement` tests,
+  moved to `src/testing/fake-store.test.ts` (A-15).
+- **A-42 CI time** (T086). The eight flows add roughly 8 to 10 minutes to the iOS lane and half of
+  that to each Android shard; this could not be measured here (no device on the implement host). If
+  a lane passes its pinned budget, the CI stage shards or splits the flows and records the change.
+
 ## §1 Store library
 
 **Decision**: a local Expo module `modules/store-billing` (Kotlin over Play Billing, Swift over
@@ -313,6 +368,46 @@ and the fake store only. The android job's two shards absorb the added time (abo
 
 ## Validation log
 
+- 2026-12-19, implement stage (Windows host, no device): `npx tsc -b`, `npx eslint . --max-warnings 0`
+  and `npx jest` green; `npm run verify:fast` PASS (typecheck, lint, core-boundary, unit,
+  release-guard, golden-preflight; `secrets` not run, gitleaks is not installed here). The release
+  guard lists `fake-store` (both markers) as present in the Android and iOS test bundles and absent
+  from production (SC-007).
+- A-12 / T087: `src/config/app-config.test.ts` runs the production manifest mods without
+  `FACEBREAK_PLAY_PUBLIC_KEY` and gets "FACEBREAK_PLAY_PUBLIC_KEY is required for production builds
+  (006 FR-019)", while evaluating the production config (what `expo export` does for the release
+  guard bundle) does not throw. No CI job needs the key.
+- A-7: Play Billing **9.2.1** is the version used (A-33).
+- Success criteria: SC-002, SC-003, SC-004 and SC-007 are covered by Jest and the Maestro flows
+  (below; the flows run in the CI stage, T094). SC-001, SC-005 and SC-006 need real stores and are
+  the maintainer's spot checks (quickstart §5).
+- SC-003 mapping (T092), each case with its Jest case and its flow:
+
+  | Case | Jest | Maestro |
+  |---|---|---|
+  | success | `reducer.test.ts` purchase cases; `premium-screen.test.tsx` "Purchase: one store call…" | `premium-purchase` |
+  | pending | `reducer.test.ts` pending; `premium-screen.test.tsx` "pending: status, message…" | `premium-pending` |
+  | canceled | `premium-screen.test.tsx` outcomes `canceled` | `premium-outcome-canceled` |
+  | declined | `premium-screen.test.tsx` outcomes `declined` | `premium-outcome-failures` |
+  | error | `premium-screen.test.tsx` outcomes `error` | `premium-outcome-failures` |
+  | already-owned | `reducer.test.ts` A-20; `premium-screen.test.tsx` "already-owned" | `premium-outcome-failures` |
+  | unverified | `verify.test.ts`; `premium-screen.test.tsx` "unverified" (no ack) | `premium-outcome-failures` (`store-acks` 0) |
+  | unavailable | `premium-screen.test.tsx` outcomes `unavailable`, "product unavailable" | `premium-outcome-failures` (unavailable product) |
+  | pending completed | `premium-screen.test.tsx` "fake-store-pending-completes"; `reducer.test.ts` | `premium-pending` |
+  | pending declined | `premium-screen.test.tsx` "fake-store-pending-declined"; `premium-notice-banner.test.tsx` | `premium-pending` |
+  | revocation | `fake-store.test.ts` integration; `app-services.test.ts` premium lost | `premium-revoke` |
+  | restore found / none / error | `premium-screen.test.tsx` Restore cases | `premium-restore` |
+
+  Every case has both; no new task was needed.
+- Quickstart walk (T090): §2's commands pass (the app-config test lives at
+  `src/config/app-config.test.ts`, not `src/app-config.test.ts`). §4 rows 1-8 each have a flow
+  (`premium-first-launch`, `premium-purchase`, `premium-locked-classifier`, the two outcome flows,
+  `premium-pending`, `premium-restore`, `premium-revoke`); row 9 (`fake-store-reset`) is covered by
+  `src/testing/fake-store.test.ts` ("reset → free and the cache deleted", also through
+  `FileEntitlementCache`). No row is without a test.
+- A-27 (T091) still holds: `/premium` (`app/premium.tsx`) and `openPremium(id?)`
+  (`src/ui/premium/premium-services.ts`) exist and are covered by `premium-screen.test.tsx` (route
+  visit) and `main-screen.test.tsx`; 007 adds the Settings row that calls `openPremium()`.
 - 2026-12-19, plan stage: confirmed `expo-file-system` 58.0.14 has `File.textSync()` and
   `File.move()`; Play Billing 9.2.1 is the newest on Google Maven (metadata updated 2026-12-08);
   `@expo/vector-icons` not needed for the indicator (native PNGs reused).

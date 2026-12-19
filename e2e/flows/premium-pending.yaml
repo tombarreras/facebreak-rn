@@ -1,0 +1,146 @@
+# 006 US5 (contracts/test-launch.md § Maestro flows; AC1, AC2, AC4, AC5): a pending purchase shows
+# pending (classifiers stay locked) until it completes → premium, acknowledged once; a declined
+# pending purchase tells the user on the camera screen and returns to free; a relaunch with the store
+# unreachable keeps the cached pending status.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: premium-pending
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storePurchase: pending
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-pending
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-status-pending
+    direction: UP
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: premium-purchase
+    enabled: false
+- assertVisible:
+    id: premium-purchase-reason
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-pending
+    timeout: 5000
+# AC2: the payment goes through → premium, acknowledged once.
+- tapOn:
+    id: fake-store-pending-completes
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-premium
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: store-acks
+      text: "1"
+    timeout: 5000
+# AC4: pending again on a fresh install, then declined → the notice on the camera screen, free.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      storePurchase: pending
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 10000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: premium-purchase
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: premium-purchase
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-message-pending
+    timeout: 10000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-pending
+    timeout: 5000
+- tapOn:
+    id: fake-store-pending-declined
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-notice-pending-failed
+    timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-free
+    timeout: 5000
+# AC5: the cached pending status survives a relaunch with the store unreachable.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      entitlement: pending
+      storeQuery: fail
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: premium-indicator-pending
+    timeout: 5000
+- takeScreenshot: premium-pending-end

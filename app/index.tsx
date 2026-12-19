@@ -1,13 +1,14 @@
 // The launcher screen: FaceBreak's live camera screen (002), or the golden runner in test builds.
 import type { ImageSourceKind } from '@facebreak/core';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
 import { FrameSourceErrorScreen } from '../src/ui/FrameSourceErrorScreen';
 import { createLiveEnvironment } from '../src/ui/live/live-environment';
 import { LiveScreen } from '../src/ui/live/LiveScreen';
+import { premiumHref, setPremiumNavigator } from '../src/ui/premium/premium-services';
 import type { LiveEnvironment } from '../src/ui/live/use-live-session';
 
 type Startup =
@@ -38,6 +39,11 @@ function FocusedLiveScreen({ env }: { readonly env: LiveEnvironment }) {
   // 004: Gallery and Take Picture push the still screen; the camera is released while it is on top.
   const router = useRouter();
   const openStill = useCallback((source: ImageSourceKind) => router.push(`/still?source=${source}`), [router]);
+  // 006: the premium entry point (indicator, locked classifier on either screen) opens /premium.
+  useEffect(() => {
+    setPremiumNavigator((requestedId) => router.push(premiumHref(requestedId)));
+    return () => setPremiumNavigator(null);
+  }, [router]);
   return <LiveScreen env={env} focused={focused} onOpenStill={openStill} />;
 }
 

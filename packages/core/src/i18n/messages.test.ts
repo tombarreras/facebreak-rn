@@ -47,6 +47,43 @@ const APP_CONTRACT: Record<(typeof APP_MESSAGE_KEYS)[number], string> = {
   'share.header': '{classifier} prediction brought to you by {logo}',
   'share.chooserTitle': 'Send to…',
   'share.failed': 'Failed to share image',
+  // 006 contracts/premium-ui.md § Strings.
+  'premium.title': 'Premium',
+  'premium.status.free': 'You are using the Free version',
+  'premium.status.pending': 'Your Premium purchase is pending',
+  'premium.status.premium': 'You are using the Premium version',
+  'premium.status.checking': 'Checking your purchases…',
+  'premium.description.free': 'Upgrade to unlock two phenomenal extra classifiers: Ancestry and Character Flaws!',
+  'premium.description.pending': 'Great things await you, as soon as your payment or approval goes through!',
+  'premium.description.premium': 'You are an elite patron, the best of the best of the best! Of the best!',
+  'premium.product.name': 'FaceBreak Premium',
+  'premium.product.description': 'Unlocks the Ancestry and Character Flaws classifiers. One purchase, yours to keep.',
+  'premium.price': '{price} ({currency})',
+  'premium.price.unavailable': 'Unavailable',
+  'premium.purchase': 'Purchase Premium!',
+  'premium.restore': 'Restore Purchases',
+  'premium.back': 'Back',
+  'premium.disabled.premium': 'You already have Premium.',
+  'premium.disabled.pending': 'Your purchase is waiting for payment or approval.',
+  'premium.disabled.unavailable': 'The store isn\'t available right now.',
+  'premium.disabled.busy': 'Talking to the store…',
+  'premium.outcome.success': 'Welcome to Premium! Ancestry and Character Flaws are now unlocked.',
+  'premium.outcome.pending': 'Your purchase is pending. It completes once the payment or approval goes through.',
+  'premium.outcome.canceled': 'Purchase canceled.',
+  'premium.outcome.declined': 'The payment didn\'t go through. Check your payment method in the store, then try again.',
+  'premium.outcome.error': 'The purchase couldn\'t be completed. Please try again.',
+  'premium.outcome.alreadyOwned': 'You already own Premium, and it has been restored.',
+  'premium.outcome.unverified': 'The purchase couldn\'t be verified. Try Restore Purchases, or contact support through the store.',
+  'premium.outcome.unavailable': 'Purchases aren\'t available on this device right now. Please try again later.',
+  'premium.restore.found': 'Your Premium purchase has been restored.',
+  'premium.restore.none': 'No previous Premium purchase was found for the account signed in to the store.',
+  'premium.restore.unreachable': 'The store couldn\'t be reached. Please try again later.',
+  'premium.pending.failed': 'Your pending Premium purchase didn\'t go through.',
+  'premium.lost': 'Premium is no longer active on this store account.',
+  'premium.lost.switched': 'Premium is no longer active on this store account, so FaceBreak switched to {classifier}.',
+  'indicator.free': 'Free version. Open Premium',
+  'indicator.pending': 'Premium purchase pending. Open Premium',
+  'indicator.premium': 'Premium version. Open Premium',
 };
 
 // The native classifier_* names (FR-002).
@@ -136,5 +173,25 @@ describe('005 share strings (contracts/share-ui.md § Strings; tasks T011)', () 
   it('falls back to English in es (A-15; 008 translates)', () => {
     const es = messagesFor('es');
     for (const key of ['bar.share', 'share.header', 'share.chooserTitle', 'share.failed'] as const) expect(es(key)).toBe(EN_MESSAGES[key]);
+  });
+});
+
+describe('006 premium strings (contracts/premium-ui.md § Strings; tasks T013)', () => {
+  it('has every premium.* and indicator.* key with the exact English text', () => {
+    const premiumKeys = APP_MESSAGE_KEYS.filter((k) => k.startsWith('premium.') || k.startsWith('indicator.'));
+    expect(premiumKeys).toHaveLength(36);
+    for (const key of premiumKeys) expect(EN_MESSAGES[key]).toBe(APP_CONTRACT[key]);
+  });
+
+  it('fills the switched classifier into premium.lost.switched', () => {
+    expect(EN_MESSAGES['premium.lost.switched']).toContain('{classifier}');
+    expect(EN_MESSAGES['premium.lost.switched'].replace('{classifier}', 'Age')).toBe(
+      'Premium is no longer active on this store account, so FaceBreak switched to Age.',
+    );
+  });
+
+  it('keeps the price placeholders and no outcome message contains a code', () => {
+    expect(EN_MESSAGES['premium.price']).toBe('{price} ({currency})');
+    for (const key of APP_MESSAGE_KEYS.filter((k) => k.startsWith('premium.outcome.'))) expect(EN_MESSAGES[key]).not.toMatch(/\d/);
   });
 });

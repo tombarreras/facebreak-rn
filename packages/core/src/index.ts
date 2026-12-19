@@ -14,3 +14,4 @@ export * from './live/index.ts';
 export * from './still/index.ts';
 export * from './share/index.ts';
 export * from './preferences/index.ts';
+export * from './premium/index.ts';
