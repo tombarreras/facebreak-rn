@@ -50,7 +50,18 @@ export function textToMeasure(snapshot: ShareSnapshot): MeasureRequest {
   };
   for (const line of snapshot.lines) for (const word of wordsOf(line)) addWord(word, 'semibold', false);
   add(' ', 'semibold', false);
-  for (const word of headerWords(snapshot.headerTemplate, snapshot.classifierName)) addWord(word.text, 'regular', word.italic);
+  const header = headerWords(snapshot.headerTemplate, snapshot.classifierName);
+  for (const word of header) addWord(word.text, 'regular', word.italic);
+  // Every run of consecutive same-style header words, joined as segmentsOf draws it: a wrapped line's
+  // segment is then measured whole. Summing its words used a lone space's width, but on iOS the
+  // spaces inside Arabic text are wider, and the logo touched the text before it (005 A-39).
+  for (let i = 0; i < header.length; i++) {
+    let joined = header[i]?.text ?? '';
+    for (let j = i + 1; j < header.length && header[j]?.italic === header[i]?.italic; j++) {
+      joined += (header[j]?.attached ? '' : ' ') + (header[j]?.text ?? '');
+      add(joined, 'regular', header[i]?.italic === true);
+    }
+  }
   add(' ', 'regular', false);
   add(' ', 'regular', true);
   for (const framing of snapshot.framing) for (const word of wordsOf(framing.text)) addWord(word, 'regular', false);

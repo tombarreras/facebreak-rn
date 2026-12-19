@@ -27,6 +27,16 @@ describe('textToMeasure', () => {
     // Only the three styles are used.
     expect(new Set(items.map((i) => `${i.weight}|${i.italic}`))).toEqual(new Set(['semibold|false', 'regular|false', 'regular|true']));
   });
+
+  it('measures every run of same-style header words whole, so a drawn segment has its own width (005 A-39)', () => {
+    const request = textToMeasure(liveSnapshot());
+    expect(request.items).toContainEqual({ text: 'Age prediction brought to you by', weight: 'regular', italic: false });
+    expect(request.items).toContainEqual({ text: 'brought to you', weight: 'regular', italic: false });
+    // Measured whole wider than its words and spaces summed, as Arabic text is on iOS: the whole wins.
+    const widths = request.items.map((i) => (i.text === 'Age prediction brought to you by' ? 1000 : i.text.length));
+    const metrics = textMetricsFrom(request, widths);
+    expect(metrics.width('Age prediction brought to you by', 'regular', false, MEASURE_REFERENCE_PX)).toBe(1000);
+  });
 });
 
 describe('textMetricsFrom', () => {
