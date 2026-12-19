@@ -121,7 +121,10 @@ describe('e2e/flows', () => {
     ];
     const text = (value: unknown) => JSON.stringify(value);
     const offlineAt = steps.findIndex((s) => text(s).includes('"setAirplaneMode":"enabled"'));
-    const relaunchAt = steps.findIndex((s, i) => i > offlineAt && 'launchApp' in s);
+    // The relaunch sits in a Maestro `retry` (004 research A-CI-4: adb can drop as airplane mode switches on).
+    const relaunchAt = steps.findIndex((s, i) => i > offlineAt && text(s).includes('"launchApp"'));
+    expect(text(steps[relaunchAt])).toContain('"frameSource":"fake"');
+    expect(text(steps[offlineAt])).toContain('"runScript":"../scripts/wait-for-adb.js"');
     const resultAt = steps.findIndex((s) => 'extendedWaitUntil' in s && text(s).includes('"live-result"'));
     expect(offlineAt).toBeGreaterThan(0);
     expect(relaunchAt).toBeGreaterThan(offlineAt);

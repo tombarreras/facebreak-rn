@@ -507,6 +507,14 @@ Recorded by the implement stage (iteration 1) on 2026-12-18.
   4 to 6 s; the flows' 2 s result wait (003 SC-004) had only ever passed because it started after the
   full settle wait, so that step keeps its old timing rather than having its bound loosened. A repo
   test pins both.
+- **A-CI-4 `live-offline` (002) pauses after airplane mode switches on and retries the relaunch (CI
+  stage).** On this branch's CI emulator, switching airplane mode on dropped adbd's host connection
+  (`adbd: host-17: connection terminated: write failed`) in three of four runs, and Maestro's next
+  call failed at once with `DeviceServerDiedException ... device offline`; the harness retry (010
+  A-38) hit the same moment. On main the connection survived. The flow now runs a host-side 5 s pause
+  (`e2e/scripts/wait-for-adb.js`, Maestro's JavaScript engine, no device call) after the switch and wraps
+  the relaunch in Maestro's `retry` (2 retries). The check itself is unchanged: the result and the
+  box must appear with airplane mode on, and `onFlowComplete` switches it off.
 
 ### Scripted-source fixture choices (implement stage, 2026-12-18)
 
