@@ -302,6 +302,22 @@ and clock (A-25); diagnostics fields (A-24). Seven flows (contracts/test-launch.
 `settings-numeric`, `settings-privacy`, `settings-detection`, `settings-licenses`, `settings-about`,
 `settings-review`; `still-reclassify` gains the Settings step deferred by 004 A-16.
 
+
+## Validation log
+
+- 2026-12-20, CI stage (T117/T118), head 0afd899:
+  - Run 50565567396 (ready_for_review): first attempt failed only in `android-16kb` (`live-age`
+    first result 8.8 s against the 5 s CI bound on the second attempt; the main lanes passed
+    `live-age` first time, the same flake as 004). Re-run of the failed jobs: `gate` PASS.
+  - Run 50573378561 (workflow_dispatch, to get iOS share images): `gate` PASS; both Android
+    shards and the 16 KB lane passed.
+  - iOS, all three attempts: `build-ios` (with the licence build phase) and `permissions-ios`
+    passed; then `simctl terminate` of the not-yet-running app timed out after 30 s, the launch
+    after 60 s and every later install after 2 min (failure kind `infra`, a gate warning). The
+    same pattern hit 006's runs; the simulator took about 4 minutes to boot. So the `settings-*`
+    flows and `golden-share-ios` have not run on iOS, and T024's iOS references are not recorded.
+  - Android share references were re-recorded for the point-based box stroke (A-6, A-33).
+
 ## Delegated reviews
 
 - **2026-12-19, plan stage: English Settings, privacy notice, About and licence wording**
