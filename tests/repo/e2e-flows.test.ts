@@ -332,6 +332,12 @@ describe('003 classifier flows', () => {
   it.each(flows)('%s clears the app data on its first launch when it expects Age at launch (002 flows and 003 flows)', (flow) => {
     const first = launches(stepsOf(flow))[0];
     if (first?.arguments?.catalogue === 'test') return;
+    // A device-setup flow's data is cleared by the harness before the setup, because clearing it
+    // afterwards would also clear the per-app language (008 research A-52).
+    if (parseDeviceSetup(readFileSync(join(flowsDir, flow), 'utf8'))) {
+      expect(first?.clearState).toBe(false);
+      return;
+    }
     expect(first?.clearState).toBe(true);
   });
 
@@ -1133,7 +1139,7 @@ describe('008 locale flows', () => {
     const text = readFileSync(join(flowsDir, 'locale-hebrew-per-app.yaml'), 'utf8');
     expect(parseDeviceSetup(text)).toEqual({ appLocales: ['he'] });
     const steps = stepsOf('locale-hebrew-per-app.yaml');
-    expect(launches(steps).map((l) => [l.clearState, l.arguments?.locale, l.arguments?.AppleLanguages])).toEqual([[true, undefined, '(he)']]);
+    expect(launches(steps).map((l) => [l.clearState, l.arguments?.locale, l.arguments?.AppleLanguages])).toEqual([[false, undefined, '(he)']]);
     expect(textsFor(steps, 'locale-info')[0]).toContain('locale=he dir=rtl');
     const waited = steps.flatMap((s) => {
       const v = (s.extendedWaitUntil as { visible?: { id?: string; text?: string } } | undefined)?.visible;

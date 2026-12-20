@@ -43,9 +43,20 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
     },
     startRecording: (dir) => startAndroidRecording(device.adb, device.serial, dir, { run: (c, a, o) => ctx.run(c, a, o) }),
     // 008 T096: the per-app language a user sets in system settings (Android 13+ LocaleManager).
-    applyDeviceSetup: (setup: DeviceSetup) => setAppLocales(device, setup.appLocales?.join(',') ?? ''),
+    // Clearing the app's data also clears its per-app language (run 50608102596, research A-52), so
+    // the harness clears it first and the flow launches without Maestro's clearState.
+    applyDeviceSetup: async (setup: DeviceSetup) => {
+      await clearAppData(device);
+      await setAppLocales(device, setup.appLocales?.join(',') ?? '');
+    },
     resetDeviceSetup: () => setAppLocales(device, ''),
   };
+}
+
+/** `pm clear`: the app's data, as Maestro's clearState, before a device setup that clearing would undo. */
+async function clearAppData(device: AndroidDevice): Promise<void> {
+  const result = await device.adbRun(['shell', 'pm', 'clear', TEST_PACKAGE], { timeoutMs: 30_000 });
+  if (result.exitCode !== 0) throw new Error(`device-setup: pm clear failed: ${result.output.trim() || `exit code ${String(result.exitCode)}`}`);
 }
 
 /** `cmd locale set-app-locales`; an empty list goes back to the system language. */

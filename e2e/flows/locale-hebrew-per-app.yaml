@@ -3,15 +3,16 @@
 # per-app language is set to Hebrew outside the app (the header above: Android `cmd locale
 # set-app-locales`, iOS the app's AppleLanguages preference) and the app is launched with no
 # `locale` argument. It follows the per-app language: right-to-left, the gear mirrored and the
-# Settings title Hebrew. Android keeps per-app locales across the first launch's clearState (they
-# live in the system, not the app's data). On iOS clearState can delete the app's preferences, so
-# the launch also carries `-AppleLanguages (he)`, the argument form of the same per-app language
-# that Xcode's App Language option uses; Android ignores it (research A-35).
+# Settings title Hebrew. The launch has no clearState: on Android clearing the app's data also
+# clears its per-app language, so the Android harness clears the data itself (`pm clear`) before it
+# sets the language (run 50608102596, research A-52). The launch also carries `-AppleLanguages (he)`,
+# the argument form of the same per-app language that Xcode's App Language option uses, so iOS
+# follows it whatever its stored preferences; Android ignores it (research A-35).
 appId: com.thomasjbarrerasconsulting.faces.test
 name: locale-hebrew-per-app
 ---
 - launchApp:
-    clearState: true
+    clearState: false
     arguments:
       frameSource: fake
       fixture: age/pipeline-03

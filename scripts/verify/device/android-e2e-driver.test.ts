@@ -57,10 +57,21 @@ describe('androidE2eDriver (010 A-39)', () => {
     await driver.applyDeviceSetup?.({ appLocales: ['he'] });
     await driver.resetDeviceSetup?.({ appLocales: ['he'] });
     const lines = ctx.commands.map((c) => c.args.join(' '));
+    // Clearing the data clears the per-app language too, so the clear comes first (research A-52).
+    const cleared = lines.findIndex((l) => l.endsWith('shell pm clear com.thomasjbarrerasconsulting.faces.test'));
+    expect(cleared).toBeGreaterThan(-1);
+    expect(cleared).toBeLessThan(lines.findIndex((l) => l.includes('set-app-locales')));
+    expect(lines.filter((l) => l.includes('pm clear'))).toHaveLength(1);
     expect(lines.filter((l) => l.includes('set-app-locales'))).toEqual([
       expect.stringMatching(/shell cmd locale set-app-locales com\.thomasjbarrerasconsulting\.faces\.test --locales he$/),
       expect.stringMatching(/shell cmd locale set-app-locales com\.thomasjbarrerasconsulting\.faces\.test --locales ""$/),
     ]);
+  });
+
+  it('fails the flow setup when clearing the app data fails', async () => {
+    const ctx = fakeContext({ id: 'e2e-android', repoRoot: root, answer: ({ args }) => (args.includes('clear') ? { exitCode: 1, output: 'Failed' } : {}) });
+    await expect(androidE2eDriver(ctx).applyDeviceSetup?.({ appLocales: ['he'] })).rejects.toThrow(/pm clear failed: Failed/);
+    expect(ctx.commands.some((c) => c.args.includes('set-app-locales'))).toBe(false);
   });
 
   it('fails the flow setup when set-app-locales fails', async () => {

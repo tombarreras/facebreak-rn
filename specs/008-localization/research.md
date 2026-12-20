@@ -621,6 +621,15 @@ Decisions taken unattended during `/speckit-tasks`:
   (`ExtraTranslation`, fatal in `lintVitalRelease`) failed the build. `app.config.ts` nests each
   entry under `ios`, which Expo merges into `InfoPlist.strings` only. Android needs neither key: the
   app name comes from `app_name` and the camera rationale is shown in JS.
+- **A-52 The harness, not Maestro, clears the Hebrew flow's data (CI finding).** Run 50608102596
+  showed `locale=en-US dir=ltr` in `locale-hebrew-per-app.yaml` on Android: Maestro's
+  `clearState` runs `clearApplicationUserData`, which also clears the per-app language set by
+  `cmd locale set-app-locales` just before (the earlier assumption that it survives was wrong). The
+  Android driver's device setup now runs `pm clear` first and then sets the language, and the flow
+  launches with `clearState: false`, so the flow still starts from clean app data on Android. On iOS
+  the `-AppleLanguages (he)` launch argument sets the language whatever the stored preferences; the
+  flow asserts nothing that depends on stored app data there. The repo test expects
+  `clearState: false` for device-setup flows and `true` for every other flow, as before.
 
 ## Delegated reviews
 
