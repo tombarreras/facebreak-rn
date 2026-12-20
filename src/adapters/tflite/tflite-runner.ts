@@ -39,12 +39,21 @@ export function wrapModel(name: string, labels: readonly string[], model: Tensor
   if (count !== labels.length) {
     throw new ModelRunnerError(`${name}: the output has ${count} values but there are ${labels.length} labels`);
   }
+  // A TFLite interpreter is not thread-safe, and model.run() invokes it on a native worker thread:
+  // two overlapping calls (the live and still screens share one model) crash the process in
+  // TfLiteInterpreterInvoke. Runs on one model are therefore chained, one at a time.
+  let last: Promise<unknown> = Promise.resolve();
+  const invoke = (buffer: ArrayBuffer): Promise<ArrayBuffer[]> => {
+    const next = last.then(() => model.run([buffer]));
+    last = next.catch(() => undefined);
+    return next;
+  };
   return {
     name,
     labels,
     run: async (input) => {
       const buffer = input.buffer.slice(input.byteOffset, input.byteOffset + input.byteLength) as ArrayBuffer;
-      const [raw] = await model.run([buffer]);
+      const [raw] = await invoke(buffer);
       if (!raw) throw new ModelRunnerError(`${name}: the model returned no output`);
       const values = new Uint8Array(raw);
       if (values.length !== labels.length) {

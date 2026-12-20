@@ -55,6 +55,11 @@ name: settings-numeric
       text: "12"
     timeout: 5000
 # Analysis time: 2.5 is refused (whole seconds), 10 is accepted.
+- scrollUntilVisible:
+    element:
+      id: settings-analysis-time-value
+    direction: DOWN
+    timeout: 10000
 - tapOn:
     id: settings-analysis-time
     waitToSettleTimeoutMs: 1000

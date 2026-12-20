@@ -21,6 +21,11 @@ name: settings-detection
 - tapOn:
     id: settings-button
     waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-performance-mode-value
+    direction: DOWN
+    timeout: 10000
 - assertVisible:
     id: settings-performance-mode-value
     text: "Fast and accurate"

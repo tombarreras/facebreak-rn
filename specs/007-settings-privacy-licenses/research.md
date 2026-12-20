@@ -216,6 +216,15 @@ Tasks-stage assumptions (2026-12-19, unattended tasks stage).
   (which the constitution's Privacy principle forbids without an amendment, and which is a legal
   statement) or replacing the detector; both are the maintainer's decision, reported as a blocker.
 
+- **A-42 Runs on one TFLite model are serialized** (CI run 50556538355). The live and still screens
+  share one loaded model (004 research §8), and react-native-fast-tflite's `run()` invokes the
+  interpreter on a native worker thread, so two overlapping runs crashed the app (SIGSEGV in
+  `TfLiteInterpreterInvoke`, still-gallery on Android). `wrapModel` now chains runs on each model,
+  one at a time; a failed run does not block the next. Results are unchanged (no golden change).
+- **A-43 Settings flows scroll to rows below the first screen**. On the CI emulator (320x640 dp)
+  the Face Detection and Prediction rows are below the fold, and Maestro's `assertVisible`/`tapOn`
+  do not scroll, so settings-detection and settings-numeric scroll to the row's value first.
+
 ## §1 Settings model in the core
 
 **Decision**: `packages/core/src/settings/` holds the six value settings plus the review switch as
@@ -334,3 +343,15 @@ and clock (A-25); diagnostics fields (A-24). Seven flows (contracts/test-launch.
   Checked the two Flaticon credits against the native `icon attributions.txt` ("Crown icons created
   by Freepik - Flaticon", "Face id icons created by inipagistudio - Flaticon") and the model credit
   against A-21. Decision: approved as written.
+- **2026-12-20, CI stage: Android share references re-recorded** (T024; A-6, A-33, FR-010;
+  `golden/references/share/android/*.png`). Recorded with `npm run golden:record-share -- --from`
+  the `verify-android-2` golden-share artifact of CI run 50556538355 (head 9f5678f). Reviewed every
+  image (still-fit, still-zoom-pan, live-front-mirrored, long-result, ancestry, rtl) against the
+  previous reference with a per-pixel diff (threshold 24, as the check uses). Checked: same size
+  (720x1280, long-result 480x1280); 1.11-1.48 % of pixels differ and every differing pixel lies on
+  the inner or outer edge of the face box stroke (the line is now 5 pt x pixel ratio instead of 5 px);
+  header, photo, result lines, framing text and shadow offset are unchanged; no EXIF/XMP (the
+  recorder refuses it). Decision: approved, approvedBy "claude (delegated by tombarreras)". The iOS
+  references are unchanged in this commit: the CI `ios` lane was skipped for this pull request, so
+  there is no iOS golden-share artifact to record from; they are re-recorded from the first iOS
+  device run (still part of T024).
