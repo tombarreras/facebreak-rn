@@ -643,6 +643,21 @@ Decisions taken unattended during `/speckit-tasks`:
   limit (001 SC-003). `ci.yml` now runs three shards (`FACEBREAK_E2E_SHARD: k/3`); shard 1's
   artifact keeps the name `verify-android`, shards 2 and 3 add `-2` and `-3`.
 
+## Validation log
+
+- 2026-12-20, CI stage (T121/T122), head c45de1f, run 50630687216: `gate` PASS.
+  - Android: shards 1-3 took 18.7, 24.4 and 18.6 minutes (A-54) and passed, with
+    `classifier-persistence` and `locale-korean-share-failure` flaky (passed on retry 2/2); the
+    16 KB lane passed. All seven `locale-*` flows passed on Android. No "isn't responding" dialog
+    had to be closed in this run (A-53).
+  - `golden-share-android` 6/6 against 007's references: the `rtl` image did not change, so A-13's
+    re-record was not needed on Android.
+  - iOS: `build-ios` and `permissions-ios` passed; `golden-ios` timed out on launch and the rest on
+    install (failure kind `infra`). So no `locale-*` flow, no golden and no `rtl` share image has
+    run on iOS yet (T064 iOS half, 005 A-39 re-check open).
+  - Earlier rounds: runs 50607195350 (A-51), 50608102596 (A-52), 50612748334 (device lost),
+    50624868721 (A-53, A-54).
+
 ## Delegated reviews
 
 - **Native map (T019-T021).** Reviewed every `englishDiffers` entry of `i18n/native-map.json` against
@@ -730,3 +745,9 @@ Decisions taken unattended during `/speckit-tasks`:
   committed evidence.
 - **Batch 2026-12-20-i (ar, he).** The seconds plural shows the number in every category ("# ثانية",
   "# שנייה"), as `formatSettingValue` requires for each CLDR category.
+- **Pseudo-locale screenshots (T110, SC-007), 2026-12-20.** Reviewed `locale-pseudo`'s four
+  Android screenshots from run 50630687216 (live screen, classifier picker, Premium, Settings) under
+  `en-XA`. Every bracketed string is shown whole with its closing bracket; long strings wrap and
+  nothing is cut off or overlaps, apart from the test-only overlay at the top of the screen. The
+  result line's percent uses the `en` format. Decision: approved. Reviewer: claude (delegated by
+  tombarreras). iOS screenshots: not available (simulator timeouts).
