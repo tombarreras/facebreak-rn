@@ -2,7 +2,7 @@
 // detector and model, an injectable permission, the still-image module mock and a fake file system
 // (Principle III). Not imported by the app. The test file mocks `expo-file-system` with
 // fakeExpoFileSystem() (src/adapters/still/fake-file-system.ts).
-import type { CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, PremiumController, Rect, Scores, SettingsSource } from '@facebreak/core';
+import type { BuiltFeature, CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, PremiumController, Rect, Scores, SettingsSource } from '@facebreak/core';
 import { CATALOGUE, CONSTANT_FREE, CONSTANT_SETTINGS, EN, MemoryPreferenceStore, premiumEntitlements } from '@facebreak/core';
 import { act } from '@testing-library/react-native';
 import { encode } from 'fast-png';
@@ -63,6 +63,8 @@ export function stillHarness(
     share?: ShareEnvironment;
     /** 006: the premium controller behind the entitlements (and the notice banner). */
     premium?: PremiumController;
+    /** 007: the compiled entry points (the Settings gear needs `settings`). */
+    built?: ReadonlySet<BuiltFeature>;
   } = {},
 ): StillHarness {
   const pending: ((result: ImageSourceResult) => void)[] = [];
@@ -105,7 +107,7 @@ export function stillHarness(
     messages: EN,
     locale: 'en',
     // 005: Share is built only when a test passes the share environment (earlier tests see no Share).
-    built: new Set(overrides.share ? ['gallery', 'take-picture', 'share'] : ['gallery', 'take-picture']),
+    built: overrides.built ?? new Set(overrides.share ? ['gallery', 'take-picture', 'share'] : ['gallery', 'take-picture']),
     ...(overrides.share ? { share: overrides.share } : {}),
     presets: [],
     ...(overrides.now ? { now: overrides.now } : {}),

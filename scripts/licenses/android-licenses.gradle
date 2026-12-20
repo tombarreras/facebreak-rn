@@ -1,0 +1,116 @@
+// 007 contracts/licenses-build.md § Native hooks (FR-050, FR-053, research A-19): copied into the
+// prebuild's android/app and applied from android/app/build.gradle by plugins/with-license-report.ts.
+//
+// Task facebreakLicenseReport resolves the release runtime classpath's external modules, reads each
+// POM's <licenses> (following <parent> POMs when a POM has none), writes
+// build/facebreak/maven-deps.json, then runs scripts/licenses/generate.ts --platform android, which
+// writes src/licenses/licenses.generated.json before the JS bundle is built. A component without an
+// identifiable licence fails the build, naming it. Project dependencies (React Native modules from
+// npm, local Expo modules) are skipped: they are already in the npm part of the list.
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedArtifactResult
+import org.gradle.api.artifacts.result.UnresolvedComponentResult
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+def facebreakRepoRoot = rootProject.projectDir.parentFile
+
+// A POM that does not resolve used to drop out silently, and its component then failed as "no
+// identifiable licence" (86 components in run 50577071805, 007 A-44). Missing POMs are now asked for
+// again, up to three rounds, and every component still unresolved is logged with Gradle's reason.
+def facebreakPomFiles = { Project p, List ids ->
+    def files = [:]
+    def pending = ids
+    for (int round = 1; round <= 3 && !pending.isEmpty(); round++) {
+        if (round > 1) {
+            p.logger.lifecycle("facebreakLicenseReport: ${pending.size()} POM(s) did not resolve; asking again (round ${round} of 3)")
+            Thread.sleep(5000L * (round - 1))
+        }
+        def result = p.dependencies.createArtifactResolutionQuery()
+            .forComponents(pending)
+            .withArtifacts(MavenModule, MavenPomArtifact)
+            .execute()
+        result.resolvedComponents.each { component ->
+            component.getArtifacts(MavenPomArtifact).each { artifact ->
+                if (artifact instanceof ResolvedArtifactResult) {
+                    files[component.id.displayName] = artifact.file
+                } else {
+                    p.logger.lifecycle("facebreakLicenseReport: POM of ${component.id.displayName} unresolved: ${artifact.failure?.message}")
+                }
+            }
+        }
+        result.components.findAll { it instanceof UnresolvedComponentResult }.each { component ->
+            p.logger.lifecycle("facebreakLicenseReport: ${component.id.displayName} unresolved: ${component.failure?.message}")
+        }
+        pending = pending.findAll { !files.containsKey(it.displayName) }
+    }
+    return files
+}
+
+def facebreakParentId = { pom ->
+    def parent = pom.parent
+    if (parent == null || parent.groupId.text().isEmpty()) return null
+    return [group: parent.groupId.text(), module: parent.artifactId.text(), version: parent.version.text()]
+}
+
+def facebreakLicencesOf
+facebreakLicencesOf = { Project p, File pomFile, int depth ->
+    def pom = new groovy.xml.XmlSlurper(false, false).parse(pomFile)
+    def licences = pom.licenses.license.collect { l ->
+        [name: l.name.text().trim() ?: null, url: l.url.text().trim() ?: null]
+    }
+    if (!licences.isEmpty() || depth >= 5) return licences
+    def parent = facebreakParentId(pom)
+    if (parent == null) return licences
+    def parentFile = null
+    try {
+        def dep = p.dependencies.create("${parent.group}:${parent.module}:${parent.version}@pom")
+        parentFile = p.configurations.detachedConfiguration(dep).singleFile
+    } catch (Exception e) {
+        p.logger.lifecycle("facebreakLicenseReport: parent POM ${parent.group}:${parent.module}:${parent.version} unresolved: ${e.message}")
+        return licences
+    }
+    return facebreakLicencesOf(p, parentFile, depth + 1)
+}
+
+def facebreakLicenseReport = tasks.register("facebreakLicenseReport") {
+    group = "facebreak"
+    description = "Writes the Maven licence report and the bundled licence list (007)."
+    outputs.upToDateWhen { false }
+    if (it.metaClass.respondsTo(it, "notCompatibleWithConfigurationCache", String)) {
+        it.notCompatibleWithConfigurationCache("Resolves POMs and runs the Node licence generator")
+    }
+    doLast {
+        def configuration = project.configurations.getByName("releaseRuntimeClasspath")
+        def ids = configuration.incoming.resolutionResult.allComponents
+            .collect { it.id }
+            .findAll { it instanceof ModuleComponentIdentifier }
+            .unique { it.displayName }
+        def poms = facebreakPomFiles(project, ids)
+        def components = ids.collect { ModuleComponentIdentifier id ->
+            def pomFile = poms[id.displayName]
+            def licences = pomFile != null ? facebreakLicencesOf(project, pomFile, 0) : []
+            [group: id.group, artifact: id.module, version: id.version, licenses: licences]
+        }.sort { a, b -> "${a.group}:${a.artifact}" <=> "${b.group}:${b.artifact}" }
+        def report = project.layout.buildDirectory.file("facebreak/maven-deps.json").get().asFile
+        report.parentFile.mkdirs()
+        report.text = JsonOutput.prettyPrint(JsonOutput.toJson([components: components]))
+
+        def node = System.getenv("NODE_BINARY") ?: "node"
+        def script = new File(facebreakRepoRoot, "scripts/licenses/generate.ts").absolutePath
+        def process = new ProcessBuilder(node, script, "--platform", "android", "--maven-report", report.absolutePath)
+            .directory(facebreakRepoRoot)
+            .redirectErrorStream(true)
+            .start()
+        process.inputStream.eachLine { line -> logger.lifecycle(line) }
+        if (process.waitFor() != 0) {
+            throw new GradleException("Licence list generation failed (007 FR-053): see the components listed above")
+        }
+    }
+}
+
+tasks.named("preBuild").configure { dependsOn(facebreakLicenseReport) }
+tasks.matching { it.name.startsWith("createBundle") && it.name.endsWith("JsAndAssets") }.configureEach {
+    dependsOn(facebreakLicenseReport)
+}

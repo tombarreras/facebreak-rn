@@ -1,8 +1,11 @@
 // What the live and still screens share (004 research §8): one classifier selection, one model
 // cache, one detector per performance mode and one premium-request count, created once per process
 // (module singleton) so a change on either screen applies on both (FR-018) and models load once.
-import type { Catalogue, Entitlements, Frame, InteractionSink, LiveSettings, MainNotice, ModelName, OpenPremium, PremiumController, PreferenceStore, Rect, Scores } from '@facebreak/core';
-import { DEFAULT_CLASSIFIER_ID, MemoryPreferenceStore, SelectionController } from '@facebreak/core';
+import type { Catalogue, Clock, Entitlements, Frame, InteractionSink, LiveSettings, MainNotice, ModelName, OpenPremium, PremiumController, PreferenceStore, Rect, ReviewPort, Scores } from '@facebreak/core';
+import { DEFAULT_CLASSIFIER_ID, MemoryPreferenceStore, ReviewTrigger, SelectionController, SettingsController, SYSTEM_CLOCK } from '@facebreak/core';
+
+import type { ReviewInteractions } from './review/review-interactions';
+import { createReviewInteractions } from './review/review-interactions';
 
 /** A loaded model: one [1, 224, 224, 3] uint8 input in, scores per label out. */
 export interface LoadedModel {
@@ -76,13 +79,17 @@ export class PremiumRequestCounter {
 }
 
 /**
- * 005 FR-029, A-17: the review streak's non-classifier interactions (every Share tap). Nothing reacts
- * to them until 007 connects the review streak, so in production a call has no effect; the count is
- * what test builds show (`share-interactions`).
+ * 005 FR-029, A-17: the review streak's non-classifier interactions (every Share tap). 007 connects
+ * it to the review trigger (`onInteraction`); the count is what test builds show (`share-interactions`).
  */
 export class InteractionCounter implements InteractionSink {
   private count = 0;
   private readonly listeners = new Set<() => void>();
+  private readonly onInteraction: () => void;
+
+  constructor(onInteraction: () => void = () => undefined) {
+    this.onInteraction = onInteraction;
+  }
 
   readonly get = (): number => this.count;
 
@@ -93,9 +100,24 @@ export class InteractionCounter implements InteractionSink {
 
   readonly nonClassifierInteraction = (): void => {
     this.count += 1;
+    this.onInteraction();
     for (const listener of [...this.listeners]) listener();
   };
 }
+
+/** The review service AppServices starts its trigger with (src/testing/fake-review.ts ReviewSetup). */
+export interface ReviewServiceSetup {
+  readonly port: ReviewPort;
+  readonly clock: Clock;
+  /** Stored times that replace preferences.json's (test seeds only). */
+  readonly snapshot?: Readonly<Record<string, string>>;
+  /** The session start, when seeded in the past (test builds). */
+  readonly appStartAt?: number;
+  /** The fake's request count and clock control (test builds), or null. */
+  readonly fake?: { requests(): number; advance(ms: number): void; subscribe(listener: () => void): () => void } | null;
+}
+
+const NO_REVIEW_PORT: ReviewPort = { request: () => Promise.resolve() };
 
 export interface AppServicesDeps {
   readonly catalogue: Catalogue;
@@ -104,6 +126,8 @@ export interface AppServicesDeps {
   /** 006: the entitlement controller behind `entitlements` (contracts/premium-ui.md § Wiring). */
   readonly premium?: PremiumController;
   readonly preferences?: PreferenceStore;
+  /** 007 contracts/review.md § Wiring: the review port and clock (the fake in test builds) and test seeds. */
+  readonly review?: ReviewServiceSetup;
   loadModel(name: ModelName): Promise<LoadedModel>;
   createDetector(performanceMode: LiveSettings['performanceMode']): Detector;
 }
@@ -116,6 +140,16 @@ export interface AppServices {
   readonly premiumRequests: PremiumRequestCounter;
   /** 005: Share taps for the review streak (FR-029); counted, no other effect until 007. */
   readonly interactions: InteractionCounter;
+  /**
+   * 007: the stored settings (contracts/settings-core.md), built once from the preferences read
+   * synchronously at start-up (A-8), so the first frame already uses them (SC-002).
+   */
+  readonly settings: SettingsController;
+  /** 007 FR-070 to FR-073: the review trigger, started once per cold start, and what screens report to it. */
+  readonly reviewTrigger: ReviewTrigger;
+  readonly review: ReviewInteractions;
+  /** 007: the fake review service's test hooks (test builds), or null. */
+  readonly reviewFake: ReviewServiceSetup['fake'];
   /** Reads the saved selection once; every later call returns the same promise. */
   startSelection(): Promise<string>;
   /** One detector per performance mode (FR-025). */
@@ -132,10 +166,29 @@ export interface AppServices {
 }
 
 export function createAppServices(deps: AppServicesDeps): AppServices {
-  const selection = new SelectionController(deps.catalogue, deps.entitlements, deps.preferences ?? new MemoryPreferenceStore());
+  const preferences = deps.preferences ?? new MemoryPreferenceStore();
+  const selection = new SelectionController(deps.catalogue, deps.entitlements, preferences);
+  let snapshot: Record<string, string> = {};
+  try {
+    snapshot = preferences.readAllSync?.() ?? {};
+  } catch {
+    snapshot = {};
+  }
+  const settings = new SettingsController(snapshot, preferences);
+  // 007 contracts/review.md § Wiring: one trigger per cold start, enabled by the In-App review setting.
+  const reviewSetup = deps.review ?? { port: NO_REVIEW_PORT, clock: SYSTEM_CLOCK };
+  const reviewTrigger = new ReviewTrigger({
+    clock: reviewSetup.clock,
+    snapshot: { ...snapshot, ...(reviewSetup.snapshot ?? {}) },
+    writer: preferences,
+    enabled: () => settings.values().inAppReview,
+  });
+  reviewTrigger.sessionStarted(reviewSetup.appStartAt);
+  const review = createReviewInteractions(reviewTrigger, reviewSetup.port);
   const models = new ModelCache((name) => deps.loadModel(name));
   const premiumRequests = new PremiumRequestCounter();
-  const interactions = new InteractionCounter();
+  // 005 FR-029: every Share tap is a non-classifier interaction for the review streak.
+  const interactions = new InteractionCounter(() => review.interaction('share'));
   const detectors = new Map<string, Detector>();
   let started: Promise<string> | null = null;
   const premium = deps.premium ?? null;
@@ -157,6 +210,10 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
     models,
     premiumRequests,
     interactions,
+    settings,
+    reviewTrigger,
+    review,
+    reviewFake: reviewSetup.fake ?? null,
     startSelection: () => (started ??= selection.start()),
     createDetector(performanceMode) {
       let detector = detectors.get(performanceMode);
@@ -167,12 +224,20 @@ export function createAppServices(deps: AppServicesDeps): AppServices {
       return detector;
     },
     choose(classifierId) {
+      const before = selection.selectedId;
       const result = selection.userChose(classifierId);
-      if (result.openPremium && deps.openPremium) {
-        deps.openPremium(classifierId);
-        premiumRequests.increment();
-        return { openedPremium: true };
+      if (result.openPremium) {
+        // 007 FR-071: a locked classifier is an interaction that starts the streak again.
+        review.classifierChosen({ changed: false, openPremium: true });
+        if (deps.openPremium) {
+          deps.openPremium(classifierId);
+          premiumRequests.increment();
+          return { openedPremium: true };
+        }
+        return { openedPremium: false };
       }
+      // A-11: only a different classifier counts; choosing the current one is not an interaction.
+      review.classifierChosen({ changed: selection.selectedId !== before, openPremium: false });
       return { openedPremium: false };
     },
     premium,

@@ -8,6 +8,8 @@ export interface PreferenceStore {
   /** The saved value, or null when missing; may reject when unreadable. */
   read(key: string): Promise<string | null>;
   write(key: string, value: string): Promise<void>;
+  /** 007 A-8: every stored value, read synchronously before the first frame; {} when unreadable. */
+  readAllSync?(): Record<string, string>;
 }
 
 /** An in-memory store for tests, which can be told to reject reads or writes. */
@@ -19,6 +21,11 @@ export class MemoryPreferenceStore implements PreferenceStore {
 
   constructor(initial: Readonly<Record<string, string>> = {}) {
     for (const [key, value] of Object.entries(initial)) this.values.set(key, value);
+  }
+
+  /** 007 A-8: every value at once, synchronously (the file store's start-up read). */
+  readAllSync(): Record<string, string> {
+    return Object.fromEntries(this.values);
   }
 
   read(key: string): Promise<string | null> {

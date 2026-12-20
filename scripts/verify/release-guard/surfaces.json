@@ -26,6 +26,14 @@
       "modules": ["fake-preview.tsx"]
     },
     {
+      "name": "fake-review",
+      "spec": "007-settings-privacy-licenses",
+      "requirement": "FR-075",
+      "kind": "code",
+      "markers": ["FACEBREAK_FAKE_REVIEW", "FACEBREAK_REVIEW_TEST_CONTROLS"],
+      "modules": ["fake-review.ts", "review-test-controls.tsx"]
+    },
+    {
       "name": "fake-store",
       "spec": "006-premium-purchase-restore",
       "requirement": "FR-031, FR-032, FR-033",

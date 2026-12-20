@@ -6,7 +6,7 @@
     "types": ["node", "jest"],
     "tsBuildInfoFile": "node_modules/.cache/tsc/app.tsbuildinfo"
   },
-  "include": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx", "modules/**/*.ts", "modules/**/*.tsx","app.config.ts", "jest.config.ts", "expo-env.d.ts", ".expo/types/**/*.ts"],
+  "include": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx", "modules/**/*.ts", "modules/**/*.tsx","app.config.ts", "plugins/**/*.ts", "jest.config.ts", "expo-env.d.ts", ".expo/types/**/*.ts"],
   "exclude": ["node_modules", "android", "ios", "packages", "scripts", "tests"],
   "references": [{ "path": "./packages/core" }, { "path": "./scripts" }]
 }

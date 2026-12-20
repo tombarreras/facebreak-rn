@@ -117,7 +117,57 @@ const PREMIUM_IDS = [
   'store-queries',
   'entitlement-cache',
 ];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS, ...PREMIUM_IDS];
+// 007 contracts/settings-ui.md (Settings, dialogs, privacy, licences, About) and contracts/test-launch.md
+// (overlay diagnostics and the fake review controls).
+const SETTING_ROWS = ['settings-box-line-width', 'settings-box-color', 'settings-font-color', 'settings-font-size', 'settings-performance-mode', 'settings-analysis-time', 'settings-premium-status'];
+const SETTINGS_OPTIONS = ['red', 'green', 'blue', 'yellow', 'black', 'white', 'darkGray', 'lightGray', 'cyan', 'magenta', 'transparent', 'veryLarge', 'large', 'medium', 'small', 'verySmall', 'fast', 'accurate'];
+const SETTINGS_IDS = [
+  'settings-button',
+  'settings-screen',
+  'settings-list',
+  'settings-back',
+  ...SETTING_ROWS,
+  ...SETTING_ROWS.map((id) => `${id}-value`),
+  'settings-in-app-review',
+  'settings-privacy',
+  'settings-licenses',
+  'settings-about',
+  'settings-dialog',
+  'settings-dialog-cancel',
+  ...SETTINGS_OPTIONS.map((key) => `settings-option-${key}`),
+  'settings-number-input',
+  'settings-number-ok',
+  'settings-number-cancel',
+  'settings-number-error',
+  'overlay-style',
+  'detector-mode',
+  'averaging-window-s',
+  'privacy-notice',
+  ...['onDevice', 'noTracking', 'network', 'stored', 'permissions', 'contact'].map((id) => `privacy-section-${id}`),
+  'privacy-view-online',
+  'privacy-back',
+  'licenses-list',
+  'licenses-back',
+  'license-npm:@babel/code-frame@.*',
+  'license-detail-name',
+  'license-detail-version',
+  'license-detail-licence',
+  'license-detail-text',
+  'license-detail-link',
+  'license-back',
+  'about-app-name',
+  'about-version',
+  'about-disclaimer',
+  'about-disclaimer-entertainment',
+  'about-disclaimer-ancestry',
+  'about-privacy',
+  'about-licenses',
+  'about-back',
+  'review-requests',
+  'review-streak',
+  'test-review-advance-hour',
+];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS, ...PREMIUM_IDS, ...SETTINGS_IDS];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 /** Maestro's settle wait after a tap, capped (the live preview never settles). */
 const TAP_SETTLE_MS = 1000;
@@ -131,7 +181,7 @@ function ids(value: unknown): string[] {
 }
 
 describe('e2e/flows', () => {
-  it('has the 001 flows, the 002 live flows, the 003 classifier flows, the 004 still flows, the 005 share flows and the 006 premium flows', () => {
+  it('has the 001 flows, the 002 live flows, the 003 classifier flows, the 004 still flows, the 005 share flows, the 006 premium flows and the 007 settings flows', () => {
     expect(flows.sort()).toEqual([
       'classifier-persistence.yaml',
       'classifiers-free-2.yaml',
@@ -154,6 +204,13 @@ describe('e2e/flows', () => {
       'premium-purchase.yaml',
       'premium-restore.yaml',
       'premium-revoke.yaml',
+      'settings-about.yaml',
+      'settings-appearance.yaml',
+      'settings-detection.yaml',
+      'settings-licenses.yaml',
+      'settings-numeric.yaml',
+      'settings-privacy.yaml',
+      'settings-review.yaml',
       'share-availability.yaml',
       'share-failure.yaml',
       'share-live.yaml',
@@ -837,5 +894,118 @@ describe('006 premium flows', () => {
     expect(waitedText(owned.slice(revoke), 'classifier-picker')).toEqual(['.*Age.*']);
     expect(json(owned.slice(revoke))).toContain('{"assertVisible":{"id":"classifier-option-ancestry-premium"}}');
     expect(seenAt(family, 'premium-indicator-premium')).toBeGreaterThan(-1);
+  });
+});
+
+// --- 007 settings flows (contracts/test-launch.md § Maestro flows; tasks T030, T041, T054, T067, T079, T093, T105)
+
+describe('007 settings flows', () => {
+  type Shown = { id?: string; text?: string };
+  const shownText = (steps: Steps, id: string) =>
+    steps.flatMap((s) => {
+      const shown: Shown | undefined =
+        'extendedWaitUntil' in s
+          ? (s.extendedWaitUntil as { visible?: Shown }).visible
+          : 'assertVisible' in s
+            ? (s.assertVisible as Shown)
+            : undefined;
+      return shown?.id === id && shown.text !== undefined ? [shown.text] : [];
+    });
+
+  it('settings-appearance.yaml changes colours, size and width, survives a relaunch and shows Spanish labels (T030)', () => {
+    const steps = stepsOf('settings-appearance.yaml');
+    const l = launches(steps);
+    expect(l[0]?.clearState).toBe(true);
+    expect(l.some((x) => x.arguments?.locale === 'es')).toBe(true);
+    expect(tapped(steps)).toEqual(expect.arrayContaining(['settings-option-red', 'settings-option-yellow', 'settings-option-veryLarge', 'settings-number-ok']));
+    expect(shownText(steps, 'overlay-style').length).toBeGreaterThanOrEqual(2);
+    expect(json(steps)).toContain('Rojo');
+  });
+
+  // SC-007: the retired consent, usage-data and ads entries sat in native's lower Privacy group, so
+  // the absence check must run after scrolling Settings to the end, and on the About screen.
+  const retiredCheck = (s: Steps[number]) => 'assertNotVisible' in s && /GDPR/.test(json(s.assertNotVisible));
+  const scrolledTo = (s: Steps[number], id: string) => 'scrollUntilVisible' in s && json(s.scrollUntilVisible).includes(`"id":"${id}"`) && json(s.scrollUntilVisible).includes('DOWN');
+  const shown = (s: Steps[number], id: string) => 'extendedWaitUntil' in s && json(s.extendedWaitUntil).includes(`"id":"${id}"`);
+  /** Indexes of retired-entry checks that immediately follow an anchor step. */
+  const checksAfter = (steps: Steps, isAnchor: (s: Steps[number]) => boolean) =>
+    steps.flatMap((s, i) => (isAnchor(s) && steps[i + 1] !== undefined && retiredCheck(steps[i + 1]!) ? [i + 1] : []));
+
+  it.each([
+    ['settings-appearance.yaml', 2, 1],
+    ['settings-about.yaml', 1, 1],
+  ] as const)('%s checks SC-007 at the end of Settings and on About (en and es together cover both)', (flow, endOfSettings, about) => {
+    const steps = stepsOf(flow);
+    expect(checksAfter(steps, (s) => scrolledTo(s, 'settings-about')).length).toBeGreaterThanOrEqual(endOfSettings);
+    expect(checksAfter(steps, (s) => shown(s, 'about-app-name')).length).toBeGreaterThanOrEqual(about);
+  });
+
+  it('settings-appearance.yaml checks SC-007 in Spanish at the end of Settings and on About', () => {
+    const steps = stepsOf('settings-appearance.yaml');
+    const es = steps.findIndex((s) => 'launchApp' in s && json(s).includes('"locale":"es"'));
+    const tail = steps.slice(es);
+    const spanish = (i: number) => /anuncios personalizados/.test(json(tail[i]));
+    expect(checksAfter(tail, (s) => scrolledTo(s, 'settings-about')).filter(spanish)).toHaveLength(1);
+    expect(checksAfter(tail, (s) => shown(s, 'about-app-name')).filter(spanish)).toHaveLength(1);
+  });
+
+  it('settings-numeric.yaml refuses bad input with a message and accepts valid values (T041)', () => {
+    const steps = stepsOf('settings-numeric.yaml');
+    const inputs = steps.filter((s) => 'inputText' in s).map((s) => s.inputText);
+    expect(inputs).toEqual(expect.arrayContaining(['abc', '12', '2.5', '10']));
+    expect(json(steps)).toContain('"id":"settings-number-error"');
+    expect(shownText(steps, 'averaging-window-s')).toContain('10');
+  });
+
+  it('settings-privacy.yaml goes offline on Android before opening the notice and restores it on completion (T054)', () => {
+    const [config, steps] = parseAllDocuments(readFileSync(join(flowsDir, 'settings-privacy.yaml'), 'utf8')).map((d) => d.toJS() as unknown) as [
+      { onFlowComplete?: unknown },
+      Steps,
+    ];
+    const offlineAt = steps.findIndex((s) => json(s).includes('setAirplaneMode'));
+    const noticeAt = steps.findIndex((s) => 'tapOn' in s && (s.tapOn as { id?: string }).id === 'settings-privacy');
+    expect(offlineAt).toBeGreaterThan(0);
+    expect(noticeAt).toBeGreaterThan(offlineAt);
+    expect(json(config.onFlowComplete)).toContain('setAirplaneMode');
+    expect(json(steps)).toContain('privacy-view-online');
+  });
+
+  it('settings-detection.yaml switches the detector from fast to accurate (T067)', () => {
+    const steps = stepsOf('settings-detection.yaml');
+    expect(shownText(steps, 'detector-mode')).toEqual(['fast', 'accurate']);
+    expect(tapped(steps)).toContain('settings-option-accurate');
+  });
+
+  it('still-reclassify.yaml opens Settings from the still screen and changes the performance mode (T068)', () => {
+    const t = tapped(stepsOf('still-reclassify.yaml'));
+    const gear = t.indexOf('settings-button');
+    expect(gear).toBeGreaterThanOrEqual(0);
+    expect(t.slice(gear, gear + 4)).toEqual(['settings-button', 'settings-performance-mode', 'settings-option-accurate', 'settings-back']);
+  });
+
+  it('settings-licenses.yaml shows the Flaticon credits and an entry with its licence text (T079)', () => {
+    const steps = stepsOf('settings-licenses.yaml');
+    const text = json(steps);
+    for (const word of ['Freepik', 'inipagistudio']) expect(text).toContain(word);
+    expect(shownText(steps, 'license-detail-text')).toHaveLength(1);
+  });
+
+  it('settings-about.yaml checks the free and premium wording and the About screen (T093)', () => {
+    const steps = stepsOf('settings-about.yaml');
+    expect(launches(steps).map((x) => x.arguments?.entitlement)).toEqual(['free', 'premium']);
+    const text = json(steps);
+    for (const id of ['about-version', 'about-disclaimer-entertainment', 'about-disclaimer-ancestry', 'about-licenses', 'about-privacy']) expect(text).toContain(`"id":"${id}"`);
+  });
+
+  it('settings-review.yaml asks once after six changes and never again after review is turned off (T105)', () => {
+    const steps = stepsOf('settings-review.yaml');
+    expect(launches(steps)[0]?.arguments).toMatchObject({ reviewFirstLaunchAgoMin: '120', reviewAppStartAgoMin: '10' });
+    const t = tapped(steps);
+    const options = t.filter((id) => id?.startsWith('classifier-option-'));
+    expect(options).toHaveLength(12);
+    for (const half of [options.slice(0, 6), options.slice(6)]) expect(new Set(half).size).toBe(6);
+    expect(t.indexOf('settings-in-app-review')).toBeGreaterThan(t.indexOf(options[5]));
+    expect(t.indexOf('test-review-advance-hour')).toBeGreaterThan(t.indexOf('settings-in-app-review'));
+    expect(shownText(steps, 'review-requests').at(-1)).toBe('1');
   });
 });

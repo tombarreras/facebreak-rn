@@ -46,3 +46,6 @@ src/adapters/models/*.generated.ts
 packages/core/src/__boundary_probe__*
 *.tsbuildinfo
 packages/core/build/
+
+# 007: the licence list is generated at build time (research A-19) - never commit
+src/licenses/*.generated.json

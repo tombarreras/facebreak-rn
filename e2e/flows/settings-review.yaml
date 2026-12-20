@@ -1,0 +1,190 @@
+# 007 US7 (contracts/test-launch.md § Maestro flows; AC1, AC6, FR-070 to FR-075, SC-003): six different
+# classifiers in a row, more than an hour after the first launch and five minutes after the start, ask
+# the (fake) review service once; with In-App review off, the same streak an hour later asks nothing.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-review
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      reviewFirstLaunchAgoMin: "120"
+      reviewAppStartAgoMin: "10"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: review-requests
+      text: "0"
+    timeout: 10000
+# Six different classifiers (A-11: each a change).
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-eye-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-eye-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-face-shape
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-face-shape
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-style
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-style
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: review-requests
+      text: "1"
+    timeout: 10000
+- assertVisible:
+    id: review-streak
+    text: "0"
+# In-App review off: no further request, even when every time condition is met.
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: settings-in-app-review
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: settings-in-app-review
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: test-review-advance-hour
+    waitToSettleTimeoutMs: 1000
+# Six more different classifiers.
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-gender
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-gender
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-hair-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-hair-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-eye-color
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-eye-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-face-shape
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-face-shape
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-character
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-character
+    waitToSettleTimeoutMs: 1000
+- assertVisible:
+    id: review-streak
+    text: "6"
+- assertVisible:
+    id: review-requests
+    text: "1"
+- takeScreenshot: settings-review-end

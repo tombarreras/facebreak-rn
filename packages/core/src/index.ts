@@ -15,3 +15,7 @@ export * from './still/index.ts';
 export * from './share/index.ts';
 export * from './preferences/index.ts';
 export * from './premium/index.ts';
+export * from './settings/index.ts';
+export * from './review/index.ts';
+export * from './licenses/index.ts';
+export * from './privacy/index.ts';

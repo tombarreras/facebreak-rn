@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -31,5 +31,16 @@ describe('scripts/setup/install-hooks.ts', () => {
     });
     expect(run.status).toBe(0);
     expect(run.stdout).toMatch(/skip/i);
+  });
+});
+
+// 007 contracts/licenses-build.md § Script (T079): `prepare` writes the js-only licence list so Jest
+// and `expo start` work; `licenses:generate` is the same command.
+describe('package.json prepare (007)', () => {
+  const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
+
+  it('runs the js-only licence generator', () => {
+    expect(pkg.scripts.prepare?.split('&&').map((s) => s.trim())).toContain('node scripts/licenses/generate.ts --platform js-only');
+    expect(pkg.scripts['licenses:generate']).toBe('node scripts/licenses/generate.ts --platform js-only');
   });
 });

@@ -25,7 +25,7 @@ export function baseSnapshot(overrides: Partial<ShareSnapshotBase> = {}): ShareS
     lines: ['Apparent age: 35'],
     framing: [{ key: 'framing.entertainment', text: ENTERTAINMENT }],
     headerTemplate: '{classifier} prediction brought to you by {logo}',
-    style: { boxColor: '#00FF00', boxWidthPx: 5, textColor: '#FFFFFF', fontScale: 1 },
+    style: { boxColor: '#00FF00', boxWidthPt: 5, textColor: '#FFFFFF', fontScale: 1 },
     direction: 'ltr',
     ...overrides,
   };

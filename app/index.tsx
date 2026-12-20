@@ -39,12 +39,14 @@ function FocusedLiveScreen({ env }: { readonly env: LiveEnvironment }) {
   // 004: Gallery and Take Picture push the still screen; the camera is released while it is on top.
   const router = useRouter();
   const openStill = useCallback((source: ImageSourceKind) => router.push(`/still?source=${source}`), [router]);
+  // 007: the gear opens Settings (FR-001); the camera is released while it is on top.
+  const openSettings = useCallback(() => router.push('/settings'), [router]);
   // 006: the premium entry point (indicator, locked classifier on either screen) opens /premium.
   useEffect(() => {
     setPremiumNavigator((requestedId) => router.push(premiumHref(requestedId)));
     return () => setPremiumNavigator(null);
   }, [router]);
-  return <LiveScreen env={env} focused={focused} onOpenStill={openStill} />;
+  return <LiveScreen env={env} focused={focused} onOpenStill={openStill} onOpenSettings={openSettings} />;
 }
 
 export default function Index() {

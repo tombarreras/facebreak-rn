@@ -6,7 +6,7 @@ describe('DEFAULT_LIVE_SETTINGS', () => {
   it('equals the native defaults (data-model.md LiveSettings)', () => {
     expect(DEFAULT_LIVE_SETTINGS).toEqual({
       boxColor: '#00FF00',
-      boxWidthPx: 5,
+      boxWidthPt: 5,
       textColor: '#FFFFFF',
       fontScale: 1.0,
       performanceMode: 'fast',

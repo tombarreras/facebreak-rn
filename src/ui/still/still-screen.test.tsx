@@ -503,7 +503,7 @@ describe('StillScreen (part 4, US4)', () => {
       await Promise.resolve();
     });
     await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused={false} />));
-    current = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPx: 9, textColor: '#FFFF00', fontScale: 1.5 };
+    current = { ...DEFAULT_LIVE_SETTINGS, boxColor: '#FF0000', boxWidthPt: 9, textColor: '#FFFF00', fontScale: 1.5 };
     await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused />));
     await settle();
     expect(boxLine()).toMatchObject({ borderColor: '#FF0000', borderWidth: 9 });
@@ -736,5 +736,90 @@ describe('StillScreen premium notice (006 US5, US7)', () => {
     await settle();
     expect(screen.queryByTestId('premium-notice')).toBeNull();
     expect(premium.state.notices).toHaveLength(1);
+  });
+});
+
+// 007 contracts/settings-ui.md § Entry points (tasks T028; FR-001, A-26, 004 §9).
+describe('StillScreen: Settings gear (007 US1)', () => {
+  it('with settings built, the gear is in the top end corner; a tap records `opened` settings before navigating', async () => {
+    const h = stillHarness({ built: new Set(['gallery', 'take-picture', 'settings']) });
+    const onOpenSettings = jest.fn(() => {
+      // 004 §9: the away route is set before the navigation happens.
+      expect(h.controller.store.getState().awayRoute).toBe('settings');
+    });
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} onOpenSettings={onOpenSettings} />));
+    await settle();
+    expect(StyleSheet.flatten(screen.getByTestId('top-bar-end').props.style as object)).toMatchObject({ position: 'absolute', top: 8, end: 8 });
+    await act(async () => fireEvent.press(screen.getByTestId('settings-button')));
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('no gear without settings built or without a handler', async () => {
+    const h = stillHarness();
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} onOpenSettings={jest.fn()} />));
+    await settle();
+    expect(screen.queryByTestId('settings-button')).toBeNull();
+  });
+
+  it('after a font colour change in Settings, the still overlay is drawn with the new text colour (US1 AC5)', async () => {
+    const { SettingsController, MemoryPreferenceStore } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    const settings = new SettingsController({}, new MemoryPreferenceStore());
+    const h = stillHarness({ settings, built: new Set(['gallery', 'take-picture', 'settings']) });
+    const onExit = jest.fn();
+    const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} onOpenSettings={jest.fn()} />));
+    await settle();
+    await layout();
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    const color = () => (StyleSheet.flatten(screen.getByTestId('still-result-line-0').props.style as object) as { color?: string }).color;
+    expect(color()).toBe('#FFFFFF');
+    await act(async () => fireEvent.press(screen.getByTestId('settings-button')));
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused={false} onOpenSettings={jest.fn()} />));
+    await act(() => {
+      settings.set('fontColor', 'yellow');
+    });
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused onOpenSettings={jest.fn()} />));
+    await settle();
+    expect(color()).toBe('#FFFF00');
+  });
+});
+
+// 007 contracts/review.md § Wiring (T100; FR-071): every still control and gesture reports its interaction.
+describe('StillScreen: review interactions (007 US7)', () => {
+  it('Live, Gallery, Take Picture, the Settings gear and a pan each report their kind', async () => {
+    const h = stillHarness({ built: new Set(['gallery', 'take-picture', 'settings']) });
+    const interaction = jest.spyOn(h.env.services.review, 'interaction');
+    await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} onOpenSettings={jest.fn()} />));
+    await settle();
+    await layout();
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+
+    interaction.mockClear();
+    await act(async () => {
+      fireGestureHandler(getByGestureTestId('still-pan'), [{ translationX: 0, translationY: 0, changeX: 0, changeY: 0 }, { translationX: 20, translationY: -10, changeX: 20, changeY: -10 }]);
+      await Promise.resolve();
+    });
+    await settle();
+    expect(interaction.mock.calls).toEqual([['zoomPan']]);
+
+    for (const [testID, kind] of [
+      ['settings-button', 'settings'],
+      ['bar-gallery', 'gallery'],
+    ] as const) {
+      interaction.mockClear();
+      await act(async () => fireEvent.press(screen.getByTestId(testID)));
+      expect({ testID, calls: interaction.mock.calls }).toEqual({ testID, calls: [[kind]] });
+    }
+    await h.respond({ type: 'cancel' });
+    await settle();
+    interaction.mockClear();
+    await act(async () => fireEvent.press(screen.getByTestId('bar-take-picture')));
+    expect(interaction.mock.calls).toEqual([['takePicture']]);
+    await h.respond({ type: 'cancel' });
+    await settle();
+    interaction.mockClear();
+    await act(async () => fireEvent.press(screen.getByTestId('bar-live')));
+    expect(interaction.mock.calls).toEqual([['button']]);
   });
 });

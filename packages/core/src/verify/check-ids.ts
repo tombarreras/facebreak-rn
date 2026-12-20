@@ -36,6 +36,8 @@ const DEFINITIONS = [
   { id: 'unit', modes: BOTH, macOnly: false, dependsOn: [], device: false, ciJob: 'static' },
   { id: 'release-guard', modes: BOTH, macOnly: false, dependsOn: [], device: false, ciJob: 'static' },
   { id: 'secrets', modes: BOTH, macOnly: false, dependsOn: [], device: false, ciJob: 'static' },
+  // 007 contracts/licenses-build.md § Verify check: the js-only licence list and attribution coverage.
+  { id: 'licenses', modes: BOTH, macOnly: false, dependsOn: [], device: false, ciJob: 'static' },
   // Needs the private assets (001 research A-37), so it runs in the job that fetches them.
   { id: 'golden-preflight', modes: BOTH, macOnly: false, dependsOn: [], device: false, ciJob: 'android-build' },
   { id: 'build-android', modes: FULL, macOnly: false, dependsOn: [], device: false, platform: 'android', ciJob: 'android-build' },

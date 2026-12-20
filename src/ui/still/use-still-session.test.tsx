@@ -170,3 +170,30 @@ describe('useStillSession (part 2, US5)', () => {
     expect(h.controller.store.getState().viewSize).toEqual({ width: 400, height: 300 });
   });
 });
+
+// 007 FR-021 (tasks T066): the still screen picks up a performance mode change made in Settings.
+describe('useStillSession with the stored settings (007)', () => {
+  it('a performance mode change in Settings re-classifies with that detector on return', async () => {
+    const { SettingsController, MemoryPreferenceStore } = jest.requireActual<typeof import('@facebreak/core')>('@facebreak/core');
+    const settings = new SettingsController({}, new MemoryPreferenceStore());
+    const h = stillHarness({ settings });
+    const createDetector = jest.spyOn(h.env.services, 'createDetector');
+    const { view, onExit } = await mountAndLayout(h);
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    expect(createDetector).toHaveBeenLastCalledWith('fast');
+    const seq = h.controller.store.getState().latestSeq;
+    await act(async () => {
+      h.controller.dispatch({ type: 'opened', route: 'settings' });
+      await Promise.resolve();
+    });
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused={false} />));
+    await act(() => {
+      settings.set('performanceMode', 'accurate');
+    });
+    await view.rerender(ui(<StillScreen controller={h.controller} source="library" onExit={onExit} focused />));
+    await settle();
+    expect(h.controller.store.getState().latestSeq).toBeGreaterThan(seq);
+    expect(createDetector).toHaveBeenLastCalledWith('accurate');
+  });
+});

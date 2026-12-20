@@ -288,3 +288,38 @@ describe('006 store launch arguments (contracts/test-launch.md § New launch arg
     expect(parseLaunchArgs({ store: 'fake', storeOwned: 'owned', entitlement: 'premium' }, 'production')).not.toHaveProperty('store');
   });
 });
+
+describe('007 review launch arguments (contracts/test-launch.md § New launch arguments; T102)', () => {
+  it('absent: no review options (the variant default applies)', () => {
+    expect(parseLaunchArgs({}, 'test')).not.toHaveProperty('review');
+  });
+
+  it('parses review, reviewFirstLaunchAgoMin and reviewAppStartAgoMin', () => {
+    expect(parseLaunchArgs({ review: 'fake', reviewFirstLaunchAgoMin: '120', reviewAppStartAgoMin: 10 }, 'test').review).toEqual({ kind: 'fake', firstLaunchAgoMin: 120, appStartAgoMin: 10 });
+    expect(parseLaunchArgs({ review: 'real' }, 'development').review).toEqual({ kind: 'real' });
+    expect(parseLaunchArgs({ reviewFirstLaunchAgoMin: '0' }, 'test').review).toEqual({ firstLaunchAgoMin: 0 });
+    expect(parseLaunchArgs({ reviewFirstLaunchAgoMin: '100000', reviewAppStartAgoMin: '1440' }, 'test').review).toEqual({ firstLaunchAgoMin: 100000, appStartAgoMin: 1440 });
+  });
+
+  it.each([
+    ['review', 'maybe'],
+    ['reviewFirstLaunchAgoMin', '100001'],
+    ['reviewFirstLaunchAgoMin', '-1'],
+    ['reviewFirstLaunchAgoMin', '1.5'],
+    ['reviewAppStartAgoMin', '1441'],
+    ['reviewAppStartAgoMin', 'ten'],
+  ])('%s=%s raises LaunchArgumentsError', (name, value) => {
+    let error: unknown;
+    try {
+      parseLaunchArgs({ [name]: value }, 'test');
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(LaunchArgumentsError);
+    expect((error as LaunchArgumentsError).argument).toBe(name);
+  });
+
+  it('production ignores them', () => {
+    expect(parseLaunchArgs({ review: 'fake', reviewFirstLaunchAgoMin: '120', reviewAppStartAgoMin: '10' }, 'production')).not.toHaveProperty('review');
+  });
+});

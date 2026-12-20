@@ -54,6 +54,8 @@ export default function Still() {
     if (router.canGoBack()) router.back();
     else router.replace('/');
   }, [router]);
+  // 007: the gear opens Settings over the still screen; the image stays (004 §9).
+  const onOpenSettings = useCallback(() => router.push('/settings'), [router]);
   if (state.kind === 'error') return <FrameSourceErrorScreen error={{ code: 'camera-unavailable', message: state.message }} />;
-  return <StillScreen controller={state.controller} source={source} onExit={onExit} focused={focused} subscribeRemoval={subscribeRemoval} />;
+  return <StillScreen controller={state.controller} source={source} onExit={onExit} focused={focused} subscribeRemoval={subscribeRemoval} onOpenSettings={onOpenSettings} />;
 }

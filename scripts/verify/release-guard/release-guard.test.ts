@@ -14,10 +14,12 @@ const MARKERS = [
   'FACEBREAK_FAKE_CAMERA_ENV',
   'FACEBREAK_FAKE_FRAME_SOURCE',
   'FACEBREAK_FAKE_PREVIEW',
+  'FACEBREAK_FAKE_REVIEW',
   'FACEBREAK_FAKE_STORE',
   'FACEBREAK_FAKE_STORE_CONTROLS',
   'FACEBREAK_GOLDEN_RUNNER',
   'FACEBREAK_RECORDING_SHARE_TARGET',
+  'FACEBREAK_REVIEW_TEST_CONTROLS',
   'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
   'FACEBREAK_STILL_TEST_CONTROLS',
   'FACEBREAK_TEST_ASSET_MAP',
@@ -26,14 +28,17 @@ const MARKERS = [
   'FACEBREAK_TEST_LOCALE',
 ];
 /**
- * The 002 to 006 surfaces (contracts/test-launch.md): module and marker. 006 replaced 003's
+ * The 002 to 007 surfaces (contracts/test-launch.md): module and marker. 006 replaced 003's
  * test-entitlement surface with fake-store (006 research A-15): a design change, not a weakened check.
+ * 007 adds fake-review (FR-075).
  */
 const LIVE_SURFACE_MODULES: Record<string, string> = {
   'fake-camera-environment.ts': 'FACEBREAK_FAKE_CAMERA_ENV',
   'fake-preview.tsx': 'FACEBREAK_FAKE_PREVIEW',
   'fake-store.ts': 'FACEBREAK_FAKE_STORE',
   'fake-store-controls.tsx': 'FACEBREAK_FAKE_STORE_CONTROLS',
+  'fake-review.ts': 'FACEBREAK_FAKE_REVIEW',
+  'review-test-controls.tsx': 'FACEBREAK_REVIEW_TEST_CONTROLS',
   'recording-share-target.ts': 'FACEBREAK_RECORDING_SHARE_TARGET',
   'scripted-image-source.ts': 'FACEBREAK_SCRIPTED_IMAGE_SOURCE',
   'still-test-controls.tsx': 'FACEBREAK_STILL_TEST_CONTROLS',
@@ -205,6 +210,7 @@ describe('release-guard', () => {
         'fake-camera-environment',
         'fake-frame-source',
         'fake-preview',
+        'fake-review',
         'fake-store',
         'golden-runner',
         'recording-share-target',
@@ -229,7 +235,29 @@ describe('release-guard', () => {
       expect(log).toContain('[release-guard] golden-runner: coverage pass, test pass, production clean');
       // One line per surface (fake-store has two markers, so this is not MARKERS.length).
       expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(report.surfaces.length);
-      expect(report.surfaces).toHaveLength(12);
+      expect(report.surfaces).toHaveLength(13);
+    });
+
+    // 007 contracts/test-launch.md § New test-only surface (T103; FR-075).
+    it('registers fake-review with both markers, required in both test bundles and absent from production', async () => {
+      const outcome = await releaseGuard(exporter(clean));
+      expect(outcome.status).toBe('pass');
+      expect(readReport().surfaces.find((s) => s.name === 'fake-review')).toEqual({
+        name: 'fake-review',
+        spec: '007-settings-privacy-licenses',
+        requirement: 'FR-075',
+        markers: ['FACEBREAK_FAKE_REVIEW', 'FACEBREAK_REVIEW_TEST_CONTROLS'],
+        coverage: 'pass',
+        testBundle: { android: 'pass', ios: 'pass' },
+        productionBundle: { android: 'pass', ios: 'pass' },
+      });
+    });
+
+    it.each(['FACEBREAK_FAKE_REVIEW', 'FACEBREAK_REVIEW_TEST_CONTROLS'])('fails when %s reaches a production bundle', async (marker) => {
+      const outcome = await releaseGuard(exporter({ '_expo/static/js/android/index.hbc': `x ${marker} y`, '_expo/static/js/ios/index.hbc': 'clean' }));
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toContain('surface fake-review (007-settings-privacy-licenses FR-075)');
+      expect(readReport().surfaces.find((s) => s.name === 'fake-review')?.productionBundle).toEqual({ android: 'fail', ios: 'pass' });
     });
 
     // 006 contracts/test-launch.md § Test-only surfaces (FR-031 to FR-033, SC-007).

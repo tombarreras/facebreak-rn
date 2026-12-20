@@ -1,0 +1,105 @@
+# 007 US2 (contracts/test-launch.md § Maestro flows; AC1-AC3, FR-017, FR-022): a refused number keeps
+# the dialog open with its message and the previous value; an accepted one applies at once, and a new
+# analysis time restarts the averaging window with its new length.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-numeric
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: averaging-window-s
+      text: "5"
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-box-line-width
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-number-input
+    waitToSettleTimeoutMs: 1000
+- eraseText: 10
+# A numeric keyboard may drop the letters; either way the entry is refused.
+- inputText: "abc"
+- tapOn:
+    id: settings-number-ok
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-number-error
+      text: "Enter a number from 1 to 20, with at most one decimal place\\."
+    timeout: 5000
+- assertVisible:
+    id: settings-dialog
+- tapOn:
+    id: settings-number-input
+    waitToSettleTimeoutMs: 1000
+- eraseText: 10
+- inputText: "12"
+- tapOn:
+    id: settings-number-ok
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-box-line-width-value
+      text: "12"
+    timeout: 5000
+# Analysis time: 2.5 is refused (whole seconds), 10 is accepted.
+- scrollUntilVisible:
+    element:
+      id: settings-analysis-time-value
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: settings-analysis-time
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-number-input
+    waitToSettleTimeoutMs: 1000
+- eraseText: 10
+- inputText: "2.5"
+- tapOn:
+    id: settings-number-ok
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-number-error
+      text: "Enter a whole number of seconds from 1 to 30\\."
+    timeout: 5000
+- tapOn:
+    id: settings-number-input
+    waitToSettleTimeoutMs: 1000
+- eraseText: 10
+- inputText: "10"
+- tapOn:
+    id: settings-number-ok
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-analysis-time-value
+      text: "10 seconds"
+    timeout: 5000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=green width=12 text=white size=medium"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: averaging-window-s
+      text: "10"
+    timeout: 10000
+- takeScreenshot: settings-numeric-end

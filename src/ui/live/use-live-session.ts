@@ -67,6 +67,8 @@ export interface DiagnosticsProps {
   readonly lens: Lens | null;
   readonly premiumRequests: number;
   readonly metrics: LiveViewState['metrics'];
+  /** 007 A-24: the settings in use, for test diagnostics. */
+  readonly settings?: LiveSettings;
 }
 
 /** Everything the live screen needs from the platform, injectable for tests. */
@@ -316,6 +318,9 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
   }, [env]);
   // Settings are read on focus and on return to the foreground (FR-018 analysis time).
   const refreshSettings = useCallback(() => setSettings(env.settings.get()), [env]);
+  // 007: and on every change of the stored settings (FR-021, FR-022): a new analysis time restarts
+  // the averaging window, a new performance mode reaches the detector on the next frame.
+  useEffect(() => env.settings.subscribe(() => setSettings(env.settings.get())), [env]);
   useEffect(() => {
     pipeline.setSettings(settings);
   }, [pipeline, settings]);

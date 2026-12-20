@@ -56,6 +56,18 @@ export interface StoreLaunchOptions {
 /** The arguments that make up `LaunchConfig.store` (the `entitlement` shorthand included, A-15). */
 export const STORE_ARGUMENTS = ['store', 'storeOwned', 'storeProduct', 'storePrice', 'storeQuery', 'storePurchase', 'storeRestore', 'storeAck', 'storeRetrySeconds', 'entitlement'] as const;
 
+/** 007 contracts/test-launch.md § New launch arguments: which review service, and the fake's clock seeds. */
+export interface ReviewLaunchOptions {
+  /** `review`; unset → fake in the test variant, real in development. */
+  readonly kind?: 'fake' | 'real';
+  /** `reviewFirstLaunchAgoMin` (0–100000): seeds review.firstLaunchAt that many minutes ago. */
+  readonly firstLaunchAgoMin?: number;
+  /** `reviewAppStartAgoMin` (0–1440): the session started that many minutes ago. */
+  readonly appStartAgoMin?: number;
+}
+
+export const REVIEW_ARGUMENTS = ['review', 'reviewFirstLaunchAgoMin', 'reviewAppStartAgoMin'] as const;
+
 export interface LaunchConfig {
   readonly mode: 'app' | 'golden';
   readonly frameSource: FrameSourceConfig;
@@ -66,6 +78,8 @@ export interface LaunchConfig {
   readonly shareScript?: readonly ShareScriptStep[];
   /** 006: present only when a store argument is set; production never has it. */
   readonly store?: StoreLaunchOptions;
+  /** 007: present only when a review argument is set; production never has it. */
+  readonly review?: ReviewLaunchOptions;
   /** Set when mode is golden. */
   readonly golden?: { readonly level: GoldenLevel; readonly models?: readonly string[] };
 }
@@ -191,6 +205,26 @@ export function parseStoreOptions(raw: RawArgs): StoreLaunchOptions | undefined 
   }
 }
 
+function minutes(raw: RawArgs, name: string, max: number): number | undefined {
+  const value = text(raw, name);
+  if (value === undefined || value === '') return undefined;
+  if (!/^\d+$/.test(value) || Number(value) > max) throw new LaunchArgumentsError(name, `expected a whole number of minutes from 0 to ${max} (got "${value}")`);
+  return Number(value);
+}
+
+/** The review arguments, or undefined when none is set (the variant's default review service). */
+export function parseReviewOptions(raw: RawArgs): ReviewLaunchOptions | undefined {
+  const kind = oneOf<'fake' | 'real' | ''>(raw, 'review', ['fake', 'real'], '');
+  const firstLaunchAgoMin = minutes(raw, 'reviewFirstLaunchAgoMin', 100_000);
+  const appStartAgoMin = minutes(raw, 'reviewAppStartAgoMin', 1440);
+  if (kind === '' && firstLaunchAgoMin === undefined && appStartAgoMin === undefined) return undefined;
+  return {
+    ...(kind !== '' ? { kind } : {}),
+    ...(firstLaunchAgoMin !== undefined ? { firstLaunchAgoMin } : {}),
+    ...(appStartAgoMin !== undefined ? { appStartAgoMin } : {}),
+  };
+}
+
 /** Parses raw launch arguments into a typed configuration, with the contract defaults. */
 export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig {
   if (variant === 'production') return PRODUCTION_LAUNCH_CONFIG;
@@ -220,8 +254,9 @@ export function parseLaunchArgs(raw: RawArgs, variant: AppVariant): LaunchConfig
   const still = parseStillOptions(raw);
   const shareScript = parseShareScript(raw);
   const store = parseStoreOptions(raw);
+  const review = parseReviewOptions(raw);
 
-  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}), ...(shareScript ? { shareScript } : {}), ...(store ? { store } : {}) };
+  if (mode === 'app') return { mode, frameSource, live, ...(still ? { still } : {}), ...(shareScript ? { shareScript } : {}), ...(store ? { store } : {}), ...(review ? { review } : {}) };
 
   const level = text(raw, 'goldenLevel') ?? 'all';
   if (level !== 'model' && level !== 'pipeline' && level !== 'all' && level !== 'still' && level !== 'share') {

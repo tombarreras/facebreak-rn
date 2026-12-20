@@ -1,0 +1,186 @@
+# 007 US1 (contracts/test-launch.md § Maestro flows; AC1-AC5, SC-001, SC-002, SC-007, A-23, A-24): the
+# Display settings change the overlay, survive a relaunch, and keep their stored keys when the
+# display language changes. The overlay is observed through the test diagnostics' overlay-style.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: settings-appearance
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=green width=5 text=white size=medium"
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-screen
+    timeout: 10000
+# AC1: the defaults.
+- assertVisible:
+    id: settings-box-line-width-value
+    text: "5"
+- assertVisible:
+    id: settings-box-color-value
+    text: "Green"
+- assertVisible:
+    id: settings-font-color-value
+    text: "White"
+- assertVisible:
+    id: settings-font-size-value
+    text: "Medium"
+# SC-007: no consent, usage-data or personalised-ads entry.
+- assertNotVisible:
+    text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
+# SC-007: the lower groups (Privacy, About), where native kept those entries, after scrolling to the end.
+- scrollUntilVisible:
+    element:
+      id: settings-about
+    direction: DOWN
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consent|usage data|personali[sz]ed ads).*"
+- scrollUntilVisible:
+    element:
+      id: settings-box-color
+    direction: UP
+    timeout: 10000
+# Box color → Red (one tap saves, FR-023).
+- tapOn:
+    id: settings-box-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-option-red
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-box-color-value
+      text: "Red"
+    timeout: 5000
+- tapOn:
+    id: settings-font-color
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-option-yellow
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-font-color-value
+      text: "Yellow"
+    timeout: 5000
+- tapOn:
+    id: settings-font-size
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-option-veryLarge
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-font-size-value
+      text: "Very Large"
+    timeout: 5000
+- tapOn:
+    id: settings-box-line-width
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: settings-number-input
+    waitToSettleTimeoutMs: 1000
+- eraseText: 10
+- inputText: "10"
+- tapOn:
+    id: settings-number-ok
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-box-line-width-value
+      text: "10"
+    timeout: 5000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+# AC2, AC3: the overlay uses the new values at once.
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=red width=10 text=yellow size=veryLarge"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 30000
+# SC-002: kept across a relaunch.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=red width=10 text=yellow size=veryLarge"
+    timeout: 60000
+# AC4 (A-23): another display language shows translated labels and keeps the stored keys.
+- launchApp:
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: es
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=red width=10 text=yellow size=veryLarge"
+    timeout: 60000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-box-color-value
+      text: "Rojo"
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+# SC-007 in Spanish: the end of Settings and the About screen.
+- scrollUntilVisible:
+    element:
+      id: settings-about
+    direction: DOWN
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+- tapOn:
+    id: settings-about
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: about-app-name
+    timeout: 10000
+- assertNotVisible:
+    text: "(?i).*(GDPR|consentimiento|consent|usage data|datos de uso|personali[sz]ed ads|anuncios personalizados).*"
+- tapOn:
+    id: about-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-screen
+    timeout: 5000
+- tapOn:
+    id: settings-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: overlay-style
+      text: "color=red width=10 text=yellow size=veryLarge"
+    timeout: 10000
+- takeScreenshot: settings-appearance-end

@@ -16,7 +16,7 @@ describe('build-ios', () => {
 
   it('prebuilds the test variant, runs pod install, builds a Release simulator app and finds the .app', async () => {
     const ctx = fakeContext({ id: 'build-ios', repoRoot: root });
-    const outcome = await buildIos(ctx, { list });
+    const outcome = await buildIos(ctx, { list, assertBundled: () => [] });
     const [prebuild, pods, xcode] = ctx.commands;
     expect(prebuild?.args.slice(1)).toEqual(['prebuild', '--platform', 'ios', '--no-install', '--clean']);
     expect(prebuild?.options.env?.APP_VARIANT).toBe('test');
@@ -33,20 +33,35 @@ describe('build-ios', () => {
     expect(derivedDataPath(ctx.artifactsDir)).toBe(join(root, 'artifacts', 'build', 'ios', 'DerivedData'));
   });
 
+  // 007 contracts/licenses-build.md § Built-app assertion (T075).
+  it('checks the app carries the iOS licence list after a successful build', async () => {
+    const ctx = fakeContext({ id: 'build-ios', repoRoot: root });
+    const calls: [string, string][] = [];
+    const outcome = await buildIos(ctx, { list, assertBundled: (path, platform) => (calls.push([path, platform]), []) });
+    expect(outcome.status).toBe('pass');
+    expect(calls).toEqual([[join(derivedDataPath(ctx.artifactsDir), 'Build', 'Products', 'Release-iphonesimulator', 'FaceBreaktest.app'), 'ios']]);
+  });
+
+  it('fails when the app carries the js-only licence list', async () => {
+    const ctx = fakeContext({ id: 'build-ios', repoRoot: root });
+    const outcome = await buildIos(ctx, { list, assertBundled: () => ['the bundled licence list has no ios entry'] });
+    expect(outcome).toMatchObject({ status: 'fail', reason: 'licence list: the bundled licence list has no ios entry' });
+  });
+
   it('retries for the x86_64 simulator when the arm64 build fails (research A-13)', async () => {
     const ctx = fakeContext({
       id: 'build-ios',
       repoRoot: root,
       answer: ({ command, args }) => (command === 'xcodebuild' && args.includes('ARCHS=arm64') ? { exitCode: 65, output: 'error: building for iOS Simulator, but linking in object file built for iOS' } : {}),
     });
-    const outcome = await buildIos(ctx, { list });
+    const outcome = await buildIos(ctx, { list, assertBundled: () => [] });
     expect(outcome.status).toBe('pass');
     expect(ctx.commands.filter((c) => c.command === 'xcodebuild').map((c) => c.args.find((a) => a.startsWith('ARCHS=')))).toEqual(['ARCHS=arm64', 'ARCHS=x86_64']);
   });
 
   it('fails naming both architectures when neither builds', async () => {
     const ctx = fakeContext({ id: 'build-ios', repoRoot: root, answer: ({ command }) => (command === 'xcodebuild' ? { exitCode: 65, output: 'error: linker failed' } : {}) });
-    const outcome = await buildIos(ctx, { list });
+    const outcome = await buildIos(ctx, { list, assertBundled: () => [] });
     expect(outcome.status).toBe('fail');
     expect(outcome.reason).toContain('arm64: error: linker failed');
     expect(outcome.reason).toContain('x86_64: error: linker failed');
@@ -55,7 +70,7 @@ describe('build-ios', () => {
   it('builds x86_64 first when ML Kit pods are installed, keeping arm64 as the fallback (research A-13)', async () => {
     const withMlKit = (dir: string) => (dir.endsWith('Pods') ? ['MLImage', 'MLKitVision', 'React-Core'] : list(dir));
     const ctx = fakeContext({ id: 'build-ios', repoRoot: root });
-    expect((await buildIos(ctx, { list: withMlKit })).status).toBe('pass');
+    expect((await buildIos(ctx, { list: withMlKit, assertBundled: () => [] })).status).toBe('pass');
     expect(ctx.commands.filter((c) => c.command === 'xcodebuild').map((c) => c.args.find((a) => a.startsWith('ARCHS=')))).toEqual(['ARCHS=x86_64']);
     expect(simulatorArchOrder(['MLImage'])).toEqual(['x86_64', 'arm64']);
     expect(simulatorArchOrder(['React-Core'])).toEqual(['arm64', 'x86_64']);
@@ -63,6 +78,6 @@ describe('build-ios', () => {
 
   it('fails when pod install fails', async () => {
     const ctx = fakeContext({ id: 'build-ios', repoRoot: root, answer: ({ command }) => (command === 'pod' ? { exitCode: 1 } : {}) });
-    expect((await buildIos(ctx, { list })).reason).toMatch(/pod install exited with code 1/);
+    expect((await buildIos(ctx, { list, assertBundled: () => [] })).reason).toMatch(/pod install exited with code 1/);
   });
 });

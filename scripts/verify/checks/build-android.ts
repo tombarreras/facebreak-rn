@@ -4,6 +4,7 @@ import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { generateFixtureMap } from '../../fixtures/generate-map.ts';
+import { assertBundled } from '../../licenses/assert-bundled.ts';
 import { defaultProbe } from '../host.ts';
 import { resolveJavaHome } from '../device/android.ts';
 import type { CheckContext, CheckOutcome } from '../types.ts';
@@ -29,6 +30,8 @@ export interface BuildAndroidDeps {
   readonly platform?: NodeJS.Platform;
   readonly exists?: (path: string) => boolean;
   readonly copy?: (from: string, to: string) => void;
+  /** 007 A-32: problems with the licence list in the built app (scripts/licenses/assert-bundled.ts). */
+  readonly assertBundled?: (appPath: string, platform: 'android' | 'ios') => string[];
 }
 
 export async function buildAndroid(ctx: CheckContext, deps: BuildAndroidDeps = {}): Promise<CheckOutcome> {
@@ -76,5 +79,8 @@ export async function buildAndroid(ctx: CheckContext, deps: BuildAndroidDeps = {
   mkdirSync(join(apk, '..'), { recursive: true });
   copy(built, apk);
   ctx.log(`[build-android] APK: ${apk}\n`);
+  // 007 FR-050, A-32: the APK must carry the Android licence list, not prepare's js-only one.
+  const licenceProblems = (deps.assertBundled ?? assertBundled)(apk, 'android');
+  if (licenceProblems.length > 0) return { status: 'fail', reason: `licence list: ${licenceProblems[0] ?? ''}`, details: licenceProblems };
   return { status: 'pass', details: [ctx.rel(apk)] };
 }

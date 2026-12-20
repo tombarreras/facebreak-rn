@@ -3,7 +3,7 @@
 // test builds. Production builds get the stubs of every src/testing/ module (metro.config.js), so
 // nothing here can inject anything there (FR-040).
 import type { AppVariant, Lens } from '@facebreak/core';
-import { CONSTANT_SETTINGS, messagesFor } from '@facebreak/core';
+import { messagesFor } from '@facebreak/core';
 
 import { detectCameraSet } from '../../adapters/camera/camera-devices';
 import { CameraFrameSource } from '../../adapters/camera/camera-frame-source';
@@ -13,13 +13,16 @@ import { createLiveDetector } from '../../adapters/face-detection/live-detector'
 import { createFrameSource } from '../../adapters/frame-source-factory';
 import type { LaunchConfig } from '../../adapters/launch-args';
 import { loadBundledModel } from '../../adapters/models/bundled-models';
+import { createStoreReview } from '../../adapters/review/store-review';
 import { FilePreferenceStore } from '../../adapters/storage/file-preferences';
 import { BUILT_FEATURES } from '../../config/built-features';
 import { appVariant } from '../../config/variant';
 import { createCameraEnvironment } from '../../testing/fake-camera-environment';
 import { FakePreview } from '../../testing/fake-preview';
 import { createCatalogueSetup } from '../../testing/test-catalogue';
+import { createReviewSetup } from '../../testing/fake-review';
 import { FakeStoreControls } from '../../testing/fake-store-controls';
+import { ReviewTestControls } from '../../testing/review-test-controls';
 import { testLocale } from '../../testing/test-locale';
 import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillCacheFiles } from '../../testing/still-test-controls';
@@ -40,12 +43,15 @@ export function sharedAppServices(config: LaunchConfig, variant: AppVariant = ap
     // builds the fake store (seeded by the `entitlement` shorthand, A-15) answers it.
     const premium = sharedPremium(config, variant).controller;
     const catalogue = createCatalogueSetup(config.live.catalogue, openPremium, premium);
+    // 007 contracts/review.md § Wiring: the store's review prompt, or the fake in test builds.
+    const review = createReviewSetup({ variant, ...(config.review ? { review: config.review } : {}) }, () => createStoreReview());
     return createAppServices({
       catalogue: catalogue.catalogue,
       entitlements: catalogue.entitlements,
       premium,
       ...(catalogue.openPremium ? { openPremium: catalogue.openPremium } : {}),
       preferences: new FilePreferenceStore(),
+      review,
       loadModel: loadBundledModel,
       createDetector: createLiveDetector,
     });
@@ -71,8 +77,14 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
     openPremium,
     services,
     premiumStatus: premium.controller,
-    renderTestControls: () => <FakeStoreControls setup={premium.setup} />,
-    settings: CONSTANT_SETTINGS,
+    renderTestControls: () => (
+      <>
+        <FakeStoreControls setup={premium.setup} />
+        <ReviewTestControls fake={services.reviewFake ?? null} trigger={services.reviewTrigger} />
+      </>
+    ),
+    // 007: the stored settings, shared by both screens (contracts/settings-core.md § Adapter).
+    settings: services.settings,
     messages: messagesFor(locale),
     locale,
     built: BUILT_FEATURES,

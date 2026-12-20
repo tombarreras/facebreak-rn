@@ -173,9 +173,11 @@ export function photoLayer(snapshot: ShareSnapshot, out: Size): PhotoLayer {
 
 /**
  * The face box in output px (FR-011): live by cover fit, mirrored with the front lens; still scaled
- * from the classified frame. Width, radius and shadow are device px, scaled only by the cap (§7.7).
+ * from the classified frame. Radius and shadow are device px, scaled only by the cap (§7.7); the
+ * line width is in points (007 FR-010, A-6), so it is multiplied by the output scale like the view.
  */
 export function boxLayer(snapshot: ShareSnapshot, out: Size, capFactor: number): BoxLayer {
+  const outputScale = snapshot.pixelRatio * capFactor;
   const { box } = snapshot;
   let rect: Rect;
   if (snapshot.source === 'live') {
@@ -193,7 +195,7 @@ export function boxLayer(snapshot: ShareSnapshot, out: Size, capFactor: number):
     rect,
     radius: BOX_RADIUS_PX * capFactor,
     color: snapshot.style.boxColor,
-    strokeWidth: snapshot.style.boxWidthPx * capFactor,
+    strokeWidth: snapshot.style.boxWidthPt * outputScale,
     shadow: { dx: BOX_SHADOW.dx * capFactor, dy: BOX_SHADOW.dy * capFactor, color: BOX_SHADOW.color },
   };
 }
@@ -202,7 +204,7 @@ const finite = (...values: number[]): boolean => values.every((v) => Number.isFi
 
 function validate(snapshot: ShareSnapshot): void {
   const { viewSize, pixelRatio, lines, style, box } = snapshot;
-  if (!finite(viewSize.width, viewSize.height, pixelRatio, style.fontScale, style.boxWidthPx, box.left, box.top, box.right, box.bottom)) {
+  if (!finite(viewSize.width, viewSize.height, pixelRatio, style.fontScale, style.boxWidthPt, box.left, box.top, box.right, box.bottom)) {
     throw new ShareLayoutError('The snapshot has a non-finite number');
   }
   if (!(viewSize.width > 0) || !(viewSize.height > 0)) throw new ShareLayoutError('The view has no area');

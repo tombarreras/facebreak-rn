@@ -38,6 +38,20 @@ export class FilePreferenceStore implements PreferenceStore {
     return parse(await file.text());
   }
 
+  /**
+   * 007 A-8: the whole file, read synchronously at start-up so the first frame already uses the
+   * stored settings. Missing or invalid file → {}. Never throws.
+   */
+  readAllSync(): Record<string, string> {
+    try {
+      const file = this.file();
+      if (!file.exists) return {};
+      return parse(file.textSync()) ?? {};
+    } catch {
+      return {};
+    }
+  }
+
   async read(key: string): Promise<string | null> {
     // Reads wait for queued writes, so a read after a write sees it.
     await this.chain.catch(() => undefined);

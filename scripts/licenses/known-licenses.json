@@ -1,0 +1,117 @@
+{
+  "$comment": "007 A-20: licences without a file. spdxTexts come from scripts/licenses/texts/<SPDX>.txt. byUrl maps a POM licence URL to a licence (by SPDX text) or to Google's proprietary SDK terms (a short attribution with the terms URL, as Google's own OSS-licences screen does). byName maps POM licence names to SPDX identifiers. A component matching none of these fails the generator (FR-053).",
+  "byUrl": {
+    "https://www.apache.org/licenses/LICENSE-2.0": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://www.apache.org/licenses/LICENSE-2.0.txt": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://www.apache.org/licenses/LICENSE-2.0.html": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://opensource.org/licenses/Apache-2.0": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://opensource.org/licenses/MIT": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    },
+    "https://opensource.org/license/mit": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    },
+    "https://opensource.org/licenses/mit-license.php": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    },
+    "https://github.com/facebook/react-native/blob/HEAD/LICENSE": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    },
+    "https://github.com/facebook/react-native/blob/main/LICENSE": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    },
+    "https://opensource.org/licenses/BSD-3-Clause": {
+      "licence": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause"
+    },
+    "https://opensource.org/licenses/BSD-2-Clause": {
+      "licence": "BSD-2-Clause",
+      "spdx": "BSD-2-Clause"
+    },
+    "https://developer.android.com/studio/terms.html": {
+      "licence": "Android Software Development Kit License",
+      "text": "This component is provided by Google under the Android Software Development Kit License Agreement: https://developer.android.com/studio/terms.html"
+    },
+    "https://developer.android.com/studio/terms": {
+      "licence": "Android Software Development Kit License",
+      "text": "This component is provided by Google under the Android Software Development Kit License Agreement: https://developer.android.com/studio/terms"
+    },
+    "https://developers.google.com/ml-kit/terms": {
+      "licence": "ML Kit Terms of Service",
+      "text": "This component is provided by Google under the ML Kit Terms of Service: https://developers.google.com/ml-kit/terms"
+    },
+    "https://developer.android.com/guide/playcore/license": {
+      "licence": "Play Core Software Development Kit Terms of Service",
+      "text": "This component is provided by Google under the Play Core Software Development Kit Terms of Service: https://developer.android.com/guide/playcore/license"
+    },
+    "https://developer.android.com/google/play/billing/license": {
+      "licence": "Play Billing Library Terms of Service",
+      "text": "This component is provided by Google under the Play Billing Library Terms of Service: https://developer.android.com/google/play/billing/license"
+    },
+    "https://opensource.org/licenses/bsd-license": {
+      "licence": "BSD-2-Clause",
+      "spdx": "BSD-2-Clause"
+    },
+    "https://github.com/BoltsFramework/Bolts-Android/blob/master/LICENSE": {
+      "licence": "BSD-3-Clause",
+      "spdx": "BSD-3-Clause"
+    },
+    "https://github.com/facebookincubator/fbjni/blob/main/LICENSE": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://github.com/facebook/soloader/blob/main/LICENSE": {
+      "licence": "Apache-2.0",
+      "spdx": "Apache-2.0"
+    },
+    "https://github.com/facebook/infer/blob/master/LICENSE": {
+      "licence": "MIT",
+      "spdx": "MIT"
+    }
+  },
+  "byName": {
+    "MIT": "MIT",
+    "MIT License": "MIT",
+    "The MIT License": "MIT",
+    "The MIT License (MIT)": "MIT",
+    "Apache-2.0": "Apache-2.0",
+    "Apache 2.0": "Apache-2.0",
+    "Apache 2": "Apache-2.0",
+    "Apache License 2.0": "Apache-2.0",
+    "Apache License, Version 2.0": "Apache-2.0",
+    "The Apache License, Version 2.0": "Apache-2.0",
+    "The Apache Software License, Version 2.0": "Apache-2.0",
+    "Apache Software License - Version 2.0": "Apache-2.0",
+    "BSD-2-Clause": "BSD-2-Clause",
+    "BSD 2-Clause License": "BSD-2-Clause",
+    "BSD-3-Clause": "BSD-3-Clause",
+    "BSD 3-Clause License": "BSD-3-Clause",
+    "The BSD 3-Clause License": "BSD-3-Clause",
+    "New BSD License": "BSD-3-Clause",
+    "ISC": "ISC",
+    "0BSD": "0BSD",
+    "Unlicense": "Unlicense",
+    "APACHE-2": "Apache-2.0",
+    "Apache-2": "Apache-2.0",
+    "MIT license": "MIT",
+    "Simplified BSD License": "BSD-2-Clause",
+    "BSD License": "BSD-3-Clause"
+  }
+}

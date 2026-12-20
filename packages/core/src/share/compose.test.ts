@@ -139,9 +139,10 @@ describe('composeShare: layers (FR-010, FR-011, FR-015, FR-017)', () => {
     expect(mirrored.texts).toEqual(plain.texts);
   });
 
+  // 007 FR-010, A-6 (spec change): the width is in points, so the stroke is width × output scale (3 here).
   it('box: radius 10, shadow (-5, 5) 60 % black, colour and width from settings (Transparent passed through)', () => {
-    const c = composeShare(liveSnapshot({ style: { boxColor: '#00000000', boxWidthPx: 7, textColor: '#FF0000', fontScale: 1 } }), FAKE_METRICS);
-    expect(c.box).toMatchObject({ radius: 10, color: '#00000000', strokeWidth: 7, shadow: { dx: -5, dy: 5, color: 'rgba(0,0,0,0.6)' } });
+    const c = composeShare(liveSnapshot({ style: { boxColor: '#00000000', boxWidthPt: 7, textColor: '#FF0000', fontScale: 1 } }), FAKE_METRICS);
+    expect(c.box).toMatchObject({ radius: 10, color: '#00000000', strokeWidth: 21, shadow: { dx: -5, dy: 5, color: 'rgba(0,0,0,0.6)' } });
   });
 
   it('box: still box × (output / frameSize)', () => {
@@ -151,10 +152,13 @@ describe('composeShare: layers (FR-010, FR-011, FR-015, FR-017)', () => {
     expect(composeShare(half, FAKE_METRICS).box?.rect).toEqual({ left: 54, top: 96, right: 108, bottom: 192 });
   });
 
-  it('box: stroke width, radius and shadow scale only when capped', () => {
+  it('box: radius and shadow scale only when capped; the stroke (points, 007 A-6) by the output scale', () => {
     const capped = composeShare(liveSnapshot({ viewSize: { width: 1000, height: 2000 }, pixelRatio: 3 }), FAKE_METRICS);
     const k = SHARE_MAX_SIDE / 6000;
-    expect(capped.box?.strokeWidth).toBeCloseTo(5 * k);
+    expect(capped.box?.strokeWidth).toBeCloseTo(5 * 3 * k);
+    const uncapped = composeShare(liveSnapshot({ viewSize: { width: 360, height: 640 }, pixelRatio: 2 }), FAKE_METRICS);
+    expect(uncapped.box?.strokeWidth).toBe(10);
+    expect(uncapped.box?.radius).toBe(10);
     expect(capped.box?.radius).toBeCloseTo(10 * k);
     expect(capped.box?.shadow.dx).toBeCloseTo(-5 * k);
   });
@@ -182,7 +186,7 @@ describe('composeShare: text (FR-012 to FR-015)', () => {
 
   it('result: semibold in the user colour with the (-2, 2) dp radius 3 dp shadow, lines as displayed', () => {
     const lines = ['Hair style: long wavy', 'Second line'];
-    const c = composeShare(liveSnapshot({ lines, style: { boxColor: '#00FF00', boxWidthPx: 5, textColor: '#123456', fontScale: 1 } }), FAKE_METRICS);
+    const c = composeShare(liveSnapshot({ lines, style: { boxColor: '#00FF00', boxWidthPt: 5, textColor: '#123456', fontScale: 1 } }), FAKE_METRICS);
     const result = c.texts.filter((t) => t.role === 'result');
     expect(result.every((t) => t.weight === 'semibold' && t.color === '#123456' && !t.italic)).toBe(true);
     expect(result[0]?.shadow).toEqual({ dx: -6, dy: 6, radius: 9, color: '#000000' });
@@ -283,8 +287,8 @@ describe('FR-016: every classifier\'s longest result fits, in bounds and without
           const definition = CATALOGUE.find((c) => c.id === classifier)!;
           const framing = framingLines(classifier, lines.length).map((key) => ({ key, text: EN(key) }));
           for (const snapshot of [
-            liveSnapshot({ ...view, classifierId: classifier, classifierName: classifierName(definition, EN), lines, framing, style: { boxColor: '#00FF00', boxWidthPx: 5, textColor: '#FFFFFF', fontScale } }),
-            stillSnapshot({ ...view, classifierId: classifier, classifierName: classifierName(definition, EN), lines, framing, style: { boxColor: '#00FF00', boxWidthPx: 5, textColor: '#FFFFFF', fontScale } }),
+            liveSnapshot({ ...view, classifierId: classifier, classifierName: classifierName(definition, EN), lines, framing, style: { boxColor: '#00FF00', boxWidthPt: 5, textColor: '#FFFFFF', fontScale } }),
+            stillSnapshot({ ...view, classifierId: classifier, classifierName: classifierName(definition, EN), lines, framing, style: { boxColor: '#00FF00', boxWidthPt: 5, textColor: '#FFFFFF', fontScale } }),
           ]) {
             const c = composeShare(snapshot, FAKE_METRICS);
             expectFr016(c);

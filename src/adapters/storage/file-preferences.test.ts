@@ -20,6 +20,12 @@ jest.mock('expo-file-system', () => {
       const text = mockFiles.get(this.name);
       return text === undefined ? Promise.reject(new Error('missing')) : Promise.resolve(text);
     }
+    textSync() {
+      const text = mockFiles.get(this.name);
+      if (text === undefined) throw new Error('missing');
+      if (text === 'THROW') throw new Error('unreadable');
+      return text;
+    }
     async write(content: string) {
       // Yield, so interleaved writes would lose data.
       await new Promise((resolve) => setTimeout(resolve, 1));
@@ -71,5 +77,28 @@ describe('FilePreferenceStore (contracts/selection-persistence.md § Adapter)', 
     });
     await expect(store.write('a', '1')).rejects.toThrow('no disk');
     await expect(store.read('a')).resolves.toBeNull();
+  });
+});
+
+describe('FilePreferenceStore.readAllSync (007 contracts/settings-core.md § Adapter, A-8)', () => {
+  it('gives {} when the file is missing', () => {
+    expect(new FilePreferenceStore().readAllSync()).toEqual({});
+  });
+
+  it.each([['not json'], ['{"version":2,"values":{"settings.boxColor":"red"}}'], ['{"version":1}'], ['[]'], ['null'], ['THROW']])('gives {} for a bad file %s', (text) => {
+    mockFiles.set(PREFERENCES_FILE_NAME, text);
+    expect(new FilePreferenceStore().readAllSync()).toEqual({});
+  });
+
+  it('gives the string values of a valid file', () => {
+    mockFiles.set(PREFERENCES_FILE_NAME, '{"version":1,"values":{"settings.boxColor":"red","selectedClassifier":"age","bad":3}}');
+    expect(new FilePreferenceStore().readAllSync()).toEqual({ 'settings.boxColor': 'red', selectedClassifier: 'age' });
+  });
+
+  it('never throws, even when the file cannot be opened', () => {
+    const store = new FilePreferenceStore(() => {
+      throw new Error('no disk');
+    });
+    expect(store.readAllSync()).toEqual({});
   });
 });

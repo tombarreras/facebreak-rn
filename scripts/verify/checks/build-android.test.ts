@@ -21,6 +21,22 @@ describe('build-android', () => {
     copy: (from: string, to: string) => {
       copied.push(from, to);
     },
+    assertBundled: () => [],
+  });
+
+  // 007 contracts/licenses-build.md § Built-app assertion (T075).
+  it('checks the APK carries the Android licence list after a successful build', async () => {
+    const ctx = fakeContext({ id: 'build-android', repoRoot: root });
+    const calls: [string, string][] = [];
+    const outcome = await buildAndroid(ctx, { ...deps(), assertBundled: (path, platform) => (calls.push([path, platform]), []) });
+    expect(outcome.status).toBe('pass');
+    expect(calls).toEqual([[testApkPath(ctx.artifactsDir), 'android']]);
+  });
+
+  it('fails when the APK carries the js-only licence list', async () => {
+    const ctx = fakeContext({ id: 'build-android', repoRoot: root });
+    const outcome = await buildAndroid(ctx, { ...deps(), assertBundled: () => ['the bundled licence list was not generated for android'] });
+    expect(outcome).toMatchObject({ status: 'fail', reason: 'licence list: the bundled licence list was not generated for android' });
   });
 
   it('runs APP_VARIANT=test expo prebuild, then gradlew :app:assembleRelease, and reports the APK', async () => {

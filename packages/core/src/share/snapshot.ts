@@ -23,8 +23,8 @@ export type ShareDirection = 'ltr' | 'rtl';
 export interface ShareTextStyle {
   /** Settings (007); '#00000000' (Transparent) allowed. */
   readonly boxColor: string;
-  /** Device px. */
-  readonly boxWidthPx: number;
+  /** Points (007 FR-010, A-6); the composer multiplies it by the output scale. */
+  readonly boxWidthPt: number;
   readonly textColor: string;
   readonly fontScale: number;
 }
@@ -89,7 +89,7 @@ interface ShareContextBase {
   readonly pixelRatio: number;
   readonly classifier: ClassifierDefinition;
   readonly messages: Messages;
-  readonly settings: Pick<LiveSettings, 'boxColor' | 'boxWidthPx' | 'textColor' | 'fontScale'>;
+  readonly settings: Pick<LiveSettings, 'boxColor' | 'boxWidthPt' | 'textColor' | 'fontScale'>;
   readonly direction: ShareDirection;
 }
 
@@ -141,7 +141,7 @@ function base(lines: readonly string[], ctx: ShareContextBase, viewSize: Size): 
     lines,
     framing: framingLines(classifier.id, lines.length).map((key) => ({ key, text: messages(key) })),
     headerTemplate: messages('share.header'),
-    style: { boxColor: settings.boxColor, boxWidthPx: settings.boxWidthPx, textColor: settings.textColor, fontScale: settings.fontScale },
+    style: { boxColor: settings.boxColor, boxWidthPt: settings.boxWidthPt, textColor: settings.textColor, fontScale: settings.fontScale },
     direction: ctx.direction,
   };
 }

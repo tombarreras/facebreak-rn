@@ -63,4 +63,43 @@ describe('tflite-runner', () => {
     mockLoad.mockResolvedValue(fakeModel([1, 2], [0, 0], 'float32').model as never);
     await expect(loadModelRunner('X', ['a', 'b'], 1)).rejects.toThrow(/expected a uint8 output/);
   });
+
+  // The interpreter is not thread-safe: overlapping native invokes crash the process.
+  it('never runs the model twice at once, and a failed run does not block the next', async () => {
+    const { model, run } = fakeModel([1, 2], [0, 0]);
+    let active = 0;
+    let maxActive = 0;
+    const pending: (() => void)[] = [];
+    run.mockImplementation(() => {
+      active += 1;
+      maxActive = Math.max(maxActive, active);
+      const call = run.mock.calls.length;
+      return new Promise<ArrayBuffer[]>((resolve, reject) => {
+        pending.push(() => {
+          active -= 1;
+          if (call === 1) reject(new Error('boom'));
+          else resolve([Uint8Array.from([0, 0]).buffer]);
+        });
+      });
+    });
+    mockLoad.mockResolvedValue(model as never);
+    const runner = await loadModelRunner('X', ['a', 'b'], 1);
+    const input = new Uint8Array(224 * 224 * 3);
+    const first = runner.run(input);
+    const second = runner.run(input);
+    const third = runner.run(input);
+    const firstFails = expect(first).rejects.toThrow('boom');
+    const drain = async () => {
+      for (let i = 0; i < 20; i += 1) {
+        await Promise.resolve();
+        pending.shift()?.();
+      }
+    };
+    await drain();
+    await firstFails;
+    await expect(second).resolves.toEqual({ a: 0, b: 0 });
+    await expect(third).resolves.toEqual({ a: 0, b: 0 });
+    expect(run).toHaveBeenCalledTimes(3);
+    expect(maxActive).toBe(1);
+  });
 });
