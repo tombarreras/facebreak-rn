@@ -2,9 +2,12 @@
 // placeholder (002 research A-20): main-screen is the root, frame-source-id and frame-count are in
 // the test-only diagnostics strip, and fixture errors still show frame-source-error.
 import type { BuiltFeature } from '@facebreak/core';
+import { localizationFor } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
+import { FrameSourceErrorScreen } from './FrameSourceErrorScreen';
 import { LiveScreen } from './live/LiveScreen';
+import { LocalizationContext } from './localization/use-localization';
 import { openPremium, premiumHref, setPremiumNavigator } from './premium/premium-services';
 import { emitFrame, liveHarness, settle } from './live/test-support/live-env';
 
@@ -70,5 +73,33 @@ describe('LiveScreen opens the Premium screen (006)', () => {
     await act(async () => fireEvent.press(screen.getByTestId('classifier-option-ancestry')));
     expect(push).toHaveBeenLastCalledWith('/premium?from=ancestry');
     expect(premiumHref('character-flaws')).toBe('/premium?from=character-flaws');
+  });
+});
+
+// 008 FR-024, US4 AC1-2 (tasks T087): the error screen shows the catalogue message of the active
+// locale, never the exception text; the detail goes to the local developer log.
+describe('FrameSourceErrorScreen (008 FR-024)', () => {
+  it('renders the ko error.startup value and no part of the error message', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ko = localizationFor('ko');
+    const view = await render(
+      <LocalizationContext.Provider value={ko}>
+        <FrameSourceErrorScreen error={{ code: 'camera-unavailable', message: 'java.io.IOException: boom' }} variant="production" />
+      </LocalizationContext.Provider>,
+    );
+    expect(screen.getByTestId('frame-source-message')).toHaveTextContent(ko.messages('error.startup'));
+    expect(screen.queryByTestId('frame-source-error')).toBeNull();
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom', 'camera-unavailable']) expect(json).not.toContain(fragment);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('java.io.IOException: boom'));
+    warn.mockRestore();
+  });
+
+  it('test builds add the code and fixture ID, still without the exception text', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await render(<FrameSourceErrorScreen error={{ code: 'fixture-not-found', message: 'java.io.IOException: boom', fixtureId: 'synthetic/x' }} variant="test" />);
+    expect(screen.getByTestId('frame-source-error')).toHaveTextContent('fixture-not-found synthetic/x');
+    expect(screen.getByTestId('frame-source-error')).not.toHaveTextContent(/boom/);
+    jest.restoreAllMocks();
   });
 });

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 export type IosFailureKind = 'none' | 'infra' | 'test';
 
 /** The step names IosSimulator gives its xcrun commands (scripts/verify/device/ios.ts). */
-export const SIMULATOR_STEPS = ['simctl list', 'simulator boot', 'install', 'launch', 'warm-up launch', 'get_app_container'] as const;
+export const SIMULATOR_STEPS = ['simctl list', 'simulator boot', 'install', 'launch', 'warm-up launch', 'get_app_container', 'app languages'] as const;
 
 const simulatorTimeout = new RegExp(`^(${SIMULATOR_STEPS.join('|')}): timed out after \\d+m$`);
 

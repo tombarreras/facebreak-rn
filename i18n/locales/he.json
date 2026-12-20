@@ -1,0 +1,5287 @@
+{
+  "locale": "he",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-iw"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "גרסה {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "הניתוח לא זמין",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "בחר תמונה מהגלריה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "בחר תמונה מהגלריה"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "מצלמה חיה",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "שתף תוצאות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "שתף תוצאות"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "צלם תמונה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "צלם תמונה"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "מצלמה לא נמצאה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "מצלמה לא נמצאה"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "המצלמה לא זמינה",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "גיל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "גיל"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "מוצא",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "מוצא"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "אופי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "אופי"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "פגמי אופי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "פגמי אופי"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "רגשות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "רגשות"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "צבע עיניים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "צבע עיניים"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "צורת פנים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "צורת פנים"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "מגדר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "מגדר"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "צבע שיער",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "צבע שיער"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "סגנון שיער",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "סגנון שיער"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "תכונות פיזיות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "תכונות פיזיות"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "חזרה",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "אוקיי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "אוקיי"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "נסה שוב",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "לא ניתן היה להפעיל את FaceBreak. סגור את האפליקציה ופתח אותה שוב.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "ניחוש לפי פנים, לא בדיקת DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "רק לשם הבידור! FaceBreak בטוחה בעצמה להפליא ולא מדעית בכלל.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "גרסה חינמית. פתח פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "רכישת פרימיום בהמתנה. פתח פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "גרסת פרימיום. פתח פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "מצלמה אחורית",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "מצלמה קדמית",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "החלף תצוגת מצלמה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "החלף תצוגת מצלמה"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "רכיבי קוד פתוח",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "קרדיטים",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "גרסה {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "הצג קוד מקור",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "לא זוהו פנים",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "הגישה למצלמה כבויה, ולכן ניתוח בזמן אמת לא יכול לפעול. כדי להפעיל אותו, אפשר ל-FaceBreak גישה למצלמה בהגדרות.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "הגישה למצלמה כבויה, ולכן ניתוח בזמן אמת לא יכול לפעול. כדי להפעיל אותו, אפשר ל-FaceBreak גישה למצלמה בהגדרות. עדיין אפשר לנתח תמונות מהגלריה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "פתח הגדרות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "שאל שוב",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "הגישה למצלמה כבויה, ולכן ניתוח בזמן אמת לא יכול לפעול.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "הגישה למצלמה כבויה, ולכן ניתוח בזמן אמת לא יכול לפעול. עדיין אפשר לנתח תמונות מהגלריה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "עדיין אפשר לנתח תמונות מהגלריה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak משתמשת במצלמה כדי לנתח פנים בזמן אמת. הניתוח מתבצע במכשיר הזה: תמונות לעולם אינן מועלות או נשמרות.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "המשך",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "גישה למצלמה",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak משתמשת במצלמה כדי לנתח פנים בזמן אמת במכשיר הזה. התמונות לעולם אינן יוצאות מהטלפון שלך.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "פותח את רשימת המסווגים",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "מסווג",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "חזרה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "חזרה"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "שדרג כדי לפתוח שני מסווגים נוספים ומדהימים: מוצא ופגמי אופי!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "דברים נהדרים מחכים לך ברגע שהתשלום או האישור יעברו!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "אתה פטרון עליון, הכי טוב מכולם! מהכי טוב!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "אתה פטרון עליון, הכי טוב מכולם! מהכי טוב!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "מתחבר לחנות…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "הרכישה שלך ממתינה לתשלום או לאישור.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "כבר יש לך פרימיום.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "החנות לא זמינה כרגע.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "פרימיום כבר לא פעיל בחשבון החנות הזה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "פרימיום כבר לא פעיל בחשבון החנות הזה, ולכן FaceBreak עברה אל {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "כבר יש לך פרימיום, והוא שוחזר.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "הרכישה בוטלה.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "הרכישה בוטלה."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "התשלום לא עבר. בדוק את אמצעי התשלום בחנות ונסה שוב.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "לא ניתן היה להשלים את הרכישה. נסה שוב.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "הרכישה שלך בהמתנה. היא תושלם ברגע שהתשלום או האישור יעברו.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "ברוך הבא לפרימיום! מוצא ופגמי אופי פתוחים עכשיו.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "רכישות לא זמינות במכשיר הזה כרגע. נסה שוב מאוחר יותר.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "לא ניתן היה לאמת את הרכישה. נסה שחזור רכישות או פנה לתמיכה דרך החנות.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "רכישת הפרימיום הממתינה שלך לא עברה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "לא זמין",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "לא זמין"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "פותח את המסווגים מוצא ופגמי אופי. רכישה אחת, שלך לתמיד.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.purchase": {
+      "value": "קנה פרימיום!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "קנה פרימיום!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "שחזור רכישות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "רכישת הפרימיום שלך שוחזרה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "לא נמצאה רכישת פרימיום קודמת עבור החשבון המחובר לחנות.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "לא ניתן להתחבר לחנות. נסה שוב מאוחר יותר.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "בודק את הרכישות שלך…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "אתה משתמש בגרסה החינמית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "אתה משתמש בגרסה החינמית"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "התשלום שלך לפרימיום ממתין",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "התשלום שלך לפרימיום ממתין"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "אתה משתמש בגרסת הפרימיום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "אתה משתמש בגרסת הפרימיום"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "פרימיום",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "שאלות בנושא פרטיות: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "יצירת קשר",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "הרשת משמשת רק את שירות הרכישה והשחזור של חנות האפליקציות שלך (Google Play או App Store), שמנוהל על ידי החנות לפי מדיניות הפרטיות שלה. בקשות לדירוג מוצגות על ידי החנות או המערכת.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "שימוש ברשת",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "ב-FaceBreak אין פרסומות, ניתוח נתונים או מעקב. היא לא אוספת ולא מוכרת שום מידע עליך.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "בלי פרסומות, ניתוח נתונים או מעקב",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak מנתחת פנים במכשיר שלך. תמונות, פריימים מהמצלמה ותוצאות לעולם אינם יוצאים מהמכשיר שלך, אלא אם תבחר לשתף תוצאה. בשיתוף, אתה בוחר את האפליקציה שמקבלת את התמונה.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "התמונות שלך נשארות במכשיר שלך",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "המצלמה משמשת רק לסיווג פנים במכשיר שלך. תמונות נבחרות באמצעות בורר התמונות של המערכת, שמעביר ל-FaceBreak רק את התמונה שבחרת; FaceBreak לא מבקשת גישה לספריית התמונות שלך.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "הרשאות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "ההגדרות שלך, המסווג האחרון שבחרת, מתי האפליקציה ביקשה דירוג לאחרונה, סטטוס הפרימיום שלך ותמונות זמניות שנמחקות אוטומטית. הסרת FaceBreak מוחקת את כולם.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "מה נשמר במכשיר שלך",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "הודעת פרטיות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "תרגום זה מסופק לנוחותך. אם הוא שונה מההודעה באנגלית, ההודעה באנגלית היא הקובעת.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "עדכון אחרון: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "הצג באינטרנט",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "גיל משוער: {age} שנים ({min} ל {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "גיל משוער:",
+          "שנים",
+          "ל"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "גיל משוער: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "גיל משוער:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "אמריקה המרכזית והדרומית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "אמריקה המרכזית והדרומית"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "סין",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "סין"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "מזרח אפריקה (סומליה, קניה, אתיופיה, אריתריאה)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "מזרח אפריקה (סומליה, קניה, אתיופיה, אריתריאה)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "מזרח אירופה (פולין, צ'כיה, רומניה, בולגריה, רוסיה)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "מזרח אירופה (פולין, צ'כיה, רומניה, בולגריה, רוסיה)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "אנגליה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "אנגליה"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "אירלנד, סקוטלנד ווילס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "אירלנד, סקוטלנד ווילס"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "יפן וקוריאה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "יפן וקוריאה"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "צפון אפריקה והמזרח התיכון",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "צפון אפריקה והמזרח התיכון"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "צפון אמריקה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "צפון אמריקה"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "צפון הודו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "צפון הודו"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "פולינזיה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "פולינזיה"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "סקנדינביה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "סקנדינביה"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "דרום הודו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "דרום הודו"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "דרום-מזרח אסיה (ויאטנם, קמבודיה, תאילנד, אינדונזיה)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "דרום-מזרח אסיה (ויאטנם, קמבודיה, תאילנד, אינדונזיה)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "דרום אירופה (ספרד, איטליה, יוון והבלקן)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "דרום אירופה (ספרד, איטליה, יוון והבלקן)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "מערב אפריקה (ניגריה, גאנה, קונגו, אנגולה, נמיביה)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "מערב אפריקה (ניגריה, גאנה, קונגו, אנגולה, נמיביה)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "מערב אירופה (צרפת וגרמניה)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "מערב אירופה (צרפת וגרמניה)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "גיל משוער:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "גיל משוער:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "חמודה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "חמודה"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "חמוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "חמוד"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "מלאכית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "מלאכית"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "מלאכי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "מלאכי"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "יפה קלאסית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "יפה קלאסית"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "יפה קלאסי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "יפה קלאסי"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "רחמנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "רחמנית"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "רחום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "רחום"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "יצירתית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "יצירתית"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "יצירתי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "יצירתי"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "רוח חופשית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "רוח חופשית"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "רוח חופשית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "רוח חופשית"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "כנה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "כנה"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "כנה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "כנה"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "נדיבה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "נדיבה"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "נדיב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "נדיב"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "יפה טבעית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "יפה טבעית"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "יפה טבעי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "יפה טבעי"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "נלהבת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "נלהבת"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "נלהב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "נלהב"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "בעלת משאבים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "בעלת משאבים"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "בעל משאבים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "בעל משאבים"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "אחראית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "אחראית"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "אחראי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "אחראי"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "קשוחה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "קשוחה"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "קשוח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "קשוח"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "חזקה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "חזקה"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "חזק"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "מוסרית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "מוסרית"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "מוסרי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "מוסרי"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "חכמה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "חכמה"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "חכם",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "חכם"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "לא ידוע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "לא ידוע"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "כועסת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "כועסת"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "כועס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "כועס"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "נגעלת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "נגעלת"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "נגעל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "נגעל"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "שמחה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "שמחה"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "שמח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "שמח"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "עצובה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "עצובה"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "עצוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "עצוב"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "מפוחדת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "מפוחדת"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "מפוחד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "מפוחד"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "רצינית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "רצינית"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "רציני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "רציני"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "שטותית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "שטותית"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "שטותי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "שטותי"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "נוקשה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "נוקשה"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "נוקשה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "נוקשה"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "מופתעת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "מופתעת"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "מופתע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "מופתע"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "חשדנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "חשדנית"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "חשדן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "חשדן"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "כחול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "כחול"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "חום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "חום"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "אין עיניים מזוהות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "אין עיניים מזוהות"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "ירוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "ירוק"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "אפור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "אפור"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "כחול טהור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "כחול טהור"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "חום טהור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "חום טהור"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "ירוק טהור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "ירוק טהור"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "אפור טהור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "אפור טהור"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "סימן של כחול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "סימן של כחול"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "סימן של חום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "סימן של חום"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "סימן של ירוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "סימן של ירוק"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "סימן של אפור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "סימן של אפור"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "יהלום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "יהלום"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "לב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "לב"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "מלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "מלבן"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "סגלגל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "סגלגל"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "אגס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "אגס"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "עגול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "עגול"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "קצת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "קצת"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "קצת יהלום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "קצת יהלום"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "קצת לב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "קצת לב"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "קצת מלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "קצת מלבן"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "קצת סגלגל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "קצת סגלגל"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "קצת אגס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "קצת אגס"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "קצת עגול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "קצת עגול"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "קצת מרובע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "קצת מרובע"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "מרובע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "מרובע"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "יהלום חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "יהלום חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "לב חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "לב חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "מלבן חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "מלבן חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "סגלגל חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "סגלגל חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "אגס חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "אגס חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "עגול חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "עגול חזק"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "מרובע חזק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "מרובע חזק"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "לא ידוע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "לא ידוע"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "לא דומה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "לא דומה"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "לא דומה ליהלום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "לא דומה ליהלום"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "לא דומה ללב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "לא דומה ללב"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "לא דומה למלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "לא דומה למלבן"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "לא דומה לסגלגל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "לא דומה לסגלגל"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "לא דומה לאגס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "לא דומה לאגס"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "לא דומה לעגול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "לא דומה לעגול"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "לא דומה למרובע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "לא דומה למרובע"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "יהלום חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "יהלום חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "לב חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "לב חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "מלבן חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "מלבן חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "סגלגל חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "סגלגל חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "אגס חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "אגס חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "עגול חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "עגול חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "מרובע חזק מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "מרובע חזק מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "לא דומה מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "לא דומה מאוד"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "לא דומה מאוד ללב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "לא דומה מאוד ללב"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "לא דומה מאוד למלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "לא דומה מאוד למלבן"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "לא דומה מאוד לסגלגל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "לא דומה מאוד לסגלגל"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "לא דומה מאוד לאגס",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "לא דומה מאוד לאגס"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "לא דומה מאוד לעגול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "לא דומה מאוד לעגול"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "לא דומה מאוד למרובע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "לא דומה מאוד למרובע"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "חרדה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "חרדה"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "חרד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "חרד"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "שתלטנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "שתלטנית"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "שתלטן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "שתלטן"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "עקשנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "עקשנית"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "עקשן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "עקשן"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "מבולבלת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "מבולבלת"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "מבולבל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "מבולבל"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "מפלרטטת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "מפלרטטת"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "מפלרטט",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "מפלרטט"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "עצבנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "עצבנית"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "עצבני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "עצבני"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "פזיזה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "פזיזה"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "פזיז",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "פזיז"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "מרגיזה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "מרגיזה"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "מרגיז",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "מרגיז"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "עצלנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "עצלנית"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "עצלן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "עצלן"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "דרמטית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "דרמטית"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "דרמטי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "דרמטי"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "יומרנית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "יומרנית"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "יומרני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "יומרני"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "גאה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "גאה"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "גאה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "גאה"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "מורדת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "מורדת"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "מורד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "מורד"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "מפונקת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "מפונקת"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "מפונק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "מפונק"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "משוחררת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "משוחררת"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "משוחרר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "משוחרר"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "יהירה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "יהירה"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "יהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "יהיר"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "פרועה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "פרועה"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "פרוע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "פרוע"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "נקבה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "נקבה"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "אישה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "אישה"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "זכר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "זכר"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "גבר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "גבר"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "ו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "ו"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "אדום ערמוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "אדום ערמוני"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "שחור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "שחור"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "בלונד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "בלונד"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "כחול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "כחול"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "כחול-שחור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "כחול-שחור"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "בלונד בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "בלונד בהיר"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "בלונד זהוב מבריק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "בלונד זהוב מבריק"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "אדום בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "אדום בהיר"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "אדום-כתום בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "אדום-כתום בהיר"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "אדום מבריק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "אדום מבריק"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "אדום-כתום מבריק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "אדום-כתום מבריק"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "בלונד תות מבריק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "בלונד תות מבריק"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "חום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "חום"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "קינמון",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "קינמון"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "אדום ארגמן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "אדום ארגמן"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "בלונד כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "בלונד כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "חום כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "חום כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "חום זהוב כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "חום זהוב כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "חום דבש כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "חום דבש כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "אדום ניאון כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "אדום ניאון כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "ורוד כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "ורוד כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "סגול כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "סגול כהה"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "אדום כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "אדום כהה"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "חום עמוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "חום עמוק"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "חום-שחור עמוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "חום-שחור עמוק"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "כתום עמוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "כתום עמוק"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "אדום עמוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "אדום עמוק"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "אדום לוהט",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "אדום לוהט"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "בלונד זהוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "בלונד זהוב"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "חום זהוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "חום זהוב"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "לבן אפרפר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "לבן אפרפר"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "ירוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "ירוק"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "אפור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "אפור"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "רמז של:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "רמז של:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "צהוב דבש",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "צהוב דבש"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "בלונד בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "בלונד בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "חום בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "חום בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "בלונד זהוב בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "בלונד זהוב בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "אפור בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "אפור בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "אדום בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "אדום בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "צהוב בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "צהוב בהיר"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "בלונד צהוב בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "בלונד צהוב בהיר"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "אדום בורדו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "אדום בורדו"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "בלונד בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "בלונד בינוני"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "כחול חצות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "כחול חצות"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "אדום טבעי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "אדום טבעי"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "אדום ניאון",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "אדום ניאון"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "לא זוהה שיער",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "לא זוהה שיער"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "כתום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "כתום"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "ורוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "ורוד"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "בלונד פלטינה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "בלונד פלטינה"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "חום שזיף",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "חום שזיף"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "שחור טהור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "שחור טהור"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "סגול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "סגול"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "אדום פטל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "אדום פטל"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "אדום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "אדום"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "חום אדמדם",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "חום אדמדם"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "אדום-כתום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "אדום-כתום"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "מלח ופלפל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "מלח ופלפל"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "בלונד תות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "בלונד תות"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "נגיעה של",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "נגיעה של"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "רמז של",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "רמז של"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "בלונד אמיתי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "בלונד אמיתי"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "אדום אמיתי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "אדום אמיתי"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "סגול שחור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "סגול שחור"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "לבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "לבן"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "עם רמז של",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "עם רמז של"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "צהוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "צהוב"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "בלונד צהוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "בלונד צהוב"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "אפרו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "אפרו"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "בוב אפרו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "בוב אפרו"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "אפרו מוהוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "אפרו מוהוק"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "פיקסי אפרו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "פיקסי אפרו"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "בוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "בוב"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "בוב פיקסי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "בוב פיקסי"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "בוב עם תלתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "בוב עם תלתל"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "צמות קלועות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "צמות קלועות"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "צמות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "צמות"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "תספורת קצוצה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "תספורת קצוצה"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "מתולתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "מתולתל"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "בוב מתולתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "בוב מתולתל"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "מוהוק מתולתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "מוהוק מתולתל"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "מולט מתולתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "מולט מתולתל"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "פיקסי מתולתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "פיקסי מתולתל"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "קוקו",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "קוקו"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "קירח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "קירח"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "ראש מכוסה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "ראש מכוסה"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "אפרו ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "אפרו ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "בוב ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "בוב ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "שיער מתולתל ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "שיער מתולתל ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "שיער ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "שיער ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "שיער ארוך עם תלתל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "שיער ארוך עם תלתל"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "מולט ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "מולט ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "שיער דק ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "שיער דק ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "אפרו מתולתל רפוי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "אפרו מתולתל רפוי"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "שיער מתולתל רפוי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "שיער מתולתל רפוי"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "בוב בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "בוב בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "אפרו באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "אפרו באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "שיער מתולתל באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "שיער מתולתל באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "מולט באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "מולט באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "שיער באורך בינוני-ארוך",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "שיער באורך בינוני-ארוך"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "שיער באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "שיער באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "מוהוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "מוהוק"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "מלט",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "מלט"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "קוקיות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "קוקיות"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "פיקסי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "פיקסי"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "פיקסי בוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "פיקסי בוב"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "פיקסי מוהוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "פיקסי מוהוק"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "פיקסי מולט",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "פיקסי מולט"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "מגולח או קירח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "מגולח או קירח"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "אפרו קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "אפרו קצר"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "בוב קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "בוב קצר"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "שיער מתולתל קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "שיער מתולתל קצר"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "שיער קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "שיער קצר"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "מולט קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "מולט קצר"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "שיער דק קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "שיער דק קצר"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "צמות עבות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "צמות עבות"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "אפרו דק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "אפרו דק"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "שיער מתולתל דק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "שיער מתולתל דק"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "שיער דק באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "שיער דק באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "שיער קצר ודק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "שיער קצר ודק"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "מתולתל היטב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "מתולתל היטב"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "בוב פרוע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "בוב פרוע"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "פיקסי פרוע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "פיקסי פרוע"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "שיער קצר מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "שיער קצר מאוד"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "שיער באורך בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "שיער באורך בינוני"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "שיער קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "שיער קצר"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "אקנה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "אקנה"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "כובע בייסבול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "כובע בייסבול"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "זקן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "זקן"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "בינדי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "בינדי"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "נקי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "נקי"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "כובע קאובוי",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "כובע קאובוי"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "שפתיים כהות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "שפתיים כהות"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "גומות חן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "גומות חן"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "עגילים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "עגילים"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "נמשים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "נמשים"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "שפתיים מלאות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "שפתיים מלאות"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "משקפיים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "משקפיים"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "תיש",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "תיש"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "כובע",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "כובע"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "מטפחת ראש",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "מטפחת ראש"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "מסיכה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "מסיכה"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "גבות בינוניות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "גבות בינוניות"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "שפם",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "שפם"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "ללא גבות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "ללא גבות"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "לא זוהו תכונות פיזיות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "לא זוהו תכונות פיזיות"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "שפתיים ורודות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "שפתיים ורודות"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "שפתיים אדומות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "שפתיים אדומות"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "זקן קצר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "זקן קצר"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "משקפי שמש",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "משקפי שמש"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "גבות עבות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "גבות עבות"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "גבות דקות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "גבות דקות"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "ל",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "ל"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "שנים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "שנים"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "אודות FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "הזן מספר שלם של שניות מ-1 עד 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "מספר השניות המיועדות לניתוח וידאו חי של הפנים. מספרים גדולים נותנים תוצאות יציבות יותר, בעוד מספרים קטנים נותנים תוצאות שמתעדכנות לעיתים תכופות יותר.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "מספר השניות המיועדות לניתוח וידאו חי של הפנים. מספרים גדולים נותנים תוצאות יציבות יותר, בעוד מספרים קטנים נותנים תוצאות שמתעדכנות לעיתים תכופות יותר."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "זמן ניתוח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "זמן ניתוח"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# שנייה} two {# שניות} other {# שניות}}",
+      "origin": "machine",
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "צבע המלבן שמסביב לפנים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "צבע המלבן שמסביב לפנים"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "צבע המלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "צבע המלבן"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "הזן מספר מ-1 עד 20 עם ספרה עשרונית אחת לכל היותר.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "רוחב הקו של המלבן שמסביב לפנים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "רוחב הקו של המלבן שמסביב לפנים"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "רוחב קו המלבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "רוחב קו המלבן"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "שחור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "שחור"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "כחול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "כחול"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "כחול תכלת",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "כחול תכלת"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "אפור כהה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "אפור כהה"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "ירוק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "ירוק"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "אפור בהיר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "אפור בהיר"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "מג'נטה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "מג'נטה"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "אדום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "אדום"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "שקוף",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "שקוף"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "לבן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "לבן"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "צהוב",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "צהוב"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "ביטול",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "אוקיי",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "צבע הטקסט עבור הניתוח המדהים של הבינה המלאכותית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "צבע הטקסט עבור הניתוח המדהים של הבינה המלאכותית"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "צבע הטקסט",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "צבע הטקסט"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "גדול",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "גדול"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "בינוני",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "בינוני"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "קטן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "קטן"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "גודל גופן עבור הניתוח המדהים של הבינה המלאכותית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "גודל גופן עבור הניתוח המדהים של הבינה המלאכותית"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "גודל גופן",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "גודל גופן"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "גדול מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "גדול מאוד"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "קטן מאוד",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "קטן מאוד"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "אודות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "זיהוי פנים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "זיהוי פנים"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "תצוגה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "תצוגה"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "תחזית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "תחזית"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "סטטוס פרימיום",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "סטטוס פרימיום"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "פרטיות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "פרטיות"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "אפשר לאפליקציה הזאת לבקש ממך סקירה, אם לא עשית זאת עדיין",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "אפשר לאפליקציה הזאת לבקש ממך סקירה, אם לא עשית זאת עדיין"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "ביקורת בתוך האפליקציה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "ביקורת בתוך האפליקציה"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "כל הדברים המגניבים והחינמיים שעשו את האפליקציה הזאת אפשרית",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "כל הדברים המגניבים והחינמיים שעשו את האפליקציה הזאת אפשרית"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "רישיונות קוד פתוח",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "רישיונות קוד פתוח"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "הגדרות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "איטי ומדויק יותר",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "איטי ומדויק יותר"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "מהיר ומדויק",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "מהיר ומדויק"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "אם להיות מהיר ומדויק או איטי ומדויק להפליא",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "אם להיות מהיר ומדויק או איטי ומדויק להפליא"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "מצב ביצועים",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "מצב ביצועים"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "הודעת פרטיות",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "הגדרות",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "הגדרות"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "שלח ל...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "שלח ל..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "שגיאה בשיתוף התמונה",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "שגיאה בשיתוף התמונה"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} התחזית מובאת לך על ידי {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "התחזית מובאת לך על ידי"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "ביטול",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "פותח תמונה…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "לא נמצאו פנים. נסה להגדיל או בחר תמונה אחרת.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "לא ניתן לפתוח את התמונה הזו.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "סגור",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "סגור"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5289 @@
+{
+  "locale": "ru",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ru"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Версия {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Анализ недоступен",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Выбрать изображение из галереи",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Выбрать изображение из галереи"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Камера в реальном времени",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Поделиться результатами",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Поделиться результатами"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Сделать фото",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Сделать фото"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Камера не обнаружена",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Камера не обнаружена"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Камера недоступна",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Возраст",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Возраст"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Происхождение",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Происхождение"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Характер",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Характер"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Недостатки характера",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Недостатки характера"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Эмоции",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Эмоции"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Цвет глаз",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Цвет глаз"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Форма лица",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Форма лица"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Пол",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Пол"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Цвет волос",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Цвет волос"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Прическа",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Прическа"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Физические особенности",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Физические особенности"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Назад",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "ОК",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "ОК"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "Повторить",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Не удалось запустить FaceBreak. Закройте приложение и откройте его снова.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Догадка по лицу, а не ДНК-тест.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Только для развлечения! FaceBreak поразительно самоуверен и совсем не научен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Бесплатная версия. Открыть Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Покупка Premium ожидает завершения. Открыть Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Версия Premium. Открыть Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Основная камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Фронтальная камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Переключить камеру",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Переключить камеру"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Компоненты с открытым исходным кодом",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Благодарности",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Версия {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Исходный код",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Лицо не обнаружено",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Доступ к камере отключён, поэтому анализ в реальном времени не работает. Чтобы включить его, разрешите FaceBreak доступ к камере в Настройках.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Доступ к камере отключён, поэтому анализ в реальном времени не работает. Чтобы включить его, разрешите FaceBreak доступ к камере в Настройках. Вы по-прежнему можете анализировать фото из галереи.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Открыть настройки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Спросить снова",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Доступ к камере отключён, поэтому анализ в реальном времени не работает.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Доступ к камере отключён, поэтому анализ в реальном времени не работает. Вы по-прежнему можете анализировать фото из галереи.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Вы по-прежнему можете анализировать фото из галереи.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak использует камеру, чтобы анализировать лица в реальном времени. Анализ выполняется на этом устройстве: изображения никогда не загружаются и не сохраняются.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Продолжить",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Доступ к камере",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak использует камеру, чтобы анализировать лица в реальном времени на этом устройстве. Изображения никогда не покидают ваш телефон.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Открывает список классификаторов",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Классификатор",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "Назад",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Назад"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Перейдите на Premium и откройте два феноменальных дополнительных классификатора: Происхождение и Недостатки характера!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Вас ждут отличные вещи, как только оплата или одобрение пройдут!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Вы элитный клиент, лучший из лучших!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Вы элитный клиент, лучший из лучших!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Подключение к магазину…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ваша покупка ожидает оплаты или одобрения.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "У вас уже есть Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Магазин сейчас недоступен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium больше не активен в этом аккаунте магазина.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium больше не активен в этом аккаунте магазина, поэтому FaceBreak переключился на классификатор «{classifier}».",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Premium у вас уже есть, и он восстановлен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Покупка отменена.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Покупка отменена."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Оплата не прошла. Проверьте способ оплаты в магазине и повторите попытку.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Не удалось завершить покупку. Повторите попытку.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ваша покупка ожидает завершения. Она завершится, как только пройдёт оплата или одобрение.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Добро пожаловать в Premium! Происхождение и Недостатки характера теперь открыты.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Покупки на этом устройстве сейчас недоступны. Повторите попытку позже.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Не удалось подтвердить покупку. Попробуйте «Восстановить покупки» или обратитесь в поддержку через магазин.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ваша ожидающая покупка Premium не прошла.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Недоступно",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Недоступно"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Открывает классификаторы Происхождение и Недостатки характера. Одна покупка — навсегда ваша.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Купить Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Купить Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Восстановить покупки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Ваша покупка Premium восстановлена.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Для аккаунта, с которым выполнен вход в магазин, предыдущих покупок Premium не найдено.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Не удалось связаться с магазином. Повторите попытку позже.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Проверяем ваши покупки…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Вы используете бесплатную версию",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Вы используете бесплатную версию"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Платеж за премиум-версию обрабатывается",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Платеж за премиум-версию обрабатывается"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Вы используете премиум-версию",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Вы используете премиум-версию"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Вопросы о конфиденциальности: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Контакты",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Сеть используется только службой покупок и восстановления вашего магазина приложений (Google Play или App Store), которой управляет магазин в соответствии со своей политикой конфиденциальности. Запросы на отзыв показывает магазин или система.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Использование сети",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "В FaceBreak нет рекламы, аналитики и отслеживания. Приложение не собирает и не продаёт никаких данных о вас.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Без рекламы, аналитики и отслеживания",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak анализирует лица на вашем устройстве. Фото, кадры с камеры и результаты никогда не покидают ваше устройство, если только вы не решите поделиться результатом. Делясь, вы сами выбираете приложение, которое получит изображение.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Ваши фото остаются на вашем устройстве",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Камера используется только для классификации лиц на вашем устройстве. Фото выбираются через системное средство выбора фото, которое передаёт FaceBreak только выбранное вами фото; FaceBreak не запрашивает доступ к вашей медиатеке.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Разрешения",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Ваши настройки, последний выбранный классификатор, время последнего запроса отзыва, ваш статус Premium и временные изображения, которые удаляются автоматически. При удалении FaceBreak всё это стирается.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Что хранится на вашем устройстве",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Уведомление о конфиденциальности",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Этот перевод предоставлен для удобства. Если он расходится с уведомлением на английском языке, действует уведомление на английском языке.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Последнее обновление: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Открыть в интернете",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Видимый возраст: {age} лет ({min} до {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Видимый возраст:",
+          "лет",
+          "до"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Видимый возраст: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Видимый возраст:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Центральная и Южная Америка",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Центральная и Южная Америка"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Китай",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Китай"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Восточная Африка (Сомали, Кения, Эфиопия, Эритрея)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Восточная Африка (Сомали, Кения, Эфиопия, Эритрея)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Восточная Европа (Польша, Чехия, Румыния, Болгария, Россия)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Восточная Европа (Польша, Чехия, Румыния, Болгария, Россия)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Англия",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Англия"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ирландия, Шотландия и Уэльс",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ирландия, Шотландия и Уэльс"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Япония и Корея",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Япония и Корея"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Северная Африка и Ближний Восток",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Северная Африка и Ближний Восток"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Северная Америка",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Северная Америка"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Северная Индия",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Северная Индия"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Полинезия",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Полинезия"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Скандинавия",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Скандинавия"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Южная Индия",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Южная Индия"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Юго-Восточная Азия (Вьетнам, Камбоджа, Таиланд, Индонезия)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Юго-Восточная Азия (Вьетнам, Камбоджа, Таиланд, Индонезия)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Южная Европа (Испания, Италия, Греция и Балканы)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Южная Европа (Испания, Италия, Греция и Балканы)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Западная Африка (Нигерия, Гана, Конго, Ангола, Намибия)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Западная Африка (Нигерия, Гана, Конго, Ангола, Намибия)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Западная Европа (Франция и Германия)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Западная Европа (Франция и Германия)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Видимый возраст:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Видимый возраст:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Очаровательная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Очаровательная"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Очаровательный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Очаровательный"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Ангельская",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Ангельская"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Ангельский",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Ангельский"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Классически красивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Классически красивая"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Классически красивый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Классически красивый"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Сострадательная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Сострадательная"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Сострадательный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Сострадательный"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Творческая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Творческая"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Креативный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Креативный"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Свободолюбивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Свободолюбивая"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Свободолюбивый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Свободолюбивый"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Честная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Честная"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Честный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Честный"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Добрая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Добрая"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Добрый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Добрый"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Естественно красивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Естественно красивая"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Естественно красивый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Естественно красивый"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Страстная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Страстная"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Страстный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Страстный"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Находчивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Находчивая"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Находчивый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Находчивый"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Ответственная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Ответственная"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Ответственный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Ответственный"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Сильная духом",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Сильная духом"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Крепкий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Крепкий"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Сильная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Сильная"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Сильный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Сильный"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Добродетельная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Добродетельная"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Добродетельный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Добродетельный"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Мудрая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Мудрая"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Мудрый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Мудрый"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Неизвестно",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Неизвестно"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Сердитая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Сердитая"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Сердитый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Сердитый"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Отвращение",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Отвращение"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Возмущенный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Возмущенный"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Счастливая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Счастливая"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Счастливый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Счастливый"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Грустная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Грустная"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Грустный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Грустный"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Напуганная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Напуганная"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Испуганный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Испуганный"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Серьезная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Серьезная"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Серьезный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Серьезный"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Дурашливая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Дурашливая"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Дурашливый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Дурашливый"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Суровая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Суровая"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Суровый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Суровый"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Удивленная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Удивленная"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Удивленный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Удивленный"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Подозрительная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Подозрительная"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Подозрительный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Подозрительный"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Голубые глаза",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Голубые глаза"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Карие глаза",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Карие глаза"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Глаза закрыты",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Глаза закрыты"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Зеленые глаза",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Зеленые глаза"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Серые глаза",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Серые глаза"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Чистый синий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Чистый синий"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Чистый коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Чистый коричневый"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Чистый зеленый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Чистый зеленый"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Чистый серый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Чистый серый"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Оттенок синего",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Оттенок синего"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Оттенок коричневого",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Оттенок коричневого"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Оттенок зеленого",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Оттенок зеленого"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Оттенок серого",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Оттенок серого"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Ромбовидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Ромбовидная"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Овальная"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Круглая"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Слегка",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Слегка"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Чуть ромбовидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Чуть ромбовидная"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Чуть сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Чуть сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Чуть продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Чуть продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Чуть овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Чуть овальная"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Чуть грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Чуть грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Чуть круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Чуть круглая"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Чуть квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Чуть квадратная"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Квадратная"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Ярко выраженная ромбовидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Ярко выраженная ромбовидная"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Ярко выраженная сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Ярко выраженная сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Ярко выраженная продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Ярко выраженная продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Ярко выраженная овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Ярко выраженная овальная"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Ярко выраженная грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Ярко выраженная грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Ярко выраженная круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Ярко выраженная круглая"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Ярко выраженная квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Ярко выраженная квадратная"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Неизвестная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Неизвестная"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Не похоже",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Не похоже"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Не ромбовидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Не ромбовидная"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Не сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Не сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Не продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Не продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Не овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Не овальная"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Не грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Не грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Не круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Не круглая"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Не квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Не квадратная"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Очень ярко выраженная ромбовидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Очень ярко выраженная ромбовидная"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Очень ярко выраженная сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Очень ярко выраженная сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Очень ярко выраженная продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Очень ярко выраженная продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Очень ярко выраженная овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Очень ярко выраженная овальная"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Очень ярко выраженная грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Очень ярко выраженная грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Очень ярко выраженная круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Очень ярко выраженная круглая"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Очень ярко выраженная квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Очень ярко выраженная квадратная"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Очень не похоже",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Очень не похоже"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Совсем не сердцевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Совсем не сердцевидная"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Совсем не продолговатая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Совсем не продолговатая"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Совсем не овальная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Совсем не овальная"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Совсем не грушевидная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Совсем не грушевидная"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Совсем не круглая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Совсем не круглая"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Совсем не квадратная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Совсем не квадратная"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Тревожная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Тревожная"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Тревожный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Тревожный"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Командирша",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Командирша"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Командирский",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Командирский"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Придирчивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Придирчивая"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Сварливый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Сварливый"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Смущенная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Смущенная"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Сбитый с толку",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Сбитый с толку"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Флиртующая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Флиртующая"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Флиртующий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Флиртующий"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Ворчливая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Ворчливая"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Ворчливый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Ворчливый"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Импульсивная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Импульсивная"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Импульсивный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Импульсивный"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Раздражающая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Раздражающая"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Раздражающий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Раздражающий"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Ленивая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Ленивая"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Ленивый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Ленивый"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Мелодраматичная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Мелодраматичная"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Мелодраматичный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Мелодраматичный"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Помпезная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Помпезная"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Напыщенный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Напыщенный"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Гордая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Гордая"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Гордый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Гордый"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Бунтарская",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Бунтарская"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Бунтарский",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Бунтарский"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Избалованная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Избалованная"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Избалованный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Избалованный"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Безудержная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Безудержная"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Безудержный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Безудержный"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Тщеславная",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Тщеславная"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Тщеславный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Тщеславный"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Дикая",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Дикая"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Дикий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Дикий"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Женский",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Женский"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Женский",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Женский"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Мужской",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Мужской"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Мужской",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Мужской"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "и",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "и"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Рыжевато-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Рыжевато-красный"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Черный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Черный"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Блонд",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Блонд"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Синий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Синий"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Черный с синим",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Черный с синим"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Яркий блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Яркий блондин"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Яркий золотистый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Яркий золотистый блондин"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Яркий красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Яркий красный"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Яркий красно-оранжевый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Яркий красно-оранжевый"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Ярко-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Ярко-красный"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Яркий красно-оранжевый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Яркий красно-оранжевый"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Яркий клубничный блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Яркий клубничный блондин"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Коричневый"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Корица",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Корица"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Алый красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Алый красный"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Темный блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Темный блондин"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Темно-коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Темно-коричневый"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Темно-золотистый коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Темно-золотистый коричневый"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Темно-медовый коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Темно-медовый коричневый"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Темный неоново-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Темный неоново-красный"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Темно-розовый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Темно-розовый"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Темно-фиолетовый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Темно-фиолетовый"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Темно-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Темно-красный"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Глубокий коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Глубокий коричневый"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Темно-коричневый с черным",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Темно-коричневый с черным"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Глубокий оранжевый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Глубокий оранжевый"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Глубокий красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Глубокий красный"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Пылающий красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Пылающий красный"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Золотистый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Золотистый блондин"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Золотисто-коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Золотисто-коричневый"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Серовато-белый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Серовато-белый"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Зеленый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Зеленый"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Серый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Серый"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Нотка:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Нотка:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Медовый желтый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Медовый желтый"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Светлый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Светлый блондин"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Светло-коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Светло-коричневый"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Светло-золотой блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Светло-золотой блондин"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Светло-серый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Светло-серый"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Светло-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Светло-красный"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Светло-желтый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Светло-желтый"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Светло-желтый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Светло-желтый блондин"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Бордовый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Бордовый"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Средний блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Средний блондин"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Полуночный синий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Полуночный синий"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Естественно красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Естественно красный"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Неоново-красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Неоново-красный"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Без волос",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Без волос"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Оранжевый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Оранжевый"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Розовый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Розовый"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Платиновый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Платиновый блондин"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Сливовый коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Сливовый коричневый"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Чистый черный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Чистый черный"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Фиолетовый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Фиолетовый"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Малиновый красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Малиновый красный"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Красный"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Красновато-коричневый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Красновато-коричневый"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Красно-оранжевый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Красно-оранжевый"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Перечный и сольный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Перечный и сольный"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Клубничный блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Клубничный блондин"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Нотка ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Нотка "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "след",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "след"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Настоящий блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Настоящий блондин"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Настоящий красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Настоящий красный"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Черный с фиолетовым",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Черный с фиолетовым"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Белый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Белый"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "с оттенком",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "с оттенком"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Желтый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Желтый"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Желтый блондин",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Желтый блондин"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Афро"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Афро-боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Афро-боб"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Афро ирокез",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Афро ирокез"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Афро пикси",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Афро пикси"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "Боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Боб"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Боб пикси",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Боб пикси"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Боб с кудрями",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Боб с кудрями"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Косички",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Косички"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Косы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Косы"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Базз-кат",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Базз-кат"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Кудрявые",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Кудрявые"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Кудрявый боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Кудрявый боб"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Кудрявый ирокез",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Кудрявый ирокез"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Кудрявый муллет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Кудрявый муллет"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Кудрявый пикси",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Кудрявый пикси"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Пучок",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Пучок"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Лысый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Лысый"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Скрытая голова",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Скрытая голова"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Длинное афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Длинное афро"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Длинный боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Длинный боб"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Длинные кудрявые волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Длинные кудрявые волосы"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Длинные волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Длинные волосы"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Длинные волосы с кудрями",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Длинные волосы с кудрями"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Длинный муллет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Длинный муллет"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Длинные тонкие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Длинные тонкие волосы"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Свободное афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Свободное афро"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Свободные кудри",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Свободные кудри"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Средний боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Средний боб"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Среднее афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Среднее афро"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Кудрявые волосы средней длины",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Кудрявые волосы средней длины"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Муллет средней длины",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Муллет средней длины"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Средние длинные волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Средние длинные волосы"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Средней длины",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Средней длины"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Ирокез",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Ирокез"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "Муллет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Муллет"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Косички",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Косички"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Пикси",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Пикси"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Пикси боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Пикси боб"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Пикси ирокез",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Пикси ирокез"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Пикси муллет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Пикси муллет"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Бритое или лысеющее",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Бритое или лысеющее"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Короткое афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Короткое афро"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Короткий боб",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Короткий боб"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Короткие кудрявые волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Короткие кудрявые волосы"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Короткие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Короткие волосы"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Короткий муллет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Короткий муллет"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Короткие тонкие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Короткие тонкие волосы"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Толстые косы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Толстые косы"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Тонкое афро",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Тонкое афро"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Тонкие кудрявые волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Тонкие кудрявые волосы"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Тонкие волосы средней длины",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Тонкие волосы средней длины"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Тонкие короткие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Тонкие короткие волосы"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Плотно завитые",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Плотно завитые"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Легкий беспорядок",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Легкий беспорядок"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Пикси с беспорядком",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Пикси с беспорядком"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Очень короткие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Очень короткие волосы"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Средней длины",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Средней длины"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Короткие волосы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Короткие волосы"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Акне",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Акне"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Бейсболка",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Бейсболка"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Борода",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Борода"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Бинди",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Бинди"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "Чистое лицо",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Чистое лицо"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Ковбойская шляпа",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Ковбойская шляпа"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Темные губы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Темные губы"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Ямочки",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Ямочки"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Серьги",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Серьги"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Веснушки",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Веснушки"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Полные губы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Полные губы"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Очки",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Очки"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Бородка",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Бородка"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Шляпа",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Шляпа"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Платок на голове",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Платок на голове"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Маска",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Маска"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Средние брови",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Средние брови"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Усы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Усы"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Без бровей",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Без бровей"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Физические особенности не обнаружены",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Физические особенности не обнаружены"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Розовые губы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Розовые губы"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Красные губы",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Красные губы"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Щетина",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Щетина"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Солнцезащитные очки",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Солнцезащитные очки"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Густые брови",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Густые брови"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Тонкие брови",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Тонкие брови"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "до",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "до"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "лет",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "лет"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "О FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Введите целое число секунд от 1 до 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Сколько секунд анализировать видео. Большие числа — стабильнее результаты, маленькие — частое обновление.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Сколько секунд анализировать видео. Большие числа — стабильнее результаты, маленькие — частое обновление."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Время анализа",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Время анализа"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# секунда} few {# секунды} many {# секунд} other {# секунды}}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Цвет линии вокруг лица",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Цвет линии вокруг лица"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Цвет линии",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Цвет линии"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Введите число от 1 до 20, не более одного знака после запятой.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Ширина линии вокруг лица",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Ширина линии вокруг лица"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Ширина линии",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Ширина линии"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Черный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Черный"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Синий",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Синий"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Голубой",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Голубой"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Темно-серый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Темно-серый"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Зеленый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Зеленый"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Светло-серый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Светло-серый"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Пурпурный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Пурпурный"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "Красный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Красный"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Прозрачный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Прозрачный"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Белый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Белый"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Желтый",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Желтый"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Отмена",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "ОК",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "Цвет шрифта для анализа лица искусственным интеллектом",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Цвет шрифта для анализа лица искусственным интеллектом"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Цвет шрифта",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Цвет шрифта"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Большой",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Большой"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Средний",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Средний"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Маленький",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Маленький"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Размер шрифта для точного анализа лица искусственным интеллектом",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Размер шрифта для точного анализа лица искусственным интеллектом"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Размер шрифта",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Размер шрифта"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Очень большой",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Очень большой"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Очень маленький",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Очень маленький"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "О приложении",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Распознавание лиц",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Распознавание лиц"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Экран",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Экран"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Прогноз",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Прогноз"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Статус Премиум",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Статус Премиум"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Конфиденциальность",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Конфиденциальность"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Разрешить приложению просить отзыв, если вы его еще не оставили",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Разрешить приложению просить отзыв, если вы его еще не оставили"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Отзыв в приложении",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Отзыв в приложении"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Все классные бесплатные вещи, которые сделали это приложение возможным",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Все классные бесплатные вещи, которые сделали это приложение возможным"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Лицензии с открытым исходным кодом",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Лицензии с открытым исходным кодом"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Настройки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Медленный, но суперточный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Медленный, но суперточный"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Быстрый и точный",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Быстрый и точный"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Будьте быстрыми и точными или медленными и точными",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Будьте быстрыми и точными или медленными и точными"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Режим работы детектора лиц",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Режим работы детектора лиц"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Уведомление о конфиденциальности",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Настройки",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Настройки"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Отправить...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Отправить..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Не удалось поделиться изображением",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Не удалось поделиться изображением"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} предоставлено {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "предоставлено"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Отмена",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Открытие фото…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Лицо не найдено. Попробуйте увеличить изображение или выберите другое фото.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Не удалось открыть это изображение.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Закрыть",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Закрыть"
+        ]
+      }
+    }
+  }
+}

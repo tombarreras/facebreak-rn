@@ -1,0 +1,5309 @@
+{
+  "locale": "jv",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-jv"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versi {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analisis ora kasedhiya",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Pilih Gambar Saka Galeri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Pilih Gambar Saka Galeri"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kamera langsung",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Bagikan Hasil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Bagikan Hasil"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Jupuk Gambar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Jupuk Gambar"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Ora Ana Kamera Dideteksi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Ora Ana Kamera Dideteksi"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamera ora kasedhiya",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Umur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Umur"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Asal-usul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Asal-usul"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Karakter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Karakter"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Kekurangan Karakter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Kekurangan Karakter"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emosi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emosi"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Warna Mata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Warna Mata"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Bentuk Wajah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Bentuk Wajah"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Jinis Kelamin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Jinis Kelamin"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Warna Rambut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Warna Rambut"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Gaya Rambut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Gaya Rambut"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Fitur Fisik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Fitur Fisik"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Balik",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Coba maneh",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ora bisa diwiwiti. Tutup aplikasi banjur bukak maneh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Tebakan saka rai, dudu tes DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Mung kanggo hiburan! FaceBreak yakin banget lan babar pisan ora ilmiah.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Versi gratis. Bukak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Tumbasan Premium ditundha. Bukak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Versi Premium. Bukak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera mburi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera ngarep",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Ganti Tampilan Kamera",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Ganti Tampilan Kamera"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Komponen sumber terbuka",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Pangakuan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versi {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Deleng sumber",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Ora ana rai sing kadeteksi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Akses kamera dipateni, mula analisis langsung ora bisa mlaku. Kanggo nguripake, wenehi FaceBreak akses kamera ing Setelan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Akses kamera dipateni, mula analisis langsung ora bisa mlaku. Kanggo nguripake, wenehi FaceBreak akses kamera ing Setelan. Sampeyan isih bisa nganalisis foto saka galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Bukak setelan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Takon maneh",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Akses kamera dipateni, mula analisis langsung ora bisa mlaku.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Akses kamera dipateni, mula analisis langsung ora bisa mlaku. Sampeyan isih bisa nganalisis foto saka galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Sampeyan isih bisa nganalisis foto saka galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak nggunakake kamera Sampeyan kanggo nganalisis rai kanthi langsung. Analisis ditindakake ing piranti iki: gambar ora tau diunggah utawa disimpen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Terusake",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Akses kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak nggunakake kamera kanggo nganalisis rai kanthi langsung ing piranti iki. Gambar ora tau metu saka telpon Sampeyan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Mbukak dhaptar pangklasifikasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Pangklasifikasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Balik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Balik"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Upgrade lan bukak rong pangklasifikasi tambahan sing fenomenal: Asal-usul lan Kekurangan Karakter!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Prekara-prekara apik ngenteni Sampeyan sanalika pambayaran utawa persetujuan Sampeyan rampung!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Sampeyan pelanggan elit, sing paling apik saka sing paling apik! Saka sing paling apik!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Sampeyan pelanggan elit, sing paling apik saka sing paling apik! Saka sing paling apik!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Nyambung menyang toko…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Tumbasan Sampeyan ngenteni pambayaran utawa persetujuan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Sampeyan wis duwe Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Toko saiki ora kasedhiya.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium wis ora aktif maneh ing akun toko iki.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium wis ora aktif maneh ing akun toko iki, mula FaceBreak ngalih menyang {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Sampeyan wis duwe Premium, lan wis dipulihake.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Tuku dibatalake.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Tuku dibatalake."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Pambayaran ora kasil. Priksa cara pambayaran Sampeyan ing toko, banjur coba maneh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Tumbasan ora bisa dirampungake. Mangga coba maneh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Tumbasan Sampeyan isih ditundha. Bakal rampung sanalika pambayaran utawa persetujuan rampung.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Sugeng rawuh ing Premium! Asal-usul lan Kekurangan Karakter saiki wis kabukak.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Tumbasan saiki ora kasedhiya ing piranti iki. Mangga coba maneh mengko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Tumbasan ora bisa diverifikasi. Coba Pulihake tumbasan utawa hubungi dhukungan liwat toko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Tumbasan Premium Sampeyan sing ditundha ora kasil.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Ora kasedhiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Ora kasedhiya"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Mbukak pangklasifikasi Asal-usul lan Kekurangan Karakter. Sepisan tuku, dadi duweke Sampeyan selawase.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Tuku Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Tuku Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Pulihake tumbasan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Tumbasan Premium Sampeyan wis dipulihake.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Ora ana tumbasan Premium sadurunge kanggo akun sing mlebu ing toko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Toko ora bisa digayuh. Mangga coba maneh mengko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Mriksa tumbasan Sampeyan…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Sampeyan nggunakake versi Gratis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Sampeyan nggunakake versi Gratis"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Tuku Premium sampeyan lagi diurus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Tuku Premium sampeyan lagi diurus"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Sampeyan nggunakake versi Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Sampeyan nggunakake versi Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pitakonan babagan privasi: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Jaringan mung digunakake dening layanan tuku lan mulihake saka toko aplikasi Sampeyan (Google Play utawa App Store), sing dikelola dening toko miturut kawicaksanan privasine dhewe. Panjaluk ulasan ditampilake dening toko utawa sistem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Panggunaan jaringan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ora ngemot iklan, analitik, utawa pelacakan. FaceBreak ora nglumpukake utawa ngedol data apa wae babagan Sampeyan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Tanpa iklan, analitik, utawa pelacakan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak nganalisis rai ing piranti Sampeyan. Foto, pigura kamera, lan asil ora tau metu saka piranti Sampeyan kajaba Sampeyan milih nuduhake asil. Nalika nuduhake, Sampeyan dhewe sing milih aplikasi sing nampa gambar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Foto Sampeyan tetep ana ing piranti Sampeyan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera mung digunakake kanggo ngklasifikasi rai ing piranti Sampeyan. Foto dipilih nganggo pamilih foto sistem, sing mung menehi foto sing Sampeyan pilih marang FaceBreak; FaceBreak ora njaluk akses menyang perpustakaan foto Sampeyan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Idin",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Setelan Sampeyan, pangklasifikasi pungkasan sing Sampeyan pilih, kapan aplikasi pungkasan njaluk ulasan, status Premium Sampeyan, lan gambar sementara sing dibusak kanthi otomatis. Ngilangi FaceBreak bakal mbusak kabeh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Apa sing disimpen ing piranti Sampeyan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Pemberitahuan privasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Terjemahan iki diwenehake kanggo kepenak. Yen beda karo pemberitahuan basa Inggris, pemberitahuan basa Inggris sing ditrapake.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Pungkasan dianyari {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Deleng online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Umur sing katon: {age} tahun ({min} kanggo {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Umur sing katon:",
+          "tahun",
+          "kanggo"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Umur sing katon: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Umur sing katon:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Amérika Tengah lan Kidul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Amérika Tengah lan Kidul"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Cina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Cina"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Afrika Timur (Somalia, Kenya, Ethiopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Afrika Timur (Somalia, Kenya, Ethiopia, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Eropa Timur (Polandia, Republik Ceko, Rumania, Bulgaria, Rusia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Eropa Timur (Polandia, Republik Ceko, Rumania, Bulgaria, Rusia)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Inggris",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Inggris"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Irlandia, Skotlandia lan Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Irlandia, Skotlandia lan Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Jepang lan Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Jepang lan Korea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Afrika Lor lan Timur Tengah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Afrika Lor lan Timur Tengah"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Amérika Lor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Amérika Lor"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "India Lor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "India Lor"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinesia"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinavia"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "India Selatan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "India Selatan"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Asia Tenggara (Vietnam, Kamboja, Thailand, Indonesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Asia Tenggara (Vietnam, Kamboja, Thailand, Indonesia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Eropa Selatan (Spanyol, Italia, Yunani lan Balkan)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Eropa Selatan (Spanyol, Italia, Yunani lan Balkan)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Afrika Kulon (Nigeria, Ghana, Kongo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Afrika Kulon (Nigeria, Ghana, Kongo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Eropa Kulon (Prancis lan Jerman)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Eropa Kulon (Prancis lan Jerman)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Umur sing katon:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Umur sing katon:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Manis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Manis"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Manis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Manis"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Malaékat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Malaékat"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Malaékat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Malaékat"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Kéjepan Sing Apik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Kéjepan Sing Apik"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Kéjepan Sing Apik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Kéjepan Sing Apik"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Welasan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Welasan"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Welasan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Welasan"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Kreatif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Kreatif"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Kreatif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Kreatif"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Ruh Bebas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Ruh Bebas"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Ruh Bebas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Ruh Bebas"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Jujur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Jujur"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Jujur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Jujur"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Apik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Apik"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Apik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Apik"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Apik Alami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Apik Alami"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Apik Alami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Apik Alami"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Penuh Gairah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Penuh Gairah"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Penuh Gairah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Penuh Gairah"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Cekatan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Cekatan"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Cekatan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Cekatan"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Bertanggung jawab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Bertanggung jawab"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Bertanggung jawab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Bertanggung jawab"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Kuat"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Kuat"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Kuwat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Kuwat"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Kuwat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Kuwat"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Luhur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Luhur"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Luhur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Luhur"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Wicaksana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Wicaksana"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Wicaksana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Wicaksana"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Ora Dikenali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Ora Dikenali"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Dukak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Dukak"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Dukak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Dukak"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Muak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Muak"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Muak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Muak"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Seneng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Seneng"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Seneng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Seneng"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Sedih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Sedih"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Sedih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Sedih"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Wedi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Wedi"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Wedi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Wedi"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Serius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Serius"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Serius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Serius"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Bodoh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Bodoh"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Bodoh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Bodoh"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Galak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Galak"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Galak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Galak"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Kaget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Kaget"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Kaget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Kaget"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Curiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Curiga"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Curiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Curiga"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Biru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Biru"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Coklat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Coklat"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Ora ana mripat sing dideteksi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Ora ana mripat sing dideteksi"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Ijo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Ijo"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Abu-abu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Abu-abu"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Biru Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Biru Asli"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Coklat Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Coklat Asli"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Ijo Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Ijo Asli"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Abu-abu Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Abu-abu Asli"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Jejak Biru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Jejak Biru"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Jejak Coklat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Jejak Coklat"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Jejak Ijo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Jejak Ijo"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Jejak Abu-abu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Jejak Abu-abu"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Inten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Inten"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Ati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Ati"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Panjang"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_pear": {
+      "value": "Pér",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Pér"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Bunder",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Bunder"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Sedikit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Sedikit"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Sedikit Inten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Sedikit Inten"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Sedikit Ati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Sedikit Ati"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Sedikit Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Sedikit Panjang"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Sedikit Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Sedikit Oval"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Sedikit Pér",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Sedikit Pér"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Sedikit Bunder",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Sedikit Bunder"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Sedikit Kothak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Sedikit Kothak"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Kothak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Kothak"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Inten Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Inten Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Ati Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Ati Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Panjang Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Panjang Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Oval Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Oval Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Pér Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Pér Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Bunder Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Bunder Kuat"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Kothak Kuat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Kothak Kuat"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Ora Dikenali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Ora Dikenali"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Ora Padha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Ora Padha"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Ora Padha karo Inten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Ora Padha karo Inten"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Ora Padha karo Ati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Ora Padha karo Ati"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Ora Padha karo Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Ora Padha karo Panjang"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Ora Padha karo Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Ora Padha karo Oval"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Ora Padha karo Pér",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Ora Padha karo Pér"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Ora Padha karo Bunder",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Ora Padha karo Bunder"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Ora Padha karo Kothak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Ora Padha karo Kothak"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Inten Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Inten Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Ati Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Ati Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Panjang Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Panjang Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Oval Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Oval Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Pér Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Pér Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Bunder Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Bunder Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Kothak Kuat Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Kothak Kuat Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Ora Padha Banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Ora Padha Banget"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Ora Padha Banget karo Ati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Ora Padha Banget karo Ati"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Ora Padha Banget karo Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Ora Padha Banget karo Panjang"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Ora Padha Banget karo Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Ora Padha Banget karo Oval"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Ora Padha Banget karo Pér",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Ora Padha Banget karo Pér"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Ora Padha Banget karo Bunder",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Ora Padha Banget karo Bunder"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Ora Padha Banget karo Kothak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Ora Padha Banget karo Kothak"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Wedi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Wedi"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Wedi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Wedi"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Ngeyel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Ngeyel"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Ngeyel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Ngeyel"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Mempeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Mempeng"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Mempeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Mempeng"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Bingung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Bingung"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Bingung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Bingung"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Genit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Genit"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Genit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Genit"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Cemburu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Cemburu"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Cemburu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Cemburu"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsif"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsif"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Ngéong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Ngéong"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Ngéong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Ngéong"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Males",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Males"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Males",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Males"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melo-drama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melo-drama"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melo-drama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melo-drama"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Sok",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Sok"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Sok",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Sok"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Bangga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Bangga"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Bangga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Bangga"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Mbela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Mbela"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Mbela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Mbela"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Mblonyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Mblonyo"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Mblonyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Mblonyo"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Tanpa Kendali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Tanpa Kendali"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Tanpa Kendali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Tanpa Kendali"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Sombong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Sombong"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Sombong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Sombong"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Liar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Liar"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Liar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Liar"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Wédok",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Wédok"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Wédok",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Wédok"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Lanang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Lanang"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Lanang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Lanang"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "lan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "lan"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Abang Auburn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Abang Auburn"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Ireng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Ireng"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Pirang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Pirang"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Biru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Biru"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Biru-Ireng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Biru-Ireng"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Pirang Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Pirang Padhang"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Pirang Emas Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Pirang Emas Padhang"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Abang Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Abang Padhang"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Abang-Oranye Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Abang-Oranye Padhang"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Abang Terang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Abang Terang"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Abang-Oranye Terang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Abang-Oranye Terang"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Pirang Stroberi Terang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Pirang Stroberi Terang"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Coklat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Coklat"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Kayu Manis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Kayu Manis"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Abang Crimson",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Abang Crimson"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Pirang Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Pirang Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Coklat Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Coklat Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Coklat Emas Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Coklat Emas Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Coklat Madu Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Coklat Madu Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Abang Neon Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Abang Neon Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Jambon Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Jambon Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Ungu Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Ungu Peteng"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Abang Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Abang Peteng"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Coklat Tua",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Coklat Tua"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Coklat-Ireng Tua",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Coklat-Ireng Tua"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Oranye Tua",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Oranye Tua"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Abang Tua",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Abang Tua"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Abang Nyala",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Abang Nyala"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Pirang Emas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Pirang Emas"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Coklat Emas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Coklat Emas"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Abu-abu Putih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Abu-abu Putih"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Ijo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Ijo"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Abu-abu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Abu-abu"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Tipis:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Tipis:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Kuning Madu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Kuning Madu"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Pirang Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Pirang Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Coklat Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Coklat Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Pirang Emas Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Pirang Emas Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Abu-abu Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Abu-abu Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Abang Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Abang Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Kuning Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Kuning Padhang"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Pirang Kuning Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Pirang Kuning Padhang"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Abang Maroon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Abang Maroon"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Pirang Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Pirang Sedeng"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Biru Tengah wengi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Biru Tengah wengi"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Abang Alami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Abang Alami"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Abang Neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Abang Neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Ora ana rambut sing dideteksi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Ora ana rambut sing dideteksi"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Oranye",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Oranye"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Jambon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Jambon"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Pirang Platinum",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Pirang Platinum"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Coklat Plum",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Coklat Plum"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Ireng Murni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Ireng Murni"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Ungu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Ungu"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Abang Raspberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Abang Raspberry"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Abang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Abang"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Coklat Abang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Coklat Abang"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Abang-Oranye",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Abang-Oranye"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Abu-abuan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Abu-abuan"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Pirang Stroberi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Pirang Stroberi"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Sethithik ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Sethithik "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Jejak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Jejak"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Pirang Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Pirang Asli"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Abang Asli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Abang Asli"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Ungu Ireng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Ungu Ireng"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Putih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Putih"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "kanthi tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "kanthi tipis"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Kuning",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Kuning"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Pirang Kuning",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Pirang Kuning"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob karo Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob karo Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Ikat Pigtail",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Ikat Pigtail"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Kepang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Kepang"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Potongan Pendek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Potongan Pendek"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Bob Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Mohawk Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Mullet Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Pixie Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Gulung Rambut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Gulung Rambut"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Botak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Botak"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Kepala Tertutup",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Kepala Tertutup"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro Panjang"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Bob Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Bob Panjang"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Rambut Panjang Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Rambut Panjang Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Rambut Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Rambut Panjang"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Rambut Panjang karo Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Rambut Panjang karo Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Mullet Panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Mullet Panjang"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Rambut Panjang Tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Rambut Panjang Tipis"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro Kriting Longgar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro Kriting Longgar"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Rambut Kriting Longgar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Rambut Kriting Longgar"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Bob Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Bob Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Rambut Kriting Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Rambut Kriting Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Rambut Panjang Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Rambut Panjang Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Rambut Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Rambut Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Pigtails",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Pigtails"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Gundhul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Gundhul"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro Cendhak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro Cendhak"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob Cendhak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob Cendhak"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Rambut Cendhak Kriting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Rambut Cendhak Kriting"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Rambut Cendhak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Rambut Cendhak"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Mullet Cendhak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Mullet Cendhak"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Rambut Tipis Cendhak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Rambut Tipis Cendhak"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Kepang Kandel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Kepang Kandel"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro Tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro Tipis"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Rambut Kriting Tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Rambut Kriting Tipis"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Rambut Tipis Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Rambut Tipis Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Rambut Cendhak Tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Rambut Cendhak Tipis"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Kriting Kenceng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Kriting Kenceng"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob Acak-acakan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob Acak-acakan"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie Acak-acakan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie Acak-acakan"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Rambut Cendhak banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Rambut Cendhak banget"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Rambut Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Rambut Sedeng"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Rambut Pendek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Rambut Pendek"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Jerawat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Jerawat"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Topi Baseball",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Topi Baseball"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Jenggot",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Jenggot"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Bersih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Bersih"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Topi Koboi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Topi Koboi"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Bibir Ireng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Bibir Ireng"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Lesung Pipi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Lesung Pipi"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Anting",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Anting"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Bintik-bintik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Bintik-bintik"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Bibir Penuh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Bibir Penuh"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Kacamata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Kacamata"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Kumis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Kumis"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Topi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Topi"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Jilbab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Jilbab"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Masker",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Masker"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Alis Sedeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Alis Sedeng"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Kumis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Kumis"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Ora Ana Alis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Ora Ana Alis"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Ora ana fitur fisik sing dideteksi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Ora ana fitur fisik sing dideteksi"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Bibir Jambon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Bibir Jambon"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Bibir Abang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Bibir Abang"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Jenggot Pendek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Jenggot Pendek"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Kacamata Hitam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Kacamata Hitam"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Alis Kandel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Alis Kandel"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Alis Tipis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Alis Tipis"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "kanggo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "kanggo"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "tahun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "tahun"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Babagan FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Lebokake cacah detik wutuh saka 1 nganti 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Jumlah detik kanggo nganalisa video langsung saka pasuryan. Nomer gedhe menehi asil sing luwih stabil, nalika nomer cilik menehi asil sing luwih sering dianyari.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Jumlah detik kanggo nganalisa video langsung saka pasuryan. Nomer gedhe menehi asil sing luwih stabil, nalika nomer cilik menehi asil sing luwih sering dianyari."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Wektu analisis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Wektu analisis"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# detik}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Warna persegi panjang sing ngubengi pasuryan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Warna persegi panjang sing ngubengi pasuryan"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Warna persegi panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Warna persegi panjang"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Lebokake angka saka 1 nganti 20 kanthi paling akeh siji angka desimal.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Ambané garis persegi panjang sing ngubengi pasuryan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Ambané garis persegi panjang sing ngubengi pasuryan"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Ambané garis persegi panjang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Ambané garis persegi panjang"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Ireng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Ireng"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Biru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Biru"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyan"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.darkGray": {
+      "value": "Abu-abu Peteng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Abu-abu Peteng"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Ijo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Ijo"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Abu-abu Padhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Abu-abu Padhang"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Abang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Abang"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Transparan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Transparan"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Putih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Putih"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Kuning",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Kuning"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Batal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Warna huruf sing digunakake kanggo analisis sing apik banget saka intelijen buatan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Warna huruf sing digunakake kanggo analisis sing apik banget saka intelijen buatan"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Warna huruf",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Warna huruf"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Gede",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Gede"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Sedheng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Sedheng"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Cilik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Cilik"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Ukuran huruf sing digunakake kanggo analisis sing apik banget saka intelijen buatan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Ukuran huruf sing digunakake kanggo analisis sing apik banget saka intelijen buatan"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Ukuran huruf",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Ukuran huruf"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Gede banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Gede banget"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Cilik banget",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Cilik banget"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Babagan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Deteksi Wajah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Deteksi Wajah"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Tampilan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Tampilan"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Prediksi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Prediksi"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Status Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Status Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Privasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privasi"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Aplikasi iki ngidini sampeyan njaluk review, yen sampeyan durung nindakake",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Aplikasi iki ngidini sampeyan njaluk review, yen sampeyan durung nindakake"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Ulasan ing Aplikasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Ulasan ing Aplikasi"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Kabeh barang keren sing gratis sing nggawe aplikasi iki bisa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Kabeh barang keren sing gratis sing nggawe aplikasi iki bisa"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Lisensi Sumber Terbuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Lisensi Sumber Terbuka"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Setelan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Alon-alon nanging luwih akurat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Alon-alon nanging luwih akurat"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Cepet lan akurat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Cepet lan akurat"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Apa kudu cepet lan akurat utawa alon lan ora percaya akurat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Apa kudu cepet lan akurat utawa alon lan ora percaya akurat"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Mode kinerja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Mode kinerja"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Pemberitahuan privasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Setelan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Setelan"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Kirim menyang…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Kirim menyang…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Gagal nuduhake gambar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Gagal nuduhake gambar"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} prediksi diwenehake kanggo sampeyan dening {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "prediksi diwenehake kanggo sampeyan dening"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Batal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Mbukak foto…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Rai ora ketemu. Coba digedhekake utawa pilih foto liyane.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Gambar iki ora bisa dibukak.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Nutup",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Nutup"
+        ]
+      }
+    }
+  }
+}

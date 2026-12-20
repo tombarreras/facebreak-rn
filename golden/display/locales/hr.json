@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "hr",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Sjeverna Amerika (37 %)",
+        "Srednja i Južna Amerika (17 %)",
+        "Sjeverna Afrika i Bliski Istok (14 %)",
+        "Jugoistočna Azija (Vijetnam, Kambodža, Tajland, Indonezija) (12 %)",
+        "Sjeverna Indija (11 %)",
+        "Južna Europa (Španjolska, Italija, Grčka i Balkan) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Očita dob: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Neodoljiva (88 %)",
+        "Ljubazna (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Neodoljiv (88 %)",
+        "Ljubazan (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Anđeoska (68 %)",
+        "Strastvena (22 %)",
+        "Slobodan Duh (6 %)",
+        "Neodoljiva (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Anđeoski (68 %)",
+        "Strastven (22 %)",
+        "Slobodan Duh (6 %)",
+        "Neodoljiv (5 %)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Nepoznato"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flert (29 %)",
+        "Melodramatična (19 %)",
+        "Lijena (16 %)",
+        "Ratoborna (15 %)",
+        "Divlja (8 %)",
+        "Ponosna (7 %)",
+        "Razmažena (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flert (29 %)",
+        "Melodramatičan (19 %)",
+        "Lijen (16 %)",
+        "Ratoboran (15 %)",
+        "Divlji (8 %)",
+        "Ponosan (7 %)",
+        "Razmažen (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Zbunjena (55 %)",
+        "Oslobođena (35 %)",
+        "Divlja (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Zbunjen (55 %)",
+        "Oslobođen (35 %)",
+        "Divlji (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Nepoznato"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Ljutita (84 %)",
+        "Uplašena (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Ljut (84 %)",
+        "Uplašen (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Ljutita (56 %)",
+        "Uplašena (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Ljut (56 %)",
+        "Uplašen (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Nepoznato"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Plave-Zelene (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Srce (25 %)",
+        "Blago: Oval, Kvadrat, Pravokutnik, Dijamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Za razliku: Okruglo, Kruška (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Žensko (95 %)",
+        "Muško (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nema kose"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Slobodno Kovrčav Afro (82 % Afro / 18 % Kovrčava)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Guste Obrve (66 %)"
+      ]
+    }
+  ]
+}

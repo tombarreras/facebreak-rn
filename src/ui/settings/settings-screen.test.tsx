@@ -103,6 +103,18 @@ describe('SettingsScreen: Display group (US1; T025)', () => {
   });
 });
 
+// 008 US1, FR-033: the group titles and labels come from the ja table.
+describe('SettingsScreen in Japanese (008 T040)', () => {
+  it('shows the ja group titles and color labels', async () => {
+    const ja = messagesFor('ja');
+    await renderScreen({ stored: { 'settings.boxColor': 'red' }, messages: ja });
+    expect(screen.getByTestId('settings-group-display')).toHaveTextContent(ja('settings.group.display'));
+    expect(ja('settings.group.display')).toBe('表示');
+    expect(screen.getByTestId('settings-box-color-value')).toHaveTextContent(ja('settings.color.red'));
+    expect(ja('settings.color.red')).not.toBe(EN('settings.color.red'));
+  });
+});
+
 describe('SettingsScreen: Prediction group (US2; T039)', () => {
   it('shows "5 seconds" and opens the number dialog', async () => {
     await renderScreen();

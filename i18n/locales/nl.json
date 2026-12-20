@@ -1,0 +1,5309 @@
+{
+  "locale": "nl",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-nl"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versie {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analyse niet beschikbaar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Afbeelding uit galerij kiezen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Afbeelding uit galerij kiezen"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Livecamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Deel resultaten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Deel resultaten"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Neem een foto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Neem een foto"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Geen camera gevonden",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Geen camera gevonden"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Camera niet beschikbaar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Leeftijd",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Leeftijd"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Afkomst",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Afkomst"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Karakter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Karakter"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Karakterfouten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Karakterfouten"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emoties",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emoties"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Oogkleur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Oogkleur"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Gezichtsvorm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Gezichtsvorm"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Geslacht",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Geslacht"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Haarkleur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Haarkleur"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Haarstijl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Haarstijl"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Fysieke kenmerken",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Fysieke kenmerken"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Terug",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Opnieuw proberen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak kon niet starten. Sluit de app en open hem opnieuw.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Een gok op basis van een gezicht, geen DNA-test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Gewoon voor de lol! FaceBreak is verbazingwekkend zelfverzekerd en totaal niet wetenschappelijk.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Gratis versie. Premium openen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium-aankoop in behandeling. Premium openen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium-versie. Premium openen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Camera achterzijde",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Camera voorzijde",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Camera wisselen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Camera wisselen"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Opensourcecomponenten",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Credits",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "licenses.version": {
+      "value": "Versie {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Bron bekijken",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Geen gezicht gedetecteerd",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Cameratoegang staat uit, dus de live-analyse kan niet werken. Sta cameratoegang voor FaceBreak toe in Instellingen om die aan te zetten.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Cameratoegang staat uit, dus de live-analyse kan niet werken. Sta cameratoegang voor FaceBreak toe in Instellingen om die aan te zetten. Je kunt nog steeds foto's uit je galerij analyseren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Instellingen openen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Opnieuw vragen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Cameratoegang staat uit, dus de live-analyse kan niet werken.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Cameratoegang staat uit, dus de live-analyse kan niet werken. Je kunt nog steeds foto's uit je galerij analyseren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Je kunt nog steeds foto's uit je galerij analyseren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak gebruikt je camera om gezichten live te analyseren. De analyse gebeurt op dit apparaat: afbeeldingen worden nooit geüpload of opgeslagen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Doorgaan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Cameratoegang",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak gebruikt de camera om gezichten live op dit apparaat te analyseren. Afbeeldingen verlaten nooit je telefoon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Opent de lijst met classificaties",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Classificatie",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Terug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Terug"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Upgrade en ontgrendel twee fenomenale extra classificaties: Afkomst en Karakterfouten!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Er wachten je geweldige dingen, zodra je betaling of goedkeuring rond is!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Je bent een VIP-klant, de beste van de beste!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Je bent een VIP-klant, de beste van de beste!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Verbinden met de winkel…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Je aankoop wacht op betaling of goedkeuring.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Je hebt al Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "De winkel is nu niet beschikbaar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium is niet meer actief op dit winkelaccount.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium is niet meer actief op dit winkelaccount, dus FaceBreak is overgeschakeld naar {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Je hebt Premium al, en het is hersteld.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Aankoop geannuleerd.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Aankoop geannuleerd."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "De betaling is niet gelukt. Controleer je betaalmethode in de winkel en probeer het opnieuw.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "De aankoop kon niet worden voltooid. Probeer het opnieuw.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Je aankoop is in behandeling. Die wordt voltooid zodra de betaling of goedkeuring rond is.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Welkom bij Premium! Afkomst en Karakterfouten zijn nu ontgrendeld.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Aankopen zijn nu niet beschikbaar op dit apparaat. Probeer het later opnieuw.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "De aankoop kon niet worden geverifieerd. Probeer Aankopen herstellen, of neem via de winkel contact op met support.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Je Premium-aankoop in behandeling is niet gelukt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Niet beschikbaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Niet beschikbaar"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Ontgrendelt de classificaties Afkomst en Karakterfouten. Eén aankoop, voor altijd van jou.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Koop Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Koop Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Aankopen herstellen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Je Premium-aankoop is hersteld.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Er is geen eerdere Premium-aankoop gevonden voor het account waarmee je bent ingelogd in de winkel.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "De winkel kon niet worden bereikt. Probeer het later opnieuw.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Je aankopen worden gecontroleerd…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Je gebruikt de gratis versie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Je gebruikt de gratis versie"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Je premium betaling is in behandeling",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Je premium betaling is in behandeling"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Je gebruikt de premium versie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Je gebruikt de premium versie"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Vragen over privacy: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Contact",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "privacy.network.body": {
+      "value": "Het netwerk wordt alleen gebruikt door de aankoop- en herstelservice van je appwinkel (Google Play of de App Store), die de winkel afhandelt volgens zijn eigen privacybeleid. Verzoeken om een beoordeling worden getoond door de winkel of het systeem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Netwerkgebruik",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak bevat geen advertenties, geen analyses en geen tracking. Het verzamelt of verkoopt geen gegevens over jou.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Geen advertenties, analyses of tracking",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analyseert gezichten op je apparaat. Foto's, camerabeelden en resultaten verlaten je apparaat nooit, tenzij je ervoor kiest een resultaat te delen. Bij het delen kies je de app die de afbeelding ontvangt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Je foto's blijven op je apparaat",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "De camera wordt alleen gebruikt om gezichten op je apparaat te classificeren. Foto's kies je met de fotokiezer van het systeem, die FaceBreak alleen de gekozen foto geeft; FaceBreak vraagt geen toegang tot je fotobibliotheek.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Toestemmingen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Je instellingen, de laatst gekozen classificatie, wanneer de app voor het laatst om een beoordeling vroeg, je Premium-status en tijdelijke afbeeldingen die automatisch worden verwijderd. Als je FaceBreak verwijdert, wordt dit allemaal gewist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Wat er op je apparaat wordt opgeslagen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Privacyverklaring",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Deze vertaling wordt voor het gemak aangeboden. Als ze afwijkt van de Engelse verklaring, geldt de Engelse verklaring.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Laatst bijgewerkt: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Online bekijken",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Blijkbaar leeftijd: {age} jaren ({min} tot {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Blijkbaar leeftijd:",
+          "jaren",
+          "tot"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Blijkbaar leeftijd: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Blijkbaar leeftijd:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Centraal- en Zuid-Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Centraal- en Zuid-Amerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "China",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "China"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_east_africa": {
+      "value": "Oost-Afrika (Somalië, Kenia, Ethiopië, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Oost-Afrika (Somalië, Kenia, Ethiopië, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Oost-Europa (Polen, Tsjechië, Roemenië, Bulgarije, Rusland)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Oost-Europa (Polen, Tsjechië, Roemenië, Bulgarije, Rusland)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Engeland",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Engeland"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ierland, Schotland en Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ierland, Schotland en Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japan en Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japan en Korea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Noord-Afrika en het Midden-Oosten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Noord-Afrika en het Midden-Oosten"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Noord-Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Noord-Amerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Noord-India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Noord-India"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynesië",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynesië"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavië",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavië"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Zuid-India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Zuid-India"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Zuidoost-Azië (Vietnam, Cambodja, Thailand, Indonesië)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Zuidoost-Azië (Vietnam, Cambodja, Thailand, Indonesië)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Zuid-Europa (Spanje, Italië, Griekenland en de Balkan)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Zuid-Europa (Spanje, Italië, Griekenland en de Balkan)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "West-Afrika (Nigeria, Ghana, Congo, Angola, Namibië)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "West-Afrika (Nigeria, Ghana, Congo, Angola, Namibië)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "West-Europa (Frankrijk en Duitsland)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "West-Europa (Frankrijk en Duitsland)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Blijkbaar leeftijd:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Blijkbaar leeftijd:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Schattig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Schattig"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Schattig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Schattig"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Engelachtig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Engelachtig"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Engelachtig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Engelachtig"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klassiek mooi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klassiek mooi"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klassiek mooi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klassiek mooi"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Meelevend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Meelevend"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Meelevend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Meelevend"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Creatief",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Creatief"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Creatief",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Creatief"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Vrijgevochten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Vrijgevochten"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Vrijgevochten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Vrijgevochten"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Eerlijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Eerlijk"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Eerlijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Eerlijk"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Vriendelijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Vriendelijk"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Vriendelijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Vriendelijk"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Natuurlijk mooi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Natuurlijk mooi"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Natuurlijk mooi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Natuurlijk mooi"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Passioneel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Passioneel"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Passioneel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Passioneel"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Vindingrijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Vindingrijk"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Vindingrijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Vindingrijk"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Verantwoordelijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Verantwoordelijk"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Verantwoordelijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Verantwoordelijk"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Robuust",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Robuust"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Stoer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Stoer"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Sterk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Sterk"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Sterk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Sterk"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Deugdzaam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Deugdzaam"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Deugdzaam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Deugdzaam"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Wijze",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Wijze"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Wijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Wijs"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Onbekend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Onbekend"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Boos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Boos"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Boos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Boos"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Afkeurend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Afkeurend"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Afkeurend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Afkeurend"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Blij",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Blij"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Blij",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Blij"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Verdrietig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Verdrietig"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Verdrietig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Verdrietig"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Bang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Bang"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Bang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Bang"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Serieus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Serieus"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Serieus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Serieus"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Gek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Gek"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Gek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Gek"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Streng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Streng"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Streng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Streng"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Verbaasd",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Verbaasd"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Verrast",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Verrast"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Achterdochtig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Achterdochtig"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Achterdochtig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Achterdochtig"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Blauwe ogen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Blauwe ogen"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Bruine ogen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Bruine ogen"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Geen ogen gezien",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Geen ogen gezien"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Groene ogen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Groene ogen"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Grijze ogen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Grijze ogen"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Helder blauw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Helder blauw"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Helder bruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Helder bruin"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Helder groen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Helder groen"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Helder grijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Helder grijs"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Spoor van blauw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Spoor van blauw"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Spoor van bruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Spoor van bruin"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Spoor van groen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Spoor van groen"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Spoor van grijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Spoor van grijs"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Diamant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ovaal"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Peer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Peer"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Rond"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Licht",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Licht"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Licht diamantvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Licht diamantvormig"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Licht hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Licht hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Licht langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Licht langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Licht ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Licht ovaal"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Licht peervormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Licht peervormig"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Licht rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Licht rond"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Licht vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Licht vierkant"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Vierkant"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Sterk diamantvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Sterk diamantvormig"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Sterk hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Sterk hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Sterk langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Sterk langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Sterk ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Sterk ovaal"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Sterk peervormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Sterk peervormig"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Sterk rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Sterk rond"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Sterk vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Sterk vierkant"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Onbekend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Onbekend"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Niet zoals",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Niet zoals"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Niet zoals diamantvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Niet zoals diamantvormig"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Niet zoals hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Niet zoals hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Niet zoals langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Niet zoals langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Niet zoals ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Niet zoals ovaal"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Niet zoals peervormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Niet zoals peervormig"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Niet zoals rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Niet zoals rond"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Niet zoals vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Niet zoals vierkant"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Zeer sterk diamantvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Zeer sterk diamantvormig"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Zeer sterk hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Zeer sterk hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Zeer sterk langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Zeer sterk langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Zeer sterk ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Zeer sterk ovaal"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Zeer sterk peervormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Zeer sterk peervormig"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Zeer sterk rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Zeer sterk rond"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Zeer sterk vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Zeer sterk vierkant"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Zeer niet zoals",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Zeer niet zoals"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Zeer niet zoals hartvormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Zeer niet zoals hartvormig"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Zeer niet zoals langwerpig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Zeer niet zoals langwerpig"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Zeer niet zoals ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Zeer niet zoals ovaal"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Zeer niet zoals peervormig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Zeer niet zoals peervormig"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Zeer niet zoals rond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Zeer niet zoals rond"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Zeer niet zoals vierkant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Zeer niet zoals vierkant"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Nerveus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Nerveus"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Nerveus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Nerveus"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Baasachtig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Baasachtig"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Bazig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Bazig"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Knorrig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Knorrig"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Knorrig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Knorrig"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Verward",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Verward"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Verward",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Verward"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirterig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirterig"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirterig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirterig"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Chagrijnig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Chagrijnig"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Chagrijnig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Chagrijnig"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsief",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsief"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsief",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsief"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Irritant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Irritant"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Irritant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Irritant"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Lui",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Lui"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Lui",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Lui"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatisch",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatisch"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatisch",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatisch"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Arrogant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Arrogant"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pretentieus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pretentieus"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Trots",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Trots"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Trots",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Trots"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Rebels",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Rebels"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Rebels",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Rebels"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Verwend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Verwend"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Verwend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Verwend"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Onbelemmerd",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Onbelemmerd"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Onbelemmerd",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Onbelemmerd"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Ijdel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Ijdel"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Ijdel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Ijdel"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Wild",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Wild"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Wild",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Wild"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.gender_female_feminine": {
+      "value": "Vrouw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Vrouw"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Vrouw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Vrouw"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Man",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Man"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Man",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Man"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "en",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "en"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Kastanjerood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Kastanjerood"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Zwart"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blue": {
+      "value": "Blauw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Blauw"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Blauw-zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Blauw-zwart"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Stralend blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Stralend blond"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Stralend goudblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Stralend goudblond"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Stralend rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Stralend rood"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Stralend rood-oranje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Stralend rood-oranje"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Stralend rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Stralend rood"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Stralend rood-oranje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Stralend rood-oranje"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Stralend aardbeiblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Stralend aardbeiblond"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Bruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Bruin"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Kaneel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Kaneel"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Scharlakenrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Scharlakenrood"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Donker blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Donker blond"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Donkerbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Donkerbruin"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Donkergoudenbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Donkergoudenbruin"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Donkerhoningbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Donkerhoningbruin"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Donker neonrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Donker neonrood"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Donker roze",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Donker roze"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Donkerpaars",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Donkerpaars"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Donkerrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Donkerrood"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Diep bruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Diep bruin"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Diep bruin-zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Diep bruin-zwart"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Diep oranje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Diep oranje"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Diep rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Diep rood"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Vurig rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Vurig rood"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Goudblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Goudblond"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Goudbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Goudbruin"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Grijsachtig wit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Grijsachtig wit"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Groen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Groen"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Grijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Grijs"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Hint van:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Hint van:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Honinggeel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Honinggeel"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Licht blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Licht blond"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Lichtbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Lichtbruin"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Licht goudblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Licht goudblond"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Licht grijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Licht grijs"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Licht rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Licht rood"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Licht geel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Licht geel"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Licht geel blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Licht geel blond"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Bordeauxrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Bordeauxrood"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Middelblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Middelblond"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Middernachtblauw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Middernachtblauw"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Natuurlijk rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Natuurlijk rood"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neonrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neonrood"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Geen haar gevonden",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Geen haar gevonden"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Oranje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Oranje"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Roze",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Roze"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinablond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinablond"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Pruimenbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Pruimenbruin"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Zuiver zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Zuiver zwart"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Paars",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Paars"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Frambozenrood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Frambozenrood"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Rood"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Roodbruin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Roodbruin"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Rood-oranje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Rood-oranje"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Zout en peper",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Zout en peper"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Aardbeiblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Aardbeiblond"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Een vleugje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Een vleugje"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Spoor van",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Spoor van"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Echt blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Echt blond"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Echt rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Echt rood"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Violet-zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Violet-zwart"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Wit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Wit"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "met een vleugje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "met een vleugje"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Geel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Geel"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Geel blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Geel blond"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro bob"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob met krul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob met krul"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Gevlochten staarten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Gevlochten staarten"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Vlechten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Vlechten"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Buzz cut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Buzz cut"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Krullend",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Krullend"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Krullende bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Krullende bob"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Krullende mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Krullende mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Krullende mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Krullende mullet"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Krullende pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Krullende pixie"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Knot",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Knot"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Kaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Kaal"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Hoofd bedekt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Hoofd bedekt"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Lange afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Lange afro"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Lange bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Lange bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Lang krullend haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Lang krullend haar"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Lang haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Lang haar"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Lang haar met krul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Lang haar met krul"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Lange mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Lange mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Lang dun haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Lang dun haar"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Losjes gekrulde afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Losjes gekrulde afro"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Losjes gekruld haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Losjes gekruld haar"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Gemiddelde bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Gemiddelde bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Middellange afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Middellange afro"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Krullend haar van gemiddelde lengte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Krullend haar van gemiddelde lengte"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet van gemiddelde lengte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet van gemiddelde lengte"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Gemiddeld lang haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Gemiddeld lang haar"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Middellang mannenhaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Middellang mannenhaar"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Staarten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Staarten"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie bob"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie mullet"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Geschoren of kaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Geschoren of kaal"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Korte afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Korte afro"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Korte bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Korte bob"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Kort krullend haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Kort krullend haar"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Kort haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Kort haar"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Korte mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Korte mullet"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Kort dun haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Kort dun haar"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Dikke vlechten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Dikke vlechten"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Dunne afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Dunne afro"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Dun krullend haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Dun krullend haar"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Dun haar van gemiddelde lengte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Dun haar van gemiddelde lengte"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Dun kort haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Dun kort haar"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Strak gekruld",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Strak gekruld"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Rommelige bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Rommelige bob"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Rommelige pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Rommelige pixie"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Zeer kort haar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Zeer kort haar"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Middellang vrouwenhaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Middellang vrouwenhaar"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Kort vrouwenhaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Kort vrouwenhaar"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Acne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Acne"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Baseballpet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Baseballpet"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Baard",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Baard"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Duidelijk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Duidelijk"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Cowboyhoed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Cowboyhoed"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Donkere lippen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Donkere lippen"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Kuiltjes",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Kuiltjes"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Oorbellen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Oorbellen"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Sproeten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Sproeten"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Volle lippen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Volle lippen"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Bril",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Bril"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Sikje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Sikje"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Hoed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Hoed"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Hoofddoek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Hoofddoek"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Masker",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Masker"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Gemiddelde wenkbrauwen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Gemiddelde wenkbrauwen"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Snor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Snor"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Geen wenkbrauwen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Geen wenkbrauwen"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Geen fysieke kenmerken gevonden",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Geen fysieke kenmerken gevonden"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Roze lippen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Roze lippen"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Rode lippen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Rode lippen"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Stoppels",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Stoppels"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Zonnebril",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Zonnebril"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Dikke wenkbrauwen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Dikke wenkbrauwen"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Dunne wenkbrauwen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Dunne wenkbrauwen"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "tot",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "tot"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "jaren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "jaren"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Over FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Voer een geheel aantal seconden van 1 tot 30 in.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Hoeveel tijd besteed moet worden aan het analyseren van live video. Meer tijd betekent stabielere resultaten, minder tijd betekent snellere updates.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Hoeveel tijd besteed moet worden aan het analyseren van live video. Meer tijd betekent stabielere resultaten, minder tijd betekent snellere updates."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Analysetijd",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Analysetijd"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# seconde} other {# seconden}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Kleur van de rechthoek om het gezicht",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Kleur van de rechthoek om het gezicht"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Kleur van de rechthoek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Kleur van de rechthoek"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Voer een getal van 1 tot 20 in, met hoogstens één decimaal.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Dikte van de lijnen om het gezicht",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Dikte van de lijnen om het gezicht"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Lijn Dikte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Lijn Dikte"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Zwart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Zwart"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Blauw",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Blauw"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyaan"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Donkergrijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Donkergrijs"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Groen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Groen"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Lichtgrijs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Lichtgrijs"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Rood",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Rood"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Transparant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Transparant"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Wit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Wit"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Geel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Geel"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Annuleren",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Letterkleur voor de fantastische gezichtsanalyse",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Letterkleur voor de fantastische gezichtsanalyse"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Tekstkleur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Tekstkleur"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Groot",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Groot"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Gemiddeld",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Gemiddeld"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Klein",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Klein"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Lettergrootte voor de ongelooflijke gezichtsanalyse",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Lettergrootte voor de ongelooflijke gezichtsanalyse"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Lettergrootte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Lettergrootte"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Super groot",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Super groot"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Mini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Mini"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Over",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Gezichtdetectie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Gezichtdetectie"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Weergave",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Weergave"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Voorspelling",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Voorspelling"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Premium Status",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Premium Status"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.group.privacy": {
+      "value": "Privacy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privacy"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.inAppReview.summary": {
+      "value": "Laat deze app om een beoordeling vragen, als je dat nog niet hebt gedaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Laat deze app om een beoordeling vragen, als je dat nog niet hebt gedaan"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "In-App Beoordeling",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "In-App Beoordeling"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Alle geweldige gratis dingen die deze app mogelijk maken",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Alle geweldige gratis dingen die deze app mogelijk maken"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Open Source Licenties",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Open Source Licenties"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Instellingen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Langzaam maar zeker",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Langzaam maar zeker"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Snel en soepel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Snel en soepel"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Wil je snel en soepel of langzaam en precies?",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Wil je snel en soepel of langzaam en precies?"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Detectiemodus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Detectiemodus"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Privacyverklaring",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Instellingen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Instellingen"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Verstuur naar...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Verstuur naar..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Kan afbeelding niet delen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Kan afbeelding niet delen"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} voorspelling mogelijk gemaakt door {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "voorspelling mogelijk gemaakt door"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Annuleren",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Foto openen…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Geen gezicht gevonden. Probeer in te zoomen of kies een andere foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Kan deze afbeelding niet openen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Sluiten",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Sluiten"
+        ]
+      }
+    }
+  }
+}

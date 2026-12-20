@@ -1,6 +1,6 @@
 // The camera-screen premium notice (006 contracts/premium-ui.md § Camera-screen notice; tasks T068).
 import type { MainNotice } from '@facebreak/core';
-import { EN } from '@facebreak/core';
+import { EN, messagesFor } from '@facebreak/core';
 import { act, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 
@@ -101,5 +101,20 @@ describe('PremiumNoticeBanner (FR-009, FR-010, A-16, A-17)', () => {
   it('renders nothing without a source', async () => {
     await render(<PremiumNoticeBanner source={null} focused messages={EN} />);
     expect(screen.queryByTestId('premium-notice')).toBeNull();
+  });
+});
+
+// 008 FR-024, US4 AC1 (tasks T087): each notice is the active locale's catalogue text, with the
+// classifier name substituted as a parameter (no English, no raw placeholder).
+describe('PremiumNoticeBanner in Korean (008)', () => {
+  const ko = messagesFor('ko');
+  it.each<[MainNotice, string, string]>([
+    [{ kind: 'pending-failed' }, 'premium-notice-pending-failed', ko('premium.pending.failed')],
+    [{ kind: 'lost', switched: false }, 'premium-notice-lost', ko('premium.lost')],
+    [{ kind: 'lost', switched: true }, 'premium-notice-lost-switched', ko('premium.lost.switched', { classifier: ko('classifier.age') })],
+  ])('%j renders the ko catalogue value', async (notice, id, expected) => {
+    await render(<PremiumNoticeBanner source={queue([notice])} focused messages={ko} />);
+    expect(text(id)).toBe(expected);
+    expect(text(id)).not.toContain('{classifier}');
   });
 });

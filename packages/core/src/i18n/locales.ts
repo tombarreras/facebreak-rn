@@ -1,80 +1,165 @@
-// Message tables per locale, the Messages of a locale and the gendered locales (contracts/strings.md
-// § Tables; FR-037). 003 ships en and es; production stays English until 008 (research A-5).
+// Locale matching, message tables per locale and the resolved localization (008 research §5, §9;
+// contracts/localization-core.md; FR-002, FR-008, FR-009, FR-021). Extends 003's en/es tables to
+// every shipped locale: English (en.ts), the native folders and zh-Hans (generated tables/).
 import { EN_MESSAGES } from './en.ts';
-import { ES_RESULTS } from './es-results.ts';
+import { isGenderedTable } from './gendered.ts';
+import type { LocaleDefinition, LocaleTag } from './locale-data.ts';
+import { LOCALES, SHIPPED_LOCALE_TAGS } from './locale-data.ts';
 import type { AppLocale, Messages, MessageTable } from './messages.ts';
-import { createMessages, MESSAGE_KEYS } from './messages.ts';
+import { createMessages } from './messages.ts';
+import { TABLES } from './tables/index.ts';
+
+export { genderedPairs, isGenderedTable } from './gendered.ts';
+export type { LocaleDefinition, LocaleTag };
+export { LOCALES, SHIPPED_LOCALE_TAGS };
+
+/** Every shipped locale (003's AppLocale list, widened by 008). */
+export const APP_LOCALES: readonly AppLocale[] = SHIPPED_LOCALE_TAGS;
+
+/** Every shipped locale's runtime table; English is complete, the others partial (FR-009 fallback). */
+export const MESSAGE_TABLES: Readonly<Record<LocaleTag, Partial<MessageTable>>> = TABLES;
+
+export type Platform = 'ios' | 'android';
+export type Direction = 'ltr' | 'rtl';
+
+/** Everything the UI and the pipelines need for one language (data-model.md ResolvedLocalization). */
+export interface Localization {
+  /** The shipped tag, or a pseudo tag (`en-XA`, `ar-XB`) in test builds. */
+  readonly tag: string;
+  /** Numbers, percents and plurals follow this locale. */
+  readonly formatLocale: LocaleTag;
+  readonly direction: Direction;
+  readonly messages: Messages;
+  /** Feeds 003's pipeline option: GenderModel2 runs for wording and the feminine set can be chosen. */
+  readonly genderedLocale: boolean;
+}
+
+const SHIPPED = new Set<string>(SHIPPED_LOCALE_TAGS);
+
+export function isLocaleTag(tag: string): tag is LocaleTag {
+  return SHIPPED.has(tag);
+}
+
+const LEGACY_LANGUAGES: Readonly<Record<string, string>> = { in: 'id', iw: 'he', no: 'nb', tl: 'fil', ji: 'yi' };
+const HANS_REGIONS = new Set(['CN', 'SG', 'MY']);
+const HANT_REGIONS = new Set(['TW', 'HK', 'MO']);
 
 /**
- * 007 A-23: the Settings labels with Spanish text in the native values-es/strings.xml (colours, sizes,
- * modes, native titles and summaries). Strings new in 007 stay English until 008.
+ * A platform tag in canonical BCP-47 form: `_` → `-`, case (language lower, Script title, REGION
+ * upper), legacy codes (`in`→`id`, `iw`→`he`, `no`→`nb`, `tl`→`fil`), Chinese script inferred from
+ * the region; bare `zh` is Simplified on iOS and Traditional on Android (spec Edge Cases).
  */
-export const ES_SETTINGS: Partial<MessageTable> = {
-  'settings.group.display': 'Pantalla',
-  'settings.group.detection': 'Detección de Rostros',
-  'settings.group.prediction': 'Predicción',
-  'settings.group.premium': 'Estado Premium',
-  'settings.group.privacy': 'Privacidad',
-  'settings.boxLineWidth.title': 'Ancho de Línea del Rectángulo',
-  'settings.boxLineWidth.summary': 'Ancho de la línea que rodea la cara',
-  'settings.boxColor.title': 'Color del Rectángulo',
-  'settings.boxColor.summary': 'Color del rectángulo que rodea la cara',
-  'settings.fontColor.title': 'Color de la Fuente',
-  'settings.fontColor.summary': 'Color de la fuente utilizado para el análisis de inteligencia artificial',
-  'settings.fontSize.title': 'Tamaño de la Fuente',
-  'settings.fontSize.summary': 'Tamaño de la fuente utilizada para el análisis de inteligencia artificial',
-  'settings.performanceMode.title': 'Modo de Rendimiento',
-  'settings.performanceMode.summary': 'Ya sea rápido y preciso o lento y extremadamente preciso',
-  'settings.performanceMode.fast': 'Rápido y Preciso',
-  'settings.performanceMode.accurate': 'Lento y Muy Preciso',
-  'settings.analysisTime.title': 'Tiempo de Análisis',
-  'settings.analysisTime.summary': 'Número de segundos dedicados a analizar el video en vivo. Números más grandes proporcionan resultados más estables, mientras que números más pequeños ofrecen resultados con actualizaciones más frecuentes.',
-  'settings.inAppReview.title': 'Revisión en la Aplicación',
-  'settings.inAppReview.summary': 'Permitir que esta aplicación solicite una revisión si aún no lo has hecho',
-  'settings.licenses.title': 'Licencias de Código Abierto',
-  'settings.licenses.summary': 'Todos los elementos gratuitos que hicieron posible esta aplicación.',
-  'settings.color.red': 'Rojo',
-  'settings.color.green': 'Verde',
-  'settings.color.blue': 'Azul',
-  'settings.color.yellow': 'Amarillo',
-  'settings.color.black': 'Negro',
-  'settings.color.white': 'Blanco',
-  'settings.color.darkGray': 'Gris Oscuro',
-  'settings.color.lightGray': 'Gris Claro',
-  'settings.color.cyan': 'Cian',
-  'settings.color.magenta': 'Magenta',
-  'settings.color.transparent': 'Transparente',
-  'settings.fontSize.veryLarge': 'Muy Grande',
-  'settings.fontSize.large': 'Grande',
-  'settings.fontSize.medium': 'Medio',
-  'settings.fontSize.small': 'Pequeño',
-  'settings.fontSize.verySmall': 'Muy Pequeño',
-};
+export function normalizeTag(tag: string, platform: Platform): string {
+  const parts = tag.trim().replace(/_/g, '-').split('-').filter((p) => p !== '');
+  if (parts.length === 0) return '';
+  const language = (parts[0] ?? '').toLowerCase();
+  let script: string | undefined;
+  let region: string | undefined;
+  for (const part of parts.slice(1)) {
+    if (/^[A-Za-z]{4}$/.test(part) && script === undefined && region === undefined) script = part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+    else if ((/^[A-Za-z]{2}$/.test(part) || /^\d{3}$/.test(part)) && region === undefined) region = part.toUpperCase();
+  }
+  const lang = LEGACY_LANGUAGES[language] ?? language;
+  if (lang === 'zh' && script === undefined) {
+    if (region !== undefined && HANS_REGIONS.has(region)) script = 'Hans';
+    else if (region !== undefined && HANT_REGIONS.has(region)) script = 'Hant';
+    else if (region === undefined) script = platform === 'ios' ? 'Hans' : 'Hant';
+  }
+  return [lang, script, region].filter((p) => p !== undefined).join('-');
+}
 
-/** Spanish: the imported result.* and classifier.* strings and 007's native Settings labels; the rest falls back to English. */
-export const ES_MESSAGES: Partial<MessageTable> = { ...ES_RESULTS, ...ES_SETTINGS };
-
-export const MESSAGE_TABLES: Readonly<Record<AppLocale, Partial<MessageTable>>> = { en: EN_MESSAGES, es: ES_MESSAGES };
-
-/** The Messages of a locale, with English for keys the locale lacks. */
-export function messagesFor(locale: AppLocale): Messages {
-  return createMessages(MESSAGE_TABLES[locale], EN_MESSAGES);
+/** The shipped tag one preferred tag matches, or null: exact, then language + script (Chinese), then language. */
+function matchOne(tag: string, platform: Platform): LocaleTag | null {
+  const normalized = normalizeTag(tag, platform);
+  if (normalized === '') return null;
+  if (isLocaleTag(normalized)) return normalized;
+  const [language = '', ...rest] = normalized.split('-');
+  const script = rest.find((p) => /^[A-Z][a-z]{3}$/.test(p));
+  const region = rest.find((p) => /^[A-Z]{2}$|^\d{3}$/.test(p));
+  if (language === 'zh') {
+    const chinese = `zh-${script ?? 'Hans'}`;
+    return isLocaleTag(chinese) ? chinese : null;
+  }
+  if (region !== undefined && isLocaleTag(`${language}-${region}`)) return `${language}-${region}` as LocaleTag;
+  return isLocaleTag(language) ? language : null;
 }
 
 /**
- * True when some feminine result string differs from its masculine pair in the table, with English
- * filling the gaps (FR-037: computed from the strings, not a hard-coded list).
+ * The app language (FR-008): the first entry of the OS preferred list (per-app language first) that
+ * a shipped locale matches; English when none does.
  */
-export function isGenderedTable(table: Partial<MessageTable>, fallback: Partial<MessageTable> = EN_MESSAGES): boolean {
-  const messages = createMessages(table, fallback);
-  return MESSAGE_KEYS.some((key) => {
-    if (!key.startsWith('result.') || !key.endsWith('_masculine')) return false;
-    const feminine = key.replace(/_masculine$/, '_feminine') as typeof key;
-    return messages(feminine) !== messages(key);
+export function resolveLocale(preferred: readonly string[], platform: Platform): LocaleTag {
+  for (const tag of preferred) {
+    const match = matchOne(tag, platform);
+    if (match !== null) return match;
+  }
+  return 'en';
+}
+
+/** The table chain of a shipped tag: its table, its parent's, English (FR-009). */
+export function tableChain(tag: LocaleTag): Partial<MessageTable>[] {
+  const chain: Partial<MessageTable>[] = [];
+  let current: LocaleTag | null = tag;
+  while (current !== null) {
+    chain.push(MESSAGE_TABLES[current]);
+    current = LOCALES[current].parent;
+  }
+  if (tag !== 'en') chain.push(EN_MESSAGES);
+  return chain;
+}
+
+export interface MessagesOverrides {
+  /** Replaces the tag's own table (parent and English still fill gaps). */
+  readonly table?: Partial<MessageTable>;
+  readonly formatLocale?: LocaleTag;
+  readonly direction?: Direction;
+  /** false in production: a missing param never throws (contracts/localization-core.md § Behaviour). */
+  readonly strict?: boolean;
+}
+
+/** The Messages of a locale: table → parent table → English; params formatted in the locale (FR-009). */
+export function messagesFor(tag: LocaleTag, overrides?: MessagesOverrides): Messages {
+  const chain = tableChain(tag);
+  if (overrides?.table) chain[0] = overrides.table;
+  return createMessages(chain, {
+    formatLocale: overrides?.formatLocale ?? tag,
+    direction: overrides?.direction ?? LOCALES[tag].direction,
+    ...(overrides?.strict !== undefined ? { strict: overrides.strict } : {}),
   });
 }
 
-/** Whether GenderModel2 runs for wording and the feminine form can be chosen in this locale (FR-026, FR-037). */
-export function isGenderedLocale(locale: AppLocale): boolean {
-  return isGenderedTable(MESSAGE_TABLES[locale]);
+/** A locale not in the shipped list (pseudo-locales in test builds) described by its own table. */
+export interface CustomLocalization {
+  readonly tag: string;
+  readonly table: Partial<MessageTable>;
+  readonly formatLocale: LocaleTag;
+  readonly direction: Direction;
+}
+
+/** Everything the UI needs for one language (data-model.md ResolvedLocalization). */
+export function localizationFor(tagOrDefinition: LocaleTag | CustomLocalization, options?: { readonly strict?: boolean }): Localization {
+  const strict = options?.strict !== undefined ? { strict: options.strict } : {};
+  if (typeof tagOrDefinition === 'string') {
+    const tag = tagOrDefinition;
+    return {
+      tag,
+      formatLocale: tag,
+      direction: LOCALES[tag].direction,
+      messages: messagesFor(tag, strict),
+      genderedLocale: isGenderedLocale(tag),
+    };
+  }
+  const { tag, table, formatLocale, direction } = tagOrDefinition;
+  return {
+    tag,
+    formatLocale,
+    direction,
+    messages: createMessages([table, EN_MESSAGES], { formatLocale, direction, ...strict }),
+    genderedLocale: isGenderedTable(table),
+  };
+}
+
+/** Whether GenderModel2 runs for wording and the feminine form can be chosen in this locale (003 FR-026, FR-037). */
+export function isGenderedLocale(locale: LocaleTag): boolean {
+  return LOCALES[locale].genderedForms;
 }

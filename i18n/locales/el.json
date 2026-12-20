@@ -1,0 +1,5290 @@
+{
+  "locale": "el",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-el"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Έκδοση {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Η ανάλυση δεν είναι διαθέσιμη",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Διαλέξτε Εικόνα από τη Γκαλερί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Διαλέξτε Εικόνα από τη Γκαλερί"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Ζωντανή κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Μοιραστείτε τα Αποτελέσματα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Μοιραστείτε τα Αποτελέσματα"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Τραβήξτε Φωτογραφία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Τραβήξτε Φωτογραφία"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Δεν βρέθηκε κάμερα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Δεν βρέθηκε κάμερα"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Η κάμερα δεν είναι διαθέσιμη",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Ηλικία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Ηλικία"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Καταγωγή",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Καταγωγή"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Χαρακτήρας",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Χαρακτήρας"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Αδυναμίες Χαρακτήρα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Αδυναμίες Χαρακτήρα"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Συναισθήματα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Συναισθήματα"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Χρώμα Ματιών",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Χρώμα Ματιών"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Σχήμα Προσώπου",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Σχήμα Προσώπου"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Φύλο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Φύλο"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Χρώμα Μαλλιών",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Χρώμα Μαλλιών"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Στυλ Μαλλιών",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Στυλ Μαλλιών"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Φυσικά Χαρακτηριστικά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Φυσικά Χαρακτηριστικά"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Πίσω",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "Εντάξει",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "Εντάξει"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "Δοκιμάστε ξανά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Δεν ήταν δυνατή η εκκίνηση του FaceBreak. Κλείστε την εφαρμογή και ανοίξτε την ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Μια εικασία από ένα πρόσωπο, όχι τεστ DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Μόνο για διασκέδαση! Το FaceBreak είναι εκπληκτικά σίγουρο για τον εαυτό του και καθόλου επιστημονικό.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Δωρεάν έκδοση. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Αγορά Premium σε εκκρεμότητα. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Έκδοση Premium. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Πίσω κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Μπροστινή κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Αλλάξτε Θέα Κάμερας",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Αλλάξτε Θέα Κάμερας"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Στοιχεία ανοιχτού κώδικα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Ευχαριστίες",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Έκδοση {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Προβολή πηγαίου κώδικα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Δεν εντοπίστηκε πρόσωπο",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Για να την ενεργοποιήσετε, επιτρέψτε στο FaceBreak την πρόσβαση στην κάμερα από τις Ρυθμίσεις.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Για να την ενεργοποιήσετε, επιτρέψτε στο FaceBreak την πρόσβαση στην κάμερα από τις Ρυθμίσεις. Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Άνοιγμα ρυθμίσεων",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Ερώτηση ξανά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "Το FaceBreak χρησιμοποιεί την κάμερά σας για να αναλύει πρόσωπα ζωντανά. Η ανάλυση γίνεται σε αυτή τη συσκευή: οι εικόνες δεν ανεβαίνουν και δεν αποθηκεύονται ποτέ.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Συνέχεια",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Πρόσβαση στην κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "Το FaceBreak χρησιμοποιεί την κάμερα για να αναλύει πρόσωπα ζωντανά σε αυτή τη συσκευή. Οι εικόνες δεν φεύγουν ποτέ από το τηλέφωνό σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Ανοίγει τη λίστα ταξινομητών",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Ταξινομητής",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Πίσω",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Πίσω"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Αναβαθμίστε και ξεκλειδώστε δύο φανταστικούς επιπλέον ταξινομητές: Καταγωγή και Αδυναμίες Χαρακτήρα!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Υπέροχα πράγματα σας περιμένουν μόλις ολοκληρωθεί η πληρωμή ή η έγκρισή σας!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Είστε Premium πελάτης, ο καλύτερος πελάτης!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Είστε Premium πελάτης, ο καλύτερος πελάτης!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Σύνδεση με το κατάστημα…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Η αγορά σας περιμένει πληρωμή ή έγκριση.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Έχετε ήδη Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Το κατάστημα δεν είναι διαθέσιμο αυτή τη στιγμή.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Το Premium δεν είναι πλέον ενεργό σε αυτόν τον λογαριασμό καταστήματος.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Το Premium δεν είναι πλέον ενεργό σε αυτόν τον λογαριασμό καταστήματος, οπότε το FaceBreak άλλαξε σε {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Έχετε ήδη το Premium και έγινε επαναφορά του.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Η αγορά σας ακυρώθηκε.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Η αγορά σας ακυρώθηκε."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Η πληρωμή δεν ολοκληρώθηκε. Ελέγξτε τον τρόπο πληρωμής στο κατάστημα και δοκιμάστε ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Δεν ήταν δυνατή η ολοκλήρωση της αγοράς. Δοκιμάστε ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Η αγορά σας εκκρεμεί. Θα ολοκληρωθεί μόλις περάσει η πληρωμή ή η έγκριση.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Καλώς ήρθατε στο Premium! Η Καταγωγή και οι Αδυναμίες Χαρακτήρα ξεκλειδώθηκαν.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Οι αγορές δεν είναι διαθέσιμες σε αυτή τη συσκευή αυτή τη στιγμή. Δοκιμάστε αργότερα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Δεν ήταν δυνατή η επαλήθευση της αγοράς. Δοκιμάστε Επαναφορά αγορών ή επικοινωνήστε με την υποστήριξη μέσω του καταστήματος.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Η εκκρεμής αγορά Premium δεν ολοκληρώθηκε.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Μη διαθέσιμο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Μη διαθέσιμο"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Ξεκλειδώνει τους ταξινομητές Καταγωγή και Αδυναμίες Χαρακτήρα. Μία αγορά, δική σας για πάντα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Αγοράστε Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Αγοράστε Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Επαναφορά αγορών",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Έγινε επαναφορά της αγοράς Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Δεν βρέθηκε προηγούμενη αγορά Premium για τον λογαριασμό που είναι συνδεδεμένος στο κατάστημα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Δεν ήταν δυνατή η σύνδεση με το κατάστημα. Δοκιμάστε αργότερα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Έλεγχος των αγορών σας…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Χρησιμοποιείτε τη δωρεάν έκδοση",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Χρησιμοποιείτε τη δωρεάν έκδοση"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Η πληρωμή σας για το Premium είναι σε εκκρεμότητα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Η πληρωμή σας για το Premium είναι σε εκκρεμότητα"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Χρησιμοποιείτε την Premium έκδοση",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Χρησιμοποιείτε την Premium έκδοση"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Ερωτήσεις απορρήτου: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Επικοινωνία",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Το δίκτυο χρησιμοποιείται μόνο από την υπηρεσία αγορών και επαναφοράς του καταστήματος εφαρμογών σας (Google Play ή App Store), την οποία διαχειρίζεται το κατάστημα σύμφωνα με τη δική του πολιτική απορρήτου. Τα αιτήματα αξιολόγησης εμφανίζονται από το κατάστημα ή το σύστημα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Χρήση δικτύου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "Το FaceBreak δεν περιέχει διαφημίσεις, αναλύσεις ή παρακολούθηση. Δεν συλλέγει και δεν πουλά δεδομένα για εσάς.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Χωρίς διαφημίσεις, αναλύσεις ή παρακολούθηση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "Το FaceBreak αναλύει πρόσωπα στη συσκευή σας. Φωτογραφίες, καρέ κάμερας και αποτελέσματα δεν φεύγουν ποτέ από τη συσκευή σας, εκτός αν επιλέξετε να μοιραστείτε ένα αποτέλεσμα. Όταν μοιράζεστε, εσείς επιλέγετε την εφαρμογή που λαμβάνει την εικόνα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Οι φωτογραφίες σας μένουν στη συσκευή σας",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Η κάμερα χρησιμοποιείται μόνο για την ταξινόμηση προσώπων στη συσκευή σας. Οι φωτογραφίες επιλέγονται με το εργαλείο επιλογής φωτογραφιών του συστήματος, το οποίο δίνει στο FaceBreak μόνο τη φωτογραφία που επιλέγετε· το FaceBreak δεν ζητά πρόσβαση στη βιβλιοθήκη φωτογραφιών σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Άδειες",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Οι ρυθμίσεις σας, ο τελευταίος ταξινομητής που επιλέξατε, πότε ζήτησε τελευταία φορά η εφαρμογή αξιολόγηση, η κατάσταση Premium και προσωρινές εικόνες που διαγράφονται αυτόματα. Η απεγκατάσταση του FaceBreak τα αφαιρεί όλα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Τι αποθηκεύεται στη συσκευή σας",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Σημείωμα απορρήτου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Αυτή η μετάφραση παρέχεται για διευκόλυνση. Αν διαφέρει από το σημείωμα στα αγγλικά, ισχύει το σημείωμα στα αγγλικά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Τελευταία ενημέρωση: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Προβολή στο διαδίκτυο",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Φαίνεται να είναι ηλικίας: {age} χρόνια ({min} έως {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Φαίνεται να είναι ηλικίας:",
+          "χρόνια",
+          "έως"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Φαίνεται να είναι ηλικίας: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Φαίνεται να είναι ηλικίας:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Κεντρική και Νότια Αμερική",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Κεντρική και Νότια Αμερική"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Κίνα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Κίνα"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Ανατολική Αφρική (Σομαλία, Κένυα, Αιθιοπία, Ερυθραία)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Ανατολική Αφρική (Σομαλία, Κένυα, Αιθιοπία, Ερυθραία)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Ανατολική Ευρώπη (Πολωνία, Τσεχία, Ρουμανία, Βουλγαρία, Ρωσία)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Ανατολική Ευρώπη (Πολωνία, Τσεχία, Ρουμανία, Βουλγαρία, Ρωσία)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Αγγλία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Αγγλία"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ιρλανδία, Σκωτία, Ουαλία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ιρλανδία, Σκωτία, Ουαλία"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Ιαπωνία και Κορέα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Ιαπωνία και Κορέα"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Βόρεια Αφρική και Μέση Ανατολή",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Βόρεια Αφρική και Μέση Ανατολή"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Βόρεια Αμερική",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Βόρεια Αμερική"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Βόρεια Ινδία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Βόρεια Ινδία"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Πολυνησία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Πολυνησία"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Σκανδιναβία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Σκανδιναβία"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Νότια Ινδία",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Νότια Ινδία"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Νοτιοανατολική Ασία (Βιετνάμ, Καμπότζη, Ταϊλάνδη, Ινδονησία)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Νοτιοανατολική Ασία (Βιετνάμ, Καμπότζη, Ταϊλάνδη, Ινδονησία)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Νότια Ευρώπη (Ισπανία, Ιταλία, Ελλάδα και Βαλκάνια)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Νότια Ευρώπη (Ισπανία, Ιταλία, Ελλάδα και Βαλκάνια)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Δυτική Αφρική (Νιγηρία, Γκάνα, Κονγκό, Αγκόλα, Ναμίμπια)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Δυτική Αφρική (Νιγηρία, Γκάνα, Κονγκό, Αγκόλα, Ναμίμπια)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Δυτική Ευρώπη (Γαλλία και Γερμανία)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Δυτική Ευρώπη (Γαλλία και Γερμανία)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Φαίνεται να είναι ηλικίας:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Φαίνεται να είναι ηλικίας:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Αξιολάτρευτο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Αξιολάτρευτο"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Αξιολάτρευτος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Αξιολάτρευτος"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Αγγελικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Αγγελικό"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Αγγελικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Αγγελικός"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Κλασικά όμορφο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Κλασικά όμορφο"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Κλασικά όμορφος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Κλασικά όμορφος"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Συμπονετικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Συμπονετικό"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Συμπονετικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Συμπονετικός"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Δημιουργικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Δημιουργικό"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Δημιουργικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Δημιουργικός"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Ελεύθερο πνεύμα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Ελεύθερο πνεύμα"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Ελεύθερος πνευματικά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Ελεύθερος πνευματικά"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Ειλικρινές",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Ειλικρινές"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Ειλικρινής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Ειλικρινής"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Καλοσυνάτο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Καλοσυνάτο"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Ευγενικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Ευγενικός"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Φυσικά όμορφο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Φυσικά όμορφο"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Φυσικά όμορφος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Φυσικά όμορφος"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Παθιασμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Παθιασμένο"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Παθιασμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Παθιασμένος"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Ευρηματικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Ευρηματικό"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Ευρηματικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Ευρηματικός"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Υπεύθυνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Υπεύθυνο"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Υπεύθυνος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Υπεύθυνος"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Τραχύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Τραχύ"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Σκληρός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Σκληρός"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Ισχυρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Ισχυρό"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Δυνατός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Δυνατός"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Ενάρετο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Ενάρετο"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Ενάρετος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Ενάρετος"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Σοφό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Σοφό"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Σοφός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Σοφός"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Άγνωστο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Άγνωστο"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Θυμωμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Θυμωμένο"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Θυμωμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Θυμωμένος"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Αηδιασμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Αηδιασμένο"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Αηδιασμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Αηδιασμένος"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Ευτυχισμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Ευτυχισμένο"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Χαρούμενος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Χαρούμενος"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Λυπημένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Λυπημένο"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Λυπημένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Λυπημένος"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Φοβισμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Φοβισμένο"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Φοβισμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Φοβισμένος"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Σοβαρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Σοβαρό"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Σοβαρός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Σοβαρός"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Τρελούτσικο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Τρελούτσικο"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Τρελούτσικος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Τρελούτσικος"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Αυστηρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Αυστηρό"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Αυστηρός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Αυστηρός"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Έκπληκτο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Έκπληκτο"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Έκπληκτος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Έκπληκτος"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Υποψιασμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Υποψιασμένο"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Υποψιασμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Υποψιασμένος"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Μπλε"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Καφέ"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Κλειστά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Κλειστά"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Πράσινα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Πράσινα"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Γκρίζα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Γκρίζα"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Καθαρό μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Καθαρό μπλε"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Καθαρό καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Καθαρό καφέ"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Καθαρό πράσινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Καθαρό πράσινο"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Καθαρό γκρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Καθαρό γκρι"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Ίχνος μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Ίχνος μπλε"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Ίχνος καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Ίχνος καφέ"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Ίχνος πράσινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Ίχνος πράσινο"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Ίχνος γκρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Ίχνος γκρι"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Διαμάντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Διαμάντι"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Επιμήκης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Επιμήκης"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Στρογγυλός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Στρογγυλός"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Ελαφρώς",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Ελαφρώς"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Ελαφρώς διαμάντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Ελαφρώς διαμάντι"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Ελαφρώς καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Ελαφρώς καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Ελαφρώς μακρύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Ελαφρώς μακρύ"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Ελαφρώς οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Ελαφρώς οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Ελαφρώς αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Ελαφρώς αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Ελαφρώς στρογγυλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Ελαφρώς στρογγυλό"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Ελαφρώς τετράγωνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Ελαφρώς τετράγωνο"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Τετράγωνος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Τετράγωνος"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Δυνατό διαμάντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Δυνατό διαμάντι"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Δυνατή καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Δυνατή καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Δυνατό μακρύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Δυνατό μακρύ"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Δυνατό οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Δυνατό οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Δυνατό αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Δυνατό αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Δυνατό στρογγυλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Δυνατό στρογγυλό"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Δυνατό τετράγωνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Δυνατό τετράγωνο"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Άγνωστο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Άγνωστο"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Αντίθετα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Αντίθετα"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Αντίθετα με διαμάντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Αντίθετα με διαμάντι"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Αντίθετα με καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Αντίθετα με καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Αντίθετα με μακρύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Αντίθετα με μακρύ"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Αντίθετα με οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Αντίθετα με οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Αντίθετα με αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Αντίθετα με αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Αντίθετα με στρογγυλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Αντίθετα με στρογγυλό"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Αντίθετα με τετράγωνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Αντίθετα με τετράγωνο"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Πολύ δυνατό διαμάντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Πολύ δυνατό διαμάντι"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Πολύ δυνατή καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Πολύ δυνατή καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Πολύ δυνατό μακρύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Πολύ δυνατό μακρύ"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Πολύ δυνατό οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Πολύ δυνατό οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Πολύ δυνατό αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Πολύ δυνατό αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Πολύ δυνατό στρογγυλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Πολύ δυνατό στρογγυλό"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Πολύ δυνατό τετράγωνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Πολύ δυνατό τετράγωνο"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Πολύ αντίθετα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Πολύ αντίθετα"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Πολύ αντίθετα με καρδιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Πολύ αντίθετα με καρδιά"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Πολύ αντίθετα με μακρύ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Πολύ αντίθετα με μακρύ"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Πολύ αντίθετα με οβάλ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Πολύ αντίθετα με οβάλ"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Πολύ αντίθετα με αχλάδι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Πολύ αντίθετα με αχλάδι"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Πολύ αντίθετα με στρογγυλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Πολύ αντίθετα με στρογγυλό"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Πολύ αντίθετα με τετράγωνο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Πολύ αντίθετα με τετράγωνο"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Αγχωμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Αγχωμένο"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Αγχωμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Αγχωμένος"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Αυταρχικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Αυταρχικό"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Αυταρχικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Αυταρχικός"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Κακότροπο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Κακότροπο"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Εκνευριστικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Εκνευριστικός"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Συγχυσμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Συγχυσμένο"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Μπερδεμένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Μπερδεμένος"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Φλερτ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Φλερτ"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Φλερτ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Φλερτ"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Κατσούφικο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Κατσούφικο"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Γκρινιάρης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Γκρινιάρης"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Παρορμητικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Παρορμητικό"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Παρορμητικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Παρορμητικός"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Ενοχλητικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Ενοχλητικό"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Ενοχλητικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Ενοχλητικός"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Τεμπέλικο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Τεμπέλικο"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Τεμπέλης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Τεμπέλης"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Μελοδραματικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Μελοδραματικό"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Μελοδραματικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Μελοδραματικός"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Πομπώδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Πομπώδες"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Αλαζονικός",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Αλαζονικός"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Περήφανο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Περήφανο"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Υπερήφανος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Υπερήφανος"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Επαναστατικό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Επαναστατικό"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Επαναστάτης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Επαναστάτης"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Κακομαθημένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Κακομαθημένο"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Κακομαθημένος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Κακομαθημένος"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Ανεμπόδιστο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Ανεμπόδιστο"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Ανεμπόδιστος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Ανεμπόδιστος"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Ματαιόδοξο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Ματαιόδοξο"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Ματαιόδοξος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Ματαιόδοξος"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Άγριο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Άγριο"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Άγριος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Άγριος"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Γυναίκα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Γυναίκα"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Γυναίκα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Γυναίκα"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Άνδρας",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Άνδρας"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Άνδρας",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Άνδρας"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "και",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "και"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Καστανό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Καστανό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Μαύρο"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Μπλε"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Μπλε-μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Μπλε-μαύρο"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Φωτεινό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Φωτεινό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Φωτεινό χρυσό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Φωτεινό χρυσό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Φωτεινό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Φωτεινό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Φωτεινό κόκκινο-πορτοκαλί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Φωτεινό κόκκινο-πορτοκαλί"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Φωτεινό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Φωτεινό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Φωτεινό κόκκινο-πορτοκαλί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Φωτεινό κόκκινο-πορτοκαλί"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Φωτεινό ξανθό φράουλα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Φωτεινό ξανθό φράουλα"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Καφέ"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Κανέλα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Κανέλα"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Βαθύ κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Βαθύ κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Σκούρο ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Σκούρο ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Σκούρο καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Σκούρο καφέ"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Σκούρο χρυσό καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Σκούρο χρυσό καφέ"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Σκούρο μέλι καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Σκούρο μέλι καφέ"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Σκούρο νέον κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Σκούρο νέον κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Σκούρο ροζ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Σκούρο ροζ"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Σκούρο μοβ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Σκούρο μοβ"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Σκούρο κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Σκούρο κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Βαθύ καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Βαθύ καφέ"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Βαθύ καφέ-μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Βαθύ καφέ-μαύρο"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Βαθύ πορτοκαλί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Βαθύ πορτοκαλί"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Βαθύ κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Βαθύ κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Πύρινο κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Πύρινο κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Χρυσό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Χρυσό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Χρυσό καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Χρυσό καφέ"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Γκριζοειδές λευκό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Γκριζοειδές λευκό"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Πράσινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Πράσινο"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Γκρίζο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Γκρίζο"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Νότα:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Νότα:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Μέλι κίτρινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Μέλι κίτρινο"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Ανοιχτό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Ανοιχτό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Ανοιχτό καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Ανοιχτό καφέ"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Ανοιχτό χρυσό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Ανοιχτό χρυσό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Ανοιχτό γκρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Ανοιχτό γκρι"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Ανοιχτό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Ανοιχτό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Ανοιχτό κίτρινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Ανοιχτό κίτρινο"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Ανοιχτό κίτρινο ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Ανοιχτό κίτρινο ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Κόκκινο μπορντό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Κόκκινο μπορντό"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Μεσαίο ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Μεσαίο ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Μεσονύκτιο μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Μεσονύκτιο μπλε"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Φυσικό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Φυσικό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Νέον Κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Νέον Κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Δεν ανιχνεύθηκε τρίχα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Δεν ανιχνεύθηκε τρίχα"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Πορτοκαλί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Πορτοκαλί"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Ροζ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Ροζ"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Πλατινένιο ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Πλατινένιο ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Δαμασκηνί καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Δαμασκηνί καφέ"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Καθαρό μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Καθαρό μαύρο"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Μωβ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Μωβ"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Κόκκινο βατόμουρου",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Κόκκινο βατόμουρου"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Κοκκινωπό καφέ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Κοκκινωπό καφέ"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Κόκκινο-πορτοκαλί",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Κόκκινο-πορτοκαλί"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Αλάτι και πιπέρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Αλάτι και πιπέρι"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Φράουλα ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Φράουλα ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Πινελιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Πινελιά"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "ίχνος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "ίχνος"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Αληθινό ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Αληθινό ξανθό"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Αληθινό κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Αληθινό κόκκινο"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Μωβ-μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Μωβ-μαύρο"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Λευκό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Λευκό"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "με μία νότα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "με μία νότα"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Κίτρινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Κίτρινο"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Κίτρινο ξανθό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Κίτρινο ξανθό"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Άφρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Άφρο"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Αφρό μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Αφρό μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Αφρό μοχάκ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Αφρό μοχάκ"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Αφρό πίκσι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Αφρό πίκσι"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "Μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Μπομπ πίκσι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Μπομπ πίκσι"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Μπομπ με μπούκλα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Μπομπ με μπούκλα"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Πλεξούδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Πλεξούδες"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Πλεξούδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Πλεξούδες"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Κοντό κούρεμα",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Buzz Cut"
+        ]
+      },
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly": {
+      "value": "Σγουρά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Σγουρά"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Σγουρό μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Σγουρό μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Σγουρό μοχάκ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Σγουρό μοχάκ"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Σγουρό μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Σγουρό μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Σγουρό πίκσι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Σγουρό πίκσι"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Κότσος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Κότσος"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Ξυρισμένο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Ξυρισμένο"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Καλυμμένο κεφάλι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Καλυμμένο κεφάλι"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Μακρύ αφρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Μακρύ αφρό"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Μακρύ μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Μακρύ μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Μακριά, σγουρά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Μακριά, σγουρά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Μακριά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Μακριά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Μακριά μαλλιά με μπούκλα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Μακριά μαλλιά με μπούκλα"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Μακρύ μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Μακρύ μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Μακριά, λεπτά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Μακριά, λεπτά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Χαλαρά σγουρό αφρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Χαλαρά σγουρό αφρό"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Χαλαρά σγουρά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Χαλαρά σγουρά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Μεσαίο μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Μεσαίο μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Μεσαίου μήκους αφρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Μεσαίου μήκους αφρό"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Μεσαίου μήκους, σγουρά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Μεσαίου μήκους, σγουρά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Μεσαίου μήκους μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Μεσαίου μήκους μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Μεσαίου μήκους μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Μεσαίου μήκους μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Μεσαίο μήκος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Μεσαίο μήκος"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Μοχάκ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Μοχάκ"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "Μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Κοτσίδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Κοτσίδες"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Πίκσι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Πίκσι"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Πίκσι μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Πίκσι μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Πίκσι μοχάκ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Πίκσι μοχάκ"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Πίκσι μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Πίκσι μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Ξυρισμένο ή καραφλό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Ξυρισμένο ή καραφλό"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Κοντό αφρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Κοντό αφρό"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Κοντό μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Κοντό μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Κοντά, σγουρά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Κοντά, σγουρά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Κοντά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Κοντά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Κοντό μούλετ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Κοντό μούλετ"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Κοντά, λεπτά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Κοντά, λεπτά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Παχιά πλεξούδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Παχιά πλεξούδες"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Λεπτό αφρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Λεπτό αφρό"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Λεπτά, σγουρά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Λεπτά, σγουρά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Λεπτά, μεσαίου μήκους μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Λεπτά, μεσαίου μήκους μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Λεπτά, κοντά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Λεπτά, κοντά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Πολύ σγουρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Πολύ σγουρό"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Ατημέλητο μπομπ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Ατημέλητο μπομπ"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Ατημέλητο πίκσι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Ατημέλητο πίκσι"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Πολύ κοντά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Πολύ κοντά μαλλιά"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Μεσαίο μήκος",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Μεσαίο μήκος"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Κοντά μαλλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Κοντά μαλλιά"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Ακμή",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Ακμή"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Καπέλο του μπέιζμπολ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Καπέλο του μπέιζμπολ"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Γένια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Γένια"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Μπίντι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Μπίντι"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "Καθαρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Καθαρό"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Καπέλο καουμπόι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Καπέλο καουμπόι"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Σκούρα χείλη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Σκούρα χείλη"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Λακκάκια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Λακκάκια"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Σκουλαρίκια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Σκουλαρίκια"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Φακίδες",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Φακίδες"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Γεμάτα χείλη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Γεμάτα χείλη"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Γυαλιά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Γυαλιά"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Γκους",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Γκους"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Καπέλο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Καπέλο"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Μαντήλα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Μαντήλα"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Μάσκα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Μάσκα"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Μεσαία φρύδια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Μεσαία φρύδια"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Μουστάκι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Μουστάκι"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Χωρίς φρύδια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Χωρίς φρύδια"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Δεν εντοπίστηκαν φυσικά χαρακτηριστικά",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Δεν εντοπίστηκαν φυσικά χαρακτηριστικά"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Ροζ χείλη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Ροζ χείλη"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Κόκκινα χείλη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Κόκκινα χείλη"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Γένια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Γένια"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Γυαλιά ηλίου",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Γυαλιά ηλίου"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Παχιά φρύδια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Παχιά φρύδια"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Λεπτά φρύδια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Λεπτά φρύδια"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "έως",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "έως"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "χρόνια",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "χρόνια"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Σχετικά με το FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Εισαγάγετε ακέραιο αριθμό δευτερολέπτων από 1 έως 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Χρόνος ανάλυσης προσώπου στο ζωντανό βίντεο. Μεγαλύτερος αριθμός για πιο σταθερά αποτελέσματα, μικρότερος για πιο συχνές ενημερώσεις.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Χρόνος ανάλυσης προσώπου στο ζωντανό βίντεο. Μεγαλύτερος αριθμός για πιο σταθερά αποτελέσματα, μικρότερος για πιο συχνές ενημερώσεις."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Χρόνος Ανάλυσης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Χρόνος Ανάλυσης"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Χρώμα γραμμής γύρω από το πρόσωπο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Χρώμα γραμμής γύρω από το πρόσωπο"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Χρώμα Γραμμής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Χρώμα Γραμμής"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Εισαγάγετε έναν αριθμό από 1 έως 20 με το πολύ ένα δεκαδικό ψηφίο.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Πάχος γραμμής γύρω από το πρόσωπο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Πάχος γραμμής γύρω από το πρόσωπο"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Πάχος Γραμμής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Πάχος Γραμμής"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Μαύρο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Μαύρο"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Μπλε",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Μπλε"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Γαλάζιο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Γαλάζιο"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Σκούρο Γκρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Σκούρο Γκρι"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Πράσινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Πράσινο"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Ανοιχτό Γκρι",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Ανοιχτό Γκρι"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Ματζέντα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Ματζέντα"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "Κόκκινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Κόκκινο"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Διαφανές",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Διαφανές"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Λευκό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Λευκό"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Κίτρινο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Κίτρινο"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Ακύρωση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Εντάξει",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "Χρώμα γραμματοσειράς για την ανάλυση AI",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Χρώμα γραμματοσειράς για την ανάλυση AI"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Χρώμα Γραμματοσειράς",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Χρώμα Γραμματοσειράς"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Μεγάλο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Μεγάλο"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Μεσαίο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Μεσαίο"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Μικρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Μικρό"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Μέγεθος γραμματοσειράς για την ανάλυση AI",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Μέγεθος γραμματοσειράς για την ανάλυση AI"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Μέγεθος Γραμματοσειράς",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Μέγεθος Γραμματοσειράς"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Πολύ Μεγάλο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Πολύ Μεγάλο"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Πολύ Μικρό",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Πολύ Μικρό"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Σχετικά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Ανίχνευση Προσώπου",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Ανίχνευση Προσώπου"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Οθόνη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Οθόνη"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Πρόβλεψη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Πρόβλεψη"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Κατάσταση Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Κατάσταση Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Απορρήτου",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Απορρήτου"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Ζητήστε αξιολόγηση για την εφαρμογή, αν δεν το έχετε κάνει ήδη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Ζητήστε αξιολόγηση για την εφαρμογή, αν δεν το έχετε κάνει ήδη"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Αξιολογήσεις Εφαρμογής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Αξιολογήσεις Εφαρμογής"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Αυτό το app είναι γεμάτο υπέροχα, δωρεάν υλικά!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Αυτό το app είναι γεμάτο υπέροχα, δωρεάν υλικά!"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Άδειες Ανοιχτού Κώδικα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Άδειες Ανοιχτού Κώδικα"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Ρυθμίσεις",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Αργή και Ακριβής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Αργή και Ακριβής"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Γρήγορη και Σβέλτη",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Γρήγορη και Σβέλτη"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Γρήγορη και Ακριβής ή Αργή και Σούπερ Ακριβής",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Γρήγορη και Ακριβής ή Αργή και Σούπερ Ακριβής"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Λειτουργία Απόδοσης",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Λειτουργία Απόδοσης"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Σημείωμα απορρήτου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Ρυθμίσεις",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Ρυθμίσεις"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Στείλτε σε...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Στείλτε σε..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Δεν μπορούμε να μοιραστούμε την εικόνα",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Δεν μπορούμε να μοιραστούμε την εικόνα"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} Φέρνει κοντά σας {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "Φέρνει κοντά σας"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Ακύρωση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Άνοιγμα φωτογραφίας…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Δεν βρέθηκε πρόσωπο. Δοκιμάστε μεγέθυνση ή επιλέξτε άλλη φωτογραφία.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Δεν ήταν δυνατό να ανοίξει αυτή η εικόνα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Κλείσιμο",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Κλείσιμο"
+        ]
+      }
+    }
+  }
+}

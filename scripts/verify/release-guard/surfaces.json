@@ -50,6 +50,14 @@
       "modules": ["golden-runner.ts"]
     },
     {
+      "name": "pseudo-locales",
+      "spec": "008-localization",
+      "requirement": "FR-032",
+      "kind": "code",
+      "markers": ["FACEBREAK_PSEUDO_LOCALE"],
+      "modules": ["pseudo-locales.ts"]
+    },
+    {
       "name": "recording-share-target",
       "spec": "005-share-result",
       "requirement": "005 FR-024, FR-028",

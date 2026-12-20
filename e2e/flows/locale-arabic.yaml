@@ -1,0 +1,117 @@
+# 008 US2 (contracts/test-launch.md § locale-arabic.yaml; FR-016 to FR-019, FR-033): locale ar-SA
+# matches the shipped ar; the layout is right-to-left (the premium status icon right of the settings
+# gear, the bottom bar reversed), the result line is Arabic (CLDR 49 ar uses Latin digits, research
+# A-30) and anchored at the right (end) edge, the open picker, Premium and Settings screens use the ar
+# table, and the Emotions line on the clear-Female fixture has the ar CLDR percent pattern
+# #,##0% with U+200E (LRM) on both sides of the sign. The result lines are e2e/flows/expected-lines.json
+# `locales.ar.age` and `locales.ar.emotions`.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-arabic
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: ar-SA
+# The first launch may reload once to switch the native layout direction (research §7).
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: locale-info
+      text: "locale=ar dir=rtl.*"
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*العمر الظاهري: 100.*"
+    timeout: 10000
+- assertVisible:
+    id: classifier-picker
+    text: ".*العمر.*"
+# Mirrored layout: the status icon is right of the gear; Gallery is right of Take Picture.
+- assertVisible:
+    id: premium-indicator
+    rightOf:
+      id: settings-button
+- assertVisible:
+    id: bar-gallery
+    rightOf:
+      id: bar-take-picture
+# The result line is right-aligned: it sits right of the gear, which RTL puts at the left edge.
+- assertVisible:
+    id: live-result
+    rightOf:
+      id: settings-button
+# The open picker lists the classifiers in Arabic.
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: classifier-option-emotions
+    text: ".*العواطف.*"
+- takeScreenshot: locale-arabic-picker
+- tapOn:
+    id: classifier-option-age
+    waitToSettleTimeoutMs: 1000
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+      text: ".*أنت تستخدم النسخة المجانية.*"
+    timeout: 10000
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-group-display
+      text: "العرض"
+    timeout: 10000
+# Emotions on the clear-Female fixture: locales.ar.emotions with the ar percent pattern.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: emotions/pipeline-01
+      fps: "15"
+      locale: ar-SA
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*غاضبة \\(\\d+\u200E%\u200E\\).*"
+    timeout: 10000
+- takeScreenshot: locale-arabic-end

@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "fr",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Amérique du Nord (37 %)",
+        "Amérique centrale et du Sud (17 %)",
+        "Afrique du Nord et Moyen-Orient (14 %)",
+        "Asie du Sud-Est (Vietnam, Cambodge, Thaïlande, Indonésie) (12 %)",
+        "Nord de l'Inde (11 %)",
+        "Europe du Sud (Espagne, Italie, Grèce et Balkans) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Âge apparent : 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorable (88 %)",
+        "Gentil (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angélique (68 %)",
+        "Passionnée (22 %)",
+        "Esprit libre (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angélique (68 %)",
+        "Passionné (22 %)",
+        "Esprit Libre (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Classiquement belle (66 %)",
+        "Forte (20 %)",
+        "Passionnée (15 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Beauté Classique (66 %)",
+        "Fort (20 %)",
+        "Passionné (15 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirteuse (29 %)",
+        "Mélodramatique (19 %)",
+        "Paresseuse (16 %)",
+        "Chiant (15 %)",
+        "Sauvage (8 %)",
+        "Fière (7 %)",
+        "Gâtée (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirt (29 %)",
+        "Mélodramatique (19 %)",
+        "Paresseux (16 %)",
+        "Chicanier (15 %)",
+        "Sauvage (8 %)",
+        "Fier (7 %)",
+        "Gâté (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Confuse (55 %)",
+        "Désinhibée (35 %)",
+        "Sauvage (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Confus (55 %)",
+        "Sans inhibition (35 %)",
+        "Sauvage (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Inconnu"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Fâchée (84 %)",
+        "Effrayée (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "En colère (84 %)",
+        "Effrayé (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Fâchée (56 %)",
+        "Effrayée (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "En colère (56 %)",
+        "Effrayé (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Inconnu"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Bleu-Vert (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Cœur (25 %)",
+        "Légèrement: Ovale, Carré, Oblong, Diamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Pas comme: Rond, Poire (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Femme (95 %)",
+        "Homme (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Aucun cheveux détecté"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro Bouclé Lâche (82 % Afro / 18 % Bouclés)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Sourcils épais (66 %)"
+      ]
+    }
+  ]
+}

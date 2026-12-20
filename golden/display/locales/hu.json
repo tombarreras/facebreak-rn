@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "locale": "hu",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Észak-Amerika (37%)",
+        "Közép- és Dél-Amerika (17%)",
+        "Észak-Afrika és a Közel-Kelet (14%)",
+        "Délkelet-Ázsia (Vietnam, Kambodzsa, Thaiföld, Indonézia) (12%)",
+        "Észak-India (11%)",
+        "Dél-Eflaw_bossy_masculineurópa (Spanyolország, Olaszország, Görögország és a Balkán) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Látható kor: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Imádnivaló (88%)",
+        "Kedves (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Aranyos (88%)",
+        "Kedves (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angyali (68%)",
+        "Szenvedélyes (22%)",
+        "Szabad szellemű (6%)",
+        "Imádnivaló (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angyali (68%)",
+        "Szenvedélyes (22%)",
+        "Szabad Szellemű (6%)",
+        "Aranyos (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-05",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Kreatív (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flörtölős (29%)",
+        "Melodramatikus (19%)",
+        "Lusta (16%)",
+        "Hóbortos (15%)",
+        "Vad (8%)",
+        "Büszke (7%)",
+        "Elkényeztetett (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Cicás (29%)",
+        "Melodramatikus (19%)",
+        "Lusta (16%)",
+        "Mérges (15%)",
+        "Végtelenül energikus (8%)",
+        "Púderos (7%)",
+        "Elkényeztetett (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Zavart (55%)",
+        "Gátlástalan (35%)",
+        "Vad (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Zavarodott (55%)",
+        "Gátlástalan (35%)",
+        "Végtelenül energikus (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Ismeretlen"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Dühös (84%)",
+        "Ijedt (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Dühös (84%)",
+        "Megijedt (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Dühös (56%)",
+        "Ijedt (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Dühös (56%)",
+        "Megijedt (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Boldog (80%)",
+        "Komoly (20%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Kék-Zöld (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Szív (25%)",
+        "Kissé: Oval, Négyzetes, Hosszúkás, Gyémánt (17%/16%/14%/13%)",
+        "",
+        "Eltérő: Kerek, Körte (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Nő (95%)",
+        "Férfi (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nincs észlelhető haj"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Lazán Göndörített Afro (82% Afro / 18% Göndör)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Dús Szemöldök (66%)"
+      ]
+    }
+  ]
+}

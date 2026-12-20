@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "de",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Nordamerika (37 %)",
+        "Mittel- und Südamerika (17 %)",
+        "Nordafrika und der Nahe Osten (14 %)",
+        "Südostasien (Vietnam, Kambodscha, Thailand, Indonesien) (12 %)",
+        "Nordindien (11 %)",
+        "Südeuropa (Spanien, Italien, Griechenland und der Balkan) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Erscheinungsalter: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Liebreizend (88 %)",
+        "Freundlich (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Charmant (88 %)",
+        "Freundlich (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Engelhaft (68 %)",
+        "Leidenschaftlich (22 %)",
+        "Freiheitsliebend (6 %)",
+        "Liebreizend (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Engelhaft (68 %)",
+        "Leidenschaftlich (22 %)",
+        "Freiheitsliebend (6 %)",
+        "Charmant (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Klassisch schön (66 %)",
+        "Stark (20 %)",
+        "Leidenschaftlich (15 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtend (29 %)",
+        "Melodramatisch (19 %)",
+        "Faul (16 %)",
+        "Nörgelig (15 %)",
+        "Wild (8 %)",
+        "Stolz (7 %)",
+        "Verwöhnt (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtend (29 %)",
+        "Melodramatisch (19 %)",
+        "Faul (16 %)",
+        "Reizbar (15 %)",
+        "Wild (8 %)",
+        "Stolz (7 %)",
+        "Verwöhnt (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Verwirrt (55 %)",
+        "Ungehemmt (35 %)",
+        "Wild (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-05",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Grimmig (53 %)",
+        "Dominant (47 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-05",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Griesgrämig (53 %)",
+        "Dominant (47 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Wütend (84 %)",
+        "Ängstlich (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Glücklich (80 %)",
+        "Ernst (20 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Glücklich (80 %)",
+        "Ernsthaft (20 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-03",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Glücklich (83 %)",
+        "Ernst (17 %)"
+      ]
+    },
+    {
+      "id": "emotions/pipeline/emotions-pipeline-03",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Glücklich (83 %)",
+        "Ernsthaft (17 %)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blau-Grün (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Herz (25 %)",
+        "Leicht: Oval, Quadratisch, Rechteckig, Diamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Ungleich: Rund, Birne (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Weiblich (95 %)",
+        "Männlich (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Kein Haar erkannt"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Locker gewellter Afro (82 % Afro / 18 % Lockig)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Dichte Augenbrauen (66 %)"
+      ]
+    }
+  ]
+}

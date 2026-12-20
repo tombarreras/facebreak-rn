@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ar",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "أمريكا الشمالية (37‎%‎)",
+        "أمريكا الوسطى والجنوبية (17‎%‎)",
+        "شمال إفريقيا والشرق الأوسط (14‎%‎)",
+        "جنوب شرق آسيا (فيتنام، كمبوديا، تايلاند، إندونيسيا) (12‎%‎)",
+        "شمال الهند (11‎%‎)",
+        "جنوب أوروبا (إسبانيا، إيطاليا، اليونان، البلقان) (9‎%‎)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "العمر الظاهري: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "رائعة (88‎%‎)",
+        "لطيفة (12‎%‎)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "محبوب (88‎%‎)",
+        "لطيف (12‎%‎)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "ملائكية (68‎%‎)",
+        "عاطفية (22‎%‎)",
+        "حرة الروح (6‎%‎)",
+        "رائعة (5‎%‎)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "ملائكي (68‎%‎)",
+        "عاطفي (22‎%‎)",
+        "حر الروح (6‎%‎)",
+        "محبوب (5‎%‎)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "غير معروف"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "مغازلة (29‎%‎)",
+        "درامية (19‎%‎)",
+        "كسولة (16‎%‎)",
+        "سيئة الطباع (15‎%‎)",
+        "جامحة (8‎%‎)",
+        "فخورة (7‎%‎)",
+        "مدللة (6‎%‎)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "مغازل (29‎%‎)",
+        "درامي (19‎%‎)",
+        "كسول (16‎%‎)",
+        "سيء الطباع (15‎%‎)",
+        "جامح (8‎%‎)",
+        "فخور (7‎%‎)",
+        "مدلل (6‎%‎)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "مرتبكة (55‎%‎)",
+        "غير متحفظة (35‎%‎)",
+        "جامحة (11‎%‎)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "مرتبك (55‎%‎)",
+        "غير متحفظ (35‎%‎)",
+        "جامح (11‎%‎)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "غير معروف"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "غاضبة (84‎%‎)",
+        "خائفة (16‎%‎)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "غاضب (84‎%‎)",
+        "خائف (16‎%‎)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "غاضبة (56‎%‎)",
+        "خائفة (44‎%‎)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "غاضب (56‎%‎)",
+        "خائف (44‎%‎)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "غير معروف"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "أزرق-أخضر (85‎%‎/15‎%‎)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "قلبي (25‎%‎)",
+        "قليلاً: بيضاوي, مربع, مستطيل, ماسي (17‎%‎/16‎%‎/14‎%‎/13‎%‎)",
+        "",
+        "لا يشبه: مدور, كمثرى (8‎%‎/6‎%‎)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "أنثى (95‎%‎)",
+        "ذكر (5‎%‎)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "لم يتم اكتشاف شعر"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "أفرو بموجات فضفاضة (82‎%‎ أفرو / 18‎%‎ مجعد)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "حواجب كثيفة (66‎%‎)"
+      ]
+    }
+  ]
+}

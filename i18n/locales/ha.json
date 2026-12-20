@@ -1,0 +1,5272 @@
+{
+  "locale": "ha",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ha"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Siga {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Babu nazari",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Zaɓi Hoto Daga Kundin Hotuna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Zaɓi Hoto Daga Kundin Hotuna"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kyamara kai tsaye",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Raba Sakamako",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Raba Sakamako"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Dauki Hoto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Dauki Hoto"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Babu Kyamara Da Aka Gano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Babu Kyamara Da Aka Gano"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Babu kyamara",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Shekaru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Shekaru"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Asali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Asali"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Hali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Hali"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Kurakurai Na Hali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Kurakurai Na Hali"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Motsin Rai",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Emotions"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "classifier.eye-color": {
+      "value": "Launin Ido",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Launin Ido"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Siffar Fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Siffar Fuska"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Jinsi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Jinsi"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Launin Gashi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Launin Gashi"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Salon Gashi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Salon Gashi"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Siffofin Jiki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Siffofin Jiki"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Baya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "Lafiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "Lafiya"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "Sake gwadawa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ta kasa farawa. Rufe manhajar sannan ka sake buɗe ta.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Hasashe ne daga fuska, ba gwajin DNA ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Don nishaɗi kawai! FaceBreak tana da ƙarfin gwiwa sosai kuma ba ta da alaƙa da kimiyya ko kaɗan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Sigar kyauta. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Sayayyar Premium tana jira. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Sigar Premium. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kyamarar baya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kyamarar gaba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Canja Kallon Kyamara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Canja Kallon Kyamara"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Abubuwan buɗaɗɗen tushe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Godiya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Siga {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Duba tushe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Ba a gano fuska ba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Don kunna shi, ba wa FaceBreak damar kyamara a cikin Saituna.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Don kunna shi, ba wa FaceBreak damar kyamara a cikin Saituna. Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Buɗe saituna",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Sake tambaya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak tana amfani da kyamararka don nazarin fuskoki kai tsaye. Ana yin nazarin a kan wannan na'urar: ba a taɓa ɗora hotuna ko adana su ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Ci gaba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Samun damar kyamara",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak tana amfani da kyamara don nazarin fuskoki kai tsaye a wannan na'urar. Hotuna ba sa taɓa barin wayarka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Yana buɗe jerin masu rarrabewa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Mai rarrabewa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Baya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Baya"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Haɓaka don buɗe ƙarin masu rarrabewa biyu masu ban mamaki: Asali da Kurakurai Na Hali!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Abubuwa masu kyau suna jiranka da zarar biyan kuɗinka ko amincewa ya kammala!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Kana ɗaya daga cikin manyan masu biyan kuɗi, mafi kyau na mafi kyau! Na mafi kyau!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Kana ɗaya daga cikin manyan masu biyan kuɗi, mafi kyau na mafi kyau! Na mafi kyau!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Ana haɗawa da shago…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Sayayyarka tana jiran biyan kuɗi ko amincewa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Kana da Premium tuni.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Babu shagon a yanzu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium ba ya aiki a wannan asusun shago kuma.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium ba ya aiki a wannan asusun shago kuma, don haka FaceBreak ta koma {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Kana da Premium tuni, kuma an dawo da shi.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Sayi an soke.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Sayi an soke."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Biyan kuɗi bai yi nasara ba. Duba hanyar biyan kuɗinka a shagon, sannan ka sake gwadawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ba a iya kammala sayayyar ba. Da fatan za a sake gwadawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Sayayyarka tana jira. Za ta kammala da zarar biyan kuɗi ko amincewa ya wuce.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Barka da zuwa Premium! An buɗe Asali da Kurakurai Na Hali yanzu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Babu sayayya a wannan na'urar a yanzu. Da fatan za a sake gwadawa daga baya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ba a iya tabbatar da sayayyar ba. Gwada Dawo da sayayya ko tuntuɓi tallafi ta hanyar shagon.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Sayayyar Premium ɗinka da ke jira ba ta yi nasara ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Ba a samu ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Ba a samu ba"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Yana buɗe masu rarrabewa Asali da Kurakurai Na Hali. Sayayya ɗaya, naka har abada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Sayi Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Sayi Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Dawo da sayayya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "An dawo da sayayyar Premium ɗinka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Ba a sami sayayyar Premium ta baya ba ga asusun da ya shiga shagon.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Ba a iya isa ga shagon ba. Da fatan za a sake gwadawa daga baya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Ana duba sayayyarka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Kana amfani da sigar Kyauta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Kana amfani da sigar Kyauta"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Sayar da kuɗin Premium ɗinku yana jiran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Sayar da kuɗin Premium ɗinku yana jiran"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Kana amfani da sigar Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Kana amfani da sigar Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Tambayoyi game da sirri: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Tuntuɓa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Sabis ɗin sayayya da dawowa na shagon manhajojinka (Google Play ko App Store) ne kaɗai ke amfani da hanyar sadarwa, wanda shagon ke gudanarwa bisa manufar sirrinsa. Shagon ko tsarin ne ke nuna buƙatun bita.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Amfani da hanyar sadarwa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ba ta da talla, nazarin bayanai ko bin diddigi. Ba ta tattarawa ko sayar da kowane bayani game da kai.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Babu talla, nazarin bayanai ko bin diddigi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak tana nazarin fuskoki a na'urarka. Hotuna, firam ɗin kyamara da sakamako ba sa taɓa barin na'urarka, sai dai idan ka zaɓi raba sakamako. Lokacin rabawa, kai ne kake zaɓar manhajar da za ta karɓi hoton.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Hotunanka suna zama a na'urarka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Ana amfani da kyamara ne kawai don rarraba fuskoki a na'urarka. Ana zaɓar hotuna da mai zaɓar hotuna na tsarin, wanda ke ba FaceBreak hoton da ka zaɓa kawai; FaceBreak ba ta neman damar shiga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Izini",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Saitunanka, mai rarrabewa na ƙarshe da ka zaɓa, lokacin da manhajar ta nemi bita na ƙarshe, matsayinka na Premium da hotuna na ɗan lokaci da ake gogewa kai tsaye. Cire FaceBreak yana goge su duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Abin da ake adanawa a na'urarka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Sanarwar sirri",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "An samar da wannan fassarar don sauƙi. Idan ta bambanta da sanarwar Turanci, sanarwar Turanci ce ke aiki.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "An sabunta na ƙarshe {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Duba a intanet",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Shekaru masu kama: {age} shekaru ({min} zuwa {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Shekaru masu kama:",
+          "shekaru",
+          "zuwa"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Shekaru masu kama: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Shekaru masu kama:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Amurka ta Tsakiya da Kudancin Amurka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Amurka ta Tsakiya da Kudancin Amurka"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Caina",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "China"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.ancestry_east_africa": {
+      "value": "Gabashin Afirka (Somaliya, Kenya, Habasha, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Gabashin Afirka (Somaliya, Kenya, Habasha, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Gabashin Turai (Poland, Czech Republic, Romania, Bulgaria, Rasha)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Gabashin Turai (Poland, Czech Republic, Romania, Bulgaria, Rasha)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Ingila",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Ingila"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ireland, Scotland da Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ireland, Scotland da Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japan da Koriya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japan da Koriya"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Arewa Afirka da Gabas ta Tsakiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Arewa Afirka da Gabas ta Tsakiya"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Arewacin Amurka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Arewacin Amurka"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Indiya ta Arewa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Indiya ta Arewa"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynesia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_south_india": {
+      "value": "Indiya ta Kudu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Indiya ta Kudu"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Kudu maso Gabashin Asiya (Vietnam, Cambodia, Thailand, Indonesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Kudu maso Gabashin Asiya (Vietnam, Cambodia, Thailand, Indonesia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Kudancin Turai (Spain, Italiya, Girka da Balkans)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Kudancin Turai (Spain, Italiya, Girka da Balkans)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Yammacin Afirka (Najeriya, Ghana, Congo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Yammacin Afirka (Najeriya, Ghana, Congo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Yammacin Turai (Faransa da Jamus)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Yammacin Turai (Faransa da Jamus)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Shekaru masu kama:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Shekaru masu kama:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Mai Ƙaunarwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Mai Ƙaunarwa"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Mai Ƙaunarwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Mai Ƙaunarwa"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Mala'iku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Mala'iku"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Mala'iku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Mala'iku"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Kyakkyawa na Gargajiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Kyakkyawa na Gargajiya"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Kyakkyawa na Gargajiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Kyakkyawa na Gargajiya"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Mai Jinƙai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Mai Jinƙai"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Mai Jinƙai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Mai Jinƙai"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Mai Kirkira",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Mai Kirkira"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Mai Kirkira",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Mai Kirkira"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Ruhun Kyauta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Ruhun Kyauta"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Ruhun Kyauta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Ruhun Kyauta"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Mai Gaskiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Mai Gaskiya"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Mai Gaskiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Mai Gaskiya"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Mai Tausayi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Mai Tausayi"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Mai Tausayi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Mai Tausayi"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Kyakkyawa Na Halitta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Kyakkyawa Na Halitta"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Kyakkyawa Na Halitta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Kyakkyawa Na Halitta"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Mai Sha'awa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Mai Sha'awa"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Mai Sha'awa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Mai Sha'awa"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Mai Fasaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Mai Fasaha"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Mai Fasaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Mai Fasaha"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Mai Alhakin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Mai Alhakin"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Mai Alhakin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Mai Alhakin"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Mai Jiƙo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Mai Jiƙo"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Mai Jiƙo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Mai Jiƙo"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Mai ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Mai ƙarfi"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Mai ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Mai ƙarfi"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Mai Kyakkyawan Halayya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Mai Kyakkyawan Halayya"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Mai Kyakkyawan Halayya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Mai Kyakkyawan Halayya"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Mai Hikima",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Mai Hikima"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Mai Hikima",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Mai Hikima"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Ba a sani ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Ba a sani ba"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Mai Fushi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Mai Fushi"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Mai Fushi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Mai Fushi"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Mai Jin Kunya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Mai Jin Kunya"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Mai Jin Kunya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Mai Jin Kunya"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Mai Farin Ciki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Mai Farin Ciki"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Mai Farin Ciki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Mai Farin Ciki"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Mai Baƙin Ciki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Mai Baƙin Ciki"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Mai Baƙin Ciki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Mai Baƙin Ciki"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Mai Tsoro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Mai Tsoro"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Mai Tsoro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Mai Tsoro"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Mai Hankali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Mai Hankali"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Mai Hankali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Mai Hankali"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Mai Shirme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Mai Shirme"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Mai Shirme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Mai Shirme"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Mai Tsauri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Mai Tsauri"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Mai Tsauri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Mai Tsauri"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Mai Mamaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Mai Mamaki"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Mai Mamaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Mai Mamaki"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Mai Zargi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Mai Zargi"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Mai Zargi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Mai Zargi"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Shudi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Shudi"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Brown"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Babu idanu da aka gano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Babu idanu da aka gano"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Kore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Kore"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Toka-toka",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Grey"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Shudi Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Shudi Mai Fari"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Brown Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Brown Mai Fari"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Kore Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Kore Mai Fari"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Grey Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Grey Mai Fari"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Shudi Mai Juyi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Shudi Mai Juyi"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Brown Mai Juyi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Brown Mai Juyi"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Kore Mai Juyi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Kore Mai Juyi"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Grey Mai Juyi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Grey Mai Juyi"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Lu'u-lu'u",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Diamond"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_heart": {
+      "value": "Zuciya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Zuciya"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Mai tsayi",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Oblong"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_oval": {
+      "value": "Kamar ƙwai",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Oval"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_pear": {
+      "value": "Kamar fiya",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Pear"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_round": {
+      "value": "Zagaye",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Round"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_slightly": {
+      "value": "Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Diamond Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Diamond Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Zuciya Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Zuciya Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Oblong Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Oblong Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Oval Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Oval Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Pear Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Pear Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Round Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Round Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Square Ƙarami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Square Ƙarami"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Murabba'i",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Square"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Diamond Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Diamond Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Zuciya Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Zuciya Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Oblong Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Oblong Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Oval Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Oval Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Pear Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Pear Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Round Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Round Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Square Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Square Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Ba a sani ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Ba a sani ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Ba Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Ba Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Ba Diamond Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Ba Diamond Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Ba Zuciya Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Ba Zuciya Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Ba Oblong Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Ba Oblong Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Ba Oval Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Ba Oval Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Ba Pear Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Ba Pear Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Ba Round Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Ba Round Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Ba Square Mai Kama ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Ba Square Mai Kama ba"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Diamond Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Diamond Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Zuciya Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Zuciya Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Oblong Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Oblong Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Oval Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Oval Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Pear Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Pear Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Round Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Round Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Square Mai Ƙarfi Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Square Mai Ƙarfi Sosai"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Ba Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Ba Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Ba Zuciya Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Ba Zuciya Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Ba Oblong Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Ba Oblong Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Ba Oval Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Ba Oval Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Ba Pear Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Ba Pear Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Ba Round Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Ba Round Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Ba Square Mai Kama sosai ba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Ba Square Mai Kama sosai ba"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Mai Tashin Hankali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Mai Tashin Hankali"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Mai Tashin Hankali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Mai Tashin Hankali"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Mai Ƙeta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Mai Ƙeta"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Mai Ƙeta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Mai Ƙeta"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Mai Zafin Rai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Mai Zafin Rai"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Mai Zafin Rai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Mai Zafin Rai"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Rikitacce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Rikitacce"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Rikitacce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Rikitacce"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Mai Kallo Mai Raɗaɗi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Mai Kallo Mai Raɗaɗi"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Mai Kallo Mai Raɗaɗi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Mai Kallo Mai Raɗaɗi"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Mai Fushi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Mai Fushi"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Mai Fushi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Mai Fushi"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Mai Gaggawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Mai Gaggawa"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Mai Gaggawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Mai Gaggawa"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Mai Jin Kunshi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Mai Jin Kunshi"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Mai Jin Kunshi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Mai Jin Kunshi"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Mai Kasala",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Mai Kasala"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Mai Kasala",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Mai Kasala"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Mai Nuna Damuwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Mai Nuna Damuwa"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Mai Nuna Damuwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Mai Nuna Damuwa"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Mai Ihu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Mai Ihu"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Mai Ihu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Mai Ihu"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Mai Alfahari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Mai Alfahari"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Mai Alfahari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Mai Alfahari"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Mai Rashin Biya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Mai Rashin Biya"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Mai Rashin Biya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Mai Rashin Biya"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Mai Lalacewa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Mai Lalacewa"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Mai Lalacewa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Mai Lalacewa"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Mai Rashin Kulawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Mai Rashin Kulawa"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Mai Rashin Kulawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Mai Rashin Kulawa"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Mai Alfahari Na Zuciya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Mai Alfahari Na Zuciya"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Mai Alfahari Na Zuciya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Mai Alfahari Na Zuciya"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Mai Wawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Mai Wawa"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Mai Wawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Mai Wawa"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Mata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Mata"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Mata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Mata"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Namiji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Namiji"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Namiji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Namiji"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "da",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "da"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Ja Auburn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Ja Auburn"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Baki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Baki"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Ruwan zinariya",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Blond"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_blue": {
+      "value": "Shudi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Shudi"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Baƙi mai shuɗi",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Blue-Black"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Blond Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Blond Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Blond Zinariya Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Blond Zinariya Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Ja Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Ja Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Ja Mai Haske-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Ja Mai Haske-Orange"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Ja Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Ja Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Ja Mai Ƙarfi-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Ja Mai Ƙarfi-Orange"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Blond Strawberry Mai Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Blond Strawberry Mai Ƙarfi"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Brown"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Kirfa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Cinnamon"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Ja Crimson",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Ja Crimson"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Blond Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Blond Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Brown Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Brown Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Brown Zinariya Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Brown Zinariya Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Brown Mai Zaki Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Brown Mai Zaki Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Ja Neon Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Ja Neon Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Pink Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Pink Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Purple Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Purple Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Ja Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Ja Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Brown Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Brown Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Baƙi mai duhun ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Deep Brown-Black"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Orange Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Orange Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Ja Mai Duƙi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Ja Mai Duƙi"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Ja Mai Wuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Ja Mai Wuta"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Blond Zinariya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Blond Zinariya"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Brown Zinariya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Brown Zinariya"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Fari Mai Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Fari Mai Grey"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Kore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Kore"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Furfura",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Grey"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_hint_of": {
+      "value": "Alamar:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Alamar:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Rawaya Mai Zaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Rawaya Mai Zaki"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Blond Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Blond Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Brown Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Brown Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Blond Mai Haske Zinariya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Blond Mai Haske Zinariya"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Grey Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Grey Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Ja Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Ja Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Rawaya Mai Haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Rawaya Mai Haske"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Blond Mai Haske Rawaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Blond Mai Haske Rawaya"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Ja Maroon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Ja Maroon"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Blond Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Blond Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Blue Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Blue Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Ja Na Halitta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Ja Na Halitta"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Ja mai haske",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Neon Red"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Babu gashi da aka gano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Babu gashi da aka gano"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Ruwan lemu",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Orange"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_pink": {
+      "value": "Ruwan hoda",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Pink"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Blond Platinum",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Blond Platinum"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Brown Plum",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Brown Plum"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Baki Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Baki Mai Fari"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Shunayya",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Purple"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Ja Raspberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Ja Raspberry"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Ja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Ja"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Brown Ja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Brown Ja"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Ja-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Ja-Orange"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Gishiri Da Barkono",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Gishiri Da Barkono"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Blond Strawberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Blond Strawberry"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Alamar ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Alamar "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Alamar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Alamar"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Blond Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Blond Mai Fari"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Ja Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Ja Mai Fari"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Baƙi mai shunayya",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Violet Black"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_white": {
+      "value": "Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Fari"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "tare da alamar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "tare da alamar"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Rawaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Rawaya"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Blond Rawaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Blond Rawaya"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob da Curl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob da Curl"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Pig Tails Mai Braided",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Pig Tails Mai Braided"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Kitso",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Braids"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Aski ƙasa-ƙasa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Buzz Cut"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly": {
+      "value": "Gashi mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly Bob"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly Mohawk"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly Mullet"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly Pixie"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Gashi Bun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Gashi Bun"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Sanƙo",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Bald"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Kai Mai Rufe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Kai Mai Rufe"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro Mai Tsawo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro Mai Tsawo"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Dogon Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Dogon Bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Dogon Gashi Curly",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Dogon Gashi Curly"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Dogon Gashi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Dogon Gashi"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Dogon Gashi Mai Curl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Dogon Gashi Mai Curl"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Dogon Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Dogon Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Dogon Gashi Mai Kiba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Dogon Gashi Mai Kiba"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro Mai Ƙuƙumi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro Mai Ƙuƙumi"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Gashi Mai Ƙuƙumi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Gashi Mai Ƙuƙumi"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Matsakaicin Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Matsakaicin Bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Curly Gashi Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Curly Gashi Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Gashi Mai Tsawo Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Gashi Mai Tsawo Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Gashi Mai Tsawo Matsakaici",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Gashi Mai Tsawo Matsakaici"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Kitso biyu",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Pig Tails"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Shaved ko Balding",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Shaved ko Balding"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Curly Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Curly Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Gashi Mai Kiba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Gashi Mai Kiba"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Braids Mai Kaɗan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Braids Mai Kaɗan"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro Mai Kiba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro Mai Kiba"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Gashi Mai Kiba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Gashi Mai Kiba"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Gashi Mai Tsaka Tsaki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Gashi Mai Tsaka Tsaki"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Ƙaƙaƙe Ƙarfi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Ƙaƙaƙe Ƙarfi"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob Mai Ƙaƙaƙe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob Mai Ƙaƙaƙe"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie Mai Ƙaƙaƙe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie Mai Ƙaƙaƙe"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Gashi Mai Tsawo Matsakaici",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Gashi Mai Tsawo Matsakaici"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Gashi Mai Gajeren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Gashi Mai Gajeren"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Kusoshi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Kusoshi"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Kyamata Baseball",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Kyamata Baseball"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Gemun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Gemun"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Babu komai",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Clear"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Hat Cowboy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Hat Cowboy"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Baki Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Baki Mai Fari"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Rukuni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Rukuni"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Daukar Kunni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Daukar Kunni"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Tabo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Tabo"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Baki Mai Cike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Baki Mai Cike"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Tabarau",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Glasses"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Gemun haɓa",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Goatee"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_hat": {
+      "value": "Hula",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Hat"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Kyamata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Kyamata"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Takunkumi",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Mask"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Alƙalamin ido Mai Matsakaici",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Alƙalamin ido Mai Matsakaici"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Gashin baki",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Moustache"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Babu Alƙalamin Ido",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Babu Alƙalamin Ido"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Babu siffofin jiki da aka gano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Babu siffofin jiki da aka gano"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Baki Pink",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Baki Pink"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Baki Mai Ja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Baki Mai Ja"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Gemun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Gemun"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Glasses Masu Ruwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Glasses Masu Ruwa"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Alƙalamin ido Mai Kaɗan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Alƙalamin ido Mai Kaɗan"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Alƙalamin ido Mai Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Alƙalamin ido Mai Fari"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "zuwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "zuwa"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "shekaru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "shekaru"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Game da FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Shigar da cikakken adadin daƙiƙoƙi daga 1 zuwa 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Adadin sakan da za a ciyar da su wajen nazarin bidiyo na kai tsaye na fuska. Babban adadi yana ba da sakamako mai ɗorewa, yayin da ƙaramin adadi yana ba da sakamako mai saurin sabuntawa.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Adadin sakan da za a ciyar da su wajen nazarin bidiyo na kai tsaye na fuska. Babban adadi yana ba da sakamako mai ɗorewa, yayin da ƙaramin adadi yana ba da sakamako mai saurin sabuntawa."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Lokacin Bincike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Lokacin Bincike"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {daƙiƙa #} other {daƙiƙa #}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Launin alƙalamin da ke kewaye da fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Launin alƙalamin da ke kewaye da fuska"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Launin Alƙalamin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Launin Alƙalamin"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Shigar da lamba daga 1 zuwa 20, mai lambar goma ɗaya a mafi yawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Faɗin layin alƙalamin da ke kewaye da fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Faɗin layin alƙalamin da ke kewaye da fuska"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Faɗin layin alƙalamin alƙalamin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Faɗin layin alƙalamin alƙalamin"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Baki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Baki"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Shudi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Shudi"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyan"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.color.darkGray": {
+      "value": "Duhu mai duhu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Duhu mai duhu"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Kore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Kore"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Duhu mai haske",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Duhu mai haske"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.color.red": {
+      "value": "Ja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Ja"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Mai gaskiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Mai gaskiya"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Fari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Fari"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Rawaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Rawaya"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Soke",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Lafiya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "Launin rubutu da ake amfani da shi don ban mamaki na ilimin kere-kere game da fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Launin rubutu da ake amfani da shi don ban mamaki na ilimin kere-kere game da fuska"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Launin Rubutu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Launin Rubutu"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Mai Girma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Mai Girma"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Matsakaici",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Matsakaici"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Karami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Karami"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Girman harafin da ake amfani da shi don ban mamaki na ilimin kere-kere na fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Girman harafin da ake amfani da shi don ban mamaki na ilimin kere-kere na fuska"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Girman Harafi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Girman Harafi"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Mai Girma Sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Mai Girma Sosai"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Karamun Kwana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Karamun Kwana"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Game da",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Gano Fuska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Gano Fuska"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Nunawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Nunawa"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Tsinkaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Tsinkaya"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Matsayin Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Matsayin Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Sirri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Sirri"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Bada damar wannan app ɗin tambayar ku don bita, idan ba ku yi ba tukuna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Bada damar wannan app ɗin tambayar ku don bita, idan ba ku yi ba tukuna"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Bincike Na Cikin App",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Bincike Na Cikin App"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Dukkan kyaututtukan kyauta masu ban mamaki da suka sa wannan app ɗin yiwuwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Dukkan kyaututtukan kyauta masu ban mamaki da suka sa wannan app ɗin yiwuwa"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Lasisi Na Buɗe Tushen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Lasisi Na Buɗe Tushen"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Saituna",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "A hankali da daidai sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "A hankali da daidai sosai"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Sauri da daidai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Sauri da daidai"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Ko ya zama mai sauri da daidai ko kuma mai hankali da kuma daidai sosai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Ko ya zama mai sauri da daidai ko kuma mai hankali da kuma daidai sosai"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Yanayin Aiki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Yanayin Aiki"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Sanarwar sirri",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Saituna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Saituna"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Aika zuwa…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Aika zuwa…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Kuskuren rabawa hoto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Kuskuren rabawa hoto"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} tsinkayar da aka kawo muku ta {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "tsinkayar da aka kawo muku ta"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Soke",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Ana buɗe hoto…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Ba a sami fuska ba. Gwada zuƙowa ko zaɓi wani hoto.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ba a iya buɗe wannan hoton ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Rufe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Rufe"
+        ]
+      }
+    }
+  }
+}

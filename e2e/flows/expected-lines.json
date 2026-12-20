@@ -147,5 +147,55 @@
         "exact": true
       }
     }
+  },
+  "locales": {
+    "ja": {
+      "age": {
+        "fixture": "age/pipeline-03",
+        "line": {
+          "text": "見た目の年齢： 100",
+          "exact": true
+        }
+      },
+      "emotions": {
+        "fixture": "emotions/pipeline-01",
+        "line": {
+          "text": "怒っている (",
+          "exact": false
+        }
+      }
+    },
+    "ar": {
+      "age": {
+        "fixture": "age/pipeline-03",
+        "line": {
+          "text": "العمر الظاهري: 100",
+          "exact": true
+        }
+      },
+      "emotions": {
+        "fixture": "emotions/pipeline-01",
+        "line": {
+          "text": "غاضبة (",
+          "exact": false
+        }
+      }
+    },
+    "it": {
+      "age": {
+        "fixture": "age/pipeline-03",
+        "line": {
+          "text": "Età apparente: 100",
+          "exact": true
+        }
+      },
+      "emotions": {
+        "fixture": "emotions/pipeline-01",
+        "line": {
+          "text": "Arrabbiata (",
+          "exact": false
+        }
+      }
+    }
   }
 }

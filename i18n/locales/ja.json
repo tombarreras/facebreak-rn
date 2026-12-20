@@ -1,0 +1,5288 @@
+{
+  "locale": "ja",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ja"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": "。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}。{lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "バージョン {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "分析を利用できません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "ギャラリーから画像を選択",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "ギャラリーから画像を選択"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "ライブカメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "結果を共有",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "結果を共有"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "写真を撮る",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "写真を撮る"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "カメラが見つかりませんでした",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "カメラが見つかりませんでした"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "カメラを利用できません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "年齢",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "年齢"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "祖先",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "祖先"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "性格",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "性格"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "性格の欠陥",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "性格の欠陥"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "感情",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "感情"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "目の色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "目の色"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "顔の形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "顔の形"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "性別",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "性別"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "髪の色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "髪の色"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "髪型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "髪型"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "身体的特徴",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "身体的特徴"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "戻る",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "再試行",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak を起動できませんでした。アプリを閉じてから、もう一度開いてください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "顔からの推測であり、DNA 検査ではありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "エンターテインメント専用です！FaceBreak は驚くほど自信満々で、まったく科学的ではありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "無料版。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "プレミアム購入保留中。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "プレミアム版。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "背面カメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "前面カメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "カメラビューを切り替える",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "カメラビューを切り替える"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "オープンソースコンポーネント",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "クレジット",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "バージョン {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "ソースを表示",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "顔が検出されません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。オンにするには、設定で FaceBreak のカメラへのアクセスを許可してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。オンにするには、設定で FaceBreak のカメラへのアクセスを許可してください。ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "設定を開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "もう一度確認",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak はカメラを使って顔をリアルタイムで分析します。分析はこのデバイス上で行われ、画像がアップロードされたり保存されたりすることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "続ける",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "カメラへのアクセス",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak はこのデバイス上で顔をリアルタイムで分析するためにカメラを使用します。画像がスマートフォンの外に出ることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "分類器の一覧を開きます",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "分類器",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}（プレミアム）",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "戻る",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "戻る"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "アップグレードして、2 つの驚異的な追加分類器「祖先」と「性格の欠陥」を解放しましょう！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "お支払いまたは承認が完了すると、すばらしい機能が使えるようになります！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "あなたはエリート顧客です、最高の中の最高です！",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "あなたはエリート顧客です、最高の中の最高です！"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "ストアに接続しています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "購入はお支払いまたは承認待ちです。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "すでにプレミアムをお持ちです。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "現在ストアを利用できません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "このストアアカウントではプレミアムが無効になりました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "このストアアカウントではプレミアムが無効になったため、FaceBreak は「{classifier}」に切り替えました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "プレミアムはすでに購入済みで、復元されました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "購入キャンセルされました。",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "購入キャンセルされました。"
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "お支払いが完了しませんでした。ストアでお支払い方法を確認してから、もう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "購入を完了できませんでした。もう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "購入は保留中です。お支払いまたは承認が完了すると購入が完了します。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "プレミアムへようこそ！「祖先」と「性格の欠陥」が使えるようになりました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "現在このデバイスでは購入できません。後でもう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "購入を確認できませんでした。「購入を復元」を試すか、ストアからサポートにお問い合わせください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "保留中のプレミアム購入は完了しませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "利用不可",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "利用不可"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "「祖先」と「性格の欠陥」の分類器を解放します。一度の購入でずっと使えます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.purchase": {
+      "value": "プレミアム購入！",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "プレミアム購入！"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "購入を復元",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "プレミアムの購入が復元されました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "ストアにサインインしているアカウントでは、以前のプレミアム購入が見つかりませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "ストアに接続できませんでした。後でもう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "購入状況を確認しています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "無料版を使用しています",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "無料版を使用しています"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "プレミアム購入が保留中です",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "プレミアム購入が保留中です"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "プレミアム版を使用しています",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "プレミアム版を使用しています"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "プライバシーに関するご質問: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "お問い合わせ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "ネットワークを使用するのは、アプリストア (Google Play または App Store) の購入と復元のサービスだけです。このサービスはストアが独自のプライバシーポリシーに基づいて運営しています。レビューのリクエストはストアまたはシステムが表示します。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "ネットワークの使用",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak には広告、分析、トラッキングは一切ありません。お客様に関するデータを収集したり販売したりすることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "広告、分析、トラッキングなし",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak はお使いのデバイス上で顔を分析します。結果を共有しない限り、写真、カメラのフレーム、結果がデバイスの外に出ることはありません。共有するときは、画像を受け取るアプリをご自身で選びます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "写真はお使いのデバイスにとどまります",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "カメラはデバイス上で顔を分類するためだけに使用されます。写真はシステムの写真ピッカーで選択し、FaceBreak には選んだ写真だけが渡されます。FaceBreak がフォトライブラリへのアクセスを求めることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "権限",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "設定、最後に選んだ分類器、アプリが最後にレビューを依頼した日時、プレミアムの状態、自動的に削除される一時画像。FaceBreak をアンインストールするとすべて削除されます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "デバイスに保存される情報",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "プライバシーに関する通知",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "この翻訳は便宜上提供されています。英語の通知と異なる場合は、英語の通知が優先されます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "最終更新日: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "オンラインで表示",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "見た目の年齢： {age} 年 ({min} まで {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "見た目の年齢：",
+          "年",
+          "まで"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "見た目の年齢： {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "見た目の年齢："
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "中央および南アメリカ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "中央および南アメリカ"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "中国",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "中国"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "東アフリカ（ソマリア、ケニア、エチオピア、エリトリア）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "東アフリカ（ソマリア、ケニア、エチオピア、エリトリア）"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "東ヨーロッパ（ポーランド、チェコ共和国、ルーマニア、ブルガリア、ロシア）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "東ヨーロッパ（ポーランド、チェコ共和国、ルーマニア、ブルガリア、ロシア）"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "イングランド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "イングランド"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "アイルランド、スコットランド、ウェールズ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "アイルランド、スコットランド、ウェールズ"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "日本と韓国",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "日本と韓国"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "北アフリカと中東",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "北アフリカと中東"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "北アメリカ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "北アメリカ"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "北インド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "北インド"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "ポリネシア",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "ポリネシア"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "スカンジナビア",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "スカンジナビア"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "南インド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "南インド"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "東南アジア（ベトナム、カンボジア、タイ、インドネシア）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "東南アジア（ベトナム、カンボジア、タイ、インドネシア）"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "南ヨーロッパ（スペイン、イタリア、ギリシャ、バルカン）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "南ヨーロッパ（スペイン、イタリア、ギリシャ、バルカン）"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "西アフリカ（ナイジェリア、ガーナ、コンゴ、アンゴラ、ナミビア）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "西アフリカ（ナイジェリア、ガーナ、コンゴ、アンゴラ、ナミビア）"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "西ヨーロッパ（フランスとドイツ）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "西ヨーロッパ（フランスとドイツ）"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "見た目の年齢：",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "見た目の年齢："
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "愛らしい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "愛らしい"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "愛らしい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "愛らしい"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "天使のような",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "天使のような"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "天使のような",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "天使のような"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "古典的に美しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "古典的に美しい"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "古典的に美しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "古典的に美しい"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "思いやりのある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "思いやりのある"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "思いやりのある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "思いやりのある"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "創造的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "創造的な"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "創造的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "創造的な"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "自由な精神",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "自由な精神"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "自由な精神",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "自由な精神"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "正直な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "正直な"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "正直な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "正直な"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "優しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "優しい"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "優しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "優しい"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "自然に美しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "自然に美しい"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "自然に美しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "自然に美しい"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "情熱的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "情熱的な"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "情熱的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "情熱的な"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "機転が利く",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "機転が利く"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "資源豊富な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "資源豊富な"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "責任感のある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "責任感のある"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "責任感のある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "責任感のある"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "たくましい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "たくましい"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "たくましい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "たくましい"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "強い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "強い"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "強い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "強い"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "美徳のある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "美徳のある"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "高潔な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "高潔な"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "賢い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "賢い"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "賢い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "賢い"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "不明",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "不明"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "怒っている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "怒っている"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "怒っている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "怒っている"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "嫌悪している",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "嫌悪している"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "嫌悪感を抱いている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "嫌悪感を抱いている"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "幸せな",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "幸せな"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "幸せな",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "幸せな"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "悲しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "悲しい"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "悲しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "悲しい"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "怖がっている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "怖がっている"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "怖がっている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "怖がっている"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "真剣な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "真剣な"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "真剣な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "真剣な"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "楽しげな",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "楽しげな"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "楽しげな",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "楽しげな"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "厳しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "厳しい"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "厳しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "厳しい"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "驚いている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "驚いている"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "驚いた",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "驚いた"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "疑わしい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "疑わしい"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "疑わしい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "疑わしい"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "青い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "青い"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "茶色い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "茶色い"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "目が検出されません",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "目が検出されません"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "緑の",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "緑の"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "灰色の",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "灰色の"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "純粋な青",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "純粋な青"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "純粋な茶色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "純粋な茶色"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "純粋な緑",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "純粋な緑"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "純粋な灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "純粋な灰色"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "青の痕跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "青の痕跡"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "茶色の痕跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "茶色の痕跡"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "緑の痕跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "緑の痕跡"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "灰色の痕跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "灰色の痕跡"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "ダイヤモンド型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "ダイヤモンド型"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "ハート型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "ハート型"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "長方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "長方形"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "楕円形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "楕円形"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "梨型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "梨型"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "丸型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "丸型"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "やや",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "やや"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "ややダイヤモンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "ややダイヤモンド"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "ややハート",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "ややハート"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "やや長方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "やや長方形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "やや楕円形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "やや楕円形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "やや洋ナシ形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "やや洋ナシ形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "やや丸形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "やや丸形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "やや四角形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "やや四角形"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "四角形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "四角形"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "強いダイヤモンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "強いダイヤモンド"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "強いハート",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "強いハート"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "強い長方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "強い長方形"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "強い楕円形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "強い楕円形"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "強い洋ナシ形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "強い洋ナシ形"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "強い丸形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "強い丸形"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "強い四角形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "強い四角形"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "不明",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "不明"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "ダイヤモンドとは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "ダイヤモンドとは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "ハートとは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "ハートとは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "長方形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "長方形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "楕円形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "楕円形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "洋ナシ形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "洋ナシ形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "丸形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "丸形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "四角形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "四角形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "非常に強いダイヤモンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "非常に強いダイヤモンド"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "非常に強いハート",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "非常に強いハート"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "非常に強い長方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "非常に強い長方形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "非常に強い楕円形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "非常に強い楕円形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "非常に強い洋ナシ形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "非常に強い洋ナシ形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "非常に強い丸形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "非常に強い丸形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "非常に強い四角形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "非常に強い四角形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "非常に違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "非常に違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "非常にハートとは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "非常にハートとは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "非常に長方形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "非常に長方形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "非常に楕円形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "非常に楕円形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "非常に洋ナシ形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "非常に洋ナシ形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "非常に丸形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "非常に丸形とは違う"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "非常に四角形とは違う",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "非常に四角形とは違う"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "不安な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "不安な"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "不安な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "不安な"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "指導的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "指導的な"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "威圧的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "威圧的な"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "気難しい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "気難しい"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "厄介な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "厄介な"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "混乱した",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "混乱した"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "混乱した",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "混乱した"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "おどけた",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "おどけた"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "色っぽい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "色っぽい"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "不機嫌な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "不機嫌な"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "不機嫌な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "不機嫌な"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "衝動的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "衝動的な"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "衝動的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "衝動的な"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "苛立たしい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "苛立たしい"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "イライラさせる",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "イライラさせる"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "怠け者の",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "怠け者の"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "怠惰な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "怠惰な"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "メロドラマ的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "メロドラマ的な"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "メロドラマ的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "メロドラマ的な"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "尊大な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "尊大な"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "気取った",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "気取った"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "誇り高い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "誇り高い"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "誇り高い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "誇り高い"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "反抗的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "反抗的な"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "反抗的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "反抗的な"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "甘やかされた",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "甘やかされた"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "甘やかされた",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "甘やかされた"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "抑制のない",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "抑制のない"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "抑制のない",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "抑制のない"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "虚栄心の強い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "虚栄心の強い"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "虚栄心の強い",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "虚栄心の強い"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "野性的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "野性的な"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "野性的な",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "野性的な"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "女性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "女性"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "女性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "女性"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "男性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "男性"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "男性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "男性"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "と",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "と"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "オーバーンレッド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "オーバーンレッド"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "黒"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "金髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "金髪"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "青",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "青"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "青みがかった黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "青みがかった黒"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "明るいブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "明るいブロンド"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "明るい金色のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "明るい金色のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "明るい赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "明るい赤"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "明るい赤-オレンジ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "明るい赤-オレンジ"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "鮮やかな赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "鮮やかな赤"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "鮮やかな赤-オレンジ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "鮮やかな赤-オレンジ"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "鮮やかないちごブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "鮮やかないちごブロンド"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "茶色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "茶色"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "シナモン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "シナモン"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "深紅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "深紅"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "ダークブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "ダークブロンド"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "ダークブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "ダークブラウン"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "ダークゴールデンブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "ダークゴールデンブラウン"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "ダークハニーブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "ダークハニーブラウン"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "ダークネオンレッド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "ダークネオンレッド"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "ダークピンク",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "ダークピンク"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "ダークパープル",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "ダークパープル"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "ダークレッド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "ダークレッド"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "濃い茶色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "濃い茶色"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "濃い茶色の黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "濃い茶色の黒"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "濃いオレンジ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "濃いオレンジ"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "深い赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "深い赤"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "炎のような赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "炎のような赤"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "金色のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "金色のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "金色の茶色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "金色の茶色"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "灰色がかった白",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "灰色がかった白"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "緑",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "緑"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "灰色"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "ヒントの:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "ヒントの:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "ハニーイエロー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "ハニーイエロー"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "明るいブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "明るいブロンド"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "ライトブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "ライトブラウン"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "明るい金色のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "明るい金色のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "明るい灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "明るい灰色"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "明るい赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "明るい赤"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "明るい黄色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "明るい黄色"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "明るい黄色のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "明るい黄色のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "バーガンディ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "バーガンディ"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "中間のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "中間のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "真夜中の青",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "真夜中の青"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "自然な赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "自然な赤"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "ネオンレッド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "ネオンレッド"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "髪が検出されません",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "髪が検出されません"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "オレンジ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "オレンジ"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "ピンク",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "ピンク"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "プラチナブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "プラチナブロンド"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "プラムブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "プラムブラウン"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "純粋な黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "純粋な黒"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "紫",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "紫"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "ラズベリー赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "ラズベリー赤"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "赤"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "レッドブラウン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "レッドブラウン"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "赤-オレンジ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "赤-オレンジ"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "塩と胡椒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "塩と胡椒"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "いちごブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "いちごブロンド"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "タッチの ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "タッチの "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "の痕跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "の痕跡"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "真のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "真のブロンド"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "真の赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "真の赤"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "紫がかった黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "紫がかった黒"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "白",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "白"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "のヒントがある",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "のヒントがある"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "黄色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "黄色"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "黄色のブロンド",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "黄色のブロンド"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "アフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "アフロ"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "アフロボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "アフロボブ"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "アフロモヒカン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "アフロモヒカン"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "アフロピクシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "アフロピクシー"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "ボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "ボブ"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "ボブピクシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "ボブピクシー"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "カールのあるボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "カールのあるボブ"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "編み込みツインテール",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "編み込みツインテール"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "三つ編み",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "三つ編み"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "バズカット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "バズカット"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "カール",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "カール"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "カールボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "カールボブ"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "カールモヒカン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "カールモヒカン"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "カールマレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "カールマレット"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "カールのピクシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "カールのピクシー"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "お団子",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "お団子"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "禿げ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "禿げ"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "頭が覆われている",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "頭が覆われている"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "長いアフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "長いアフロ"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "長いボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "長いボブ"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "長いカールの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "長いカールの髪"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "長髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "長髪"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "カールのある長い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "カールのある長い髪"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "長いマレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "長いマレット"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "長い細い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "長い細い髪"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "緩いカールのアフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "緩いカールのアフロ"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "緩いカールの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "緩いカールの髪"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "ミディアムボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "ミディアムボブ"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "ミディアムレングスのアフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "ミディアムレングスのアフロ"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "ミディアムレングスのカールの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "ミディアムレングスのカールの髪"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "ミディアムレングスのマレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "ミディアムレングスのマレット"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "ミディアムロングの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "ミディアムロングの髪"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "ミディアムヘア",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "ミディアムヘア"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "モヒカン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "モヒカン"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "マレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "マレット"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "ツインテール",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "ツインテール"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "ピクシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "ピクシー"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "ピクシーボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "ピクシーボブ"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "ピクシーモヒカン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "ピクシーモヒカン"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "ピクシーマレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "ピクシーマレット"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "剃ったか、禿げた",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "剃ったか、禿げた"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "短いアフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "短いアフロ"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "短いボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "短いボブ"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "短いカールの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "短いカールの髪"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "短い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "短い髪"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "短いマレット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "短いマレット"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "短い細い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "短い細い髪"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "太い編み込み",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "太い編み込み"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "細いアフロ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "細いアフロ"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "細いカールの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "細いカールの髪"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "細いミディアムレングスの髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "細いミディアムレングスの髪"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "細い短い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "細い短い髪"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "きついカール",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "きついカール"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "乱れたボブ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "乱れたボブ"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "乱れたピクシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "乱れたピクシー"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "とても短い髪",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "とても短い髪"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "ミディアムヘア",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "ミディアムヘア"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "ショートヘア",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "ショートヘア"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "ニキビ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "ニキビ"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "野球帽",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "野球帽"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "ひげ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "ひげ"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "ビンディ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "ビンディ"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "明確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "明確"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "カウボーイハット",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "カウボーイハット"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "暗い唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "暗い唇"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "えくぼ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "えくぼ"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "イヤリング",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "イヤリング"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "そばかす",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "そばかす"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "ふっくらした唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "ふっくらした唇"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "眼鏡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "眼鏡"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "ゴーティー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "ゴーティー"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "帽子",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "帽子"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "ヘッドスカーフ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "ヘッドスカーフ"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "マスク",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "マスク"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "中くらいの眉毛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "中くらいの眉毛"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "口ひげ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "口ひげ"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "眉毛なし",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "眉毛なし"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "物理的特徴は検出されませんでした",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "物理的特徴は検出されませんでした"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "ピンクの唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "ピンクの唇"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "赤い唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "赤い唇"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "ひげ剃り跡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "ひげ剃り跡"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "サングラス",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "サングラス"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "太い眉毛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "太い眉毛"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "細い眉毛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "細い眉毛"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "まで",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "まで"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "年",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "年"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "FaceBreak について",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 から 30 までの整数の秒数を入力してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "顔のライブビデオ分析にかける秒数。大きな数値はより安定した結果を提供し、小さな数値はより頻繁に更新される結果を提供します。",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "顔のライブビデオ分析にかける秒数。大きな数値はより安定した結果を提供し、小さな数値はより頻繁に更新される結果を提供します。"
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "分析時間",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "分析時間"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# 秒}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "顔を囲む矩形の色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "顔を囲む矩形の色"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "矩形の色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "矩形の色"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 から 20 までの数値を、小数点以下 1 桁までで入力してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "顔を囲む矩形の線の太さ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "顔を囲む矩形の線の太さ"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "矩形の線の太さ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "矩形の線の太さ"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "黒",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "黒"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "青",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "青"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "シアン",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "シアン"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "濃い灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "濃い灰色"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "緑",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "緑"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "薄い灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "薄い灰色"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "マゼンタ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "マゼンタ"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "赤",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "赤"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "透明",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "透明"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "白",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "白"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "黄",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "黄"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "キャンセル",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "人工知能による顔の素晴らしい分析に使用されるフォントの色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "人工知能による顔の素晴らしい分析に使用されるフォントの色"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "フォントの色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "フォントの色"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "大きい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "大きい"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "中",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "中"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "小さい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "小さい"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "人工知能による顔の驚くべき正確な分析に使用されるフォントサイズ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "人工知能による顔の驚くべき正確な分析に使用されるフォントサイズ"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "フォントサイズ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "フォントサイズ"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "非常に大きい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "非常に大きい"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "非常に小さい",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "非常に小さい"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "アプリについて",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "顔検出",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "顔検出"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "表示",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "表示"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "予測",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "予測"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "プレミアムステータス",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "プレミアムステータス"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "プライバシー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "プライバシー"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "まだ行っていない場合、このアプリからレビューを求められることを許可します",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "まだ行っていない場合、このアプリからレビューを求められることを許可します"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "アプリ内レビュー",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "アプリ内レビュー"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "このアプリを可能にしたすべてのクールで無料のもの",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "このアプリを可能にしたすべてのクールで無料のもの"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "オープンソースライセンス",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "オープンソースライセンス"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "設定",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "遅くてさらに正確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "遅くてさらに正確"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "高速で正確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "高速で正確"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "速くて正確か、遅くて信じられないほど正確かを選択",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "速くて正確か、遅くて信じられないほど正確かを選択"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "パフォーマンスモード",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "パフォーマンスモード"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "プライバシーに関する通知",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "設定",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "設定"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "送信先...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "送信先..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "画像の共有に失敗しました",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "画像の共有に失敗しました"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} 予測は提供されました {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "予測は提供されました"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "キャンセル",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "写真を開いています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "顔が見つかりません。拡大してみるか、別の写真を選んでください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "この画像を開けませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "閉じる",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "閉じる"
+        ]
+      }
+    }
+  }
+}

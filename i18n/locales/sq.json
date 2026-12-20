@@ -1,0 +1,5309 @@
+{
+  "locale": "sq",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-sq"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versioni {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiza nuk është e disponueshme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Zgjidhni Imazh nga Galeria",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Zgjidhni Imazh nga Galeria"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kamera drejtpërdrejt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Ndani Rezultatet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Ndani Rezultatet"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Bëni Foto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Bëni Foto"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Nuk u gjet Kamera",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Nuk u gjet Kamera"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nuk është e disponueshme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Mosha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Mosha"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Prejardhje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Prejardhje"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Karakteri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Karakteri"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Defektet e karakterit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Defektet e karakterit"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emocionet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emocionet"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Ngjyra e Syve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Ngjyra e Syve"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Forma e Fytyrës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Forma e Fytyrës"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Gjinia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Gjinia"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Ngjyra e Flokëve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Ngjyra e Flokëve"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Stili i Flokëve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Stili i Flokëve"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Karakteristikat Fizike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Karakteristikat Fizike"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Prapa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Provo përsëri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak nuk mundi të niset. Mbyllni aplikacionin dhe hapeni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Një hamendësim nga një fytyrë, jo një test ADN-je.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Vetëm për argëtim! FaceBreak është çuditërisht i sigurt dhe aspak shkencor.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Version falas. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Blerje Premium në pritje. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Version Premium. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera e pasme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera e përparme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Ndryshoni Pamjen e Kamerës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Ndryshoni Pamjen e Kamerës"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Komponentë me burim të hapur",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mirënjohje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versioni {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Shiko burimin",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Nuk u zbulua asnjë fytyrë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Për ta aktivizuar, lejoni qasjen te kamera për FaceBreak te Cilësimet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Për ta aktivizuar, lejoni qasjen te kamera për FaceBreak te Cilësimet. Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Hap cilësimet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Pyet përsëri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak përdor kamerën tuaj për të analizuar fytyrat drejtpërdrejt. Analiza bëhet në këtë pajisje: imazhet nuk ngarkohen dhe nuk ruhen kurrë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Vazhdo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Qasja te kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak përdor kamerën për të analizuar fytyrat drejtpërdrejt në këtë pajisje. Imazhet nuk largohen kurrë nga telefoni juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Hap listën e klasifikuesve",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikuesi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Prapa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Prapa"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Përmirësoni dhe zhbllokoni dy klasifikues shtesë fenomenalë: Prejardhje dhe Defektet e karakterit!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Gjëra të mrekullueshme ju presin sapo të kalojë pagesa ose miratimi juaj!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Jeni një klient elitar, më i miri nga më të mirët nga më të mirët! Nga më të mirët!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Jeni një klient elitar, më i miri nga më të mirët nga më të mirët! Nga më të mirët!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Po lidhet me dyqanin…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Blerja juaj po pret pagesën ose miratimin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "E keni tashmë Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Dyqani nuk është i disponueshëm tani.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium nuk është më aktiv në këtë llogari të dyqanit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium nuk është më aktiv në këtë llogari të dyqanit, ndaj FaceBreak kaloi te {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "E zotëroni tashmë Premium dhe u rikthye.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Blerja u anulua.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Blerja u anulua."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Pagesa nuk kaloi. Kontrolloni mënyrën e pagesës në dyqan dhe provoni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Blerja nuk mund të përfundohej. Ju lutemi provoni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Blerja juaj është në pritje. Do të përfundojë sapo të kalojë pagesa ose miratimi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Mirë se vini në Premium! Prejardhje dhe Defektet e karakterit tani janë të zhbllokuara.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Blerjet nuk janë të disponueshme në këtë pajisje tani. Ju lutemi provoni më vonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Blerja nuk mund të verifikohej. Provoni Rikthe blerjet ose kontaktoni mbështetjen përmes dyqanit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Blerja juaj Premium në pritje nuk kaloi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "I pa disponueshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "I pa disponueshëm"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Zhbllokon klasifikuesit Prejardhje dhe Defektet e karakterit. Një blerje, e juaja përgjithmonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Bleni Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Bleni Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Rikthe blerjet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Blerja juaj Premium u rikthye.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Nuk u gjet asnjë blerje e mëparshme Premium për llogarinë e identifikuar në dyqan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Dyqani nuk u arrit. Ju lutemi provoni më vonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Po kontrollohen blerjet tuaja…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Jeni duke përdorur versionin Falas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Jeni duke përdorur versionin Falas"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Pagesa juaj për Premium është në pritje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Pagesa juaj për Premium është në pritje"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Jeni duke përdorur versionin Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Jeni duke përdorur versionin Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pyetje për privatësinë: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Rrjeti përdoret vetëm nga shërbimi i blerjes dhe rikthimit të dyqanit tuaj të aplikacioneve (Google Play ose App Store), i menaxhuar nga dyqani sipas politikës së tij të privatësisë. Kërkesat për vlerësim shfaqen nga dyqani ose sistemi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Përdorimi i rrjetit",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nuk përmban reklama, analitikë apo gjurmim. Nuk mbledh dhe nuk shet asnjë të dhënë për ju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Pa reklama, analitikë apo gjurmim",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizon fytyrat në pajisjen tuaj. Fotot, pamjet e kamerës dhe rezultatet nuk largohen kurrë nga pajisja juaj, përveç nëse zgjidhni të ndani një rezultat. Kur ndani, ju zgjidhni aplikacionin që merr imazhin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Fotot tuaja mbeten në pajisjen tuaj",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera përdoret vetëm për të klasifikuar fytyrat në pajisjen tuaj. Fotot zgjidhen me zgjedhësin e fotove të sistemit, i cili i jep FaceBreak vetëm foton që zgjidhni; FaceBreak nuk kërkon qasje në bibliotekën tuaj të fotove.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Lejet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Cilësimet tuaja, klasifikuesi i fundit që zgjodhët, kur aplikacioni kërkoi për herë të fundit një vlerësim, statusi juaj Premium dhe imazhe të përkohshme që fshihen automatikisht. Çinstalimi i FaceBreak i heq të gjitha.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Çfarë ruhet në pajisjen tuaj",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Njoftim për privatësinë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Ky përkthim ofrohet për lehtësi. Nëse ndryshon nga njoftimi në anglisht, vlen njoftimi në anglisht.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Përditësuar së fundi më {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Shiko në internet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Mosha e dukshme: {age} vite ({min} për {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Mosha e dukshme:",
+          "vite",
+          "për"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Mosha e dukshme: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Mosha e dukshme:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Amerika Qendrore dhe Jugore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Amerika Qendrore dhe Jugore"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Kina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Kina"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Afrika Lindore (Somalia, Kenia, Etiopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Afrika Lindore (Somalia, Kenia, Etiopia, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Europa Lindore (Polonia, Republika Çeke, Rumania, Bullgaria, Rusia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Europa Lindore (Polonia, Republika Çeke, Rumania, Bullgaria, Rusia)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Anglia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Anglia"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Irlanda, Skocia dhe Uellsi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Irlanda, Skocia dhe Uellsi"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japoni dhe Kore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japoni dhe Kore"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Afrika e Veriut dhe Lindja e Mesme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Afrika e Veriut dhe Lindja e Mesme"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Amerika e Veriut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Amerika e Veriut"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "India e Veriut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "India e Veriut"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinezia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinezia"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinavia"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "India e Jugut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "India e Jugut"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Azia Juglindore (Vietnami, Kamboxhia, Tailanda, Indonezia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Azia Juglindore (Vietnami, Kamboxhia, Tailanda, Indonezia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Europa Jugore (Spanja, Italia, Greqia dhe Ballkani)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Europa Jugore (Spanja, Italia, Greqia dhe Ballkani)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Afrika Perëndimore (Nigeri, Gana, Kongo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Afrika Perëndimore (Nigeri, Gana, Kongo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Europa Perëndimore (Franca dhe Gjermania)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Europa Perëndimore (Franca dhe Gjermania)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Mosha e dukshme:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Mosha e dukshme:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Adhurues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Adhurues"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Adhurues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Adhurues"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Engjëllore",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Engjëllore"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Engjëllor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Engjëllor"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klasikisht e Bukur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klasikisht e Bukur"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klasikisht i Bukur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klasikisht i Bukur"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Dhembshur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Dhembshur"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Dhembshur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Dhembshur"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Kreative",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Kreative"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Kreativ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Kreativ"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Shpirti i Lirë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Shpirti i Lirë"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Shpirti i Lirë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Shpirti i Lirë"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "E ndershme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "E ndershme"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "I ndershëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "I ndershëm"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "E sjellshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "E sjellshme"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "I sjellshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "I sjellshëm"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Natyrisht e Bukur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Natyrisht e Bukur"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Natyrisht i Bukur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Natyrisht i Bukur"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Pasionante",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Pasionante"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Pasional",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Pasional"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "E shkathët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "E shkathët"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "I shkathët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "I shkathët"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "E përgjegjshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "E përgjegjshme"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "I përgjegjshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "I përgjegjshëm"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "E ashpër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "E ashpër"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "I ashpër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "I ashpër"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "E fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "E fortë"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "I fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "I fortë"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "E virtytshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "E virtytshme"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "I virtytshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "I virtytshëm"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "E urtë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "E urtë"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "I urtë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "I urtë"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "E panjohur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "E panjohur"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "E zemëruar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "E zemëruar"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "I zemëruar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "I zemëruar"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "E neveritur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "E neveritur"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "I neveritur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "I neveritur"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "E lumtur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "E lumtur"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "I lumtur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "I lumtur"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "E trishtuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "E trishtuar"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "I trishtuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "I trishtuar"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "E frikësuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "E frikësuar"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "I frikësuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "I frikësuar"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Serioze",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Serioze"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Serioz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Serioz"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Qesharake",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Qesharake"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Qesharak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Qesharak"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "E rreptë",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Stern"
+        ]
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.emotion_stern_masculine": {
+      "value": "I rreptë",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Stern"
+        ]
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "E befasuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "E befasuar"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "I befasuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "I befasuar"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "E dyshimtë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "E dyshimtë"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "I dyshimtë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "I dyshimtë"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Blu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Blu"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Kafe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Kafe"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Asnjë sy i zbuluar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Asnjë sy i zbuluar"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Gjelbër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Gjelbër"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Gri"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Blu e Pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Blu e Pastër"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Kafe e Pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Kafe e Pastër"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Gjelbër e Pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Gjelbër e Pastër"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Gri e Pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Gri e Pastër"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Gjurma Blu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Gjurma Blu"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Gjurma Kafe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Gjurma Kafe"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Gjurma Gjelbër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Gjurma Gjelbër"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Gjurma Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Gjurma Gri"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Diamant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Zemra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Zemra"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Gjatë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Gjatë"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_pear": {
+      "value": "Dardhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Dardhë"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Rreth",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Rreth"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Për pak",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Për pak"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Pak Diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Pak Diamant"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Pak Zemër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Pak Zemër"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Pak i zgjatur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Pak i zgjatur"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Pak Ovale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Pak Ovale"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Pak Dardhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Pak Dardhë"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Pak Rreth",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Pak Rreth"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Pak Katror",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Pak Katror"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Katror",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Katror"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Diamant i Fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Diamant i Fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Zemër e Fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Zemër e Fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "I zgjatur i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "I zgjatur i fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Ovale e fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Ovale e fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Dardhë e Fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Dardhë e Fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Rreth i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Rreth i fortë"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Katror i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Katror i fortë"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "E panjohur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "E panjohur"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Ndryshe nga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Ndryshe nga"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Ndryshe nga Diamanti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Ndryshe nga Diamanti"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Ndryshe nga Zemra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Ndryshe nga Zemra"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Ndryshe nga I zgjatur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Ndryshe nga I zgjatur"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Ndryshe nga Ovale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Ndryshe nga Ovale"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Ndryshe nga Dardha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Ndryshe nga Dardha"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Ndryshe nga Rrethi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Ndryshe nga Rrethi"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Ndryshe nga Katrori",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Ndryshe nga Katrori"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Diamant shumë i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Diamant shumë i fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Zemër shumë e fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Zemër shumë e fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "I zgjatur shumë i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "I zgjatur shumë i fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Ovale shumë e fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Ovale shumë e fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Dardhë shumë e fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Dardhë shumë e fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Rreth shumë i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Rreth shumë i fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Katror shumë i fortë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Katror shumë i fortë"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Shumë ndryshe nga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Shumë ndryshe nga"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Shumë ndryshe nga Zemra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Shumë ndryshe nga Zemra"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Shumë ndryshe nga I zgjatur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Shumë ndryshe nga I zgjatur"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Shumë ndryshe nga Ovale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Shumë ndryshe nga Ovale"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Shumë ndryshe nga Dardha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Shumë ndryshe nga Dardha"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Shumë ndryshe nga Rrethi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Shumë ndryshe nga Rrethi"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Shumë ndryshe nga Katrori",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Shumë ndryshe nga Katrori"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "E shqetësuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "E shqetësuar"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "I shqetësuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "I shqetësuar"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Drejtues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Drejtues"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Drejtues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Drejtues"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "E ngacmuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "E ngacmuar"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "I ngacmuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "I ngacmuar"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "E hutuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "E hutuar"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "I hutuar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "I hutuar"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirtes",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirtes"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirtes",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirtes"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "E acaru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "E acaru"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "I acaru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "I acaru"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsive",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsive"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsiv"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "E bezdisshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "E bezdisshme"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "I bezdisshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "I bezdisshëm"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Dembele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Dembele"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Dembele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Dembele"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatike"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatik"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompues"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompues",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompues"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Krenare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Krenare"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Krenar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Krenar"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Rebele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Rebele"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Rebel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Rebel"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "E përkëdhelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "E përkëdhelur"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "I përkëdhelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "I përkëdhelur"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Pa frenim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Pa frenim"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Pa frenim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Pa frenim"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "E kotë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "E kotë"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "E kotë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "E kotë"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "E egër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "E egër"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "I egër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "I egër"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Femër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Femër"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Femër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Femër"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Mashkull",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Mashkull"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Mashkull",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Mashkull"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "dhe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "dhe"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "E kuqe e kuqe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "E kuqe e kuqe"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "E zezë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "E zezë"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Bjonde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Bjonde"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "E kaltër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "E kaltër"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Blu-e-Zezë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Blu-e-Zezë"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Bjond i ndritshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Bjond i ndritshëm"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Bjond i artë i ndritshëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Bjond i artë i ndritshëm"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "E kuqe e ndritshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "E kuqe e ndritshme"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "E kuqe-portokalli e ndritshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "E kuqe-portokalli e ndritshme"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "E kuqe e shkëlqyer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "E kuqe e shkëlqyer"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "E kuqe-portokalli e shkëlqyer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "E kuqe-portokalli e shkëlqyer"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Bjond i shkëlqyer me luleshtrydhe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Bjond i shkëlqyer me luleshtrydhe"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Kafe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Kafe"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Kanelle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Kanelle"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "E kuqe e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "E kuqe e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Bjond i errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Bjond i errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Kafe e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Kafe e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Kafe e artë e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Kafe e artë e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Kafe mjaltë e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Kafe mjaltë e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "E kuqe Neon e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "E kuqe Neon e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "E rozë e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "E rozë e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Vjollcë e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Vjollcë e errët"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "E kuqe e errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "E kuqe e errët"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Kafe e thellë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Kafe e thellë"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Kafe-e-Zezë e thellë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Kafe-e-Zezë e thellë"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Portokalli e thellë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Portokalli e thellë"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "E kuqe e thellë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "E kuqe e thellë"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "E kuqe e zjarrtë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "E kuqe e zjarrtë"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Bjond i artë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Bjond i artë"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Kafe e artë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Kafe e artë"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "E bardhë gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "E bardhë gri"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "E gjelbër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "E gjelbër"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Gri"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Nuancë e:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Nuancë e:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "E verdhë mjalti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "E verdhë mjalti"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Bjond i çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Bjond i çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Kafe e çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Kafe e çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Bjond i artë i çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Bjond i artë i çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Gri e çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Gri e çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "E kuqe e çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "E kuqe e çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "E verdhë e çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "E verdhë e çelur"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Bjond i verdhë i çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Bjond i verdhë i çelur"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "E kuqe Maroon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "E kuqe Maroon"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Bjond i mesëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Bjond i mesëm"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Blu i mesnatës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Blu i mesnatës"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "E kuqe natyrale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "E kuqe natyrale"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "E kuqe Neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "E kuqe Neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Asnjë flok i zbuluar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Asnjë flok i zbuluar"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Portokalli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Portokalli"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "E rozë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "E rozë"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Bjond Platini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Bjond Platini"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Kafe kumbulle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Kafe kumbulle"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "E zezë e pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "E zezë e pastër"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "E purpurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "E purpurt"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "E kuqe me mjedra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "E kuqe me mjedra"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "E kuqe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "E kuqe"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Kafe e kuqe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Kafe e kuqe"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "E kuqe-portokalli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "E kuqe-portokalli"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Kripë dhe Piper",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Kripë dhe Piper"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Bjond me luleshtrydhe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Bjond me luleshtrydhe"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Prekje e ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Prekje e "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Gjurma e",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Gjurma e"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "E vërtetë bjonde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "E vërtetë bjonde"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "E kuqe e vërtetë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "E kuqe e vërtetë"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Vjollcë-e-Zezë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Vjollcë-e-Zezë"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "E bardhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "E bardhë"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "me një nuancë të",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "me një nuancë të"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "E verdhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "E verdhë"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Bjond i verdhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Bjond i verdhë"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob me onde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob me onde"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Gërsheta të gërshetuara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Gërsheta të gërshetuara"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Gërsheta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Gërsheta"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Prerje e shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Prerje e shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob kacurrel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Bob kacurrel"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk kacurrel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Mohawk kacurrel"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet kacurrel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Mullet kacurrel"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie kacurrel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Pixie kacurrel"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Pa flokë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Pa flokë"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Koka e mbuluar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Koka e mbuluar"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro e gjatë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro e gjatë"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Bob i gjatë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Bob i gjatë"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Flokë të gjatë dhe kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Flokë të gjatë dhe kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Flokë të gjata",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Flokë të gjata"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Flokë të gjata me onde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Flokë të gjata me onde"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Mullet i gjatë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Mullet i gjatë"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Flokë të gjata dhe të holla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Flokë të gjata dhe të holla"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro me onde të lirshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro me onde të lirshme"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Flokë me onde të lirshme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Flokë me onde të lirshme"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Bob i mesëm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Bob i mesëm"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro me gjatësi mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro me gjatësi mesatare"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Flokë me gjatësi mesatare dhe kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Flokë me gjatësi mesatare dhe kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet me gjatësi mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet me gjatësi mesatare"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Flokë të mesëm të gjatë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Flokë të mesëm të gjatë"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Flokë me gjatësi mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Flokë me gjatësi mesatare"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Bishta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Bishta"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "E rruar ose pa flokë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "E rruar ose pa flokë"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro e shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro e shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob i shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob i shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Flokë të shkurtër dhe kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Flokë të shkurtër dhe kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Flokë të shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Flokë të shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Mullet i shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Mullet i shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Flokë të shkurtër dhe të hollë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Flokë të shkurtër dhe të hollë"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Gërsheta të trasha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Gërsheta të trasha"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro e hollë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro e hollë"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Flokë të hollë dhe kacurrela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Flokë të hollë dhe kacurrela"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Flokë të hollë me gjatësi mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Flokë të hollë me gjatësi mesatare"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Flokë të shkurtër dhe të hollë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Flokë të shkurtër dhe të hollë"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Kacurrela të ngushta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Kacurrela të ngushta"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob i ngatërruar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob i ngatërruar"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie i ngatërruar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie i ngatërruar"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Flokë shumë të shkurtër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Flokë shumë të shkurtër"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Flokë me gjatësi mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Flokë me gjatësi mesatare"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Flokë të shkurtra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Flokë të shkurtra"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Akne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Akne"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Kapelë Bejsbolli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Kapelë Bejsbolli"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Mjekër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Mjekër"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "E pastër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "E pastër"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kapelë Kauboji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kapelë Kauboji"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Buzë të errëta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Buzë të errëta"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Gropëza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Gropëza"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Vathë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Vathë"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Frecione",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Frecione"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Buzë të plota",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Buzë të plota"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Syze",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Syze"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Gojtarë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Gojtarë"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Kapelë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Kapelë"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Shamije",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Shamije"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Maskë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Maskë"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Vetulla të mesme",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Vetulla të mesme"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Mustaçioz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Mustaçioz"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Pa vetulla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Pa vetulla"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Asnjë veçori fizike e zbuluar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Asnjë veçori fizike e zbuluar"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Buzë të rozë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Buzë të rozë"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Buzë të kuqe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Buzë të kuqe"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Mjekër e parregullt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Mjekër e parregullt"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Syze Dielli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Syze Dielli"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Vetulla të trasha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Vetulla të trasha"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Vetulla të holla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Vetulla të holla"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "për",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "për"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "vite",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "vite"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Rreth FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Futni një numër të plotë sekondash nga 1 deri në 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Numri i sekondave për të kaluar në analizën e videos së drejtpërdrejtë të fytyrës. Numrat e mëdhenj japin rezultate më të qëndrueshme, ndërsa numrat e vegjël japin rezultate që përditësohen më shpesh.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Numri i sekondave për të kaluar në analizën e videos së drejtpërdrejtë të fytyrës. Numrat e mëdhenj japin rezultate më të qëndrueshme, ndërsa numrat e vegjël japin rezultate që përditësohen më shpesh."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Koha e Analizës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Koha e Analizës"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekondë} other {# sekonda}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Ngjyra e drejtkëndëshit që rrethon fytyrën",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Ngjyra e drejtkëndëshit që rrethon fytyrën"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Ngjyra e Drejtkëndëshit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Ngjyra e Drejtkëndëshit"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Futni një numër nga 1 deri në 20, me më së shumti një shifër dhjetore.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Gjerësia e vijës së drejtkëndëshit që rrethon fytyrën",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Gjerësia e vijës së drejtkëndëshit që rrethon fytyrën"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Gjerësia e vijës së drejtkëndëshit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Gjerësia e vijës së drejtkëndëshit"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "E Zezë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "E Zezë"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Blu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Blu"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyan"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.darkGray": {
+      "value": "Gri e Errët",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Gri e Errët"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "E Gjelbër",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "E Gjelbër"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Gri e Çelur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Gri e Çelur"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "E Kuqe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "E Kuqe"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Transparent",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Transparent"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.white": {
+      "value": "E Bardhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "E Bardhë"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "E Verdhë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "E Verdhë"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Anulo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Ngjyra e fontit e përdorur për analizën e mrekullueshme të inteligjencës artificiale për fytyrën",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Ngjyra e fontit e përdorur për analizën e mrekullueshme të inteligjencës artificiale për fytyrën"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Ngjyra e Fontit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Ngjyra e Fontit"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "E Madhe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "E Madhe"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Mesatare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Mesatare"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "E Vogël",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "E Vogël"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Madhësia e fontit e përdorur për analizën jashtëzakonisht të saktë të fytyrës nga inteligjenca artificiale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Madhësia e fontit e përdorur për analizën jashtëzakonisht të saktë të fytyrës nga inteligjenca artificiale"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Madhësia e Fontit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Madhësia e Fontit"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Shumë e Madhe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Shumë e Madhe"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Shumë e Vogël",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Shumë e Vogël"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Rreth",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Zbulimi i fytyrës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Zbulimi i fytyrës"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Shfaqje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Shfaqje"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Parashikimi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Parashikimi"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Statusi Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Statusi Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Privatësia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privatësia"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Lejoni që ky aplikacion t'ju kërkojë një vlerësim, nëse nuk e keni bërë ende",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Lejoni që ky aplikacion t'ju kërkojë një vlerësim, nëse nuk e keni bërë ende"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Vlerësimi në aplikacion",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Vlerësimi në aplikacion"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Gjithë gjërat fantastike falas që bënë këtë aplikacion të mundur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Gjithë gjërat fantastike falas që bënë këtë aplikacion të mundur"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Licencat me Burim të Hapur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Licencat me Burim të Hapur"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Cilësimet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "E ngadaltë dhe akoma më e saktë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "E ngadaltë dhe akoma më e saktë"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "E shpejtë dhe e saktë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "E shpejtë dhe e saktë"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Qoftë të jesh e shpejtë dhe e saktë apo e ngadaltë dhe pabesueshmërisht e saktë",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Qoftë të jesh e shpejtë dhe e saktë apo e ngadaltë dhe pabesueshmërisht e saktë"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Mënyra e performancës",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Mënyra e performancës"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Njoftim për privatësinë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Cilësimet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Cilësimet"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Dërgo te...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Dërgo te..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Nuk u nda imazhi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Nuk u nda imazhi"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} parashikimi sjellë për ju nga {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "parashikimi sjellë për ju nga"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Anulo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Po hapet fotoja…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Nuk u gjet asnjë fytyrë. Provoni ta zmadhoni ose zgjidhni një foto tjetër.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ky imazh nuk mund të hapej.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Mbyll",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Mbyll"
+        ]
+      }
+    }
+  }
+}

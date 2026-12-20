@@ -1,5 +1,5 @@
 // The launcher screen: FaceBreak's live camera screen (002), or the golden runner in test builds.
-import type { ImageSourceKind } from '@facebreak/core';
+import type { ImageSourceKind, Localization } from '@facebreak/core';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -7,6 +7,7 @@ import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
 import { FrameSourceErrorScreen } from '../src/ui/FrameSourceErrorScreen';
 import { createLiveEnvironment } from '../src/ui/live/live-environment';
+import { useLocalization } from '../src/ui/localization/use-localization';
 import { LiveScreen } from '../src/ui/live/LiveScreen';
 import { premiumHref, setPremiumNavigator } from '../src/ui/premium/premium-services';
 import type { LiveEnvironment } from '../src/ui/live/use-live-session';
@@ -16,12 +17,12 @@ type Startup =
   | { readonly kind: 'golden' }
   | { readonly kind: 'error'; readonly message: string };
 
-function startup(): Startup {
+function startup(localization: Localization): Startup {
   const variant = appVariant();
   try {
     const config = readLaunchConfig(variant);
     if (config.mode === 'golden') return { kind: 'golden' };
-    return { kind: 'live', env: createLiveEnvironment(config, variant) };
+    return { kind: 'live', env: createLiveEnvironment(config, variant, localization) };
   } catch (error) {
     return { kind: 'error', message: error instanceof Error ? error.message : String(error) };
   }
@@ -50,7 +51,8 @@ function FocusedLiveScreen({ env }: { readonly env: LiveEnvironment }) {
 }
 
 export default function Index() {
-  const state = useMemo(() => startup(), []);
+  const localization = useLocalization();
+  const state = useMemo(() => startup(localization), [localization]);
   if (state.kind === 'golden') return <Redirect href="/golden" />;
   if (state.kind === 'error') return <FrameSourceErrorScreen error={{ code: 'camera-unavailable', message: state.message }} />;
   return <FocusedLiveScreen env={state.env} />;

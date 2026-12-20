@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ro",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "America de Nord (37 %)",
+        "America Centrală și de Sud (17 %)",
+        "Africa de Nord și Orientul Mijlociu (14 %)",
+        "Asia de Sud-Est (Vietnam, Cambodgia, Thailanda, Indonezia) (12 %)",
+        "India de Nord (11 %)",
+        "Europa de Sud (Spania, Italia, Grecia și Balcani) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Vârsta aparentă: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Adorabilă (88 %)",
+        "Amabilă (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorabil (88 %)",
+        "Amabil (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angelicală (68 %)",
+        "Pasionată (22 %)",
+        "Liber Spirit (6 %)",
+        "Adorabilă (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angelical (68 %)",
+        "Pasional (22 %)",
+        "Liber Spirite (6 %)",
+        "Adorabil (5 %)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Necunoscut"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtăreață (29 %)",
+        "Melodramatică (19 %)",
+        "Leneșă (16 %)",
+        "Mârâită (15 %)",
+        "Sălbatică (8 %)",
+        "Mândră (7 %)",
+        "Răsfățată (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtăreț (29 %)",
+        "Melodramatic (19 %)",
+        "Leneș (16 %)",
+        "Mârâit (15 %)",
+        "Sălbatic (8 %)",
+        "Mândru (7 %)",
+        "Răsfățat (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Confuză (55 %)",
+        "Dezlegată (35 %)",
+        "Sălbatică (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Confuz (55 %)",
+        "Dezlegat (35 %)",
+        "Sălbatic (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Necunoscut"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Furioasă (84 %)",
+        "Speriată (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Furios (84 %)",
+        "Speriat (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Furioasă (56 %)",
+        "Speriată (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Furios (56 %)",
+        "Speriat (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Necunoscut"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Albastru-Verde (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Inimă (25 %)",
+        "Ușor: Oval, Pătrat, Oblong, Diamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Nu seamănă: Rotund, Pară (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Feminin (95 %)",
+        "Masculin (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Fără păr detectat"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro Buclat (82 % Afro / 18 % Cârlionțat)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Sprâncene groase (66 %)"
+      ]
+    }
+  ]
+}

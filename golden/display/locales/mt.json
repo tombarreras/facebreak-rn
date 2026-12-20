@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "mt",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Amerika ta' Fuq (37%)",
+        "Amerika Ċentrali u t'Isfel (17%)",
+        "Afrika ta' Fuq u l-Lvant Nofsani (14%)",
+        "Asja tax-Xlokk (Vjetnam, Kambodja, Tajlandja, Indoneżja) (12%)",
+        "Indja ta' Fuq (11%)",
+        "Ewropa t'Isfel (Spanja, Italja, Greċja u l-Balkani) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Età apparenti: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorabbli (88%)",
+        "Ġentili (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Anġelika (68%)",
+        "Passjonata (22%)",
+        "Spiritoz Liberu (6%)",
+        "Adorabbli (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Anġeliku (68%)",
+        "Passjonat (22%)",
+        "Spiritoz Liberu (6%)",
+        "Adorabbli (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Klassikament Sabiħa (66%)",
+        "B'saħħitha (20%)",
+        "Passjonata (15%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Klassikament Sabiħ (66%)",
+        "B'saħħtu (20%)",
+        "Passjonat (15%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Kokketta (29%)",
+        "Melodramatika (19%)",
+        "Għażżien (16%)",
+        "Diffiċli (15%)",
+        "Selvaġġa (8%)",
+        "Kburi (7%)",
+        "Imħassar (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Kokkett (29%)",
+        "Melodramatiku (19%)",
+        "Għażżien (16%)",
+        "Diffiċli (15%)",
+        "Selvaġġ (8%)",
+        "Kburi (7%)",
+        "Imħassar (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Konfuz (55%)",
+        "Mhux inibut (35%)",
+        "Selvaġġa (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Konfuz (55%)",
+        "Mhux inibut (35%)",
+        "Selvaġġ (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Mhux magħruf"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Irrabjata (84%)",
+        "Imwerwra (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Irrabjat (84%)",
+        "Imwerwer (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Irrabjata (56%)",
+        "Imwerwra (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Irrabjat (56%)",
+        "Imwerwer (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Mhux magħruf"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blu-Aħdar (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Qalb (25%)",
+        "Ftit: Ovali, Kwadrat, Tawwali, Djamant (17%/16%/14%/13%)",
+        "",
+        "Mhux bħall: Tond, Lanġas (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Femmini (95%)",
+        "Maskili (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Ebda xagħar idetettat"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro Kink Skejjel (82% Afro / 18% Kink)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Għajnejn Ħoxnin (66%)"
+      ]
+    }
+  ]
+}

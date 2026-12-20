@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "locale": "nl",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Noord-Amerika (37%)",
+        "Centraal- en Zuid-Amerika (17%)",
+        "Noord-Afrika en het Midden-Oosten (14%)",
+        "Zuidoost-Azië (Vietnam, Cambodja, Thailand, Indonesië) (12%)",
+        "Noord-India (11%)",
+        "Zuid-Europa (Spanje, Italië, Griekenland en de Balkan) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Blijkbaar leeftijd: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Schattig (88%)",
+        "Vriendelijk (12%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-rugged",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Robuust (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-rugged",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Stoer (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-wise",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Wijze (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-wise",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Wijs (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirterig (29%)",
+        "Melodramatisch (19%)",
+        "Lui (16%)",
+        "Knorrig (15%)",
+        "Wild (8%)",
+        "Trots (7%)",
+        "Verwend (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-03",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirterig (29%)",
+        "Baasachtig (28%)",
+        "Rebels (20%)",
+        "Melodramatisch (18%)",
+        "Verwend (5%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-03",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirterig (29%)",
+        "Bazig (28%)",
+        "Rebels (20%)",
+        "Melodramatisch (18%)",
+        "Verwend (5%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-05",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Chagrijnig (53%)",
+        "Baasachtig (47%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-05",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Chagrijnig (53%)",
+        "Bazig (47%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Boos (84%)",
+        "Bang (16%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-surprised",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Verbaasd (100%)",
+        "Boos (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-surprised",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Verrast (100%)",
+        "Boos (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-06",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Verbaasd (53%)",
+        "Boos (47%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/random-06",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Verrast (53%)",
+        "Boos (47%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blauwe ogen-Groene ogen (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Hartvormig (25%)",
+        "Licht: Ovaal, Vierkant, Langwerpig, Diamant (17%/16%/14%/13%)",
+        "",
+        "Niet zoals: Rond, Peer (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Vrouw (95%)",
+        "Man (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Geen haar gevonden"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Losjes gekrulde afro (82% Afro / 18% Krullend)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Dikke wenkbrauwen (66%)"
+      ]
+    }
+  ]
+}

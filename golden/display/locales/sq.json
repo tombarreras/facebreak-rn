@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "locale": "sq",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Amerika e Veriut (37%)",
+        "Amerika Qendrore dhe Jugore (17%)",
+        "Afrika e Veriut dhe Lindja e Mesme (14%)",
+        "Azia Juglindore (Vietnami, Kamboxhia, Tailanda, Indonezia) (12%)",
+        "India e Veriut (11%)",
+        "Europa Jugore (Spanja, Italia, Greqia dhe Ballkani) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Mosha e dukshme: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Adhurues (88%)",
+        "E sjellshme (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adhurues (88%)",
+        "I sjellshëm (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Engjëllore (68%)",
+        "Pasionante (22%)",
+        "Shpirti i Lirë (6%)",
+        "Adhurues (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Engjëllor (68%)",
+        "Pasional (22%)",
+        "Shpirti i Lirë (6%)",
+        "Adhurues (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-04",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Dhembshur (92%)",
+        "Shpirti i Lirë (8%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtes (29%)",
+        "Melodramatike (19%)",
+        "Dembele (16%)",
+        "E ngacmuar (15%)",
+        "E egër (8%)",
+        "Krenare (7%)",
+        "E përkëdhelur (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtes (29%)",
+        "Melodramatik (19%)",
+        "Dembele (16%)",
+        "I ngacmuar (15%)",
+        "I egër (8%)",
+        "Krenar (7%)",
+        "I përkëdhelur (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "E hutuar (55%)",
+        "Pa frenim (35%)",
+        "E egër (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "I hutuar (55%)",
+        "Pa frenim (35%)",
+        "I egër (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "E panjohur"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "E zemëruar (84%)",
+        "E frikësuar (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "I zemëruar (84%)",
+        "I frikësuar (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "E zemëruar (56%)",
+        "E frikësuar (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "I zemëruar (56%)",
+        "I frikësuar (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "E panjohur"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blu-Gjelbër (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Zemra (25%)",
+        "Për pak: Oval, Katror, Gjatë, Diamant (17%/16%/14%/13%)",
+        "",
+        "Ndryshe nga: Rreth, Dardhë (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Femër (95%)",
+        "Mashkull (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Asnjë flok i zbuluar"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro me onde të lirshme (82% Afro / 18% Kacurrela)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Vetulla të trasha (66%)"
+      ]
+    }
+  ]
+}

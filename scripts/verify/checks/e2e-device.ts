@@ -19,10 +19,50 @@ export interface E2eDriver {
   startRecording(attemptDir: string): Recording;
   /** Called once before a flow's retry, e.g. to wait for a device that went offline (010 A-38). */
   beforeRetry?(): Promise<void>;
+  /** Called before every flow attempt, e.g. to clear a system dialog covering the app (008 A-53). */
+  beforeAttempt?(): Promise<void>;
   /** Environment for maestro (for example ANDROID_SERIAL). */
   readonly maestroEnv?: NodeJS.ProcessEnv;
   /** The device's memory page size in bytes (`getconf PAGE_SIZE`), or undefined if unreadable. */
   pageSize?(): Promise<number | undefined>;
+  /** Applies a flow's `# device-setup:` header before it runs (008 T096). */
+  applyDeviceSetup?(setup: DeviceSetup): Promise<void>;
+  /** Undoes {@link applyDeviceSetup} after the flow, whatever its outcome. */
+  resetDeviceSetup?(setup: DeviceSetup): Promise<void>;
+}
+
+/**
+ * A flow's device state outside the app (008 contracts/test-launch.md § locale-hebrew-per-app): a
+ * header line `# device-setup: app-locales=he` sets the app's per-app language before the flow, as a
+ * user would in system settings, and resets it afterwards.
+ */
+export interface DeviceSetup {
+  /** Per-app language list, comma-separated BCP 47 tags. */
+  readonly appLocales?: readonly string[];
+}
+
+const DEVICE_SETUP_LINE = /^#\s*device-setup:(.*)$/m;
+const SETUP_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+
+/** The `# device-setup:` header of a flow's text, or undefined without one. Throws on an unknown key. */
+export function parseDeviceSetup(text: string): DeviceSetup | undefined {
+  const line = DEVICE_SETUP_LINE.exec(text)?.[1];
+  if (line === undefined) return undefined;
+  let appLocales: string[] | undefined;
+  for (const pair of line.trim().split(/\s+/).filter(Boolean)) {
+    const [key, value = ''] = pair.split('=', 2);
+    if (key !== 'app-locales') throw new Error(`device-setup: unknown key "${key ?? ''}" (known: app-locales)`);
+    const tags = value.split(',').filter(Boolean);
+    if (tags.length === 0 || !tags.every((t) => SETUP_TAG.test(t))) throw new Error(`device-setup: app-locales needs locale tags (got "${value}")`);
+    appLocales = tags;
+  }
+  if (!appLocales) throw new Error('device-setup: the header names no setting');
+  return { appLocales };
+}
+
+/** The device setup of a flow file. */
+export function flowDeviceSetup(flowPath: string): DeviceSetup | undefined {
+  return parseDeviceSetup(readFileSync(flowPath, 'utf8'));
 }
 
 export interface E2eCheckOptions {
@@ -127,18 +167,31 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
         run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
         startRecording: (dir) => driver.startRecording(dir),
         ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
+        ...(driver.beforeAttempt ? { beforeAttempt: () => driver.beforeAttempt?.() ?? Promise.resolve() } : {}),
         timeoutMs: flowTimeoutMs(platform),
         ...(extraArgs.length > 0 ? { extraArgs } : {}),
       };
     };
-    for (const [index, flow] of flows.entries()) outcomes.push(await runFlow(flow, platformDir, flowDeps(index)));
+    /** Runs a flow inside its device setup; the setup is reset even when the flow fails. */
+    const runWithSetup = async (flow: string, deps: FlowRunnerDeps): Promise<FlowOutcome> => {
+      const setup = flowDeviceSetup(flow);
+      if (!setup) return runFlow(flow, platformDir, deps);
+      ctx.log(`[e2e-${platform}] device setup for ${flow}: app-locales=${setup.appLocales?.join(',') ?? ''}\n`);
+      if (driver.applyDeviceSetup) await driver.applyDeviceSetup(setup);
+      try {
+        return await runFlow(flow, platformDir, deps);
+      } finally {
+        if (driver.resetDeviceSetup) await driver.resetDeviceSetup(setup);
+      }
+    };
+    for (const [index, flow] of flows.entries()) outcomes.push(await runWithSetup(flow, flowDeps(index)));
     // 005 A-37: a flow whose every attempt failed only because Maestro lost the device gets one more
     // attempt after the other flows, once the device has recovered. Its steps must still pass.
     for (const [index, outcome] of outcomes.entries()) {
       if (outcome.status !== 'fail' || !outcome.deviceLost) continue;
       if (driver.beforeRetry) await driver.beforeRetry();
       const flow = flows[index] ?? '';
-      const deferred = await runFlow(flow, platformDir, { ...flowDeps(index), firstAttempt: outcome.attempts + 1, attempts: 1 });
+      const deferred = await runWithSetup(flow, { ...flowDeps(index), firstAttempt: outcome.attempts + 1, attempts: 1 });
       const timings = [...outcome.timings, ...deferred.timings];
       outcomes[index] =
         deferred.status === 'fail'

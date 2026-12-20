@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "uk",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Північна Америка (37%)",
+        "Центральна та Південна Америка (17%)",
+        "Північна Африка та Близький Схід (14%)",
+        "Південно-Східна Азія (В'єтнам, Камбоджа, Таїланд, Індонезія) (12%)",
+        "Північна Індія (11%)",
+        "Південна Європа (Іспанія, Італія, Греція та Балкани) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Видимий вік: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Чарівна (88%)",
+        "Добра (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Чарівний (88%)",
+        "Добрий (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Янгольська (68%)",
+        "Пристрасна (22%)",
+        "Вільна духом (6%)",
+        "Чарівна (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Янгольський (68%)",
+        "Пристрасний (22%)",
+        "Вільний духом (6%)",
+        "Чарівний (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Невідомо"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Фліртуюча (29%)",
+        "Мелодраматична (19%)",
+        "Лінива (16%)",
+        "Роздратована (15%)",
+        "Дика (8%)",
+        "Горда (7%)",
+        "Розпещена (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Фліртуючий (29%)",
+        "Мелодраматичний (19%)",
+        "Лінивий (16%)",
+        "Сварливий (15%)",
+        "Дикий (8%)",
+        "Гордовитий (7%)",
+        "Розбалуваний (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Спантеличена (55%)",
+        "Невгамовна (35%)",
+        "Дика (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Заплутаний (55%)",
+        "Невпинний (35%)",
+        "Дикий (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Невідомо"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Зла (84%)",
+        "Перелякана (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Злий (84%)",
+        "Наляканий (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Зла (56%)",
+        "Перелякана (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Злий (56%)",
+        "Наляканий (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Невідомо"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Сині-Зелені (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Серцевий (25%)",
+        "Трохи: Овальний, Квадратний, Подовжений, Діамантовий (17%/16%/14%/13%)",
+        "",
+        "Не схоже: Круглий, Грушовидний (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Жіночий (95%)",
+        "Чоловічий (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Волосся не виявлено"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Слабо кучеряве афро (82% Афро / 18% Кучеряве)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Густі брови (66%)"
+      ]
+    }
+  ]
+}

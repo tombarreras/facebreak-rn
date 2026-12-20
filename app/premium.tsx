@@ -4,19 +4,21 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 
+import type { Localization } from '@facebreak/core';
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
 import { FrameSourceErrorScreen } from '../src/ui/FrameSourceErrorScreen';
+import { useLocalization } from '../src/ui/localization/use-localization';
 import { createPremiumEnvironment } from '../src/ui/premium/premium-environment';
 import type { PremiumRouteEnvironment } from '../src/ui/premium/PremiumRoute';
 import { PremiumRoute } from '../src/ui/premium/PremiumRoute';
 
 type Startup = { readonly kind: 'premium'; readonly env: PremiumRouteEnvironment } | { readonly kind: 'error'; readonly message: string };
 
-function startup(): Startup {
+function startup(localization: Localization): Startup {
   try {
     const variant = appVariant();
-    return { kind: 'premium', env: createPremiumEnvironment(readLaunchConfig(variant), variant) };
+    return { kind: 'premium', env: createPremiumEnvironment(readLaunchConfig(variant), variant, localization) };
   } catch (error) {
     return { kind: 'error', message: error instanceof Error ? error.message : String(error) };
   }
@@ -25,7 +27,8 @@ function startup(): Startup {
 export default function Premium() {
   const params = useLocalSearchParams<{ from?: string }>();
   const router = useRouter();
-  const state = useMemo(() => startup(), []);
+  const localization = useLocalization();
+  const state = useMemo(() => startup(localization), [localization]);
   const [focused, setFocused] = useState(true);
   useFocusEffect(
     useCallback(() => {

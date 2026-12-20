@@ -179,3 +179,22 @@ describe('useShare', () => {
     expect(clear).toHaveBeenCalledTimes(10);
   });
 });
+
+// 008 FR-024, US4 AC1-2 (tasks T087): the exception text goes to the local developer log only.
+describe('useShare errors (008 FR-024)', () => {
+  it('logs a compose or hand-off failure locally and exposes only the failure count', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { hook, composes, handOffs } = await setup();
+    await step(() => hook.result.current.share(SNAPSHOT));
+    await step(() => composes[0]?.reject(new Error('java.io.IOException: boom')));
+    expect(hook.result.current.failedNotice).toBe(1);
+    await step(() => hook.result.current.share(SNAPSHOT));
+    await step(() => composes[1]?.resolve(path(2)));
+    await step(() => handOffs[0]?.reject(new Error('java.io.IOException: boom')));
+    expect(hook.result.current.failedNotice).toBe(2);
+    const logged = warn.mock.calls.map((c) => String(c[0]));
+    expect(logged.filter((l) => l.startsWith('[facebreak:share]') && l.includes('java.io.IOException: boom'))).toHaveLength(2);
+    expect(JSON.stringify(hook.result.current)).not.toContain('boom');
+    warn.mockRestore();
+  });
+});

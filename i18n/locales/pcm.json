@@ -1,0 +1,5665 @@
+{
+  "locale": "pcm",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-b+pcm"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Version {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "analysis.unavailable": {
+      "value": "Check no dey available",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Pick picture from gallery",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Select Image From Gallery"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "bar.live": {
+      "value": "Live camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "bar.share": {
+      "value": "Share di result",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Share Results"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "bar.takePicture": {
+      "value": "Snap picture",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Take Picture"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "camera.none": {
+      "value": "Camera no dey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Camera no dey"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Camera no dey available",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Age",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Age"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.ancestry": {
+      "value": "Ancestry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Ancestry"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.character": {
+      "value": "Character",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Character"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.character-flaws": {
+      "value": "Character Flaws",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Character Flaws"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.emotions": {
+      "value": "Emotions",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emotions"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.eye-color": {
+      "value": "Eye Color",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Eye Color"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.face-shape": {
+      "value": "Face Shape",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Face Shape"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.gender": {
+      "value": "Gender",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Gender"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.hair-color": {
+      "value": "Hair Color",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Hair Color"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.hair-style": {
+      "value": "Hair Style",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Hair Style"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "classifier.physical-features": {
+      "value": "Physical Features",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Physical Features"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "common.back": {
+      "value": "Back",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "common.tryAgain": {
+      "value": "Try again",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "error.startup": {
+      "value": "FaceBreak no fit start. Close di app and open am again.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Na guess from face, e no be DNA test.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Na for fun only! FaceBreak get mad confidence and e no be science at all.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Free version. Open Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "indicator.pending": {
+      "value": "Premium purchase dey pending. Open Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium version. Open Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "lens.back": {
+      "value": "Back camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "lens.front": {
+      "value": "Front camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "lens.switch": {
+      "value": "Change di camera",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Switch Camera View"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "licenses.components": {
+      "value": "Open source components",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "licenses.credits": {
+      "value": "Credits",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "licenses.version": {
+      "value": "Version {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "licenses.viewSource": {
+      "value": "See di source",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "No face dey show",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Camera access don off, so live check no fit work. To on am, allow FaceBreak make e use camera for Settings.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Camera access don off, so live check no fit work. To on am, allow FaceBreak make e use camera for Settings. You still fit check photo from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Open settings",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "permission.denied.askAgain": {
+      "value": "Ask again",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "permission.denied.body": {
+      "value": "Camera access don off, so live check no fit work.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Camera access don off, so live check no fit work. You still fit check photo from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "You still fit check photo from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak dey use your camera take check face live. Di check dey happen for dis device: dem no dey upload or keep any picture at all.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Continue",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "permission.explain.title": {
+      "value": "Camera access",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak dey use di camera take check face live for dis device. Pictures no dey ever comot from your phone.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "E go open di list of classifiers",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Classifier",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Back",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Back"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "premium.description.free": {
+      "value": "Upgrade make you open two extra classifiers wey sweet well well: Ancestry and Character Flaws!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Better tins dey wait you as your payment or approval don pass!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "You be elite patron, best of di best of di best! Of di best!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "You be elite patron, best of di best of di best! Of di best!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "We dey connect to di store…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Your purchase dey wait for payment or approval.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "You don already get Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Di store no dey available now.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium no dey active for dis store account again.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium no dey active for dis store account again, so FaceBreak don change to {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "You don already get Premium, and we don restore am.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Di purchase don cancel.",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Purchase canceled."
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.declined": {
+      "value": "Di payment no go through. Check your payment method for di store, then try again.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "We no fit finish di purchase. Abeg try again.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Your purchase still dey pending. E go finish as payment or approval don pass.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Welcome to Premium! Ancestry and Character Flaws don open now.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Purchase no dey available for dis device now. Abeg try again later.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "We no fit confirm di purchase. Try Restore purchases or contact support through di store.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Your Premium purchase wey dey pending no go through.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "E no dey available",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Unavailable"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.description": {
+      "value": "E dey open di Ancestry and Character Flaws classifiers. You buy am once, e be your own forever.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Oya buy Premium!",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Purchase Premium!"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "premium.restore": {
+      "value": "Restore purchases",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "We don restore your Premium purchase.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "We no see any Premium purchase before for di account wey sign in for di store.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "We no fit reach di store. Abeg try again later.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "We dey check your purchase…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "You dey use di Free version",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "You dey use di Free version"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Your Premium purchase dey pending",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Your Premium purchase dey pending"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "You dey use di Premium version",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "You dey use di Premium version"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Privacy questions: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Contact",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "privacy.network.body": {
+      "value": "Na only di buy and restore service of your app store (Google Play or App Store) dey use network, and na di store dey run am under im own privacy policy. Na di store or di system dey show review requests.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "How we dey use network",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak no get ads, analytics or tracking. E no dey gather or sell any data about you.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "No ads, no analytics, no tracking",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak dey check face for your device. Photos, camera frames and results no dey ever comot from your device, unless you choose to share one result. When you dey share, na you go choose di app wey go collect di picture.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Your photos dey stay for your device",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Di camera na only to classify face for your device. You dey pick photos with di system photo picker, wey dey give FaceBreak only di photo wey you pick; FaceBreak no dey ask to enter your photo library.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Permissions",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "privacy.stored.body": {
+      "value": "Your settings, di last classifier wey you pick, when di app last ask for review, your Premium status, and temporary pictures wey dey delete by demself. If you uninstall FaceBreak, everytin go comot.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Wetin we dey keep for your device",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Privacy notice",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "privacy.translationNote": {
+      "value": "We give dis translation make e easy for you. If e no gree with di English notice, na di English notice we go follow.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Last update na {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "See am online",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Apparent age: {age} years ({min} to {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Apparent age:",
+          "years",
+          "to"
+        ]
+      },
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "result.age.single": {
+      "value": "Apparent age: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Apparent age:"
+        ]
+      },
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Central and South America",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Central and South America"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_china": {
+      "value": "China",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "China"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_east_africa": {
+      "value": "East Africa (Somalia, Kenya, Ethiopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "East Africa (Somalia, Kenya, Ethiopia, Eritrea)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_england": {
+      "value": "England",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "England"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_ireland": {
+      "value": "Ireland, Scotland and Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ireland, Scotland and Wales"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japan and Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japan and Korea"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_north_africa": {
+      "value": "North Africa and the Middle East",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "North Africa and the Middle East"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_north_america": {
+      "value": "North America",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "North America"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_north_india": {
+      "value": "North India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "North India"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynesia"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavia"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_south_india": {
+      "value": "South India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "South India"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Southern Europe (Spain, Italy, Greece and the Balkans)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Southern Europe (Spain, Italy, Greece and the Balkans)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_west_africa": {
+      "value": "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.ancestry_western_europe": {
+      "value": "Western Europe (France and Germany)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Western Europe (France and Germany)"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.apparent_age": {
+      "value": "Di age wey e resemble:",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Apparent age:"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.character_adorable_feminine": {
+      "value": "Adorable",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Adorable"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_adorable_masculine": {
+      "value": "Adorable",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Adorable"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_angelic_feminine": {
+      "value": "Angelic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Angelic"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_angelic_masculine": {
+      "value": "Angelic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Angelic"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Classically Beautiful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Classically Beautiful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Classically Beautiful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Classically Beautiful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Compassionate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Compassionate"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Compassionate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Compassionate"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_creative_feminine": {
+      "value": "Creative",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Creative"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_creative_masculine": {
+      "value": "Creative",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Creative"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Free Spirited",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Free Spirited"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Free Spirited",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Free Spirited"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_honest_feminine": {
+      "value": "Honest",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Honest"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_honest_masculine": {
+      "value": "Honest",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Honest"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_kind_feminine": {
+      "value": "Kind",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Kind"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_kind_masculine": {
+      "value": "Kind",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Kind"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Naturally Beautiful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Naturally Beautiful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Naturally Beautiful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Naturally Beautiful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_passionate_feminine": {
+      "value": "Passionate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Passionate"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_passionate_masculine": {
+      "value": "Passionate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Passionate"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Resourceful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Resourceful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Resourceful",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Resourceful"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_responsible_feminine": {
+      "value": "Responsible",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Responsible"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_responsible_masculine": {
+      "value": "Responsible",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Responsible"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_rugged_feminine": {
+      "value": "Rugged",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Rugged"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_rugged_masculine": {
+      "value": "Rugged",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Rugged"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_strong_feminine": {
+      "value": "Strong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Strong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_strong_masculine": {
+      "value": "Strong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Strong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Virtuous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Virtuous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Virtuous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Virtuous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_wise_feminine": {
+      "value": "Wise",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Wise"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.character_wise_masculine": {
+      "value": "Wise",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Wise"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.classification_unknown": {
+      "value": "Unknown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Unknown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Angry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Angry"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Angry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Angry"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Disgusted",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Disgusted"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Disgusted",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Disgusted"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Happy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Happy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Happy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Happy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Sad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Sad"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Sad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Sad"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Scared",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Scared"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Scared",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Scared"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Serious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Serious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Serious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Serious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Silly",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Silly"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Silly",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Silly"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Stern",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Stern"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Stern",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Stern"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Surprised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Surprised"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Surprised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Surprised"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Suspicious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Suspicious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Suspicious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Suspicious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "No eyes detected",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "No eyes detected"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Green",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Green"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Grey"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Pure Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Pure Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Pure Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Pure Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Pure Green",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Pure Green"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Pure Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Pure Grey"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Trace of Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Trace of Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Trace of Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Trace of Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Trace of Green",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Trace of Green"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Trace of Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Trace of Grey"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_diamond": {
+      "value": "Diamond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Diamond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_heart": {
+      "value": "Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_oblong": {
+      "value": "Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_oval": {
+      "value": "Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_pear": {
+      "value": "Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_round": {
+      "value": "Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly": {
+      "value": "Slightly",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Slightly"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Slightly Diamond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Slightly Diamond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Slightly Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Slightly Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Slightly Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Slightly Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Slightly Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Slightly Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Slightly Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Slightly Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Slightly Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Slightly Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Slightly Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Slightly Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_square": {
+      "value": "Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Strong Diamond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Strong Diamond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Strong Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Strong Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Strong Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Strong Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Strong Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Strong Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Strong Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Strong Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_round": {
+      "value": "Strong Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Strong Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_strong_square": {
+      "value": "Strong Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Strong Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unknown": {
+      "value": "Unknown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Unknown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike": {
+      "value": "Unlike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Unlike"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Unlike Diamond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Unlike Diamond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Unlike Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Unlike Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Unlike Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Unlike Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Unlike Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Unlike Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Unlike Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Unlike Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Unlike Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Unlike Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Unlike Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Unlike Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Very Strong Diamond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Very Strong Diamond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Very Strong Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Very Strong Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Very Strong Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Very Strong Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Very Strong Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Very Strong Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Very Strong Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Very Strong Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Very Strong Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Very Strong Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Very Strong Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Very Strong Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Very Unlike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Very Unlike"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Very Unlike Heart",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Very Unlike Heart"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Very Unlike Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Very Unlike Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Very Unlike Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Very Unlike Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Very Unlike Pear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Very Unlike Pear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Very Unlike Round",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Very Unlike Round"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Very Unlike Square",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Very Unlike Square"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Anxious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Anxious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Anxious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Anxious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Bossy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Bossy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Bossy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Bossy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Cantankerous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Cantankerous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Cantankerous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Cantankerous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Confused",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Confused"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Confused",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Confused"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirty"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirty"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Grumpy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Grumpy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Grumpy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Grumpy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsive",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsive"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsive",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsive"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Irritating",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Irritating"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Irritating",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Irritating"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Lazy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Lazy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Lazy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Lazy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatic"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatic"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompous"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Proud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Proud"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Proud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Proud"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Rebellious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Rebellious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Rebellious",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Rebellious"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Spoiled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Spoiled"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Spoiled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Spoiled"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Uninhibited",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Uninhibited"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Uninhibited",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Uninhibited"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Vain",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Vain"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Vain",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Vain"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Wild",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Wild"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Wild",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Wild"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.gender_female_feminine": {
+      "value": "Female",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Female"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.gender_female_masculine": {
+      "value": "Female",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Female"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.gender_male_feminine": {
+      "value": "Male",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Male"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.gender_male_masculine": {
+      "value": "Male",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Male"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_and": {
+      "value": "and",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "and"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Auburn Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Auburn Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_black": {
+      "value": "Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blond": {
+      "value": "Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blue": {
+      "value": "Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blue_black": {
+      "value": "Blue-Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Blue-Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Bright Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Bright Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Bright Golden Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Bright Golden Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_bright_red": {
+      "value": "Bright Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Bright Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Bright Red-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Bright Red-Orange"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Brilliant Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Brilliant Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Brilliant Red-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Brilliant Red-Orange"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Brilliant Strawberry Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Brilliant Strawberry Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_brown": {
+      "value": "Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Cinnamon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Cinnamon"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Crimson Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Crimson Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Dark Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Dark Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Dark Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Dark Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Dark Golden Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Dark Golden Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Dark Honey Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Dark Honey Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Dark Neon Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Dark Neon Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Dark Pink",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Dark Pink"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Dark Purple",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Dark Purple"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_dark_red": {
+      "value": "Dark Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Dark Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Deep Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Deep Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Deep Brown-Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Deep Brown-Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Deep Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Deep Orange"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_deep_red": {
+      "value": "Deep Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Deep Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Flaming Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Flaming Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Golden Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Golden Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Golden Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Golden Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Grayish White",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Grayish White"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_green": {
+      "value": "Green",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Green"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_grey": {
+      "value": "Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Grey"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_hint_of": {
+      "value": "Hint of:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Hint of:"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Honey Yellow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Honey Yellow"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_blond": {
+      "value": "Light Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Light Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_brown": {
+      "value": "Light Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Light Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Light Golden Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Light Golden Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_grey": {
+      "value": "Light Grey",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Light Grey"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_red": {
+      "value": "Light Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Light Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Light Yellow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Light Yellow"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Light Yellow Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Light Yellow Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Maroon Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Maroon Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Medium Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Medium Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Midnight Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Midnight Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_natural_red": {
+      "value": "Natural Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Natural Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neon Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neon Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "No hair detected",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "No hair detected"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_orange": {
+      "value": "Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Orange"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_pink": {
+      "value": "Pink",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Pink"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinum Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinum Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Plum Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Plum Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_pure_black": {
+      "value": "Pure Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Pure Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_purple": {
+      "value": "Purple",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Purple"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Raspberry Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Raspberry Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_red": {
+      "value": "Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_red_brown": {
+      "value": "Red Brown",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Red Brown"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_red_orange": {
+      "value": "Red-Orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Red-Orange"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Salt and Pepper",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Salt and Pepper"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Strawberry Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Strawberry Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_touch_of": {
+      "value": "Touch of",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Touch of"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Trace of",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Trace of"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_true_blond": {
+      "value": "True Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "True Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_true_red": {
+      "value": "True Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "True Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_violet_black": {
+      "value": "Violet Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Violet Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_white": {
+      "value": "White",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "White"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "with a hint of",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "with a hint of"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_yellow": {
+      "value": "Yellow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Yellow"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Yellow Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Yellow Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob with Curl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob with Curl"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Braided Pig Tails",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Braided Pig Tails"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_braids": {
+      "value": "Braids",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Braids"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Buzz Cut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Buzz Cut"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_curly": {
+      "value": "Curly",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Curly"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Curly Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Curly Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Curly Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Curly Mohawk"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Curly Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Curly Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Curly Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Curly Pixie"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Hair Bun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Hair Bun"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_hairless": {
+      "value": "Bald",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Bald"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Head Covered",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Head Covered"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Long Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Long Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Long Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Long Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Long, Curly Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Long, Curly Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Long Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Long Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Long Hair with Curl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Long Hair with Curl"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Long Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Long Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Long, Thin Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Long, Thin Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Loosely-Curled Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Loosely-Curled Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Loosely-Curled Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Loosely-Curled Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Medium Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Medium Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Medium-Length Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Medium-Length Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Medium-Length, Curly Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Medium-Length, Curly Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Medium-Length Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Medium-Length Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Medium-Long Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Medium-Long Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Medium-Length Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Medium-Length Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Pig Tails",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Pig Tails"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Shaved or Balding",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Shaved or Balding"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Short Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Short Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Short Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Short Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Short, Curly Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Short, Curly Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Short Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Short Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Short Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Short Mullet"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Short, Thin Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Short, Thin Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Thick Braids",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Thick Braids"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Thin Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Thin Afro"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Thin, Curly Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Thin, Curly Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Thin, Medium-Length Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Thin, Medium-Length Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Thin, Short Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Thin, Short Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Tightly-Curled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Tightly-Curled"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Tousled Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Tousled Bob"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Tousled Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Tousled Pixie"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Very Short Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Very Short Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Medium-Length Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Medium-Length Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Short Hair",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Short Hair"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_acne": {
+      "value": "Acne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Acne"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Baseball Cap",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Baseball Cap"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_beard": {
+      "value": "Beard",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Beard"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Clear",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Clear"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Cowboy Hat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Cowboy Hat"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Dark Lips",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Dark Lips"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Dimples",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Dimples"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Earrings",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Earrings"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Freckles",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Freckles"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Full Lips",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Full Lips"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Glasses",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Glasses"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Goatee",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Goatee"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_hat": {
+      "value": "Hat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Hat"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Headscarf",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Headscarf"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_mask": {
+      "value": "Mask",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Mask"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Medium Eyebrows",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Medium Eyebrows"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Moustache",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Moustache"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "No Eyebrows",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "No Eyebrows"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "No physical features detected",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "No physical features detected"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Pink Lips",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Pink Lips"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Red Lips",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Red Lips"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Stubble",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Stubble"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Sunglasses",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Sunglasses"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Thick Eyebrows",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Thick Eyebrows"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Thin Eyebrows",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Thin Eyebrows"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.to": {
+      "value": "to",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "to"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.years": {
+      "value": "years",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "years"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.about.title": {
+      "value": "About FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Put full number of seconds from 1 reach 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Number of seconds to analyze di live video of di face. Large numbers dey give more stable results, small numbers dey update more often.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Number of seconds to analyze di live video of di face. Large numbers dey give more stable results, small numbers dey update more often."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Analysis time",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Analysis time"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# second} other {# seconds}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.boxColor.summary": {
+      "value": "Color of di rectangle wey surround di face",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Color of di rectangle wey surround di face"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Color for di box",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Rectangle color"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Put number from 1 reach 20, wey get only one number after di decimal point.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Line width of di rectangle wey surround di face",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Line width of di rectangle wey surround di face"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "How thick di box line be",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Rectangle line width"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "settings.color.black": {
+      "value": "Black",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Black"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.blue": {
+      "value": "Blue",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Blue"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.cyan": {
+      "value": "Cyan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyan"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.darkGray": {
+      "value": "Dark Gray",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Dark Gray"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.green": {
+      "value": "Green",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Green"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.lightGray": {
+      "value": "Light Gray",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Light Gray"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Red",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Red"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.transparent": {
+      "value": "Transparent",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Transparent"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.white": {
+      "value": "White",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "White"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.yellow": {
+      "value": "Yellow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Yellow"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.dialog.cancel": {
+      "value": "Cancel",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Font color wey AI go use for di face analysis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Font color wey AI go use for di face analysis"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Font color",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Font color"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.fontSize.large": {
+      "value": "Large",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Large"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.fontSize.medium": {
+      "value": "Medium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Medium"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.fontSize.small": {
+      "value": "Small",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Small"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.fontSize.summary": {
+      "value": "Font size wey AI go use for di face analysis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Font size wey AI go use for di face analysis"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Font size",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Font size"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Extra Large",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Extra Large"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Extra Small",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Extra Small"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "About",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.group.detection": {
+      "value": "Face Detection",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Face Detection"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.group.display": {
+      "value": "Display",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Display"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.group.prediction": {
+      "value": "Prediction",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Prediction"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.group.premium": {
+      "value": "Premium Status",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Premium Status"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.group.privacy": {
+      "value": "Privacy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privacy"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.inAppReview.summary": {
+      "value": "Allow dis app to ask you for review if you never do am before",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Allow dis app to ask you for review if you never do am before"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "In-App review",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "In-App review"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.licenses.summary": {
+      "value": "All di free cool things wey make dis app possible",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "All di free cool things wey make dis app possible"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Di open source licenses",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Open Source Licenses"
+        ]
+      },
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "settings.open": {
+      "value": "Settings",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Slow but super accurate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Slow but super accurate"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Fast and sharp",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Fast and sharp"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "To fast and accurate or slow and super accurate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "To fast and accurate or slow and super accurate"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Performance Mode",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Performance Mode"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Privacy notice",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.title": {
+      "value": "Settings",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Settings"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "share.chooserTitle": {
+      "value": "Send am give…",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Send to…"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "share.failed": {
+      "value": "No fit share image",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "No fit share image"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} prediction wey {logo} bring come for you",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "prediction brought to you by"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Cancel",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "still.loading": {
+      "value": "We dey open di photo…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "We no see any face. Try zoom in or pick another photo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "We no fit open dis picture.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Close",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Close"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    }
+  }
+}

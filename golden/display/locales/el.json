@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "el",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Βόρεια Αμερική (37%)",
+        "Κεντρική και Νότια Αμερική (17%)",
+        "Βόρεια Αφρική και Μέση Ανατολή (14%)",
+        "Νοτιοανατολική Ασία (Βιετνάμ, Καμπότζη, Ταϊλάνδη, Ινδονησία) (12%)",
+        "Βόρεια Ινδία (11%)",
+        "Νότια Ευρώπη (Ισπανία, Ιταλία, Ελλάδα και Βαλκάνια) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Φαίνεται να είναι ηλικίας: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Αξιολάτρευτο (88%)",
+        "Καλοσυνάτο (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Αξιολάτρευτος (88%)",
+        "Ευγενικός (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Αγγελικό (68%)",
+        "Παθιασμένο (22%)",
+        "Ελεύθερο πνεύμα (6%)",
+        "Αξιολάτρευτο (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Αγγελικός (68%)",
+        "Παθιασμένος (22%)",
+        "Ελεύθερος πνευματικά (6%)",
+        "Αξιολάτρευτος (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Άγνωστο"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Φλερτ (29%)",
+        "Μελοδραματικό (19%)",
+        "Τεμπέλικο (16%)",
+        "Κακότροπο (15%)",
+        "Άγριο (8%)",
+        "Περήφανο (7%)",
+        "Κακομαθημένο (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Φλερτ (29%)",
+        "Μελοδραματικός (19%)",
+        "Τεμπέλης (16%)",
+        "Εκνευριστικός (15%)",
+        "Άγριος (8%)",
+        "Υπερήφανος (7%)",
+        "Κακομαθημένος (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Συγχυσμένο (55%)",
+        "Ανεμπόδιστο (35%)",
+        "Άγριο (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Μπερδεμένος (55%)",
+        "Ανεμπόδιστος (35%)",
+        "Άγριος (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Άγνωστο"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Θυμωμένο (84%)",
+        "Φοβισμένο (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Θυμωμένος (84%)",
+        "Φοβισμένος (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Θυμωμένο (56%)",
+        "Φοβισμένο (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Θυμωμένος (56%)",
+        "Φοβισμένος (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Άγνωστο"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Μπλε-Πράσινα (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Καρδιά (25%)",
+        "Ελαφρώς: Οβάλ, Τετράγωνος, Επιμήκης, Διαμάντι (17%/16%/14%/13%)",
+        "",
+        "Αντίθετα: Στρογγυλός, Αχλάδι (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Γυναίκα (95%)",
+        "Άνδρας (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Δεν ανιχνεύθηκε τρίχα"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Χαλαρά σγουρό αφρό (82% Άφρο / 18% Σγουρά)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Παχιά φρύδια (66%)"
+      ]
+    }
+  ]
+}

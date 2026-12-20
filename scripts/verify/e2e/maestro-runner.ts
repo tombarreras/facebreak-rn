@@ -55,6 +55,8 @@ export interface FlowRunnerDeps {
   readonly readCommands?: (attemptDir: string) => unknown;
   /** Called once before each retry, never before the first attempt (010 A-38). */
   readonly beforeRetry?: () => Promise<void>;
+  /** Called before every attempt, after {@link beforeRetry} (008 A-53: clear a system dialog). */
+  readonly beforeAttempt?: () => Promise<void>;
   /** Number of the first attempt (default 1); a deferred retry continues the numbering (A-37). */
   readonly firstAttempt?: number;
   /** Attempts to run (default MAX_ATTEMPTS). */
@@ -122,6 +124,7 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
   for (let attempt = first; attempt <= last; attempt++) {
     const attemptDir = join(dir, `attempt-${attempt}`);
     if (attempt > first && deps.beforeRetry) await deps.beforeRetry();
+    if (deps.beforeAttempt) await deps.beforeAttempt();
     const recording = deps.startRecording(attemptDir);
     let result: CommandResult;
     const startedMs = now();

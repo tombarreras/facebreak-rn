@@ -1,0 +1,5286 @@
+{
+  "locale": "hi",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-hi"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": "। ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}। {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "वर्शन {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "विश्लेषण उपलब्ध नहीं है",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "गैलरी से छवि चुनें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "गैलरी से छवि चुनें"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "लाइव कैमरा",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "परिणाम साझा करें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "परिणाम साझा करें"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "तस्वीर लें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "तस्वीर लें"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "कोई कैमरा नहीं मिला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "कोई कैमरा नहीं मिला"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "कैमरा उपलब्ध नहीं है",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "उम्र",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "उम्र"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "वंशावली",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "वंशावली"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "चरित्र",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "चरित्र"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "चरित्र दोष",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "चरित्र दोष"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "भावनाएँ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "भावनाएँ"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "आँखों का रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "आँखों का रंग"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "मुक़ाबला आकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "मुक़ाबला आकार"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "लिंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "लिंग"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "बालों का रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "बालों का रंग"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "बालों की शैली",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "बालों की शैली"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "शारीरिक विशेषताएँ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "शारीरिक विशेषताएँ"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "पिछले",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "ठीक है",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "ठीक है"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "फिर से कोशिश करें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak शुरू नहीं हो सका। ऐप बंद करके फिर से खोलें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "चेहरे से लगाया गया अनुमान, डीएनए टेस्ट नहीं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "सिर्फ़ मनोरंजन के लिए! FaceBreak हैरान कर देने वाली हद तक आत्मविश्वासी है और बिल्कुल भी वैज्ञानिक नहीं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "मुफ़्त वर्शन। प्रीमियम खोलें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "प्रीमियम खरीदारी लंबित। प्रीमियम खोलें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "प्रीमियम वर्शन। प्रीमियम खोलें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "पीछे का कैमरा",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "सामने का कैमरा",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "कैमरा दृश्य बदलें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "कैमरा दृश्य बदलें"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "ओपन सोर्स कॉम्पोनेंट",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "आभार",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "वर्शन {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "सोर्स देखें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "कोई चेहरा नहीं मिला",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "कैमरा एक्सेस बंद है, इसलिए लाइव विश्लेषण काम नहीं कर सकता। इसे चालू करने के लिए सेटिंग्स में FaceBreak को कैमरा एक्सेस की अनुमति दें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "कैमरा एक्सेस बंद है, इसलिए लाइव विश्लेषण काम नहीं कर सकता। इसे चालू करने के लिए सेटिंग्स में FaceBreak को कैमरा एक्सेस की अनुमति दें। आप अब भी गैलरी की फ़ोटो का विश्लेषण कर सकते हैं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "सेटिंग्स खोलें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "फिर से पूछें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "कैमरा एक्सेस बंद है, इसलिए लाइव विश्लेषण काम नहीं कर सकता।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "कैमरा एक्सेस बंद है, इसलिए लाइव विश्लेषण काम नहीं कर सकता। आप अब भी गैलरी की फ़ोटो का विश्लेषण कर सकते हैं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "आप अब भी गैलरी की फ़ोटो का विश्लेषण कर सकते हैं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak चेहरों का लाइव विश्लेषण करने के लिए आपके कैमरे का उपयोग करता है। विश्लेषण इसी डिवाइस पर होता है: तस्वीरें कभी अपलोड या सेव नहीं की जातीं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "जारी रखें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "कैमरा एक्सेस",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak इस डिवाइस पर चेहरों का लाइव विश्लेषण करने के लिए कैमरे का उपयोग करता है। तस्वीरें कभी आपके फ़ोन से बाहर नहीं जातीं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "क्लासिफ़ायर की सूची खोलता है",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "क्लासिफ़ायर",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "प्रीमियम",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, प्रीमियम",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "पिछले",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "पिछले"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "अपग्रेड करें और दो शानदार अतिरिक्त क्लासिफ़ायर अनलॉक करें: वंशावली और चरित्र दोष!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "जैसे ही आपका भुगतान या मंज़ूरी पूरी होगी, शानदार चीज़ें आपका इंतज़ार कर रही हैं!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "आप एक प्रीमियम ग्राहक हैं, सबसे अच्छा ग्राहक!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "आप एक प्रीमियम ग्राहक हैं, सबसे अच्छा ग्राहक!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "स्टोर से कनेक्ट हो रहा है…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "आपकी खरीदारी भुगतान या मंज़ूरी का इंतज़ार कर रही है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "आपके पास पहले से प्रीमियम है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "स्टोर अभी उपलब्ध नहीं है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "इस स्टोर खाते पर प्रीमियम अब सक्रिय नहीं है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "इस स्टोर खाते पर प्रीमियम अब सक्रिय नहीं है, इसलिए FaceBreak ने {classifier} पर स्विच कर दिया।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "प्रीमियम पहले से आपका है, और उसे बहाल कर दिया गया है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "खरीदारी रद्द कर दी गई।",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "खरीदारी रद्द कर दी गई।"
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "भुगतान नहीं हो सका। स्टोर में अपना भुगतान तरीका जाँचें, फिर से कोशिश करें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "खरीदारी पूरी नहीं हो सकी। कृपया फिर से कोशिश करें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "आपकी खरीदारी लंबित है। भुगतान या मंज़ूरी होते ही यह पूरी हो जाएगी।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "प्रीमियम में आपका स्वागत है! वंशावली और चरित्र दोष अब अनलॉक हो गए हैं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "इस डिवाइस पर अभी खरीदारी उपलब्ध नहीं है। कृपया बाद में कोशिश करें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "खरीदारी की पुष्टि नहीं हो सकी। खरीदारी बहाल करें आज़माएँ या स्टोर के ज़रिए सहायता से संपर्क करें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "आपकी लंबित प्रीमियम खरीदारी पूरी नहीं हुई।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "उपलब्ध नहीं",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "उपलब्ध नहीं"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "वंशावली और चरित्र दोष क्लासिफ़ायर अनलॉक करता है। एक बार खरीदें, हमेशा के लिए आपका।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak प्रीमियम",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.purchase": {
+      "value": "प्रिमियम खरीदें!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "प्रिमियम खरीदें!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "खरीदारी बहाल करें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "आपकी प्रीमियम खरीदारी बहाल कर दी गई है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "स्टोर में साइन इन किए गए खाते के लिए कोई पिछली प्रीमियम खरीदारी नहीं मिली।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "स्टोर से संपर्क नहीं हो सका। कृपया बाद में कोशिश करें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "आपकी खरीदारी की जाँच हो रही है…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "आप मुफ्त संस्करण का उपयोग कर रहे हैं",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "आप मुफ्त संस्करण का उपयोग कर रहे हैं"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "आपका प्रीमियम भुगतान लंबित है",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "आपका प्रीमियम भुगतान लंबित है"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "आप प्रीमियम संस्करण का उपयोग कर रहे हैं",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "आप प्रीमियम संस्करण का उपयोग कर रहे हैं"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "प्रीमियम",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "निजता से जुड़े सवाल: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "संपर्क",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "नेटवर्क का उपयोग सिर्फ़ आपके ऐप स्टोर (Google Play या App Store) की खरीदारी और बहाली सेवा करती है, जिसे स्टोर अपनी निजता नीति के तहत चलाता है। समीक्षा के अनुरोध स्टोर या सिस्टम दिखाता है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "नेटवर्क का उपयोग",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak में कोई विज्ञापन, एनालिटिक्स या ट्रैकिंग नहीं है। यह आपके बारे में कोई डेटा इकट्ठा नहीं करता और न बेचता है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "कोई विज्ञापन, एनालिटिक्स या ट्रैकिंग नहीं",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak आपके डिवाइस पर चेहरों का विश्लेषण करता है। फ़ोटो, कैमरा फ़्रेम और नतीजे कभी आपके डिवाइस से बाहर नहीं जाते, जब तक आप कोई नतीजा शेयर करना न चुनें। शेयर करते समय इमेज पाने वाला ऐप आप खुद चुनते हैं।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "आपकी फ़ोटो आपके डिवाइस पर ही रहती हैं",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "कैमरे का उपयोग सिर्फ़ आपके डिवाइस पर चेहरों को वर्गीकृत करने के लिए होता है। फ़ोटो सिस्टम के फ़ोटो पिकर से चुनी जाती हैं, जो FaceBreak को सिर्फ़ आपकी चुनी हुई फ़ोटो देता है; FaceBreak आपकी फ़ोटो लाइब्रेरी का एक्सेस नहीं माँगता।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "अनुमतियाँ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "आपकी सेटिंग्स, आपका आखिरी चुना गया क्लासिफ़ायर, ऐप ने आखिरी बार कब समीक्षा माँगी, आपका प्रीमियम स्टेटस और अस्थायी इमेज जो अपने-आप मिट जाती हैं। FaceBreak अनइंस्टॉल करने से सब हट जाता है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "आपके डिवाइस पर क्या सेव होता है",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "निजता सूचना",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "यह अनुवाद सुविधा के लिए दिया गया है। अगर यह अंग्रेज़ी सूचना से अलग हो, तो अंग्रेज़ी सूचना ही मान्य है।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "पिछला अपडेट: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "ऑनलाइन देखें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "प्रकट उम्र: {age} साल ({min} से {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "प्रकट उम्र:",
+          "साल",
+          "से"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "प्रकट उम्र: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "प्रकट उम्र:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "मध्य और दक्षिण अमेरिका",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "मध्य और दक्षिण अमेरिका"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "चीन",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "चीन"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "पूर्वी अफ्रीका (सोमालिया, केन्या, इथियोपिया, इरिट्रिया)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "पूर्वी अफ्रीका (सोमालिया, केन्या, इथियोपिया, इरिट्रिया)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "पूर्वी यूरोप (पोलैंड, चेक गणराज्य, रोमानिया, बुल्गारिया, रूस)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "पूर्वी यूरोप (पोलैंड, चेक गणराज्य, रोमानिया, बुल्गारिया, रूस)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "इंग्लैंड",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "इंग्लैंड"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "आयरलैंड, स्कॉटलैंड और वेल्स",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "आयरलैंड, स्कॉटलैंड और वेल्स"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "जापान और कोरिया",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "जापान और कोरिया"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "उत्तरी अफ्रीका और मध्य पूर्व",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "उत्तरी अफ्रीका और मध्य पूर्व"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "उत्तरी अमेरिका",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "उत्तरी अमेरिका"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "उत्तरी भारत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "उत्तरी भारत"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "पोलिनेशिया",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "पोलिनेशिया"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "स्कैंडिनेविया",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "स्कैंडिनेविया"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "दक्षिणी भारत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "दक्षिणी भारत"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "दक्षिण-पूर्व एशिया (वियतनाम, कंबोडिया, थाईलैंड, इंडोनेशिया)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "दक्षिण-पूर्व एशिया (वियतनाम, कंबोडिया, थाईलैंड, इंडोनेशिया)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "दक्षिणी यूरोप (स्पेन, इटली, ग्रीस और बाल्कन)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "दक्षिणी यूरोप (स्पेन, इटली, ग्रीस और बाल्कन)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "पश्चिमी अफ्रीका (नाइजीरिया, घाना, कांगो, अंगोला, नामीबिया)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "पश्चिमी अफ्रीका (नाइजीरिया, घाना, कांगो, अंगोला, नामीबिया)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "पश्चिमी यूरोप (फ्रांस और जर्मनी)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "पश्चिमी यूरोप (फ्रांस और जर्मनी)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "प्रकट उम्र:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "प्रकट उम्र:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "प्यारा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "प्यारा"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "प्रिय",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "प्रिय"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "देवदूत जैसा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "देवदूत जैसा"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "स्वर्गीय",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "स्वर्गीय"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "क्लासिक रूप से सुंदर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "क्लासिक रूप से सुंदर"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "क्लासिक रूप से सुंदर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "क्लासिक रूप से सुंदर"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "दयालु",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "दयालु"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "दयालु",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "दयालु"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "रचनात्मक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "रचनात्मक"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "रचनात्मक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "रचनात्मक"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "स्वतंत्र आत्मा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "स्वतंत्र आत्मा"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "स्वतंत्र विचारों वाला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "स्वतंत्र विचारों वाला"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "ईमानदार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "ईमानदार"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "ईमानदार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "ईमानदार"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "दयालु",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "दयालु"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "दयालु",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "दयालु"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "स्वाभाविक रूप से सुंदर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "स्वाभाविक रूप से सुंदर"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "स्वाभाविक रूप से सुंदर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "स्वाभाविक रूप से सुंदर"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "उत्साही",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "उत्साही"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "उत्साही",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "उत्साही"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "समझदार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "समझदार"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "संसाधन संपन्न",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "संसाधन संपन्न"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "जिम्मेदार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "जिम्मेदार"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "जिम्मेदार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "जिम्मेदार"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "मजबूत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "मजबूत"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "मजबूत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "मजबूत"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "मजबूत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "मजबूत"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "शक्तिशाली",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "शक्तिशाली"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "सज्जन",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "सज्जन"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "सदगुणी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "सदगुणी"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "बुद्धिमान",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "बुद्धिमान"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "बुद्धिमान",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "बुद्धिमान"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "अज्ञात",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "अज्ञात"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "क्रोधित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "क्रोधित"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "गुस्से में",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "गुस्से में"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "घृणित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "घृणित"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "निराश",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "निराश"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "खुश",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "खुश"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "खुश",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "खुश"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "उदास",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "उदास"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "उदास",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "उदास"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "डर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "डर"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "डरा हुआ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "डरा हुआ"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "गंभीर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "गंभीर"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "गंभीर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "गंभीर"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "मूर्खतापूर्ण",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "मूर्खतापूर्ण"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "अजीब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "अजीब"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "कठोर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "कठोर"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "कठोर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "कठोर"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "आश्चर्यचकित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "आश्चर्यचकित"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "अचंभित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "अचंभित"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "संदिग्ध",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "संदिग्ध"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "संदिग्ध",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "संदिग्ध"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "नीला"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "भूरा"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "बंद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "बंद"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "हरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "हरा"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "सफेद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "सफेद"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "शुद्ध नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "शुद्ध नीला"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "शुद्ध भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "शुद्ध भूरा"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "शुद्ध हरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "शुद्ध हरा"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "शुद्ध ग्रे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "शुद्ध ग्रे"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "थोड़ा नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "थोड़ा नीला"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "थोड़ा भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "थोड़ा भूरा"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "थोड़ा हरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "थोड़ा हरा"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "थोड़ा ग्रे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "थोड़ा ग्रे"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "हीरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "हीरा"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "हृदय",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "हृदय"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "लंबा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "लंबा"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "अंडाकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "अंडाकार"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "नाशपाती",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "नाशपाती"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "गोल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "गोल"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "हल्का सा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "हल्का सा"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "हल्का हीरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "हल्का हीरा"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "हल्का दिल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "हल्का दिल"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "हल्का आयताकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "हल्का आयताकार"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "हल्का अंडाकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "हल्का अंडाकार"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "हल्का नाशपाती",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "हल्का नाशपाती"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "हल्का गोल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "हल्का गोल"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "हल्का चौकोर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "हल्का चौकोर"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "वर्गाकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "वर्गाकार"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "मजबूत हीरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "मजबूत हीरा"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "मजबूत दिल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "मजबूत दिल"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "मजबूत आयताकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "मजबूत आयताकार"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "मजबूत अंडाकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "मजबूत अंडाकार"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "मजबूत नाशपाती",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "मजबूत नाशपाती"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "मजबूत गोल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "मजबूत गोल"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "मजबूत चौकोर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "मजबूत चौकोर"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "अज्ञात",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "अज्ञात"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "अलग"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "हीरा के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "हीरा के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "दिल के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "दिल के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "आयताकार के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "आयताकार के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "अंडाकार के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "अंडाकार के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "नाशपाती के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "नाशपाती के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "गोल के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "गोल के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "चौकोर के विपरीत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "चौकोर के विपरीत"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "बहुत मजबूत हीरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "बहुत मजबूत हीरा"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "बहुत मजबूत दिल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "बहुत मजबूत दिल"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "बहुत मजबूत आयताकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "बहुत मजबूत आयताकार"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "बहुत मजबूत अंडाकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "बहुत मजबूत अंडाकार"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "बहुत मजबूत नाशपाती",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "बहुत मजबूत नाशपाती"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "बहुत मजबूत गोल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "बहुत मजबूत गोल"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "बहुत मजबूत चौकोर",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "बहुत मजबूत चौकोर"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "दिल से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "दिल से बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "आयताकार से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "आयताकार से बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "अंडाकार से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "अंडाकार से बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "नाशपाती से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "नाशपाती से बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "गोल से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "गोल से बहुत अलग"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "चौकोर से बहुत अलग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "चौकोर से बहुत अलग"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "चिंतित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "चिंतित"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "चिंतित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "चिंतित"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "नियंत्रणकारी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "नियंत्रणकारी"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "अधिकार झाड़ने वाला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "अधिकार झाड़ने वाला"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "झगड़ालू",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "झगड़ालू"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "मिजाज खराब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "मिजाज खराब"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "उलझन में",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "उलझन में"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "भ्रमित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "भ्रमित"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "छेड़खानी करने वाला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "छेड़खानी करने वाला"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "चंचल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "चंचल"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "चिड़चिड़ा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "चिड़चिड़ा"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "मूडी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "मूडी"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "आवेगशील",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "आवेगशील"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "उत्तेजक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "उत्तेजक"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "चिड़चिड़ा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "चिड़चिड़ा"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "विरक्त",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "विरक्त"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "आलसी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "आलसी"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "आलसी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "आलसी"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "नाटकीय",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "नाटकीय"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "ज्यादा ड्रामेबाज",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "ज्यादा ड्रामेबाज"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "गर्वीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "गर्वीला"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "अहंकारी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "अहंकारी"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "गर्वीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "गर्वीला"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "गर्वित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "गर्वित"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "विद्रोही",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "विद्रोही"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "विद्रोही",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "विद्रोही"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "बिगड़ा हुआ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "बिगड़ा हुआ"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "बिगड़ा हुआ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "बिगड़ा हुआ"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "निर्द्वंद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "निर्द्वंद"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "बेहद स्वतंत्र",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "बेहद स्वतंत्र"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "घमंडी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "घमंडी"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "अहंकारी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "अहंकारी"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "चंचल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "चंचल"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "अव्यवस्थित",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "अव्यवस्थित"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "महिला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "महिला"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "महिला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "महिला"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "पुरुष",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "पुरुष"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "पुरुष",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "पुरुष"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "और",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "और"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "भूरा-लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "भूरा-लाल"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "काला"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "नीला"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "नीला-काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "नीला-काला"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "चमकीला सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "चमकीला सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "चमकीला सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "चमकीला सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "चमकीला लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "चमकीला लाल"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "चमकीला लाल-संतरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "चमकीला लाल-संतरा"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "चमकदार लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "चमकदार लाल"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "चमकदार लाल-संतरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "चमकदार लाल-संतरा"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "चमकदार स्ट्रॉबेरी सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "चमकदार स्ट्रॉबेरी सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "भूरा"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "दालचीनी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "दालचीनी"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "गहरा लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "गहरा लाल"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "गहरा सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "गहरा सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "गहरा भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "गहरा भूरा"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "गहरा सुनहरा भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "गहरा सुनहरा भूरा"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "गहरा शहद भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "गहरा शहद भूरा"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "गहरा नियॉन लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "गहरा नियॉन लाल"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "गहरा गुलाबी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "गहरा गुलाबी"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "गहरा बैंगनी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "गहरा बैंगनी"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "गहरा लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "गहरा लाल"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "गहरा भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "गहरा भूरा"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "गहरा भूरा-काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "गहरा भूरा-काला"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "गहरा नारंगी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "गहरा नारंगी"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "गहरा लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "गहरा लाल"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "भड़कता हुआ लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "भड़कता हुआ लाल"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "सुनहरा सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "सुनहरा सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "सुनहरा भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "सुनहरा भूरा"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "धूसर सफेद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "धूसर सफेद"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "हरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "हरा"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "सफेद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "सफेद"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "का संकेत:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "का संकेत:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "शहद पीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "शहद पीला"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "हल्का सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "हल्का सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "हल्का भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "हल्का भूरा"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "हल्का सुनहरा सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "हल्का सुनहरा सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "हल्का ग्रे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "हल्का ग्रे"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "हल्का लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "हल्का लाल"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "हल्का पीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "हल्का पीला"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "हल्का पीला सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "हल्का पीला सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "गहरा लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "गहरा लाल"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "मध्यम सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "मध्यम सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "आधी रात का नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "आधी रात का नीला"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "प्राकृतिक लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "प्राकृतिक लाल"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "नीयन लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "नीयन लाल"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "कोई बाल नहीं मिला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "कोई बाल नहीं मिला"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "संतरी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "संतरी"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "गुलाबी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "गुलाबी"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "प्लैटिनम सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "प्लैटिनम सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "बेर भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "बेर भूरा"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "शुद्ध काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "शुद्ध काला"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "बैंगनी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "बैंगनी"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "रास्पबेरी लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "रास्पबेरी लाल"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "लाल"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "लाल-भूरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "लाल-भूरा"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "लाल-संतरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "लाल-संतरा"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "नमक और काली मिर्च",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "नमक और काली मिर्च"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "स्ट्रॉबेरी सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "स्ट्रॉबेरी सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "छोटा सा ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "छोटा सा "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "के संकेत",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "के संकेत"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "सच्चा सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "सच्चा सुनहरा"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "सच्चा लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "सच्चा लाल"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "बैंगनी-काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "बैंगनी-काला"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "सफेद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "सफेद"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "के संकेत के साथ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "के संकेत के साथ"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "पीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "पीला"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "पीला सुनहरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "पीला सुनहरा"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "अफ्रो बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "अफ्रो बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "अफ्रो मोहॉक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "अफ्रो मोहॉक"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "अफ्रो पिक्सी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "अफ्रो पिक्सी"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "बॉब पिक्सी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "बॉब पिक्सी"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "कर्ल के साथ बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "कर्ल के साथ बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "प्लेट वाली पिगटेल्स",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "प्लेट वाली पिगटेल्स"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "प्लेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "प्लेट"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "बज़ कट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "बज़ कट"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "घुंघराले",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "घुंघराले"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "घुंघराले बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "घुंघराले बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "घुंघराले मोहॉक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "घुंघराले मोहॉक"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "घुंघराला मलेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "घुंघराला मलेट"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "घुंघराले पिक्सी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "घुंघराले पिक्सी"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "बालों का बन",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "बालों का बन"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "बालहीन",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "बालहीन"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "सिर ढका हुआ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "सिर ढका हुआ"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "लंबा अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "लंबा अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "लंबा बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "लंबा बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "लंबे, घुंघराले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "लंबे, घुंघराले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "लंबे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "लंबे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "कर्ल के साथ लंबे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "कर्ल के साथ लंबे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "लंबा मलेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "लंबा मलेट"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "लंबे, पतले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "लंबे, पतले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "ढीले कर्ल वाला अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "ढीले कर्ल वाला अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "ढीले कर्ल वाले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "ढीले कर्ल वाले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "मध्यम बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "मध्यम बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "मध्यम लंबाई का अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "मध्यम लंबाई का अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "मध्यम लंबाई के, घुंघराले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "मध्यम लंबाई के, घुंघराले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "मध्यम लंबाई का मलेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "मध्यम लंबाई का मलेट"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "मध्यम-लंबे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "मध्यम-लंबे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "मध्यम बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "मध्यम बाल"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "मोहॉक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "मोहॉक"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "मुल्लेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "मुल्लेट"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "पिगटेल्स",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "पिगटेल्स"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "पिक्सी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "पिक्सी"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "पिक्सी बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "पिक्सी बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "पिक्सी मोहॉक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "पिक्सी मोहॉक"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "पिक्सी मलेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "पिक्सी मलेट"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "मुंडा हुआ या गंजा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "मुंडा हुआ या गंजा"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "छोटा अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "छोटा अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "छोटा बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "छोटा बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "छोटे, घुंघराले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "छोटे, घुंघराले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "छोटे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "छोटे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "छोटा मलेट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "छोटा मलेट"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "छोटे, पतले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "छोटे, पतले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "मोटी चोटियां",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "मोटी चोटियां"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "पतला अफ्रो",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "पतला अफ्रो"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "पतले, घुंघराले बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "पतले, घुंघराले बाल"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "पतले, मध्यम लंबाई के बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "पतले, मध्यम लंबाई के बाल"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "पतले, छोटे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "पतले, छोटे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "कसकर कर्ल किए हुए",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "कसकर कर्ल किए हुए"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "बिखरा हुआ बॉब",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "बिखरा हुआ बॉब"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "बिखरा हुआ पिक्सी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "बिखरा हुआ पिक्सी"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "बहुत छोटे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "बहुत छोटे बाल"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "मध्यम लंबाई के बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "मध्यम लंबाई के बाल"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "छोटे बाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "छोटे बाल"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "मुहांसे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "मुहांसे"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "बेसबॉल कैप",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "बेसबॉल कैप"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "दाढ़ी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "दाढ़ी"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "बिंदी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "बिंदी"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "साफ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "साफ"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "काउबॉय हैट",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "काउबॉय हैट"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "गहरे होंठ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "गहरे होंठ"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "गाल के गड्ढे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "गाल के गड्ढे"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "झुमके",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "झुमके"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "झाइयां",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "झाइयां"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "पूरे होंठ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "पूरे होंठ"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "चश्मा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "चश्मा"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "बकरी दाढ़ी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "बकरी दाढ़ी"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "टोपी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "टोपी"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "हेडस्कार्फ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "हेडस्कार्फ"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "मास्क",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "मास्क"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "मध्यम भौहें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "मध्यम भौहें"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "मूंछें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "मूंछें"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "कोई भौहें नहीं",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "कोई भौहें नहीं"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "कोई शारीरिक विशेषताएँ नहीं मिलीं",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "कोई शारीरिक विशेषताएँ नहीं मिलीं"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "गुलाबी होंठ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "गुलाबी होंठ"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "लाल होंठ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "लाल होंठ"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "हल्की दाढ़ी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "हल्की दाढ़ी"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "धूप का चश्मा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "धूप का चश्मा"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "घनी भौहें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "घनी भौहें"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "पतली भौहें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "पतली भौहें"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "से",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "से"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "साल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "साल"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "FaceBreak के बारे में",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 से 30 तक सेकंड की पूरी संख्या डालें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "मुँह के लाइव वीडियो का विश्लेषण करने के लिए समय। बड़े नंबर अधिक स्थिर परिणाम देते हैं, जबकि छोटे नंबर अधिक बार अपडेट होते हैं।",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "मुँह के लाइव वीडियो का विश्लेषण करने के लिए समय। बड़े नंबर अधिक स्थिर परिणाम देते हैं, जबकि छोटे नंबर अधिक बार अपडेट होते हैं।"
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "विश्लेषण समय",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "विश्लेषण समय"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# सेकंड} other {# सेकंड}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "मुँह के चारों ओर आयत का रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "मुँह के चारों ओर आयत का रंग"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "आयत का रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "आयत का रंग"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 से 20 तक कोई संख्या डालें, दशमलव के बाद ज़्यादा से ज़्यादा एक अंक के साथ।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "मुँह के चारों ओर रेखा की चौड़ाई",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "मुँह के चारों ओर रेखा की चौड़ाई"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "आयत की रेखा की चौड़ाई",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "आयत की रेखा की चौड़ाई"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "काला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "काला"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "नीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "नीला"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "सियान",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "सियान"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "गहरा ग्रे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "गहरा ग्रे"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "हरा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "हरा"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "हल्का ग्रे",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "हल्का ग्रे"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "मैजेंटा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "मैजेंटा"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "लाल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "लाल"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "पारदर्शी",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "पारदर्शी"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "सफेद",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "सफेद"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "पीला",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "पीला"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "रद्द करें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "ठीक है",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "कृत्रिम बुद्धिमत्ता द्वारा मुँह के अद्भुत विश्लेषण के लिए उपयोग किया गया फ़ॉन्ट रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "कृत्रिम बुद्धिमत्ता द्वारा मुँह के अद्भुत विश्लेषण के लिए उपयोग किया गया फ़ॉन्ट रंग"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "फ़ॉन्ट रंग",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "फ़ॉन्ट रंग"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "बड़ा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "बड़ा"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "मध्यम",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "मध्यम"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "छोटा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "छोटा"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "कृत्रिम बुद्धिमत्ता द्वारा मुँह के सटीक विश्लेषण के लिए उपयोग किया गया फ़ॉन्ट आकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "कृत्रिम बुद्धिमत्ता द्वारा मुँह के सटीक विश्लेषण के लिए उपयोग किया गया फ़ॉन्ट आकार"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "फ़ॉन्ट आकार",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "फ़ॉन्ट आकार"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "बहुत बड़ा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "बहुत बड़ा"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "बहुत छोटा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "बहुत छोटा"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "परिचय",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "फेस डिटेक्शन",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "फेस डिटेक्शन"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "डिस्प्ले",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "डिस्प्ले"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "पूर्वानुमान",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "पूर्वानुमान"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "प्रीमियम स्थिति",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "प्रीमियम स्थिति"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "गोपनीयता",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "गोपनीयता"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "यदि आपने पहले नहीं किया है तो ऐप समीक्षा के लिए अनुरोध करने की अनुमति दें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "यदि आपने पहले नहीं किया है तो ऐप समीक्षा के लिए अनुरोध करने की अनुमति दें"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "इन-ऐप समीक्षा",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "इन-ऐप समीक्षा"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "यह ऐप सभी ओपन-सोर्स लाइसेंस के साथ है",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "यह ऐप सभी ओपन-सोर्स लाइसेंस के साथ है"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "ओपन-सोर्स लाइसेंस",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "ओपन-सोर्स लाइसेंस"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "सेटिंग्स",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "धीमा और अधिक सटीक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "धीमा और अधिक सटीक"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "तेज और सटीक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "तेज और सटीक"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "तेज़ और सटीक या धीमा और अत्यधिक सटीक",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "तेज़ और सटीक या धीमा और अत्यधिक सटीक"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "प्रदर्शन मोड",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "प्रदर्शन मोड"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "निजता सूचना",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "सेटिंग्स",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "सेटिंग्स"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "भेजें…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "भेजें…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "छवि साझा करने में विफल",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "छवि साझा करने में विफल"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} आपके लिए लाया गया पूर्वानुमान {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "आपके लिए लाया गया पूर्वानुमान"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "रद्द करें",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "फ़ोटो खुल रही है…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "कोई चेहरा नहीं मिला। ज़ूम इन करके देखें या कोई दूसरी फ़ोटो चुनें।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "यह इमेज नहीं खुल सकी।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "बंद करें",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "बंद करें"
+        ]
+      }
+    }
+  }
+}

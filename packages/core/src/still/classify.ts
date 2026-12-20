@@ -5,7 +5,7 @@
 import type { ClassifierRunPorts } from '../classifiers/run.ts';
 import { runClassifier } from '../classifiers/run.ts';
 import type { ClassifierDefinition, Scores } from '../classifiers/definition.ts';
-import { classifierName } from '../classifiers/definition.ts';
+import { accessibleResult, classifierName } from '../classifiers/definition.ts';
 import type { Frame } from '../frames/frame-source.ts';
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
@@ -52,7 +52,7 @@ export async function classifyStill(frame: Frame, classifier: ClassifierDefiniti
     const averaged = new Map<ModelName, Scores>();
     for (const [model, scores] of run.scores) averaged.set(model, window.merge(model, scores, 0, 0));
     const lines = classifier.display(averaged, { messages: ctx.messages, locale: ctx.locale, form: run.form });
-    const accessibleText = lines.length > 0 ? `${classifierName(classifier, ctx.messages)}. ${lines.join('. ')}` : classifierName(classifier, ctx.messages);
+    const accessibleText = lines.length > 0 ? accessibleResult(classifierName(classifier, ctx.messages), lines, ctx.messages) : classifierName(classifier, ctx.messages);
     return { type: 'face', box, frameSize: { width: frame.width, height: frame.height }, lines, accessibleText };
   } catch {
     return { type: 'failed' };

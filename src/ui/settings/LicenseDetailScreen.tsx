@@ -33,7 +33,7 @@ export function LicenseDetailScreen({ entry, messages, onBack, openUrl }: Licens
           </Text>
           {entry.version !== null && (
             <Text testID="license-detail-version" style={styles.meta}>
-              {messages('licenses.version').replace('{version}', entry.version)}
+              {messages('licenses.version', { version: entry.version })}
             </Text>
           )}
           <Text testID="license-detail-licence" style={styles.meta}>

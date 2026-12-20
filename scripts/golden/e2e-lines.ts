@@ -15,8 +15,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import type { AppLocale, ClassifierDefinition, FixtureManifest, GenderForm, ModelName, ReferenceFile, Scores } from '@facebreak/core';
-import { CATALOGUE, e2eFixtures, findClassifier, genderFormOf, keepTopLabels, messagesFor, topLabelMargin, toScoreVector } from '@facebreak/core';
+import type { AppLocale, ClassifierDefinition, LocaleTag, FixtureManifest, GenderForm, ModelName, ReferenceFile, Scores } from '@facebreak/core';
+import { CATALOGUE, e2eFixtures, findClassifier, isGenderedLocale, genderFormOf, keepTopLabels, messagesFor, topLabelMargin, toScoreVector } from '@facebreak/core';
 
 import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
 
@@ -88,7 +88,24 @@ export interface ExpectedLines {
   readonly spanish: { readonly female: SpanishFixture; readonly male: SpanishFixture };
   /** Keyed by flow name. */
   readonly still: Readonly<Record<string, StillLine>>;
+  /** 008 (contracts/test-launch.md): the locale flows' Age and Emotions lines, keyed by tag. */
+  readonly locales: Readonly<Record<string, LocaleLines>>;
 }
+
+/** One classifier's first line in a locale flow, on the fixture the en parity flow uses. */
+export interface LocaleLine {
+  readonly fixture: string;
+  readonly line: StableLine;
+}
+
+export interface LocaleLines {
+  readonly age?: LocaleLine;
+  /** Emotions on the clear-Female fixture: the feminine wording in a gendered locale (US6). */
+  readonly emotions?: LocaleLine;
+}
+
+/** 008: the locales with a Maestro flow asserting result lines (ja US1, ar US2, it US6). */
+export const LOCALE_FLOW_TAGS: readonly LocaleTag[] = ['ja', 'ar', 'it'];
 
 type Sets = readonly (readonly ReferenceFile[])[];
 
@@ -172,6 +189,28 @@ export function stillLines(sets: Sets, flows: readonly StillFlowLine[] = STILL_F
   return out;
 }
 
+/**
+ * 008 locale flows: Age on its parity fixture and Emotions on the Spanish female fixture, rendered in
+ * the locale (feminine where the locale is gendered and every set reads the face as Female). A line
+ * whose percentages differ between sets is reported as its text before " (".
+ */
+export function localeLines(sets: Sets, tags: readonly LocaleTag[], fixtures: { readonly age: string; readonly emotions: string }): Record<string, LocaleLines> {
+  const out: Record<string, LocaleLines> = {};
+  const age = findClassifier(CATALOGUE, 'age');
+  const emotions = findClassifier(CATALOGUE, 'emotions');
+  if (!age || !emotions) throw new Error('the catalogue has no Age or Emotions classifier');
+  for (const tag of tags) {
+    const ageLine = stableLine(age, sets, fixtures.age, tag, 'masculine');
+    const form = isGenderedLocale(tag) ? genderFormIn(fixtures.emotions) : 'masculine';
+    const emotionsLine = stableLine(emotions, sets, fixtures.emotions, tag, form);
+    out[tag] = {
+      ...(ageLine ? { age: { fixture: fixtures.age, line: ageLine } } : {}),
+      ...(emotionsLine ? { emotions: { fixture: fixtures.emotions, line: emotionsLine } } : {}),
+    };
+  }
+  return out;
+}
+
 export function expectedLines(manifest: FixtureManifest, sets: Sets): ExpectedLines {
   const classifiers: Record<string, ClassifierLine> = {};
   for (const classifier of CATALOGUE) {
@@ -232,12 +271,16 @@ export function expectedLines(manifest: FixtureManifest, sets: Sets): ExpectedLi
   }
   if (!female) throw new Error('no clear feminine GenderModel2 fixture with a stable gendered classifier line');
   if (!male?.gender) throw new Error('no clear masculine GenderModel2 fixture');
+  const ageEntry = classifiers.age;
+  if (!ageEntry || !('fixture' in ageEntry)) throw new Error('Age has no e2e-stable fixture');
+  const ageFixture = ageEntry.fixture;
   return {
     version: 1,
     generatedBy: 'npm run golden:e2e-lines',
     classifiers,
     spanish: { female, male: { fixture: male.fixture, gender: male.gender } },
     still: stillLines(sets),
+    locales: localeLines(sets, LOCALE_FLOW_TAGS, { age: ageFixture, emotions: female.fixture }),
   };
 }
 

@@ -33,6 +33,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BottomBar } from "../live/BottomBar";
 import { ClassifierPicker } from "../live/ClassifierPicker";
+import { LtrLayer } from "../common/LtrLayer";
 import { FaceBoxOverlay } from "../live/FaceBoxOverlay";
 import { PermissionScreens } from "../live/PermissionScreens";
 import { ResultText } from "../live/ResultText";
@@ -168,7 +169,7 @@ export function StillScreen({
             classifier,
             messages,
             settings,
-            direction: "ltr",
+            direction: env.direction ?? "ltr",
           })
         : null,
     );
@@ -200,27 +201,30 @@ export function StillScreen({
       edges={["top", "bottom", "left", "right"]}
     >
       <View testID="still-image-area" style={styles.area} onLayout={onLayout}>
-        {view.image && viewSize && (
-          <StillImageView
-            image={view.image}
-            viewSize={viewSize}
-            viewport={view.viewport}
-            onGestureStart={onGestureStart}
-            onGestureEnd={onGestureEnd}
-          />
-        )}
-        {view.box && (
-          <FaceBoxOverlay
-            testID="still-face-box"
-            box={view.box.rect}
-            frameSize={view.box.frameSize}
-            viewSize={viewSize}
-            lens={null}
-            color={settings.boxColor}
-            widthPt={settings.boxWidthPt}
-            toView={stillBoxToView}
-          />
-        )}
+        {/* 008 FR-019: the image and its face box never mirror in a right-to-left language. */}
+        <LtrLayer testID="still-image-layer">
+          {view.image && viewSize && (
+            <StillImageView
+              image={view.image}
+              viewSize={viewSize}
+              viewport={view.viewport}
+              onGestureStart={onGestureStart}
+              onGestureEnd={onGestureEnd}
+            />
+          )}
+          {view.box && (
+            <FaceBoxOverlay
+              testID="still-face-box"
+              box={view.box.rect}
+              frameSize={view.box.frameSize}
+              viewSize={viewSize}
+              lens={null}
+              color={settings.boxColor}
+              widthPt={settings.boxWidthPt}
+              toView={stillBoxToView}
+            />
+          )}
+        </LtrLayer>
         <ResultText
           testID="still-result"
           lines={view.lines}

@@ -1,0 +1,5287 @@
+{
+  "locale": "fa",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-fa"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "نسخهٔ {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "تحلیل در دسترس نیست",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "انتخاب تصویر از گالری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "انتخاب تصویر از گالری"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "دوربین زنده",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "اشتراک‌گذاری نتایج",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "اشتراک‌گذاری نتایج"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "گرفتن عکس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "گرفتن عکس"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "دوربینی یافت نشد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "دوربینی یافت نشد"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "دوربین در دسترس نیست",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "سن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "سن"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "نژاد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "نژاد"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "شخصیت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "شخصیت"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "نقص‌های شخصیت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "نقص‌های شخصیت"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "احساسات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "احساسات"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "رنگ چشم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "رنگ چشم"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "شکل صورت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "شکل صورت"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "جنسیت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "جنسیت"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "رنگ مو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "رنگ مو"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "مدل مو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "مدل مو"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "ویژگی‌های فیزیکی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "ویژگی‌های فیزیکی"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "بازگشت",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "باشه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "باشه"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "تلاش دوباره",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak اجرا نشد. برنامه را ببندید و دوباره باز کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "حدسی از روی چهره، نه آزمایش DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "فقط برای سرگرمی! FaceBreak به‌طرز شگفت‌انگیزی مطمئن است و اصلاً علمی نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "نسخهٔ رایگان. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "خرید پریمیوم در انتظار. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "نسخهٔ پریمیوم. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "دوربین عقب",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "دوربین جلو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "تغییر نمای دوربین",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "تغییر نمای دوربین"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "مؤلفه‌های متن‌باز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "قدردانی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "نسخهٔ {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "مشاهدهٔ منبع",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "هیچ چهره‌ای شناسایی نشد",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. برای روشن کردن آن، در تنظیمات به FaceBreak اجازهٔ دسترسی به دوربین بدهید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. برای روشن کردن آن، در تنظیمات به FaceBreak اجازهٔ دسترسی به دوربین بدهید. همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "باز کردن تنظیمات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "دوباره بپرس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak از دوربین شما برای تحلیل زنده چهره‌ها استفاده می‌کند. تحلیل روی همین دستگاه انجام می‌شود: تصاویر هرگز بارگذاری یا ذخیره نمی‌شوند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "ادامه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "دسترسی به دوربین",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak از دوربین برای تحلیل زندهٔ چهره‌ها روی همین دستگاه استفاده می‌کند. تصاویر هرگز تلفن شما را ترک نمی‌کنند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "فهرست طبقه‌بندها را باز می‌کند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "طبقه‌بند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}، پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "بازگشت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "بازگشت"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "ارتقا دهید و دو طبقه‌بند فوق‌العادهٔ دیگر را باز کنید: نژاد و نقص‌های شخصیت!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "به‌محض انجام پرداخت یا تأیید، چیزهای عالی در انتظار شماست!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "شما یک مشتری ویژه هستید، بهترین از بهترین‌ها! از بهترین‌ها!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "شما یک مشتری ویژه هستید، بهترین از بهترین‌ها! از بهترین‌ها!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "در حال اتصال به فروشگاه…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "خرید شما در انتظار پرداخت یا تأیید است.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "شما از قبل پریمیوم دارید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "فروشگاه اکنون در دسترس نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "پریمیوم دیگر روی این حساب فروشگاه فعال نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "پریمیوم دیگر روی این حساب فروشگاه فعال نیست، بنابراین FaceBreak به {classifier} تغییر کرد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "شما از قبل پریمیوم را دارید و بازیابی شد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "خرید لغو شد.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "خرید لغو شد."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "پرداخت انجام نشد. روش پرداخت خود را در فروشگاه بررسی کنید و دوباره تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "خرید تکمیل نشد. لطفاً دوباره تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "خرید شما در انتظار است. به‌محض انجام پرداخت یا تأیید تکمیل می‌شود.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "به پریمیوم خوش آمدید! نژاد و نقص‌های شخصیت اکنون باز شده‌اند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "خرید روی این دستگاه اکنون در دسترس نیست. لطفاً بعداً تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "خرید تأیید نشد. بازیابی خریدها را امتحان کنید یا از طریق فروشگاه با پشتیبانی تماس بگیرید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "خرید در انتظار پریمیوم شما انجام نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "در دسترس نیست",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "در دسترس نیست"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "طبقه‌بندهای نژاد و نقص‌های شخصیت را باز می‌کند. یک بار خرید، برای همیشه مال شما.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.purchase": {
+      "value": "خرید پریمیوم!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "خرید پریمیوم!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "بازیابی خریدها",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "خرید پریمیوم شما بازیابی شد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "هیچ خرید قبلی پریمیوم برای حسابی که در فروشگاه وارد شده پیدا نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "اتصال به فروشگاه ممکن نشد. لطفاً بعداً تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "در حال بررسی خریدهای شما…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "شما از نسخه رایگان استفاده می‌کنید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "شما از نسخه رایگان استفاده می‌کنید"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "پرداخت پریمیوم شما در حال بررسی است",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "پرداخت پریمیوم شما در حال بررسی است"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "شما از نسخه پریمیوم استفاده می‌کنید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "شما از نسخه پریمیوم استفاده می‌کنید"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "پرسش‌های حریم خصوصی: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "تماس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "شبکه فقط توسط سرویس خرید و بازیابی فروشگاه برنامهٔ شما (Google Play یا App Store) استفاده می‌شود که فروشگاه طبق سیاست حریم خصوصی خود آن را مدیریت می‌کند. درخواست‌های نظرسنجی را فروشگاه یا سیستم نمایش می‌دهد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "استفاده از شبکه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak هیچ تبلیغ، تحلیل داده یا ردیابی ندارد. هیچ داده‌ای دربارهٔ شما جمع‌آوری نمی‌کند و نمی‌فروشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "بدون تبلیغ، تحلیل داده یا ردیابی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak چهره‌ها را روی دستگاه شما تحلیل می‌کند. عکس‌ها، فریم‌های دوربین و نتایج هرگز دستگاه شما را ترک نمی‌کنند، مگر اینکه خودتان اشتراک‌گذاری نتیجه‌ای را انتخاب کنید. هنگام اشتراک‌گذاری، خودتان برنامه‌ای را که تصویر را دریافت می‌کند انتخاب می‌کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "عکس‌های شما روی دستگاهتان می‌مانند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "دوربین فقط برای طبقه‌بندی چهره‌ها روی دستگاه شما استفاده می‌شود. عکس‌ها با انتخابگر عکس سیستم انتخاب می‌شوند که فقط عکس انتخابی شما را به FaceBreak می‌دهد؛ FaceBreak درخواست دسترسی به کتابخانهٔ عکس‌های شما را نمی‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "مجوزها",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "تنظیمات شما، آخرین طبقه‌بندی که انتخاب کردید، زمان آخرین درخواست نظر برنامه، وضعیت پریمیوم شما و تصاویر موقتی که خودکار حذف می‌شوند. حذف نصب FaceBreak همهٔ آن‌ها را پاک می‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "چه چیزی روی دستگاه شما ذخیره می‌شود",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "اطلاعیهٔ حریم خصوصی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "این ترجمه برای سهولت ارائه شده است. در صورت مغایرت با اطلاعیهٔ انگلیسی، اطلاعیهٔ انگلیسی معتبر است.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "آخرین به‌روزرسانی: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "مشاهدهٔ آنلاین",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "سن ظاهری: {age} سال ({min} تا {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "سن ظاهری:",
+          "سال",
+          "تا"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "سن ظاهری: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "سن ظاهری:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "آمریکای مرکزی و جنوبی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "آمریکای مرکزی و جنوبی"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "چین",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "چین"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "آفریقای شرقی (سومالی، کنیا، اتیوپی، اریتره)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "آفریقای شرقی (سومالی، کنیا، اتیوپی، اریتره)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "اروپای شرقی (لهستان، جمهوری چک، رومانی، بلغارستان، روسیه)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "اروپای شرقی (لهستان، جمهوری چک، رومانی، بلغارستان، روسیه)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "انگلستان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "انگلستان"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "ایرلند، اسکاتلند و ولز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "ایرلند، اسکاتلند و ولز"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "ژاپن و کره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "ژاپن و کره"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "شمال آفریقا و خاورمیانه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "شمال آفریقا و خاورمیانه"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "آمریکای شمالی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "آمریکای شمالی"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "شمال هند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "شمال هند"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "پولینزی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "پولینزی"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "اسکاندیناوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "اسکاندیناوی"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "جنوب هند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "جنوب هند"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "جنوب شرق آسیا (ویتنام، کامبوج، تایلند، اندونزی)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "جنوب شرق آسیا (ویتنام، کامبوج، تایلند، اندونزی)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "جنوب اروپا (اسپانیا، ایتالیا، یونان و بالکان)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "جنوب اروپا (اسپانیا، ایتالیا، یونان و بالکان)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "غرب آفریقا (نیجریه، غنا، کنگو، آنگولا، نامیبیا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "غرب آفریقا (نیجریه، غنا، کنگو، آنگولا، نامیبیا)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "اروپای غربی (فرانسه و آلمان)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "اروپای غربی (فرانسه و آلمان)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "سن ظاهری:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "سن ظاهری:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "بانمک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "بانمک"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "بانمک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "بانمک"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "فرشته‌گونه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "فرشته‌گونه"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "فرشته‌گونه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "فرشته‌گونه"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "زیبای کلاسیک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "زیبای کلاسیک"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "زیبای کلاسیک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "زیبای کلاسیک"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "دلسوز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "دلسوز"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "دلسوز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "دلسوز"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "خلاق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "خلاق"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "خلاق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "خلاق"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "آزاداندیش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "آزاداندیش"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "آزاداندیش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "آزاداندیش"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "صادق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "صادق"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "صادق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "صادق"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "مهربان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "مهربان"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "مهربان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "مهربان"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "زیبای طبیعی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "زیبای طبیعی"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "زیبای طبیعی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "زیبای طبیعی"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "پراحساس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "پراحساس"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "پراحساس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "پراحساس"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "بااستعداد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "بااستعداد"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "بااستعداد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "بااستعداد"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "مسئولیت‌پذیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "مسئولیت‌پذیر"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "مسئولیت‌پذیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "مسئولیت‌پذیر"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "خشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "خشن"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "خشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "خشن"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "قوی"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "قوی"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "بااخلاق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "بااخلاق"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "بااخلاق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "بااخلاق"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "خردمند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "خردمند"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "خردمند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "خردمند"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "ناشناخته",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "ناشناخته"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "عصبانی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "عصبانی"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "عصبانی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "عصبانی"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "منزجر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "منزجر"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "منزجر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "منزجر"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "خوشحال",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "خوشحال"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "خوشحال",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "خوشحال"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "غمگین",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "غمگین"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "غمگین",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "غمگین"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "ترسیده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "ترسیده"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "ترسیده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "ترسیده"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "جدی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "جدی"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "جدی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "جدی"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "خنده‌دار",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "خنده‌دار"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "خنده‌دار",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "خنده‌دار"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "سختگیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "سختگیر"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "سختگیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "سختگیر"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "متعجب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "متعجب"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "متعجب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "متعجب"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "مشکوک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "مشکوک"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "مشکوک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "مشکوک"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "آبی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "آبی"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "قهوه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "قهوه‌ای"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "چشمی شناسایی نشد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "چشمی شناسایی نشد"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "سبز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "سبز"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "خاکستری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "خاکستری"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "آبی خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "آبی خالص"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "قهوه‌ای خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "قهوه‌ای خالص"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "سبز خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "سبز خالص"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "خاکستری خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "خاکستری خالص"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "نشانه‌هایی از آبی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "نشانه‌هایی از آبی"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "نشانه‌هایی از قهوه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "نشانه‌هایی از قهوه‌ای"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "نشانه‌هایی از سبز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "نشانه‌هایی از سبز"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "نشانه‌هایی از خاکستری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "نشانه‌هایی از خاکستری"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "الماس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "الماس"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "قلب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "قلب"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "بیضی بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "بیضی بلند"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "بیضی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "بیضی"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "گلابی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "گلابی"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "گرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "گرد"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "کمی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "کمی"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "کمی الماس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "کمی الماس"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "کمی قلب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "کمی قلب"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "کمی بیضی بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "کمی بیضی بلند"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "کمی بیضی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "کمی بیضی"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "کمی گلابی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "کمی گلابی"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "کمی گرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "کمی گرد"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "کمی مربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "کمی مربع"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "مربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "مربع"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "الماس قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "الماس قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "قلب قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "قلب قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "بیضی بلند قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "بیضی بلند قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "بیضی قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "بیضی قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "گلابی قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "گلابی قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "گرد قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "گرد قوی"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "مربع قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "مربع قوی"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "نامشخص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "نامشخص"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "نزدیک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "نزدیک"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "نزدیک به الماس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "نزدیک به الماس"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "نزدیک به قلب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "نزدیک به قلب"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "نزدیک به بیضی بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "نزدیک به بیضی بلند"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "نزدیک به بیضی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "نزدیک به بیضی"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "نزدیک به گلابی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "نزدیک به گلابی"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "نزدیک به گرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "نزدیک به گرد"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "نزدیک به مربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "نزدیک به مربع"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "الماس بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "الماس بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "قلب بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "قلب بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "بیضی بلند بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "بیضی بلند بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "بیضی بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "بیضی بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "گلابی بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "گلابی بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "گرد بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "گرد بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "مربع بسیار قوی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "مربع بسیار قوی"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "کاملاً نزدیک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "کاملاً نزدیک"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "خیلی نزدیک به قلب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "خیلی نزدیک به قلب"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "خیلی نزدیک به بیضی بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "خیلی نزدیک به بیضی بلند"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "خیلی نزدیک به بیضی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "خیلی نزدیک به بیضی"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "خیلی نزدیک به گلابی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "خیلی نزدیک به گلابی"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "خیلی نزدیک به گرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "خیلی نزدیک به گرد"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "خیلی نزدیک به مربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "خیلی نزدیک به مربع"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "مضطرب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "مضطرب"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "مضطرب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "مضطرب"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "دیکتاتور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "دیکتاتور"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "دیکتاتور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "دیکتاتور"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "بهانه‌گیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "بهانه‌گیر"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "بهانه‌گیر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "بهانه‌گیر"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "گیج",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "گیج"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "گیج",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "گیج"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "اهل لاس زدن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "اهل لاس زدن"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "اهل لاس زدن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "اهل لاس زدن"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "اخمو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "اخمو"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "اخمو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "اخمو"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "بی‌فکر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "بی‌فکر"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "بی‌فکر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "بی‌فکر"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "آزاردهنده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "آزاردهنده"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "آزاردهنده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "آزاردهنده"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "تنبل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "تنبل"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "تنبل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "تنبل"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "اغراق‌آمیز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "اغراق‌آمیز"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "اغراق‌آمیز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "اغراق‌آمیز"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "متکبر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "متکبر"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "متکبر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "متکبر"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "مغرور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "مغرور"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "مغرور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "مغرور"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "یاغی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "یاغی"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "یاغی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "یاغی"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "لوس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "لوس"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "لوس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "لوس"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "بی‌پروا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "بی‌پروا"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "بی‌پروا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "بی‌پروا"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "خودشیفته",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "خودشیفته"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "خودشیفته",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "خودشیفته"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "وحشی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "وحشی"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "وحشی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "وحشی"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "زن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "زن"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "زن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "زن"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "مرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "مرد"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "مرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "مرد"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "و",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "و"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "قرمز بلوطی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "قرمز بلوطی"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "سیاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "سیاه"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "بلوند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "بلوند"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "آبی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "آبی"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "آبی‌سیاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "آبی‌سیاه"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "بلوند روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "بلوند روشن"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "بلوند طلایی روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "بلوند طلایی روشن"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "قرمز روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "قرمز روشن"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "قرمز نارنجی روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "قرمز نارنجی روشن"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "قرمز درخشان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "قرمز درخشان"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "قرمز نارنجی درخشان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "قرمز نارنجی درخشان"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "بلوند توت‌فرنگی درخشان",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "بلوند توت‌فرنگی درخشان"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "قهوه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "قهوه‌ای"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "دارچینی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "دارچینی"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "قرمز ارغوانی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "قرمز ارغوانی"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "بلوند تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "بلوند تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "قهوه‌ای تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "قهوه‌ای تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "قهوه‌ای طلایی تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "قهوه‌ای طلایی تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "قهوه‌ای عسلی تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "قهوه‌ای عسلی تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "قرمز نئونی تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "قرمز نئونی تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "صورتی تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "صورتی تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "بنفش تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "بنفش تیره"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "قرمز تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "قرمز تیره"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "قهوه‌ای تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "قهوه‌ای تیره"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "قهوه‌ای تیره‌سیاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "قهوه‌ای تیره‌سیاه"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "نارنجی تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "نارنجی تیره"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "قرمز تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "قرمز تیره"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "قرمز شعله‌ور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "قرمز شعله‌ور"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "بلوند طلایی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "بلوند طلایی"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "قهوه‌ای طلایی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "قهوه‌ای طلایی"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "خاکستری مایل به سفید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "خاکستری مایل به سفید"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "سبز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "سبز"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "خاکستری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "خاکستری"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "اشاره‌ای از:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "اشاره‌ای از:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "زرد عسل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "زرد عسل"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "بلوند روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "بلوند روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "قهوه‌ای روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "قهوه‌ای روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "بلوند طلایی روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "بلوند طلایی روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "خاکستری روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "خاکستری روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "قرمز روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "قرمز روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "زرد روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "زرد روشن"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "بلوند زرد روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "بلوند زرد روشن"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "قرمز زرشکی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "قرمز زرشکی"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "بلوند متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "بلوند متوسط"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "آبی نیمه‌شب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "آبی نیمه‌شب"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "قرمز طبیعی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "قرمز طبیعی"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "قرمز نئونی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "قرمز نئونی"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "مویی شناسایی نشد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "مویی شناسایی نشد"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "نارنجی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "نارنجی"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "صورتی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "صورتی"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "بلوند پلاتینی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "بلوند پلاتینی"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "قهوه‌ای آلویی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "قهوه‌ای آلویی"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "سیاه خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "سیاه خالص"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "بنفش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "بنفش"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "قرمز تمشکی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "قرمز تمشکی"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "قرمز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "قرمز"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "قهوه‌ای قرمز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "قهوه‌ای قرمز"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "قرمز نارنجی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "قرمز نارنجی"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "نمک و فلفل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "نمک و فلفل"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "بلوند توت‌فرنگی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "بلوند توت‌فرنگی"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "اشاره‌ای از ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "اشاره‌ای از "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "نشانه‌ای از",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "نشانه‌ای از"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "بلوند خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "بلوند خالص"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "قرمز خالص",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "قرمز خالص"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "بنفش‌سیاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "بنفش‌سیاه"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "سفید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "سفید"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "با یک اشاره از",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "با یک اشاره از"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "زرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "زرد"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "بلوند زرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "بلوند زرد"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "آفرو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "آفرو"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "آفرو باب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "آفرو باب"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "آفرو موهاک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "آفرو موهاک"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "آفرو پیکسی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "آفرو پیکسی"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "باب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "باب"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "باب پیکسی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "باب پیکسی"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "باب با حلقه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "باب با حلقه"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "دم‌موشی بافته‌شده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "دم‌موشی بافته‌شده"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "بافته‌شده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "بافته‌شده"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "موهای کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "موهای کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "باب فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "باب فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "موهاک فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "موهاک فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "مولت فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "مولت فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "پیکسی فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "پیکسی فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "گوجه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "گوجه‌ای"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "طاس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "طاس"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "پوشیده",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "پوشیده"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "آفرو بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "آفرو بلند"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "باب بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "باب بلند"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "موهای بلند و فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "موهای بلند و فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "موهای بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "موهای بلند"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "موهای بلند با حلقه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "موهای بلند با حلقه"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "مولت بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "مولت بلند"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "موهای بلند و نازک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "موهای بلند و نازک"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "آفرو کم‌حلقه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "آفرو کم‌حلقه"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "موهای کم‌حلقه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "موهای کم‌حلقه"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "باب متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "باب متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "آفرو با طول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "آفرو با طول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "موهای فرفری با طول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "موهای فرفری با طول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "مولت با طول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "مولت با طول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "موهای متوسط بلند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "موهای متوسط بلند"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "موهای متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "موهای متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "موهاک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "موهاک"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "مولت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "مولت"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "دم‌موشی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "دم‌موشی"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "پیکسی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "پیکسی"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "پیکسی باب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "پیکسی باب"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "پیکسی موهاک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "پیکسی موهاک"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "پیکسی مولت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "پیکسی مولت"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "تراشیده یا کچل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "تراشیده یا کچل"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "آفرو کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "آفرو کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "باب کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "باب کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "موهای کوتاه و فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "موهای کوتاه و فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "موهای کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "موهای کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "مولت کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "مولت کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "موهای کوتاه و نازک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "موهای کوتاه و نازک"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "بافت‌های ضخیم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "بافت‌های ضخیم"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "آفرو نازک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "آفرو نازک"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "موهای نازک و فرفری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "موهای نازک و فرفری"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "موهای نازک با طول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "موهای نازک با طول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "موهای کوتاه و نازک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "موهای کوتاه و نازک"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "خیلی حلقه‌دار",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "خیلی حلقه‌دار"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "باب درهم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "باب درهم"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "پیکسی درهم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "پیکسی درهم"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "موهای خیلی کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "موهای خیلی کوتاه"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "موهای متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "موهای متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "موهای کوتاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "موهای کوتاه"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "آکنه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "آکنه"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "کلاه بیسبال",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "کلاه بیسبال"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "ریش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "ریش"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "بندی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "بندی"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "تمیز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "تمیز"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "کلاه کابویی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "کلاه کابویی"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "لب‌های تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "لب‌های تیره"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "چال گونه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "چال گونه"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "گوشواره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "گوشواره"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "کک‌ومک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "کک‌ومک"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "لب‌های پر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "لب‌های پر"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "عینک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "عینک"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "ریش پاپی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "ریش پاپی"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "کلاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "کلاه"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "روسری",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "روسری"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "ماسک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "ماسک"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "ابروهای متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "ابروهای متوسط"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "سبیل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "سبیل"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "بدون ابرو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "بدون ابرو"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "ویژگی فیزیکی شناسایی نشد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "ویژگی فیزیکی شناسایی نشد"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "لب‌های صورتی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "لب‌های صورتی"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "لب‌های قرمز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "لب‌های قرمز"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "ته‌ریش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "ته‌ریش"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "عینک آفتابی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "عینک آفتابی"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "ابروهای ضخیم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "ابروهای ضخیم"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "ابروهای نازک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "ابروهای نازک"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "تا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "تا"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "سال",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "سال"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "دربارهٔ FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "تعداد ثانیه را به‌صورت عدد صحیح از ۱ تا ۳۰ وارد کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "تعداد ثانیه‌هایی که برای تحلیل ویدئوی زنده صورت سپری می‌شود. اعداد بزرگ نتایج پایدارتری ارائه می‌دهند، در حالی که اعداد کوچک نتایج را با فرکانس بیشتری به‌روزرسانی می‌کنند.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "تعداد ثانیه‌هایی که برای تحلیل ویدئوی زنده صورت سپری می‌شود. اعداد بزرگ نتایج پایدارتری ارائه می‌دهند، در حالی که اعداد کوچک نتایج را با فرکانس بیشتری به‌روزرسانی می‌کنند."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "زمان تحلیل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "زمان تحلیل"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# ثانیه} other {# ثانیه}}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "رنگ مستطیل دور صورت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "رنگ مستطیل دور صورت"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "رنگ مستطیل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "رنگ مستطیل"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "عددی از ۱ تا ۲۰ با حداکثر یک رقم اعشار وارد کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "عرض خط مستطیل دور صورت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "عرض خط مستطیل دور صورت"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "عرض خط مستطیل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "عرض خط مستطیل"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "سیاه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "سیاه"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "آبی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "آبی"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "فیروزه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "فیروزه‌ای"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "خاکستری تیره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "خاکستری تیره"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "سبز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "سبز"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "خاکستری روشن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "خاکستری روشن"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "ارغوانی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "ارغوانی"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "قرمز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "قرمز"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "شفاف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "شفاف"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "سفید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "سفید"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "زرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "زرد"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "لغو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "باشه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "رنگ فونت برای تحلیل شگفت‌انگیز هوش مصنوعی از صورت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "رنگ فونت برای تحلیل شگفت‌انگیز هوش مصنوعی از صورت"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "رنگ فونت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "رنگ فونت"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "بزرگ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "بزرگ"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "متوسط"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "کوچک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "کوچک"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "اندازه فونت برای تحلیل شگفت‌انگیز و دقیق هوش مصنوعی از صورت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "اندازه فونت برای تحلیل شگفت‌انگیز و دقیق هوش مصنوعی از صورت"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "اندازه فونت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "اندازه فونت"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "خیلی بزرگ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "خیلی بزرگ"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "خیلی کوچک",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "خیلی کوچک"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "درباره",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "تشخیص چهره",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "تشخیص چهره"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "نمایش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "نمایش"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "پیش‌بینی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "پیش‌بینی"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "وضعیت پریمیوم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "وضعیت پریمیوم"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "حریم خصوصی",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "حریم خصوصی"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "اجازه به این برنامه برای درخواست بازبینی، اگر هنوز این کار را نکرده‌اید",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "اجازه به این برنامه برای درخواست بازبینی، اگر هنوز این کار را نکرده‌اید"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "بررسی درون‌برنامه‌ای",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "بررسی درون‌برنامه‌ای"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "همه‌ی چیزهای جالب و رایگان که این اپلیکیشن رو ممکن کرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "همه‌ی چیزهای جالب و رایگان که این اپلیکیشن رو ممکن کرد"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "مجوزهای متن‌باز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "مجوزهای متن‌باز"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "تنظیمات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "آرام و خیلی دقیق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "آرام و خیلی دقیق"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "سریع و دقیق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "سریع و دقیق"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "سریع و دقیق باش یا کند و بی‌نهایت دقیق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "سریع و دقیق باش یا کند و بی‌نهایت دقیق"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "حالت عملکرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "حالت عملکرد"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "اطلاعیهٔ حریم خصوصی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "تنظیمات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "تنظیمات"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "ارسال به...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "ارسال به..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "اشتراک‌گذاری تصویر ناموفق بود",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "اشتراک‌گذاری تصویر ناموفق بود"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} پیش‌بینی توسط {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "پیش‌بینی توسط"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "لغو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "در حال باز کردن عکس…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "چهره‌ای پیدا نشد. بزرگ‌نمایی کنید یا عکس دیگری انتخاب کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "این تصویر باز نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "بستن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "بستن"
+        ]
+      }
+    }
+  }
+}

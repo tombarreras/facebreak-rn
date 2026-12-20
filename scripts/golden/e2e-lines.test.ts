@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import type { ReferenceFile } from '@facebreak/core';
+import { messagesFor } from '@facebreak/core';
 
 import { EXPECTED_LINES_PATH, type ExpectedLines, expectedLinesText, runE2eLines, STILL_FLOW_LINES, stillLines } from './e2e-lines.ts';
 import { readGoldenFiles } from '../verify/checks/golden-inputs.ts';
@@ -55,6 +56,25 @@ describe('golden:e2e-lines (003 T060)', () => {
     expect(lines.spanish.female.gender).toEqual({ text: 'Femenina (', exact: false });
     expect(lines.spanish.male.gender).toEqual({ text: 'Masculino (', exact: false });
     expect(lines.spanish.female.fixture).not.toBe(lines.spanish.male.fixture);
+  });
+
+  // 008 contracts/test-launch.md: the ja, ar and it flows' Age and Emotions lines.
+  it('computes the locale flows\' lines in ja, ar and it (008 T041, T059, T113)', () => {
+    const lines = JSON.parse(expectedLinesText(root)) as ExpectedLines;
+    expect(Object.keys(lines.locales)).toEqual(['ja', 'ar', 'it']);
+    const age = (tag: 'ja' | 'ar' | 'it') => messagesFor(tag)('result.age.single', { age: 100 });
+    for (const tag of ['ja', 'ar', 'it'] as const) {
+      const entry = lines.locales[tag];
+      const ageParity = lines.classifiers.age;
+      expect(entry?.age).toEqual({ fixture: ageParity && 'fixture' in ageParity ? ageParity.fixture : '', line: { text: age(tag), exact: true } });
+      expect(entry?.emotions?.fixture).toBe(lines.spanish.female.fixture);
+      expect(entry?.emotions?.line.text.endsWith(' (')).toBe(true);
+    }
+    expect(lines.locales.ja?.age?.line.text).toBe('見た目の年齢： 100');
+    // Italian is gendered: the female fixture gives the feminine Emotions wording (US6 AC1).
+    expect(lines.locales.it?.emotions?.line.text).toBe('Arrabbiata (');
+    // CLDR 49: ar uses Latin digits (research A-30).
+    expect(lines.locales.ar?.age?.line.text).toContain('100');
   });
 
   it('still mode: one run on the full image, the single-frame line of the recorded scores (004 T023)', () => {

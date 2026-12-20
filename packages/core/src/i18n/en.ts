@@ -107,7 +107,8 @@ const APP_EN: Readonly<Record<AppMessageKey, string>> = {
   'settings.performanceMode.accurate': 'Slow and even more accurate',
   'settings.analysisTime.title': 'Analysis time',
   'settings.analysisTime.summary': 'Number of seconds to spend analyzing live video of the face. Large numbers give more stable results, while small numbers give results that update more frequently.',
-  'settings.analysisTime.value': '{n} seconds',
+  // 008 contracts/strings.md § Changed keys: a plural ("1 seconds" was a latent defect).
+  'settings.analysisTime.value': '{n, plural, one {# second} other {# seconds}}',
   'settings.analysisTime.invalid': 'Enter a whole number of seconds from 1 to 30.',
   'settings.inAppReview.title': 'In-App review',
   'settings.inAppReview.summary': 'Allow this app to ask you for a review, if you have not done so yet',
@@ -154,6 +155,19 @@ const APP_EN: Readonly<Record<AppMessageKey, string>> = {
   'privacy.contact.body': 'Questions about privacy: {email}',
   'privacy.viewOnline': 'View online',
   'privacy.updated': 'Last updated {date}',
+  // 008 contracts/strings.md § New keys (reviewed under "Delegated reviews" in 008 research.md).
+  // The age messages equal native's concatenation of apparent_age, years and to (research §3).
+  'result.age.single': 'Apparent age: {age}',
+  'result.age.range': 'Apparent age: {age} years ({min} to {max})',
+  'picker.premiumLabel': '{name}, premium',
+  'a11y.result': '{classifier}. {lines}',
+  'a11y.lineSeparator': '. ',
+  'permission.denied.bodyWithGallery': "Camera access is off, so live analysis can't run. You can still analyse photos from your gallery.",
+  'permission.blocked.bodyWithGallery':
+    "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.",
+  'permission.ios.cameraUsage': 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.',
+  'privacy.translationNote': 'This translation is provided for convenience. If it differs from the English notice, the English notice applies.',
+  'error.startup': "FaceBreak couldn't start. Close the app and open it again.",
 };
 
 export const EN_MESSAGES: MessageTable = { ...EN_RESULTS, ...APP_EN };

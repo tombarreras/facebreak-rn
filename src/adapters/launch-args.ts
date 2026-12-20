@@ -1,8 +1,10 @@
 // Launch arguments of the test and development builds (contracts/test-build-launch.md), read with
 // react-native-launch-arguments. The production variant ignores all of them.
-import type { AppLocale, AppVariant, CameraSet, EntitlementStatus, FakeStoreScript, FrameSourceConfig, Viewport } from '@facebreak/core';
-import { FakeStoreScriptError, FrameSourceConfigError, ImageScriptError, parseFakeStoreScript, parseFrameSourceConfig, parseImageScript } from '@facebreak/core';
+import type { AppVariant, CameraSet, EntitlementStatus, FakeStoreScript, FrameSourceConfig, Viewport } from '@facebreak/core';
+import { FakeStoreScriptError, FrameSourceConfigError, ImageScriptError, isLocaleTag, normalizeTag, parseFakeStoreScript, parseFrameSourceConfig, parseImageScript, resolveLocale } from '@facebreak/core';
 import { LaunchArguments } from 'react-native-launch-arguments';
+
+import { isPseudoLocaleTag } from '../testing/pseudo-locales';
 
 /** `still` runs the 004 still-orientation step (SC-005 device part) instead of the model goldens. */
 export type GoldenLevel = 'model' | 'pipeline' | 'all' | 'still' | 'share';
@@ -25,11 +27,15 @@ export interface LiveLaunchOptions {
   readonly catalogue: CatalogueArgument;
   /** 003: premium status for the default catalogue; production is always free (research A-7). */
   readonly entitlement: EntitlementArgument;
-  /** 003: display locale; production is always en (research A-5). */
-  readonly locale: AppLocale;
+  /**
+   * 008 contracts/test-launch.md: the preferred-language list that replaces the device's (a shipped
+   * tag, a pseudo tag `en-XA`/`ar-XB`, or an OS-style list `ar-SA,en`); absent → the device list.
+   * Production ignores it.
+   */
+  readonly locale?: readonly string[];
 }
 
-export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en' };
+export const PRODUCTION_LIVE_OPTIONS: LiveLaunchOptions = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free' };
 
 /** The still screen's test-only launch arguments (004 contracts/test-launch.md § New launch arguments). */
 export interface StillLaunchOptions {
@@ -130,6 +136,27 @@ function parseCameras(raw: RawArgs, fake: boolean): CamerasArgument {
   return set;
 }
 
+/** Whether one entry of the `locale` list names a shipped locale (directly or by matching) or a pseudo-locale (test builds; the production stub knows none). */
+export function isSupportedLocaleArgument(tag: string): boolean {
+  if (isPseudoLocaleTag(tag)) return true;
+  if (!/^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$/.test(tag)) return false;
+  const normalized = normalizeTag(tag, 'android');
+  if (isLocaleTag(normalized)) return true;
+  // A tag that only falls back to English must itself be English (`fr-CA` matches fr; `xx` matches nothing).
+  return resolveLocale([tag], 'android') !== 'en' || normalized.split('-')[0] === 'en';
+}
+
+function localeOption(raw: RawArgs): { readonly locale?: readonly string[] } {
+  const value = text(raw, 'locale');
+  if (value === undefined || value === '') return {};
+  const tags = value.split(',').map((t) => t.trim()).filter((t) => t !== '');
+  const unknown = tags.filter((t) => !isSupportedLocaleArgument(t));
+  if (tags.length === 0 || unknown.length > 0) {
+    throw new LaunchArgumentsError('locale', `expected a shipped locale tag, a test pseudo-locale or a list such as ar-SA,en (got "${value}")`);
+  }
+  return { locale: tags };
+}
+
 /** The live screen's arguments, with the contract defaults for the fake source and the camera. */
 export function parseLiveOptions(raw: RawArgs, fake: boolean): LiveLaunchOptions {
   return {
@@ -138,7 +165,7 @@ export function parseLiveOptions(raw: RawArgs, fake: boolean): LiveLaunchOptions
     cameras: parseCameras(raw, fake),
     catalogue: oneOf<CatalogueArgument>(raw, 'catalogue', ['default', 'test'], 'default'),
     entitlement: oneOf<EntitlementArgument>(raw, 'entitlement', ['free', 'pending', 'premium'], 'free'),
-    locale: oneOf<AppLocale>(raw, 'locale', ['en', 'es'], 'en'),
+    ...localeOption(raw),
   };
 }
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from '@jest/globals';
 import { CATALOGUE } from '../classifiers/catalogue.ts';
 import { classifierName } from '../classifiers/definition.ts';
 import { EN } from '../i18n/en.ts';
-import { messagesFor } from '../i18n/locales.ts';
+import { messagesFor, SHIPPED_LOCALE_TAGS } from '../i18n/locales.ts';
 import { headerText, headerWords, SHARE_LOGO } from './header.ts';
 
 const TEMPLATE = '{classifier} prediction brought to you by {logo}';
@@ -50,5 +50,21 @@ describe('headerWords', () => {
       { text: 'FaceBreak', italic: true, attached: false },
       { text: '.', italic: false, attached: true },
     ]);
+  });
+});
+
+// 008 FR-005, FR-011: every locale's header is derived from its native fragments with `{classifier}`
+// and `{logo}`, so the logo stays the untranslated FaceBreak wherever the language puts it.
+describe('share.header in every shipped locale (008)', () => {
+  it.each([...SHIPPED_LOCALE_TAGS])('%s has {classifier} and {logo} once and renders FaceBreak', (tag) => {
+    const messages = messagesFor(tag);
+    const template = messages('share.header');
+    expect(template.match(/\{classifier\}/g)).toHaveLength(1);
+    expect(template.match(/\{logo\}/g)).toHaveLength(1);
+    const name = classifierName(CATALOGUE[0]!, messages);
+    const text = headerText(template, name);
+    expect(text).toContain(SHARE_LOGO);
+    expect(text).toContain(name);
+    expect(headerWords(template, name).filter((w) => w.italic).map((w) => w.text)).toEqual([SHARE_LOGO]);
   });
 });

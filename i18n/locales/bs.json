@@ -1,0 +1,5308 @@
+{
+  "locale": "bs",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-bs"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Verzija {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiza nije dostupna",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Odaberi sliku iz galerije",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Odaberi sliku iz galerije"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kamera uživo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Podijeli rezultate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Podijeli rezultate"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Fotografiši",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Fotografiši"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Kamera nije pronađena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Kamera nije pronađena"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nije dostupna",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Dob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Dob"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Porijeklo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Porijeklo"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Karakter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Karakter"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Mane karaktera",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Mane karaktera"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emocije",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emocije"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Boja očiju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Boja očiju"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Oblik lica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Oblik lica"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Spol",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Spol"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Boja kose",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Boja kose"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Frizura",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Frizura"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Fizičke karakteristike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Fizičke karakteristike"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Nazad",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Pokušaj ponovo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak se nije mogao pokrenuti. Zatvorite aplikaciju i ponovo je otvorite.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Nagađanje na osnovu lica, a ne DNK test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Samo za zabavu! FaceBreak je zapanjujuće samouvjeren i nimalo naučan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Besplatna verzija. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Kupovina Premiuma na čekanju. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium verzija. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Zadnja kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Prednja kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Promijeni pogled kamere",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Promijeni pogled kamere"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Komponente otvorenog koda",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Zasluge",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Verzija {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Prikaži izvor",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Lice nije prepoznato",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. Da biste je uključili, dozvolite aplikaciji FaceBreak pristup kameri u Postavkama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. Da biste je uključili, dozvolite aplikaciji FaceBreak pristup kameri u Postavkama. I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Otvori postavke",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Pitaj ponovo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak koristi vašu kameru za analizu lica uživo. Analiza se odvija na ovom uređaju: slike se nikada ne otpremaju niti pohranjuju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Nastavi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Pristup kameri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak koristi kameru za analizu lica uživo na ovom uređaju. Slike nikada ne napuštaju vaš telefon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Otvara listu klasifikatora",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikator",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Nazad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Nazad"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Nadogradite i otključajte dva fenomenalna dodatna klasifikatora: Porijeklo i Mane karaktera!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Sjajne stvari vas čekaju čim vaša uplata ili odobrenje prođe!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Vi ste elitni klijent, najbolji od najboljih od najboljih! Od najboljih!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Vi ste elitni klijent, najbolji od najboljih od najboljih! Od najboljih!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Povezivanje s trgovinom…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Vaša kupovina čeka uplatu ili odobrenje.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Već imate Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Trgovina trenutno nije dostupna.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium više nije aktivan na ovom računu trgovine.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium više nije aktivan na ovom računu trgovine, pa je FaceBreak prešao na {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Već posjedujete Premium i vraćen je.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Kupovina otkazana.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Kupovina otkazana."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Uplata nije prošla. Provjerite način plaćanja u trgovini, a zatim pokušajte ponovo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Kupovinu nije bilo moguće završiti. Pokušajte ponovo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Vaša kupovina je na čekanju. Završit će se čim uplata ili odobrenje prođe.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Dobro došli u Premium! Porijeklo i Mane karaktera su sada otključani.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Kupovine trenutno nisu dostupne na ovom uređaju. Pokušajte ponovo kasnije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Kupovinu nije bilo moguće potvrditi. Pokušajte s Vrati kupovine ili kontaktirajte podršku putem trgovine.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Vaša kupovina Premiuma na čekanju nije uspjela.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Nije dostupno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Nije dostupno"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Otključava klasifikatore Porijeklo i Mane karaktera. Jedna kupovina, zauvijek vaša.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Kupite Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Kupite Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Vrati kupovine",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Vaša kupovina Premiuma je vraćena.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Za račun prijavljen u trgovinu nije pronađena nijedna ranija kupovina Premiuma.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Trgovina nije dostupna. Pokušajte ponovo kasnije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Provjera vaših kupovina…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Koristite besplatnu verziju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Koristite besplatnu verziju"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Vaša Premium kupovina je na čekanju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Vaša Premium kupovina je na čekanju"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Koristite Premium verziju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Koristite Premium verziju"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pitanja o privatnosti: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mrežu koristi samo usluga kupovine i vraćanja vaše trgovine aplikacija (Google Play ili App Store), kojom upravlja trgovina prema vlastitoj politici privatnosti. Zahtjeve za recenziju prikazuje trgovina ili sistem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Korištenje mreže",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ne sadrži oglase, analitiku ni praćenje. Ne prikuplja niti prodaje nikakve podatke o vama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Bez oglasa, analitike i praćenja",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizira lica na vašem uređaju. Fotografije, kadrovi kamere i rezultati nikada ne napuštaju vaš uređaj, osim ako ne odlučite podijeliti rezultat. Pri dijeljenju sami birate aplikaciju koja prima sliku.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Vaše fotografije ostaju na vašem uređaju",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera se koristi samo za klasifikaciju lica na vašem uređaju. Fotografije se biraju sistemskim alatom za odabir fotografija, koji aplikaciji FaceBreak daje samo odabranu fotografiju; FaceBreak ne traži pristup vašoj biblioteci fotografija.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Dozvole",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Vaše postavke, posljednji odabrani klasifikator, kada je aplikacija posljednji put zatražila recenziju, vaš Premium status i privremene slike koje se automatski brišu. Deinstaliranjem aplikacije FaceBreak sve se uklanja.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Šta se pohranjuje na vašem uređaju",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Obavještenje o privatnosti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Ovaj prijevod je pružen radi praktičnosti. Ako se razlikuje od obavještenja na engleskom, važi obavještenje na engleskom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Posljednje ažuriranje: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Prikaži online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Izgledna dob: {age} godine ({min} do {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Izgledna dob:",
+          "godine",
+          "do"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Izgledna dob: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Izgledna dob:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Centralna i Južna Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Centralna i Južna Amerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Kina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Kina"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Istočna Afrika (Somalija, Kenija, Etiopija, Eritreja)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Istočna Afrika (Somalija, Kenija, Etiopija, Eritreja)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Istočna Evropa (Poljska, Češka Republika, Rumunija, Bugarska, Rusija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Istočna Evropa (Poljska, Češka Republika, Rumunija, Bugarska, Rusija)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Engleska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Engleska"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Irska, Škotska i Vels",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Irska, Škotska i Vels"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japan i Koreja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japan i Koreja"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Sjeverna Afrika i Bliski Istok",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Sjeverna Afrika i Bliski Istok"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Sjeverna Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Sjeverna Amerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Sjeverna Indija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Sjeverna Indija"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinezija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinezija"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinavija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinavija"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Južna Indija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Južna Indija"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Jugoistočna Azija (Vijetnam, Kambodža, Tajland, Indonezija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Jugoistočna Azija (Vijetnam, Kambodža, Tajland, Indonezija)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Južna Evropa (Španija, Italija, Grčka i Balkan)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Južna Evropa (Španija, Italija, Grčka i Balkan)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Zapadna Afrika (Nigerija, Gana, Kongo, Angola, Namibija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Zapadna Afrika (Nigerija, Gana, Kongo, Angola, Namibija)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Zapadna Evropa (Francuska i Njemačka)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Zapadna Evropa (Francuska i Njemačka)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Izgledna dob:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Izgledna dob:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Neodoljiva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Neodoljiva"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Neodoljiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Neodoljiv"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Anđeoska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Anđeoska"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Anđeoski",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Anđeoski"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klasično Lijepa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klasično Lijepa"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klasično Lijep",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klasično Lijep"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Saosjećajna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Saosjećajna"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Saosjećajan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Saosjećajan"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Kreativna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Kreativna"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Kreativan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Kreativan"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Slobodna Duhom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Slobodna Duhom"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Slobodan Duh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Slobodan Duh"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Iskrena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Iskrena"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Iskren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Iskren"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Ljubazna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Ljubazna"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Ljubazan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Ljubazan"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Prirodno Lijepa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Prirodno Lijepa"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Prirodno Lijep",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Prirodno Lijep"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Strastvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Strastvena"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Strastven",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Strastven"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Snalažljiva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Snalažljiva"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Snalažljiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Snalažljiv"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Odgovorna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Odgovorna"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Odgovoran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Odgovoran"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Gruba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Gruba"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Grub",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Grub"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Snažna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Snažna"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Snažan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Snažan"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Vrla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Vrla"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Vrlina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Vrlina"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Mudra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Mudra"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Mudri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Mudri"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Nepoznato",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Nepoznato"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Ljuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Ljuta"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Ljut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Ljut"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Zgađena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Zgađena"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Zgađen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Zgađen"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Sretna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Sretna"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Sretan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Sretan"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Tužna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Tužna"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Tužan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Tužan"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Uplašena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Uplašena"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Uplašen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Uplašen"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Ozbiljna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Ozbiljna"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Ozbiljan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Ozbiljan"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Šašava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Šašava"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Šašav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Šašav"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Stroga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Stroga"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Strog",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Strog"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Iznenađena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Iznenađena"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Iznenađen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Iznenađen"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Sumnjičava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Sumnjičava"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Sumnjičav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Sumnjičav"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Plava"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Smeđa"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Oči nisu detektovane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Oči nisu detektovane"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Zelena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Zelena"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Siva"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Čista plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Čista plava"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Čista smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Čista smeđa"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Čista zelena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Čista zelena"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Čista siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Čista siva"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Trag plave",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Trag plave"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Trag smeđe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Trag smeđe"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Trag zelene",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Trag zelene"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Trag sive",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Trag sive"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Dijamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Dijamant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Srce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Srce"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Izduženo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Izduženo"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ovalno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ovalno"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Kruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Kruška"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Okruglo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Okruglo"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Lagano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Lagano"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Lagano dijamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Lagano dijamant"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Lagano srce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Lagano srce"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Lagano izduženo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Lagano izduženo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Lagano ovalno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Lagano ovalno"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Lagano kruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Lagano kruška"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Lagano okruglo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Lagano okruglo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Lagano kvadratno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Lagano kvadratno"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Kvadratno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Kvadratno"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Snažan dijamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Snažan dijamant"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Snažno srce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Snažno srce"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Snažno izduženo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Snažno izduženo"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Snažno ovalno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Snažno ovalno"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Snažna kruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Snažna kruška"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Snažno okruglo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Snažno okruglo"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Snažno kvadratno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Snažno kvadratno"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Nepoznato",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Nepoznato"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Ne nalikuje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Ne nalikuje"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Ne nalikuje dijamantu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Ne nalikuje dijamantu"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Ne nalikuje srcu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Ne nalikuje srcu"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Ne nalikuje izduženom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Ne nalikuje izduženom"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Ne nalikuje ovalnom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Ne nalikuje ovalnom"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Ne nalikuje kruški",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Ne nalikuje kruški"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Ne nalikuje okruglom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Ne nalikuje okruglom"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Ne nalikuje kvadratnom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Ne nalikuje kvadratnom"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Vrlo snažan dijamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Vrlo snažan dijamant"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Vrlo snažno srce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Vrlo snažno srce"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Vrlo snažno izduženo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Vrlo snažno izduženo"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Vrlo snažno ovalno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Vrlo snažno ovalno"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Vrlo snažna kruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Vrlo snažna kruška"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Vrlo snažno okruglo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Vrlo snažno okruglo"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Vrlo snažno kvadratno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Vrlo snažno kvadratno"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Vrlo ne nalikuje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Vrlo ne nalikuje"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Vrlo ne nalikuje srcu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Vrlo ne nalikuje srcu"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Vrlo ne nalikuje izduženom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Vrlo ne nalikuje izduženom"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Vrlo ne nalikuje ovalnom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Vrlo ne nalikuje ovalnom"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Vrlo ne nalikuje kruški",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Vrlo ne nalikuje kruški"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Vrlo ne nalikuje okruglom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Vrlo ne nalikuje okruglom"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Vrlo ne nalikuje kvadratnom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Vrlo ne nalikuje kvadratnom"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Uznemirena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Uznemirena"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Uznemiren",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Uznemiren"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Naređivačica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Naređivačica"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Naređivač",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Naređivač"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Mrzovoljna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Mrzovoljna"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Mrzovoljan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Mrzovoljan"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Zbunjena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Zbunjena"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Zbunjen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Zbunjen"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flertujuća",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flertujuća"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flertujući",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flertujući"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Namrgođena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Namrgođena"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Namrgođen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Namrgođen"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsivna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsivna"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsivan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsivan"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Iritantna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Iritantna"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Iritantan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Iritantan"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Lijena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Lijena"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Lijen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Lijen"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatična",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatična"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatičan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatičan"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompuzna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompuzna"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompuzan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompuzan"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Ponosna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Ponosna"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Ponosan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Ponosan"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Pobunjena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Pobunjena"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Pobunjen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Pobunjen"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Razmažena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Razmažena"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Razmažen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Razmažen"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Nesputana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Nesputana"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Nesputan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Nesputan"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Uobražena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Uobražena"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Uobražen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Uobražen"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Divlja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Divlja"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Divlji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Divlji"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Ženski",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Ženski"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Ženski",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Ženski"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Muški",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Muški"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Muški",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Muški"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "i",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "i"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Kestenjasto crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Kestenjasto crvena"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Crna"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Plava"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Plava"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Plavo-crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Plavo-crna"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Svijetlo plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Svijetlo plava"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Sjajna zlatna plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Sjajna zlatna plava"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Svijetlo crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Svijetlo crvena"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Svijetlo crveno-narandžasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Svijetlo crveno-narandžasta"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Sjajna crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Sjajna crvena"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Sjajna crveno-narandžasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Sjajna crveno-narandžasta"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Sjajna jagoda plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Sjajna jagoda plava"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Smeđa"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Cimet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Cimet"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Grimizno crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Grimizno crvena"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Tamno plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Tamno plava"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Tamno smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Tamno smeđa"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Tamno zlatno smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Tamno zlatno smeđa"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Tamno medeno smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Tamno medeno smeđa"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Tamno neon crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Tamno neon crvena"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Tamno roza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Tamno roza"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Tamno ljubičasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Tamno ljubičasta"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Tamno crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Tamno crvena"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Duboko smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Duboko smeđa"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Duboko smeđe-crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Duboko smeđe-crna"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Duboko narandžasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Duboko narandžasta"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Duboko crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Duboko crvena"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Plamena crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Plamena crvena"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Zlatno plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Zlatno plava"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Zlatno smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Zlatno smeđa"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Sivo bijela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Sivo bijela"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Zelena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Zelena"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Siva"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Dašak:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Dašak:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Medeno žuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Medeno žuta"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Svijetlo plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Svijetlo plava"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Svijetlo smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Svijetlo smeđa"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Svijetlo zlatna plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Svijetlo zlatna plava"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Svijetlo siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Svijetlo siva"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Svijetlo crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Svijetlo crvena"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Svijetlo žuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Svijetlo žuta"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Svijetlo žuta plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Svijetlo žuta plava"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Kestenjasto crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Kestenjasto crvena"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Srednje plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Srednje plava"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Ponoćno plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Ponoćno plava"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Prirodno crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Prirodno crvena"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neon Crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neon Crvena"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Kosa nije detektovana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Kosa nije detektovana"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Narandžasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Narandžasta"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Roza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Roza"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinasto plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinasto plava"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Šljivo smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Šljivo smeđa"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Čista crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Čista crna"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Ljubičasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Ljubičasta"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Malina crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Malina crvena"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Crvena"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Crveno smeđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Crveno smeđa"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Crveno-narandžasta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Crveno-narandžasta"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "So i biber",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "So i biber"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Jagoda plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Jagoda plava"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Dašak ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Dašak "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Trag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Trag"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Prava plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Prava plava"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Prava crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Prava crvena"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Ljubičasto-crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Ljubičasto-crna"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Bijela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Bijela"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "s daškom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "s daškom"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Žuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Žuta"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Žuta plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Žuta plava"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob s kovrčom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob s kovrčom"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Pletenice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Pletenice"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Pletenice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Pletenice"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Kratka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Kratka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Kovrčava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Kovrčava"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Kovrčavi Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Kovrčavi Bob"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Kovrčavi Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Kovrčavi Mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Kovrčavi Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Kovrčavi Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Kovrčavi Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Kovrčavi Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Punđa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Punđa"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Ćelav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Ćelav"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Pokrita glava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Pokrita glava"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Dugi Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Dugi Afro"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Dugi Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Dugi Bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Duga, kovrčava kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Duga, kovrčava kosa"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Duga kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Duga kosa"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Duga kosa s kovrčama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Duga kosa s kovrčama"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Dugi Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Dugi Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Duga, tanka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Duga, tanka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Labavo-kovrčavi Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Labavo-kovrčavi Afro"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Labavo-kovrčava kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Labavo-kovrčava kosa"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Srednji Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Srednji Bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Srednje-dugi Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Srednje-dugi Afro"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Srednje-duga, kovrčava kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Srednje-duga, kovrčava kosa"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Srednje-dugi Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Srednje-dugi Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Srednje-duga kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Srednje-duga kosa"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Srednje-duga kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Srednje-duga kosa"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Repovi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Repovi"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Ošišan ili ćelav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Ošišan ili ćelav"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Kratki Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Kratki Afro"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Kratki Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Kratki Bob"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Kratka, kovrčava kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Kratka, kovrčava kosa"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Kratka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Kratka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Kratki Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Kratki Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Kratka, tanka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Kratka, tanka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Debele pletenice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Debele pletenice"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Tanki Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Tanki Afro"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Tanka, kovrčava kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Tanka, kovrčava kosa"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Tanka, srednje-duga kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Tanka, srednje-duga kosa"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Tanka, kratka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Tanka, kratka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Čvrsto-kovrčava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Čvrsto-kovrčava"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Razbarušeni Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Razbarušeni Bob"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Razbarušeni Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Razbarušeni Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Vrlo kratka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Vrlo kratka kosa"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Srednje-duga kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Srednje-duga kosa"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Kratka kosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Kratka kosa"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Akne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Akne"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Kačket",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Kačket"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Brada",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Brada"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Čisto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Čisto"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kaubojski šešir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kaubojski šešir"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Tamne usne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Tamne usne"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Jamice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Jamice"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Naušnice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Naušnice"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Pjegice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Pjegice"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Pune usne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Pune usne"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Naočale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Naočale"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Bradica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Bradica"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Šešir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Šešir"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Marama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Marama"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Maska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Maska"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Srednje obrve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Srednje obrve"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Brkovi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Brkovi"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Bez obrva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Bez obrva"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Nema fizičkih karakteristika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Nema fizičkih karakteristika"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Roze usne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Roze usne"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Crvene usne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Crvene usne"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Strnište",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Strnište"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Sunčane naočale",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Sunčane naočale"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Debele obrve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Debele obrve"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Tanke obrve",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Tanke obrve"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "do",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "do"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "godine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "godine"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "O aplikaciji FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Unesite cijeli broj sekundi od 1 do 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Broj sekundi za analizu uživo videa lica. Veći brojevi daju stabilnije rezultate, dok manji brojevi daju rezultate koji se češće ažuriraju.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Broj sekundi za analizu uživo videa lica. Veći brojevi daju stabilnije rezultate, dok manji brojevi daju rezultate koji se češće ažuriraju."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Vrijeme analize",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Vrijeme analize"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekunda} few {# sekunde} other {# sekundi}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Boja pravokutnika oko lica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Boja pravokutnika oko lica"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Boja pravokutnika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Boja pravokutnika"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Unesite broj od 1 do 20 s najviše jednim decimalnim mjestom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Širina linije pravokutnika oko lica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Širina linije pravokutnika oko lica"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Širina linije pravokutnika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Širina linije pravokutnika"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Crna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Crna"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Plava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Plava"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cijan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cijan"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Tamno Siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Tamno Siva"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Zelena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Zelena"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Svijetlo Siva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Svijetlo Siva"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Crvena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Crvena"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Providna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Providna"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Bijela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Bijela"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Žuta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Žuta"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Otkaži",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Boja fonta za nevjerojatnu analizu umjetne inteligencije lica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Boja fonta za nevjerojatnu analizu umjetne inteligencije lica"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Boja fonta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Boja fonta"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Veliko",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Veliko"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Srednje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Srednje"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Malo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Malo"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Veličina fonta za zapanjujuće točnu analizu lica umjetne inteligencije",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Veličina fonta za zapanjujuće točnu analizu lica umjetne inteligencije"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Veličina fonta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Veličina fonta"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Vrlo Veliko",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Vrlo Veliko"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Vrlo Malo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Vrlo Malo"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "O aplikaciji",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Detekcija Lica",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Detekcija Lica"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Prikaz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Prikaz"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Predikcija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Predikcija"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Premium Status",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Premium Status"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.group.privacy": {
+      "value": "Privatnost",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privatnost"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Dozvoliti ovoj aplikaciji da vas pita za recenziju, ako to već niste učinili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Dozvoliti ovoj aplikaciji da vas pita za recenziju, ako to već niste učinili"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Ocjena u aplikaciji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Ocjena u aplikaciji"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Svi super besplatni materijali koji su omogućili ovu aplikaciju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Svi super besplatni materijali koji su omogućili ovu aplikaciju"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Licence Otvorenog Koda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Licence Otvorenog Koda"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Postavke",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Sporo, ali super tačno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Sporo, ali super tačno"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Brzo i tačno",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Brzo i tačno"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Da li biti brz i tačan ili spor i nevjerojatno tačan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Da li biti brz i tačan ili spor i nevjerojatno tačan"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Način performansi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Način performansi"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Obavještenje o privatnosti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Postavke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Postavke"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Pošalji na…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Pošalji na…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Nije uspjelo dijeljenje slike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Nije uspjelo dijeljenje slike"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} predikcija donijeta vama od {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "predikcija donijeta vama od"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Otkaži",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Otvaranje fotografije…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Lice nije pronađeno. Pokušajte uvećati prikaz ili odaberite drugu fotografiju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ovu sliku nije moguće otvoriti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Zatvori",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Zatvori"
+        ]
+      }
+    }
+  }
+}

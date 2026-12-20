@@ -24,6 +24,11 @@ describe('TestDiagnostics', () => {
     expect(screen.getByTestId('active-lens')).toHaveTextContent('none');
   });
 
+  it('shows the resolved language (008 contracts/test-launch.md)', async () => {
+    await render(<TestDiagnostics sourceId="x" frameCount={0} lens={null} premiumRequests={0} metrics={EMPTY_METRICS} localization={{ tag: 'ar', direction: 'rtl', genderedLocale: true }} />);
+    expect(screen.getByTestId('locale-info')).toHaveTextContent('locale=ar dir=rtl gendered=true');
+  });
+
   it('carries the release-guard marker', () => {
     expect(TEST_DIAGNOSTICS_KIND).toBe('FACEBREAK_TEST_DIAGNOSTICS');
   });

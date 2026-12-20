@@ -30,7 +30,7 @@ export function noticeId(notice: MainNotice): 'lost' | 'lost-switched' | 'pendin
 export function noticeText(notice: MainNotice, messages: Messages): string {
   if (notice.kind === 'pending-failed') return messages('premium.pending.failed');
   if (!notice.switched) return messages('premium.lost');
-  return messages('premium.lost.switched').replace('{classifier}', messages('classifier.age'));
+  return messages('premium.lost.switched', { classifier: messages('classifier.age') });
 }
 
 export interface PremiumNoticeBannerProps {

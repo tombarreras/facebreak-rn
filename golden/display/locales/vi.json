@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "locale": "vi",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Bắc Mỹ (37%)",
+        "Trung và Nam Mỹ (17%)",
+        "Bắc Phi và Trung Đông (14%)",
+        "Đông Nam Á (Việt Nam, Campuchia, Thái Lan, Indonesia) (12%)",
+        "Bắc Ấn Độ (11%)",
+        "Nam Âu (Tây Ban Nha, Ý, Hy Lạp và Balkan) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Tuổi rõ ràng: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Đáng yêu (88%)",
+        "Tốt bụng (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Dễ thương (88%)",
+        "Tốt bụng (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Thiên thần (68%)",
+        "Nhiệt huyết (22%)",
+        "Tự do (6%)",
+        "Đáng yêu (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Như thiên thần (68%)",
+        "Nhiệt huyết (22%)",
+        "Tự do (6%)",
+        "Dễ thương (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-05",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Sáng tạo (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Ve vãn (29%)",
+        "Kịch tính (19%)",
+        "Lười biếng (16%)",
+        "Khó chịu (15%)",
+        "Năng động (8%)",
+        "Tự hào (7%)",
+        "Hư hỏng (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Dịu dàng (29%)",
+        "Quá đà (19%)",
+        "Lười biếng (16%)",
+        "Khó chịu (15%)",
+        "Sôi nổi (8%)",
+        "Tự hào (7%)",
+        "Hư hỏng (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Bối rối (55%)",
+        "Không bị kiểm soát (35%)",
+        "Năng động (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Bối rối (55%)",
+        "Không kiềm chế (35%)",
+        "Sôi nổi (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Không xác định"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Tức giận (84%)",
+        "Sợ hãi (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Buồn (52%)",
+        "Chán ghét (48%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Buồn (52%)",
+        "Ghê tởm (48%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Tức giận (100%)",
+        "Chán ghét (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Tức giận (100%)",
+        "Ghê tởm (0%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Mắt xanh-Mắt xanh lá (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Hình trái tim (25%)",
+        "Hơi: Hình oval, Hình vuông, Hình chữ nhật, Hình kim cương (17%/16%/14%/13%)",
+        "",
+        "Không giống: Hình tròn, Hình quả lê (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "Nữ (95%)",
+        "Nam (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Nữ giới (95%)",
+        "Nam giới (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "Nam (96%)",
+        "Nữ (4%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Nam giới (96%)",
+        "Nữ giới (4%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Không xác định"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Không phát hiện tóc"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Kiểu tóc Afro xoăn nhẹ (82% Afro / 18% Xoăn)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Lông mày dày (66%)"
+      ]
+    }
+  ]
+}

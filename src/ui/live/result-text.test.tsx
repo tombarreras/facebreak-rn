@@ -1,8 +1,9 @@
 // The result text (002 task T026; FR-022 to FR-024, FR-030).
-import { resultFontSize } from '@facebreak/core';
+import { localizationFor, resultFontSize } from '@facebreak/core';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
+import { LocalizationContext } from '../localization/use-localization';
 import { ResultText } from './ResultText';
 
 describe('ResultText', () => {
@@ -64,5 +65,24 @@ describe('ResultText', () => {
     expect(screen.getByTestId('live-result-line-0')).toHaveTextContent('Apparent age:30 to 40 years');
     const rest = StyleSheet.flatten(screen.getByTestId('live-result-line-0-rest').props.style as object) as { marginStart: number };
     expect(rest.marginStart).toBe(resultFontSize(1, 500, 1));
+  });
+});
+
+// 008 FR-017: in a right-to-left language the lines align right and read right-to-left.
+describe('ResultText direction (008)', () => {
+  const lineStyle = () => StyleSheet.flatten(screen.getByTestId('live-result-line-0').props.style) as { textAlign?: string; writingDirection?: string };
+
+  it('aligns left in a left-to-right language', async () => {
+    await render(<ResultText lines={['Apparent age: 30']} accessibleText="Age. Apparent age: 30" textColor="#FFFFFF" fontScale={1} availableHeight={500} />);
+    expect(lineStyle()).toMatchObject({ textAlign: 'left', writingDirection: 'ltr' });
+  });
+
+  it('aligns right with writingDirection rtl in ar', async () => {
+    await render(
+      <LocalizationContext.Provider value={localizationFor('ar')}>
+        <ResultText lines={['العمر الظاهري: 30']} accessibleText="x" textColor="#FFFFFF" fontScale={1} availableHeight={500} />
+      </LocalizationContext.Provider>,
+    );
+    expect(lineStyle()).toMatchObject({ textAlign: 'right', writingDirection: 'rtl' });
   });
 });

@@ -6,6 +6,7 @@ import type { InteractionSink, Messages, ShareEffect, ShareEvent, ShareSnapshot,
 import { INITIAL_SHARE_STATE, SHARE_MIME_TYPE, shareBusy, shareReducer } from '@facebreak/core';
 import { useCallback, useEffect, useState } from 'react';
 
+import { logDeveloperDetail } from '../../adapters/dev-log';
 import type { ShareComposer } from '../../adapters/share/share-composer';
 import type { ShareFiles } from '../../adapters/share/share-files';
 
@@ -78,9 +79,14 @@ export class ShareRunner {
           planned = deps.files.pathFor(token);
           deps.composer.compose(snapshot, token).then(
             (fileUri) => this.dispatch({ type: 'composed', token, fileUri }),
-            () => this.dispatch({ type: 'compose-failed', token, ...(planned !== undefined ? { fileUri: planned } : {}) }),
+            (error: unknown) => {
+              // 008 FR-024: the user sees share.failed; the detail goes to the local log only.
+              logDeveloperDetail('share', error);
+              this.dispatch({ type: 'compose-failed', token, ...(planned !== undefined ? { fileUri: planned } : {}) });
+            },
           );
-        } catch {
+        } catch (error) {
+          logDeveloperDetail('share', error);
           this.dispatch({ type: 'compose-failed', token, ...(planned !== undefined ? { fileUri: planned } : {}) });
         }
         return;
@@ -106,7 +112,8 @@ export class ShareRunner {
             sheet(false);
             this.dispatch({ type: 'handed-off', token, outcome });
           },
-          () => {
+          (error: unknown) => {
+            logDeveloperDetail('share', error);
             sheet(false);
             this.dispatch({ type: 'hand-off-failed', token });
           },

@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "locale": "ko",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "북미 (37%)",
+        "중남미 (17%)",
+        "북아프리카와 중동 (14%)",
+        "동남아시아 (베트남, 캄보디아, 태국, 인도네시아) (12%)",
+        "북인도 (11%)",
+        "남유럽 (스페인, 이탈리아, 그리스와 발칸반도) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "겉보기 나이: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "사랑스러운 (88%)",
+        "친절한 (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "귀여운 (88%)",
+        "친절한 (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "천사 같은 (68%)",
+        "열정적인 (22%)",
+        "자유로운 영혼의 (6%)",
+        "사랑스러운 (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "천사 같은 (68%)",
+        "열정적인 (22%)",
+        "자유로운 영혼 (6%)",
+        "귀여운 (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-05",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "창의적인 (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "간지러운 (29%)",
+        "감성적인 (19%)",
+        "게으른 (16%)",
+        "까다로운 (15%)",
+        "활기찬 (8%)",
+        "자랑스러운 (7%)",
+        "버릇없는 (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "장난기 있는 (29%)",
+        "멜로드라마틱한 (19%)",
+        "게으른 (16%)",
+        "까다로운 (15%)",
+        "열정적인 (8%)",
+        "자랑스러운 (7%)",
+        "응석 부리는 (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "혼란스러운 (55%)",
+        "억제 없는 (35%)",
+        "활기찬 (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "혼란스러운 (55%)",
+        "자유로운 (35%)",
+        "열정적인 (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "알 수 없음"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "화난 (84%)",
+        "두려운 (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "슬픈 (52%)",
+        "혐오스러운 (48%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "슬픈 (52%)",
+        "역겨운 (48%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "화난 (100%)",
+        "혐오스러운 (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "화난 (100%)",
+        "역겨운 (0%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "파란색-녹색 (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "하트 (25%)",
+        "약간: 타원형, 사각형, 긴형, 다이아몬드 (17%/16%/14%/13%)",
+        "",
+        "다르다: 둥근형, 배형 (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "여성 (95%)",
+        "남성 (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "모발 없음"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "느슨한 아프로 컬 (82% 아프로 / 18% 곱슬)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "굵은 눈썹 (66%)"
+      ]
+    }
+  ]
+}

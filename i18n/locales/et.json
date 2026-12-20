@@ -1,0 +1,5305 @@
+{
+  "locale": "et",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-et"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versioon {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analüüs pole saadaval",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Vali pilt galeriist",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Vali pilt galeriist"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Otsekaamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Jaga tulemusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Jaga tulemusi"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Tee pilt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Tee pilt"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Kaamerat ei leitud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Kaamerat ei leitud"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kaamera pole saadaval",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Vanus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Vanus"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Päritolu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Päritolu"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Iseloom",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Iseloom"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Iseloomuvead",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Iseloomuvead"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emotsioonid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emotsioonid"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Silmade värv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Silmade värv"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Näokuju",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Näokuju"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Sugu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Sugu"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Juuksevärv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Juuksevärv"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Juukse stiil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Juukse stiil"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Füüsilised omadused",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Füüsilised omadused"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Tagasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Proovi uuesti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Rakendust FaceBreak ei õnnestunud käivitada. Sulge rakendus ja ava see uuesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Oletus näo põhjal, mitte DNA-test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Lihtsalt lõbu pärast! FaceBreak on hämmastavalt enesekindel ja mitte põrmugi teaduslik.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Tasuta versioon. Ava Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premiumi ost on ootel. Ava Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium-versioon. Ava Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Tagakaamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Esikaamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Vaheta kaameravaadet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Vaheta kaameravaadet"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Avatud lähtekoodiga komponendid",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Tänuavaldused",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versioon {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Vaata lähtekoodi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Nägu ei tuvastatud",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Juurdepääs kaamerale on välja lülitatud, seega reaalajas analüüs ei saa töötada. Selle sisselülitamiseks luba rakendusele FaceBreak seadetes juurdepääs kaamerale.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Juurdepääs kaamerale on välja lülitatud, seega reaalajas analüüs ei saa töötada. Selle sisselülitamiseks luba rakendusele FaceBreak seadetes juurdepääs kaamerale. Saad endiselt analüüsida fotosid oma galeriist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Ava seaded",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Küsi uuesti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Juurdepääs kaamerale on välja lülitatud, seega reaalajas analüüs ei saa töötada.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Juurdepääs kaamerale on välja lülitatud, seega reaalajas analüüs ei saa töötada. Saad endiselt analüüsida fotosid oma galeriist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Saad endiselt analüüsida fotosid oma galeriist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak kasutab sinu kaamerat nägude reaalajas analüüsimiseks. Analüüs toimub selles seadmes: pilte ei laadita kunagi üles ega salvestata.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Jätka",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Juurdepääs kaamerale",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak kasutab kaamerat nägude reaalajas analüüsimiseks selles seadmes. Pildid ei lahku kunagi sinu telefonist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Avab klassifikaatorite loendi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klassifikaator",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Tagasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Tagasi"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Uuenda ja ava kaks fenomenaalset lisaklassifikaatorit: Päritolu ja Iseloomuvead!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Sind ootavad suurepärased asjad kohe, kui makse või kinnitus on läbi läinud!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Sa oled eliitpatroon, parimatest parim! Parimatest parim!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Sa oled eliitpatroon, parimatest parim! Parimatest parim!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Poega ühendamine…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Sinu ost ootab makset või kinnitust.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Sul on juba Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Pood pole praegu saadaval.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium pole selles poe kontos enam aktiivne.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium pole selles poe kontos enam aktiivne, seega lülitus FaceBreak klassifikaatorile {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Sul on Premium juba olemas ja see on taastatud.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Ost tühistatud.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Ost tühistatud."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Makse ei läinud läbi. Kontrolli poes oma makseviisi ja proovi siis uuesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ostu ei õnnestunud lõpule viia. Proovi uuesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Sinu ost on ootel. See lõpetatakse, kui makse või kinnitus on läbi läinud.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Tere tulemast Premiumisse! Päritolu ja Iseloomuvead on nüüd avatud.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Ostud pole selles seadmes praegu saadaval. Proovi hiljem uuesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ostu ei õnnestunud kinnitada. Proovi valikut Taasta ostud või võta poe kaudu ühendust toega.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Sinu ootel Premiumi ost ei läinud läbi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Pole saadaval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Pole saadaval"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Avab klassifikaatorid Päritolu ja Iseloomuvead. Üks ost, igaveseks sinu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Osta Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Osta Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Taasta ostud",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Sinu Premiumi ost on taastatud.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Poodi sisse logitud konto jaoks ei leitud ühtegi varasemat Premiumi ostu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Poega ei saadud ühendust. Proovi hiljem uuesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Sinu oste kontrollitakse…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Sa kasutad tasuta versiooni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Sa kasutad tasuta versiooni"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Sinu Premium ost on ootel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Sinu Premium ost on ootel"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Sa kasutad premium versiooni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Sa kasutad premium versiooni"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Küsimused privaatsuse kohta: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Võrku kasutab ainult sinu rakenduste poe ostu- ja taastamisteenus (Google Play või App Store), mida pood haldab oma privaatsuspoliitika alusel. Hinnangupäringuid kuvab pood või süsteem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Võrgukasutus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ei sisalda reklaame, analüütikat ega jälgimist. See ei kogu ega müü sinu kohta mingeid andmeid.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Reklaamid, analüütika ja jälgimine puuduvad",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analüüsib nägusid sinu seadmes. Fotod, kaamerakaadrid ja tulemused ei lahku kunagi sinu seadmest, kui sa just ei otsusta tulemust jagada. Jagamisel valid ise rakenduse, mis pildi saab.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Sinu fotod jäävad sinu seadmesse",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kaamerat kasutatakse ainult nägude klassifitseerimiseks sinu seadmes. Fotod valitakse süsteemi fotovalijaga, mis annab rakendusele FaceBreak ainult sinu valitud foto; FaceBreak ei küsi juurdepääsu sinu fototeegile.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Load",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Sinu seaded, viimati valitud klassifikaator, millal rakendus viimati hinnangut küsis, sinu Premiumi olek ja ajutised pildid, mis kustutatakse automaatselt. Rakenduse FaceBreak desinstallimine eemaldab kõik selle.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Mida sinu seadmesse salvestatakse",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Privaatsusteatis",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "See tõlge on esitatud mugavuse huvides. Kui see erineb ingliskeelsest teatisest, kehtib ingliskeelne teatis.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Viimati uuendatud {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Vaata veebis",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Ilmselt vanus: {age} aastat ({min} kuni {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Ilmselt vanus:",
+          "aastat",
+          "kuni"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Ilmselt vanus: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Ilmselt vanus:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Kesk- ja Lõuna-Ameerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Kesk- ja Lõuna-Ameerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Hiina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Hiina"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Ida-Aafrika (Somalia, Kenya, Etioopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Ida-Aafrika (Somalia, Kenya, Etioopia, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Ida-Euroopa (Poola, Tšehhi, Rumeenia, Bulgaaria, Venemaa)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Ida-Euroopa (Poola, Tšehhi, Rumeenia, Bulgaaria, Venemaa)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Inglismaa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Inglismaa"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Iirimaa, Šotimaa ja Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Iirimaa, Šotimaa ja Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Jaapan ja Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Jaapan ja Korea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Põhja-Aafrika ja Lähis-Ida",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Põhja-Aafrika ja Lähis-Ida"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Põhja-Ameerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Põhja-Ameerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Põhja-India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Põhja-India"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polüneesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polüneesia"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinaavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinaavia"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Lõuna-India",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Lõuna-India"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Kagu-Aasia (Vietnam, Kambodža, Tai, Indoneesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Kagu-Aasia (Vietnam, Kambodža, Tai, Indoneesia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Lõuna-Euroopa (Hispaania, Itaalia, Kreeka ja Balkanid)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Lõuna-Euroopa (Hispaania, Itaalia, Kreeka ja Balkanid)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Lääne-Aafrika (Nigeeria, Ghana, Kongo, Angola, Namiibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Lääne-Aafrika (Nigeeria, Ghana, Kongo, Angola, Namiibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Lääne-Euroopa (Prantsusmaa ja Saksamaa)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Lääne-Euroopa (Prantsusmaa ja Saksamaa)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Ilmselt vanus:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Ilmselt vanus:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Armas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Armas"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Armas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Armas"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Inglilik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Inglilik"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Inglilik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Inglilik"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klassikaliselt Ilus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klassikaliselt Ilus"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klassikaliselt Ilus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klassikaliselt Ilus"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Kaastundlik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Kaastundlik"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Kaastundlik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Kaastundlik"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Loominguline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Loominguline"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Loominguline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Loominguline"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Vabakäeline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Vabakäeline"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Vabakäeline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Vabakäeline"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Aus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Aus"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Aus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Aus"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Lahke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Lahke"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Lahke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Lahke"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Looduslikult Ilus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Looduslikult Ilus"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Looduslikult Ilus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Looduslikult Ilus"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Kirglik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Kirglik"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Kirglik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Kirglik"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Nutikas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Nutikas"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Nutikas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Nutikas"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Vastutustundlik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Vastutustundlik"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Vastutustundlik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Vastutustundlik"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Karm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Karm"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Karm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Karm"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Tugev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Tugev"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Tugev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Tugev"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Vooruslik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Vooruslik"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Vooruslik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Vooruslik"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Tark",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Tark"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Tark",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Tark"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Tundmatu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Tundmatu"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Vihane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Vihane"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Vihane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Vihane"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Pahane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Pahane"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Pahane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Pahane"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Õnnelik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Õnnelik"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Õnnelik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Õnnelik"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Kurb",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Kurb"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Kurb",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Kurb"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Hirmunud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Hirmunud"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Hirmunud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Hirmunud"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Tõsine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Tõsine"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Tõsine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Tõsine"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Rumal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Rumal"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Rumal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Rumal"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Karm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Karm"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Karm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Karm"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Üllatunud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Üllatunud"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Üllatunud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Üllatunud"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Kahtlustav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Kahtlustav"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Kahtlustav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Kahtlustav"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Sinised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Sinised"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Pruunid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Pruunid"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Silmi ei leitud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Silmi ei leitud"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Rohelised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Rohelised"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Hallid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Hallid"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Puhas sinine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Puhas sinine"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Puhas pruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Puhas pruun"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Puhas roheline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Puhas roheline"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Puhas hall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Puhas hall"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Väike sinine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Väike sinine"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Väike pruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Väike pruun"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Väike roheline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Väike roheline"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Väike hall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Väike hall"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Teemant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Teemant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Süda"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Piklik"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ovaal"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Pirat"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Veidi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Veidi"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Veidi teemant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Veidi teemant"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Veidi süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Veidi süda"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Veidi piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Veidi piklik"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Veidi ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Veidi ovaal"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Veidi pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Veidi pirat"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Veidi ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Veidi ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Veidi ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Veidi ruut"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Ruut"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Tugev teemant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Tugev teemant"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Tugev süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Tugev süda"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Tugev piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Tugev piklik"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Tugev ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Tugev ovaal"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Tugev pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Tugev pirat"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Tugev ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Tugev ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Tugev ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Tugev ruut"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Tundmatu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Tundmatu"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Erinev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Erinev"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Erinev teemant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Erinev teemant"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Erinev süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Erinev süda"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Erinev piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Erinev piklik"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Erinev ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Erinev ovaal"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Erinev pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Erinev pirat"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Erinev ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Erinev ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Erinev ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Erinev ruut"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Väga tugev teemant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Väga tugev teemant"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Väga tugev süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Väga tugev süda"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Väga tugev piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Väga tugev piklik"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Väga tugev ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Väga tugev ovaal"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Väga tugev pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Väga tugev pirat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Väga tugev ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Väga tugev ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Väga tugev ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Väga tugev ruut"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Väga erinev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Väga erinev"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Väga erinev süda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Väga erinev süda"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Väga erinev piklik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Väga erinev piklik"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Väga erinev ovaal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Väga erinev ovaal"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Väga erinev pirat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Väga erinev pirat"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Väga erinev ümmargune",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Väga erinev ümmargune"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Väga erinev ruut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Väga erinev ruut"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Ärev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Ärev"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Ärev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Ärev"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Käskiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Käskiv"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Käskiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Käskiv"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Vihane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Vihane"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Vihane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Vihane"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Segaduses",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Segaduses"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Segaduses",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Segaduses"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirtiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirtiv"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirtiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirtiv"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Torisev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Torisev"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Torisev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Torisev"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsiivne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsiivne"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsiivne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsiivne"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Tüütav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Tüütav"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Tüütav",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Tüütav"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Laisk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Laisk"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Laisk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Laisk"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramaatiline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramaatiline"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramaatiline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramaatiline"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Ülbe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Ülbe"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Ülbe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Ülbe"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Uhke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Uhke"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Uhke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Uhke"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Mässaja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Mässaja"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Mässaja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Mässaja"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Rikutud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Rikutud"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Rikutud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Rikutud"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Vabastatud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Vabastatud"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Vabastatud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Vabastatud"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Edev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Edev"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Edev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Edev"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Metsik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Metsik"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Metsik",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Metsik"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Naine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Naine"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Naine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Naine"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Mees",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Mees"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Mees",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Mees"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "ja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "ja"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Kastanipunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Kastanipunane"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Must",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Must"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blue": {
+      "value": "Sinine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Sinine"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Sinimust",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Sinimust"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Eredalt blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Eredalt blond"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Kirev kuldblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Kirev kuldblond"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Kirev punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Kirev punane"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Kirev punane-oranž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Kirev punane-oranž"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Briljantne punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Briljantne punane"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Briljantne punane-oranž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Briljantne punane-oranž"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Briljantne maasikablond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Briljantne maasikablond"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Pruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Pruun"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Kaneel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Kaneel"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Veripunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Veripunane"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Tume blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Tume blond"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Tumepruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Tumepruun"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Tume kuldpruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Tume kuldpruun"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Tume meepruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Tume meepruun"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Tume neoonpunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Tume neoonpunane"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Tume roosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Tume roosa"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Tume lilla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Tume lilla"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Tume punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Tume punane"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Sügav pruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Sügav pruun"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Tumepruunmust",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Tumepruunmust"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Sügav oranž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Sügav oranž"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Sügav punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Sügav punane"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Leekiv punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Leekiv punane"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Kuldblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Kuldblond"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Kuldpruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Kuldpruun"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Hallikasvalge",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Hallikasvalge"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Roheline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Roheline"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Hall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Hall"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Näpunäide:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Näpunäide:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Mesi kollane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Mesi kollane"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Heleblond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Heleblond"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Helepruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Helepruun"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Helekuldne blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Helekuldne blond"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Helehall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Helehall"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Hele punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Hele punane"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Helekollane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Helekollane"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Helekollane blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Helekollane blond"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Maroonipunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Maroonipunane"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Keskmine blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Keskmine blond"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Keskmine sinine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Keskmine sinine"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Loomulik punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Loomulik punane"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neoonpunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neoonpunane"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Juukseid ei tuvastatud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Juukseid ei tuvastatud"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Oranž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Oranž"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Roosa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Roosa"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinum blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinum blond"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Ploomipruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Ploomipruun"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Puhas must",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Puhas must"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Lilla",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Lilla"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Vaarikapunane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Vaarikapunane"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Punane"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Punakaspruun",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Punakaspruun"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Punane-oranž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Punane-oranž"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Sool ja pipar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Sool ja pipar"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Maasikablond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Maasikablond"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Väikse tooni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Väikse tooni"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Väike osa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Väike osa"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Tõeline blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Tõeline blond"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Tõeline punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Tõeline punane"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Lillamust",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Lillamust"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Valge",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Valge"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "nüanssiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "nüanssiga"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Kollane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Kollane"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Kollane blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Kollane blond"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Lokkidega bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Lokkidega bob"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Patsid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Patsid"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Punutised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Punutised"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Kõva soeng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Kõva soeng"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Lokid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Lokid"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Lokkis bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Lokkis bob"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Lokkis mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Lokkis mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Lokkis mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Lokkis mullet"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Lokkis pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Lokkis pixie"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Juuksesõlm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Juuksesõlm"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Kiilas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Kiilas"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Pea kaetud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Pea kaetud"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Pikk Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Pikk Afro"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Pikk bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Pikk bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Pikad, lokkis juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Pikad, lokkis juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Pikad juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Pikad juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Pikad juuksed lokiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Pikad juuksed lokiga"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Pikk mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Pikk mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Pikad, õhukesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Pikad, õhukesed juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Lõdvalt lokkis Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Lõdvalt lokkis Afro"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Lõdvalt lokkis juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Lõdvalt lokkis juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Keskmine bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Keskmine bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Keskmise pikkusega Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Keskmise pikkusega Afro"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Keskmise pikkusega, lokkis juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Keskmise pikkusega, lokkis juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Keskmise pikkusega mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Keskmise pikkusega mullet"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Keskmiselt pikad juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Keskmiselt pikad juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Keskmise pikkusega juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Keskmise pikkusega juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Kaksikpatsid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Kaksikpatsid"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie bob"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie mullet"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Pügatud või kiilas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Pügatud või kiilas"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Lühike Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Lühike Afro"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Lühike bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Lühike bob"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Lühikesed, lokkis juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Lühikesed, lokkis juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Lühikesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Lühikesed juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Lühike mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Lühike mullet"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Lühikesed, õhukesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Lühikesed, õhukesed juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Paksud punutised",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Paksud punutised"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Õhuke Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Õhuke Afro"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Õhukesed, lokkis juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Õhukesed, lokkis juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Õhukesed, keskmise pikkusega juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Õhukesed, keskmise pikkusega juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Õhukesed, lühikesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Õhukesed, lühikesed juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Tugevalt lokkis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Tugevalt lokkis"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Kohmakas bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Kohmakas bob"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Kohmakas pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Kohmakas pixie"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Väga lühikesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Väga lühikesed juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Keskmise pikkusega juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Keskmise pikkusega juuksed"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Lühikesed juuksed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Lühikesed juuksed"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Akne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Akne"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Pesapalli müts",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Pesapalli müts"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Habe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Habe"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Selge",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Selge"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kauboimüts",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kauboimüts"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Tumedad huuled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Tumedad huuled"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Aukud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Aukud"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Kõrvarõngad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Kõrvarõngad"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Tedretähnid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Tedretähnid"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Täis huuled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Täis huuled"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Prillid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Prillid"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Kitsehabe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Kitsehabe"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Müts",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Müts"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Peasall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Peasall"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Mask",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Mask"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Keskmised kulmud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Keskmised kulmud"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Vuntsid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Vuntsid"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Ilma kulmudeta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Ilma kulmudeta"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Füüsilisi omadusi ei tuvastatud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Füüsilisi omadusi ei tuvastatud"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Roosad huuled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Roosad huuled"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Punased huuled",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Punased huuled"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Habemetükk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Habemetükk"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Päikeseprillid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Päikeseprillid"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Paksud kulmud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Paksud kulmud"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Õhukesed kulmud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Õhukesed kulmud"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "kuni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "kuni"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "aastat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "aastat"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Teave: FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Sisesta täisarv sekundeid vahemikus 1 kuni 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Aeg, mis kulub otsevideo analüüsimiseks. Suuremad numbrid annavad stabiilsemaid tulemusi, väiksemad numbrid aga sagedamini uuendatavaid tulemusi.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Aeg, mis kulub otsevideo analüüsimiseks. Suuremad numbrid annavad stabiilsemaid tulemusi, väiksemad numbrid aga sagedamini uuendatavaid tulemusi."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Analüüsi aeg",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Analüüsi aeg"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekund} other {# sekundit}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Nägu ümbritseva ristküliku värv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Nägu ümbritseva ristküliku värv"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Ristküliku värv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Ristküliku värv"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Sisesta arv vahemikus 1 kuni 20, kõige rohkem ühe komakohaga.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Nägu ümbritseva ristküliku joone laius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Nägu ümbritseva ristküliku joone laius"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Ristküliku joone laius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Ristküliku joone laius"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Must",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Must"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Sinine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Sinine"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Tsüaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Tsüaan"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Tumehall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Tumehall"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Roheline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Roheline"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Helehall",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Helehall"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Punane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Punane"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Läbipaistev",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Läbipaistev"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Valge",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Valge"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Kollane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Kollane"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Tühista",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Kunstliku intelligentsi näoanalüüsiks kasutatav fondi värv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Kunstliku intelligentsi näoanalüüsiks kasutatav fondi värv"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Fondi värv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Fondi värv"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Suur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Suur"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Keskmine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Keskmine"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Väike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Väike"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Kunstliku intelligentsi hämmastavalt täpse näoanalüüsiks kasutatav fondi suurus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Kunstliku intelligentsi hämmastavalt täpse näoanalüüsiks kasutatav fondi suurus"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Fondi suurus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Fondi suurus"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Väga suur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Väga suur"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Väga väike",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Väga väike"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Teave",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Näotuvastus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Näotuvastus"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Kuva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Kuva"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Prognoos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Prognoos"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Premium staatus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Premium staatus"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Privaatsus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privaatsus"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Luba sellel rakendusel küsida sinult arvustust, kui sa pole seda veel teinud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Luba sellel rakendusel küsida sinult arvustust, kui sa pole seda veel teinud"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Rakendusesisene arvustus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Rakendusesisene arvustus"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Kõik see lahe tasuta kraam, mis selle rakenduse võimalikuks tegi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Kõik see lahe tasuta kraam, mis selle rakenduse võimalikuks tegi"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Avatud lähtekoodiga litsentsid",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Avatud lähtekoodiga litsentsid"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Seaded",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Aeglane, kuid ülimalt täpne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Aeglane, kuid ülimalt täpne"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Kiire ja täpne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Kiire ja täpne"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Kas olla kiire ja täpne või aeglane ja uskumatult täpne",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Kas olla kiire ja täpne või aeglane ja uskumatult täpne"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Töörežiim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Töörežiim"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Privaatsusteatis",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Seaded",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Seaded"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Saada kellelegi…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Saada kellelegi…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Pildi jagamine ebaõnnestus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Pildi jagamine ebaõnnestus"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} ennustus toodi sinuni {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "ennustus toodi sinuni"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Tühista",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Foto avamine…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Nägu ei leitud. Proovi suumida või vali mõni teine foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Seda pilti ei saanud avada.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Sulge",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Sulge"
+        ]
+      }
+    }
+  }
+}

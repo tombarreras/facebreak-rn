@@ -60,16 +60,13 @@ export function GoldenScreen({ variant }: { readonly variant: AppVariant }) {
     };
   }, [variant]);
 
+  // Production has nothing runnable here and shows an empty screen. The runner is a test-build tool
+  // with no user-visible words, only its progress and status (008 FR-031: no literal UI text).
   if (variant === 'production') {
-    return (
-      <View style={styles.root}>
-        <Text>Not available in this build.</Text>
-      </View>
-    );
+    return <View style={styles.root} />;
   }
   return (
     <View testID="golden-runner" style={styles.root}>
-      <Text style={styles.title}>Golden runner</Text>
       <Text testID="golden-progress">{progress}</Text>
       {done !== undefined && <Text testID="golden-done">{done}</Text>}
     </View>
@@ -82,5 +79,4 @@ export default function GoldenRoute() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 20, marginBottom: 12 },
 });

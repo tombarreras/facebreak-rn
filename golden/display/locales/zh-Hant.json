@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "locale": "zh-Hant",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "北美洲 (37%)",
+        "中美洲和南美洲 (17%)",
+        "北非和中東 (14%)",
+        "東南亞（越南、柬埔寨、泰國、印尼） (12%)",
+        "印度北部 (11%)",
+        "南歐（西班牙、義大利、希臘和巴爾幹地區） (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "顯示年齡： 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "可愛的 (88%)",
+        "善良的 (12%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-rugged",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "堅韌不拔的 (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-rugged",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "粗獷的 (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-virtuous",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "有美德的 (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-virtuous",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "有德行的 (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "愛調情的 (29%)",
+        "戲劇化的 (19%)",
+        "懶惰的 (16%)",
+        "脾氣暴躁的 (15%)",
+        "野性的 (8%)",
+        "驕傲的 (7%)",
+        "被寵壞的 (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "困惑的 (55%)",
+        "放肆的 (35%)",
+        "野性的 (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "迷茫的 (55%)",
+        "放肆的 (35%)",
+        "野性的 (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/keep-0_01-above",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "困惑的 (71%)",
+        "脾氣暴躁的 (29%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/keep-0_01-above",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "迷茫的 (71%)",
+        "脾氣暴躁的 (29%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "生氣 (84%)",
+        "害怕 (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "生氣的 (84%)",
+        "害怕的 (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "生氣 (56%)",
+        "害怕 (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "生氣的 (56%)",
+        "害怕的 (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "未知"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "藍色眼睛-綠色眼睛 (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "心型 (25%)",
+        "稍微: 橢圓型, 方形, 長方型, 鑽石型 (17%/16%/14%/13%)",
+        "",
+        "不像: 圓形, 梨形 (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "女性 (95%)",
+        "男性 (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "未檢測到毛髮"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "鬆鬆捲曲的阿非羅 (82% 阿非羅 / 18% 捲髮)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "濃眉 (66%)"
+      ]
+    }
+  ]
+}

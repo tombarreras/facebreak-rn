@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "locale": "hi",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "उत्तरी अमेरिका (37%)",
+        "मध्य और दक्षिण अमेरिका (17%)",
+        "उत्तरी अफ्रीका और मध्य पूर्व (14%)",
+        "दक्षिण-पूर्व एशिया (वियतनाम, कंबोडिया, थाईलैंड, इंडोनेशिया) (12%)",
+        "उत्तरी भारत (11%)",
+        "दक्षिणी यूरोप (स्पेन, इटली, ग्रीस और बाल्कन) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "प्रकट उम्र: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "प्यारा (88%)",
+        "दयालु (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "प्रिय (88%)",
+        "दयालु (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "देवदूत जैसा (68%)",
+        "उत्साही (22%)",
+        "स्वतंत्र आत्मा (6%)",
+        "प्यारा (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "स्वर्गीय (68%)",
+        "उत्साही (22%)",
+        "स्वतंत्र विचारों वाला (6%)",
+        "प्रिय (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-05",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "रचनात्मक (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "छेड़खानी करने वाला (29%)",
+        "नाटकीय (19%)",
+        "आलसी (16%)",
+        "झगड़ालू (15%)",
+        "चंचल (8%)",
+        "गर्वीला (7%)",
+        "बिगड़ा हुआ (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "चंचल (29%)",
+        "ज्यादा ड्रामेबाज (19%)",
+        "आलसी (16%)",
+        "मिजाज खराब (15%)",
+        "अव्यवस्थित (8%)",
+        "गर्वित (7%)",
+        "बिगड़ा हुआ (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "उलझन में (55%)",
+        "निर्द्वंद (35%)",
+        "चंचल (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "भ्रमित (55%)",
+        "बेहद स्वतंत्र (35%)",
+        "अव्यवस्थित (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "अज्ञात"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "क्रोधित (84%)",
+        "डर (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "गुस्से में (84%)",
+        "डरा हुआ (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "क्रोधित (56%)",
+        "डर (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "गुस्से में (56%)",
+        "डरा हुआ (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-03",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "खुश (80%)",
+        "गंभीर (20%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "नीला-हरा (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "हृदय (25%)",
+        "हल्का सा: अंडाकार, वर्गाकार, लंबा, हीरा (17%/16%/14%/13%)",
+        "",
+        "अलग: गोल, नाशपाती (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "महिला (95%)",
+        "पुरुष (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "कोई बाल नहीं मिला"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "ढीले कर्ल वाला अफ्रो (82% अफ्रो / 18% घुंघराले)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "घनी भौहें (66%)"
+      ]
+    }
+  ]
+}

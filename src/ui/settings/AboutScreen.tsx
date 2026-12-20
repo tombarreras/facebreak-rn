@@ -22,9 +22,7 @@ export interface AboutScreenProps {
 
 /** "Version 1.0.0 (55)" (data-model.md § AboutInfo). */
 export function versionText(messages: Messages, version: string | null, build: string | null): string {
-  return messages('about.version')
-    .replace('{version}', version ?? '?')
-    .replace('{build}', build ?? '?');
+  return messages('about.version', { version: version ?? '?', build: build ?? '?' });
 }
 
 export function AboutScreen({ messages, version, build, onBack, onOpenPrivacy, onOpenLicenses }: AboutScreenProps) {

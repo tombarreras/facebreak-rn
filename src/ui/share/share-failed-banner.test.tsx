@@ -1,5 +1,5 @@
 // The share failure banner (005 FR-023, A-12; contracts/share-ui.md § Failure banner; tasks T065).
-import { EN } from '@facebreak/core';
+import { EN, messagesFor } from '@facebreak/core';
 import { act, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 
@@ -61,5 +61,26 @@ describe('ShareFailedBanner', () => {
       jest.advanceTimersByTime(1000);
     });
     expect(screen.queryByTestId('share-failed')).toBeNull();
+  });
+});
+
+// 008 FR-024, US4 AC1 (tasks T087): the banner shows the catalogue text of the active locale only.
+describe('ShareFailedBanner in Korean (008)', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  it('renders the ko share.failed value and nothing of the error', async () => {
+    const ko = messagesFor('ko');
+    const view = await render(<ShareFailedBanner notice={1} messages={ko} />);
+    expect(screen.getByTestId('share-failed')).toHaveTextContent(ko('share.failed'));
+    expect(ko('share.failed')).not.toBe(EN('share.failed'));
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom', 'Error']) expect(json).not.toContain(fragment);
   });
 });

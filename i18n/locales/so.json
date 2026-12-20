@@ -1,0 +1,5306 @@
+{
+  "locale": "so",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-so"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Nooca {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Falanqeyntu lama heli karo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Doora Sawir Ka Galeriya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Doora Sawir Ka Galeriya"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kamarad toos ah",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "La Wadaag Natiijooyinka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "La Wadaag Natiijooyinka"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Qaado Sawir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Qaado Sawir"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Kamarad lama helin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Kamarad lama helin"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamaraddu lama heli karo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Da'da",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Da'da"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Asalka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Asalka"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Dabeecad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Dabeecad"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Cilladaha Dabeecadda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Cilladaha Dabeecadda"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Shucuur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Shucuur"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Midabka Indhaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Midabka Indhaha"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Qaabka Wajiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Qaabka Wajiga"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Jinsiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Jinsiga"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Midabka Timaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Midabka Timaha"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Qaabka Timaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Qaabka Timaha"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Sifooyinka Jirka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Sifooyinka Jirka"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Soo Laabo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Isku day mar kale",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ma bilaabmi karin. Xir barnaamijka kadibna mar kale fur.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Qiyaas laga sameeyay weji, ma aha baaritaan DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Madadaalo keliya! FaceBreak si la yaab leh ayay isugu kalsoon tahay, mana aha mid cilmiyeed gabi ahaanba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Nooca bilaashka ah. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Iibsashada Premium waa sugitaan. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Nooca Premium. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamaradda dambe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamaradda hore",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Bedel Aragtida Kaamirada",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Bedel Aragtida Kaamirada"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Qaybaha isha furan",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mahadnaq",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Nooca {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Eeg isha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Weji lama helin",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Si aad u shido, u oggolow FaceBreak gelitaanka kamaradda gudaha Dejinta.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Si aad u shido, u oggolow FaceBreak gelitaanka kamaradda gudaha Dejinta. Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Fur dejinta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Mar kale weydii",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak waxay isticmaashaa kamaraddaada si ay wejiyada si toos ah u falanqeyso. Falanqeynta waxay ka dhacdaa qalabkan: sawirrada weligood lama soo geliyo lamana kaydiyo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Sii wad",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Gelitaanka kamaradda",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak waxay isticmaashaa kamaradda si ay wejiyada si toos ah ugu falanqeyso qalabkan. Sawirradu weligood kama baxaan taleefankaaga.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Wuxuu furaa liiska kala-saarayaasha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Kala-saare",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Soo Laabo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Soo Laabo"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Kor u qaad si aad u furto laba kala-saare oo dheeraad ah oo cajiib ah: Asalka iyo Cilladaha Dabeecadda!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Waxyaabo wanaagsan ayaa ku sugaya marka lacag-bixintaada ama oggolaanshahaagu dhammaato!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Waxaad Tahay Macaamiil Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Waxaad Tahay Macaamiil Premium!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Waxaa lagu xirayaa dukaanka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Iibsashadaadu waxay sugaysaa lacag-bixin ama oggolaansho.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Horey ayaad u haysataa Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Dukaanka hadda lama heli karo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium mar dambe kuma shaqeynayo akoonkan dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium mar dambe kuma shaqeynayo akoonkan dukaanka, sidaas darteed FaceBreak waxay u wareegtay {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Horey ayaad u lahayd Premium, waana la soo celiyay.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Iibsigu waa la kansalay.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Iibsigu waa la kansalay."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Lacag-bixintu ma dhicin. Hubi habka lacag-bixinta ee dukaanka, kadibna isku day mar kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Iibsashada lama dhammaystiri karin. Fadlan isku day mar kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Iibsashadaadu waa sugitaan. Waxay dhammaan doontaa marka lacag-bixinta ama oggolaanshuhu dhacaan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Ku soo dhowow Premium! Asalka iyo Cilladaha Dabeecadda hadda waa furan yihiin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Iibsashadu hadda lagama heli karo qalabkan. Fadlan isku day mar dambe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Iibsashada lama xaqiijin karin. Isku day Soo celi iibsashada ama la xiriir taageerada adoo maraya dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Iibsashadaada Premium ee sugitaanka ahayd ma dhicin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Lama Heli Karo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Lama Heli Karo"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Wuxuu furaa kala-saarayaasha Asalka iyo Cilladaha Dabeecadda. Hal iibsasho, weligaa adigaa leh.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Iibso Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Iibso Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Soo celi iibsashada",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Iibsashadaada Premium waa la soo celiyay.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Lama helin iibsasho Premium oo hore oo loogu talagalay akoonka ku jira dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Dukaanka lama gaari karin. Fadlan isku day mar dambe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Waxaa la hubinayaa iibsashadaada…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Waxaad Isticmaaleysaa Nooca Bilaashka ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Waxaad Isticmaaleysaa Nooca Bilaashka ah"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Bixintaada Premium Waa Sugitaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Bixintaada Premium Waa Sugitaan"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Waxaad Isticmaaleysaa Nooca Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Waxaad Isticmaaleysaa Nooca Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Su'aalaha asturnaanta: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "La xiriir",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Shabakadda waxaa isticmaala oo keliya adeegga iibsashada iyo soo celinta ee dukaanka barnaamijyadaada (Google Play ama App Store), oo uu maamulo dukaanku sida ku qoran siyaasaddiisa asturnaanta. Codsiyada dib-u-eegista waxaa muujiya dukaanka ama nidaamka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Isticmaalka shabakadda",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak kuma jiraan xayeysiis, falanqeyn xog ama raadraac. Ma ururiso mana iibiso xog kasta oo adiga kugu saabsan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Xayeysiis, falanqeyn xog ama raadraac midna ma jiro",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak waxay wejiyada ku falanqeysaa qalabkaaga. Sawirrada, qaababka kamaradda iyo natiijooyinku weligood kama baxaan qalabkaaga, haddii aadan dooran inaad wadaagto natiijo. Markaad wadaagto, adiga ayaa dooranaya barnaamijka helaya sawirka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Sawirradaadu waxay ku jiraan qalabkaaga",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamaradda waxaa loo isticmaalaa oo keliya kala-saaridda wejiyada qalabkaaga. Sawirrada waxaa lagu doortaa xulaha sawirrada ee nidaamka, kaas oo FaceBreak siiya oo keliya sawirka aad doorato; FaceBreak ma codsato gelitaanka kaydka sawirradaada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Oggolaanshaha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Dejintaada, kala-saarihii ugu dambeeyay ee aad dooratay, goorta barnaamijku ugu dambeysay codsaday dib-u-eegis, xaaladdaada Premium iyo sawirro ku meel gaar ah oo si toos ah loo tirtiro. Ka saaridda FaceBreak way wada tirtirtaa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Waxa lagu kaydiyo qalabkaaga",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Ogeysiiska asturnaanta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Turjumaaddan waxaa loo bixiyay fududeyn. Haddii ay ka duwan tahay ogeysiiska Ingiriisiga, ogeysiiska Ingiriisiga ayaa ansax ah.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Markii ugu dambeysay la cusbooneysiiyay {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Ku eeg khadka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Da'da La Arag: {age} sano ({min} Ku {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Da'da La Arag:",
+          "sano",
+          "Ku"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Da'da La Arag: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Da'da La Arag:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Bartamaha iyo Koonfurta Ameerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Bartamaha iyo Koonfurta Ameerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Shiinaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Shiinaha"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Bariga Afrika (Somalia, Kenya, Itoobiya, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Bariga Afrika (Somalia, Kenya, Itoobiya, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Bariga Yurub (Boolaand, Jamhuuriyadda Chek, Roomaaniya, Bulgaaria, Ruushka)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Bariga Yurub (Boolaand, Jamhuuriyadda Chek, Roomaaniya, Bulgaaria, Ruushka)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Ingiriiska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Ingiriiska"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ireland, Scotland, iyo Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ireland, Scotland, iyo Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Jabaan iyo Kuuriyada",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Jabaan iyo Kuuriyada"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Waqooyiga Afrika iyo Bariga Dhexe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Waqooyiga Afrika iyo Bariga Dhexe"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Waqooyiga Ameerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Waqooyiga Ameerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Waqooyiga Hindiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Waqooyiga Hindiya"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynesia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_south_india": {
+      "value": "Koonfurta Hindiya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Koonfurta Hindiya"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Koonfur-bari Asia (Fiyuutnaam, Kamboodiya, Thaayland, Indooniisiya)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Koonfur-bari Asia (Fiyuutnaam, Kamboodiya, Thaayland, Indooniisiya)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Koonfurta Yurub (Isbaanishka, Talyaaniga, Giriigga iyo Balkanka)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Koonfurta Yurub (Isbaanishka, Talyaaniga, Giriigga iyo Balkanka)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Galbeedka Afrika (Nayjeeriya, Ghana, Kongo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Galbeedka Afrika (Nayjeeriya, Ghana, Kongo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Galbeedka Yurub (Faransiiska iyo Jarmalka)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Galbeedka Yurub (Faransiiska iyo Jarmalka)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Da'da La Arag:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Da'da La Arag:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Qurux badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Qurux badan"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Qurux badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Qurux badan"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Malaa'ig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Malaa'ig"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Malaa'ig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Malaa'ig"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Indhaha qabasho",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Indhaha qabasho"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Si caadi ah u qurux badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Si caadi ah u qurux badan"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Naxariis leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Naxariis leh"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Naxariis leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Naxariis leh"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Hal-abuurnimo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Hal-abuurnimo"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Hal-abuurnimo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Hal-abuurnimo"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Ruux xor ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Ruux xor ah"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Ruux xor ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Ruux xor ah"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Daacadnimo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Daacadnimo"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Daacad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Daacad"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Naxariis leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Naxariis leh"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Naxariis leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Naxariis leh"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Dabeecad qurux badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Dabeecad qurux badan"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Qurux dabiici ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Qurux dabiici ah"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Xamaasad leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Xamaasad leh"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Xamaasad leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Xamaasad leh"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Khayraad leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Khayraad leh"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Khayraad leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Khayraad leh"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Mas'uul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Mas'uul"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Mas'uul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Mas'uul"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Xarago leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Xarago leh"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Adag"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Adag"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Xooggan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Xooggan"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Dhab ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Dhab ah"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Tusaale fiican",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Tusaale fiican"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Caqli badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Caqli badan"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Xikmad leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Xikmad leh"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Aan la garanayn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Aan la garanayn"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Caraysan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Caraysan"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Caraysan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Caraysan"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Niyad-jabsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Niyad-jabsan"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Niyad-jabsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Niyad-jabsan"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Faraxsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Faraxsan"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Faraxsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Faraxsan"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Murugo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Murugo leh"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Murugo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Murugo leh"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Cabsaday",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Cabsaday"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Cabsaday",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Cabsaday"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Adag"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Caddaalad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Caddaalad"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Dhexdhexaad"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Dhexdhexaad"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Adag"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Adag"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Yaab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Yaab"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Yaab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Yaab"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Shaki leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Shaki leh"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Shaki leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Shaki leh"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Buluug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Buluug"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Bunni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Bunni"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Xiran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Xiran"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Cagaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Cagaar"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Cawl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Cawl"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Bulug saafi ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Bulug saafi ah"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Bunni saafi ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Bunni saafi ah"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Cagaar saafi ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Cagaar saafi ah"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Cawl saafi ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Cawl saafi ah"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Raad bulug ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Raad bulug ah"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Raad bunni ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Raad bunni ah"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Raad cagaar ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Raad cagaar ah"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Raad cawl ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Raad cawl ah"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Dhuxul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Dhuxul"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Qalbi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Qalbi"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Dheer"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ooval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ooval"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Nashpato",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Nashpato"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Wareeg",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Wareeg"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Inyar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Inyar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Dhuxul yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Dhuxul yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Qalbi yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Qalbi yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Oblong yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Oblong yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Ooval yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Ooval yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Nashpato yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Nashpato yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Wareeg yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Wareeg yar"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Afargees yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Afargees yar"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Afargees",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Afargees"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Dhuxul adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Dhuxul adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Qalbi adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Qalbi adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Oblong adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Oblong adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Ooval adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Ooval adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Nashpato adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Nashpato adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Wareeg adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Wareeg adag"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Afargees adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Afargees adag"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Aan la garanayn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Aan la garanayn"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Aan la mid ahayn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Aan la mid ahayn"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Aan la mid ahayn dhuxul",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Aan la mid ahayn dhuxul"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Aan la mid ahayn qalbi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Aan la mid ahayn qalbi"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Aan la mid ahayn oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Aan la mid ahayn oblong"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Aan la mid ahayn ooval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Aan la mid ahayn ooval"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Aan la mid ahayn nashpato",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Aan la mid ahayn nashpato"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Aan la mid ahayn wareeg",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Aan la mid ahayn wareeg"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Aan la mid ahayn afargees",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Aan la mid ahayn afargees"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Dhuxul aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Dhuxul aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Qalbi aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Qalbi aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Oblong aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Oblong aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Ooval aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Ooval aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Nashpato aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Nashpato aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Wareeg aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Wareeg aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Afargees aad u adag",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Afargees aad u adag"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Si aad ah uga duwan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Si aad ah uga duwan"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Si aad ah uga duwan qalbi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Si aad ah uga duwan qalbi"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Si aad ah uga duwan oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Si aad ah uga duwan oblong"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Si aad ah uga duwan ooval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Si aad ah uga duwan ooval"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Si aad ah uga duwan nashpato",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Si aad ah uga duwan nashpato"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Si aad ah uga duwan wareeg",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Si aad ah uga duwan wareeg"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Si aad ah uga duwan afargees",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Si aad ah uga duwan afargees"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Walbahaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Walbahaar"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Walbahaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Walbahaar"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Amar bixin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Amar bixin"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Amar bixin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Amar bixin"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Cabasho",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Cabasho"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Khad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Khad"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Wareersan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Wareersan"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Wareersan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Wareersan"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Fudud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Fudud"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Cunug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Cunug"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Mugdi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Mugdi"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Mugdi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Mugdi"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Aan habooneyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Aan habooneyn"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Niyad-jabsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Niyad-jabsan"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Jirran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Jirran"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Jirran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Jirran"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Caajis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Caajis"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Caajis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Caajis"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Masiibo badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Masiibo badan"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Masiibo badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Masiibo badan"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Kibir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Kibir"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Kibirsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Kibirsan"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Faaiido leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Faaiido leh"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Faanku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Faanku"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Mucaarad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Mucaarad ah"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Mucaarad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Mucaarad ah"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Qayl badan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Qayl badan"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Wasakh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Wasakh"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Aan xakameynin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Aan xakameynin"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Aan xakameynin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Aan xakameynin"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Qurux",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Qurux"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Isku-kalsooni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Isku-kalsooni"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Xayawaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Xayawaan"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Wadhin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Wadhin"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Dheddig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Dheddig"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Dheddig",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Dheddig"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Lab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Lab"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Lab",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Lab"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "iyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "iyo"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Casaan cad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Casaan cad"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Madow"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Jaalle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Jaalle"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Buluug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Buluug"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Buluug madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Buluug madow"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Blond dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Blond dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Blond dahab dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Blond dahab dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Casaan dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Casaan dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Casaan-orange dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Casaan-orange dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Casaan dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Casaan dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Casaan-orange dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Casaan-orange dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Blond Strawberry dhalaalaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Blond Strawberry dhalaalaya"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Bunni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Bunni"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Sinamon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Sinamon"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Casaan gaduudan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Casaan gaduudan"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Blond madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Blond madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Brown madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Brown madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Brown dahab madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Brown dahab madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Brown malab madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Brown malab madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Casaan Neon madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Casaan Neon madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Pink madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Pink madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Banaans madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Banaans madow"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Casaan madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Casaan madow"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Bunni qoto dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Bunni qoto dheer"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Bunni madow qoto dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Bunni madow qoto dheer"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Orange qoto dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Orange qoto dheer"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Casaan qoto dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Casaan qoto dheer"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Casaan ololaya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Casaan ololaya"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Blond dahab ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Blond dahab ah"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Bunni dahab ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Bunni dahab ah"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Caddaan ciriiri ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Caddaan ciriiri ah"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Cagaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Cagaar"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Cawl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Cawl"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Tilmaamaha:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Tilmaamaha:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Jaale Malab ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Jaale Malab ah"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Blond khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Blond khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Brown khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Brown khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Blond dahab khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Blond dahab khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Cawl khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Cawl khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Casaan khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Casaan khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Jaale khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Jaale khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Blond jaalle khafiif ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Blond jaalle khafiif ah"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Casaan burgundy ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Casaan burgundy ah"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Blond dhexdhexaad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Blond dhexdhexaad ah"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Buluug habeenimo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Buluug habeenimo"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Casaan dabiici ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Casaan dabiici ah"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Casaan Neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Casaan Neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Timaha lama helin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Timaha lama helin"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Liin dhanaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Liin dhanaan"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Raasas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Raasas"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Jaalle Bilaatiin ah",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Platinum Blond"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Brown plum",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Brown plum"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Madow saafi ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Madow saafi ah"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Banaans",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Banaans"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Casaan Raspberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Casaan Raspberry"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Cas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Cas"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Brown casaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Brown casaan"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Casaan-orange",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Casaan-orange"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Cusbo iyo Basbaas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Cusbo iyo Basbaas"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Blond Strawberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Blond Strawberry"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Taabasho ka mid ah ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Taabasho ka mid ah "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "raadka ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "raadka ah"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Blond dhabta ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Blond dhabta ah"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Casaan dhabta ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Casaan dhabta ah"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Banaans madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Banaans madow"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Caddaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Caddaan"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "leh calaamad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "leh calaamad ah"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Jaalle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Jaalle"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Jaale Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Jaale Blond"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob leh curl",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob leh curl"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Tidcan gabi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Tidcan gabi"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Tidcan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Tidcan"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Timo Gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Timo Gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Qaniinyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Qaniinyo"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob curl ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Bob curl ah"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk Qaniinyo ah",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Curly Mohawk"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Mullet qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Pixie qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Xirxir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Xirxir"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Madaxa Timaha la'aan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Madaxa Timaha la'aan"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Madaxa Daboolan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Madaxa Daboolan"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro dheer"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Bob dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Bob dheer"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Timo dheer oo qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Timo dheer oo qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Timaha Dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Timaha Dheer"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Timo dheer oo curl ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Timo dheer oo curl ah"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Mullet dheer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Mullet dheer"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Timo dheer oo dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Timo dheer oo dhuuban"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro qaniinyo qaniinyo ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro qaniinyo qaniinyo ah"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Timo qaniinyo qaniinyo ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Timo qaniinyo qaniinyo ah"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Bob dhexdhexaad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Bob dhexdhexaad ah"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro dherer dhexdhexaad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro dherer dhexdhexaad ah"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Timo dheer oo qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Timo dheer oo qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet dhexdhexaad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet dhexdhexaad ah"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Timo dhexdhexaad ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Timo dhexdhexaad ah"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Madaxa Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Madaxa Dhexdhexaad"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Gabi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Gabi"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Madaxa Xiiran ama Go'ay",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Madaxa Xiiran ama Go'ay"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Timo gaaban oo qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Timo gaaban oo qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Timo gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Timo gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Mullet gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Mullet gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Timo gaaban oo dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Timo gaaban oo dhuuban"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Tidcan qaro weyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Tidcan qaro weyn"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro dhuuban"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Timo dhuuban oo qaniinyo leh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Timo dhuuban oo qaniinyo leh"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Timo dhexdhexaad ah oo dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Timo dhexdhexaad ah oo dhuuban"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Timo gaaban oo dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Timo gaaban oo dhuuban"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Timo kakan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Timo kakan"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob qallafsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob qallafsan"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie qallafsan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie qallafsan"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Timo aad u gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Timo aad u gaaban"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Timaha Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Timaha Dhexdhexaad"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Timaha Gaaban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Timaha Gaaban"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Finan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Finan"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Koofiyad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Koofiyad"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Gadh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Gadh"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Nadiif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Nadiif"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Koofiyad Kaaboy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Koofiyad Kaaboy"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Bushimaha madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Bushimaha madow"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Gododka dhabanada",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Gododka dhabanada"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Dhagaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Dhagaha"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Finfin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Finfin"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Bushimaha buuran",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Bushimaha buuran"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Muraayadaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Muraayadaha"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Garada yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Garada yar"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Koofiyad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Koofiyad"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Maro madax",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Maro madax"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Maaskaro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Maaskaro"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Sunne Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Sunne Dhexdhexaad"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Shanlo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Shanlo"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Sunne la'aan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Sunne la'aan"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Lama helin astaamo jir ahaaneed",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Lama helin astaamo jir ahaaneed"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Bushimaha pink",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Bushimaha pink"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Bushimaha cas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Bushimaha cas"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Gadh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Gadh"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Muraayadaha cadceeda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Muraayadaha cadceeda"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Sunne qaro weyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Sunne qaro weyn"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Sunne dhuuban",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Sunne dhuuban"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "Ku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "Ku"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "sano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "sano"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Ku saabsan FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Geli tirada ilbiriqsiyada oo dhan oo u dhaxaysa 1 ilaa 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Waqtiga falanqaynta fiidiyowga tooska ah ee wajiga. Nambar weyn wuxuu bixiyaa natiijooyin joogto ah, halka nambar yar uu bixiyo natiijooyin soo kordhin badan.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Waqtiga falanqaynta fiidiyowga tooska ah ee wajiga. Nambar weyn wuxuu bixiyaa natiijooyin joogto ah, halka nambar yar uu bixiyo natiijooyin soo kordhin badan."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Waqtiga Falanqaynta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Waqtiga Falanqaynta"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# ilbiriqsi} other {# ilbiriqsi}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Midabka xariiqda ku wareegsan wajiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Midabka xariiqda ku wareegsan wajiga"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Midabka Xariiqda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Midabka Xariiqda"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Geli tiro u dhaxaysa 1 ilaa 20, oo leh ugu badnaan hal god jajab ah.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Dhererka Xariiqda ku wareegsan Wajiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Dhererka Xariiqda ku wareegsan Wajiga"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Dhererka Xariiqda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Dhererka Xariiqda"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Madow"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Buluug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Buluug"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyaan"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Cawl Madow",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Cawl Madow"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Cagaar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Cagaar"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Cawl Khafiif",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Cawl Khafiif"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Caddaan Buluug",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Caddaan Buluug"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "Casaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Casaan"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Hufan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Hufan"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Caddaan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Caddaan"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Jaalle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Jaalle"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Jooji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Midabka farta ee loo isticmaalo falanqaynta sirdoonka macmalka ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Midabka farta ee loo isticmaalo falanqaynta sirdoonka macmalka ah"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Midabka Farta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Midabka Farta"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Weyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Weyn"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Dhexdhexaad",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Dhexdhexaad"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Yar"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Cabirka farta ee loo isticmaalo falanqaynta sirdoonka macmalka ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Cabirka farta ee loo isticmaalo falanqaynta sirdoonka macmalka ah"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Cabirka Farta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Cabirka Farta"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Weyn Weyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Weyn Weyn"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Yar Yar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Yar Yar"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Ku saabsan",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Ognaanta Wajiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Ognaanta Wajiga"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Shaashadda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Shaashadda"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Saadaasha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Saadaasha"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Xaaladda Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Xaaladda Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Sirta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Sirta"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Soo jeedi qiimeyn haddii aadan horey u sameyn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Soo jeedi qiimeyn haddii aadan horey u sameyn"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Qiimeynta Codsiga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Qiimeynta Codsiga"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Barnaamijkani wuxuu kiciyaa dhammaan qalabkan lacag la'aanta ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Barnaamijkani wuxuu kiciyaa dhammaan qalabkan lacag la'aanta ah"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Rukhsadaha Koodhka Furan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Rukhsadaha Koodhka Furan"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Dejinta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Saxan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Saxan"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Degdeg Ah",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Degdeg Ah"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Degdeg ah oo Sax ah ama Gaabis ah oo Aad u Hufan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Degdeg ah oo Sax ah ama Gaabis ah oo Aad u Hufan"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Habka Waxqabadka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Habka Waxqabadka"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Ogeysiiska asturnaanta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Dejinta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Dejinta"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "U Dir…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "U Dir…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Khalad ku dhacay Wadaagga Sawirka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Khalad ku dhacay Wadaagga Sawirka"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} Waxaa kuu soo gudbiyay {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "Waxaa kuu soo gudbiyay"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Jooji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Sawirka ayaa la furayaa…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Weji lama helin. Isku day inaad weyneyso ama dooro sawir kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Sawirkan lama furi karin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Xir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Xir"
+        ]
+      }
+    }
+  }
+}

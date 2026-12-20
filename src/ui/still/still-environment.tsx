@@ -2,7 +2,7 @@
 // the shared app services, the system picker and capture UI (or, in test builds, the scripted image
 // source), 002's camera permission and camera set. Production builds get the stubs of every
 // src/testing/ module (metro.config.js), so nothing here can inject anything there (FR-020).
-import { messagesFor } from '@facebreak/core';
+import type { Localization } from '@facebreak/core';
 
 import { detectCameraSet } from '../../adapters/camera/camera-devices';
 import { visionCameraPermissions } from '../../adapters/camera/permissions';
@@ -14,14 +14,13 @@ import { createImageSource } from '../../testing/scripted-image-source';
 import { ReviewTestControls } from '../../testing/review-test-controls';
 import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillTestControls } from '../../testing/still-test-controls';
-import { testLocale } from '../../testing/test-locale';
 import { sharedAppServices } from '../live/live-environment';
+import { appLocalization } from '../localization/app-localization';
 import { sharedShareServices } from '../share/share-services';
 import type { StillEnvironment } from './use-still-session';
 
-export function createStillEnvironment(config: LaunchConfig): StillEnvironment {
+export function createStillEnvironment(config: LaunchConfig, localization: Localization = appLocalization(config)): StillEnvironment {
   const camera = createCameraEnvironment(config.live, { kind: 'real', permissions: visionCameraPermissions, detectCameras: () => detectCameraSet() });
-  const { locale } = testLocale(config.live.locale);
   const still = config.still;
   const imageSource = createImageSource(
     { ...(still?.library !== undefined ? { library: still.library } : {}), ...(still?.capture !== undefined ? { capture: still.capture } : {}) },
@@ -36,8 +35,10 @@ export function createStillEnvironment(config: LaunchConfig): StillEnvironment {
     detectCameras: () => camera.detectCameras(),
     // 007: the stored settings, shared by both screens (contracts/settings-core.md § Adapter).
     settings: services.settings,
-    messages: messagesFor(locale),
-    locale,
+    messages: localization.messages,
+    locale: localization.formatLocale,
+    genderedLocale: localization.genderedLocale,
+    direction: localization.direction,
     built: BUILT_FEATURES,
     presets: still?.viewports ?? [],
     renderControls: (props) => (

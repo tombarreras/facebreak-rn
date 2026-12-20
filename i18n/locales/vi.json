@@ -1,0 +1,5298 @@
+{
+  "locale": "vi",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-vi"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Phiên bản {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Không thể phân tích",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Chọn hình ảnh từ thư viện",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Chọn hình ảnh từ thư viện"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Máy ảnh trực tiếp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Chia sẻ kết quả",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Chia sẻ kết quả"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Chụp ảnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Chụp ảnh"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Không phát hiện máy ảnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Không phát hiện máy ảnh"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Máy ảnh không khả dụng",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Tuổi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Tuổi"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Tổ tiên",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Tổ tiên"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Tính cách",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Tính cách"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Nhược điểm tính cách",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Nhược điểm tính cách"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Cảm xúc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Cảm xúc"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Màu mắt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Màu mắt"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Hình dạng khuôn mặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Hình dạng khuôn mặt"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Giới tính",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Giới tính"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Màu tóc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Màu tóc"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Kiểu tóc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Kiểu tóc"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Đặc điểm ngoại hình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Đặc điểm ngoại hình"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Trở lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Thử lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Không thể khởi động FaceBreak. Hãy đóng ứng dụng rồi mở lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Một phỏng đoán từ khuôn mặt, không phải xét nghiệm ADN.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Chỉ để giải trí! FaceBreak tự tin đến kinh ngạc và chẳng khoa học chút nào.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Phiên bản miễn phí. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Giao dịch mua Premium đang chờ. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Phiên bản Premium. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Máy ảnh sau",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Máy ảnh trước",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Chuyển đổi chế độ xem máy ảnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Chuyển đổi chế độ xem máy ảnh"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Thành phần mã nguồn mở",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Ghi công",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Phiên bản {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Xem mã nguồn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Không phát hiện khuôn mặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Để bật, hãy cho phép FaceBreak truy cập máy ảnh trong Cài đặt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Để bật, hãy cho phép FaceBreak truy cập máy ảnh trong Cài đặt. Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Mở cài đặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Hỏi lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak dùng máy ảnh của bạn để phân tích khuôn mặt trực tiếp. Việc phân tích diễn ra trên thiết bị này: hình ảnh không bao giờ được tải lên hay lưu lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Tiếp tục",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Quyền truy cập máy ảnh",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak dùng máy ảnh để phân tích khuôn mặt trực tiếp trên thiết bị này. Hình ảnh không bao giờ rời khỏi điện thoại của bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Mở danh sách bộ phân loại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Bộ phân loại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "cao cấp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, cao cấp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "Trở lại",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Trở lại"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Nâng cấp và mở khóa hai bộ phân loại bổ sung tuyệt vời: Tổ tiên và Nhược điểm tính cách!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Những điều tuyệt vời đang chờ bạn ngay khi thanh toán hoặc phê duyệt hoàn tất!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Bạn là khách hàng cao cấp, tốt nhất của những người tốt nhất! Của những người tốt nhất!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Bạn là khách hàng cao cấp, tốt nhất của những người tốt nhất! Của những người tốt nhất!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Đang kết nối với cửa hàng…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Giao dịch mua của bạn đang chờ thanh toán hoặc phê duyệt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Bạn đã có Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Cửa hàng hiện không khả dụng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium không còn hoạt động trên tài khoản cửa hàng này.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium không còn hoạt động trên tài khoản cửa hàng này nên FaceBreak đã chuyển sang {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Bạn đã sở hữu Premium và Premium đã được khôi phục.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Mua đã bị hủy.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Mua đã bị hủy."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Thanh toán không thành công. Hãy kiểm tra phương thức thanh toán trong cửa hàng rồi thử lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Không thể hoàn tất giao dịch mua. Vui lòng thử lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Giao dịch mua của bạn đang chờ xử lý. Giao dịch sẽ hoàn tất ngay khi thanh toán hoặc phê duyệt được thực hiện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Chào mừng bạn đến với Premium! Tổ tiên và Nhược điểm tính cách đã được mở khóa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Hiện không thể mua trên thiết bị này. Vui lòng thử lại sau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Không thể xác minh giao dịch mua. Hãy thử Khôi phục giao dịch mua hoặc liên hệ hỗ trợ qua cửa hàng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Giao dịch mua Premium đang chờ của bạn không thành công.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Không có sẵn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Không có sẵn"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Mở khóa bộ phân loại Tổ tiên và Nhược điểm tính cách. Mua một lần, của bạn mãi mãi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Mua Cao cấp!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Mua Cao cấp!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Khôi phục giao dịch mua",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Giao dịch mua Premium của bạn đã được khôi phục.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Không tìm thấy giao dịch mua Premium nào trước đây cho tài khoản đã đăng nhập vào cửa hàng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Không thể kết nối với cửa hàng. Vui lòng thử lại sau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Đang kiểm tra giao dịch mua của bạn…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Bạn đang sử dụng phiên bản miễn phí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Bạn đang sử dụng phiên bản miễn phí"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Thanh toán cao cấp của bạn đang chờ xử lý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Thanh toán cao cấp của bạn đang chờ xử lý"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Bạn đang sử dụng phiên bản cao cấp",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Bạn đang sử dụng phiên bản cao cấp"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Câu hỏi về quyền riêng tư: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Liên hệ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mạng chỉ được dùng bởi dịch vụ mua và khôi phục của cửa hàng ứng dụng (Google Play hoặc App Store), do cửa hàng quản lý theo chính sách quyền riêng tư của họ. Yêu cầu đánh giá do cửa hàng hoặc hệ thống hiển thị.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Sử dụng mạng",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak không có quảng cáo, công cụ phân tích hay theo dõi. Ứng dụng không thu thập hay bán bất kỳ dữ liệu nào về bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Không quảng cáo, phân tích hay theo dõi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak phân tích khuôn mặt trên thiết bị của bạn. Ảnh, khung hình máy ảnh và kết quả không bao giờ rời khỏi thiết bị của bạn, trừ khi bạn chọn chia sẻ một kết quả. Khi chia sẻ, chính bạn chọn ứng dụng nhận hình ảnh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Ảnh của bạn luôn ở trên thiết bị của bạn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Máy ảnh chỉ được dùng để phân loại khuôn mặt trên thiết bị của bạn. Ảnh được chọn bằng công cụ chọn ảnh của hệ thống, công cụ này chỉ cung cấp cho FaceBreak ảnh bạn chọn; FaceBreak không yêu cầu quyền truy cập thư viện ảnh của bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Quyền",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Cài đặt của bạn, bộ phân loại bạn chọn gần nhất, thời điểm ứng dụng yêu cầu đánh giá gần nhất, trạng thái Premium của bạn và các hình ảnh tạm thời được tự động xóa. Gỡ cài đặt FaceBreak sẽ xóa tất cả.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Những gì được lưu trên thiết bị của bạn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Thông báo quyền riêng tư",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Bản dịch này được cung cấp để thuận tiện. Nếu có khác biệt với thông báo tiếng Anh, thông báo tiếng Anh sẽ được áp dụng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Cập nhật lần cuối {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Xem trực tuyến",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Tuổi rõ ràng: {age} năm ({min} đến {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Tuổi rõ ràng:",
+          "năm",
+          "đến"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Tuổi rõ ràng: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Tuổi rõ ràng:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Trung và Nam Mỹ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Trung và Nam Mỹ"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Trung Quốc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Trung Quốc"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Đông Phi (Somalia, Kenya, Ethiopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Đông Phi (Somalia, Kenya, Ethiopia, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Đông Âu (Ba Lan, Cộng hòa Séc, Romania, Bulgaria, Nga)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Đông Âu (Ba Lan, Cộng hòa Séc, Romania, Bulgaria, Nga)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Anh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Anh"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ireland, Scotland, và Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ireland, Scotland, và Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Nhật Bản và Hàn Quốc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Nhật Bản và Hàn Quốc"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Bắc Phi và Trung Đông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Bắc Phi và Trung Đông"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Bắc Mỹ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Bắc Mỹ"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Bắc Ấn Độ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Bắc Ấn Độ"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynesia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_south_india": {
+      "value": "Nam Ấn Độ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Nam Ấn Độ"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Đông Nam Á (Việt Nam, Campuchia, Thái Lan, Indonesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Đông Nam Á (Việt Nam, Campuchia, Thái Lan, Indonesia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Nam Âu (Tây Ban Nha, Ý, Hy Lạp và Balkan)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Nam Âu (Tây Ban Nha, Ý, Hy Lạp và Balkan)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Tây Phi (Nigeria, Ghana, Congo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Tây Phi (Nigeria, Ghana, Congo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Tây Âu (Pháp và Đức)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Tây Âu (Pháp và Đức)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Tuổi rõ ràng:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Tuổi rõ ràng:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Đáng yêu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Đáng yêu"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Dễ thương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Dễ thương"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Thiên thần",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Thiên thần"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Như thiên thần",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Như thiên thần"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Đẹp cổ điển",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Đẹp cổ điển"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Đẹp theo kiểu cổ điển",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Đẹp theo kiểu cổ điển"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Từ bi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Từ bi"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Nhân ái",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Nhân ái"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Sáng tạo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Sáng tạo"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Sáng tạo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Sáng tạo"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Tự do",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Tự do"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Tự do",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Tự do"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Trung thực",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Trung thực"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Thành thật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Thành thật"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Tốt bụng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Tốt bụng"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Tốt bụng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Tốt bụng"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Tự nhiên đẹp",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Tự nhiên đẹp"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Đẹp tự nhiên",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Đẹp tự nhiên"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Nhiệt huyết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Nhiệt huyết"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Nhiệt huyết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Nhiệt huyết"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Có tài",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Có tài"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Khéo léo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Khéo léo"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Có trách nhiệm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Có trách nhiệm"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Có trách nhiệm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Có trách nhiệm"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Cứng cáp",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Cứng cáp"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Gồ ghề",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Gồ ghề"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Mạnh mẽ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Mạnh mẽ"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Mạnh mẽ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Mạnh mẽ"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Đức hạnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Đức hạnh"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Có đức hạnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Có đức hạnh"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Thông thái",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Thông thái"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Thông thái",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Thông thái"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Không xác định",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Không xác định"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Tức giận",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Tức giận"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Tức giận",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Tức giận"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Chán ghét",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Chán ghét"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Ghê tởm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Ghê tởm"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Hạnh phúc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Hạnh phúc"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Hạnh phúc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Hạnh phúc"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Buồn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Buồn"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Buồn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Buồn"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Sợ hãi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Sợ hãi"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Sợ hãi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Sợ hãi"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Nghiêm túc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Nghiêm túc"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Nghiêm túc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Nghiêm túc"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Ngớ ngẩn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Ngớ ngẩn"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Ngớ ngẩn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Ngớ ngẩn"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Nghiêm khắc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Nghiêm khắc"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Nghiêm khắc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Nghiêm khắc"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Ngạc nhiên",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Ngạc nhiên"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Ngạc nhiên",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Ngạc nhiên"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Nghi ngờ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Nghi ngờ"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Đáng ngờ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Đáng ngờ"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Mắt xanh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Mắt xanh"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Mắt nâu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Mắt nâu"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Mắt nhắm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Mắt nhắm"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Mắt xanh lá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Mắt xanh lá"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Mắt xám",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Mắt xám"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Màu xanh lam tinh khiết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Màu xanh lam tinh khiết"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Màu nâu tinh khiết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Màu nâu tinh khiết"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Màu xanh lá cây tinh khiết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Màu xanh lá cây tinh khiết"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Màu xám tinh khiết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Màu xám tinh khiết"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Màu xanh lam nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Màu xanh lam nhạt"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Màu nâu nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Màu nâu nhạt"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Màu xanh lá cây nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Màu xanh lá cây nhạt"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Màu xám nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Màu xám nhạt"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Hình kim cương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Hình kim cương"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Hình oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Hình oval"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Hơi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Hơi"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Hơi hình kim cương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Hơi hình kim cương"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Hơi hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Hơi hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Hơi hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Hơi hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Hơi hình bầu dục",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Hơi hình bầu dục"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Hơi hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Hơi hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Hơi hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Hơi hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Hơi hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Hơi hình vuông"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Hình vuông"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Mạnh mẽ hình kim cương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Mạnh mẽ hình kim cương"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Mạnh mẽ hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Mạnh mẽ hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Mạnh mẽ hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Mạnh mẽ hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Mạnh mẽ hình bầu dục",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Mạnh mẽ hình bầu dục"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Mạnh mẽ hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Mạnh mẽ hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Mạnh mẽ hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Mạnh mẽ hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Mạnh mẽ hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Mạnh mẽ hình vuông"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Không xác định",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Không xác định"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Không giống",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Không giống"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Không giống hình kim cương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Không giống hình kim cương"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Không giống hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Không giống hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Không giống hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Không giống hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Không giống hình bầu dục",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Không giống hình bầu dục"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Không giống hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Không giống hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Không giống hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Không giống hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Không giống hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Không giống hình vuông"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Rất mạnh mẽ hình kim cương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình kim cương"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Rất mạnh mẽ hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Rất mạnh mẽ hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Rất mạnh mẽ hình bầu dục",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình bầu dục"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Rất mạnh mẽ hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Rất mạnh mẽ hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Rất mạnh mẽ hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Rất mạnh mẽ hình vuông"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Rất không giống",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Rất không giống"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Rất không giống hình trái tim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Rất không giống hình trái tim"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Rất không giống hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Rất không giống hình chữ nhật"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Rất không giống hình bầu dục",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Rất không giống hình bầu dục"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Rất không giống hình quả lê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Rất không giống hình quả lê"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Rất không giống hình tròn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Rất không giống hình tròn"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Rất không giống hình vuông",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Rất không giống hình vuông"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Lo lắng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Lo lắng"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Lo lắng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Lo lắng"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Thích chỉ huy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Thích chỉ huy"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Hách dịch",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Hách dịch"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Khó chịu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Khó chịu"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Khó chịu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Khó chịu"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Bối rối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Bối rối"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Bối rối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Bối rối"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Ve vãn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Ve vãn"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Dịu dàng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Dịu dàng"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Cáu kỉnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Cáu kỉnh"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Cau có",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Cau có"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Bốc đồng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Bốc đồng"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Bốc đồng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Bốc đồng"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Khó chịu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Khó chịu"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Kích thích",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Kích thích"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Lười biếng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Lười biếng"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Lười biếng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Lười biếng"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Kịch tính",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Kịch tính"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Quá đà",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Quá đà"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Tự cao",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Tự cao"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Khoa trương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Khoa trương"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Tự hào",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Tự hào"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Tự hào",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Tự hào"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Nổi loạn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Nổi loạn"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Nổi loạn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Nổi loạn"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Hư hỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Hư hỏng"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Hư hỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Hư hỏng"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Không bị kiểm soát",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Không bị kiểm soát"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Không kiềm chế",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Không kiềm chế"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Tự phụ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Tự phụ"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Kiêu ngạo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Kiêu ngạo"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Năng động",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Năng động"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Sôi nổi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Sôi nổi"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Nữ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Nữ"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Nữ giới",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Nữ giới"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Nam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Nam"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Nam giới",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Nam giới"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "và",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "và"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Màu nâu đỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Màu nâu đỏ"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Đen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Đen"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Vàng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Vàng"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Xanh dương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Xanh dương"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Đen ánh xanh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Đen ánh xanh"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Màu vàng sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Màu vàng sáng"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Màu vàng kim sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Màu vàng kim sáng"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Màu đỏ sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Màu đỏ sáng"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Màu đỏ cam sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Màu đỏ cam sáng"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Màu đỏ rực rỡ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Màu đỏ rực rỡ"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Màu đỏ cam rực rỡ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Màu đỏ cam rực rỡ"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Màu vàng dâu tây rực rỡ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Màu vàng dâu tây rực rỡ"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Nâu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Nâu"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Màu quế",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Màu quế"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Màu đỏ thắm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Màu đỏ thắm"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Màu vàng tối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Màu vàng tối"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Nâu Đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Nâu Đậm"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Nâu Vàng Đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Nâu Vàng Đậm"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Nâu Mật Đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Nâu Mật Đậm"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Màu đỏ neon tối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Màu đỏ neon tối"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Màu hồng đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Màu hồng đậm"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Màu tím đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Màu tím đậm"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Màu đỏ đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Màu đỏ đậm"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Màu nâu đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Màu nâu đậm"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Đen ánh nâu đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Đen ánh nâu đậm"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Màu cam đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Màu cam đậm"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Màu đỏ đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Màu đỏ đậm"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Màu đỏ lửa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Màu đỏ lửa"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Màu vàng kim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Màu vàng kim"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Màu nâu vàng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Màu nâu vàng"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Màu trắng xám",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Màu trắng xám"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Xanh lá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Xanh lá"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Xám",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Xám"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Một chút màu:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Một chút màu:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Màu vàng mật ong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Màu vàng mật ong"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Màu vàng nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Màu vàng nhạt"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Nâu Nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Nâu Nhạt"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Màu vàng ánh kim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Màu vàng ánh kim"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Màu xám nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Màu xám nhạt"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Màu đỏ nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Màu đỏ nhạt"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Màu vàng nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Màu vàng nhạt"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Màu vàng sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Màu vàng sáng"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Màu đỏ hạt dẻ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Màu đỏ hạt dẻ"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Màu vàng trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Màu vàng trung bình"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Màu xanh dương đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Màu xanh dương đậm"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Màu đỏ tự nhiên",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Màu đỏ tự nhiên"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Đỏ neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Đỏ neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Không phát hiện tóc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Không phát hiện tóc"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Cam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Cam"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Hồng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Hồng"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Màu vàng bạch kim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Màu vàng bạch kim"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Nâu Mận",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Nâu Mận"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Đen tuyền",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Đen tuyền"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Tím",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Tím"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Màu đỏ dâu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Màu đỏ dâu"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Đỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Đỏ"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Nâu Đỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Nâu Đỏ"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Màu đỏ cam",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Màu đỏ cam"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Muối và hạt tiêu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Muối và hạt tiêu"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Màu vàng dâu tây",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Màu vàng dâu tây"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Chút ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Chút "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Một chút màu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Một chút màu"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Màu vàng sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Màu vàng sáng"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Màu đỏ sáng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Màu đỏ sáng"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Đen ánh tím",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Đen ánh tím"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Trắng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Trắng"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "Một chút màu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "Một chút màu"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Vàng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Vàng"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Màu vàng ánh kim",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Màu vàng ánh kim"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Kiểu tóc bob Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob Afro"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Kiểu tóc Mohawk Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Kiểu tóc Mohawk Afro"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Kiểu tóc Pixie Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Kiểu tóc Pixie Afro"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Tóc bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Tóc bob Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Kiểu tóc bob xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Kiểu tóc bob xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Tóc đuôi ngựa tết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Tóc đuôi ngựa tết"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Tết",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Tết"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Cắt buzz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Cắt buzz"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Kiểu tóc bob xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Tóc Mohawk xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Tóc Mohawk xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Kiểu tóc Mullet xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Kiểu tóc Mullet xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Tóc Pixie xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Tóc Pixie xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Tóc búi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Tóc búi"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Hói",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Hói"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Đầu được che",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Đầu được che"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Kiểu tóc Afro dài",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Kiểu tóc Afro dài"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Kiểu tóc bob dài",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob dài"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Tóc dài xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Tóc dài xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Tóc dài",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Tóc dài"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Tóc dài xoăn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Tóc dài xoăn"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Kiểu tóc Mullet dài",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Kiểu tóc Mullet dài"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Tóc dài mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Tóc dài mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Kiểu tóc Afro xoăn nhẹ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Kiểu tóc Afro xoăn nhẹ"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Tóc xoăn nhẹ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Tóc xoăn nhẹ"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Kiểu tóc bob trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob trung bình"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Kiểu tóc Afro dài trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Kiểu tóc Afro dài trung bình"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Tóc xoăn dài trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Tóc xoăn dài trung bình"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Kiểu tóc Mullet dài trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Kiểu tóc Mullet dài trung bình"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Tóc dài trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Tóc dài trung bình"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Tóc ngắn vừa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Tóc ngắn vừa"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Tóc đuôi ngựa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Tóc đuôi ngựa"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Kiểu tóc bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Tóc Mohawk Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Tóc Mohawk Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Kiểu tóc Mullet Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Kiểu tóc Mullet Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Kiểu đầu trọc hoặc hói",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Kiểu đầu trọc hoặc hói"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Kiểu tóc Afro ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Kiểu tóc Afro ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Kiểu tóc bob ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Tóc xoăn ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Tóc xoăn ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Tóc ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Tóc ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Kiểu tóc Mullet ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Kiểu tóc Mullet ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Tóc ngắn mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Tóc ngắn mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Tóc tết dày",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Tóc tết dày"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Kiểu tóc Afro mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Kiểu tóc Afro mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Tóc xoăn mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Tóc xoăn mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Tóc dài trung bình mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Tóc dài trung bình mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Tóc ngắn mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Tóc ngắn mỏng"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Tóc xoăn chặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Tóc xoăn chặt"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Kiểu tóc bob rối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Kiểu tóc bob rối"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Kiểu tóc Pixie rối",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Kiểu tóc Pixie rối"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Kiểu tóc rất ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Kiểu tóc rất ngắn"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Tóc ngắn vừa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Tóc ngắn vừa"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Tóc ngắn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Tóc ngắn"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Mụn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Mụn"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Mũ bóng chày",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Mũ bóng chày"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Râu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Râu"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Chấm trán",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Chấm trán"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "Rõ ràng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Rõ ràng"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Mũ cao bồi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Mũ cao bồi"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Môi tối màu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Môi tối màu"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Má lúm đồng tiền",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Má lúm đồng tiền"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Hoa tai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Hoa tai"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Tàn nhang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Tàn nhang"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Môi đầy đặn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Môi đầy đặn"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Kính mắt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Kính mắt"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Râu dê",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Râu dê"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Mũ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Mũ"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Khăn choàng đầu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Khăn choàng đầu"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Khẩu trang",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Khẩu trang"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Lông mày trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Lông mày trung bình"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Ria mép",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Ria mép"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Không có lông mày",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Không có lông mày"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Không phát hiện tính năng vật lý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Không phát hiện tính năng vật lý"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Môi hồng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Môi hồng"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Môi đỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Môi đỏ"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Râu mọc lởm chởm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Râu mọc lởm chởm"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Kính râm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Kính râm"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Lông mày dày",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Lông mày dày"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Lông mày mỏng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Lông mày mỏng"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "đến",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "đến"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "năm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "năm"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Giới thiệu FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Nhập số giây nguyên từ 1 đến 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Số giây để phân tích video trực tiếp về khuôn mặt. Số lớn hơn cung cấp kết quả ổn định hơn, trong khi số nhỏ hơn cung cấp kết quả cập nhật thường xuyên hơn.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Số giây để phân tích video trực tiếp về khuôn mặt. Số lớn hơn cung cấp kết quả ổn định hơn, trong khi số nhỏ hơn cung cấp kết quả cập nhật thường xuyên hơn."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Thời gian phân tích",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Thời gian phân tích"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# giây} other {# giây}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Màu sắc của đường viền bao quanh khuôn mặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Màu sắc của đường viền bao quanh khuôn mặt"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Màu sắc đường viền hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Màu sắc đường viền hình chữ nhật"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Nhập một số từ 1 đến 20, tối đa một chữ số thập phân.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Độ rộng đường viền hình chữ nhật bao quanh khuôn mặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Độ rộng đường viền hình chữ nhật bao quanh khuôn mặt"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Độ rộng đường viền hình chữ nhật",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Độ rộng đường viền hình chữ nhật"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Đen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Đen"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Xanh dương",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Xanh dương"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Xanh lam nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Xanh lam nhạt"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Xám đậm",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Xám đậm"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Xanh lá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Xanh lá"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Xám nhạt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Xám nhạt"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Hồng tươi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Hồng tươi"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "Đỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Đỏ"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Trong suốt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Trong suốt"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Trắng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Trắng"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Vàng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Vàng"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Hủy",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Màu phông chữ được sử dụng cho phân tích tuyệt vời của trí tuệ nhân tạo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Màu phông chữ được sử dụng cho phân tích tuyệt vời của trí tuệ nhân tạo"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Màu phông chữ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Màu phông chữ"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Lớn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Lớn"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Trung bình",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Trung bình"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Nhỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Nhỏ"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Kích thước phông chữ được sử dụng cho phân tích cực kỳ chính xác của trí tuệ nhân tạo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Kích thước phông chữ được sử dụng cho phân tích cực kỳ chính xác của trí tuệ nhân tạo"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Kích thước phông chữ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Kích thước phông chữ"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Rất lớn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Rất lớn"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Rất nhỏ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Rất nhỏ"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Giới thiệu",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Phát hiện khuôn mặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Phát hiện khuôn mặt"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Hiển thị",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Hiển thị"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Dự đoán",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Dự đoán"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Trạng thái cao cấp",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Trạng thái cao cấp"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Quyền riêng tư",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Quyền riêng tư"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Cho phép ứng dụng này yêu cầu bạn đánh giá, nếu bạn chưa làm như vậy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Cho phép ứng dụng này yêu cầu bạn đánh giá, nếu bạn chưa làm như vậy"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Đánh giá trong ứng dụng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Đánh giá trong ứng dụng"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Tất cả những thứ miễn phí tuyệt vời đã làm cho ứng dụng này có thể",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Tất cả những thứ miễn phí tuyệt vời đã làm cho ứng dụng này có thể"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Giấy phép mã nguồn mở",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Giấy phép mã nguồn mở"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Cài đặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Chậm và chính xác hơn",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Chậm và chính xác hơn"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Nhanh và chính xác",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Nhanh và chính xác"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Chọn giữa nhanh và chính xác hoặc chậm và cực kỳ chính xác",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Chọn giữa nhanh và chính xác hoặc chậm và cực kỳ chính xác"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Chế độ hiệu suất",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Chế độ hiệu suất"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Thông báo quyền riêng tư",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Cài đặt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Cài đặt"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Gửi tới…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Gửi tới…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Không thể chia sẻ hình ảnh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Không thể chia sẻ hình ảnh"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} Dự đoán được cung cấp bởi {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "Dự đoán được cung cấp bởi"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Hủy",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Đang mở ảnh…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Không tìm thấy khuôn mặt. Hãy thử phóng to hoặc chọn ảnh khác.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Không thể mở hình ảnh này.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Đóng",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Đóng"
+        ]
+      }
+    }
+  }
+}

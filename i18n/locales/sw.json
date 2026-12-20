@@ -1,0 +1,5302 @@
+{
+  "locale": "sw",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-sw"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Toleo {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Uchanganuzi haupatikani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Chagua Picha Kutoka kwa Galeria",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Chagua Picha Kutoka kwa Galeria"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Kamera ya moja kwa moja",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Shiriki Matokeo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Shiriki Matokeo"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Piga Picha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Piga Picha"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Hakuna Kamera Iliyogunduliwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Hakuna Kamera Iliyogunduliwa"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamera haipatikani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Umri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Umri"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Asili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Asili"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Tabia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Tabia"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Kasoro za tabia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Kasoro za tabia"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Hisia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Hisia"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Rangi ya macho",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Rangi ya macho"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Umbo la uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Umbo la uso"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Jinsia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Jinsia"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Rangi ya nywele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Rangi ya nywele"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Mtindo wa nywele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Mtindo wa nywele"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Sifa za mwili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Sifa za mwili"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Rudi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "Sawa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "Sawa"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "Jaribu tena",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak haikuweza kuanza. Funga programu kisha uifungue tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Ni kisio kutokana na uso, si kipimo cha DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Kwa burudani tu! FaceBreak inajiamini kupita kiasi na si ya kisayansi hata kidogo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Toleo la bure. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Ununuzi wa Premium unasubiri. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Toleo la Premium. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera ya nyuma",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera ya mbele",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Badilisha Mwonekano wa Kamera",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Badilisha Mwonekano wa Kamera"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Vipengele vya programu huria",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Shukrani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Toleo {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Angalia msimbo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Hakuna uso uliogunduliwa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Ili kuuwasha, ruhusu FaceBreak kufikia kamera katika Mipangilio.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Ili kuuwasha, ruhusu FaceBreak kufikia kamera katika Mipangilio. Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Fungua mipangilio",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Uliza tena",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak hutumia kamera yako kuchanganua nyuso moja kwa moja. Uchanganuzi hufanyika kwenye kifaa hiki: picha hazipakiwi wala kuhifadhiwa kamwe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Endelea",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Ufikiaji wa kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak hutumia kamera kuchanganua nyuso moja kwa moja kwenye kifaa hiki. Picha haziondoki kwenye simu yako kamwe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Hufungua orodha ya viainishi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Kiainishi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Rudi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Rudi"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Pata toleo jipya ili ufungue viainishi viwili vya ziada vya ajabu: Asili na Kasoro za tabia!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Mambo mazuri yanakusubiri mara tu malipo au idhini yako itakapokamilika!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Wewe ni mteja wa kipekee, bora zaidi ya bora!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Wewe ni mteja wa kipekee, bora zaidi ya bora!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Inaunganisha na duka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ununuzi wako unasubiri malipo au idhini.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Tayari una Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Duka halipatikani kwa sasa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium haitumiki tena kwenye akaunti hii ya duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium haitumiki tena kwenye akaunti hii ya duka, kwa hivyo FaceBreak imebadilisha kuwa {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Tayari unamiliki Premium, na imerejeshwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Ununuzi umekataliwa.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Ununuzi umekataliwa."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Malipo hayakufaulu. Angalia njia yako ya kulipa kwenye duka, kisha ujaribu tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ununuzi haukuweza kukamilika. Tafadhali jaribu tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ununuzi wako unasubiri. Utakamilika mara tu malipo au idhini itakapopita.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Karibu kwenye Premium! Asili na Kasoro za tabia sasa zimefunguliwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Ununuzi haupatikani kwenye kifaa hiki kwa sasa. Tafadhali jaribu tena baadaye.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ununuzi haukuweza kuthibitishwa. Jaribu Rejesha ununuzi au wasiliana na usaidizi kupitia duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ununuzi wako wa Premium uliokuwa ukisubiri haukufaulu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Haipatikani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Haipatikani"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Hufungua viainishi vya Asili na Kasoro za tabia. Ununuzi mmoja, wako milele.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Nunua Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Nunua Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Rejesha ununuzi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Ununuzi wako wa Premium umerejeshwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Hakuna ununuzi wa awali wa Premium uliopatikana kwa akaunti iliyoingia kwenye duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Duka halikuweza kufikiwa. Tafadhali jaribu tena baadaye.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Inakagua ununuzi wako…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Unatumia toleo la bure",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Unatumia toleo la bure"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Malipo yako ya Premium yanakusubiri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Malipo yako ya Premium yanakusubiri"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Unatumia toleo la Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Unatumia toleo la Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Maswali kuhusu faragha: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Mawasiliano",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mtandao hutumiwa tu na huduma ya ununuzi na urejeshaji ya duka lako la programu (Google Play au App Store), inayoendeshwa na duka chini ya sera yake ya faragha. Maombi ya maoni huonyeshwa na duka au mfumo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Matumizi ya mtandao",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak haina matangazo, takwimu wala ufuatiliaji. Haikusanyi wala kuuza data yoyote kukuhusu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Hakuna matangazo, takwimu wala ufuatiliaji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak huchanganua nyuso kwenye kifaa chako. Picha, fremu za kamera na matokeo hayaondoki kwenye kifaa chako kamwe, isipokuwa ukichagua kushiriki tokeo. Unaposhiriki, wewe mwenyewe huchagua programu inayopokea picha.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Picha zako hubaki kwenye kifaa chako",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera hutumika tu kuainisha nyuso kwenye kifaa chako. Picha huchaguliwa kwa kiteua picha cha mfumo, ambacho huipa FaceBreak picha uliyochagua pekee; FaceBreak haiombi kufikia maktaba yako ya picha.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Ruhusa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Mipangilio yako, kiainishi ulichochagua mwisho, wakati programu ilipoomba maoni mara ya mwisho, hali yako ya Premium na picha za muda ambazo hufutwa kiotomatiki. Kuondoa FaceBreak huondoa vyote.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Kinachohifadhiwa kwenye kifaa chako",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Ilani ya faragha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Tafsiri hii imetolewa kwa urahisi. Ikitofautiana na ilani ya Kiingereza, ilani ya Kiingereza ndiyo inayotumika.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Ilisasishwa mwisho {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Angalia mtandaoni",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Umri wa kuonekana: {age} miaka ({min} hadi {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Umri wa kuonekana:",
+          "miaka",
+          "hadi"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Umri wa kuonekana: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Umri wa kuonekana:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Amerika Kati na Kusini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Amerika Kati na Kusini"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Uchina",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Uchina"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Afrika Mashariki (Somalia, Kenya, Ethiopia, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Afrika Mashariki (Somalia, Kenya, Ethiopia, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Ulaya Mashariki (Polandi, Jamhuri ya Cheki, Romania, Bulgaria, Urusi)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Ulaya Mashariki (Polandi, Jamhuri ya Cheki, Romania, Bulgaria, Urusi)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Uingereza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Uingereza"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Ireland, Scotland na Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Ireland, Scotland na Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japani na Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japani na Korea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Afrika Kaskazini na Mashariki ya Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Afrika Kaskazini na Mashariki ya Kati"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Amerika Kaskazini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Amerika Kaskazini"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "India Kaskazini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "India Kaskazini"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinesia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinesia"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinavia"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "India Kusini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "India Kusini"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Asia Kusini-Mashariki (Vietnamu, Kambodia, Thailand, Indonesia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Asia Kusini-Mashariki (Vietnamu, Kambodia, Thailand, Indonesia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Ulaya Kusini (Hispania, Italia, Ugiriki na Balkani)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Ulaya Kusini (Hispania, Italia, Ugiriki na Balkani)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Afrika Magharibi (Nigeria, Ghana, Congo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Afrika Magharibi (Nigeria, Ghana, Congo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Ulaya Magharibi (Ufaransa na Ujerumani)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Ulaya Magharibi (Ufaransa na Ujerumani)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Umri wa kuonekana:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Umri wa kuonekana:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Mpendwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Mpendwa"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Mpendwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Mpendwa"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Malaika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Malaika"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Malaika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Malaika"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Mzuri Kiasili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Mzuri Kiasili"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Mrembo wa Kijadi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Mrembo wa Kijadi"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Mhurumia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Mhurumia"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Mpajaji",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Mpajaji"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Mbunifu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Mbunifu"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Mbunifu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Mbunifu"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Mwenye Roho Huru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Mwenye Roho Huru"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Roho Huru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Roho Huru"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Mkweli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Mkweli"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Mkweli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Mkweli"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Mkarimu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Mkarimu"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Mwema",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Mwema"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Mzuri Kiasili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Mzuri Kiasili"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Mzuri Kiasili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Mzuri Kiasili"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Mwenye Mapenzi Makubwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Mwenye Mapenzi Makubwa"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Mpenda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Mpenda"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Mwenye Hekima",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Mwenye Hekima"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Mwenye Rasilimali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Mwenye Rasilimali"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Mwenye Wajibu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Mwenye Wajibu"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Mwenye Wajibu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Mwenye Wajibu"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Mwenye Ukatili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Mwenye Ukatili"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Mwenye Nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Mwenye Nguvu"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Imara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Imara"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Nguvu"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Mwenye Maadili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Mwenye Maadili"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Mwenye Maadili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Mwenye Maadili"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Mwenye Hekima",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Mwenye Hekima"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Mwerevu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Mwerevu"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Haijulikani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Haijulikani"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Khasirishwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Khasirishwa"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Hasira",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Hasira"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Kuchukizwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Kuchukizwa"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Kuchukizwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Kuchukizwa"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Furaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Furaha"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Furaha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Furaha"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Huzuni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Huzuni"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Huzuni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Huzuni"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Kogofya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Kogofya"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Kogofanyika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Kogofanyika"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Kali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Kali"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Makini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Makini"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Upuzi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Upuzi"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Puuzi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Puuzi"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Mwenye Makini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Mwenye Makini"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Mwenye Uso Mkali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Mwenye Uso Mkali"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Kushangazwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Kushangazwa"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Kushangazwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Kushangazwa"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Kushuku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Kushuku"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Shaka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Shaka"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Buluu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Buluu"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Kahawia",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Brown"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Hakuna macho yaliyoonekana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Hakuna macho yaliyoonekana"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Kijani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Kijani"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Kijivu"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Buluu safi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Buluu safi"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Kahawia safi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Kahawia safi"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Kijani safi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Kijani safi"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Kijivu safi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Kijivu safi"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Alama ya buluu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Alama ya buluu"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Alama ya kahawia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Alama ya kahawia"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Alama ya kijani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Alama ya kijani"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Alama ya kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Alama ya kijivu"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Almasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Almasi"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Moyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Moyo"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Mrefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Mrefu"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Mduara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Mduara"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Umbo la pea",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Pear"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.faceshape_round": {
+      "value": "Duara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Duara"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Kidogo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Kidogo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Kidogo almasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Kidogo almasi"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Kidogo moyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Kidogo moyo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Kidogo mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Kidogo mviringo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Kidogo mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Kidogo mviringo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Kidogo peasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Kidogo peasi"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Kidogo mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Kidogo mviringo"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Kidogo mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Kidogo mraba"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Mraba"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Almasi yenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Almasi yenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Moyo wenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Moyo wenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Mviringo wenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Mviringo wenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Mviringo wenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Mviringo wenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Peasi yenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Peasi yenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Mviringo wenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Mviringo wenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Mraba wenye nguvu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Mraba wenye nguvu"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Haijulikani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Haijulikani"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Si kama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Si kama"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Si kama almasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Si kama almasi"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Si kama moyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Si kama moyo"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Si kama peasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Si kama peasi"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Si kama mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Si kama mraba"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Almasi yenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Almasi yenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Moyo wenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Moyo wenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Mviringo wenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Mviringo wenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Mviringo wenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Mviringo wenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Peasi yenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Peasi yenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Mviringo wenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Mviringo wenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Mraba wenye nguvu sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Mraba wenye nguvu sana"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Sana si kama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Sana si kama"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Sana si kama moyo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Sana si kama moyo"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Sana si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Sana si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Sana si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Sana si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Sana si kama peasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Sana si kama peasi"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Sana si kama mviringo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Sana si kama mviringo"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Sana si kama mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Sana si kama mraba"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Wasiwasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Wasiwasi"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Wasiwasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Wasiwasi"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Anapenda kutoa amri kidogo sana!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Anapenda kutoa amri kidogo sana!"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Anapenda kutoa amri kidogo sana!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Anapenda kutoa amri kidogo sana!"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Mkali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Mkali"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Kukerwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Kukerwa"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Kichwa Kimechanganyikiwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Kichwa Kimechanganyikiwa"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Kuchanganyikiwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Kuchanganyikiwa"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Mwenye Flirti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Mwenye Flirti"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Kuchokoza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Kuchokoza"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Mwenye Hasira",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Mwenye Hasira"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Mwenye Hasira",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Mwenye Hasira"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Mwenye Khamasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Mwenye Khamasi"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Kufanya Bila Kufikiri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Kufanya Bila Kufikiri"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Kera",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Kera"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Kukasirisha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Kukasirisha"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Mvivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Mvivu"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Mvivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Mvivu"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Mwenye Drama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Mwenye Drama"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Mwenye Drama",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Melodramatic"
+        ]
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Mwenye Kujigamba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Mwenye Kujigamba"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Kujitukuza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Kujitukuza"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Mwenye Kujivuna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Mwenye Kujivuna"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Jivunie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Jivunie"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Masiha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Masiha"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Uasi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Uasi"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Anapenda vitu vizuri!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Anapenda vitu vizuri!"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Amezoea kupewa kila kitu!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Amezoea kupewa kila kitu!"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Asiyekabiliwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Asiyekabiliwa"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Bila Nyenzo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Bila Nyenzo"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Mwenye Kujivuna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Mwenye Kujivuna"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Kujiangalia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Kujiangalia"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Pori",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Pori"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Pori",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Pori"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Mwanamke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Mwanamke"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Mwanamke",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Mwanamke"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Mwanaume",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Mwanaume"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Mwanaume",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Mwanaume"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "na",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "na"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Nyekundu Mwekundu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Nyekundu Mwekundu"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Nyeusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Nyeusi"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Blonde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blonde"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Buluu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Buluu"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Nyeusi Buluu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Nyeusi Buluu"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Blond Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Blond Angavu"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Blond Dhahabu Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Blond Dhahabu Angavu"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Nyekundu Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Nyekundu Angavu"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Nyekundu-Machungwa Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Nyekundu-Machungwa Angavu"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Nyekundu Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Nyekundu Angavu"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Nyekundu-Machungwa Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Nyekundu-Machungwa Angavu"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Blond ya Strawberry Angavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Blond ya Strawberry Angavu"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Kahawia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Kahawia"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Mdalasini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Mdalasini"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Nyekundu Karmesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Nyekundu Karmesi"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Blond Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Blond Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Kahawia Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Kahawia Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Kahawia Dhahabu Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Kahawia Dhahabu Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Kahawia Asali Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Kahawia Asali Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Nyekundu ya Neon Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Nyekundu ya Neon Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Pinki Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Pinki Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Zambarau Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Zambarau Kiza"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Nyekundu Kiza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Nyekundu Kiza"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Kahawia Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Kahawia Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Nyeusi Kahawia Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Nyeusi Kahawia Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Machungwa Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Machungwa Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Nyekundu Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Nyekundu Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Nyekundu Moto",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Nyekundu Moto"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Blond Dhahabu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Blond Dhahabu"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Kahawia Dhahabu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Kahawia Dhahabu"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Nyeupe Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Nyeupe Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Kijani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Kijani"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Kijivu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Kijivu"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Kidokezo cha:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Kidokezo cha:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Njano Asali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Njano Asali"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Blond Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Blond Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Kahawia Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Kahawia Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Blond Dhahabu Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Blond Dhahabu Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Kijivu Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Kijivu Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Nyekundu Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Nyekundu Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Njano Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Njano Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Blond Njano Nyepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Blond Njano Nyepesi"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Nyekundu Bordeaux",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Nyekundu Bordeaux"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Blond Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Blond Kati"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Buluu ya Usiku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Buluu ya Usiku"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Nyekundu Asilia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Nyekundu Asilia"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Nyekundu ya Neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Nyekundu ya Neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Hakuna nywele zilizogunduliwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Hakuna nywele zilizogunduliwa"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Rangi ya machungwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Rangi ya machungwa"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Pinki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Pinki"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Blond Platin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Blond Platin"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Kahawia Shaba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Kahawia Shaba"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Nyeusi Safi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Nyeusi Safi"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Zambarau",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Zambarau"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Nyekundu ya Malras",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Nyekundu ya Malras"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Nyekundu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Nyekundu"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Kahawia Nyekundu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Kahawia Nyekundu"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Nyekundu-Machungwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Nyekundu-Machungwa"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Chumvi na Pilipili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Chumvi na Pilipili"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Blond ya Strawberry",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Blond ya Strawberry"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Kugusa ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Kugusa "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Alama ya",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Alama ya"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Blond Halisi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Blond Halisi"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Nyekundu Halisi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Nyekundu Halisi"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Nyeusi Zambarau",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Nyeusi Zambarau"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Nyeupe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Nyeupe"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "ikiwa na kidokezo cha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "ikiwa na kidokezo cha"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Njano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Njano"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Blond Njano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Blond Njano"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob yenye Kijikuku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob yenye Kijikuku"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Nywele zilizosokotwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Nywele zilizosokotwa"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Mikeka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Mikeka"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Kukata kifupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Kukata kifupi"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob yenye Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Bob yenye Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk yenye Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Mohawk yenye Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet yenye Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Mullet yenye Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie yenye Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Pixie yenye Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Kichwa cha nywele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Kichwa cha nywele"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Kavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Kavu"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Kichwa kimefunikwa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Kichwa kimefunikwa"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro Mrefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro Mrefu"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Bob Mrefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Bob Mrefu"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Nywele Ndefu na Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Nywele Ndefu na Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Nywele ndefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Nywele ndefu"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Nywele Ndefu zenye Kijikuku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Nywele Ndefu zenye Kijikuku"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Mullet Mrefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Mullet Mrefu"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Nywele Ndefu na Nyembamba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Nywele Ndefu na Nyembamba"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro ya Kukatuka Kidogo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro ya Kukatuka Kidogo"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Nywele za Kukatuka Kidogo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Nywele za Kukatuka Kidogo"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Bob wa Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Bob wa Kati"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro wa Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro wa Kati"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Nywele za Kutikatuka za Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Nywele za Kutikatuka za Kati"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet wa Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet wa Kati"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Nywele za Kati na Ndefu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Nywele za Kati na Ndefu"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Nywele za urefu wa kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Nywele za urefu wa kati"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Mikia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Mikia"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Kichwa Kilichonyolewa au Laini",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Kichwa Kilichonyolewa au Laini"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro Fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro Fupi"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob Fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob Fupi"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Nywele Fupi na Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Nywele Fupi na Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Nywele Fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Nywele Fupi"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Mullet Fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Mullet Fupi"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Nywele Fupi na Nyembamba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Nywele Fupi na Nyembamba"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Mikeka Minene",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Mikeka Minene"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro Nyembamba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro Nyembamba"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Nywele Nyembamba na Kutikatuka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Nywele Nyembamba na Kutikatuka"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Nywele Nyembamba za Kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Nywele Nyembamba za Kati"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Nywele Nyembamba na Fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Nywele Nyembamba na Fupi"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Iliyo na Makaribu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Iliyo na Makaribu"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob Iliyofutika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob Iliyofutika"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie Iliyofutika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie Iliyofutika"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Nywele Fupi Sana",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Nywele Fupi Sana"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Nywele za urefu wa kati",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Nywele za urefu wa kati"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Nywele fupi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Nywele fupi"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Vipele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Vipele"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Kofia ya baseball",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Kofia ya baseball"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Ndevu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Ndevu"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Safu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Safu"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kofia ya cowboy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kofia ya cowboy"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Midomo ya giza",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Midomo ya giza"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Mashimo ya uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Mashimo ya uso"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Vipuli vya sikio",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Vipuli vya sikio"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Madoa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Madoa"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Midomo kamili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Midomo kamili"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "MiwanI",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "MiwanI"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Mbuga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Mbuga"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Kofia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Kofia"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Hijabu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Hijabu"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Maski",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Maski"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Mikondo ya wastani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Mikondo ya wastani"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Masharubu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Masharubu"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Hakuna mikondo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Hakuna mikondo"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Hakuna sifa za kimwili zilizogundulika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Hakuna sifa za kimwili zilizogundulika"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Midomo ya pinki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Midomo ya pinki"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Midomo nyekundu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Midomo nyekundu"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Ndevu za kukatika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Ndevu za kukatika"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "MiwanI ya jua",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "MiwanI ya jua"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Mikondo minene",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Mikondo minene"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Mikondo myembamba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Mikondo myembamba"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "hadi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "hadi"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "miaka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "miaka"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Kuhusu FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Weka idadi kamili ya sekunde kati ya 1 na 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Idadi ya sekunde za kutumia katika kuchambua video ya uso katika wakati halisi. Nambari kubwa hutoa matokeo thabiti zaidi, wakati nambari ndogo hutoa matokeo yanayosasishwa mara kwa mara.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Idadi ya sekunde za kutumia katika kuchambua video ya uso katika wakati halisi. Nambari kubwa hutoa matokeo thabiti zaidi, wakati nambari ndogo hutoa matokeo yanayosasishwa mara kwa mara."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Wakati wa uchambuzi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Wakati wa uchambuzi"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {sekunde #} other {sekunde #}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Rangi ya mraba unaozunguka uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Rangi ya mraba unaozunguka uso"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Rangi ya mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Rangi ya mraba"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Weka nambari kati ya 1 na 20, yenye tarakimu moja ya desimali kwa kiwango cha juu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Upana wa mstari wa mraba unaozunguka uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Upana wa mstari wa mraba unaozunguka uso"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Upana wa mstari wa mraba",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Upana wa mstari wa mraba"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Nyeusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Nyeusi"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Buluu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Buluu"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cyan",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cyan"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.color.darkGray": {
+      "value": "Kijivu Kizito",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Kijivu Kizito"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Kijani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Kijani"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Kijivu Chepesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Kijivu Chepesi"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "settings.color.red": {
+      "value": "Nyekundu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Nyekundu"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Wazi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Wazi"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Nyeupe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Nyeupe"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Njano",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Njano"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Ghairi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Sawa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "Rangi ya fonti inayotumika kwa uchambuzi wa kushangaza wa uso na akili bandia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Rangi ya fonti inayotumika kwa uchambuzi wa kushangaza wa uso na akili bandia"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Rangi ya fonti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Rangi ya fonti"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Kubwa!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Kubwa!"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Katikati!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Katikati!"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Ndogo lakini tamu!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Ndogo lakini tamu!"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Kiasi cha fonti kinachotumika kwa uchambuzi wa sahihi wa uso na akili bandia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Kiasi cha fonti kinachotumika kwa uchambuzi wa sahihi wa uso na akili bandia"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Kiasi cha fonti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Kiasi cha fonti"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Gigantic!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Gigantic!"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Ndogo kama kidole gumba!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Ndogo kama kidole gumba!"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Kuhusu",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Uchunguzi wa Uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Uchunguzi wa Uso"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Onyesho",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Onyesho"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Utabiri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Utabiri"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Hali ya Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Hali ya Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Faragha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Faragha"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Ruhusu programu hii kuomba kukagua, ikiwa huja fanya hivyo bado",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Ruhusu programu hii kuomba kukagua, ikiwa huja fanya hivyo bado"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Kukagua Katika Programu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Kukagua Katika Programu"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Mambo yote mazuri ya bure yaliyofanya programu hii iwezekane",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Mambo yote mazuri ya bure yaliyofanya programu hii iwezekane"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Leseni za Chanzo Huria",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Leseni za Chanzo Huria"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Mipangilio",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Polepole na Hata Sahihi Zaidi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Polepole na Hata Sahihi Zaidi"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Haraka na Sahihi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Haraka na Sahihi"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Kuwa haraka na sahihi au polepole na sahihi zaidi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Kuwa haraka na sahihi au polepole na sahihi zaidi"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Hali ya Utendaji wa Kigundua Uso",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Hali ya Utendaji wa Kigundua Uso"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Ilani ya faragha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Mipangilio",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Mipangilio"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Tuma kwa...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Tuma kwa..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Imeshindwa Kushiriki Picha",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Imeshindwa Kushiriki Picha"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} utabiri umeletwa kwako na {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "utabiri umeletwa kwako na"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Ghairi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Inafungua picha…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Hakuna uso uliopatikana. Jaribu kukuza au uchague picha nyingine.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Picha hii haikuweza kufunguliwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Funga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Funga"
+        ]
+      }
+    }
+  }
+}

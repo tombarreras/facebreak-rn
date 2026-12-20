@@ -30,7 +30,11 @@ export function ClassifierPicker({ entries, label, hint, onChoose }: ClassifierP
         onPress={() => setOpen(true)}
         style={({ pressed }) => [styles.button, pressed ? styles.pressed : null]}
       >
-        <Text style={styles.buttonText} numberOfLines={1}>
+        <Text
+          style={styles.buttonText}
+          // i18n-clip-ok: one line in the top bar; the accessibility label and the open list show the full name
+          numberOfLines={1}
+        >
           {name}
         </Text>
         <MaterialIcons name="arrow-drop-down" size={24} color="#FFFFFF" />

@@ -6,9 +6,11 @@
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 
+import type { Localization } from '@facebreak/core';
 import { readLaunchConfig } from '../src/adapters/launch-args';
 import { appVariant } from '../src/config/variant';
 import { FrameSourceErrorScreen } from '../src/ui/FrameSourceErrorScreen';
+import { useLocalization } from '../src/ui/localization/use-localization';
 import { createStillEnvironment } from '../src/ui/still/still-environment';
 import { StillScreen } from '../src/ui/still/StillScreen';
 import type { RemovalSubscription } from '../src/ui/still/use-still-session';
@@ -16,9 +18,11 @@ import { getStillController, StillController } from '../src/ui/still/use-still-s
 
 type Startup = { readonly kind: 'still'; readonly controller: StillController } | { readonly kind: 'error'; readonly message: string };
 
-function startup(): Startup {
+function startup(localization: Localization): Startup {
   try {
-    const controller = getStillController(() => new StillController(createStillEnvironment(readLaunchConfig(appVariant()))));
+    const controller = getStillController(() => new StillController(createStillEnvironment(readLaunchConfig(appVariant()), localization)));
+    // 008 FR-035: the process-wide controller follows a language change on its next classification.
+    controller.setLocalization(localization);
     return { kind: 'still', controller };
   } catch (error) {
     return { kind: 'error', message: error instanceof Error ? error.message : String(error) };
@@ -30,7 +34,8 @@ export default function Still() {
   const source = params.source === 'camera' ? 'camera' : params.source === 'library' ? 'library' : null;
   const router = useRouter();
   const navigation = useNavigation();
-  const state = useMemo(() => startup(), []);
+  const localization = useLocalization();
+  const state = useMemo(() => startup(localization), [localization]);
   const [focused, setFocused] = useState(true);
   useFocusEffect(
     useCallback(() => {

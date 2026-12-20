@@ -2,12 +2,13 @@
 // app with xcodebuild. Research A-13: arm64 first, then the x86_64 simulator under Rosetta, except
 // when ML Kit's pods are installed: their prebuilt MLImage framework has device-only arm64 slices, so
 // the arm64 simulator link always fails, and trying it first costs a whole cold build.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { generateFixtureMap } from '../../fixtures/generate-map.ts';
 import { assertBundled } from '../../licenses/assert-bundled.ts';
 import type { CheckContext, CheckOutcome } from '../types.ts';
+import { iosBundleLocalizations, localeListProblem } from './locale-lists.ts';
 import { exited, nodeTool } from './tool.ts';
 
 const PREBUILD_TIMEOUT_MS = 10 * 60_000;
@@ -59,6 +60,8 @@ export interface BuildIosDeps {
   readonly list?: (dir: string) => string[];
   /** 007 A-32: problems with the licence list in the built app (scripts/licenses/assert-bundled.ts). */
   readonly assertBundled?: (appPath: string, platform: 'android' | 'ios') => string[];
+  /** 008 FR-029: reads a prebuilt file (Info.plist); undefined when missing. */
+  readonly readText?: (path: string) => string | undefined;
 }
 
 export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Promise<CheckOutcome> {
@@ -78,6 +81,10 @@ export async function buildIos(ctx: CheckContext, deps: BuildIosDeps = {}): Prom
   const workspace = findWorkspace(iosDir, deps.list);
   if (!workspace) return { status: 'fail', reason: 'no .xcworkspace in ios/ after prebuild' };
   const scheme = workspace.replace(/\.xcworkspace$/, '');
+  // 008 FR-029: the prebuilt CFBundleLocalizations is the shipped list.
+  const plist = (deps.readText ?? ((p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : undefined)))(join(iosDir, scheme, 'Info.plist'));
+  const localeProblem = localeListProblem('Info.plist CFBundleLocalizations', plist === undefined ? null : iosBundleLocalizations(plist));
+  if (localeProblem !== '') return { status: 'fail', reason: localeProblem };
   const derivedData = derivedDataPath(ctx.artifactsDir);
   const attempts: string[] = [];
   const listDir = deps.list ?? ((d: string) => (existsSync(d) ? readdirSync(d) : []));

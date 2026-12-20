@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ru",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Северная Америка (37 %)",
+        "Центральная и Южная Америка (17 %)",
+        "Северная Африка и Ближний Восток (14 %)",
+        "Юго-Восточная Азия (Вьетнам, Камбоджа, Таиланд, Индонезия) (12 %)",
+        "Северная Индия (11 %)",
+        "Южная Европа (Испания, Италия, Греция и Балканы) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Видимый возраст: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Очаровательная (88 %)",
+        "Добрая (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Очаровательный (88 %)",
+        "Добрый (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Ангельская (68 %)",
+        "Страстная (22 %)",
+        "Свободолюбивая (6 %)",
+        "Очаровательная (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Ангельский (68 %)",
+        "Страстный (22 %)",
+        "Свободолюбивый (6 %)",
+        "Очаровательный (5 %)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Флиртующая (29 %)",
+        "Мелодраматичная (19 %)",
+        "Ленивая (16 %)",
+        "Придирчивая (15 %)",
+        "Дикая (8 %)",
+        "Гордая (7 %)",
+        "Избалованная (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Флиртующий (29 %)",
+        "Мелодраматичный (19 %)",
+        "Ленивый (16 %)",
+        "Сварливый (15 %)",
+        "Дикий (8 %)",
+        "Гордый (7 %)",
+        "Избалованный (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Смущенная (55 %)",
+        "Безудержная (35 %)",
+        "Дикая (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Сбитый с толку (55 %)",
+        "Безудержный (35 %)",
+        "Дикий (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Сердитая (84 %)",
+        "Напуганная (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Сердитый (84 %)",
+        "Испуганный (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Сердитая (56 %)",
+        "Напуганная (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Сердитый (56 %)",
+        "Испуганный (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Голубые глаза-Зеленые глаза (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Сердцевидная (25 %)",
+        "Слегка: Овальная, Квадратная, Продолговатая, Ромбовидная (17 %/16 %/14 %/13 %)",
+        "",
+        "Не похоже: Круглая, Грушевидная (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Женский (95 %)",
+        "Мужской (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Без волос"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Свободное афро (82 % Афро / 18 % Кудрявые)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Густые брови (66 %)"
+      ]
+    }
+  ]
+}

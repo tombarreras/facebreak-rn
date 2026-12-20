@@ -45,6 +45,16 @@ classifier display rules (003), or store-listing text (a release task, see Assum
   (min to max)" and the share header are built by concatenating fragments in code.
 - The `zh` folder contains Traditional Chinese text and is served to every Chinese-language device.
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Who performs the reviews this spec assigns to the maintainer (combined-fragment messages, machine translations, loanword confirmations, the Simplified Chinese pass)? → A: The coding agent, under the constitution's "Delegated reviews" rule; each review is recorded in this feature's research.md under "Delegated reviews" (what was reviewed, what was checked, the decision) so the maintainer can spot-check after merge. (answered from the constitution v1.3.0, "Delegated reviews")
+- Q: Must re-translated weak-locale entries (FR-025) and reviewed fixes still equal the native text for SC-001? → A: No. SC-001 applies to entries whose origin is still native import; entries replaced by a reviewed re-translation or fix are excluded from the native-equality check and reported by origin. (answered from this spec's own FR-007, FR-023 and FR-025, which already allow replacing native text)
+- Q: When a re-import finds that the native text changed for an entry that was edited after import, what happens? → A: The edited entry is kept unchanged; the import lists every such conflict (locale, key, old native text, new native text, current value) and exits with a non-zero status. Entries whose origin is still native import are updated without a report. (answered from the skill's recommended option; native has no import)
+- Q: Where do the per-locale percent and number formats come from: the runtime's `Intl` or a fixed table? → A: A committed per-locale table generated from a pinned Unicode CLDR release (pattern, spacing, symbol position, default digits), applied by the platform-free core without `Intl`, as 003 already does for en and es, so Node and Hermes on iOS and Android give identical text. (answered from spec 003 research §3 and this spec's "Percent reference" assumption)
+- Q: Which language tags do the two pseudo-locales use? → A: `en-XA` (accented, expanded, left-to-right) and `ar-XB` (right-to-left), Android's standard pseudo-locale tags, on both platforms, present only in development and test builds. (answered from Android platform convention; native declares no pseudo-locales)
+
 ## User Scenarios & Testing *(mandatory)*
 
 All Independent Tests run against the fake camera / injected frames from spec 001 (Principle III), with the
@@ -279,7 +289,9 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 - **FR-006**: Native keys MUST keep a traceable mapping to catalogue keys so a later re-import updates the same
   entries and never duplicates them.
 - **FR-007**: Re-running the import MUST NOT overwrite entries added or edited after import (new strings,
-  reviewed fixes) without reporting the conflict.
+  reviewed fixes). When the native text changed for such an entry, the import MUST keep the edited value, list
+  each conflict (locale, key, old native text, new native text, current value) and exit with a non-zero
+  status. Entries whose origin is still native import are updated without a report.
 
 **Locale selection and fallback**
 
@@ -299,7 +311,9 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 
 - **FR-012**: All percentages shown to the user (live and still overlays, share images, accessibility labels)
   MUST be locale-aware whole-number percentages, as native `NumberFormat.getPercentInstance()`, following the
-  active locale's symbol position, spacing and default digits.
+  active locale's symbol position, spacing and default digits. The per-locale formats MUST come from a committed
+  table generated from a pinned Unicode CLDR release and be applied without the runtime's `Intl`, so every
+  platform produces identical text (as 003 does for en and es).
 - **FR-013**: Numbers in sentences (ages, age ranges, seconds in settings) MUST be formatted for the active locale.
 - **FR-014**: Any message whose wording depends on a count MUST use the active locale's plural categories, and
   each locale MUST provide every category its language requires.
@@ -338,7 +352,9 @@ a missing key in a test locale and check the Jest checks fail with messages nami
   before merging, with a glossary that keeps "FaceBreak", "Premium" product naming and classifier names
   consistent with the imported translations, and with the tongue-in-cheek tone preserved (constitution:
   humorous models are presented as entertainment). Each entry MUST record its origin (native import, reviewed
-  machine translation, human-contributed).
+  machine translation, human-contributed). Under the constitution's "Delegated reviews" rule, every review this
+  spec assigns to the maintainer (FR-005, FR-023, FR-025 and the Simplified Chinese pass) is performed by the
+  coding agent and recorded in this feature's research.md under "Delegated reviews".
 
 **Errors**
 
@@ -374,7 +390,8 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 - **FR-032**: A pseudo-locale MUST exist in development and test builds only. It MUST expand each string by at
   least 40% (minimum a few extra characters for very short strings), replace letters with accented
   look-alikes, and wrap each string in visible start/end markers so truncation and un-catalogued text are both
-  obvious. A right-to-left pseudo variant MUST also exist for mirroring checks. 001's `release-guard` check
+  obvious. A right-to-left pseudo variant MUST also exist for mirroring checks. The two use the tags `en-XA`
+  (left-to-right) and `ar-XB` (right-to-left) on both platforms. 001's `release-guard` check
   MUST be extended to fail if a production bundle contains either pseudo-locale.
 - **FR-033**: Maestro smoke flows, using the fake camera, MUST run on iOS and Android in at least Arabic (RTL)
   and Japanese (CJK), and in the pseudo-locale. Each flow MUST launch the live screen, classify the reference
@@ -421,7 +438,9 @@ a missing key in a test locale and check the Jest checks fail with messages nami
 ### Measurable Outcomes
 
 - **SC-001**: 100% of the native app's 459 translatable strings, minus the retired-feature exclusions, are
-  present in the catalogue for all 49 locales with text equal to native after escape resolution.
+  present in the catalogue for all 49 locales, and every entry whose origin is still native import has text
+  equal to native after escape resolution. Entries replaced by a reviewed re-translation or fix (FR-007,
+  FR-025) are excluded from the equality check and reported by origin.
 - **SC-002**: At first release, 0 unmarked missing translations across all shipped locales, including every
   string introduced by specs 002–007.
 - **SC-003**: Running the import twice on unchanged native files produces 0 differences.

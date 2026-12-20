@@ -1,0 +1,5287 @@
+{
+  "locale": "ar",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ar"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "الإصدار {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "التحليل غير متاح",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "اختر صورة من المعرض",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "اختر صورة من المعرض"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "الكاميرا المباشرة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "مشاركة النتائج",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "مشاركة النتائج"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "التقاط صورة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "التقاط صورة"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "لم يتم الكشف عن كاميرا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "لم يتم الكشف عن كاميرا"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "الكاميرا غير متاحة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "العمر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "العمر"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "الأصل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "الأصل"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "الشخصية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "الشخصية"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "عيوب الشخصية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "عيوب الشخصية"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "العواطف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "العواطف"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "لون العين",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "لون العين"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "شكل الوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "شكل الوجه"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "الجنس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "الجنس"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "لون الشعر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "لون الشعر"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "تسريحة الشعر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "تسريحة الشعر"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "الملامح الجسدية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "الملامح الجسدية"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "عودة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "موافق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "موافق"
+        ]
+      }
+    },
+    "common.tryAgain": {
+      "value": "حاول مرة أخرى",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "تعذّر تشغيل FaceBreak. أغلق التطبيق ثم افتحه مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "تخمين من الوجه، وليس اختبار حمض نووي.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "للتسلية فقط! FaceBreak واثق من نفسه بشكل مذهل وليس علميًا على الإطلاق.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "النسخة المجانية. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "شراء النسخة المميزة معلّق. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "النسخة المميزة. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "الكاميرا الخلفية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "الكاميرا الأمامية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "تبديل عرض الكاميرا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "تبديل عرض الكاميرا"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "مكونات مفتوحة المصدر",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "شكر وتقدير",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "الإصدار {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "عرض المصدر",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "لم يتم اكتشاف أي وجه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لتشغيله، اسمح لـ FaceBreak بالوصول إلى الكاميرا من الإعدادات.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لتشغيله، اسمح لـ FaceBreak بالوصول إلى الكاميرا من الإعدادات. لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "فتح الإعدادات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "اسأل مرة أخرى",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "يستخدم FaceBreak الكاميرا لتحليل الوجوه مباشرةً. يتم التحليل على هذا الجهاز: لا يتم رفع الصور أو حفظها أبدًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "متابعة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "الوصول إلى الكاميرا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "يستخدم FaceBreak الكاميرا لتحليل الوجوه مباشرةً على هذا الجهاز. لا تغادر الصور هاتفك أبدًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "يفتح قائمة المصنِّفات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "المصنِّف",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "مميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}، مميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.back": {
+      "value": "عودة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "عودة"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "قم بالترقية لفتح مصنِّفين إضافيين رائعين: الأصل وعيوب الشخصية!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "أشياء رائعة بانتظارك بمجرد اكتمال الدفع أو الموافقة!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "أنت عميل مميز، الأفضل من الأفضل! الأفضل!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "أنت عميل مميز، الأفضل من الأفضل! الأفضل!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "جارٍ الاتصال بالمتجر…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "عملية الشراء بانتظار الدفع أو الموافقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "لديك النسخة المميزة بالفعل.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "المتجر غير متاح الآن.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "لم تعد النسخة المميزة نشطة على حساب المتجر هذا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "لم تعد النسخة المميزة نشطة على حساب المتجر هذا، لذا انتقل FaceBreak إلى {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "أنت تملك النسخة المميزة بالفعل، وقد تمت استعادتها.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "تم إلغاء عملية الشراء.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "تم إلغاء عملية الشراء."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "لم يتم الدفع. تحقّق من طريقة الدفع في المتجر، ثم حاول مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "تعذّر إكمال عملية الشراء. يُرجى المحاولة مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "عملية الشراء معلّقة. ستكتمل بمجرد اكتمال الدفع أو الموافقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "مرحبًا بك في النسخة المميزة! أصبح الأصل وعيوب الشخصية متاحين الآن.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "عمليات الشراء غير متاحة على هذا الجهاز الآن. يُرجى المحاولة لاحقًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "تعذّر التحقق من عملية الشراء. جرّب استعادة المشتريات أو تواصل مع الدعم عبر المتجر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "لم تكتمل عملية شراء النسخة المميزة المعلّقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "غير متوفر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "غير متوفر"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "يفتح مصنِّفَي الأصل وعيوب الشخصية. عملية شراء واحدة، لك إلى الأبد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak المميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.purchase": {
+      "value": "اشترِ النسخة المميزة!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "اشترِ النسخة المميزة!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "استعادة المشتريات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "تمت استعادة شرائك للنسخة المميزة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "لم يتم العثور على عملية شراء سابقة للنسخة المميزة للحساب المسجَّل في المتجر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "تعذّر الوصول إلى المتجر. يُرجى المحاولة لاحقًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "جارٍ التحقق من مشترياتك…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "أنت تستخدم النسخة المجانية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "أنت تستخدم النسخة المجانية"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "مدفوعتك للمميزات قيد الانتظار",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "مدفوعتك للمميزات قيد الانتظار"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "أنت تستخدم النسخة المميزة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "أنت تستخدم النسخة المميزة"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "أسئلة الخصوصية: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "التواصل",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "لا تُستخدم الشبكة إلا من قِبل خدمة الشراء والاستعادة في متجر التطبيقات لديك (Google Play أو App Store)، والتي يديرها المتجر وفق سياسة الخصوصية الخاصة به. يعرض المتجر أو النظام طلبات التقييم.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "استخدام الشبكة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "لا يحتوي FaceBreak على إعلانات أو تحليلات أو تتبّع. ولا يجمع أو يبيع أي بيانات عنك.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "لا إعلانات ولا تحليلات ولا تتبّع",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "يحلّل FaceBreak الوجوه على جهازك. لا تغادر الصور وإطارات الكاميرا والنتائج جهازك أبدًا ما لم تختر مشاركة نتيجة. عند المشاركة، أنت من يختار التطبيق الذي يستلم الصورة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "تبقى صورك على جهازك",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "تُستخدم الكاميرا فقط لتصنيف الوجوه على جهازك. تُختار الصور باستخدام أداة اختيار الصور في النظام، والتي تمنح FaceBreak الصورة التي تختارها فقط؛ ولا يطلب FaceBreak الوصول إلى مكتبة صورك.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "الأذونات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "إعداداتك، وآخر مصنِّف اخترته، ووقت آخر طلب تقييم من التطبيق، وحالة النسخة المميزة، وصور مؤقتة تُحذف تلقائيًا. إلغاء تثبيت FaceBreak يزيلها كلها.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "ما يُحفظ على جهازك",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "إشعار الخصوصية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "هذه الترجمة مقدَّمة للتيسير. إذا اختلفت عن الإشعار باللغة الإنجليزية، فالإشعار باللغة الإنجليزية هو المعتمد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "آخر تحديث: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "عرض على الإنترنت",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "العمر الظاهري: {age} سنوات ({min} إلى {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "العمر الظاهري:",
+          "سنوات",
+          "إلى"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "العمر الظاهري: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "العمر الظاهري:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "أمريكا الوسطى والجنوبية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "أمريكا الوسطى والجنوبية"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "الصين",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "الصين"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "شرق إفريقيا (الصومال، كينيا، إثيوبيا، إريتريا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "شرق إفريقيا (الصومال، كينيا، إثيوبيا، إريتريا)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "شرق أوروبا (بولندا، جمهورية التشيك، رومانيا، بلغاريا، روسيا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "شرق أوروبا (بولندا، جمهورية التشيك، رومانيا، بلغاريا، روسيا)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "إنجلترا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "إنجلترا"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "أيرلندا، اسكتلندا، ويلز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "أيرلندا، اسكتلندا، ويلز"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "اليابان وكوريا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "اليابان وكوريا"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "شمال إفريقيا والشرق الأوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "شمال إفريقيا والشرق الأوسط"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "أمريكا الشمالية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "أمريكا الشمالية"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "شمال الهند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "شمال الهند"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "بولينيزيا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "بولينيزيا"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "سكندنافيا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "سكندنافيا"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "جنوب الهند",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "جنوب الهند"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "جنوب شرق آسيا (فيتنام، كمبوديا، تايلاند، إندونيسيا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "جنوب شرق آسيا (فيتنام، كمبوديا، تايلاند، إندونيسيا)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "جنوب أوروبا (إسبانيا، إيطاليا، اليونان، البلقان)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "جنوب أوروبا (إسبانيا، إيطاليا، اليونان، البلقان)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "غرب إفريقيا (نيجيريا، غانا، الكونغو، أنغولا، ناميبيا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "غرب إفريقيا (نيجيريا، غانا، الكونغو، أنغولا، ناميبيا)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "غرب أوروبا (فرنسا وألمانيا)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "غرب أوروبا (فرنسا وألمانيا)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "العمر الظاهري:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "العمر الظاهري:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "رائعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "رائعة"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "محبوب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "محبوب"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "ملائكية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "ملائكية"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "ملائكي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "ملائكي"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "جميلة بطراز كلاسيكي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "جميلة بطراز كلاسيكي"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "جميل بطراز كلاسيكي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "جميل بطراز كلاسيكي"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "حنونة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "حنونة"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "حنون",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "حنون"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "مبدعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "مبدعة"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "مبدع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "مبدع"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "حرة الروح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "حرة الروح"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "حر الروح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "حر الروح"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "صادقة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "صادقة"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "صادق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "صادق"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "لطيفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "لطيفة"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "لطيف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "لطيف"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "جميلة بطبيعتها",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "جميلة بطبيعتها"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "وسيم بطبيعته",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "وسيم بطبيعته"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "عاطفية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "عاطفية"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "عاطفي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "عاطفي"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "واسعة الحيلة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "واسعة الحيلة"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "واسع الحيلة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "واسع الحيلة"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "مسؤولة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "مسؤولة"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "مسؤول",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "مسؤول"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "قوية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "قوية"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "وعر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "وعر"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "قوية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "قوية"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "قوي"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "فاضلة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "فاضلة"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "فاضل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "فاضل"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "حكيمة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "حكيمة"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "حكيم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "حكيم"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "غير معروف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "غير معروف"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "غاضبة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "غاضبة"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "غاضب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "غاضب"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "مشمعزة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "مشمعزة"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "مشمعز",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "مشمعز"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "سعيدة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "سعيدة"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "سعيد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "سعيد"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "حزينة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "حزينة"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "حزين",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "حزين"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "خائفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "خائفة"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "خائف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "خائف"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "جادة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "جادة"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "جاد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "جاد"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "أحمق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "أحمق"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "أحمق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "أحمق"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "صارمة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "صارمة"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "صارم",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "صارم"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "مندهشة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "مندهشة"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "مندهش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "مندهش"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "مريبة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "مريبة"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "مريب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "مريب"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "أزرق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "أزرق"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "بني",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "بني"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "لم يتم اكتشاف عيون",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "لم يتم اكتشاف عيون"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "أخضر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "أخضر"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "رمادي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "رمادي"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "أزرق نقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "أزرق نقي"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "بني نقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "بني نقي"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "أخضر نقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "أخضر نقي"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "رمادي نقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "رمادي نقي"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "أثر من الأزرق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "أثر من الأزرق"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "أثر من البني",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "أثر من البني"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "أثر من الأخضر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "أثر من الأخضر"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "أثر من الرمادي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "أثر من الرمادي"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "ماسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "ماسي"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "قلبي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "قلبي"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "مستطيل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "مستطيل"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "بيضاوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "بيضاوي"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "كمثرى",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "كمثرى"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "مدور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "مدور"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "ماسي قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "ماسي قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "قلبي قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "قلبي قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "مستطيل قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "مستطيل قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "بيضاوي قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "بيضاوي قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "كمثري قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "كمثري قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "دائري قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "دائري قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "مربع قليلاً",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "مربع قليلاً"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "مربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "مربع"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "ماسي قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "ماسي قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "قلبي قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "قلبي قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "مستطيل قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "مستطيل قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "بيضاوي قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "بيضاوي قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "كمثري قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "كمثري قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "دائري قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "دائري قوي"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "مربع قوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "مربع قوي"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "غير معروف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "غير معروف"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "لا يشبه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "لا يشبه"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "لا يشبه الماسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "لا يشبه الماسي"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "لا يشبه القلبي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "لا يشبه القلبي"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "لا يشبه المستطيل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "لا يشبه المستطيل"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "لا يشبه البيضاوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "لا يشبه البيضاوي"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "لا يشبه الكمثري",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "لا يشبه الكمثري"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "لا يشبه الدائري",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "لا يشبه الدائري"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "لا يشبه المربع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "لا يشبه المربع"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "ماسي قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "ماسي قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "قلبي قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "قلبي قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "مستطيل قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "مستطيل قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "بيضاوي قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "بيضاوي قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "كمثري قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "كمثري قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "دائري قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "دائري قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "مربع قوي جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "مربع قوي جدًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "لا يشبه تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "لا يشبه تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "لا يشبه القلبي تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "لا يشبه القلبي تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "لا يشبه المستطيل تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "لا يشبه المستطيل تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "لا يشبه البيضاوي تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "لا يشبه البيضاوي تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "لا يشبه الكمثري تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "لا يشبه الكمثري تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "لا يشبه الدائري تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "لا يشبه الدائري تمامًا"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "لا يشبه المربع تمامًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "لا يشبه المربع تمامًا"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "قلقة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "قلقة"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "قلق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "قلق"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "مسيطرة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "مسيطرة"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "مسيطر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "مسيطر"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "سيئة الطباع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "سيئة الطباع"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "سيء الطباع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "سيء الطباع"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "مرتبكة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "مرتبكة"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "مرتبك",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "مرتبك"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "مغازلة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "مغازلة"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "مغازل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "مغازل"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "عابسة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "عابسة"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "عابس",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "عابس"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "متهورة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "متهورة"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "متهور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "متهور"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "مزعجة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "مزعجة"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "مزعج",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "مزعج"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "كسولة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "كسولة"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "كسول",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "كسول"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "درامية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "درامية"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "درامي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "درامي"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "متعجرفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "متعجرفة"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "متعجرف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "متعجرف"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "فخورة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "فخورة"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "فخور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "فخور"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "متمردة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "متمردة"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "متمرد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "متمرد"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "مدللة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "مدللة"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "مدلل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "مدلل"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "غير متحفظة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "غير متحفظة"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "غير متحفظ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "غير متحفظ"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "مغرورة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "مغرورة"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "مغرور",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "مغرور"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "جامحة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "جامحة"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "جامح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "جامح"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "أنثى",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "أنثى"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "أنثى",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "أنثى"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "ذكر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "ذكر"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "ذكر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "ذكر"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "و",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "و"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "أحمر كستنائي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "أحمر كستنائي"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "أسود",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "أسود"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "أشقر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "أشقر"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "أزرق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "أزرق"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "أسود مزرق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "أسود مزرق"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "شقراء ساطعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "شقراء ساطعة"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "شقراء ذهبية ساطعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "شقراء ذهبية ساطعة"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "أحمر ساطع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "أحمر ساطع"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "أحمر-برتقالي ساطع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "أحمر-برتقالي ساطع"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "أحمر لامع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "أحمر لامع"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "أحمر-برتقالي لامع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "أحمر-برتقالي لامع"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "شقراء فراولة لامعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "شقراء فراولة لامعة"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "بني",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "بني"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "قرفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "قرفة"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "أحمر قاني",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "أحمر قاني"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "شقراء داكنة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "شقراء داكنة"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "بني داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "بني داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "بني ذهبي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "بني ذهبي داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "بني عسلي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "بني عسلي داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "أحمر نيون داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "أحمر نيون داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "وردي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "وردي داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "بنفسجي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "بنفسجي داكن"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "أحمر داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "أحمر داكن"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "بني داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "بني داكن"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "بني داكن-أسود",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "بني داكن-أسود"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "برتقالي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "برتقالي داكن"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "أحمر داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "أحمر داكن"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "أحمر مشتعلة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "أحمر مشتعلة"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "شقراء ذهبية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "شقراء ذهبية"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "بني ذهبي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "بني ذهبي"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "أبيض رمادي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "أبيض رمادي"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "أخضر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "أخضر"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "رمادي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "رمادي"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "لمحة من:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "لمحة من:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "أصفر عسل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "أصفر عسل"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "شقراء فاتحة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "شقراء فاتحة"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "بني فاتح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "بني فاتح"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "شقراء ذهبية فاتحة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "شقراء ذهبية فاتحة"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "رمادي فاتح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "رمادي فاتح"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "أحمر فاتح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "أحمر فاتح"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "أصفر فاتح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "أصفر فاتح"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "شقراء صفراء فاتحة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "شقراء صفراء فاتحة"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "أحمر بندقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "أحمر بندقي"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "شقراء متوسطة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "شقراء متوسطة"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "أزرق منتصف الليل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "أزرق منتصف الليل"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "أحمر طبيعي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "أحمر طبيعي"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "أحمر نيون",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "أحمر نيون"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "لم يتم اكتشاف شعر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "لم يتم اكتشاف شعر"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "برتقالي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "برتقالي"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "وردي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "وردي"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "شقراء بلاتينية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "شقراء بلاتينية"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "بني بُرنُقلي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "بني بُرنُقلي"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "أسود نقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "أسود نقي"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "بنفسجي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "بنفسجي"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "أحمر توت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "أحمر توت"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "أحمر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "أحمر"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "بني محمر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "بني محمر"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "أحمر-برتقالي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "أحمر-برتقالي"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "ملح وفلفل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "ملح وفلفل"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "شقراء فراولة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "شقراء فراولة"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "لمسة من",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "لمسة من"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "أثر من",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "أثر من"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "شقراء حقيقية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "شقراء حقيقية"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "أحمر حقيقي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "أحمر حقيقي"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "أسود بنفسجي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "أسود بنفسجي"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "أبيض",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "أبيض"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "مع لمسة من",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "مع لمسة من"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "أصفر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "أصفر"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "شقراء صفراء",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "شقراء صفراء"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "أفرو",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "أفرو"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "أفرو بوب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "أفرو بوب"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "أفرو موهوك",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "أفرو موهوك"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "أفرو بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "أفرو بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "بوب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "بوب"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "بوب بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "بوب بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "بوب بموجات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "بوب بموجات"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "ضفائر مزدوجة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "ضفائر مزدوجة"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "ضفائر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "ضفائر"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "قص قصير جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "قص قصير جدًا"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "مجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "مجعد"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "بوب مجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "بوب مجعد"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "موهوك مجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "موهوك مجعد"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "موليت مجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "موليت مجعد"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "بيكسي مجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "بيكسي مجعد"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "شعر معقود",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "شعر معقود"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "أصلع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "أصلع"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "رأس مغطى",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "رأس مغطى"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "أفرو طويل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "أفرو طويل"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "بوب طويل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "بوب طويل"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "شعر طويل ومجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "شعر طويل ومجعد"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "شعر طويل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "شعر طويل"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "شعر طويل بموجات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "شعر طويل بموجات"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "موليت طويل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "موليت طويل"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "شعر طويل رفيع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "شعر طويل رفيع"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "أفرو بموجات فضفاضة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "أفرو بموجات فضفاضة"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "شعر بموجات فضفاضة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "شعر بموجات فضفاضة"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "بوب متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "بوب متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "أفرو بطول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "أفرو بطول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "شعر مجعد بطول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "شعر مجعد بطول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "موليت بطول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "موليت بطول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "شعر متوسط الطول",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "شعر متوسط الطول"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "شعر متوسط الطول للرجال",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "شعر متوسط الطول للرجال"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "موهوك",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "موهوك"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "ماليت",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "ماليت"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "ضفائر مزدوجة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "ضفائر مزدوجة"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "قص بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "قص بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "بوب بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "بوب بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "موهوك بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "موهوك بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "موليت بيكسي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "موليت بيكسي"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "محلق أو أصلع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "محلق أو أصلع"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "أفرو قصير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "أفرو قصير"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "بوب قصير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "بوب قصير"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "شعر قصير ومجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "شعر قصير ومجعد"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "شعر قصير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "شعر قصير"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "موليت قصير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "موليت قصير"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "شعر قصير رفيع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "شعر قصير رفيع"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "ضفائر كثيفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "ضفائر كثيفة"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "أفرو رفيع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "أفرو رفيع"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "شعر رفيع ومجعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "شعر رفيع ومجعد"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "شعر رفيع بطول متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "شعر رفيع بطول متوسط"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "شعر رفيع وقصير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "شعر رفيع وقصير"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "موجات ضيقة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "موجات ضيقة"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "بوب مشوش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "بوب مشوش"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "بيكسي مشوش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "بيكسي مشوش"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "شعر قصير جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "شعر قصير جدًا"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "شعر متوسط الطول للنساء",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "شعر متوسط الطول للنساء"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "شعر قصير للنساء",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "شعر قصير للنساء"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "حب الشباب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "حب الشباب"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "قبعة بيسبول",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "قبعة بيسبول"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "لحية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "لحية"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "بندي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "بندي"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "واضح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "واضح"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "قبعة رعاة البقر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "قبعة رعاة البقر"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "شفاه داكنة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "شفاه داكنة"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "غمازات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "غمازات"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "أقراط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "أقراط"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "نمش",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "نمش"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "شفاه ممتلئة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "شفاه ممتلئة"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "نظارات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "نظارات"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "لحية صغيرة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "لحية صغيرة"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "قبعة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "قبعة"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "حجاب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "حجاب"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "قناع",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "قناع"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "حواجب متوسطة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "حواجب متوسطة"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "شارب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "شارب"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "لا يوجد حواجب",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "لا يوجد حواجب"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "لم يتم اكتشاف ميزات جسدية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "لم يتم اكتشاف ميزات جسدية"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "شفاه وردية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "شفاه وردية"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "شفاه حمراء",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "شفاه حمراء"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "ذقن خفيفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "ذقن خفيفة"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "نظارات شمسية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "نظارات شمسية"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "حواجب كثيفة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "حواجب كثيفة"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "حواجب رقيقة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "حواجب رقيقة"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "إلى",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "إلى"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "سنوات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "سنوات"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "حول FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "أدخل عددًا صحيحًا من الثواني من 1 إلى 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "عدد الثواني المخصصة لتحليل الفيديو المباشر للوجه. الأرقام الكبيرة تعطي نتائج أكثر استقرارًا، بينما الأرقام الصغيرة تعطي نتائج متكررة أكثر.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "عدد الثواني المخصصة لتحليل الفيديو المباشر للوجه. الأرقام الكبيرة تعطي نتائج أكثر استقرارًا، بينما الأرقام الصغيرة تعطي نتائج متكررة أكثر."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "وقت التحليل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "وقت التحليل"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, zero {# ثانية} one {# ثانية} two {# ثانيتان} few {# ثوانٍ} many {# ثانية} other {# ثانية}}",
+      "origin": "machine",
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "لون المستطيل المحيط بالوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "لون المستطيل المحيط بالوجه"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "لون المستطيل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "لون المستطيل"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "أدخل رقمًا من 1 إلى 20 بخانة عشرية واحدة على الأكثر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "عرض خط المستطيل المحيط بالوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "عرض خط المستطيل المحيط بالوجه"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "عرض خط المستطيل",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "عرض خط المستطيل"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "أسود",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "أسود"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "أزرق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "أزرق"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "سماوي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "سماوي"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "رمادي داكن",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "رمادي داكن"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "أخضر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "أخضر"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "رمادي فاتح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "رمادي فاتح"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "قرمزي",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "قرمزي"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "أحمر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "أحمر"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "شفاف",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "شفاف"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "أبيض",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "أبيض"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "أصفر",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "أصفر"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "إلغاء",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "موافق",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.fontColor.summary": {
+      "value": "لون الخط المستخدم في التحليل المذهل للذكاء الاصطناعي للوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "لون الخط المستخدم في التحليل المذهل للذكاء الاصطناعي للوجه"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "لون الخط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "لون الخط"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "كبير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "كبير"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "متوسط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "متوسط"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "صغير",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "صغير"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "حجم الخط المستخدم في التحليل الدقيق للذكاء الاصطناعي للوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "حجم الخط المستخدم في التحليل الدقيق للذكاء الاصطناعي للوجه"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "حجم الخط",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "حجم الخط"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "كبير جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "كبير جدًا"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "صغير جدًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "صغير جدًا"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "حول",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "كشف الوجه",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "كشف الوجه"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "العرض",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "العرض"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "التوقعات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "التوقعات"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "الحالة المميزة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "الحالة المميزة"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "الخصوصية",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "الخصوصية"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "السماح لهذا التطبيق بطلب مراجعة منك إذا لم تقم بذلك بعد",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "السماح لهذا التطبيق بطلب مراجعة منك إذا لم تقم بذلك بعد"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "مراجعة داخل التطبيق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "مراجعة داخل التطبيق"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "كل الأشياء الرائعة والمجانية التي جعلت هذا التطبيق ممكنًا",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "كل الأشياء الرائعة والمجانية التي جعلت هذا التطبيق ممكنًا"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "تراخيص المصدر المفتوح",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "تراخيص المصدر المفتوح"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "الإعدادات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "بطيء وأكثر دقة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "بطيء وأكثر دقة"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "سريع ودقيق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "سريع ودقيق"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "سواء كان سريعًا ودقيقًا أو بطيئًا ودقيقًا بشكل لا يصدق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "سواء كان سريعًا ودقيقًا أو بطيئًا ودقيقًا بشكل لا يصدق"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "وضع الأداء",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "وضع الأداء"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "إشعار الخصوصية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "الإعدادات",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "الإعدادات"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "إرسال إلى...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "إرسال إلى..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "فشل مشاركة الصورة",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "فشل مشاركة الصورة"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} التنبؤ مقدم من {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "التنبؤ مقدم من"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "إلغاء",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "جارٍ فتح الصورة…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "لم يتم العثور على وجه. جرّب التكبير أو اختر صورة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "تعذّر فتح هذه الصورة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "إغلاق",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "إغلاق"
+        ]
+      }
+    }
+  }
+}

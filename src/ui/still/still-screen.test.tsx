@@ -1,7 +1,7 @@
 // The still screen (004 contracts/still-screen.md; tasks T047, T057, T067, T074) with React Native
 // Testing Library, the still-image module mock, a fake file system and fake ports.
 import type { LiveSettings, SettingsSource, ShareRequest, ShareSnapshot, ShareTarget } from '@facebreak/core';
-import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView } from '@facebreak/core';
+import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView, messagesFor } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { AccessibilityInfo, BackHandler, PixelRatio, StyleSheet } from 'react-native';
@@ -56,6 +56,19 @@ beforeEach(() => {
   announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => undefined);
 });
 afterEach(() => jest.restoreAllMocks());
+
+// 008 US1, FR-033: the still result and bar labels in Japanese.
+describe('StillScreen in Japanese (008 T040)', () => {
+  it('shows the ja age line and bottom-bar labels', async () => {
+    const ja = messagesFor('ja');
+    const h = stillHarness({ messages: ja, locale: 'ja' });
+    await openWith(h);
+    expect(screen.getByTestId('still-result')).toHaveTextContent(ja('result.age.single', { age: 35 }));
+    expect(screen.getByTestId('bar-gallery').props.accessibilityLabel).toBe(ja('bar.gallery'));
+    expect(ja('bar.gallery')).toBe('ギャラリーから画像を選択');
+    expect(screen.getByTestId('bar-take-picture').props.accessibilityLabel).toBe(ja('bar.takePicture'));
+  });
+});
 
 describe('StillScreen (part 1, US1)', () => {
   it('lays out the image, box, result and the bottom bar in FR-008 order with labels', async () => {
@@ -821,5 +834,25 @@ describe('StillScreen: review interactions (007 US7)', () => {
     interaction.mockClear();
     await act(async () => fireEvent.press(screen.getByTestId('bar-live')));
     expect(interaction.mock.calls).toEqual([['button']]);
+  });
+});
+
+// 008 FR-024, US4 AC1-2 (tasks T087): an image load failure shows the ko catalogue text only; the
+// exception text goes to the local developer log.
+describe('StillScreen image load failure in Korean (008)', () => {
+  it('renders ko still.openFailed and no part of the error message', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ko = messagesFor('ko');
+    const h = stillHarness({ messages: ko, locale: 'ko' });
+    const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} />));
+    await settle();
+    await layout();
+    mock.prepareImage.mockImplementationOnce(() => Promise.reject(new Error('java.io.IOException: boom')));
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    expect(screen.getByTestId('still-open-failed')).toHaveTextContent(ko('still.openFailed'), { exact: false });
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom']) expect(json).not.toContain(fragment);
+    expect(warn.mock.calls.some((c) => String(c[0]).includes('java.io.IOException: boom'))).toBe(true);
   });
 });

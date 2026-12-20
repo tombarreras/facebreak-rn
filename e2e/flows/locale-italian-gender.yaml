@@ -1,0 +1,45 @@
+# 008 US6 AC1 (contracts/test-launch.md § locale-italian-gender.yaml; FR-020): with locale it, the
+# Emotions result on the clear-Female fixture uses Italian's feminine wording. No Character fixture has
+# Character references and a clear Female margin (003 A-31, research A-15), so the flow uses Emotions
+# on emotions/pipeline-01; the Character feminine labels are pinned for every gendered locale by
+# golden/display/locales/*.json. The line is e2e/flows/expected-lines.json `locales.it.emotions`, with
+# Italian's percent pattern "#,##0%" (no space before the sign).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-italian-gender
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: emotions/pipeline-01
+      fps: "15"
+      locale: it
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: locale-info
+      text: "locale=it dir=ltr gendered=true.*"
+    timeout: 10000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*Arrabbiata \\(\\d+%\\).*"
+    timeout: 10000
+- assertVisible:
+    id: classifier-picker
+    text: ".*Emozioni.*"
+- takeScreenshot: locale-italian-gender-end

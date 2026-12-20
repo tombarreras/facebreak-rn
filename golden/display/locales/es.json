@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "locale": "es",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Norteamérica (37 %)",
+        "Centro y Sudamérica (17 %)",
+        "Norte de África y Medio Oriente (14 %)",
+        "Sudeste Asiático (Vietnam, Camboya, Tailandia, Indonesia) (12 %)",
+        "Norte de India (11 %)",
+        "Europa del Sur (España, Italia, Grecia y Balcanes) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Edad aparente: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorable (88 %)",
+        "Amable (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angelical (68 %)",
+        "Apasionada (22 %)",
+        "Espíritu Libre (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angelical (68 %)",
+        "Apasionado (22 %)",
+        "Espíritu Libre (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Clásicamente Hermosa (66 %)",
+        "Fuerte (20 %)",
+        "Apasionada (15 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Clásicamente Hermoso (66 %)",
+        "Fuerte (20 %)",
+        "Apasionado (15 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Coqueta (29 %)",
+        "Melodramática (19 %)",
+        "Perezosa (16 %)",
+        "Malhumorada (15 %)",
+        "Salvaje (8 %)",
+        "Orgullosa (7 %)",
+        "Mimada (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Coqueto (29 %)",
+        "Melodramático (19 %)",
+        "Perezoso (16 %)",
+        "Malhumorado (15 %)",
+        "Salvaje (8 %)",
+        "Orgulloso (7 %)",
+        "Mimado (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Confundida (55 %)",
+        "Desinhibida (35 %)",
+        "Salvaje (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Confundido (55 %)",
+        "Desinhibido (35 %)",
+        "Salvaje (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Desconocido"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Enojada (84 %)",
+        "Asustada (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Enojado (84 %)",
+        "Asustado (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Enojada (56 %)",
+        "Asustada (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Enojado (56 %)",
+        "Asustado (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Desconocido"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Azul-Verde (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Corazón (25 %)",
+        "Ligeramente: Ovalada, Cuadrada, Oblonga, Diamante (17 %/16 %/14 %/13 %)",
+        "",
+        "A diferencia de: Redonda, Pera (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "Femenina (95 %)",
+        "Masculina (5 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Femenino (95 %)",
+        "Masculino (5 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "Masculina (96 %)",
+        "Femenina (4 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Masculino (96 %)",
+        "Femenino (4 %)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Desconocido"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "No se detectó cabello"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro Rizado Suelto (82 % Afro / 18 % Rizado)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Cejas Gruesas (66 %)"
+      ]
+    }
+  ]
+}

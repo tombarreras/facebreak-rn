@@ -4,6 +4,8 @@ import tseslint from 'typescript-eslint';
 
 const require = createRequire(import.meta.url);
 const expoConfig = require('eslint-config-expo/flat');
+// 008 FR-031: the local plugin with facebreak/no-literal-ui-text (contracts/checks.md § Lint rule).
+const facebreakPlugin = require('./eslint-rules/index.js');
 
 const CORE_FORBIDDEN_PATTERNS = [
   {
@@ -86,6 +88,15 @@ export default tseslint.config(
     ignores: ['packages/core/**/*.test.ts'],
     rules: {
       'no-restricted-imports': ['error', { patterns: CORE_FORBIDDEN_PATTERNS }],
+    },
+  },
+  {
+    // 008 FR-031: user-visible text comes from the catalogue. Test-only code and tests are exempt.
+    files: ['app/**/*.tsx', 'src/**/*.tsx'],
+    ignores: ['src/testing/**', '**/*.test.tsx', '**/test-support/**'],
+    plugins: { facebreak: facebreakPlugin },
+    rules: {
+      'facebreak/no-literal-ui-text': 'error',
     },
   },
 );

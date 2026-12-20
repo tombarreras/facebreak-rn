@@ -1,0 +1,5302 @@
+{
+  "locale": "lt",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-lt"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versija {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analizė nepasiekiama",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Pasirinkti Vaizdą iš Galerijos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Pasirinkti Vaizdą iš Galerijos"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Tiesioginė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Dalintis Rezultatais",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Dalintis Rezultatais"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Padaryti Nuotrauką",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Padaryti Nuotrauką"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Kameros neaptikta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Kameros neaptikta"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nepasiekiama",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Amžius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Amžius"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Kilmė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Kilmė"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Charakteris",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Charakteris"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Charakterio Trūkumai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Charakterio Trūkumai"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emocijos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emocijos"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Akių Spalva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Akių Spalva"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Veido Forma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Veido Forma"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Lytis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Lytis"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Plaukų Spalva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Plaukų Spalva"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Plaukų Stilius",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Plaukų Stilius"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Fizinės Ypatybės",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Fizinės Ypatybės"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Atgal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Bandyti dar kartą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak nepavyko paleisti. Uždarykite programėlę ir atidarykite ją iš naujo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Spėjimas pagal veidą, o ne DNR testas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Tik pramogai! FaceBreak stebėtinai savimi pasitiki ir visai nėra mokslinis.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Nemokama versija. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium pirkinys laukia. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium versija. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Galinė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Priekinė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Pakeisti Kameros Vaizdą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Pakeisti Kameros Vaizdą"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Atvirojo kodo komponentai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Padėkos",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versija {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Žiūrėti šaltinį",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Veidas neaptiktas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Norėdami ją įjungti, nustatymuose leiskite programėlei FaceBreak naudoti kamerą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Norėdami ją įjungti, nustatymuose leiskite programėlei FaceBreak naudoti kamerą. Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Atidaryti nustatymus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Klausti dar kartą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak naudoja jūsų kamerą veidams analizuoti tiesiogiai. Analizė atliekama šiame įrenginyje: vaizdai niekada neįkeliami ir nesaugomi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Tęsti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Prieiga prie kameros",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak naudoja kamerą veidams analizuoti tiesiogiai šiame įrenginyje. Vaizdai niekada nepalieka jūsų telefono.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Atidaro klasifikatorių sąrašą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikatorius",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Atgal",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Atgal"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Atnaujinkite ir atrakinkite du fenomenalius papildomus klasifikatorius: Kilmė ir Charakterio Trūkumai!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Puikūs dalykai jūsų laukia, kai tik praeis mokėjimas arba patvirtinimas!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Esate elitinis rėmėjas, geriausias iš geriausių!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Esate elitinis rėmėjas, geriausias iš geriausių!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Jungiamasi prie parduotuvės…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Jūsų pirkinys laukia mokėjimo arba patvirtinimo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Jūs jau turite Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Parduotuvė šiuo metu nepasiekiama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium šioje parduotuvės paskyroje nebeaktyvus.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium šioje parduotuvės paskyroje nebeaktyvus, todėl FaceBreak perjungė į {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Jūs jau turite Premium, ir jis atkurtas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Pirkimas atšauktas.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Pirkimas atšauktas."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Mokėjimas nepraėjo. Patikrinkite mokėjimo būdą parduotuvėje ir bandykite dar kartą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Pirkinio užbaigti nepavyko. Bandykite dar kartą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Jūsų pirkinys laukia. Jis bus užbaigtas, kai tik praeis mokėjimas arba patvirtinimas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Sveiki atvykę į Premium! Kilmė ir Charakterio Trūkumai dabar atrakinti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Pirkiniai šiame įrenginyje šiuo metu nepasiekiami. Bandykite vėliau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Pirkinio patvirtinti nepavyko. Pabandykite Atkurti pirkinius arba susisiekite su pagalba per parduotuvę.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Jūsų laukiantis Premium pirkinys nepraėjo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Nepasiekiama",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Nepasiekiama"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Atrakina klasifikatorius Kilmė ir Charakterio Trūkumai. Vienas pirkinys, jūsų visam laikui.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Pirkti Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Pirkti Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Atkurti pirkinius",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Jūsų Premium pirkinys atkurtas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Parduotuvėje prisijungusiai paskyrai ankstesnio Premium pirkinio nerasta.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Nepavyko pasiekti parduotuvės. Bandykite vėliau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Tikrinami jūsų pirkiniai…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Naudojate nemokamą versiją",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Naudojate nemokamą versiją"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Jūsų Premium mokėjimas laukia patvirtinimo",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Jūsų Premium mokėjimas laukia patvirtinimo"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Naudojate Premium versiją",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Naudojate Premium versiją"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Klausimai apie privatumą: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontaktai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Tinklą naudoja tik jūsų programėlių parduotuvės (Google Play arba App Store) pirkimo ir atkūrimo paslauga, kurią valdo parduotuvė pagal savo privatumo politiką. Prašymus įvertinti rodo parduotuvė arba sistema.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Tinklo naudojimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak neturi reklamų, analitikos ar sekimo. Jis nerenka ir neparduoda jokių duomenų apie jus.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Jokių reklamų, analitikos ar sekimo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizuoja veidus jūsų įrenginyje. Nuotraukos, kameros kadrai ir rezultatai niekada nepalieka jūsų įrenginio, nebent nuspręsite bendrinti rezultatą. Bendrindami patys pasirenkate programėlę, kuri gaus vaizdą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Jūsų nuotraukos lieka jūsų įrenginyje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera naudojama tik veidams klasifikuoti jūsų įrenginyje. Nuotraukos pasirenkamos sistemos nuotraukų parinkikliu, kuris FaceBreak perduoda tik jūsų pasirinktą nuotrauką; FaceBreak neprašo prieigos prie jūsų nuotraukų bibliotekos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Leidimai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Jūsų nustatymai, paskutinis pasirinktas klasifikatorius, kada programėlė paskutinį kartą prašė įvertinimo, jūsų Premium būsena ir laikini vaizdai, kurie ištrinami automatiškai. Pašalinus FaceBreak viskas ištrinama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Kas saugoma jūsų įrenginyje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Privatumo pranešimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Šis vertimas pateikiamas patogumui. Jei jis skiriasi nuo pranešimo anglų kalba, galioja pranešimas anglų kalba.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Paskutinį kartą atnaujinta {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Žiūrėti internete",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Atrodo, kad amžius: {age} metai ({min} iki {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Atrodo, kad amžius:",
+          "metai",
+          "iki"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Atrodo, kad amžius: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Atrodo, kad amžius:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Centrinė ir Pietų Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Centrinė ir Pietų Amerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Kinija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Kinija"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Rytų Afrika (Somalis, Kenija, Etiopija, Eritrėja)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Rytų Afrika (Somalis, Kenija, Etiopija, Eritrėja)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Rytų Europa (Lenkija, Čekija, Rumunija, Bulgarija, Rusija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Rytų Europa (Lenkija, Čekija, Rumunija, Bulgarija, Rusija)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Anglija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Anglija"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Airija, Škotija ir Velsas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Airija, Škotija ir Velsas"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japonija ir Korėja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japonija ir Korėja"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Šiaurės Afrika ir Vidurio Rytai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Šiaurės Afrika ir Vidurio Rytai"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Šiaurės Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Šiaurės Amerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Šiaurės Indija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Šiaurės Indija"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinezija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinezija"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinavija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinavija"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Pietų Indija",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Pietų Indija"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Pietryčių Azija (Vietnamas, Kambodža, Tailandas, Indonezija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Pietryčių Azija (Vietnamas, Kambodža, Tailandas, Indonezija)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Pietų Europa (Ispanija, Italija, Graikija ir Balkanai)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Pietų Europa (Ispanija, Italija, Graikija ir Balkanai)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Vakarų Afrika (Nigerija, Gana, Kongo, Angola, Namibija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Vakarų Afrika (Nigerija, Gana, Kongo, Angola, Namibija)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Vakarų Europa (Prancūzija ir Vokietija)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Vakarų Europa (Prancūzija ir Vokietija)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Atrodo, kad amžius:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Atrodo, kad amžius:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Miela",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Miela"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Mielas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Mielas"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Angeliška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Angeliška"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Angeliškas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Angeliškas"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klasikinio Grožio",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klasikinio Grožio"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klasikinio Grožio",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klasikinio Grožio"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Užjaučianti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Užjaučianti"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Užjaučiantis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Užjaučiantis"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Kūrybinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Kūrybinga"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Kūrybingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Kūrybingas"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Laisva Dvasia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Laisva Dvasia"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Laisvas Dvasia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Laisvas Dvasia"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Sąžininga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Sąžininga"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Sąžiningas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Sąžiningas"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Maloni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Maloni"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Malonus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Malonus"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Natūraliai Graži",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Natūraliai Graži"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Natūraliai Gražus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Natūraliai Gražus"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Aistringa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Aistringa"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Aistringas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Aistringas"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Išradinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Išradinga"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Išradingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Išradingas"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Atsakinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Atsakinga"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Atsakingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Atsakingas"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Kieta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Kieta"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Kietas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Kietas"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Stipri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Stipri"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Stiprus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Stiprus"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Dorybinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Dorybinga"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Dorybingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Dorybingas"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Išmintinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Išmintinga"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Išmintingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Išmintingas"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Nežinoma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Nežinoma"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Pikta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Pikta"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Piktas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Piktas"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Pasibjaurėjusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Pasibjaurėjusi"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Pasibjaurėjęs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Pasibjaurėjęs"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Laiminga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Laiminga"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Laimingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Laimingas"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Liūdna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Liūdna"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Liūdnas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Liūdnas"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Išsigandusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Išsigandusi"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Išsigandęs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Išsigandęs"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Rimta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Rimta"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Rimtai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Rimtai"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Kvaila",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Kvaila"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Kvailas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Kvailas"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Griežta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Griežta"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Griežtas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Griežtas"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Nustebusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Nustebusi"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Nustebęs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Nustebęs"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Įtari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Įtari"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Įtartinas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Įtartinas"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Mėlynos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Mėlynos"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Rudos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Rudos"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Nerasta akių",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Nerasta akių"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Žalios",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Žalios"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Pilkos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Pilkos"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Grynos Mėlynos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Grynos Mėlynos"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Grynos Rudos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Grynos Rudos"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Grynos Žalios",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Grynos Žalios"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Grynos Pilkos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Grynos Pilkos"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Mėlynos Atspalvis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Mėlynos Atspalvis"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Rudos Atspalvis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Rudos Atspalvis"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Žalios Atspalvis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Žalios Atspalvis"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Pilkos Atspalvis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Pilkos Atspalvis"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Deimantas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Deimantas"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Širdis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Širdis"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Ilgas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Ilgas"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ovalas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ovalas"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Kriaušė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Kriaušė"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Apvalus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Apvalus"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Šiek tiek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Šiek tiek"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Šiek tiek Deimantas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Šiek tiek Deimantas"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Šiek tiek Širdis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Šiek tiek Širdis"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Šiek tiek Pailga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Šiek tiek Pailga"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Šiek tiek Ovalas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Šiek tiek Ovalas"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Šiek tiek Kriaušė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Šiek tiek Kriaušė"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Šiek tiek Apvalus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Šiek tiek Apvalus"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Šiek tiek Kvadratas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Šiek tiek Kvadratas"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Kvadratas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Kvadratas"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Stiprus Deimantas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Stiprus Deimantas"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Stipri Širdis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Stipri Širdis"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Stipri Pailga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Stipri Pailga"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Stiprus Ovalas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Stiprus Ovalas"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Stipri Kriaušė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Stipri Kriaušė"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Stiprus Apvalus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Stiprus Apvalus"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Stiprus Kvadratas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Stiprus Kvadratas"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Nežinoma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Nežinoma"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Skirtinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Skirtinga"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Nepanašus į Deimantą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Nepanašus į Deimantą"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Nepanašus į Širdį",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Nepanašus į Širdį"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Nepanašus į Pailgą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Nepanašus į Pailgą"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Nepanašus į Ovalą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Nepanašus į Ovalą"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Nepanašus į Kriaušę",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Nepanašus į Kriaušę"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Nepanašus į Apvalų",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Nepanašus į Apvalų"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Nepanašus į Kvadratą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Nepanašus į Kvadratą"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Labai Stiprus Deimantas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Labai Stiprus Deimantas"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Labai Stipri Širdis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Labai Stipri Širdis"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Labai Stipri Pailga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Labai Stipri Pailga"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Labai Stiprus Ovalas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Labai Stiprus Ovalas"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Labai Stipri Kriaušė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Labai Stipri Kriaušė"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Labai Stiprus Apvalus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Labai Stiprus Apvalus"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Labai Stiprus Kvadratas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Labai Stiprus Kvadratas"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Labai Skirtinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Labai Skirtinga"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Labai Nepanašus į Širdį",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Labai Nepanašus į Širdį"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Labai Nepanašus į Pailgą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Labai Nepanašus į Pailgą"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Labai Nepanašus į Ovalą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Labai Nepanašus į Ovalą"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Labai Nepanašus į Kriaušę",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Labai Nepanašus į Kriaušę"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Labai Nepanašus į Apvalų",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Labai Nepanašus į Apvalų"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Labai Nepanašus į Kvadratą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Labai Nepanašus į Kvadratą"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Nerami",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Nerami"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Neramus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Neramus"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Valdanti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Valdanti"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Valdantis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Valdantis"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Vangi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Vangi"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Vangus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Vangus"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Sumišusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Sumišusi"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Sumišęs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Sumišęs"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirtuojanti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirtuojanti"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirtuojantis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirtuojantis"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Niurzgli",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Niurzgli"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Niurzga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Niurzga"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsyvi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsyvi"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsyvus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsyvus"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Erzinanti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Erzinanti"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Erzinantis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Erzinantis"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Tingėjanti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Tingėjanti"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Tingus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Tingus"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatiška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatiška"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatiškas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatiškas"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompastiška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompastiška"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompastiškas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompastiškas"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Išdidi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Išdidi"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Išdidus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Išdidus"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Maištinga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Maištinga"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Maištingas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Maištingas"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Sugedusi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Sugedusi"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Sugedęs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Sugedęs"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Nepasitikinti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Nepasitikinti"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Nepasitikintis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Nepasitikintis"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Tuščia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Tuščia"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Tuščias",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Tuščias"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Laukine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Laukine"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Laukinis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Laukinis"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Moteris",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Moteris"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Moteris",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Moteris"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Vyras",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Vyras"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Vyras",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Vyras"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "ir",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "ir"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Kaštoninė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Kaštoninė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Juodi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Juodi"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Šviesūs",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Šviesūs"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Mėlyni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Mėlyni"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Mėlyna-Juoda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Mėlyna-Juoda"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Ryški Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Ryški Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Ryški Auksinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Ryški Auksinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Ryški Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Ryški Raudona"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Ryški Raudona-Oranžinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Ryški Raudona-Oranžinė"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Ryški Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Ryški Raudona"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Ryški Raudona-Oranžinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Ryški Raudona-Oranžinė"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Ryški Braškinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Ryški Braškinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Rudi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Rudi"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Cinamonas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Cinamonas"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Kraujinė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Kraujinė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Tamsi Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Tamsi Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Tamsiai Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Tamsiai Ruda"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Tamsiai Auksinė Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Tamsiai Auksinė Ruda"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Tamsiai Medaus Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Tamsiai Medaus Ruda"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Tamsi Neoninė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Tamsi Neoninė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Tamsiai Rožinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Tamsiai Rožinė"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Tamsiai Violetinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Tamsiai Violetinė"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Tamsiai Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Tamsiai Raudona"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Tamsiai Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Tamsiai Ruda"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Tamsiai Ruda-Juoda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Tamsiai Ruda-Juoda"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Tamsiai Oranžinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Tamsiai Oranžinė"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Tamsiai Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Tamsiai Raudona"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Liepsnojanti Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Liepsnojanti Raudona"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Auksinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Auksinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Auksinė Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Auksinė Ruda"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Pilka Balta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Pilka Balta"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Žali",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Žali"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Pilki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Pilki"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Užuomina:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Užuomina:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Medus Geltona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Medus Geltona"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Šviesi Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Šviesi Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Šviesiai Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Šviesiai Ruda"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Šviesi Auksinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Šviesi Auksinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Šviesiai Pilka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Šviesiai Pilka"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Šviesiai Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Šviesiai Raudona"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Šviesiai Geltona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Šviesiai Geltona"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Šviesi Geltona Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Šviesi Geltona Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Kaštoninė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Kaštoninė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Vidutinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Vidutinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Vidurnakčio Mėlyna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Vidurnakčio Mėlyna"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Natūrali Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Natūrali Raudona"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neoninė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neoninė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Nėra plaukų",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Nėra plaukų"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Oranžiniai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Oranžiniai"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Rožiniai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Rožiniai"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinum Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinum Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Slyvinė Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Slyvinė Ruda"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Gryna Juoda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Gryna Juoda"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Violetiniai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Violetiniai"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Avietinė Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Avietinė Raudona"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Raudoni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Raudoni"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Raudonai Ruda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Raudonai Ruda"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Raudona-Oranžinė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Raudona-Oranžinė"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Druska ir Pipirai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Druska ir Pipirai"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Braškinė Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Braškinė Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "„Užuomina apie „",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "„Užuomina apie „"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Atspalvis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Atspalvis"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Tikra Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Tikra Šviesi"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Tikra Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Tikra Raudona"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Violetinė Juoda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Violetinė Juoda"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Balti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Balti"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "su užuomina apie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "su užuomina apie"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Geltoni",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Geltoni"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Geltona Šviesi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Geltona Šviesi"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohikanas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohikanas"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob su Garbanomis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob su Garbanomis"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Pinti Pig Tails",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Pinti Pig Tails"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Kasos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Kasos"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Trumpai kirpti plaukai",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Buzz Cut"
+        ]
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.hairstyle_curly": {
+      "value": "Garbanoti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Garbanoti"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Garbanotas Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Garbanotas Bob"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Garbanotas Mohikanas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Garbanotas Mohikanas"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Garbanotas Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Garbanotas Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Garbanotas Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Garbanotas Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Kuodelis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Kuodelis"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Plikė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Plikė"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Galva Uždengta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Galva Uždengta"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Ilgas Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Ilgas Afro"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Ilgas Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Ilgas Bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Ilgi, Garbanoti Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Ilgi, Garbanoti Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Ilgi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Ilgi Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Ilgi Plaukai su Garbanomis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Ilgi Plaukai su Garbanomis"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Ilgas Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Ilgas Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Ilgi, Ploni Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Ilgi, Ploni Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Laisvai Garbanotas Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Laisvai Garbanotas Afro"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Laisvai Garbanoti Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Laisvai Garbanoti Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Vidutinis Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Vidutinis Bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Vidutinio Ilgio Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Vidutinio Ilgio Afro"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Vidutinio Ilgio, Garbanoti Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Vidutinio Ilgio, Garbanoti Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Vidutinio Ilgio Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Vidutinio Ilgio Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Vidutiniškai Ilgi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Vidutiniškai Ilgi Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Vidutinio Ilgio Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Vidutinio Ilgio Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohikanas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohikanas"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Kasytės",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "Pig Tails"
+        ]
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohikanas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohikanas"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Nuskustas arba Plikantis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Nuskustas arba Plikantis"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Trumpas Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Trumpas Afro"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Trumpas Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Trumpas Bob"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Trumpi, Garbanoti Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Trumpi, Garbanoti Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Trumpi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Trumpi Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Trumpas Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Trumpas Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Trumpi, Ploni Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Trumpi, Ploni Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Storos Kasos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Storos Kasos"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Plonas Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Plonas Afro"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Ploni, Garbanoti Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Ploni, Garbanoti Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Ploni, Vidutinio Ilgio Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Ploni, Vidutinio Ilgio Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Ploni, Trumpi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Ploni, Trumpi Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Stipriai Garbanoti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Stipriai Garbanoti"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Šiurkštus Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Šiurkštus Bob"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Šiurkštus Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Šiurkštus Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Labai Trumpi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Labai Trumpi Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Vidutinio Ilgio Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Vidutinio Ilgio Plaukai"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Trumpi Plaukai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Trumpi Plaukai"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Aknė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Aknė"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Beisbolo Kepurė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Beisbolo Kepurė"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Barzda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Barzda"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Skaidri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Skaidri"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kaubojus Kepurė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kaubojus Kepurė"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Tamsios Lūpos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Tamsios Lūpos"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Duobutės",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Duobutės"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Auskarai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Auskarai"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Strazdanos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Strazdanos"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Pilnos Lūpos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Pilnos Lūpos"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Akiniai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Akiniai"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Ožka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Ožka"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Kepurė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Kepurė"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Skarelė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Skarelė"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Kaukė",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Kaukė"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Vidutiniai Antakiai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Vidutiniai Antakiai"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Ūsai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Ūsai"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Nėra Antakių",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Nėra Antakių"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Nenustatyta fizinių savybių",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Nenustatyta fizinių savybių"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Rožinės Lūpos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Rožinės Lūpos"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Raudonos Lūpos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Raudonos Lūpos"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Žandai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Žandai"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Saulės Akiniai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Saulės Akiniai"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Stori Antakiai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Stori Antakiai"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Ploni Antakiai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Ploni Antakiai"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "iki",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "iki"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "metai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "metai"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Apie FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Įveskite sveiką sekundžių skaičių nuo 1 iki 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Sekundžių skaičius, praleidžiamas analizuojant tiesioginį vaizdo įrašą. Dideli skaičiai suteikia stabilesnius rezultatus, o maži - dažniau atnaujinamus rezultatus.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Sekundžių skaičius, praleidžiamas analizuojant tiesioginį vaizdo įrašą. Dideli skaičiai suteikia stabilesnius rezultatus, o maži - dažniau atnaujinamus rezultatus."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Analizės laikas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Analizės laikas"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekundė} few {# sekundės} other {# sekundžių}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Stačiakampio, apgaubiančio veidą, spalva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Stačiakampio, apgaubiančio veidą, spalva"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Stačiakampio spalva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Stačiakampio spalva"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Įveskite skaičių nuo 1 iki 20, ne daugiau kaip su vienu skaitmeniu po kablelio.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Stačiakampio, apgaubiančio veidą, linijos plotis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Stačiakampio, apgaubiančio veidą, linijos plotis"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Stačiakampio linijos plotis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Stačiakampio linijos plotis"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Juoda",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Juoda"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Mėlyna",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Mėlyna"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Žydra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Žydra"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Tamsiai Pilka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Tamsiai Pilka"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Žalia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Žalia"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Šviesiai Pilka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Šviesiai Pilka"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Raudona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Raudona"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Permatoma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Permatoma"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Balta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Balta"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Geltona",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Geltona"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Atšaukti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Šrifto spalva, naudojama dirbtinio intelekto nuostabiame veido analizės procese",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Šrifto spalva, naudojama dirbtinio intelekto nuostabiame veido analizės procese"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Šrifto spalva",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Šrifto spalva"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Didelis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Didelis"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Vidutinis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Vidutinis"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Mažas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Mažas"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Šrifto dydis, naudojamas dirbtinio intelekto nuostabiai tiksliame veido analizės procese",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Šrifto dydis, naudojamas dirbtinio intelekto nuostabiai tiksliame veido analizės procese"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Šrifto dydis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Šrifto dydis"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Labai Didelis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Labai Didelis"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Labai Mažas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Labai Mažas"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Apie",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Veido Aptikimas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Veido Aptikimas"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Ekranas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Ekranas"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Prognozės",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Prognozės"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Premium Statusas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Premium Statusas"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Privatumas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Privatumas"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Leisti šiai programai prašyti jūsų apžvalgos, jei dar to nepadarėte",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Leisti šiai programai prašyti jūsų apžvalgos, jei dar to nepadarėte"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "In-App apžvalga",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "In-App apžvalga"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Visi šaunūs nemokami dalykai, kurie padarė šią programą įmanomą",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Visi šaunūs nemokami dalykai, kurie padarė šią programą įmanomą"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Atviro Kodo Licencijos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Atviro Kodo Licencijos"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Nustatymai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Lėtas, bet labai tikslus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Lėtas, bet labai tikslus"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Greitas ir tikslus",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Greitas ir tikslus"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Ar būti greitu ir tiksliu, ar lėtu, bet neįtikėtinai tiksliu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Ar būti greitu ir tiksliu, ar lėtu, bet neįtikėtinai tiksliu"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Našumo režimas",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Našumo režimas"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Privatumo pranešimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Nustatymai",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Nustatymai"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Siųsti…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Siųsti…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Nepavyko pasidalinti vaizdu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Nepavyko pasidalinti vaizdu"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} prognozė pateikta {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "prognozė pateikta"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Atšaukti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Atidaroma nuotrauka…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Veidas nerastas. Pabandykite priartinti arba pasirinkite kitą nuotrauką.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Šio vaizdo atidaryti nepavyko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Uždaryti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Uždaryti"
+        ]
+      }
+    }
+  }
+}

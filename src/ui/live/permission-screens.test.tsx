@@ -1,5 +1,5 @@
 // Permission flow on the live screen (002 tasks T051; FR-002 to FR-006).
-import { EN } from '@facebreak/core';
+import { EN, messagesFor } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
 import { AppState } from 'react-native';
@@ -134,5 +134,35 @@ describe('PermissionScreens', () => {
   it('keeps the denied screen, disabled, while the prompt opened from it is showing', async () => {
     await render(<PermissionScreens mode="requesting" requestingFromExplanation={false} galleryBuilt={false} messages={EN} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
     expect(screen.getByTestId('permission-ask-again')).toBeDisabled();
+  });
+});
+
+// 008 FR-022 (T070): one translated sentence per state, never two messages joined in code.
+describe('PermissionScreens with the gallery (008)', () => {
+  const noop = () => undefined;
+  it.each(['en', 'pt'] as const)('the denied and blocked messages are single keys in %s', async (tag) => {
+    const messages = messagesFor(tag);
+    const view = await render(<PermissionScreens mode="denied" requestingFromExplanation={false} galleryBuilt messages={messages} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
+    expect(screen.getByTestId('permission-denied')).toHaveTextContent(messages('permission.denied.bodyWithGallery'));
+    await view.rerender(<PermissionScreens mode="permanently-denied" requestingFromExplanation={false} galleryBuilt messages={messages} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
+    expect(screen.getByTestId('permission-blocked')).toHaveTextContent(messages('permission.blocked.bodyWithGallery'));
+  });
+});
+
+// 008 FR-024, US4 AC1-2 (tasks T087): a failing permission request shows the ko catalogue text;
+// the exception text goes to the local developer log only.
+describe('permission request failure in Korean (008)', () => {
+  it('shows the ko denied message and no part of the error', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ko = messagesFor('ko');
+    const h = liveHarness({ permission: { status: 'not-determined' } });
+    const env = { ...h.env, messages: ko, permissions: { ...h.env.permissions, request: () => Promise.reject(new Error('java.io.IOException: boom')) } };
+    const view = await render(<LiveScreen env={env} />);
+    await settle();
+    await press('permission-continue');
+    expect(screen.getByTestId('permission-denied')).toHaveTextContent(ko('permission.denied.body'), { exact: false });
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom']) expect(json).not.toContain(fragment);
+    expect(warn.mock.calls.some((c) => String(c[0]).includes('java.io.IOException: boom'))).toBe(true);
   });
 });

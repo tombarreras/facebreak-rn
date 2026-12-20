@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "it",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Nord America (37%)",
+        "America centrale e meridionale (17%)",
+        "Nord Africa e Medio Oriente (14%)",
+        "Sud-est asiatico (Vietnam, Cambogia, Thailandia, Indonesia) (12%)",
+        "Nord India (11%)",
+        "Sud Europa (Spagna, Italia, Grecia e Balcani) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Età apparente: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorabile (88%)",
+        "Gentile (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angelico (68%)",
+        "Appassionata (22%)",
+        "Spirito libero (6%)",
+        "Adorabile (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angelico (68%)",
+        "Appassionato (22%)",
+        "Spirito Libero (6%)",
+        "Adorabile (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Classicamente bella (66%)",
+        "Forte (20%)",
+        "Appassionata (15%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Bellissimo in modo Classico (66%)",
+        "Forte (20%)",
+        "Appassionato (15%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Civettuola (29%)",
+        "Melodrammatica (19%)",
+        "Pigra (16%)",
+        "Irritabile (15%)",
+        "Selvaggia (8%)",
+        "Fiera (7%)",
+        "Viziata (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Civettuolo (29%)",
+        "Melodrammatico (19%)",
+        "Pigro (16%)",
+        "Scontroso (15%)",
+        "Selvaggio (8%)",
+        "Fiero (7%)",
+        "Viziato (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Confusa (55%)",
+        "Senza freni (35%)",
+        "Selvaggia (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Confuso (55%)",
+        "Senza inibizioni (35%)",
+        "Selvaggio (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Sconosciuto"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Arrabbiata (84%)",
+        "Spaventata (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Arrabbiato (84%)",
+        "Spaventato (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Arrabbiata (56%)",
+        "Spaventata (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Arrabbiato (56%)",
+        "Spaventato (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Sconosciuto"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blu-Verde (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Cuore (25%)",
+        "Leggermente: Ovale, Quadrato, Allungato, Diamante (17%/16%/14%/13%)",
+        "",
+        "Diverso: Rotondo, Pera (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Femmina (95%)",
+        "Maschio (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nessun capello rilevato"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro Riccioli Lassi (82% Afro / 18% Riccio)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Sopracciglia spesse (66%)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+# 008 US7 AC4, SC-007 (contracts/test-launch.md § locale-pseudo.yaml; FR-032, FR-033; research §10,
+# A-17): with the pseudo-locale en-XA every covered control shows its full pseudo text, accented,
+# expanded and bracketed, including the closing "]": the live screen with the Age result on the
+# reference face, the open classifier picker, the Premium screen and Settings. The Emotions line shows
+# the percent in the en format en-XA uses (formatLocale en: "(76%)"). Each screen's screenshot is a CI
+# artifact for the clipping review (A-17; Settings is locale-pseudo-end). The texts are pseudoLocalize(EN, 'accented'), checked by
+# tests/repo/e2e-flows.test.ts.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-pseudo
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: en-XA
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: locale-info
+      text: "locale=en-XA dir=ltr.*"
+    timeout: 10000
+# Live screen: the Age result on the reference face and the bottom bar.
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*\\[Åþþåŕéñţ åĝé: 100 one two\\].*"
+    timeout: 10000
+- assertVisible:
+    id: classifier-picker
+    text: ".*\\[Åĝé one\\].*"
+- assertVisible:
+    id: bar-gallery
+    text: "\\[Çĥööšé å þĥöţö one\\]"
+- assertVisible:
+    id: bar-take-picture
+    text: "\\[Ţåķé å þîçţûŕé one\\]"
+- takeScreenshot: locale-pseudo-live
+# The open classifier picker; Emotions then shows its percent in the en format.
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: classifier-option-emotions
+    text: ".*\\[Éɱöţîöñš one\\].*"
+- takeScreenshot: locale-pseudo-picker
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*\\] \\(\\d+%\\).*"
+    timeout: 10000
+# Premium screen.
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+      text: ".*\\[Ýöû åŕé ûšîñĝ ţĥé Ƒŕéé ṽéŕšîöñ one two three\\].*"
+    timeout: 10000
+- assertVisible:
+    id: premium-purchase
+    text: ".*\\[Þûŕçĥåšé Þŕéɱîûɱ! one two\\].*"
+- scrollUntilVisible:
+    element:
+      id: premium-restore
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: premium-restore
+    text: ".*\\[Ŕéšţöŕé Þûŕçĥåšéš one two\\].*"
+- takeScreenshot: locale-pseudo-premium
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+# Settings.
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-group-display
+      text: "\\[Ðîšþļåý one\\]"
+    timeout: 10000
+- takeScreenshot: locale-pseudo-end

@@ -25,7 +25,7 @@ export function creditOf(entry: LicenceEntry): string {
 /** What a row shows and announces: name and credit for attributions; name, version and licence otherwise. */
 export function rowLines(entry: LicenceEntry, messages: Messages): { title: string; detail: string } {
   if (entry.source === 'asset') return { title: entry.name, detail: creditOf(entry) };
-  const version = entry.version ? messages('licenses.version').replace('{version}', entry.version) : null;
+  const version = entry.version ? messages('licenses.version', { version: entry.version }) : null;
   return { title: entry.name, detail: [version, entry.licence].filter((part): part is string => part !== null).join(' · ') };
 }
 

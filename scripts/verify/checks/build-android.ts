@@ -1,6 +1,6 @@
 // build-android: prebuild the test variant and build a debug-signed release APK with an
 // embedded bundle (research §3, A-24). The APK path goes into `details` for the device checks.
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { generateFixtureMap } from '../../fixtures/generate-map.ts';
@@ -8,6 +8,7 @@ import { assertBundled } from '../../licenses/assert-bundled.ts';
 import { defaultProbe } from '../host.ts';
 import { resolveJavaHome } from '../device/android.ts';
 import type { CheckContext, CheckOutcome } from '../types.ts';
+import { androidLocalesConfigTags, localeListProblem } from './locale-lists.ts';
 import { exited, nodeTool } from './tool.ts';
 
 const PREBUILD_TIMEOUT_MS = 10 * 60_000;
@@ -32,7 +33,11 @@ export interface BuildAndroidDeps {
   readonly copy?: (from: string, to: string) => void;
   /** 007 A-32: problems with the licence list in the built app (scripts/licenses/assert-bundled.ts). */
   readonly assertBundled?: (appPath: string, platform: 'android' | 'ios') => string[];
+  /** 008 FR-029: reads a prebuilt file (locales_config.xml); undefined when missing. */
+  readonly readText?: (path: string) => string | undefined;
 }
+
+const readIfExists = (path: string): string | undefined => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
 
 export async function buildAndroid(ctx: CheckContext, deps: BuildAndroidDeps = {}): Promise<CheckOutcome> {
   const exists = deps.exists ?? existsSync;
@@ -57,6 +62,10 @@ export async function buildAndroid(ctx: CheckContext, deps: BuildAndroidDeps = {
   }
 
   const androidDir = join(ctx.repoRoot, 'android');
+  // 008 FR-029: the prebuilt per-app language list is the shipped list.
+  const localesConfig = (deps.readText ?? readIfExists)(join(androidDir, 'app', 'src', 'main', 'res', 'xml', 'locales_config.xml'));
+  const localeProblem = localeListProblem('locales_config.xml', localesConfig === undefined ? null : androidLocalesConfigTags(localesConfig));
+  if (localeProblem !== '') return { status: 'fail', reason: localeProblem };
   const windows = (deps.platform ?? process.platform) === 'win32';
   const gradlew = join(androidDir, windows ? 'gradlew.bat' : 'gradlew');
   // FACEBREAK_ANDROID_ARCHS (e.g. "x86_64" in CI) limits the native ABIs built; RN otherwise compiles

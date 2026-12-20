@@ -1,0 +1,5314 @@
+{
+  "locale": "ro",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ro"
+  },
+  "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versiunea {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiza nu este disponibilă",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.gallery": {
+      "value": "Selectează imaginea din galerie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Selectează imaginea din galerie"
+        ]
+      }
+    },
+    "bar.live": {
+      "value": "Cameră în timp real",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "bar.share": {
+      "value": "Distribuie rezultatele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Distribuie rezultatele"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Fă o poză",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Fă o poză"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Cameră nedetectată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Cameră nedetectată"
+        ]
+      }
+    },
+    "camera.unavailable": {
+      "value": "Camera nu este disponibilă",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "classifier.age": {
+      "value": "Vârstă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Vârstă"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Origine",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Origine"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Caracter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Caracter"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Defecte de caracter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Defecte de caracter"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emoții",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emoții"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Culoarea ochilor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Culoarea ochilor"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Forma feței",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Forma feței"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Gen",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Gen"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Culoarea părului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Culoarea părului"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Stilul părului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Stilul părului"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Trăsături fizice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Trăsături fizice"
+        ]
+      }
+    },
+    "common.back": {
+      "value": "Înapoi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Încearcă din nou",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak nu a putut porni. Închide aplicația și deschide-o din nou.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "O presupunere pe baza unei fețe, nu un test ADN.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Doar pentru distracție! FaceBreak este uimitor de sigur pe el și deloc științific.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Versiune gratuită. Deschide Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Achiziție Premium în așteptare. Deschide Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Versiune Premium. Deschide Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Camera din spate",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Camera frontală",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.switch": {
+      "value": "Schimbă vizualizarea camerei",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Schimbă vizualizarea camerei"
+        ]
+      }
+    },
+    "licenses.components": {
+      "value": "Componente open source",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mulțumiri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versiunea {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Vezi sursa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Nu a fost detectată nicio față",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Accesul la cameră este dezactivat, așa că analiza în timp real nu poate funcționa. Pentru a o activa, permite accesul la cameră pentru FaceBreak în Setări.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Accesul la cameră este dezactivat, așa că analiza în timp real nu poate funcționa. Pentru a o activa, permite accesul la cameră pentru FaceBreak în Setări. Poți analiza în continuare fotografii din galerie.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Deschide setările",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Întreabă din nou",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Accesul la cameră este dezactivat, așa că analiza în timp real nu poate funcționa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Accesul la cameră este dezactivat, așa că analiza în timp real nu poate funcționa. Poți analiza în continuare fotografii din galerie.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Poți analiza în continuare fotografii din galerie.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak folosește camera pentru a analiza fețele în timp real. Analiza are loc pe acest dispozitiv: imaginile nu sunt niciodată încărcate sau stocate.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Continuă",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Acces la cameră",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak folosește camera pentru a analiza fețele în timp real pe acest dispozitiv. Imaginile nu părăsesc niciodată telefonul tău.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Deschide lista de clasificatoare",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Clasificator",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "premium.back": {
+      "value": "Înapoi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Înapoi"
+        ]
+      }
+    },
+    "premium.description.free": {
+      "value": "Fă upgrade și deblochează două clasificatoare suplimentare fenomenale: Origine și Defecte de caracter!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Lucruri grozave te așteaptă imediat ce plata sau aprobarea este finalizată!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.premium": {
+      "value": "Ești un patron de elită, cel mai bun dintre cei mai buni dintre cei mai buni! Din cei mai buni!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Ești un patron de elită, cel mai bun dintre cei mai buni dintre cei mai buni! Din cei mai buni!"
+        ]
+      }
+    },
+    "premium.disabled.busy": {
+      "value": "Se conectează la magazin…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Achiziția ta așteaptă plata sau aprobarea.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Ai deja Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Magazinul nu este disponibil momentan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium nu mai este activ pe acest cont de magazin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium nu mai este activ pe acest cont de magazin, așa că FaceBreak a trecut la {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Deții deja Premium și a fost restabilit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.canceled": {
+      "value": "Achiziție anulată.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Achiziție anulată."
+        ]
+      }
+    },
+    "premium.outcome.declined": {
+      "value": "Plata nu a reușit. Verifică metoda de plată în magazin, apoi încearcă din nou.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Achiziția nu a putut fi finalizată. Încearcă din nou.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Achiziția ta este în așteptare. Se va finaliza imediat ce plata sau aprobarea este confirmată.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Bun venit la Premium! Origine și Defecte de caracter sunt acum deblocate.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Achizițiile nu sunt disponibile momentan pe acest dispozitiv. Încearcă din nou mai târziu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Achiziția nu a putut fi verificată. Încearcă Restabilește achizițiile sau contactează asistența prin magazin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Achiziția ta Premium în așteptare nu a reușit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "premium.price.unavailable": {
+      "value": "Indisponibil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Indisponibil"
+        ]
+      }
+    },
+    "premium.product.description": {
+      "value": "Deblochează clasificatoarele Origine și Defecte de caracter. O singură achiziție, a ta pentru totdeauna.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
+    "premium.purchase": {
+      "value": "Cumpără Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Cumpără Premium!"
+        ]
+      }
+    },
+    "premium.restore": {
+      "value": "Restabilește achizițiile",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Achiziția ta Premium a fost restabilită.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Nu a fost găsită nicio achiziție Premium anterioară pentru contul conectat la magazin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Magazinul nu a putut fi contactat. Încearcă din nou mai târziu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Se verifică achizițiile tale…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.free": {
+      "value": "Folosești versiunea gratuită",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Folosești versiunea gratuită"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Plata ta Premium este în așteptare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Plata ta Premium este în așteptare"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Folosești versiunea Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Folosești versiunea Premium"
+        ]
+      }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Întrebări despre confidențialitate: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Contact",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "privacy.network.body": {
+      "value": "Rețeaua este folosită doar de serviciul de achiziție și restabilire al magazinului tău de aplicații (Google Play sau App Store), gestionat de magazin conform propriei politici de confidențialitate. Solicitările de recenzie sunt afișate de magazin sau de sistem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Utilizarea rețelei",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nu conține reclame, analize sau urmărire. Nu colectează și nu vinde date despre tine.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Fără reclame, analize sau urmărire",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizează fețele pe dispozitivul tău. Fotografiile, cadrele camerei și rezultatele nu părăsesc niciodată dispozitivul, decât dacă alegi să distribui un rezultat. Când distribui, alegi aplicația care primește imaginea.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Fotografiile tale rămân pe dispozitivul tău",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Camera este folosită doar pentru a clasifica fețele pe dispozitivul tău. Fotografiile sunt alese cu selectorul de fotografii al sistemului, care îi oferă FaceBreak doar fotografia aleasă; FaceBreak nu cere acces la biblioteca ta foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Permisiuni",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Setările tale, ultimul clasificator ales, când a cerut aplicația ultima dată o recenzie, starea ta Premium și imagini temporare care se șterg automat. Dezinstalarea FaceBreak elimină totul.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Ce se stochează pe dispozitivul tău",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Notificare privind confidențialitatea",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Această traducere este oferită pentru comoditate. Dacă diferă de notificarea în engleză, se aplică notificarea în engleză.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Ultima actualizare: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Vezi online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "result.age.range": {
+      "value": "Vârsta aparentă: {age} ani ({min} la {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Vârsta aparentă:",
+          "ani",
+          "la"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Vârsta aparentă: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Vârsta aparentă:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "America Centrală și de Sud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "America Centrală și de Sud"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "China",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "China"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_east_africa": {
+      "value": "Africa de Est (Somalia, Kenya, Etiopia, Eritreea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Africa de Est (Somalia, Kenya, Etiopia, Eritreea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Europa de Est (Polonia, Republica Cehă, România, Bulgaria, Rusia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Europa de Est (Polonia, Republica Cehă, România, Bulgaria, Rusia)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Anglia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Anglia"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Irlanda, Scoția și Țara Galilor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Irlanda, Scoția și Țara Galilor"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japonia și Coreea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japonia și Coreea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Africa de Nord și Orientul Mijlociu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Africa de Nord și Orientul Mijlociu"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "America de Nord",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "America de Nord"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "India de Nord",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "India de Nord"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polinezia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polinezia"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Scandinavia",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Scandinavia"
+        ]
+      },
+      "identicalToEnglish": "proper noun"
+    },
+    "result.ancestry_south_india": {
+      "value": "India de Sud",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "India de Sud"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Asia de Sud-Est (Vietnam, Cambodgia, Thailanda, Indonezia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Asia de Sud-Est (Vietnam, Cambodgia, Thailanda, Indonezia)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Europa de Sud (Spania, Italia, Grecia și Balcani)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Europa de Sud (Spania, Italia, Grecia și Balcani)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Africa de Vest (Nigeria, Ghana, Congo, Angola, Namibia)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Africa de Vest (Nigeria, Ghana, Congo, Angola, Namibia)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Europa de Vest (Franța și Germania)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Europa de Vest (Franța și Germania)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Vârsta aparentă:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Vârsta aparentă:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Adorabilă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Adorabilă"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Adorabil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Adorabil"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Angelicală",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Angelicală"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Angelical",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Angelical"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Clasic Frumoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Clasic Frumoasă"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Clasic Frumos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Clasic Frumos"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Compasivă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Compasivă"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Compasiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Compasiv"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Creativă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Creativă"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Creativ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Creativ"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Liber Spirit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Liber Spirit"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Liber Spirite",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Liber Spirite"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Onestă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Onestă"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Onest",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Onest"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Amabilă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Amabilă"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Amabil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Amabil"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Natural Frumoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Natural Frumoasă"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Natural Frumos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Natural Frumos"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Pasionată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Pasionată"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Pasional",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Pasional"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Descurcăreață",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Descurcăreață"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Descurcăreț",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Descurcăreț"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Responsabilă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Responsabilă"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Responsabil",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Responsabil"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Dură",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Dură"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Dur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Dur"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Puternică",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Puternică"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Puternic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Puternic"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Virtuoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Virtuoasă"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Virtuos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Virtuos"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Înțeleaptă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Înțeleaptă"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Înțelept",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Înțelept"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Necunoscut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Necunoscut"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Furioasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Furioasă"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Furios",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Furios"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Dezgustată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Dezgustată"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Dezgustat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Dezgustat"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Fericită",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Fericită"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Fericit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Fericit"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Tristă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Tristă"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Trist",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Trist"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Speriată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Speriată"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Speriat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Speriat"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Serioasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Serioasă"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Serios",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Serios"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Prostănacă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Prostănacă"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Prostănac",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Prostănac"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Aspra",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Aspra"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Aspru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Aspru"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Surprinsă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Surprinsă"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Surprins",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Surprins"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Suspicioasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Suspicioasă"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Suspect",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Suspect"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Albastru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Albastru"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Maro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Maro"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Niciun ochi detectat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Niciun ochi detectat"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Verde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Verde"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Gri"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Albastru pur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Albastru pur"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Maro pur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Maro pur"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Verde pur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Verde pur"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Gri pur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Gri pur"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Urme de albastru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Urme de albastru"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Urme de maro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Urme de maro"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Urme de verde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Urme de verde"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Urme de gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Urme de gri"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Diamant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Inimă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Inimă"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Oblong"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_oval": {
+      "value": "Oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Oval"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.faceshape_pear": {
+      "value": "Pară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Pară"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Rotund",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Rotund"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Ușor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Ușor"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Ușor diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Ușor diamant"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Ușor inimă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Ușor inimă"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Ușor oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Ușor oblong"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Ușor oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Ușor oval"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Ușor pară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Ușor pară"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Ușor rotund",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Ușor rotund"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Ușor pătrat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Ușor pătrat"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Pătrat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Pătrat"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Diamant pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Diamant pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Inimă pronunțată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Inimă pronunțată"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Oblong pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Oblong pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Oval pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Oval pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Pară pronunțată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Pară pronunțată"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Rotund pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Rotund pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Pătrat pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Pătrat pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Necunoscut",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Necunoscut"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Nu seamănă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Nu seamănă"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Nu seamănă cu diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Nu seamănă cu diamant"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Nu seamănă cu inimă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Nu seamănă cu inimă"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Nu seamănă cu oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Nu seamănă cu oblong"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Nu seamănă cu oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Nu seamănă cu oval"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Nu seamănă cu pară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Nu seamănă cu pară"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Nu seamănă cu rotund",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Nu seamănă cu rotund"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Nu seamănă cu pătrat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Nu seamănă cu pătrat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Diamant foarte pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Diamant foarte pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Inimă foarte pronunțată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Inimă foarte pronunțată"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Oblong foarte pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Oblong foarte pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Oval foarte pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Oval foarte pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Pară foarte pronunțată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Pară foarte pronunțată"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Rotund foarte pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Rotund foarte pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Pătrat foarte pronunțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Pătrat foarte pronunțat"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Foarte diferit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Foarte diferit"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Foarte diferit de inimă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Foarte diferit de inimă"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Foarte diferit de oblong",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Foarte diferit de oblong"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Foarte diferit de oval",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Foarte diferit de oval"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Foarte diferit de pară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Foarte diferit de pară"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Foarte diferit de rotund",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Foarte diferit de rotund"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Foarte diferit de pătrat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Foarte diferit de pătrat"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Anxioasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Anxioasă"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Anxios",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Anxios"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Autoritară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Autoritară"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Autoritar",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Autoritar"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Mârâită",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Mârâită"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Mârâit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Mârâit"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Confuză",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Confuză"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Confuz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Confuz"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirtăreață",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirtăreață"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirtăreț",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirtăreț"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Morocănoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Morocănoasă"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Morocănos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Morocănos"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulsivă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulsivă"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulsiv",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulsiv"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Iritantă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Iritantă"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Iritant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Iritant"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Leneșă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Leneșă"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Leneș",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Leneș"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatică",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatică"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatic"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompoasă"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompos"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Mândră",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Mândră"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Mândru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Mândru"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Rebelă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Rebelă"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Rebel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Rebel"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Răsfățată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Răsfățată"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Răsfățat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Răsfățat"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Dezlegată",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Dezlegată"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Dezlegat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Dezlegat"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Vanitoasă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Vanitoasă"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Vanitos",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Vanitos"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Sălbatică",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Sălbatică"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Sălbatic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Sălbatic"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Feminin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Feminin"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Feminin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Feminin"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Masculin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Masculin"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Masculin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Masculin"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "și",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "și"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Roșu Castaniu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Roșu Castaniu"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Negru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Negru"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blond"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "result.haircolor_blue": {
+      "value": "Albastru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Albastru"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Negru-Albastru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Negru-Albastru"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Blond Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Blond Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Blond Auriu Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Blond Auriu Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Roșu Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Roșu Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Roșu-Portocaliu Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Roșu-Portocaliu Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Roșu Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Roșu Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Roșu-Portocaliu Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Roșu-Portocaliu Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Blond Căpșună Strălucitor",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Blond Căpșună Strălucitor"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Maro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Maro"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Scorțișoară",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Scorțișoară"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Roșu Cărmin",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Roșu Cărmin"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Blond Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Blond Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Maro Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Maro Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Maro Auriu Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Maro Auriu Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Maro Miere Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Maro Miere Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Roșu Neon Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Roșu Neon Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Roz Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Roz Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Violet Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Violet Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Roșu Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Roșu Întunecat"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Maro Intens",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Maro Intens"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Negru-Maro Intens",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Negru-Maro Intens"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Portocaliu Intens",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Portocaliu Intens"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Roșu Intens",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Roșu Intens"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Roșu Aprins",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Roșu Aprins"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Blond Auriu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Blond Auriu"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Maro Auriu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Maro Auriu"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Alb Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Alb Gri"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Verde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Verde"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Gri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Gri"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Notă de:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Notă de:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Galben Miere",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Galben Miere"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Blond Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Blond Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Maro Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Maro Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Blond Auriu Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Blond Auriu Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Gri Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Gri Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Roșu Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Roșu Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Galben Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Galben Deschis"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Blond Galben Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Blond Galben Deschis"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Roșu Maro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Roșu Maro"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Blond Mediu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Blond Mediu"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Albastru Miezul Nopții",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Albastru Miezul Nopții"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Roșu Natural",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Roșu Natural"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Roșu Neon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Roșu Neon"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Fără păr detectat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Fără păr detectat"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Portocaliu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Portocaliu"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Roz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Roz"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Blond Platinat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Blond Platinat"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Maro Prună",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Maro Prună"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Negru pur",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Negru pur"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Violet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Violet"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Roșu Zmeură",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Roșu Zmeură"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Roșu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Roșu"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Maro Roșcat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Maro Roșcat"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Roșu-Portocaliu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Roșu-Portocaliu"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Sare și Piper",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Sare și Piper"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Blond Căpșună",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Blond Căpșună"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "O atingere de ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "O atingere de "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Urme de",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Urme de"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Blond adevărat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Blond adevărat"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Roșu adevărat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Roșu adevărat"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Negru Violet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Negru Violet"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Alb",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Alb"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "cu o notă de",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "cu o notă de"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Galben",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Galben"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Blond Galben",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Blond Galben"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob cu Buclele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob cu Buclele"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Codițe Împletite",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Codițe Împletite"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Împletituri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Împletituri"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Tuns zero",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Tuns zero"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Cârlionțat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Cârlionțat"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Bob Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Bob Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Mohawk Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Mohawk Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Mullet Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Mullet Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Pixie Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Pixie Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Coc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Coc"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Chel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Chel"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Cap acoperit",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Cap acoperit"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Afro Lung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Afro Lung"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Bob Lung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Bob Lung"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Păr Lung și Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Păr Lung și Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Păr Lung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Păr Lung"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Păr Lung cu Buclele",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Păr Lung cu Buclele"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Mullet Lung",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Mullet Lung"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Păr Lung și Subțire",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Păr Lung și Subțire"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Afro Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Afro Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Păr Buclat Lejer",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Păr Buclat Lejer"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Bob Mediu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Bob Mediu"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Afro de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Afro de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Păr Buclat de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Păr Buclat de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Mullet de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Mullet de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Păr Lung Mediu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Păr Lung Mediu"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Păr de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Păr de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Codițe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Codițe"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Ras sau Chel",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Ras sau Chel"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Afro Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Afro Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Bob Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Bob Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Păr Scurt și Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Păr Scurt și Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Păr Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Păr Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Mullet Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Mullet Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Păr Scurt și Subțire",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Păr Scurt și Subțire"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Împletituri Groase",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Împletituri Groase"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Afro Subțire",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Afro Subțire"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Păr Subțire și Buclat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Păr Subțire și Buclat"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Păr Subțire de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Păr Subțire de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Păr Subțire și Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Păr Subțire și Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Buclat Strâns",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Buclat Strâns"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Bob Dezordonat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Bob Dezordonat"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Pixie Dezordonat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Pixie Dezordonat"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Păr Foarte Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Păr Foarte Scurt"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Păr de lungime medie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Păr de lungime medie"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Păr Scurt",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Păr Scurt"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Acnee",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Acnee"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Șapcă de baseball",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Șapcă de baseball"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Barbă",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Barbă"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "result.physicalfeature_clear": {
+      "value": "Clara",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Clara"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Pălărie de cowboy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Pălărie de cowboy"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Buze întunecate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Buze întunecate"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Gropițe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Gropițe"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Cercei",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Cercei"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Pistrui",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Pistrui"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Buze pline",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Buze pline"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Ochelari",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Ochelari"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Barbișon",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Barbișon"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Pălărie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Pălărie"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Eșarfă de cap",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Eșarfă de cap"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Masca",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Masca"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Sprâncene medii",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Sprâncene medii"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Mustață",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Mustață"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Fără sprâncene",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Fără sprâncene"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Nu au fost detectate trăsături fizice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Nu au fost detectate trăsături fizice"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Buze roz",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Buze roz"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Buze roșii",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Buze roșii"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Cioc",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Cioc"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Ochelari de soare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Ochelari de soare"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Sprâncene groase",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Sprâncene groase"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Sprâncene subțiri",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Sprâncene subțiri"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "la",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "la"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "ani",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "ani"
+        ]
+      }
+    },
+    "settings.about.title": {
+      "value": "Despre FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Introdu un număr întreg de secunde de la 1 la 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.summary": {
+      "value": "Numărul de secunde pentru analizarea video-ului live al feței. Numerele mari oferă rezultate mai stabile, în timp ce numerele mici oferă rezultate care se actualizează mai des.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Numărul de secunde pentru analizarea video-ului live al feței. Numerele mari oferă rezultate mai stabile, în timp ce numerele mici oferă rezultate care se actualizează mai des."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Timp de analiză",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Timp de analiză"
+        ]
+      }
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# secundă} few {# secunde} other {# de secunde}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxColor.summary": {
+      "value": "Culoarea dreptunghiului din jurul feței",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Culoarea dreptunghiului din jurul feței"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Culoarea dreptunghiului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Culoarea dreptunghiului"
+        ]
+      }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Introdu un număr de la 1 la 20, cu cel mult o zecimală.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Lățimea liniei dreptunghiului din jurul feței",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Lățimea liniei dreptunghiului din jurul feței"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Lățimea liniei dreptunghiului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Lățimea liniei dreptunghiului"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Negru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Negru"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Albastru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Albastru"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Cian",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Cian"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Gri Întunecat",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Gri Întunecat"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Verde",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Verde"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Gri Deschis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Gri Deschis"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Magenta",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Magenta"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.red": {
+      "value": "Roșu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Roșu"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Transparent",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Transparent"
+        ]
+      },
+      "identicalToEnglish": "same in this language"
+    },
+    "settings.color.white": {
+      "value": "Alb",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Alb"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Galben",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Galben"
+        ]
+      }
+    },
+    "settings.dialog.cancel": {
+      "value": "Anulează",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "settings.fontColor.summary": {
+      "value": "Culoarea fontului utilizată pentru analiza uimitoare a feței realizată de inteligența artificială",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Culoarea fontului utilizată pentru analiza uimitoare a feței realizată de inteligența artificială"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Culoarea fontului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Culoarea fontului"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Mare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Mare"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Mediu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Mediu"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Mic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Mic"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Mărimea fontului utilizată pentru analiza incredibil de precisă a feței realizată de inteligența artificială",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Mărimea fontului utilizată pentru analiza incredibil de precisă a feței realizată de inteligența artificială"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Mărimea fontului",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Mărimea fontului"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Foarte Mare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Foarte Mare"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Foarte Mic",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Foarte Mic"
+        ]
+      }
+    },
+    "settings.group.about": {
+      "value": "Despre",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.group.detection": {
+      "value": "Detectare Fețe",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Detectare Fețe"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Afișare",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Afișare"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Predicție",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Predicție"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Status Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Status Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Confidențialitate",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Confidențialitate"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Permite acestei aplicații să-ți ceară o recenzie, dacă nu ai făcut-o deja",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Permite acestei aplicații să-ți ceară o recenzie, dacă nu ai făcut-o deja"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Recenzie în aplicație",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Recenzie în aplicație"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Toate chestiile grozave și gratuite care au făcut posibilă această aplicație",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Toate chestiile grozave și gratuite care au făcut posibilă această aplicație"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Licențe Open Source",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Licențe Open Source"
+        ]
+      }
+    },
+    "settings.open": {
+      "value": "Setări",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Lent și super precis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Lent și super precis"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Rapid și precis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Rapid și precis"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Dacă preferi rapid și precis sau lent și incredibil de precis",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Dacă preferi rapid și precis sau lent și incredibil de precis"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Mod de performanță",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Mod de performanță"
+        ]
+      }
+    },
+    "settings.privacy.title": {
+      "value": "Notificare privind confidențialitatea",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.title": {
+      "value": "Setări",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Setări"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Trimite către...",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Trimite către..."
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Eșec la partajarea imaginii",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Eșec la partajarea imaginii"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} predicția oferită de {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "predicția oferită de"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Anulează",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Se deschide fotografia…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Nu a fost găsită nicio față. Încearcă să mărești imaginea sau alege altă fotografie.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Imaginea nu a putut fi deschisă.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Închide",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Închide"
+        ]
+      }
+    }
+  }
+}

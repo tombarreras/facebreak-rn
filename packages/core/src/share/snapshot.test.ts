@@ -4,7 +4,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { CATALOGUE } from '../classifiers/catalogue.ts';
 import { EN } from '../i18n/en.ts';
-import { messagesFor } from '../i18n/locales.ts';
+import { localizationFor, messagesFor } from '../i18n/locales.ts';
 import { EMPTY_METRICS } from '../live/metrics.ts';
 import type { LiveViewState } from '../live/pipeline.ts';
 import type { BuiltFeature, LiveScreenMode } from '../live/screen-state.ts';
@@ -107,6 +107,15 @@ describe('liveShareSnapshot (FR-005, FR-006, FR-008, FR-009)', () => {
     expect(snapshot.pixelRatio).toBe(3);
     expect(snapshot.direction).toBe('ltr');
     expect(liveShareSnapshot(view, { ...LIVE_CTX, lens: 'back' })?.mirrored).toBe(false);
+  });
+
+  // 008 data-model.md Localization.direction: the snapshot carries the app language's direction.
+  it('takes its direction and header from the localization (008)', () => {
+    const ar = localizationFor('ar');
+    const snapshot = liveShareSnapshot(liveView(), { ...LIVE_CTX, messages: ar.messages, direction: ar.direction });
+    expect(snapshot?.direction).toBe('rtl');
+    expect(snapshot?.headerTemplate).toBe(ar.messages('share.header'));
+    expect(snapshot?.headerTemplate).toContain('{logo}');
   });
 
   it('localizes the classifier name without the premium marker and adds the Ancestry framing line', () => {
