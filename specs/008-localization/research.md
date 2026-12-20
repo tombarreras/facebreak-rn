@@ -1,5 +1,351 @@
 # Research: Localization (008)
 
+Phase 0 of [plan.md](plan.md). Sections §1–§12 record the technical decisions (Decision / Rationale /
+Alternatives). "Assumptions" lists every non-obvious decision taken unattended (constitution v1.3.0
+"Autopilot"); A-1 to A-5 come from `/speckit-clarify`, A-6 onwards from `/speckit-plan`.
+"Delegated reviews" is filled in during implementation.
+
+Native source of truth: `tombarreras/facebreak` at `21efe0f45afa878795f22548e16281d52fdecea7` (the
+commit 003's `en-results.ts` was imported from), `app/src/main/res/values*/strings.xml`, 467 default
+strings of which 459 are translatable, 49 locale folders.
+
+## 1. Catalogue storage: translation records plus generated runtime tables
+
+**Decision**:
+- **English source** stays where the feature specs already own it: `packages/core/src/i18n/en.ts`
+  (the app's own keys, hand-written, each feature's English wording) and the generated
+  `en-results.ts` (the imported display strings). 008 does not move English.
+- **Every other locale** has one committed record file, `i18n/locales/<tag>.json`, holding for each
+  key its value, its origin (`native`, `machine`, `human`, `derived`), the native evidence (native
+  resource names and text) for native entries, review state and optional marks (`fallback` with a
+  reason, `identicalToEnglish` with a reason). These files are the only place a translation is edited.
+- `npm run i18n:build` turns the records into **runtime tables**,
+  `packages/core/src/i18n/tables/<tag>.ts` (`Partial<MessageTable>`, values only, sorted keys,
+  "generated, do not edit" header), plus `tables/index.ts` mapping tag → table. A Jest check rebuilds
+  them in memory and fails if a committed table differs (same pattern as 001's generated fixture map).
+- `es-results.ts` and the hand-kept `ES_SETTINGS` in `locales.ts` are folded into `i18n/locales/es.json`
+  by the first import (their values are native imports, so origin `native`), then deleted.
+
+**Rationale**: metadata (origin, native text, review) is needed by checks and re-imports but must not
+ship in the app bundle; values must be typed against `MessageKey` so a misspelt key fails `tsc`. JSON
+records diff cleanly and are easy for a script or agent to edit; generated TS keeps the runtime typed.
+Bundling all 51 tables is about 2 MB of text, comparable to 007's licence list, and avoids dynamic
+loading that Metro cannot do without async chunks.
+
+**Alternatives considered**: one TS file per locale with metadata inline (bloats the bundle, awkward
+to edit by script); i18next/`react-intl` resource JSON loaded at runtime (needs `Intl` or polyfills,
+brings a runtime library the core cannot use without React, see §4); platform resource files
+(`strings.xml`/`.strings`) (two copies, no shared core lookup, Principle II).
+
+## 2. Import from the native resources (FR-003 to FR-007)
+
+**Decision**: `npm run i18n:import -- --native <facebreak checkout>` (`scripts/i18n/import.ts`)
+supersedes 003's `i18n:import-display` and reuses its tested parser (`parseStringsXml`,
+`decodeAndroidString`: aapt whitespace and quote rules, `\'` `\"` `\n` `\@` `\uXXXX`, entities,
+comments dropped, markup rejected). It:
+1. reads `values/strings.xml`, drops `translatable="false"` entries, and classifies every remaining
+   name through the committed, reviewed **native map** `scripts/i18n/native-map.ts`:
+   - `key`: the native string is the catalogue value of a key (most `result.*`, `classifier.*`,
+     settings labels, colours, sizes);
+   - `combined`: the native string is a fragment of a placeholder message (§3);
+   - `exclude: 'retired'`: ads, consent/GDPR, analytics, personalized ads, usage data (FR-004);
+   - `exclude: 'superseded'`: a native surface the rewrite replaced with new, separately reviewed
+     English, naming the replacing key or spec (A-7);
+   any name the map does not cover fails the import with the list (FR-004: nothing dropped silently);
+2. regenerates `en-results.ts` exactly as today (byte-identical output for unchanged input);
+3. for each of the 49 folders maps the folder to its tag (§5), decodes every mapped string, and merges
+   it into `i18n/locales/<tag>.json`:
+   - entry absent, or origin still `native` → written with origin `native` and its native evidence;
+   - origin not `native` (re-translated, fixed, human) → kept; if the native evidence changed, a
+     conflict (locale, key, old native text, new native text, current value) is listed and the import
+     exits 1 after writing everything else (FR-007, A-3);
+4. writes records with sorted keys, two-space JSON and a trailing newline, so a second run on
+   unchanged input changes nothing (SC-003);
+5. runs `i18n:build`.
+
+The native commit is written into each record file's header field, never a timestamp.
+
+**Rationale**: one importer for all locales keeps 003's proven decoding; an explicit map gives the
+traceable native → catalogue mapping FR-006 requires, and the "unmapped fails" rule is FR-004's report.
+
+**Alternatives considered**: mapping by English text equality (breaks when the rewrite's English
+differs slightly, as 007's "Box line width" vs native "Rectangle line width"); importing every native
+string under `native.*` keys whether used or not (dead keys in every locale and a catalogue the UI
+never reads).
+
+## 3. Combined-fragment messages (FR-005, FR-015)
+
+**Decision**: a `combined` map entry is a template over native fragments, written once:
+
+| Key (new) | Template | Native code it replaces |
+|---|---|---|
+| `result.age.single` | `{apparent_age} {age}` | `AgeClassifierProcessor.kt:24` |
+| `result.age.range` | `{apparent_age} {age} {years} ({min} {to} {max})` | `AgeClassifierProcessor.kt:26-27` |
+| `share.header` | `{classifier} {brought_to_you_by} {logo}` | `ShareUtils.kt:38` |
+
+For each locale the importer substitutes that locale's native fragments (by name in braces) and keeps
+the runtime placeholders (`{age}`, `{min}`, `{max}`, `{classifier}`, `{logo}`), so the derived message
+renders to exactly what native concatenated. Entries get origin `derived` and `review: 'pending'`
+until the delegated review marks them `reviewed` (FR-005). English values of these keys are written
+into `en.ts` by hand to the same template (they must equal the derived English, checked). The age rule
+(`rules/age.ts`) switches from concatenation to `messages('result.age.range', {...})`; the display
+goldens prove en/es output is unchanged (Principle IV, no golden change).
+
+Rewrite-only joins get messages too, so no UI or core code builds a sentence (FR-015):
+`picker.premiumLabel` (`{name}, premium`), `a11y.result` (`{classifier}. {lines}`),
+`a11y.lineSeparator` (`. `), `permission.denied.bodyWithGallery` (replacing the UI concatenation in
+`PermissionScreens.tsx`). Result-line punctuation that native writes in code for every locale
+(`label: 45%`, face-shape `Slightly: Oval, Round (40%, 30%)`, hair-style `Label (45% A / 30% B)`)
+stays in the display rules as native does (A-9).
+
+**Rationale**: reproduces native output per locale (SC-001) while giving translators whole messages.
+
+**Alternatives considered**: hand-writing 50 age messages (unreviewable against native); keeping the
+concatenation (violates FR-015).
+
+## 4. Message format, placeholders and plurals (FR-014, FR-015, FR-030)
+
+**Decision**: a small ICU-MessageFormat subset in the core, `packages/core/src/i18n/message-format.ts`,
+without `Intl`:
+- `{name}` — a named placeholder; numbers are formatted with the locale's number format (§6);
+- `{name, plural, one {…} other {…}}` with `=0`/`=1` exact cases and `#` for the formatted number;
+  categories `zero one two few many other`; `other` required;
+- `'{'` style quoting is not needed (no native string contains braces; the checks forbid stray braces).
+
+`Messages` keeps its call signature and gains optional params: `(key, params?) => string`. Existing
+callers without params are unchanged. A parse failure is a check failure (FR-030), never a runtime
+crash: at runtime a broken message falls back to the parent/English value.
+
+**Plural rules** come from CLDR `supplemental/plurals.json` (§6) as rule strings in a generated table;
+`plural.ts` evaluates them for integer operands (`n`, `i`; `v = f = t = e = 0`), the only counts the
+app formats. CLDR's own `@integer` samples are the unit-test vectors for every shipped language.
+Today one message needs a plural: `settings.analysisTime.value` becomes
+`{n, plural, one {# second} other {# seconds}}` (English "1 seconds" was a latent defect).
+
+**Rationale**: the core must run in Node and Hermes identically (Principle II, FR-035); Hermes'
+`Intl.PluralRules` support differs by platform/build, and 003 already rejected `Intl` for numbers.
+
+**Alternatives considered**: `intl-messageformat`/FormatJS (depends on `Intl.PluralRules` and
+`Intl.NumberFormat`, needs polyfills that are large and still platform-dependent); `make-plural` at
+runtime (a dependency for ~150 lines we can test against CLDR samples directly); i18next plurals
+(suffix keys, `Intl` again).
+
+## 5. Locale tags, matching and fallback (FR-002, FR-008, FR-009)
+
+**Decision**: the core's `LOCALES` table (`packages/core/src/i18n/locale-data.ts`, generated by the
+import from the folder list, checked by Jest) lists 51 tags: `en` (source), the 49 native folders
+mapped to BCP-47 (`ar`, `ar-EG`, `fil`, `pcm`, `bg`, `bn`, `bs`, `ca`, `cs`, `de`, `el`, `en-AU`,
+`en-GB`, `en-US`, `es`, `et`, `fa`, `fi`, `fr`, `ha`, `hi`, `hr`, `hu`, `id` (`in`), `it`, `he`
+(`iw`), `ja`, `jv`, `ko`, `lt`, `lv`, `mt`, `nl`, `nb` (`no`), `pl`, `pt`, `ro`, `ru`, `sk`, `so`,
+`sq`, `sr`, `sv`, `sw`, `th`, `tr`, `uk`, `ur`, `vi`, `zh-Hant` (`zh`)), and `zh-Hans`. Each has
+direction, parent (`ar-EG`→`ar`, `en-*`→`en`), native folder, and `genderedForms` (computed, §9).
+
+`resolveLocale(preferred: readonly string[], platform: 'ios' | 'android')` in `locales.ts`:
+1. normalise each tag: case, `_`→`-`, legacy codes (`in`→`id`, `iw`→`he`, `no`→`nb`, `tl`→`fil`,
+   `ji`→`yi` ignored), Chinese script inference (`zh-CN`/`zh-SG`/`zh-Hans*` → `zh-Hans`;
+   `zh-TW`/`zh-HK`/`zh-MO`/`zh-Hant*` → `zh-Hant`; bare `zh` → `zh-Hans` on iOS, `zh-Hant` on
+   Android, spec Edge Cases);
+2. for each entry in order: exact supported tag → match; else language-only (`es-MX` → `es`,
+   `ar-SA` → `ar`, `pt-BR` → `pt`) → match; the first entry that matches wins (Basque then Spanish →
+   Spanish);
+3. nothing matches → `en`.
+
+Lookup fallback (FR-009): active table → parent table (if any) → `en`; never a raw key in production.
+`createMessages` keeps "key itself" only as a last resort that the checks make unreachable (every key
+has an English value, enforced by the `Record<AppMessageKey, string>` type).
+
+**Rationale**: matches iOS/Android's own resolution closely, honours the per-app language (it is the
+first entry the OS reports, §8) and keeps all logic in the core with Jest tests (FR-035).
+
+**Alternatives considered**: `Intl.Locale`/`Intl.getCanonicalLocales` (not in every Hermes build;
+legacy codes differ); expo-localization's `languageCode` only (loses `ar-EG`, `en-GB`, script).
+
+## 6. Number and percent formats from a pinned CLDR (FR-012, FR-013)
+
+**Decision**: `scripts/i18n/build-cldr.ts` reads the pinned devDependencies `cldr-core` 49.0.0 and
+`cldr-numbers-full` 49.0.0 and writes `packages/core/src/i18n/cldr-data.ts` (generated, committed)
+with, for each shipped language (and `en`): default numbering system digits, percent pattern (prefix,
+suffix, spacing characters exactly as CLDR has them, e.g. `fr` `#,##0 %` with U+202F), percent sign,
+minus sign, decimal and group symbols, grouping sizes, and the plural rule strings (§4). The header
+names the CLDR version. `formatPercent(value, locale)` keeps 003's half-even algorithm and only reads
+the pattern and digits from the table; new `formatNumber(n, locale, { maxFractionDigits })` formats
+ages, ranges, seconds and the line width (FR-013). Digits follow the locale's default numbering
+system everywhere: results, share images, accessibility labels, settings values (A-10).
+
+The en-US/es exception (spec Assumption "Percent reference"): a Jest check asserts that the CLDR
+table reproduces 003's recorded display goldens for `en` and `es`; if CLDR ever disagrees, an override
+in the table wins for those two locales, with the native value (none needed with CLDR 49: `en`
+`#,##0%`, `es` `#,##0 %` with U+00A0, as 003 shipped).
+
+Number **entry** (007's Settings dialogs) keeps Latin digits as typed and accepts `.`, the locale's
+decimal symbol, and Arabic-Indic/Extended digits, normalised by the core parser (A-11); the
+`decimal-separator.ts` adapter's `Intl` lookup is replaced by the table.
+
+**Rationale**: identical text on Node, iOS Hermes and Android Hermes; extends 003 §3 instead of
+replacing it.
+
+**Alternatives considered**: `Intl.NumberFormat` (platform divergence, half-expand rounding, 003 §3);
+hand-typed per-locale patterns (error-prone for 51 tags, unreviewable).
+
+## 7. Right-to-left layout (FR-016 to FR-019)
+
+**Decision**:
+- `expo-localization` 58.0.5 config plugin with `supportsRTL: true` (Android `supportsRtl`, iOS
+  RTL allowed).
+- Direction follows the **resolved app locale**, not the system (spec Assumption). At start-up
+  `src/adapters/locale/layout-direction.ts` compares `I18nManager.isRTL` with the resolved locale's
+  direction; if they differ it calls `I18nManager.allowRTL(rtl)` and `I18nManager.forceRTL(rtl)` and
+  reloads once with `reloadAppAsync()` from `expo`. A reload guard (a `preferences.json` key with the
+  attempt's target direction and process start time) stops a second reload if the platform still
+  disagrees; the app then logs locally and carries on with the platform direction (A-12).
+- Layout uses start/end everywhere (002 contract already requires it); RN mirrors `row`, margins and
+  `start`/`end` automatically under RTL.
+- Directional icons (back arrows, chevrons) flip with `transform: [{ scaleX: -1 }]` when RTL, through
+  one `DirectionalIcon` component; camera, gallery, crown, share and status icons never flip (FR-016).
+- The camera preview, the still image and the face-box overlay sit in a container with
+  `direction: 'ltr'` so their pixel coordinates (`left`) are not swapped by RTL (FR-019). Result
+  lines are a separate layer that follows the app direction: anchored bottom-end and
+  `textAlign: 'right'` with `writingDirection: 'rtl'` in RTL (FR-017).
+- Share images already support `direction: 'rtl'` (005 compose); the snapshot now takes the
+  resolved direction, and 005's `rtl` share reference is re-recorded with real Arabic catalogue
+  strings instead of 005's test-only strings (Principle IV call-out; A-13).
+- Bidi (FR-018): catalogue values are stored as translated; result lines are rendered as RTL
+  paragraphs so the Unicode bidi algorithm orders digits, `%` and Latin runs. CLDR's Arabic percent
+  sign already carries U+061C. Placeholders whose value is in another script (`{logo}` = FaceBreak,
+  `{classifier}`) are wrapped in FSI…PDI isolates by the formatter when the message's locale is RTL.
+
+**Rationale**: RN's I18nManager decides direction natively at start; forcing it from the resolved
+locale is the documented way to make the JS-chosen language decide. Separating the image layer from
+the text layer is the only way to mirror controls without mirroring pixels.
+
+**Alternatives considered**: relying on the system direction only (wrong when the first supported
+language differs from the system's first language, or for the test launch argument); mirroring with
+manual `flexDirection` swaps (every screen would carry direction logic).
+
+## 8. Per-app language and locale changes (FR-027 to FR-029, US5)
+
+**Decision**:
+- `app.config.ts` adds `['expo-localization', { supportsRTL: true, allowDynamicLocaleChangesAndroid:
+  true, supportedLocales: { ios: SHIPPED_LOCALE_TAGS, android: SHIPPED_LOCALE_TAGS } }]`, the list
+  imported from the core (`SHIPPED_LOCALE_TAGS`, the 51 tags, never pseudo-locales). The plugin writes
+  iOS `CFBundleLocalizations` and Android `res/xml/locales_config.xml` + `android:localeConfig`.
+- `app.config.ts` also sets Expo `locales` with one entry per tag: `NSCameraUsageDescription` from the
+  new catalogue key `permission.ios.cameraUsage` and `CFBundleDisplayName: 'FaceBreak'`, so iOS gets a
+  real `<tag>.lproj/InfoPlist.strings` per locale (the per-app list then shows exactly these) and the
+  camera prompt is localized.
+- A repo test (`tests/repo/locale-config.test.ts`) evaluates the config and asserts both lists equal
+  the core's list (FR-029); a prebuild check in the Android/iOS build steps asserts the generated
+  `locales_config.xml` and `Info.plist` do too.
+- Runtime: `src/adapters/locale/device-locales.ts` reads `getLocales()` (iOS: `Locale.preferred
+  Languages`, which already puts the per-app choice first; Android: `LocaleListCompat.getDefault()`,
+  which Android 13+ sets to the per-app locale) and subscribes through `useLocales()`. A root
+  `LocalizationProvider` re-resolves on change and on `AppState` `active`; screens read messages from
+  context, and the live pipeline gets `setLocalization()` so the next frame's lines use the new
+  language without resetting averages (spec Edge Cases). A direction change goes through §7's reload.
+- `allowDynamicLocaleChangesAndroid` stops Android recreating the activity on a locale change;
+  iOS kills the app when the per-app language changes, which the spec accepts.
+
+**Rationale**: the official Expo plugin covers both platforms from one list; generating the list from
+the core makes drift impossible (FR-029).
+
+**Alternatives considered**: a custom config plugin (duplicates expo-localization 58's options);
+an in-app picker (spec Assumption: none).
+
+## 9. Gendered strings (FR-020, FR-021, US6)
+
+**Decision**: no new mechanism. The 45 `_masculine`/`_feminine` pairs are ordinary `result.*` keys
+imported for every locale; `isGenderedTable` (003) now runs over every table, and the build writes the
+resulting list into `locale-data.ts` (`genderedForms: true` for the locales where any pair differs,
+expected 37 of 49 native folders plus `zh-Hans` if its conversion keeps a difference). A Jest check
+asserts the computed list equals the generated field, and that in every non-gendered locale the
+feminine and masculine outputs are identical (US6 AC2). 003 A-6's deferred work is done here:
+`displayGoldenCases` produces core-generated feminine/masculine display goldens for each gendered
+locale (`golden/display/locales/<tag>.json`), reviewed by sampling under "Delegated reviews".
+
+**Rationale**: 003 built the selection and lookup; 008 only supplies the strings.
+
+## 10. Pseudo-locales (FR-032, US7 AC4)
+
+**Decision**: `pseudoLocalize(text, mode)` in `packages/core/src/i18n/pseudo.ts` (pure, tested):
+- `accented` (`en-XA`): each ASCII letter → an accented look-alike (Android's en-XA map), placeholders
+  and `#` left intact, text wrapped in `[` … `]`, then padded with `one two three …` words to at least
+  `ceil(1.4 × length)` and at least length + 4 characters (expansion ≥ 40 %);
+- `bidi` (`ar-XB`): the same text wrapped in U+202E … U+202C (right-to-left override) inside `[`…`]`,
+  with direction `rtl`.
+The tags and the two `LocaleDefinition`s (format locale `en`, direction `ltr`/`rtl`) live only in
+`src/testing/pseudo-locales.ts` with the marker `FACEBREAK_PSEUDO_LOCALE`; the production stub has no
+pseudo-locale. A new release-guard surface `pseudo-locales` lists the marker plus the strings `en-XA`
+and `ar-XB` (FR-032), so a production bundle containing either fails `release-guard`.
+
+**Rationale**: Android's standard tags and scheme, reproduced in JS so both platforms behave the same
+and the core can test it; the `src/testing/` swap is the existing mechanism for test-only code.
+
+**Alternatives considered**: Android's built-in pseudo-locales (`pseudoLocalesEnabled`) (Android only,
+and our strings are not Android resources).
+
+## 11. Automated checks (FR-030, FR-031, FR-034)
+
+**Decision**:
+- **Catalogue Jest suite** `packages/core/src/i18n/catalogue.check.test.ts` (runs in the normal Jest
+  gate, reads the records through a tiny loader in `scripts/i18n/records.ts`; the core test imports
+  only JSON, no `fs` in core code):
+  missing key without fallback mark; extra key; empty value; placeholder set ≠ English (names and
+  kinds, plural vs plain); plural message missing a category its language requires (CLDR) or with an
+  unknown one; unparsable message; `FaceBreak` present in English but missing or altered in the
+  translation (FR-011); generated tables out of date; native-origin entry not equal to its native
+  evidence after decoding (SC-001); derived entry not equal to its template over the native fragments;
+  `machine` entries not `reviewed`; per-locale count of values identical to English without an
+  `identicalToEnglish` mark, written to `artifacts/i18n-report.json` and asserted 0 for pcm, fil, ha,
+  mt (FR-026, SC-004) and for every locale at release (SC-002). Every failure names locale, key and
+  (for placeholders) the placeholder.
+- **Import tests** on a fixture native tree (`scripts/i18n/__fixtures__/native`, extended with a
+  regional folder, a `b+` folder, a retired string and a conflict case): determinism (run twice,
+  byte-identical, SC-003), conflict exit code and report, unmapped-string failure.
+- **Lint rule** `facebreak/no-literal-ui-text` in a local ESLint plugin (`eslint-rules/`), on
+  `app/**` and `src/**/*.tsx` except `src/testing/**` and tests: flags JSX text containing a letter,
+  string literals (and template literals with text) in `accessibilityLabel`, `accessibilityHint`,
+  `aria-label`, `title`, `placeholder`, `label`, `headerTitle`, and the message arguments of
+  `Alert.alert`, `ToastAndroid.show` and `AccessibilityInfo.announceForAccessibility`; and
+  `{error.message}`/`String(error)` rendered in JSX (FR-024). Allow list:
+  `eslint-rules/ui-text-allow.json` (`FaceBreak`, punctuation-only strings). Tested with ESLint's
+  `RuleTester` under Jest.
+- **Release guard**: the `pseudo-locales` surface (§10).
+- **Maestro**: §12 flows join the device lanes (FR-033, FR-034).
+
+**Alternatives considered**: `eslint-plugin-i18next`'s `no-literal-string` (too noisy for RN props
+and not aware of our allow list; a 100-line local rule is easier to test); a separate verify check for
+the catalogue (Jest already runs in every gate tier).
+
+## 12. Translation workflow for new strings and weak locales (FR-022 to FR-025)
+
+**Decision**:
+- "Machine translation" is produced by the coding agent itself (no paid or keyed translation service:
+  nothing costs money or needs a credential), in batches, through `npm run i18n:apply -- <batch.json>`
+  which writes values with origin `machine`, `review: 'pending'` and a batch id. The delegated review
+  (constitution "Delegated reviews") checks each batch and flips `review` to `reviewed`, recorded in
+  "Delegated reviews" below.
+- **Glossary** `i18n/glossary.json`, generated by `npm run i18n:glossary` from the imported native
+  translations: per locale, the eleven classifier names, "Premium", "Free", "Settings", "Share",
+  "Live Video", "Photo Analysis" and the brand rule (`FaceBreak` never translated). Batches must use
+  these terms; the check asserts the classifier name appears verbatim where English uses it inside a
+  message (for example `premium.description.free` names Ancestry and Character Flaws).
+- Tone: playful where the English is playful (premium descriptions, settings summaries); plain and
+  precise for permissions, purchases, privacy and errors.
+- **Weak locales** (FR-025): `npm run i18n:status` lists, per locale, entries identical to English.
+  Each is either re-translated (origin `machine`) or marked `identicalToEnglish` with a reason
+  (`loanword`, `proper noun`, `number/punctuation`) under the delegated review. Native-origin entries
+  replaced this way are excluded from the SC-001 equality check and reported by origin (A-2).
+- **Simplified Chinese**: `npm run i18n:import` also writes `zh-Hans` by converting every `zh-Hant`
+  native value with `opencc-js` 1.4.2 (`tw` → `cn`, pinned devDependency), origin `derived`
+  (`opencc tw→cn` evidence), then the same machine-translation review pass fixes vocabulary that
+  differs between regions (e.g. 软件/軟體-type pairs) and marks entries `reviewed`.
+- **Privacy notice**: translated like other strings; a new key `privacy.translationNote` ("This
+  translation is provided for convenience. If it differs from the English notice, the English notice
+  applies.") shows in every non-English locale (spec Assumption). Not legal sign-off (A-1).
+
+**Rationale**: satisfies FR-023's origin tracking and review with no cost or credential, and keeps
+weak-locale progress measurable (FR-026).
+
 ## Assumptions
 
 Decisions taken unattended during `/speckit-clarify` (session 2026-12-19); each is also recorded in
@@ -18,6 +364,93 @@ spec.md § Clarifications.
   applied without `Intl` (extends 003 research §3 from en/es to every shipped locale).
 - **A-5 Pseudo-locale tags**: `en-XA` (LTR) and `ar-XB` (RTL), Android's standard tags, used on both
   platforms in development and test builds only.
+
+Decisions taken unattended during `/speckit-plan`:
+
+- **A-6 English stays in `en.ts`** (FR-001). The feature specs own English wording and already edit
+  `en.ts`; only non-English locales move to record files (§1). The English "record" for checks is
+  `EN_MESSAGES`.
+- **A-7 "Superseded" native strings are exclusions, not gaps** (FR-004, SC-001). About 40 native
+  strings belong to surfaces the rewrite replaced with new, separately reviewed English (native
+  exception toasts such as `failed_to_start_camera_source_exception`, `low_storage_error`,
+  `download_error`, `pref_title_segmentation_raw_size_mask`, `name_still_image_activity`,
+  `premium_status_description_premium_pending` with its pay.google.com advice, `message_premium_purchased`
+  with the order ID). Showing their translations under the new keys would show text that means
+  something else. They are listed in the native map as `exclude: 'superseded'` with the replacing key
+  or spec; the import report counts them separately from `retired`. SC-001 is measured as: every
+  native string is imported, derived, retired or superseded (100 % accounted), and every imported or
+  derived entry equals native. A native string whose meaning the rewrite keeps with only cosmetic
+  English changes (007's settings labels, "Send to…", "Failed to share image", "Purchase canceled.")
+  is mapped (`key`), with `englishDiffers: true` and a delegated review note, as 007 A-23 already did
+  for Spanish.
+- **A-8 Locale count**: 51 tags ship: `en`, the 49 native folders (including `en-AU`, `en-GB`,
+  `en-US`) and `zh-Hans`. "50 locales" in the spec counts the 49 plus Simplified Chinese besides
+  English. System per-app lists therefore show 51 entries (SC-008: not lower than native).
+- **A-9 Result-line punctuation stays in the display rules.** Native builds `label: 45%`, the face-shape
+  group lines and the hair-style compound line with code punctuation in every locale, and the display
+  goldens pin that output. FR-015 targets sentences; these are data lines whose order the translators
+  never controlled natively. Converting them would change native output in every locale, which SC-001
+  forbids. Only the word-bearing sentences (age, share header) become messages (§3).
+- **A-10 Digits follow CLDR's default numbering system everywhere** (FR-013, Edge Cases). Native
+  formatted ages with Kotlin string concatenation (Latin digits) but percentages with ICU (native
+  digits, e.g. Arabic-Indic in `ar`). The spec requires one consistent system, so ages and ranges in
+  `ar`, `ar-EG`, `fa`, `bn` (and any locale CLDR defaults to non-Latin digits) now use the same digits
+  as the percentages. The words and their order still equal native (SC-001 compares catalogue values,
+  which hold placeholders, not digits).
+- **A-11 Number entry accepts every digit form.** 007's numeric dialogs prefill with Latin digits and
+  accept Latin, Arabic-Indic and Extended Arabic-Indic digits plus `.` and the locale decimal symbol
+  (`٫` in Arabic), so a user can type on any keyboard. Displayed values (summaries) use locale digits.
+- **A-12 One reload to apply direction.** When the resolved language's direction differs from the
+  platform's, the app restarts its JS once on that launch (`reloadAppAsync`). This happens only when
+  the language changes direction (first launch in an RTL language, a per-app language switch, a test
+  launch argument). A guard prevents loops; if the platform still disagrees, layout follows the
+  platform and text follows the language, logged locally.
+- **A-13 005's `rtl` share reference is re-recorded** with real Arabic catalogue text and Arabic digits
+  instead of 005's fixed test strings (005 A-16), and A-39's iOS Arabic-tail spacing is re-checked
+  against it. This is an intentional golden change, called out in the pull request (Principle IV).
+- **A-14 Test-build locale override**: the `locale` launch argument (003) accepts every shipped tag
+  plus `en-XA` and `ar-XB` in test builds and replaces the device list; production ignores it (the
+  stub returns no override). US5 flows do not use it: they set the real per-app language (§ flows in
+  [contracts/test-launch.md](contracts/test-launch.md)).
+- **A-15 Italian on-device gender check uses Emotions if no Character fixture qualifies.** 003 A-31
+  found no fixture with Character references and a clear Female margin. The US6 flow uses the
+  fixture `emotions/pipeline-01` (clear Female) and the gendered Emotions wording in Italian if the
+  implement stage confirms the same gap; the Character feminine labels are covered for every locale by
+  §9's Jest goldens.
+- **A-16 iOS camera prompt is localized.** `NSCameraUsageDescription` comes from the new key
+  `permission.ios.cameraUsage` per locale via Expo `locales` (§8). English keeps 002's reviewed text.
+- **A-17 Clipping (SC-007) is checked three ways.** Maestro cannot measure ellipsis: the pseudo flow
+  asserts each covered control's full pseudo text including the closing `]` is visible; a lint rule
+  forbids `numberOfLines` on catalogue text unless the line carries
+  `// i18n-clip-ok: <reason>`; and the flow saves screenshots as CI artifacts, inspected under the
+  delegated review for the pull request.
+- **A-18 Device flows are seven** (FR-033 and the stories' Independent Tests): `locale-japanese`
+  (US1, also Premium and Settings), `locale-arabic` (US2, FR-033), `locale-pseudo` (`en-XA`, US7 AC4),
+  `locale-portuguese-permission` (US3 AC1), `locale-korean-share-failure` (US4), `locale-hebrew-per-app`
+  (US5) and `locale-italian-gender` (US6). German Premium/Privacy/About (US3 AC2), Swahili fallback
+  (US3 AC3) and `ar-XB` mirroring are Jest render tests; the Arabic flow covers device mirroring. If
+  the Android lane exceeds 001 SC-003's 30-minute budget, the flows go into a third shard as 005 A-40
+  did, rather than being dropped.
+- **A-19 CLDR 49.0.0** (`cldr-core`, `cldr-numbers-full`, latest on npm at planning time) and
+  **opencc-js 1.4.2** are pinned devDependencies used only by generators; no new runtime dependency
+  except `expo-localization` 58.0.5 (the SDK 58 line).
+- **A-20 Retired strings**: `failed_to_obtain_consent`, `failed_to_load_consent_form`,
+  `pref_privacy_analytics_*`, `pref_privacy_personalized_ads_*`, `pref_gdpr_*`,
+  `message_usage_data_collection_*`, `message_personalized_ads_*`, `message_current_settings`
+  (consent summary toast) are `exclude: 'retired'`. `pref_category_privacy` and
+  `pref_privacy_in_app_reviews_*` stay mapped (007 kept a Privacy group and the review switch).
+- **A-21 Store listing and Play product text** remain a release task (spec Assumption); nothing in
+  this plan touches them, so no maintainer action is needed for 008.
+- **A-22 Production switches language only when the catalogue is complete.** The completeness,
+  review and weak-locale catalogue rules (contracts/checks.md C1, C10, C11) are introduced in the
+  commit that completes the last translation batch; until then production keeps 003's English-only
+  stub. No check is relaxed and no placeholder `fallback` marks are used as a stop-gap; the pull
+  request cannot leave draft before all rules run green (plan § Implementation notes).
+- **A-23 Native map wording differences** are reviewed per entry. Where the rewrite's English for a
+  mapped key differs only cosmetically from the native English (capitalisation, "Box" vs
+  "Rectangle", an added word), the native translation is kept if it still says what the English says;
+  otherwise the name becomes `superseded` and the key is machine translated. The decision for each
+  `englishDiffers` entry is logged in "Delegated reviews".
 
 ## Delegated reviews
 
