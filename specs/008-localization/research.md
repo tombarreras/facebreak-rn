@@ -630,6 +630,18 @@ Decisions taken unattended during `/speckit-tasks`:
   the `-AppleLanguages (he)` launch argument sets the language whatever the stored preferences; the
   flow asserts nothing that depends on stored app data there. The repo test expects
   `clearState: false` for device-setup flows and `true` for every other flow, as before.
+- **A-53 The Android harness closes another app's "isn't responding" dialog before each attempt
+  (CI finding).** In run 50624868721, android (1) ran out of its 30 minutes because a "Pixel Launcher
+  isn't responding" dialog covered the app in every flow from the second on (the same as 006 run
+  50531580166). 006 A-44's `hide_error_dialogs` plus a configuration change did not prevent it.
+  Before every flow attempt the Android driver now reads `dumpsys window windows` and, for each
+  "Application Not Responding: <process>" window of an app other than the test app, runs
+  `am force-stop` on it; the system removes the dialog with the process. A dialog for the test app
+  itself is left, so a real hang of the app still fails its flow. No flow or assertion changed.
+- **A-54 Three Android e2e shards (CI finding).** With 008's flows the two shards that passed took
+  24-26 minutes (runs 50612748334, 50624868721), so one retry or a slow runner crossed the 30-minute
+  limit (001 SC-003). `ci.yml` now runs three shards (`FACEBREAK_E2E_SHARD: k/3`); shard 1's
+  artifact keeps the name `verify-android`, shards 2 and 3 add `-2` and `-3`.
 
 ## Delegated reviews
 

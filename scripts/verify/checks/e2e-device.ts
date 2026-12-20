@@ -19,6 +19,8 @@ export interface E2eDriver {
   startRecording(attemptDir: string): Recording;
   /** Called once before a flow's retry, e.g. to wait for a device that went offline (010 A-38). */
   beforeRetry?(): Promise<void>;
+  /** Called before every flow attempt, e.g. to clear a system dialog covering the app (008 A-53). */
+  beforeAttempt?(): Promise<void>;
   /** Environment for maestro (for example ANDROID_SERIAL). */
   readonly maestroEnv?: NodeJS.ProcessEnv;
   /** The device's memory page size in bytes (`getconf PAGE_SIZE`), or undefined if unreadable. */
@@ -165,6 +167,7 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
         run: (command, args, runOptions) => ctx.run(command, args, { ...runOptions, shell: process.platform === 'win32', env: { ...ctx.env, ...driver.maestroEnv } }),
         startRecording: (dir) => driver.startRecording(dir),
         ...(driver.beforeRetry ? { beforeRetry: () => driver.beforeRetry?.() ?? Promise.resolve() } : {}),
+        ...(driver.beforeAttempt ? { beforeAttempt: () => driver.beforeAttempt?.() ?? Promise.resolve() } : {}),
         timeoutMs: flowTimeoutMs(platform),
         ...(extraArgs.length > 0 ? { extraArgs } : {}),
       };

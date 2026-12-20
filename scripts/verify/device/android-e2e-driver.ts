@@ -36,6 +36,7 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
       ctx.log(`[${ctx.id}] 1-minute load before the first flow: ${readings.length > 0 ? readings.join(', ') : 'unreadable'}\n`);
     },
     beforeRetry: () => device.recover(),
+    beforeAttempt: () => closeOtherAppsNotResponding(device, ctx),
     pageSize: async () => {
       const result = await device.adbRun(['shell', 'getconf', 'PAGE_SIZE'], { timeoutMs: 30_000 });
       const value = Number(result.output.trim().split(/\s+/).at(-1));
@@ -78,4 +79,24 @@ async function applyHideErrorDialogs(device: AndroidDevice, ctx: CheckContext): 
   const dump = await device.adbRun(['shell', 'dumpsys', 'activity'], { timeoutMs: 30_000 });
   const flag = /mShowDialogs=(\w+)/.exec(dump.output)?.[1] ?? 'unreadable';
   ctx.log(`[${ctx.id}] system error dialogs: mShowDialogs=${flag} (night mode ${original ?? 'unreadable'} restored)\n`);
+}
+
+/** The window title of Android's "isn't responding" dialog: `Application Not Responding: <process>`. */
+const NOT_RESPONDING = /Application Not Responding: ([\w.:]+)/g;
+
+/**
+ * Closes an "isn't responding" dialog that another app (in CI, the Pixel Launcher) left over the
+ * test app, by stopping that app: the system removes the dialog when its process goes. In runs
+ * 50531580166 and 50624868721 such a dialog covered every later flow; hide_error_dialogs did not
+ * prevent it (008 A-53). A dialog for the test app itself is left alone, so its flow still fails.
+ */
+export async function closeOtherAppsNotResponding(device: Pick<AndroidDevice, 'adbRun'>, ctx: Pick<CheckContext, 'id' | 'log'>): Promise<void> {
+  const windows = await device.adbRun(['shell', 'dumpsys', 'window', 'windows'], { timeoutMs: 30_000 });
+  const processes = new Set([...windows.output.matchAll(NOT_RESPONDING)].map((m) => m[1] ?? ''));
+  for (const process of processes) {
+    const pkg = process.split(':')[0] ?? '';
+    if (pkg === '' || pkg === TEST_PACKAGE) continue;
+    ctx.log(`[${ctx.id}] closing the "isn't responding" dialog of ${process} (am force-stop ${pkg})\n`);
+    await device.adbRun(['shell', 'am', 'force-stop', pkg], { timeoutMs: 30_000 });
+  }
 }

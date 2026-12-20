@@ -228,9 +228,10 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
-  # 005 A-40: two shards, each on its own emulator, so each job stays under 30 minutes (001 SC-003).
-  # Both run every golden check; shard k runs every other e2e flow from the k-th. The gate reads the
-  # combined result: a failure in either shard fails the android job.
+  # 005 A-40: shards, each on its own emulator, so each job stays under 30 minutes (001 SC-003).
+  # 008 A-54: three since 008's flows took two shards to 24-26 minutes, so one retry ran out of time.
+  # Every shard runs every golden check; shard k of n runs every n-th e2e flow from the k-th. The gate
+  # reads the combined result: a failure in any shard fails the android job.
   android:
     needs: android-build
     runs-on: ubuntu-24.04
@@ -238,7 +239,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The emulator's userdata partition needs ~7.4 GB. Remove preinstalled toolchains this job
@@ -295,16 +296,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           script: npm run verify -- --job android
         env:
-          FACEBREAK_E2E_SHARD: ${{ matrix.shard }}/2
+          FACEBREAK_E2E_SHARD: ${{ matrix.shard }}/3
       - name: Step summary
         if: always()
         run: node scripts/ci/step-summary.ts android
-      # Shard 1 keeps the name verify-android (README, golden:record-share); shard 2 adds -2.
+      # Shard 1 keeps the name verify-android (README, golden:record-share); shard k adds -k.
       - name: Upload verify-android
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: verify-android${{ matrix.shard == 2 && '-2' || '' }}
+          name: verify-android${{ matrix.shard != 1 && format('-{0}', matrix.shard) || '' }}
           path: |
             artifacts/verify/
             artifacts/golden/android/

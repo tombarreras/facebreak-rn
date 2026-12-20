@@ -52,6 +52,21 @@ describe('runFlow', () => {
     expect(events).toEqual(['maestro', 'beforeRetry', 'maestro']);
   });
 
+  it('calls beforeAttempt before every attempt, after beforeRetry (008 A-53)', async () => {
+    const events: string[] = [];
+    const { d } = deps([{ exitCode: 1, output: 'Assert that id: main-screen is visible... FAILED' }, {}]);
+    await runFlow('e2e/flows/smoke.yaml', platformDir, {
+      ...d,
+      run: (c, a, o) => {
+        events.push('maestro');
+        return d.run(c, a, o);
+      },
+      beforeRetry: () => Promise.resolve(void events.push('beforeRetry')),
+      beforeAttempt: () => Promise.resolve(void events.push('beforeAttempt')),
+    });
+    expect(events).toEqual(['beforeAttempt', 'maestro', 'beforeRetry', 'beforeAttempt', 'maestro']);
+  });
+
   it('runs maestro test <flow> --test-output-dir artifacts/e2e/<platform>/<flow>/attempt-<n>/ with a 3-minute limit', async () => {
     const { d, calls, recordings } = deps([{}]);
     const outcome = await runFlow('e2e/flows/smoke.yaml', platformDir, d);
