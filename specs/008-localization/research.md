@@ -462,9 +462,22 @@ Decisions taken unattended during `/speckit-tasks`:
   its `RuleTester` test in `eslint-rules/`, which no Jest project collected; `jest.config.ts` gains that
   root (tasks T003) rather than moving the rule under `scripts/`.
 - **A-26 Release-only catalogue rules are written early, enabled late.** C1, C10 and C11 are written
-  first in a separate test file that the gate does not yet collect (tasks T073), checked to fail, and
-  moved into the gate-run catalogue suite in the commit that finishes the last translation batch and
-  switches production off the English stub (T085), per A-22. This is test-first, not a relaxed check.
+  first as pure functions in `scripts/i18n/release-rules.ts` with a gate-run unit test on fixture
+  records (tasks T073); `i18n:status` prints their current violations. The gate-run cases that apply
+  them to the real records are added to the catalogue suite in the commit that finishes the last
+  translation batch and switches production off the English stub (T085), per A-22. This is
+  test-first, not a relaxed check. (Revised during `/speckit-analyze`: the first wording put the
+  rules in `packages/core/src/i18n/catalogue.release.test.ts`, which the `core` Jest project's
+  `packages/core/**/*.test.ts` pattern does collect, so it would have failed the gate or needed
+  skipping.)
+- **A-28 T085 runs after US4 and US7.** (Added during `/speckit-analyze`.) The errors audit (T089)
+  and the lint fixes (T105) can add keys, and C1/C10 cannot pass until those keys have reviewed
+  translations. T085 therefore sits in its own Phase 8b after US7, keeps its ID, and starts with a
+  follow-up batch for those keys (A-27). This matches plan § Implementation notes, where the lint and
+  errors step (6) precedes the translation completion step (7).
+- **A-29 Native name evidence list.** (Added during `/speckit-analyze`.) The native-map test must
+  check all 459 native names in CI, where the native checkout is absent, so `i18n:import` also writes
+  `i18n/native-names.json` (sorted names and the native commit), committed and read by the test.
 - **A-27 Translation batches by script group.** New-key translation runs in five batches (European
   Latin; Cyrillic and Greek; RTL; Asian scripts; African, Pidgin, Filipino and Maltese with the
   weak-locale pass), then an identical-to-English pass and the zh-Hans pass, each logged separately

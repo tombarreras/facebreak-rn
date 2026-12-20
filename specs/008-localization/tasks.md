@@ -32,7 +32,8 @@ RTL), US3 (P1, new strings translated), US4 (P2, errors), US5 (P2, per-app langu
 re-import and checks), US6 (P3, gendered wording). The core i18n primitives, the importer, the
 records, the generated tables and the import-data catalogue rules are Foundational because every story
 reads them. Per research A-22, the completeness, review and weak-locale rules (contracts/checks.md C1,
-C10, C11) and the production switch from 003's English-only stub land together in US3's last task.
+C10, C11) and the production switch from 003's English-only stub land together in US3's last task, T085,
+which sits in Phase 8b after US4 and US7 because their errors audit and lint fixes can add keys.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -88,7 +89,7 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - [ ] T012 [P] Extend `packages/core/src/i18n/locales.test.ts` with every vector in contracts/localization-core.md § Matching (`resolveLocale` and `normalizeTag` on `ios` and `android`, Basque→Spanish, legacy codes, all Chinese variants, bare `zh` per platform, `[]`→`en`), `messagesFor('ar-EG')` parent fallback, `localizationFor(tag)` fields (data-model.md `Localization.tag`, `Localization.formatLocale`, `Localization.direction`, `Localization.genderedLocale`) (FR-008, FR-009, US1 AC4–5)
 - [ ] T013 [P] Move `scripts/i18n/import-display.test.ts` decoder cases to `scripts/i18n/android-strings.test.ts` unchanged (aapt whitespace/quotes, `\'` `\"` `\n` `\@` `\uXXXX`, entities, comments dropped, markup rejected) (spec Edge Cases; existing tests moved, not weakened)
 - [ ] T014 [P] Extend the fixture tree `scripts/i18n/__fixtures__/native/app/src/main/res/` with `values-ar-rEG`, `values-b+fil`, `values-in`, `values-iw`, `values-no`, `values-zh`, `values-ja` (different word order for the age fragments), a retired string, a `translatable="false"` string, an unmapped-name variant tree and a conflict-case record seed
-- [ ] T015 [P] Write `scripts/i18n/native-map.test.ts`: every translatable name in the real native `values/strings.xml` (read from the committed evidence list, not the checkout) has a mapping; every `key` target is in `MESSAGE_KEYS`; no two names map to one key; every `COMBINED` fragment is a `fragment` mapping; `FOLDER_TAGS` covers the 49 folders (data-model.md `NativeMapping.kind`, `NativeMapping.reason`, `NativeMapping.englishDiffers`)
+- [ ] T015 [P] Write `scripts/i18n/native-map.test.ts`: every translatable name in the real native `values/strings.xml` has a mapping, read from the committed evidence list `i18n/native-names.json` (sorted translatable names plus the native commit, written by `i18n:import` in T029/T030; the test also asserts it holds exactly 459 names), never from the native checkout, which CI does not have; every data-model.md `NativeMapping.key` target is in `MESSAGE_KEYS` and no two names map to one `NativeMapping.key`; every `COMBINED` fragment is a `fragment` mapping whose data-model.md `NativeMapping.usedBy` lists that combined key; `FOLDER_TAGS` covers the 49 folders (data-model.md `NativeMapping.kind`, `NativeMapping.reason`, `NativeMapping.englishDiffers`)
 - [ ] T016 [P] Write `scripts/i18n/import.test.ts` on the fixture tree: folder→tag mapping for `b+fil`, `in`, `iw`, `no`, `ar-rEG`, `zh` (FR-002); unknown folder or unmapped name → exit 2, nothing written (FR-004); retired never written; `translatable="false"` skipped; escapes resolved, comments dropped; `COMBINED` derivation in `ja` order (FR-005); entries get data-model.md `TranslationRecord.origin` `native`/`derived`, `TranslationRecord.native` evidence and `TranslationRecord.review` `pending` for derived; existing `machine`/`human` entry kept with `TranslationRecord.replacedNative`, changed evidence → `CONFLICT <tag> <key>: …` line and exit 1 with everything else written (FR-007); zh-Hans entries `derived` with `TranslationRecord.derivedFrom` `opencc tw→cn`; run twice into a temp copy → byte-identical (SC-003)
 - [ ] T017 [P] Write `scripts/i18n/records.test.ts` and `scripts/i18n/build.test.ts`: record loader validates data-model.md § Translation record rules (`TranslationRecord.value`/`TranslationRecord.fallback` exclusive, `TranslationRecord.review` required for `machine`/`derived`, sorted keys, unknown keys fail); `build` writes sorted `tables/<tag>.ts` with a "generated" header, omits `fallback` entries, writes `locale-data.ts` with data-model.md `LocaleDefinition.tag`, `LocaleDefinition.nativeFolder`, `LocaleDefinition.direction`, `LocaleDefinition.parent`, `LocaleDefinition.language`, `LocaleDefinition.genderedForms` (computed with `isGenderedTable`); exit 2 on an invalid record
 - [ ] T018 [P] Write `packages/core/src/i18n/catalogue.check.test.ts` with rules C2–C9 and C12–C16 of contracts/checks.md (messages start `<tag> <key>:`): extra key, empty value, placeholder diff, plural categories vs `requiredCategories`, unparsable message, `FaceBreak` brand (FR-011), generated tables/`locale-data.ts` fresh, native/derived equality with evidence (SC-001, data-model.md `TranslationRecord.native`), `genderedForms` and non-gendered identical output (FR-021), `SHIPPED_LOCALE_TAGS` = folders + `en` + `zh-Hans` (FR-002), CLDR coverage and en/es percent goldens (FR-012), exception-like text (FR-024), `pseudoLocalize` placeholders and ≥ 40 % expansion (FR-032); plus `scripts/i18n/records.check.test.ts` running the record-side rules (C9 evidence) over `i18n/locales/*.json`
@@ -105,7 +106,7 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - [ ] T026 Move the decoder from `scripts/i18n/import-display.ts` to `scripts/i18n/android-strings.ts` (`parseStringsXml`, `decodeAndroidString`, `decodeXmlEntities`) (makes T013 pass)
 - [ ] T027 Write `scripts/i18n/native-map.ts` (`NATIVE_MAP` classifying all 459 translatable names as `key`/`fragment`/`exclude` per contracts/strings.md § Native mapping summary and research A-7, A-20, A-23; `COMBINED` templates from research §3; `FOLDER_TAGS`); record the map review (every `englishDiffers` and `superseded` decision) in `specs/008-localization/research.md` § Delegated reviews (makes T015 pass)
 - [ ] T028 Implement `scripts/i18n/records.ts` (types and loader per data-model.md `TranslationRecord.*`) and `scripts/i18n/build.ts` (tables, `tables/index.ts`, `locale-data.ts`) (makes T017 pass)
-- [ ] T029 Implement `scripts/i18n/import.ts` per contracts/import-and-records.md § Import algorithm (steps 1–8, conflict line format, opencc `tw`→`cn` for zh-Hans) (makes T016 pass)
+- [ ] T029 Implement `scripts/i18n/import.ts` per contracts/import-and-records.md § Import algorithm (steps 1–8, conflict line format, opencc `tw`→`cn` for zh-Hans), also writing the evidence list `i18n/native-names.json` (sorted translatable names of the native `values/strings.xml` and the native commit, deterministic) used by T015 (makes T016 pass)
 - [ ] T030 Remove `scripts/i18n/import-display.ts`, its test (cases moved in T013) and the `i18n:import-display` script; run `npm run i18n:import -- --native C:/projects/tombarreras/facebreak` to write the 50 `i18n/locales/*.json`, regenerate `packages/core/src/i18n/en-results.ts` (byte-identical) and the tables; fold `es-results.ts` and `ES_SETTINGS` into `i18n/locales/es.json` and delete `packages/core/src/i18n/es-results.ts`; run the import again and confirm `git status --porcelain i18n packages/core/src/i18n` is empty (SC-003, quickstart §2)
 - [ ] T031 Change `packages/core/src/i18n/locales.ts`: `AppLocale` = `LocaleTag`, `resolveLocale`, `normalizeTag`, `messagesFor(tag, overrides?)`, `localizationFor(tag | definition)`, `isGenderedLocale` reading `LOCALES` (makes T012 pass); widen every `'en' | 'es'` switch that fails `tsc` (`packages/core/src/golden/` display cases included) without changing behaviour
 - [ ] T032 Implement the rest of the core catalogue rules so T018 passes on the imported data (fix data or code, never the rule); run `npx jest packages/core/src/i18n scripts/i18n` and `npm run verify:fast`
@@ -194,7 +195,7 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - [ ] T070 [P] [US3] Extend `src/ui/live/permission-screens.test.tsx`: the denied message uses `permission.denied.bodyWithGallery` (no concatenation) and renders in `pt`; extend `src/ui/settings/privacy-screen.test.tsx`: `privacy.translationNote` shown above the sections when the tag is not `en*`, absent in `en`, `en-GB`
 - [ ] T071 [P] [US3] Add `src/ui/localization/translated-screens.test.tsx`: under `de`, the Privacy, About, Licenses and Premium (with Restore Purchases) screens render only values from the `de` table (no English value of a key that `de` translates) (US3 AC2); under `sw` with a test table marking one key `fallback`, the English text renders, never the key or an empty string (US3 AC3)
 - [ ] T072 [P] [US3] Register `locale-portuguese-permission` in `tests/repo/e2e-flows.test.ts` (both platforms; asserted text equals the generated `pt` table)
-- [ ] T073 [P] [US3] Write (not yet enabled; enabled in T085) rules C1, C10 and C11 of contracts/checks.md as `packages/core/src/i18n/catalogue.release.test.ts` cases with failure messages naming locale and key, and C11 naming pcm/fil/ha/mt (FR-010, FR-023, FR-025, FR-026, SC-002, SC-004); verify locally that they fail on the current records
+- [ ] T073 [P] [US3] Write rules C1, C10 and C11 of contracts/checks.md as pure functions in `scripts/i18n/release-rules.ts` (`releaseRuleViolations(records, tables)` returning messages that name locale and key, and for C11 pcm/fil/ha/mt) with their own gate-run test `scripts/i18n/release-rules.test.ts` on fixture records (a complete fixture passes; a missing key, an unreviewed `machine` entry and an unmarked identical-to-English entry each produce the expected message) (FR-010, FR-023, FR-025, FR-026, SC-002, SC-004); make `npm run i18n:status` print the current violations and confirm they are reported on the current records. Do not create a `*.test.ts` that asserts the real records are complete before T085: every `packages/core/**/*.test.ts` and `scripts/**/*.test.ts` file is collected by the gate (jest.config.ts), so such a file would either break the gate or need skipping (research A-26)
 
 ### Implementation
 
@@ -209,10 +210,9 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - [ ] T082 [US3] Translation batch E (sw, so, ha, pcm, fil, mt) plus the weak-locale pass (FR-025): for every pcm/fil/ha/mt entry identical to English, re-translate (origin `machine`, native evidence kept in data-model.md `TranslationRecord.replacedNative`) or mark data-model.md `TranslationRecord.identicalToEnglish` with a contracts/strings.md reason; run `npm run i18n:status` until pcm/fil/ha/mt report 0 unmarked (SC-004); log each decision class in § Delegated reviews
 - [ ] T083 [US3] Identical-to-English pass for every other locale (loanwords, proper nouns, numbers) and regional English (`en-AU`, `en-GB`, `en-US` values only where a regional spelling differs, contracts/strings.md); log in § Delegated reviews
 - [ ] T084 [US3] zh-Hans pass: review every `derived` (`opencc tw→cn`) entry for mainland vocabulary, fix with a `machine` batch where needed, translate zh-Hans new keys, flip to `reviewed`; log in § Delegated reviews
-- [ ] T085 [US3] Enable C1, C10, C11 (move T073's cases into `packages/core/src/i18n/catalogue.check.test.ts` / `scripts/i18n/records.check.test.ts` so they run in every gate) in the same commit that switches production locale resolution from 003's English-only stub to `resolveLocale` (`src/ui/localization/LocalizationProvider.tsx`, `src/adapters/launch-args.ts` production options) (research A-22); make T071 pass; run `npm run verify:fast`
 - [ ] T086 [US3] Write `e2e/flows/locale-portuguese-permission.yaml` (`locale: pt`, `cameraPermission: denied`; Portuguese message and action) (makes T072 pass)
 
-**Checkpoint**: SC-002 holds (0 unmarked gaps); production speaks every language.
+**Checkpoint**: every key known so far translated and reviewed in test builds. The release rules and the production switch (T085) come in Phase 8b, after US4's T089 and US7's T105 have added and translated every key they find.
 
 ---
 
@@ -282,9 +282,19 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - [ ] T107 [US7] Implement `src/testing/pseudo-locales.ts` (marker `FACEBREAK_PSEUDO_LOCALE`), `src/testing-stub/pseudo-locales.ts`, and the `en-XA`/`ar-XB` branch in `src/testing/test-locale.ts` and `src/adapters/launch-args.ts` (makes T100 pass)
 - [ ] T108 [US7] Add the `pseudo-locales` surface to `scripts/verify/release-guard/surfaces.json` per contracts/platform-and-ui.md (makes T101 pass)
 - [ ] T109 [US7] Make T102 pass (fix the rules' messages if they do not name locale, key and placeholder)
-- [ ] T110 [US7] Write `e2e/flows/locale-pseudo.yaml` (`locale: en-XA`; each covered control's full bracketed text visible; screenshots per screen to artifacts) (makes T103 pass); after the CI run, inspect the screenshots for clipping and log the review in § Delegated reviews (SC-007, A-17)
+- [ ] T110 [US7] Write `e2e/flows/locale-pseudo.yaml` (`locale: en-XA`; as FR-033 requires: launch the live screen, classify the reference face on the fake camera, open the classifier picker, the Premium screen and Settings; on each, every covered control's full bracketed text visible and the result line's percent in the `en` format that `en-XA` uses as `formatLocale`; screenshots per screen to artifacts) (makes T103 pass); after the CI run, inspect the screenshots for clipping and log the review in § Delegated reviews (SC-007, A-17)
 
 **Checkpoint**: lint, pseudo-locales and release guard in the gate.
+
+---
+
+## Phase 8b: US3 completion - release catalogue rules and production switch (Priority: P1)
+
+**Purpose**: T085 belongs to US3 but must run after US4's errors audit (T089) and US7's lint fixes (T105), because both can add keys that need a reviewed translation in every locale before C1/C10/C11 can pass (plan § Implementation notes steps 6-7, research A-22). It keeps its ID for traceability.
+
+- [ ] T085 [US3] Translate any keys added by T089 and T105 in a follow-up reviewed batch (procedure and log as T078; research A-27); then enable C1, C10, C11 by adding gate-run cases to `packages/core/src/i18n/catalogue.check.test.ts` / `scripts/i18n/records.check.test.ts` that call T073's `releaseRuleViolations` over the real records and expect none, in the same commit that switches production locale resolution from 003's English-only stub to `resolveLocale` (`src/ui/localization/LocalizationProvider.tsx`, `src/adapters/launch-args.ts` production options) (research A-22, A-26); make T071 pass; run `npm run verify:fast`
+
+**Checkpoint**: SC-002 holds (0 unmarked gaps); production speaks every language.
 
 ---
 
@@ -329,12 +339,13 @@ Data-model citations use the form "data-model.md `Entity.field`". Native behavio
 - **Foundational (Phase 2)**: after Setup; blocks every story. Order: T019 → T020/T021 → T022; T023 → T024 → T025; T026 → T027 → T028 → T029 → T030 → T031 → T032.
 - **US1 (Phase 3)**: after Foundational. Provides the `LocalizationProvider` and environment wiring every later UI story uses.
 - **US2 (Phase 4)**: after US1 (provider, environments).
-- **US3 (Phase 5)**: after US1. Its translation batches (T078–T084) should start after US4's T089 and US7's T105 have added any keys they find, or those keys get a follow-up batch; T085 (enable C1/C10/C11 and switch production) is the last translation task and needs every new key translated, so it runs after T089 and T105.
+- **US3 (Phase 5)**: after US1. Keys found later by US4's T089 and US7's T105 get the follow-up batch in T085.
+- **US3 completion (Phase 8b, T085)**: after Phase 5, T089 (US4) and T105 (US7); enables C1/C10/C11 and switches production.
 - **US4 (Phase 6)**: after US1.
 - **US5 (Phase 7)**: after US1 (provider) and US2 (Hebrew flow asserts mirroring).
 - **US7 (Phase 8)**: after Foundational for T098–T104, T106–T109; T105 after US1; T110 after US1.
 - **US6 (Phase 9)**: after Foundational (tables) and US1 (Italian flow, e2e-lines).
-- **Polish (Phase 10)**: after all stories.
+- **Polish (Phase 10)**: after all stories and Phase 8b.
 
 ### Within each story
 
@@ -365,7 +376,8 @@ then T019 → (T020, T021, T023, T026) → T022, T024 → T025 → T027 → T028
 Task: T067 apply/review tests   Task: T068 glossary/status tests   Task: T069 ios-locale-strings test
 Task: T070 permission/privacy   Task: T071 de/sw render test       Task: T072 flow registration
 Task: T073 release rules (failing)
-then T074 → T075, T076, T077 → batches T078 | T079 | T080 | T081 | T082 → T083 → T084 → T085 → T086
+then T074 → T075, T076, T077 → batches T078 | T079 | T080 | T081 | T082 → T083 → T084 → T086
+(T085 later, in Phase 8b, after T089 and T105)
 ```
 
 ## Implementation strategy
@@ -380,11 +392,12 @@ English until US3's T085 (research A-22), so no half-translated build ships.
 
 1. US1 → catalogue, matching, formats, provider (MVP in test builds).
 2. US2 → RTL mirroring.
-3. US3 → every new string translated and reviewed; production switches language.
+3. US3 → every new string translated and reviewed (production switches language in T085, Phase 8b).
 4. US4 → localized errors.
 5. US5 → per-app language on both OSes.
 6. US7 → lint rule, pseudo-locales, release guard.
 7. US6 → gendered locale goldens and Italian flow.
+7b. T085 → release catalogue rules on; production switches language.
 8. Polish → full verify, CI on both platforms, validation log.
 
 ## Notes

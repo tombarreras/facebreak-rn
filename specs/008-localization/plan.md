@@ -162,6 +162,8 @@ eslint.config.mjs                    ~ local plugin `facebreak` with no-literal-
 eslint-rules/                        + no-literal-ui-text.js, ui-text-allow.json (+ test)
 i18n/locales/<tag>.json              + 50 translation records
 i18n/glossary.json                   + generated glossary
+i18n/native-names.json               + generated evidence list: the 459 native translatable names + commit
+                                       (lets native-map tests run in CI without the native checkout)
 
 packages/core/src/i18n/
 ├── messages.ts                      ~ new keys; Messages with params
@@ -196,7 +198,8 @@ src/testing-stub/                    ~ test-locale.ts; + pseudo-locales.ts
 
 scripts/i18n/                        + import.ts, android-strings.ts (from import-display), native-map.ts,
                                        build.ts, build-cldr.ts, apply.ts, review.ts, status.ts, glossary.ts,
-                                       records.ts, records.check.test.ts (+ tests);
+                                       records.ts, records.check.test.ts, release-rules.ts
+                                       (C1/C10/C11 as pure functions, A-26) (+ tests);
                                        ~ __fixtures__/native (more folders, retired and conflict cases);
                                        - import-display.ts
 scripts/golden/display-locales.ts    + 003 A-6 goldens; ~ e2e-lines.ts (ja, ar, it entries)
