@@ -1,0 +1,4745 @@
+{
+  "locale": "zh-Hant",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-zh"
+  },
+  "entries": {
+    "bar.gallery": {
+      "value": "從圖庫中選擇圖片",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "從圖庫中選擇圖片"
+        ]
+      }
+    },
+    "bar.share": {
+      "value": "分享結果",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "分享結果"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "拍張照片",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "拍張照片"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "未檢測到相機。也許它在躲貓貓？",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "未檢測到相機。也許它在躲貓貓？"
+        ]
+      }
+    },
+    "classifier.age": {
+      "value": "年齡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "年齡"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "民族血統",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "民族血統"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "性格",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "性格"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "性格缺陷",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "性格缺陷"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "情感",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "情感"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "眼睛顏色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "眼睛顏色"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "臉型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "臉型"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "性別",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "性別"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "髮色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "髮色"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "髮型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "髮型"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "物理特徵",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "物理特徵"
+        ]
+      }
+    },
+    "common.ok": {
+      "value": "好的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "好的"
+        ]
+      }
+    },
+    "lens.switch": {
+      "value": "切換相機視圖",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "切換相機視圖"
+        ]
+      }
+    },
+    "premium.back": {
+      "value": "返回",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "返回"
+        ]
+      }
+    },
+    "premium.description.premium": {
+      "value": "您是精英用戶，最棒的之一！",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "您是精英用戶，最棒的之一！"
+        ]
+      }
+    },
+    "premium.outcome.canceled": {
+      "value": "購買已取消。",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "購買已取消。"
+        ]
+      }
+    },
+    "premium.price.unavailable": {
+      "value": "無法獲取",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "無法獲取"
+        ]
+      }
+    },
+    "premium.purchase": {
+      "value": "購買高級功能！",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "購買高級功能！"
+        ]
+      }
+    },
+    "premium.status.free": {
+      "value": "您正在使用免費版本",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "您正在使用免費版本"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "您的高級購買正在等待處理",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "您的高級購買正在等待處理"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "您正在使用高級版",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "您正在使用高級版"
+        ]
+      }
+    },
+    "result.age.range": {
+      "value": "顯示年齡： {age} 歲 ({min} 至 {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "顯示年齡：",
+          "歲",
+          "至"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "顯示年齡： {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "顯示年齡："
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "中美洲和南美洲",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "中美洲和南美洲"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "中國",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "中國"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "東非（索馬利亞、肯亞、衣索比亞、厄立特里亞）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "東非（索馬利亞、肯亞、衣索比亞、厄立特里亞）"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "東歐（波蘭、捷克共和國、羅馬尼亞、保加利亞、俄羅斯）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "東歐（波蘭、捷克共和國、羅馬尼亞、保加利亞、俄羅斯）"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "英格蘭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "英格蘭"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "愛爾蘭、蘇格蘭和威爾士",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "愛爾蘭、蘇格蘭和威爾士"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "日本、北韓和南韓",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "日本、北韓和南韓"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "北非和中東",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "北非和中東"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "北美洲",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "北美洲"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "印度北部",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "印度北部"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "波利尼西亞",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "波利尼西亞"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "斯堪的納維亞",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "斯堪的納維亞"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "印度南部",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "印度南部"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "東南亞（越南、柬埔寨、泰國、印尼）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "東南亞（越南、柬埔寨、泰國、印尼）"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "南歐（西班牙、義大利、希臘和巴爾幹地區）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "南歐（西班牙、義大利、希臘和巴爾幹地區）"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "西非（奈及利亞、加納、剛果、安哥拉、納米比亞）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "西非（奈及利亞、加納、剛果、安哥拉、納米比亞）"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "西歐（法國和德國）",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "西歐（法國和德國）"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "顯示年齡：",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "顯示年齡："
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "可愛的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "可愛的"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "可愛的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "可愛的"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "天使般的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "天使般的"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "天使般的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "天使般的"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "經典美麗的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "經典美麗的"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "經典美麗的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "經典美麗的"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "富有同情心的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "富有同情心的"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "富有同情心的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "富有同情心的"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "有創造力的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "有創造力的"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "有創造力的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "有創造力的"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "自由奔放的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "自由奔放的"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "自由奔放的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "自由奔放的"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "誠實的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "誠實的"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "誠實的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "誠實的"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "善良的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "善良的"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "善良的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "善良的"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "自然美麗的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "自然美麗的"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "自然美麗的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "自然美麗的"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "充滿激情的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "充滿激情的"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "充滿激情的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "充滿激情的"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "足智多謀的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "足智多謀的"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "足智多謀的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "足智多謀的"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "負責任的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "負責任的"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "負責任的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "負責任的"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "堅韌不拔的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "堅韌不拔的"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "粗獷的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "粗獷的"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "堅強的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "堅強的"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "堅強的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "堅強的"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "有美德的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "有美德的"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "有德行的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "有德行的"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "智慧的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "智慧的"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "智慧的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "智慧的"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "未知",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "未知"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "生氣",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "生氣"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "生氣的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "生氣的"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "厭惡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "厭惡"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "厭惡的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "厭惡的"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "快樂",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "快樂"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "幸福的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "幸福的"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "悲傷",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "悲傷"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "傷心的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "傷心的"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "害怕",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "害怕"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "害怕的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "害怕的"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "嚴肅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "嚴肅"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "嚴肅的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "嚴肅的"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "傻乎乎",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "傻乎乎"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "滑稽的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "滑稽的"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "嚴厲",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "嚴厲"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "嚴肅的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "嚴肅的"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "驚訝",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "驚訝"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "驚訝的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "驚訝的"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "懷疑",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "懷疑"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "懷疑的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "懷疑的"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "藍色眼睛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "藍色眼睛"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "棕色眼睛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "棕色眼睛"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "未檢測到眼睛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "未檢測到眼睛"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "綠色眼睛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "綠色眼睛"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "灰色眼睛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "灰色眼睛"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "純藍色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "純藍色"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "純棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "純棕色"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "純綠色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "純綠色"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "純灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "純灰色"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "微藍",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "微藍"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "微棕",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "微棕"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "微綠",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "微綠"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "微灰",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "微灰"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "鑽石型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "鑽石型"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "心型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "心型"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "長方型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "長方型"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "橢圓型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "橢圓型"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "梨形"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "圓形"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "稍微",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "稍微"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "稍微菱形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "稍微菱形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "稍微心形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "稍微心形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "稍微長形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "稍微長形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "稍微橢圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "稍微橢圓形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "稍微梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "稍微梨形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "稍微圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "稍微圓形"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "稍微方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "稍微方形"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "方形"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "明顯菱形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "明顯菱形"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "明顯心形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "明顯心形"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "明顯長形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "明顯長形"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "明顯橢圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "明顯橢圓形"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "明顯梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "明顯梨形"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "明顯圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "明顯圓形"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "明顯方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "明顯方形"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "未知",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "未知"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "不像",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "不像"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "不像菱形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "不像菱形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "不像心形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "不像心形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "不像長形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "不像長形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "不像橢圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "不像橢圓形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "不像梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "不像梨形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "不像圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "不像圓形"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "不像方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "不像方形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "非常明顯菱形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "非常明顯菱形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "非常明顯心形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "非常明顯心形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "非常明顯長形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "非常明顯長形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "非常明顯橢圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "非常明顯橢圓形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "非常明顯梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "非常明顯梨形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "非常明顯圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "非常明顯圓形"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "非常明顯方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "非常明顯方形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "非常不像",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "非常不像"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "非常不像心形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "非常不像心形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "非常不像長形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "非常不像長形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "非常不像橢圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "非常不像橢圓形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "非常不像梨形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "非常不像梨形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "非常不像圓形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "非常不像圓形"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "非常不像方形",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "非常不像方形"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "焦慮的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "焦慮的"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "焦慮的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "焦慮的"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "專橫的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "專橫的"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "專橫的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "專橫的"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "脾氣暴躁的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "脾氣暴躁的"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "脾氣暴躁的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "脾氣暴躁的"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "困惑的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "困惑的"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "迷茫的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "迷茫的"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "愛調情的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "愛調情的"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "愛調情的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "愛調情的"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "脾氣壞的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "脾氣壞的"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "脾氣壞的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "脾氣壞的"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "衝動的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "衝動的"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "衝動的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "衝動的"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "惹人生氣的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "惹人生氣的"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "惹人生氣的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "惹人生氣的"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "懶惰的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "懶惰的"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "懶惰的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "懶惰的"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "戲劇化的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "戲劇化的"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "戲劇化的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "戲劇化的"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "自負的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "自負的"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "自負的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "自負的"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "驕傲的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "驕傲的"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "驕傲的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "驕傲的"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "叛逆的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "叛逆的"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "叛逆的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "叛逆的"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "被寵壞的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "被寵壞的"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "被寵壞的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "被寵壞的"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "放肆的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "放肆的"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "放肆的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "放肆的"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "虛榮的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "虛榮的"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "虛榮的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "虛榮的"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "野性的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "野性的"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "野性的",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "野性的"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "女性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "女性"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "女性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "女性"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "男性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "男性"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "男性",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "男性"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "和",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "和"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "栗紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "栗紅色"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "黑色"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "金色"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "藍色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "藍色"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "藍黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "藍黑色"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "亮金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "亮金色"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "亮金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "亮金色"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "鮮紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "鮮紅色"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "鮮紅橙色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "鮮紅橙色"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "鮮紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "鮮紅色"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "鮮紅橙色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "鮮紅橙色"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "鮮草莓金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "鮮草莓金色"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "棕色"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "肉桂色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "肉桂色"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "深紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "深紅色"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "深金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "深金色"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "深棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "深棕色"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "深金棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "深金棕色"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "深蜜棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "深蜜棕色"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "暗霓虹紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "暗霓虹紅色"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "深粉色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "深粉色"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "深紫色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "深紫色"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "深紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "深紅色"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "深棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "深棕色"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "深棕黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "深棕黑色"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "深橙色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "深橙色"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "深紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "深紅色"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "火紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "火紅色"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "金黃色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "金黃色"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "金棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "金棕色"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "灰白色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "灰白色"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "綠色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "綠色"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "灰色"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "略帶：",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "略帶："
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "蜜黃色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "蜜黃色"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "淺金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "淺金色"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "淺棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "淺棕色"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "淺金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "淺金色"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "淺灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "淺灰色"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "淺紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "淺紅色"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "淺黃色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "淺黃色"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "淺黃金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "淺黃金色"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "栗紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "栗紅色"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "中金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "中金色"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "午夜藍色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "午夜藍色"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "自然紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "自然紅色"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "霓虹紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "霓虹紅色"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "未檢測到毛髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "未檢測到毛髮"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "橙色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "橙色"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "粉紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "粉紅色"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "白金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "白金色"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "梅子棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "梅子棕色"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "純黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "純黑色"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "紫色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "紫色"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "覆盆子紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "覆盆子紅色"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "紅色"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "紅棕色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "紅棕色"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "紅橙色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "紅橙色"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "鹽椒色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "鹽椒色"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "草莓金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "草莓金色"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "略帶",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "略帶"
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "微",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "微"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "真金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "真金色"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "真紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "真紅色"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "紫黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "紫黑色"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "白色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "白色"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "略帶",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "略帶"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "黃色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "黃色"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "黃金色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "黃金色"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "阿非羅波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "阿非羅波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "阿非羅摩霍克",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "阿非羅摩霍克"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "阿非羅精靈頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "阿非羅精靈頭"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "波波頭精靈頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "波波頭精靈頭"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "捲曲波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "捲曲波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "辮子馬尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "辮子馬尾"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "辮子",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "辮子"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "光頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "光頭"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "捲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "捲髮"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "捲曲波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "捲曲波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "捲曲摩霍克",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "捲曲摩霍克"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "捲曲魚尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "捲曲魚尾"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "捲曲精靈頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "捲曲精靈頭"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "髮髻",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "髮髻"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "禿頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "禿頭"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "頭巾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "頭巾"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "長阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "長阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "長波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "長波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "長捲曲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "長捲曲髮"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "長髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "長髮"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "長捲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "長捲髮"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "長魚尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "長魚尾"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "長細髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "長細髮"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "鬆鬆捲曲的阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "鬆鬆捲曲的阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "鬆鬆捲曲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "鬆鬆捲曲髮"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "中波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "中波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "中長阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "中長阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "中長捲曲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "中長捲曲髮"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "中長魚尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "中長魚尾"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "中長髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "中長髮"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "中長髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "中長髮"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "摩霍克",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "摩霍克"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "魚尾髮型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "魚尾髮型"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "辮子馬尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "辮子馬尾"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "精靈髮型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "精靈髮型"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "精靈波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "精靈波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "精靈頭摩霍克",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "精靈頭摩霍克"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "精靈頭魚尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "精靈頭魚尾"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "剃頭或禿頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "剃頭或禿頭"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "短阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "短阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "短波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "短波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "短捲曲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "短捲曲髮"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "短髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "短髮"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "短魚尾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "短魚尾"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "短細髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "短細髮"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "厚辮子",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "厚辮子"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "細鬆散的阿非羅",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "細鬆散的阿非羅"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "細捲曲髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "細捲曲髮"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "中長細髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "中長細髮"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "短細髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "短細髮"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "緊密捲曲的髮型",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "緊密捲曲的髮型"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "凌亂波波頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "凌亂波波頭"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "凌亂精靈頭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "凌亂精靈頭"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "極短髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "極短髮"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "中長髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "中長髮"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "短髮",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "短髮"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "粉刺",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "粉刺"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "棒球帽",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "棒球帽"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "鬍鬚",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "鬍鬚"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "鳳點",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "鳳點"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "潔白",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "潔白"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "牛仔帽",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "牛仔帽"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "深色嘴唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "深色嘴唇"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "酒窩",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "酒窩"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "耳環",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "耳環"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "雀斑",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "雀斑"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "豐滿的嘴唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "豐滿的嘴唇"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "眼鏡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "眼鏡"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "山羊鬍",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "山羊鬍"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "帽子",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "帽子"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "頭巾",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "頭巾"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "口罩",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "口罩"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "中等眉毛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "中等眉毛"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "髭",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "髭"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "沒有眉毛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "沒有眉毛"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "未檢測到身體特徵",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "未檢測到身體特徵"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "粉色嘴唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "粉色嘴唇"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "紅色嘴唇",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "紅色嘴唇"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "鬍渣",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "鬍渣"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "太陽眼鏡",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "太陽眼鏡"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "濃眉",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "濃眉"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "細眉",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "細眉"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "至",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "至"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "歲",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "歲"
+        ]
+      }
+    },
+    "settings.analysisTime.summary": {
+      "value": "分析臉部即時視訊所花費的秒數。大數字能提供更穩定的結果，小數字則更新更快。",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "分析臉部即時視訊所花費的秒數。大數字能提供更穩定的結果，小數字則更新更快。"
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "分析時間",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "分析時間"
+        ]
+      }
+    },
+    "settings.boxColor.summary": {
+      "value": "臉部周圍矩形的顏色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "臉部周圍矩形的顏色"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "矩形顏色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "矩形顏色"
+        ]
+      }
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "臉部周圍矩形的線寬",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "臉部周圍矩形的線寬"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "矩形的線寬",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "矩形的線寬"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "黑色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "黑色"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "藍色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "藍色"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "青色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "青色"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "深灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "深灰色"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "綠色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "綠色"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "淺灰色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "淺灰色"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "品紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "品紅色"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "紅色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "紅色"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "透明",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "透明"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "白色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "白色"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "黃色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "黃色"
+        ]
+      }
+    },
+    "settings.fontColor.summary": {
+      "value": "使用人工智慧進行酷炫臉部分析的字體顏色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "使用人工智慧進行酷炫臉部分析的字體顏色"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "字體顏色",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "字體顏色"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "大",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "大"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "中",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "中"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "小",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "小"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "用於人工智慧對臉部進行超準確分析的字體大小",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "用於人工智慧對臉部進行超準確分析的字體大小"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "字體大小",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "字體大小"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "非常大",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "非常大"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "非常小",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "非常小"
+        ]
+      }
+    },
+    "settings.group.detection": {
+      "value": "臉部檢測",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "臉部檢測"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "顯示",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "顯示"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "預測",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "預測"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "高級身份",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "高級身份"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "隱私",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "隱私"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "允許此應用程式請求您的評論",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "允許此應用程式請求您的評論"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "應用內評論",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "應用內評論"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "使這個應用成為可能的所有酷炫免費資源",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "使這個應用成為可能的所有酷炫免費資源"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "開源許可證",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "開源許可證"
+        ]
+      }
+    },
+    "settings.performanceMode.accurate": {
+      "value": "慢速但更準確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "慢速但更準確"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "快速且準確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "快速且準確"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "快速且準確，或慢速但極度準確",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "快速且準確，或慢速但極度準確"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "臉部檢測性能模式",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "臉部檢測性能模式"
+        ]
+      }
+    },
+    "settings.title": {
+      "value": "設定",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "設定"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "發送到…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "發送到…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "分享圖片失敗。再試一次吧！",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "分享圖片失敗。再試一次吧！"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} 由我們為您帶來的分析 {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "由我們為您帶來的分析"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "關閉",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "關閉"
+        ]
+      }
+    }
+  }
+}

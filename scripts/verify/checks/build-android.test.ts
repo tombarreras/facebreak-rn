@@ -3,7 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { fakeContext } from '../test-support/fake-context.ts';
+import { SHIPPED_LOCALE_TAGS } from '../../../packages/core/src/i18n/locale-data.ts';
 import { buildAndroid, gradleError, testApkPath } from './build-android.ts';
+
+const localesConfig = (tags: readonly string[]) => ['<locale-config xmlns:android="http://schemas.android.com/apk/res/android">', ...tags.map((t) => `  <locale android:name="${t}"/>`), '</locale-config>'].join('\n');
 
 describe('build-android', () => {
   let root: string;
@@ -22,6 +25,7 @@ describe('build-android', () => {
       copied.push(from, to);
     },
     assertBundled: () => [],
+    readText: () => localesConfig(SHIPPED_LOCALE_TAGS),
   });
 
   // 007 contracts/licenses-build.md § Built-app assertion (T075).
@@ -104,5 +108,15 @@ describe('build-android', () => {
   it('extracts the first Gradle error line', () => {
     expect(gradleError('e: file.kt:3:1 Unresolved reference\n')).toBe('e: file.kt:3:1 Unresolved reference');
     expect(gradleError('all good')).toBeUndefined();
+  });
+
+  // 008 FR-029 (T092): the prebuilt locales_config.xml must equal the shipped list.
+  it('fails before Gradle when locales_config.xml differs from SHIPPED_LOCALE_TAGS', async () => {
+    const ctx = fakeContext({ id: 'build-android', repoRoot: root });
+    const outcome = await buildAndroid(ctx, { ...deps(), readText: () => localesConfig(SHIPPED_LOCALE_TAGS.filter((t) => t !== 'he')) });
+    expect(outcome).toEqual({ status: 'fail', reason: 'locales_config.xml differs from SHIPPED_LOCALE_TAGS: missing he' });
+    expect(ctx.commands).toHaveLength(1);
+    const missing = await buildAndroid(fakeContext({ id: 'build-android', repoRoot: root }), { ...deps(), readText: () => undefined });
+    expect(missing).toEqual({ status: 'fail', reason: 'locales_config.xml: no locale list' });
   });
 });

@@ -70,6 +70,18 @@ describe('IosSimulator', () => {
     ]);
   });
 
+  it('sets the per-app language with defaults and deletes it on reset (008 T096)', async () => {
+    const { s, calls } = sim();
+    await s.setAppLanguages(TEST_BUNDLE_ID, ['he']);
+    await s.setAppLanguages(TEST_BUNDLE_ID, undefined);
+    expect(calls).toEqual([
+      ['simctl', 'terminate', 'booted', TEST_BUNDLE_ID],
+      ['simctl', 'spawn', 'booted', 'defaults', 'write', TEST_BUNDLE_ID, 'AppleLanguages', '-array', 'he'],
+      ['simctl', 'terminate', 'booted', TEST_BUNDLE_ID],
+      ['simctl', 'spawn', 'booted', 'defaults', 'delete', TEST_BUNDLE_ID, 'AppleLanguages'],
+    ]);
+  });
+
   it('names the step that failed', async () => {
     const { s } = sim(() => ({ exitCode: 1, tail: 'Unable to boot device' }));
     await expect(s.boot()).rejects.toThrow(/simctl list: Unable to boot device/);

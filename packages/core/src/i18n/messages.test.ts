@@ -2,15 +2,16 @@ import { describe, expect, it } from '@jest/globals';
 
 import { EN, EN_MESSAGES } from './en.ts';
 import { EN_RESULTS } from './en-results.ts';
-import { ES_RESULTS } from './es-results.ts';
-import { messagesFor } from './locales.ts';
+import { MESSAGE_TABLES, messagesFor } from './locales.ts';
 import type { MessageKey } from './messages.ts';
 import { APP_MESSAGE_KEYS, createMessages, MESSAGE_KEYS } from './messages.ts';
 
 // 002 contracts/live-screen.md § Strings, as changed by 003 (picker.premium, framing.*).
 // 007's keys are checked against SETTINGS_CONTRACT below.
 type Keys007 = `settings.${string}` | `privacy.${string}` | `about.${string}` | `licenses.${string}` | 'common.back';
-const APP_CONTRACT: Record<Exclude<(typeof APP_MESSAGE_KEYS)[number], Keys007>, string> = {
+// 008's keys are checked against CONTRACT_008 below.
+type Keys008 = 'result.age.single' | 'result.age.range' | 'picker.premiumLabel' | `a11y.${string}` | 'permission.denied.bodyWithGallery' | 'permission.blocked.bodyWithGallery' | 'permission.ios.cameraUsage';
+const APP_CONTRACT: Record<Exclude<(typeof APP_MESSAGE_KEYS)[number], Keys007 | Keys008>, string> = {
   'live.noFace': 'No face detected',
   'permission.explain.title': 'Camera access',
   'permission.explain.body':
@@ -138,11 +139,15 @@ describe('createMessages', () => {
 });
 
 describe('messagesFor', () => {
-  it('falls back to English for the 004 still-screen keys in es (008 translates)', () => {
+  // 008 (FR-009): es now has its own value for these keys (native or translated); a key the es
+  // table lacks still falls back to English, never the key.
+  it('gives the es table value for the 004 still-screen keys, else English', () => {
     const es = messagesFor('es');
     for (const key of ['still.noFace', 'still.openFailed', 'still.loading', 'still.cancel', 'still.permission.close', 'common.ok', 'bar.live', 'bar.gallery', 'bar.takePicture'] as const) {
-      expect(es(key)).toBe(APP_CONTRACT[key]);
+      expect(es(key)).toBe(MESSAGE_TABLES.es[key] ?? APP_CONTRACT[key]);
+      expect(es(key)).not.toBe(key);
     }
+    expect(es('common.ok')).toBe('De acuerdo');
   });
 
   it('gives Spanish result text and English for keys the Spanish table lacks', () => {
@@ -150,16 +155,15 @@ describe('messagesFor', () => {
     expect(es('result.apparent_age')).toBe('Edad aparente:');
     expect(es('classifier.age')).toBe('Edad');
     expect(es('result.character_honest_feminine')).toBe('Honesta');
-    expect(ES_RESULTS['live.noFace' as never]).toBeUndefined();
-    expect(es('live.noFace')).toBe('No face detected');
+    expect(es('live.noFace')).toBe(MESSAGE_TABLES.es['live.noFace'] ?? 'No face detected');
     expect(messagesFor('en')('result.apparent_age')).toBe('Apparent age:');
   });
 
-  it('falls back to the English framing lines in es (research §7)', () => {
+  it('gives the es framing lines when es has them, else English (008 FR-009)', () => {
     const es = messagesFor('es');
-    expect(es('framing.entertainment')).toBe(APP_CONTRACT['framing.entertainment']);
-    expect(es('framing.ancestry')).toBe(APP_CONTRACT['framing.ancestry']);
-    expect(es('picker.premium')).toBe('premium');
+    expect(es('framing.entertainment')).toBe(MESSAGE_TABLES.es['framing.entertainment'] ?? APP_CONTRACT['framing.entertainment']);
+    expect(es('framing.ancestry')).toBe(MESSAGE_TABLES.es['framing.ancestry'] ?? APP_CONTRACT['framing.ancestry']);
+    expect(es('picker.premium')).toBe(MESSAGE_TABLES.es['picker.premium'] ?? 'premium');
   });
 });
 
@@ -172,9 +176,11 @@ describe('005 share strings (contracts/share-ui.md § Strings; tasks T011)', () 
     expect(EN_MESSAGES['share.failed']).toBe('Failed to share image');
   });
 
-  it('falls back to English in es (A-15; 008 translates)', () => {
+  it('uses the es table in es (008 translates; native "Enviar a…" and the derived header)', () => {
     const es = messagesFor('es');
-    for (const key of ['bar.share', 'share.header', 'share.chooserTitle', 'share.failed'] as const) expect(es(key)).toBe(EN_MESSAGES[key]);
+    for (const key of ['bar.share', 'share.header', 'share.chooserTitle', 'share.failed'] as const) expect(es(key)).toBe(MESSAGE_TABLES.es[key] ?? EN_MESSAGES[key]);
+    expect(es('share.header')).toContain('{classifier}');
+    expect(es('share.header')).toContain('{logo}');
   });
 });
 
@@ -224,7 +230,7 @@ const SETTINGS_CONTRACT: Record<string, string> = {
   "settings.performanceMode.accurate": "Slow and even more accurate",
   "settings.analysisTime.title": "Analysis time",
   "settings.analysisTime.summary": "Number of seconds to spend analyzing live video of the face. Large numbers give more stable results, while small numbers give results that update more frequently.",
-  "settings.analysisTime.value": "{n} seconds",
+  "settings.analysisTime.value": "{n, plural, one {# second} other {# seconds}}",
   "settings.analysisTime.invalid": "Enter a whole number of seconds from 1 to 30.",
   "settings.inAppReview.title": "In-App review",
   "settings.inAppReview.summary": "Allow this app to ask you for a review, if you have not done so yet",
@@ -331,12 +337,12 @@ describe('007 settings, about, licences and privacy strings', () => {
     expect(EN('settings.performanceMode.accurate')).toBe('Slow and even more accurate');
   });
 
-  it('es has the native Spanish labels (A-23) and English for the rest', () => {
+  it('es has the native Spanish labels (A-23) and its own or English text for the rest (008)', () => {
     const es = messagesFor('es');
     for (const [key, text] of Object.entries(SETTINGS_ES)) expect(es(key as MessageKey)).toBe(text);
     expect(es('settings.color.red')).toBe('Rojo');
-    expect(es('settings.boxLineWidth.invalid')).toBe(SETTINGS_CONTRACT['settings.boxLineWidth.invalid']);
-    expect(es('privacy.onDevice.heading')).toBe(SETTINGS_CONTRACT['privacy.onDevice.heading']);
+    expect(es('settings.boxLineWidth.invalid')).toBe(MESSAGE_TABLES.es['settings.boxLineWidth.invalid'] ?? SETTINGS_CONTRACT['settings.boxLineWidth.invalid']);
+    expect(es('privacy.onDevice.heading')).toBe(MESSAGE_TABLES.es['privacy.onDevice.heading'] ?? SETTINGS_CONTRACT['privacy.onDevice.heading']);
   });
 
   it('no string mentions GDPR, consent, usage data or personalized ads (FR-003, SC-007)', () => {
@@ -352,5 +358,71 @@ describe('007 settings, about, licences and privacy strings', () => {
     expect(EN('privacy.contact.body')).toContain('{email}');
     expect(EN('settings.boxLineWidth.invalid')).toMatch(/1 to 20/);
     expect(EN('settings.analysisTime.invalid')).toMatch(/1 to 30/);
+  });
+});
+
+// --- 008 (contracts/strings.md § New keys, § Changed keys; tasks T011, T042, T074) ---
+
+const CONTRACT_008: Record<Keys008 | 'privacy.translationNote', string> = {
+  'result.age.single': 'Apparent age: {age}',
+  'result.age.range': 'Apparent age: {age} years ({min} to {max})',
+  'picker.premiumLabel': '{name}, premium',
+  'a11y.result': '{classifier}. {lines}',
+  'a11y.lineSeparator': '. ',
+  'permission.denied.bodyWithGallery': "Camera access is off, so live analysis can't run. You can still analyse photos from your gallery.",
+  'permission.blocked.bodyWithGallery':
+    "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.",
+  'permission.ios.cameraUsage': 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.',
+  'privacy.translationNote': 'This translation is provided for convenience. If it differs from the English notice, the English notice applies.',
+};
+
+describe('008 strings', () => {
+  it('has every new key with the contract English', () => {
+    for (const [key, text] of Object.entries(CONTRACT_008)) {
+      expect(APP_MESSAGE_KEYS).toContain(key);
+      expect(EN_MESSAGES[key as MessageKey]).toBe(text);
+    }
+  });
+
+  it('the age messages equal native\'s concatenation of the English fragments (FR-005)', () => {
+    expect(EN_MESSAGES['result.age.single']).toBe(`${EN_MESSAGES['result.apparent_age']} {age}`);
+    expect(EN_MESSAGES['result.age.range']).toBe(`${EN_MESSAGES['result.apparent_age']} {age} ${EN_MESSAGES['result.years']} ({min} ${EN_MESSAGES['result.to']} {max})`);
+  });
+
+  it('settings.analysisTime.value is a plural: 1 second, 2 seconds', () => {
+    expect(EN('settings.analysisTime.value', { n: 1 })).toBe('1 second');
+    expect(EN('settings.analysisTime.value', { n: 2 })).toBe('2 seconds');
+  });
+});
+
+describe('Messages with params (008 FR-009, data-model.md Localization.messages)', () => {
+  it('returns the stored text without params, so 003-007 callers are unchanged', () => {
+    expect(EN('premium.lost.switched')).toContain('{classifier}');
+    expect(EN('share.header')).toBe('{classifier} prediction brought to you by {logo}');
+  });
+
+  it('formats params in the format locale', () => {
+    expect(EN('result.age.range', { age: 31, min: 25, max: 38 })).toBe('Apparent age: 31 years (25 to 38)');
+    const arEg = createMessages([{ 'result.age.single': 'العمر {age}' }, EN_MESSAGES], { formatLocale: 'ar-EG', direction: 'rtl' });
+    expect(arEg('result.age.single', { age: 31 })).toBe('العمر ٣١');
+  });
+
+  it('looks up table → parent → English and never returns a key or an empty string for a typed key', () => {
+    const messages = createMessages([{ 'live.noFace': 'child' }, { 'live.noFace': 'parent', 'lens.back': 'parent back' }, EN_MESSAGES]);
+    expect(messages('live.noFace')).toBe('child');
+    expect(messages('lens.back')).toBe('parent back');
+    expect(messages('lens.front')).toBe('Front camera');
+    for (const key of MESSAGE_KEYS) expect(messages(key)).not.toBe('');
+  });
+
+  it('falls back to the next table when a message does not parse', () => {
+    const messages = createMessages([{ 'premium.lost.switched': 'broken {classifier' }, EN_MESSAGES]);
+    expect(messages('premium.lost.switched', { classifier: 'Age' })).toBe('Premium is no longer active on this store account, so FaceBreak switched to Age.');
+  });
+
+  it('throws on a missing param when strict, keeps the text otherwise', () => {
+    expect(() => EN('result.age.single', {})).toThrow(/missing parameter \{age\}/);
+    const lenient = createMessages([EN_MESSAGES], { strict: false });
+    expect(lenient('result.age.single', {})).toBe('Apparent age: {age}');
   });
 });

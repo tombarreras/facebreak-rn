@@ -7,10 +7,13 @@ import { join, resolve } from 'node:path';
 import { parseAllDocuments } from 'yaml';
 
 import type { ReferenceFile } from '@facebreak/core';
+import { MESSAGE_TABLES } from '@facebreak/core';
 
+import type { ExpectedLines } from '../../scripts/golden/e2e-lines.ts';
 import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
 import { presetText, secondFacePreset, shareLiveFixtures } from '../../scripts/golden/e2e-fixtures.ts';
 import { readGoldenFiles } from '../../scripts/verify/checks/golden-inputs.ts';
+import { parseDeviceSetup } from '../../scripts/verify/checks/e2e-device.ts';
 
 const flowsDir = join(resolve(__dirname, '..', '..'), 'e2e', 'flows');
 const CONTRACT_IDS_001 = ['main-screen', 'frame-source-id', 'frame-count', 'frame-source-error', 'golden-runner', 'golden-progress', 'golden-done'];
@@ -167,7 +170,9 @@ const SETTINGS_IDS = [
   'review-streak',
   'test-review-advance-hour',
 ];
-const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS, ...PREMIUM_IDS, ...SETTINGS_IDS];
+// 008 contracts/test-launch.md: the Settings group headers the locale flows assert, and the diagnostics locale line.
+const IDS_008 = [...['display', 'detection', 'prediction', 'premium', 'privacy', 'about'].map((g) => `settings-group-${g}`), 'locale-info'];
+const CONTRACT_IDS = [...CONTRACT_IDS_001, ...LIVE_IDS, ...DIAGNOSTICS_IDS, ...IDS_003, ...STILL_IDS, ...SHARE_IDS, ...PREMIUM_IDS, ...SETTINGS_IDS, ...IDS_008];
 const flows = readdirSync(flowsDir).filter((f) => f.endsWith('.yaml'));
 /** Maestro's settle wait after a tap, capped (the live preview never settles). */
 const TAP_SETTLE_MS = 1000;
@@ -195,6 +200,11 @@ describe('e2e/flows', () => {
       'live-controls.yaml',
       'live-offline.yaml',
       'live-permission.yaml',
+      'locale-arabic.yaml',
+      'locale-hebrew-per-app.yaml',
+      'locale-japanese.yaml',
+      'locale-korean-share-failure.yaml',
+      'locale-portuguese-permission.yaml',
       'missing-fixture.yaml',
       'premium-first-launch.yaml',
       'premium-locked-classifier.yaml',
@@ -1007,5 +1017,91 @@ describe('007 settings flows', () => {
     expect(t.indexOf('settings-in-app-review')).toBeGreaterThan(t.indexOf(options[5]));
     expect(t.indexOf('test-review-advance-hour')).toBeGreaterThan(t.indexOf('settings-in-app-review'));
     expect(shownText(steps, 'review-requests').at(-1)).toBe('1');
+  });
+});
+
+// --- 008 locale flows (contracts/test-launch.md § Flows; tasks T041, T052, T072, T088, T097)
+
+describe('008 locale flows', () => {
+  const expected = JSON.parse(readFileSync(join(flowsDir, 'expected-lines.json'), 'utf8')) as ExpectedLines;
+  const unescapeText = (pattern: string) => pattern.replace(/\\(.)/g, '$1');
+  /** Every `text` an assert or wait gives for a testID, unescaped. */
+  const textsFor = (steps: Steps, id: string) =>
+    steps.flatMap((s) => {
+      const target = (s.assertVisible ?? (s.extendedWaitUntil as { visible?: unknown } | undefined)?.visible) as { id?: string; text?: string } | undefined;
+      return target?.id === id && target.text !== undefined ? [unescapeText(target.text)] : [];
+    });
+
+  it('locale-arabic.yaml launches ar-SA, asserts rtl diagnostics, the mirrored layout, the computed line and the ar table', () => {
+    const steps = stepsOf('locale-arabic.yaml');
+    const ar = MESSAGE_TABLES.ar;
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([['ar-SA', expected.locales.ar?.age?.fixture]]);
+    expect(textsFor(steps, 'locale-info')[0]).toContain('locale=ar dir=rtl');
+    expect(textsFor(steps, 'live-result')[0]).toContain(expected.locales.ar?.age?.line.text ?? '(missing)');
+    expect(textsFor(steps, 'classifier-picker')[0]).toContain(ar['classifier.age'] ?? '(missing)');
+    expect(textsFor(steps, 'premium-status-free')[0]).toContain(ar['premium.status.free'] ?? '(missing)');
+    expect(textsFor(steps, 'settings-group-display')).toEqual([ar['settings.group.display']]);
+    const rightOf = steps.flatMap((s) => {
+      const a = s.assertVisible as { id?: string; rightOf?: { id?: string } } | undefined;
+      return a?.rightOf ? [[a.id, a.rightOf.id]] : [];
+    });
+    expect(rightOf).toEqual([
+      ['premium-indicator', 'settings-button'],
+      ['bar-gallery', 'bar-take-picture'],
+    ]);
+  });
+
+  it('locale-japanese.yaml launches with locale ja and asserts the computed lines and the ja table', () => {
+    const steps = stepsOf('locale-japanese.yaml');
+    const ja = MESSAGE_TABLES.ja;
+    const lines = expected.locales.ja;
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([
+      ['ja', lines?.age?.fixture],
+      ['ja', lines?.emotions?.fixture],
+    ]);
+    const results = textsFor(steps, 'live-result');
+    expect(results[0]).toContain(lines?.age?.line.text ?? '(missing)');
+    expect(results[1]).toContain(lines?.emotions?.line.text ?? '(missing)');
+    // The ja percent pattern "#,##0%": no space before the sign.
+    expect(results[1]).toContain('(d+%)');
+    expect(textsFor(steps, 'classifier-picker')[0]).toContain(ja['classifier.age'] ?? '(missing)');
+    expect(textsFor(steps, 'bar-gallery')).toEqual([ja['bar.gallery']]);
+    expect(textsFor(steps, 'bar-take-picture')).toEqual([ja['bar.takePicture']]);
+    expect(textsFor(steps, 'premium-status-free')[0]).toContain(ja['premium.status.free'] ?? '(missing)');
+    expect(textsFor(steps, 'premium-purchase')[0]).toContain(ja['premium.purchase'] ?? '(missing)');
+    expect(textsFor(steps, 'settings-group-display')).toEqual([ja['settings.group.display']]);
+    expect(textsFor(steps, 'settings-group-prediction')).toEqual([ja['settings.group.prediction']]);
+  });
+
+  it('locale-hebrew-per-app.yaml sets the per-app language outside the app and launches with no locale (T093, T097)', () => {
+    const text = readFileSync(join(flowsDir, 'locale-hebrew-per-app.yaml'), 'utf8');
+    expect(parseDeviceSetup(text)).toEqual({ appLocales: ['he'] });
+    const steps = stepsOf('locale-hebrew-per-app.yaml');
+    expect(launches(steps).map((l) => [l.clearState, l.arguments?.locale, l.arguments?.AppleLanguages])).toEqual([[true, undefined, '(he)']]);
+    expect(textsFor(steps, 'locale-info')[0]).toContain('locale=he dir=rtl');
+    const waited = steps.flatMap((s) => {
+      const v = (s.extendedWaitUntil as { visible?: { id?: string; text?: string } } | undefined)?.visible;
+      return v && v.id === undefined && v.text !== undefined ? [v.text] : [];
+    });
+    expect(waited).toEqual([MESSAGE_TABLES.he['settings.title']]);
+  });
+
+  it('locale-portuguese-permission.yaml denies the camera under pt and asserts the pt table (T072)', () => {
+    const steps = stepsOf('locale-portuguese-permission.yaml');
+    const pt = MESSAGE_TABLES.pt;
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.cameraPermission])).toEqual([['pt', 'denied']]);
+    expect(textsFor(steps, 'permission-denied')).toEqual([pt['permission.denied.bodyWithGallery']]);
+    expect(textsFor(steps, 'permission-ask-again')).toEqual([pt['permission.denied.askAgain']]);
+  });
+
+  it('locale-korean-share-failure.yaml fails the share under ko and asserts the ko banner (T088, FR-024)', () => {
+    const steps = stepsOf('locale-korean-share-failure.yaml');
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.shareScript])).toEqual([['ko', 'fail']]);
+    expect(textsFor(steps, 'share-failed')).toEqual([MESSAGE_TABLES.ko['share.failed']]);
+    const hidden = steps.flatMap((s) => {
+      const a = s.assertNotVisible as { id?: string; text?: string } | undefined;
+      return a?.id === 'share-failed' ? [a.text] : [];
+    });
+    expect(hidden).toEqual(['.*(Exception|Error|[A-Za-z]{4,}).*']);
   });
 });

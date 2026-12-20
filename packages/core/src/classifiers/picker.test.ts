@@ -39,6 +39,11 @@ describe('pickerEntries (contracts/classifiers.md § Picker)', () => {
     expect(premium.find((e) => e.id === 'ancestry')?.accessibilityLabel).toBe('Ancestry');
   });
 
+  it('builds the premium label from the picker.premiumLabel message with {name} (008 FR-015)', () => {
+    const fake = ((key: string, params?: Readonly<Record<string, string | number>>) => (key === 'picker.premiumLabel' ? `P(${String(params?.name)})` : EN(key as never))) as typeof EN;
+    expect(pickerEntries(catalogue, entitlements, 'age', fake)[2]?.accessibilityLabel).toBe('P(Locked)');
+  });
+
   it('no longer exports PREMIUM_MARKER', () => {
     expect('PREMIUM_MARKER' in core).toBe(false);
   });

@@ -1,10 +1,10 @@
-import { DEFAULT_FAKE_STORE_SCRIPT } from '@facebreak/core';
+import { DEFAULT_FAKE_STORE_SCRIPT, SHIPPED_LOCALE_TAGS } from '@facebreak/core';
 
 import { LaunchArgumentsError, parseLaunchArgs, PRODUCTION_LIVE_OPTIONS, readLaunchConfig } from './launch-args';
 
-// 002 contracts/test-launch.md defaults, plus 003's entitlement and locale.
-const CAMERA_LIVE = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free', locale: 'en' };
-const FAKE_LIVE = { cameraPermission: 'granted', permissionAnswer: 'grant', cameras: { front: true, back: true }, catalogue: 'default', entitlement: 'free', locale: 'en' };
+// 002 contracts/test-launch.md defaults, plus 003's entitlement; 008: no locale → the device list.
+const CAMERA_LIVE = { cameraPermission: 'real', permissionAnswer: 'grant', cameras: 'real', catalogue: 'default', entitlement: 'free' };
+const FAKE_LIVE = { cameraPermission: 'granted', permissionAnswer: 'grant', cameras: { front: true, back: true }, catalogue: 'default', entitlement: 'free' };
 
 const mockValue = jest.fn((): Record<string, unknown> => ({}));
 jest.mock('react-native-launch-arguments', () => ({ LaunchArguments: { value: () => mockValue() } }));
@@ -59,8 +59,10 @@ describe('parseLaunchArgs', () => {
     [{ frameSource: 'fake', fixture: 'x', cameras: 'side' }, 'cameras'],
     [{ frameSource: 'fake', fixture: 'x', catalogue: 'premium' }, 'catalogue'],
     [{ frameSource: 'fake', fixture: 'x', entitlement: 'gold' }, 'entitlement'],
-    [{ frameSource: 'fake', fixture: 'x', locale: 'fr' }, 'locale'],
-    [{ frameSource: 'fake', fixture: 'x', locale: 'es-ES' }, 'locale'],
+    [{ frameSource: 'fake', fixture: 'x', locale: 'xx' }, 'locale'],
+    [{ frameSource: 'fake', fixture: 'x', locale: 'klingon' }, 'locale'],
+    [{ frameSource: 'fake', fixture: 'x', locale: 'ar-SA,xx' }, 'locale'],
+    [{ frameSource: 'fake', fixture: 'x', locale: ',' }, 'locale'],
   ])('rejects %j with a typed error naming %s', (raw, argument) => {
     expect(() => parseLaunchArgs(raw, 'test')).toThrow(LaunchArgumentsError);
     try {
@@ -88,7 +90,6 @@ describe('parseLaunchArgs', () => {
       cameras: { front: false, back: false },
       catalogue: 'test',
       entitlement: 'free',
-      locale: 'en',
     });
     expect(live({ cameras: 'front' }).cameras).toEqual({ front: true, back: false });
     expect(live({ cameras: 'back' }).cameras).toEqual({ front: false, back: true });
@@ -102,12 +103,20 @@ describe('parseLaunchArgs', () => {
   it('parses entitlement and locale (003 contracts/test-launch.md)', () => {
     const live = (args: Record<string, string>) => parseLaunchArgs({ frameSource: 'fake', fixture: 'x', ...args }, 'test').live;
     for (const status of ['free', 'pending', 'premium'] as const) expect(live({ entitlement: status }).entitlement).toBe(status);
-    for (const locale of ['en', 'es'] as const) expect(live({ locale }).locale).toBe(locale);
-    expect(parseLaunchArgs({ entitlement: 'premium', locale: 'es' }, 'development').live).toMatchObject({ entitlement: 'premium', locale: 'es' });
+    for (const locale of SHIPPED_LOCALE_TAGS) expect(live({ locale }).locale).toEqual([locale]);
+    // 008 contracts/test-launch.md: OS-style lists and tags that match a shipped locale.
+    expect(live({ locale: 'ar-SA,en' }).locale).toEqual(['ar-SA', 'en']);
+    expect(live({ locale: 'es-ES' }).locale).toEqual(['es-ES']);
+    expect(live({ locale: 'zh_TW' }).locale).toEqual(['zh_TW']);
+    expect(live({ locale: 'en-XA' }).locale).toEqual(['en-XA']);
+    expect(live({ locale: 'ar-XB' }).locale).toEqual(['ar-XB']);
+    expect(live({}).locale).toBeUndefined();
+    expect(parseLaunchArgs({ entitlement: 'premium', locale: 'es' }, 'development').live).toMatchObject({ entitlement: 'premium', locale: ['es'] });
   });
 
   it('ignores every argument in production', () => {
-    expect(PRODUCTION_LIVE_OPTIONS).toMatchObject({ entitlement: 'free', locale: 'en' });
+    expect(PRODUCTION_LIVE_OPTIONS).toMatchObject({ entitlement: 'free' });
+    expect(PRODUCTION_LIVE_OPTIONS.locale).toBeUndefined();
     expect(parseLaunchArgs({ entitlement: 'premium', locale: 'es' }, 'production').live).toBe(PRODUCTION_LIVE_OPTIONS);
     expect(parseLaunchArgs({ mode: 'golden', frameSource: 'fake', fixture: 'synthetic/gradient', cameraPermission: 'denied', catalogue: 'test' }, 'production')).toEqual({
       mode: 'app',

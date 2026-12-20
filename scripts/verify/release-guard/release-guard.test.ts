@@ -26,6 +26,8 @@ const MARKERS = [
   'FACEBREAK_TEST_CATALOGUE',
   'FACEBREAK_TEST_DIAGNOSTICS',
   'FACEBREAK_TEST_LOCALE',
+  // 008: the pseudo-locales surface (contracts/platform-and-ui.md; research A-33: the tags themselves are not markers).
+  'FACEBREAK_PSEUDO_LOCALE',
 ];
 /**
  * The 002 to 007 surfaces (contracts/test-launch.md): module and marker. 006 replaced 003's
@@ -72,6 +74,8 @@ describe('release-guard', () => {
     for (const [module, marker] of Object.entries(LIVE_SURFACE_MODULES)) {
       writeFileSync(join(root, 'src', 'testing', module), `export const KIND = '${marker}';`);
     }
+    // 008: the pseudo-locales module (its marker sits next to the en-XA/ar-XB definitions).
+    writeFileSync(join(root, 'src', 'testing', 'pseudo-locales.ts'), "export const KIND = 'FACEBREAK_PSEUDO_LOCALE'; const TAGS = ['en-XA', 'ar-XB'];");
     // 005: the recording-share-target surface's second module (its marker is in the first).
     writeFileSync(join(root, 'src', 'testing', 'share-test-diagnostics.tsx'), 'export {};');
   });
@@ -213,6 +217,7 @@ describe('release-guard', () => {
         'fake-review',
         'fake-store',
         'golden-runner',
+        'pseudo-locales',
         'recording-share-target',
         'scripted-image-source',
         'still-test-controls',
@@ -235,7 +240,7 @@ describe('release-guard', () => {
       expect(log).toContain('[release-guard] golden-runner: coverage pass, test pass, production clean');
       // One line per surface (fake-store has two markers, so this is not MARKERS.length).
       expect(log.match(/: coverage pass, test pass, production clean/g)).toHaveLength(report.surfaces.length);
-      expect(report.surfaces).toHaveLength(13);
+      expect(report.surfaces).toHaveLength(14);
     });
 
     // 007 contracts/test-launch.md § New test-only surface (T103; FR-075).
@@ -251,6 +256,14 @@ describe('release-guard', () => {
         testBundle: { android: 'pass', ios: 'pass' },
         productionBundle: { android: 'pass', ios: 'pass' },
       });
+    });
+
+    // 008 FR-032: pseudo-locales are test-only; any of the three markers in production fails.
+    it.each(['FACEBREAK_PSEUDO_LOCALE'])('fails the pseudo-locales surface when %s reaches a production bundle', async (marker) => {
+      const outcome = await releaseGuard(exporter({ '_expo/static/js/android/index.hbc': 'clean', '_expo/static/js/ios/index.hbc': `x ${marker} y` }));
+      expect(outcome.status).toBe('fail');
+      expect(outcome.reason).toContain('surface pseudo-locales (008-localization FR-032)');
+      expect(readReport().surfaces.find((s) => s.name === 'pseudo-locales')?.productionBundle).toEqual({ android: 'pass', ios: 'fail' });
     });
 
     it.each(['FACEBREAK_FAKE_REVIEW', 'FACEBREAK_REVIEW_TEST_CONTROLS'])('fails when %s reaches a production bundle', async (marker) => {

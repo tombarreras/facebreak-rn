@@ -2,8 +2,7 @@
 // the real camera, permission, ML Kit module and bundled models, with the test-only injections in
 // test builds. Production builds get the stubs of every src/testing/ module (metro.config.js), so
 // nothing here can inject anything there (FR-040).
-import type { AppVariant, Lens } from '@facebreak/core';
-import { messagesFor } from '@facebreak/core';
+import type { AppVariant, Lens, Localization } from '@facebreak/core';
 
 import { detectCameraSet } from '../../adapters/camera/camera-devices';
 import { CameraFrameSource } from '../../adapters/camera/camera-frame-source';
@@ -23,11 +22,11 @@ import { createCatalogueSetup } from '../../testing/test-catalogue';
 import { createReviewSetup } from '../../testing/fake-review';
 import { FakeStoreControls } from '../../testing/fake-store-controls';
 import { ReviewTestControls } from '../../testing/review-test-controls';
-import { testLocale } from '../../testing/test-locale';
 import { ShareTestDiagnostics } from '../../testing/share-test-diagnostics';
 import { StillCacheFiles } from '../../testing/still-test-controls';
 import { TestDiagnostics } from '../../testing/test-diagnostics';
 import type { AppServices } from '../app-services';
+import { appLocalization } from '../localization/app-localization';
 import { createAppServices, getAppServices } from '../app-services';
 import { openPremium, sharedPremium } from '../premium/premium-services';
 import { sharedShareServices } from '../share/share-services';
@@ -58,12 +57,11 @@ export function sharedAppServices(config: LaunchConfig, variant: AppVariant = ap
   });
 }
 
-export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant): LiveEnvironment {
+export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant, localization: Localization = appLocalization(config)): LiveEnvironment {
   const camera = createCameraEnvironment(config.live, { kind: 'real', permissions: visionCameraPermissions, detectCameras: () => detectCameraSet() });
   const services = sharedAppServices(config, variant);
   const premium = sharedPremium(config, variant);
   const share = sharedShareServices(config, services.interactions);
-  const { locale } = testLocale(config.live.locale);
   const sourceConfig = config.frameSource;
   return {
     sourceId: sourceConfig.kind === 'fake' ? sourceConfig.fixtureId : 'camera',
@@ -85,8 +83,11 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
     ),
     // 007: the stored settings, shared by both screens (contracts/settings-core.md § Adapter).
     settings: services.settings,
-    messages: messagesFor(locale),
-    locale,
+    messages: localization.messages,
+    locale: localization.formatLocale,
+    genderedLocale: localization.genderedLocale,
+    direction: localization.direction,
+    localization,
     built: BUILT_FEATURES,
     renderPreview: ({ source, lens, mirrored, onError }) =>
       source instanceof CameraFrameSource ? (
@@ -96,7 +97,7 @@ export function createLiveEnvironment(config: LaunchConfig, variant: AppVariant)
       ),
     renderDiagnostics: (props) => (
       <>
-        <TestDiagnostics {...props} />
+        <TestDiagnostics {...props} localization={localization} />
         <StillCacheFiles />
         <ShareTestDiagnostics services={share} />
       </>

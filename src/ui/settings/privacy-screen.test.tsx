@@ -1,9 +1,10 @@
 // The privacy notice screen (007 contracts/privacy.md § In-app screen; tasks T050, T115).
-import { EN, PRIVACY_NOTICE } from '@facebreak/core';
+import { EN, localizationFor, messagesFor, PRIVACY_NOTICE } from '@facebreak/core';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { LocalizationContext } from '../localization/use-localization';
 import { PrivacyScreen } from './PrivacyScreen';
 
 const CONFIG = { policyUrl: 'https://example.org/privacy/', contactEmail: 'someone@example.com' };
@@ -71,5 +72,28 @@ describe('PrivacyScreen (007)', () => {
   it('uses no fetch and no web view, so it works offline (SC-004)', () => {
     const source = readFileSync(join(__dirname, 'PrivacyScreen.tsx'), 'utf8');
     expect(source).not.toMatch(/\bfetch\(|WebView|react-native-webview|XMLHttpRequest/);
+  });
+});
+
+// 008 contracts/strings.md: a translated notice says the English one applies; English shows no note.
+describe('PrivacyScreen translation note (008 T070)', () => {
+  it.each(['en', 'en-GB'])('shows no note in %s', async (tag) => {
+    await render(<PrivacyScreen messages={EN} config={CONFIG} onBack={jest.fn()} tag={tag} />);
+    expect(screen.queryByTestId('privacy-translation-note')).toBeNull();
+  });
+
+  it('shows the note above the sections in de', async () => {
+    const de = messagesFor('de');
+    await render(<PrivacyScreen messages={de} config={CONFIG} onBack={jest.fn()} tag="de" />);
+    expect(screen.getByTestId('privacy-translation-note')).toHaveTextContent(de('privacy.translationNote'));
+  });
+
+  it('follows the resolved language without a tag', async () => {
+    await render(
+      <LocalizationContext.Provider value={localizationFor('ja')}>
+        <PrivacyScreen messages={messagesFor('ja')} config={CONFIG} onBack={jest.fn()} />
+      </LocalizationContext.Provider>,
+    );
+    expect(screen.getByTestId('privacy-translation-note')).toBeTruthy();
   });
 });

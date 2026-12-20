@@ -1,7 +1,7 @@
 // The Premium screen, driven through the fake store and the real controller (006 contracts/premium-ui.md
 // § Premium screen; tasks T054, T064, T069, T075).
-import type { EntitlementCachePort, EntitlementRecord } from '@facebreak/core';
-import { EN, parseFakeStoreScript, PremiumController } from '@facebreak/core';
+import type { EntitlementCachePort, EntitlementRecord, Messages } from '@facebreak/core';
+import { EN, messagesFor, parseFakeStoreScript, PremiumController } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Platform, StyleSheet } from 'react-native';
 
@@ -34,7 +34,7 @@ async function settle(ms = 60) {
   });
 }
 
-async function open(args: Record<string, string> = {}, options: { from?: string; start?: boolean; beforeRender?: (store: object) => void } = {}) {
+async function open(args: Record<string, string> = {}, options: { from?: string; start?: boolean; beforeRender?: (store: object) => void; messages?: Messages } = {}) {
   const setup = createStoreSetup({ store: { script: parseFakeStoreScript(args) }, variant: 'test' }, () => {
     throw new Error('no real store in tests');
   }, new MemoryCache());
@@ -51,7 +51,7 @@ async function open(args: Record<string, string> = {}, options: { from?: string;
   options.beforeRender?.(setup.store);
   const selection = { premiumGranted: jest.fn((id: string) => id) };
   const onBack = jest.fn();
-  const env: PremiumRouteEnvironment = { premium, selection, messages: EN, renderTestControls: () => <FakeStoreControls setup={setup} /> };
+  const env: PremiumRouteEnvironment = { premium, selection, messages: options.messages ?? EN, renderTestControls: () => <FakeStoreControls setup={setup} /> };
   const view = await render(<PremiumRoute env={env} {...(options.from ? { from: options.from } : {})} focused onBack={onBack} />);
   await settle();
   return { premium, controls: setup.controls, selection, onBack, env, view, store: setup.store };
@@ -74,6 +74,19 @@ function hold<T>(target: object, method: string): { calls: () => number; release
 async function press(id: string) {
   await fireEvent.press(screen.getByTestId(id));
 }
+
+// 008 US1, FR-033: the screen renders the app language's table (English where ja has no value yet).
+describe('Premium screen in Japanese (008 T040)', () => {
+  it('shows the ja status and purchase label, and the table chain for the rest', async () => {
+    const ja = messagesFor('ja');
+    await open({}, { messages: ja });
+    expect(screen.getByRole('header')).toHaveTextContent(ja('premium.title'));
+    expect(screen.getByTestId('premium-entertainment')).toHaveTextContent(ja('framing.entertainment'));
+    expect(screen.getByTestId('premium-purchase').props.accessibilityLabel).toBe(ja('premium.purchase'));
+    expect(ja('premium.purchase')).toBe('プレミアム購入！');
+    expect(screen.getByTestId('premium-status')).toHaveTextContent(ja('premium.status.free'));
+  });
+});
 
 describe('Premium screen: layout and purchase (006 US2; T054)', () => {
   it('shows the elements in order with the free status, the price and Restore (US2 AC1)', async () => {

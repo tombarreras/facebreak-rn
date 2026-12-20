@@ -1,6 +1,6 @@
 // The live screen with an injected frame source, detector and model (002 tasks T025, T075, T088).
 import type { BuiltFeature, ShareRequest, ShareSnapshot } from '@facebreak/core';
-import { CATALOGUE, expandedBoundingBox, frameRectToView, premiumEntitlements } from '@facebreak/core';
+import { CATALOGUE, expandedBoundingBox, frameRectToView, localizationFor, messagesFor, premiumEntitlements } from '@facebreak/core';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
 import { AppState, PixelRatio, StyleSheet, View } from 'react-native';
@@ -76,6 +76,36 @@ describe('LiveScreen with shared AppServices (004 research §8, tasks T018)', ()
     });
     await settle();
     expect(screen.getByTestId('classifier-picker').props.accessibilityLabel).toContain('Gender');
+  });
+});
+
+// 008 US1, FR-033: the result line, its accessibility text and the bar labels in Japanese.
+describe('LiveScreen in Japanese (008 T040)', () => {
+  it('shows the ja age line, accessibility text and gallery label', async () => {
+    const ja = messagesFor('ja');
+    const h = liveHarness({ messages: ja, locale: 'ja' });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    expect(screen.getByTestId('live-result-line-0')).toHaveTextContent(ja('result.age.single', { age: 8 }));
+    expect(ja('result.age.single', { age: 8 })).toBe('見た目の年齢： 8');
+    expect(screen.getByTestId('live-result').props.accessibilityLabel).toBe(ja('a11y.result', { classifier: ja('classifier.age'), lines: ja('result.age.single', { age: 8 }) }));
+  });
+});
+
+// 008 FR-019, US2 AC4: the preview and face box sit in a left-to-right layer whatever the language.
+describe('LiveScreen in Arabic (008 T056)', () => {
+  it('keeps the preview and face box in a direction: ltr layer and keeps the box position', async () => {
+    const ar = localizationFor('ar');
+    const h = liveHarness({ messages: ar.messages, locale: 'ar', direction: 'rtl' });
+    await render(<LiveScreen env={h.env} />);
+    await settle();
+    await layout(FRAME_W, FRAME_H);
+    await emitFrame(h.latest(), 0);
+    expect(StyleSheet.flatten(screen.getByTestId('live-image-layer').props.style)).toMatchObject({ direction: 'ltr' });
+    expect(within(screen.getByTestId('live-image-layer')).getByTestId('face-box')).toBeTruthy();
+    expect(boxPosition()).toEqual(expectedBox());
   });
 });
 

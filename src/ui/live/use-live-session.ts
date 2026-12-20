@@ -2,6 +2,7 @@
 // All decisions are in the core; this hook only feeds events in and runs the adapters.
 import type {
   AppLocale,
+  Localization,
   BuiltFeature,
   CameraSet,
   Catalogue,
@@ -87,6 +88,12 @@ export interface LiveEnvironment {
   readonly messages: Messages;
   /** The display locale (003 FR-009, FR-026); default en. Gendered wording follows isGenderedLocale. */
   readonly locale?: AppLocale;
+  /** 008: whether the language has gendered wording (pseudo-locales decide from their table); default isGenderedLocale(locale). */
+  readonly genderedLocale?: boolean;
+  /** 008: the layout and share-image direction (FR-017); default ltr. */
+  readonly direction?: Localization['direction'];
+  /** 008: the resolved localization, shown by the test diagnostics strip. */
+  readonly localization?: Pick<Localization, 'tag' | 'direction' | 'genderedLocale'>;
   /** 003: where the chosen classifier is saved (FR-032); default in-memory (nothing persists). */
   readonly preferences?: PreferenceStore;
   readonly built: ReadonlySet<BuiltFeature>;
@@ -237,10 +244,14 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
     ports.setDetector(detect);
   }, [ports, detect]);
   const locale: AppLocale = env.locale ?? 'en';
-  const genderedLocale = isGenderedLocale(locale);
+  const genderedLocale = env.genderedLocale ?? isGenderedLocale(locale);
   const [pipeline] = useState(
     () => new LivePipeline({ detectFaces: ports.detectFaces, classify: ports.classify }, { classifier, settings, messages: env.messages, locale, genderedLocale }),
   );
+  // 008 FR-035: a language change takes effect on the next frame; averages are kept.
+  useEffect(() => {
+    pipeline.setLocalization({ messages: env.messages, formatLocale: locale, genderedLocale });
+  }, [pipeline, env.messages, locale, genderedLocale]);
   const view = useSyncExternalStore(
     useCallback((listener: () => void) => pipeline.subscribe(listener), [pipeline]),
     () => pipeline.state,

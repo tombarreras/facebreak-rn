@@ -7,8 +7,13 @@
 // | var totalProbability = 0.0f; += score (Float)        | Math.fround(total + score)             |
 // | if (totalProbability > threshold) with 0.33f (Float) | gtFloat(total, 0.33)                   |
 // | minAge starts 100, maxAge 0                          | same                                   |
+// | apparent_age + " " + likely (+ years, range, to)     | result.age.single / result.age.range   |
+//
+// 008 FR-005, FR-015: the line is one message per locale, derived from that locale's native
+// fragments (research §3), so it renders exactly what native concatenated; numbers use the locale's
+// digits (A-10).
 import type { DisplayContext, ResultLines, ScoreVector } from './common.ts';
-import { gtFloat, orFallback, resultKey, sortDescending } from './common.ts';
+import { gtFloat, orFallback, sortDescending } from './common.ts';
 
 function ageOf(label: string): number {
   if (label === 'Infant') return 0;
@@ -32,7 +37,6 @@ export function ageLines(vector: ScoreVector, ctx: DisplayContext): ResultLines 
     if (maxAge < age) maxAge = age;
     if (gtFloat(total, 0.33)) break;
   }
-  const apparent = ctx.messages(resultKey('apparent_age'));
-  if (minAge === maxAge) return [`${apparent} ${likely}`];
-  return [`${apparent} ${likely} ${ctx.messages(resultKey('years'))} (${minAge} ${ctx.messages(resultKey('to'))} ${maxAge})`];
+  if (minAge === maxAge) return [ctx.messages('result.age.single', { age: likely })];
+  return [ctx.messages('result.age.range', { age: likely, min: minAge, max: maxAge })];
 }

@@ -148,8 +148,13 @@ The classifiers' result wording is checked against the native Android formatter,
   classifier, case, locale, form, vectors and first differing line on a mismatch.
 - `npm run golden:e2e-lines` writes `e2e/flows/expected-lines.json`, the first lines the Maestro
   parity flows assert (`-- --check` fails when it is stale).
-- `npm run i18n:import-display -- --native <path to facebreak>` regenerates the English and Spanish
-  result strings in `packages/core/src/i18n/{en,es}-results.ts` from the native resources.
+- `npm run i18n:import -- --native <path to facebreak>` (008) re-imports every native locale:
+  `packages/core/src/i18n/en-results.ts`, the translation records `i18n/locales/<tag>.json` and the
+  generated tables (`npm run i18n:build`). Edited translations are kept; changed native text under
+  them is listed as a conflict (exit 1). `npm run i18n:status` reports per-locale origin counts,
+  pending reviews and entries identical to English; `npm run i18n:apply -- <batch.json>` and
+  `npm run i18n:review` add and review translation batches; `npm run i18n:cldr` regenerates the
+  CLDR number and plural table.
 
 ### Fixtures and models
 

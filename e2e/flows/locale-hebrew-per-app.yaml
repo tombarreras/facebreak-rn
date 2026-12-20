@@ -1,0 +1,42 @@
+# device-setup: app-locales=he
+# 008 US5 AC2 (contracts/test-launch.md § locale-hebrew-per-app.yaml; FR-012, FR-016): the app's
+# per-app language is set to Hebrew outside the app (the header above: Android `cmd locale
+# set-app-locales`, iOS the app's AppleLanguages preference) and the app is launched with no
+# `locale` argument. It follows the per-app language: right-to-left, the gear mirrored and the
+# Settings title Hebrew. Android keeps per-app locales across the first launch's clearState (they
+# live in the system, not the app's data). On iOS clearState can delete the app's preferences, so
+# the launch also carries `-AppleLanguages (he)`, the argument form of the same per-app language
+# that Xcode's App Language option uses; Android ignores it (research A-35).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-hebrew-per-app
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      AppleLanguages: "(he)"
+# The first launch may reload once to switch the native layout direction (research §7).
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: locale-info
+      text: "locale=he dir=rtl.*"
+    timeout: 10000
+# Mirrored layout: the status icon is right of the gear.
+- assertVisible:
+    id: premium-indicator
+    rightOf:
+      id: settings-button
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      text: "הגדרות"
+    timeout: 10000
+- takeScreenshot: locale-hebrew-per-app-end

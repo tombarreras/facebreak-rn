@@ -2,7 +2,7 @@
 // detector and model, an injectable permission, the still-image module mock and a fake file system
 // (Principle III). Not imported by the app. The test file mocks `expo-file-system` with
 // fakeExpoFileSystem() (src/adapters/still/fake-file-system.ts).
-import type { BuiltFeature, CameraSet, Frame, ImageRequest, ImageSourceResult, PlatformPermission, PremiumController, Rect, Scores, SettingsSource } from '@facebreak/core';
+import type { AppLocale, BuiltFeature, CameraSet, Frame, ImageRequest, ImageSourceResult, Messages, PlatformPermission, PremiumController, Rect, Scores, SettingsSource } from '@facebreak/core';
 import { CATALOGUE, CONSTANT_FREE, CONSTANT_SETTINGS, EN, MemoryPreferenceStore, premiumEntitlements } from '@facebreak/core';
 import { act } from '@testing-library/react-native';
 import { encode } from 'fast-png';
@@ -65,6 +65,9 @@ export function stillHarness(
     premium?: PremiumController;
     /** 007: the compiled entry points (the Settings gear needs `settings`). */
     built?: ReadonlySet<BuiltFeature>;
+    /** 008: the app language's messages and format locale (default English). */
+    messages?: Messages;
+    locale?: AppLocale;
   } = {},
 ): StillHarness {
   const pending: ((result: ImageSourceResult) => void)[] = [];
@@ -104,8 +107,8 @@ export function stillHarness(
     },
     detectCameras: () => Promise.resolve(overrides.cameras ?? { front: true, back: true }),
     settings: overrides.settings ?? CONSTANT_SETTINGS,
-    messages: EN,
-    locale: 'en',
+    messages: overrides.messages ?? EN,
+    locale: overrides.locale ?? 'en',
     // 005: Share is built only when a test passes the share environment (earlier tests see no Share).
     built: overrides.built ?? new Set(overrides.share ? ['gallery', 'take-picture', 'share'] : ['gallery', 'take-picture']),
     ...(overrides.share ? { share: overrides.share } : {}),

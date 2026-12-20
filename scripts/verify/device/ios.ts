@@ -78,6 +78,20 @@ export class IosSimulator {
   }
 
   /**
+   * Sets or clears the app's per-app language (008 T096): the `AppleLanguages` preference the iOS
+   * Settings app writes for an app's Language choice. Undefined deletes it (the system language).
+   */
+  async setAppLanguages(bundleId: string, languages: readonly string[] | undefined): Promise<void> {
+    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+    if (languages === undefined) {
+      // Deleting a preference that is not there exits non-zero; nothing to undo then.
+      await this.run('xcrun', ['simctl', 'spawn', 'booted', 'defaults', 'delete', bundleId, 'AppleLanguages'], { timeoutMs: 30_000 });
+      return;
+    }
+    await this.xcrun('app languages', ['simctl', 'spawn', 'booted', 'defaults', 'write', bundleId, 'AppleLanguages', '-array', ...languages]);
+  }
+
+  /**
    * Launches and terminates the app once, so a fresh install's first-launch work (dyld, signature
    * checks) happens before the first flow attempt instead of inside it (010 R-5 option b).
    */

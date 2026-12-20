@@ -65,6 +65,10 @@
       "date": "2026-12-19",
       "note": "Opens URLs the user taps (hosted policy, mailto) in other apps."
     },
+    "expo-localization": {
+      "date": "2026-12-19",
+      "note": "008: reads the device and per-app preferred languages and the layout direction setting on device; no network, nothing stored or sent. Its config plugin writes the iOS/Android locale lists (FR-029)."
+    },
     "expo-router": {
       "date": "2026-12-19",
       "note": "Navigation; no network."

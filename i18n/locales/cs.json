@@ -1,0 +1,4745 @@
+{
+  "locale": "cs",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-cs"
+  },
+  "entries": {
+    "bar.gallery": {
+      "value": "Vybrat obrázek z galerie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "Vybrat obrázek z galerie"
+        ]
+      }
+    },
+    "bar.share": {
+      "value": "Sdílet výsledky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "Sdílet výsledky"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "Vyfotit obrázek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "Vyfotit obrázek"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "Žádná kamera nebyla detekována",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "Žádná kamera nebyla detekována"
+        ]
+      }
+    },
+    "classifier.age": {
+      "value": "Věk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "Věk"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "Původ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "Původ"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "Charakter",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "Charakter"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "Vady charakteru",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "Vady charakteru"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "Emoce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "Emoce"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "Barva očí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "Barva očí"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "Tvar obličeje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "Tvar obličeje"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "Pohlaví",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "Pohlaví"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "Barva vlasů",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "Barva vlasů"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "Styl vlasů",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "Styl vlasů"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "Fyzické vlastnosti",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "Fyzické vlastnosti"
+        ]
+      }
+    },
+    "common.ok": {
+      "value": "OK",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "OK"
+        ]
+      }
+    },
+    "lens.switch": {
+      "value": "Přepnout pohled kamery",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "Přepnout pohled kamery"
+        ]
+      }
+    },
+    "premium.back": {
+      "value": "Zpět",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "Zpět"
+        ]
+      }
+    },
+    "premium.description.premium": {
+      "value": "Jste elitní patron, nejlepší z nejlepších! Z nejlepších!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "Jste elitní patron, nejlepší z nejlepších! Z nejlepších!"
+        ]
+      }
+    },
+    "premium.outcome.canceled": {
+      "value": "Nákup zrušen.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "Nákup zrušen."
+        ]
+      }
+    },
+    "premium.price.unavailable": {
+      "value": "Nedostupné",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "Nedostupné"
+        ]
+      }
+    },
+    "premium.purchase": {
+      "value": "Koupit Premium!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "Koupit Premium!"
+        ]
+      }
+    },
+    "premium.status.free": {
+      "value": "Používáte bezplatnou verzi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "Používáte bezplatnou verzi"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "Vaše platba za Premium čeká na zpracování",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "Vaše platba za Premium čeká na zpracování"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "Používáte prémiovou verzi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "Používáte prémiovou verzi"
+        ]
+      }
+    },
+    "result.age.range": {
+      "value": "Zdánlivý věk: {age} roky ({min} do {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "Zdánlivý věk:",
+          "roky",
+          "do"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "Zdánlivý věk: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Zdánlivý věk:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "Střední a Jižní Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "Střední a Jižní Amerika"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "Čína",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "Čína"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "Východní Afrika (Somálsko, Keňa, Etiopie, Eritrea)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "Východní Afrika (Somálsko, Keňa, Etiopie, Eritrea)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "Východní Evropa (Polsko, Česká republika, Rumunsko, Bulharsko, Rusko)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "Východní Evropa (Polsko, Česká republika, Rumunsko, Bulharsko, Rusko)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "Anglie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "Anglie"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "Irsko, Skotsko a Wales",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "Irsko, Skotsko a Wales"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "Japonsko a Korea",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "Japonsko a Korea"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "Severní Afrika a Střední východ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "Severní Afrika a Střední východ"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "Severní Amerika",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "Severní Amerika"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "Severní Indie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "Severní Indie"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "Polynésie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "Polynésie"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "Skandinávie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "Skandinávie"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "Jižní Indie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "Jižní Indie"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "Jihovýchodní Asie (Vietnam, Kambodža, Thajsko, Indonésie)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "Jihovýchodní Asie (Vietnam, Kambodža, Thajsko, Indonésie)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "Jižní Evropa (Španělsko, Itálie, Řecko a Balkán)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "Jižní Evropa (Španělsko, Itálie, Řecko a Balkán)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "Západní Afrika (Nigérie, Ghana, Kongo, Angola, Namibie)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "Západní Afrika (Nigérie, Ghana, Kongo, Angola, Namibie)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "Západní Evropa (Francie a Německo)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "Západní Evropa (Francie a Německo)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "Zdánlivý věk:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "Zdánlivý věk:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "Roztomilá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "Roztomilá"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "Roztomilý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "Roztomilý"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "Andělská",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "Andělská"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "Andělský",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "Andělský"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "Klasicky krásná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "Klasicky krásná"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "Klasicky krásný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "Klasicky krásný"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "Soucitná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "Soucitná"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "Soucitný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "Soucitný"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "Kreativní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "Kreativní"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "Kreativní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "Kreativní"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "Volnomyšlenkářská",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "Volnomyšlenkářská"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "Volnomyšlenkářský",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "Volnomyšlenkářský"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "Čestná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "Čestná"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "Čestný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "Čestný"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "Laskavá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "Laskavá"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "Laskavý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "Laskavý"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "Přirozeně krásná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "Přirozeně krásná"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "Přirozeně krásný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "Přirozeně krásný"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "Vášnivá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "Vášnivá"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "Vášnivý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "Vášnivý"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "Vynalézavá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "Vynalézavá"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "Vynalézavý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "Vynalézavý"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "Zodpovědná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "Zodpovědná"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "Zodpovědný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "Zodpovědný"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "Drsná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "Drsná"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "Drsný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "Drsný"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "Silná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "Silná"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "Silný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "Silný"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "Ctnostná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "Ctnostná"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "Ctnostný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "Ctnostný"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "Moudrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "Moudrá"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "Moudrý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "Moudrý"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "Neznámé",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "Neznámé"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "Naštvaná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "Naštvaná"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "Naštvaný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "Naštvaný"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "Znechucená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "Znechucená"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "Znechucený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "Znechucený"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "Šťastná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "Šťastná"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "Šťastný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "Šťastný"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "Smutná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "Smutná"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "Smutný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "Smutný"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "Vyděšená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "Vyděšená"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "Vyděšený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "Vyděšený"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "Vážná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "Vážná"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "Vážný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "Vážný"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "Hloupá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "Hloupá"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "Hloupý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "Hloupý"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "Přísná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "Přísná"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "Přísný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "Přísný"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "Překvapená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "Překvapená"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "Překvapený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "Překvapený"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "Podezřívavá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "Podezřívavá"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "Podezřívavý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "Podezřívavý"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "Modrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "Modrá"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "Hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "Hnědá"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "Žádné oči detekovány",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "Žádné oči detekovány"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "Zelená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "Zelená"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "Šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "Šedá"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "Čistá modrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "Čistá modrá"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "Čistá hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "Čistá hnědá"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "Čistá zelená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "Čistá zelená"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "Čistá šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "Čistá šedá"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "Stopa modré",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "Stopa modré"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "Stopa hnědé",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "Stopa hnědé"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "Stopa zelené",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "Stopa zelené"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "Stopa šedé",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "Stopa šedé"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "Diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "Diamant"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "Srdce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "Srdce"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "Obdélník",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "Obdélník"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "Ovál",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "Ovál"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "Hruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "Hruška"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "Kulatý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "Kulatý"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "Mírně",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "Mírně"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "Mírně diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "Mírně diamant"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "Mírně srdce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "Mírně srdce"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "Mírně obdélník",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "Mírně obdélník"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "Mírně ovál",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "Mírně ovál"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "Mírně hruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "Mírně hruška"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "Mírně kulatý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "Mírně kulatý"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "Mírně čtverec",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "Mírně čtverec"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "Čtverec",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "Čtverec"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "Silný diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "Silný diamant"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "Silné srdce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "Silné srdce"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "Silný obdélník",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "Silný obdélník"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "Silný ovál",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "Silný ovál"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "Silná hruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "Silná hruška"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "Silný kruh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "Silný kruh"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "Silný čtverec",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "Silný čtverec"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "Neznámý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "Neznámý"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "Nepodobný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "Nepodobný"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "Nepodobný diamantu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "Nepodobný diamantu"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "Nepodobný srdci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "Nepodobný srdci"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "Nepodobný obdélníku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "Nepodobný obdélníku"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "Nepodobný oválu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "Nepodobný oválu"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "Nepodobný hrušce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "Nepodobný hrušce"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "Nepodobný kruhu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "Nepodobný kruhu"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "Nepodobný čtverci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "Nepodobný čtverci"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "Velmi silný diamant",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "Velmi silný diamant"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "Velmi silné srdce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "Velmi silné srdce"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "Velmi silný obdélník",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "Velmi silný obdélník"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "Velmi silný ovál",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "Velmi silný ovál"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "Velmi silná hruška",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "Velmi silná hruška"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "Velmi silný kruh",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "Velmi silný kruh"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "Velmi silný čtverec",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "Velmi silný čtverec"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "Velmi nepodobný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "Velmi nepodobný"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "Velmi nepodobný srdci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "Velmi nepodobný srdci"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "Velmi nepodobný obdélníku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "Velmi nepodobný obdélníku"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "Velmi nepodobný oválu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "Velmi nepodobný oválu"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "Velmi nepodobný hrušce",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "Velmi nepodobný hrušce"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "Velmi nepodobný kruhu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "Velmi nepodobný kruhu"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "Velmi nepodobný čtverci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "Velmi nepodobný čtverci"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "Úzkostná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "Úzkostná"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "Úzkostný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "Úzkostný"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "Panovačná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "Panovačná"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "Panovačný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "Panovačný"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "Nevrlá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "Nevrlá"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "Nevrlý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "Nevrlý"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "Zmatená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "Zmatená"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "Zmatený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "Zmatený"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "Flirtující",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "Flirtující"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "Flirtující",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "Flirtující"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "Mrzutá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "Mrzutá"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "Mrzutý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "Mrzutý"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "Impulzivní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "Impulzivní"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "Impulzivní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "Impulzivní"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "Otravná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "Otravná"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "Otravný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "Otravný"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "Líná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "Líná"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "Líný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "Líný"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "Melodramatická",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "Melodramatická"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "Melodramatický",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "Melodramatický"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "Pompézní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "Pompézní"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "Pompézní",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "Pompézní"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "Pyšná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "Pyšná"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "Pyšný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "Pyšný"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "Rebelující",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "Rebelující"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "Rebelující",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "Rebelující"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "Rozmazlená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "Rozmazlená"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "Rozmazlený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "Rozmazlený"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "Nepotlačená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "Nepotlačená"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "Nepotlačený",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "Nepotlačený"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "Marnivá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "Marnivá"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "Marnivý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "Marnivý"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "Divoká",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "Divoká"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "Divoký",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "Divoký"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "Žena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "Žena"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "Žena",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "Žena"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "Muž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "Muž"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "Muž",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "Muž"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "a",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "a"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "Kaštanově červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "Kaštanově červená"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "Černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "Černá"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "Blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "Blond"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "Modrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "Modrá"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "Modro-černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "Modro-černá"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "Zářivě blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "Zářivě blond"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "Zářivě zlatá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "Zářivě zlatá blond"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "Zářivě červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "Zářivě červená"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "Zářivě červeno-oranžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "Zářivě červeno-oranžová"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "Zářivě červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "Zářivě červená"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "Zářivě červeno-oranžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "Zářivě červeno-oranžová"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "Zářivě jahodová blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "Zářivě jahodová blond"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "Hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "Hnědá"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "Skořicová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "Skořicová"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "Karmínově červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "Karmínově červená"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "Tmavě blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "Tmavě blond"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "Tmavě hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "Tmavě hnědá"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "Tmavě zlatohnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "Tmavě zlatohnědá"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "Tmavě medová hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "Tmavě medová hnědá"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "Tmavě neonově červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "Tmavě neonově červená"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "Tmavě růžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "Tmavě růžová"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "Tmavě fialová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "Tmavě fialová"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "Tmavě červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "Tmavě červená"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "Hluboká hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "Hluboká hnědá"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "Hluboká hnědo-černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "Hluboká hnědo-černá"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "Hluboká oranžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "Hluboká oranžová"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "Hluboká červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "Hluboká červená"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "Plamenně červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "Plamenně červená"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "Zlatá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "Zlatá blond"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "Zlatohnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "Zlatohnědá"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "Šedobílá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "Šedobílá"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "Zelená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "Zelená"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "Šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "Šedá"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "Náznak:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "Náznak:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "Medová žlutá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "Medová žlutá"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "Světle blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "Světle blond"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "Světle hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "Světle hnědá"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "Světle zlatá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "Světle zlatá blond"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "Světle šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "Světle šedá"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "Světle červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "Světle červená"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "Světle žlutá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "Světle žlutá"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "Světle žlutá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "Světle žlutá blond"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "Bordó červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "Bordó červená"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "Středně blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "Středně blond"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "Půlnoční modrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "Půlnoční modrá"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "Přírodní červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "Přírodní červená"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "Neonová červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "Neonová červená"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "Žádné vlasy detekovány",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "Žádné vlasy detekovány"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "Oranžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "Oranžová"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "Růžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "Růžová"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "Platinová blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "Platinová blond"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "Švestkově hnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "Švestkově hnědá"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "Čistá černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "Čistá černá"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "Fialová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "Fialová"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "Malinová červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "Malinová červená"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "Červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "Červená"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "Červenohnědá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "Červenohnědá"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "Červeno-oranžová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "Červeno-oranžová"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "Sůl a pepř",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "Sůl a pepř"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "Jahodová blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "Jahodová blond"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "Náznak ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "Náznak "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "Stopa",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "Stopa"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "Pravá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "Pravá blond"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "Pravá červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "Pravá červená"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "Fialová černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "Fialová černá"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "Bílá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "Bílá"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "s náznakem",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "s náznakem"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "Žlutá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "Žlutá"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "Žlutá blond",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "Žlutá blond"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "Afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "Afro"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "Afro Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "Afro Bob"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "Afro Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "Afro Mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "Afro Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "Afro Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "Bob"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "Bob Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "Bob Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "Bob s vlnou",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "Bob s vlnou"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "Zapletené copánky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "Zapletené copánky"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "Copánky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "Copánky"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "Strojkové střih",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "Strojkové střih"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "Kudrnaté",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "Kudrnaté"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "Kudrnatý bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "Kudrnatý bob"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "Kudrnatý Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "Kudrnatý Mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "Kudrnatý mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "Kudrnatý mullet"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "Kudrnatý Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "Kudrnatý Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "Culík",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "Culík"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "Plešatý",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "Plešatý"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "Krytá hlava",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "Krytá hlava"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "Dlouhé afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "Dlouhé afro"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "Dlouhý bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "Dlouhý bob"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "Dlouhé, kudrnaté vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "Dlouhé, kudrnaté vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "Dlouhé vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "Dlouhé vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "Dlouhé vlasy s vlnou",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "Dlouhé vlasy s vlnou"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "Dlouhý mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "Dlouhý mullet"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "Dlouhé, řídké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "Dlouhé, řídké vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "Volně kudrnaté afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "Volně kudrnaté afro"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "Volně kudrnaté vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "Volně kudrnaté vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "Střední bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "Střední bob"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "Středně dlouhé afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "Středně dlouhé afro"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "Středně dlouhé, kudrnaté vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "Středně dlouhé, kudrnaté vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "Středně dlouhý mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "Středně dlouhý mullet"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "Středně dlouhé vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "Středně dlouhé vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "Středně dlouhé vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "Středně dlouhé vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "Mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "Copánky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "Copánky"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "Pixie Bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "Pixie Bob"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "Pixie Mohawk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "Pixie Mohawk"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "Pixie Mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "Pixie Mullet"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "Oholený nebo plešatějící",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "Oholený nebo plešatějící"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "Krátké afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "Krátké afro"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "Krátký bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "Krátký bob"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "Krátké, kudrnaté vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "Krátké, kudrnaté vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "Krátké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "Krátké vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "Krátký mullet",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "Krátký mullet"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "Krátké, řídké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "Krátké, řídké vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "Husté copánky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "Husté copánky"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "Řídké afro",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "Řídké afro"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "Řídké, kudrnaté vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "Řídké, kudrnaté vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "Řídké, středně dlouhé vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "Řídké, středně dlouhé vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "Řídké, krátké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "Řídké, krátké vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "Hustě kudrnaté",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "Hustě kudrnaté"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "Rozcuchaný bob",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "Rozcuchaný bob"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "Rozcuchaný Pixie",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "Rozcuchaný Pixie"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "Velmi krátké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "Velmi krátké vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "Středně dlouhé vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "Středně dlouhé vlasy"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "Krátké vlasy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "Krátké vlasy"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "Akné",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "Akné"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "Baseballová čepice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "Baseballová čepice"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "Plnovous",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "Plnovous"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "Bindi",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "Bindi"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "Jasné",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "Jasné"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "Kovbojský klobouk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "Kovbojský klobouk"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "Tmavé rty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "Tmavé rty"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "Dolíčky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "Dolíčky"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "Náušnice",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "Náušnice"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "Pihy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "Pihy"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "Plné rty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "Plné rty"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "Brýle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "Brýle"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "Kozí bradka",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "Kozí bradka"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "Klobouk",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "Klobouk"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "Šátek na hlavu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "Šátek na hlavu"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "Maska",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "Maska"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "Střední obočí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "Střední obočí"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "Knír",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "Knír"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "Žádné obočí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "Žádné obočí"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "Žádné fyzické vlastnosti detekovány",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "Žádné fyzické vlastnosti detekovány"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "Růžové rty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "Růžové rty"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "Červené rty",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "Červené rty"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "Strniště",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "Strniště"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "Sluneční brýle",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "Sluneční brýle"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "Husté obočí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "Husté obočí"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "Tenké obočí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "Tenké obočí"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "do",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "do"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "roky",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "roky"
+        ]
+      }
+    },
+    "settings.analysisTime.summary": {
+      "value": "Počet sekund strávených analýzou živého videa obličeje. Větší čísla poskytují stabilnější výsledky, zatímco menší čísla poskytují výsledky, které se aktualizují častěji.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "Počet sekund strávených analýzou živého videa obličeje. Větší čísla poskytují stabilnější výsledky, zatímco menší čísla poskytují výsledky, které se aktualizují častěji."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "Doba analýzy",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "Doba analýzy"
+        ]
+      }
+    },
+    "settings.boxColor.summary": {
+      "value": "Barva obdélníku obklopujícího obličej",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "Barva obdélníku obklopujícího obličej"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "Barva obdélníku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "Barva obdélníku"
+        ]
+      }
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "Šířka čáry obdélníku obklopujícího obličej",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "Šířka čáry obdélníku obklopujícího obličej"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "Šířka čáry obdélníku",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "Šířka čáry obdélníku"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "Černá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "Černá"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "Modrá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "Modrá"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "Tyrkysová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "Tyrkysová"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "Tmavě šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "Tmavě šedá"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "Zelená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "Zelená"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "Světle šedá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "Světle šedá"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "Purpurová",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "Purpurová"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "Červená",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "Červená"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "Průhledná",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "Průhledná"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "Bílá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "Bílá"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "Žlutá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "Žlutá"
+        ]
+      }
+    },
+    "settings.fontColor.summary": {
+      "value": "Barva písma používaná pro úžasnou analýzu obličeje umělou inteligencí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "Barva písma používaná pro úžasnou analýzu obličeje umělou inteligencí"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "Barva písma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "Barva písma"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "Velká",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "Velká"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "Střední",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "Střední"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "Malá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "Malá"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "Velikost písma používaná pro neuvěřitelně přesnou analýzu obličeje umělou inteligencí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "Velikost písma používaná pro neuvěřitelně přesnou analýzu obličeje umělou inteligencí"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "Velikost písma",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "Velikost písma"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "Velmi velká",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "Velmi velká"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "Velmi malá",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "Velmi malá"
+        ]
+      }
+    },
+    "settings.group.detection": {
+      "value": "Detekce obličeje",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "Detekce obličeje"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "Zobrazení",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "Zobrazení"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "Předpověď",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "Předpověď"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "Stav Premium",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "Stav Premium"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "Soukromí",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "Soukromí"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "Povolit této aplikaci požádat o recenzi, pokud jste tak ještě neučinili",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "Povolit této aplikaci požádat o recenzi, pokud jste tak ještě neučinili"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "Recenze v aplikaci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "Recenze v aplikaci"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "Všechny ty cool věci zdarma, které umožnily tuto aplikaci",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "Všechny ty cool věci zdarma, které umožnily tuto aplikaci"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "Open Source Licence",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "Open Source Licence"
+        ]
+      }
+    },
+    "settings.performanceMode.accurate": {
+      "value": "Pomalý a ještě přesnější",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "Pomalý a ještě přesnější"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "Rychlý a přesný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "Rychlý a přesný"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "Být rychlý a přesný nebo pomalý a neuvěřitelně přesný",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "Být rychlý a přesný nebo pomalý a neuvěřitelně přesný"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "Režim výkonu",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "Režim výkonu"
+        ]
+      }
+    },
+    "settings.title": {
+      "value": "Nastavení",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "Nastavení"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "Odeslat do…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "Odeslat do…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "Nepodařilo se sdílet obrázek",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "Nepodařilo se sdílet obrázek"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} Předpověď vám přináší {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "Předpověď vám přináší"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "Zavřít",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "Zavřít"
+        ]
+      }
+    }
+  }
+}

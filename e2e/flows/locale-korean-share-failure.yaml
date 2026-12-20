@@ -1,0 +1,39 @@
+# 008 US4 (contracts/test-launch.md § locale-korean-share-failure.yaml; FR-024): with locale ko and
+# 005's failing share target, the banner is the ko table's share.failed and carries no developer
+# text (no exception name, no English word except FaceBreak).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-korean-share-failure
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: ko
+      shareScript: "fail"
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      id: bar-share
+      enabled: true
+    timeout: 10000
+- tapOn:
+    id: bar-share
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: share-failed
+      text: "이미지를 공유하지 못했습니다"
+    timeout: 10000
+- assertNotVisible:
+    id: share-failed
+    text: ".*(Exception|Error|[A-Za-z]{4,}).*"
+- takeScreenshot: locale-korean-share-failure-end

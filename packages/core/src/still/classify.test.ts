@@ -58,6 +58,14 @@ describe('classifyStill (contracts/still-core.md § still/classify.ts)', () => {
     expect(outcome.accessibleText).toBe(`Age. ${outcome.lines.join('. ')}`);
   });
 
+  it('builds the accessible text from a11y.result and a11y.lineSeparator in the locale (008 FR-015)', async () => {
+    const ja = messagesFor('ja');
+    const outcome = await classifyStill(frame(), AGE, ports(), { ...CTX, messages: ja, locale: 'ja' });
+    if (outcome.type !== 'face') throw new Error('expected a face');
+    expect(outcome.accessibleText).toBe(ja('a11y.result', { classifier: ja('classifier.age'), lines: outcome.lines.join(ja('a11y.lineSeparator')) }));
+    expect(outcome.lines[0]?.startsWith(ja('result.apparent_age'))).toBe(true);
+  });
+
   it('two faces: the largest wins (002 selectFace, FR-013)', async () => {
     const outcome = await classifyStill(frame(), AGE, ports([SMALL, LARGE]), CTX);
     expect(outcome.type === 'face' && outcome.box).toEqual(expandedBoundingBox(LARGE, W, H, AGE.primaryCropMode));

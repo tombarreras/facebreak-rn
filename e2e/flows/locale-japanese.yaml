@@ -1,0 +1,98 @@
+# 008 US1 (contracts/test-launch.md § locale-japanese.yaml; FR-033): with locale ja the picker, the
+# bottom bar, the Age and Emotions lines (Japanese percent format), the Premium screen and the
+# Settings group titles are Japanese. The result lines are e2e/flows/expected-lines.json `locales.ja`
+# (computed by `npm run golden:e2e-lines`); the UI strings are the generated ja table's values.
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-japanese
+---
+# Age on its parity fixture: locales.ja.age.
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: ja
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*見た目の年齢： 100.*"
+    timeout: 10000
+- assertVisible:
+    id: classifier-picker
+    text: ".*年齢.*"
+- assertVisible:
+    id: bar-gallery
+    text: "ギャラリーから画像を選択"
+- assertVisible:
+    id: bar-take-picture
+    text: "写真を撮る"
+# Premium screen: status and purchase in Japanese.
+- tapOn:
+    id: premium-indicator
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: premium-status-free
+      text: ".*無料版を使用しています.*"
+    timeout: 10000
+- assertVisible:
+    id: premium-purchase
+    text: ".*プレミアム購入！.*"
+- tapOn:
+    id: premium-back
+    waitToSettleTimeoutMs: 1000
+# Settings group titles.
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 10000
+- tapOn:
+    id: settings-button
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: settings-group-display
+      text: "表示"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: settings-group-prediction
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: settings-group-prediction
+    text: "予測"
+# Emotions on the female fixture: locales.ja.emotions, with the ja percent pattern "76%".
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: emotions/pipeline-01
+      fps: "15"
+      locale: ja
+- extendedWaitUntil:
+    visible:
+      id: main-screen
+    timeout: 60000
+- tapOn:
+    id: classifier-picker
+    waitToSettleTimeoutMs: 1000
+- scrollUntilVisible:
+    element:
+      id: classifier-option-emotions
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: classifier-option-emotions
+    waitToSettleTimeoutMs: 1000
+- extendedWaitUntil:
+    visible:
+      id: live-result
+      text: ".*怒っている \\(\\d+%\\).*"
+    timeout: 10000
+- takeScreenshot: locale-japanese-end

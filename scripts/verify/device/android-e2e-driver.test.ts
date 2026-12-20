@@ -50,4 +50,21 @@ describe('androidE2eDriver (010 A-39)', () => {
     expect(readFileSync(ctx.logPath, 'utf8')).toContain('system error dialogs: mShowDialogs=');
     expect(driver.maestroEnv).toMatchObject({ ANDROID_SERIAL: 'emulator-5554', MAESTRO_DRIVER_STARTUP_TIMEOUT: String(MAESTRO_ANDROID_DRIVER_TIMEOUT_MS) });
   });
+
+  it('sets the per-app locales for a device-setup flow and resets them to the system language (008 T093)', async () => {
+    const ctx = fakeContext({ id: 'e2e-android', repoRoot: root });
+    const driver = androidE2eDriver(ctx);
+    await driver.applyDeviceSetup?.({ appLocales: ['he'] });
+    await driver.resetDeviceSetup?.({ appLocales: ['he'] });
+    const lines = ctx.commands.map((c) => c.args.join(' '));
+    expect(lines.filter((l) => l.includes('set-app-locales'))).toEqual([
+      expect.stringMatching(/shell cmd locale set-app-locales com\.thomasjbarrerasconsulting\.faces\.test --locales he$/),
+      expect.stringMatching(/shell cmd locale set-app-locales com\.thomasjbarrerasconsulting\.faces\.test --locales ""$/),
+    ]);
+  });
+
+  it('fails the flow setup when set-app-locales fails', async () => {
+    const ctx = fakeContext({ id: 'e2e-android', repoRoot: root, answer: ({ args }) => (args.includes('set-app-locales') ? { exitCode: 255, output: 'Unknown command' } : {}) });
+    await expect(androidE2eDriver(ctx).applyDeviceSetup?.({ appLocales: ['he'] })).rejects.toThrow(/set-app-locales he failed: Unknown command/);
+  });
 });

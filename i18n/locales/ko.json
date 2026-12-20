@@ -1,0 +1,4745 @@
+{
+  "locale": "ko",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "21efe0f45afa878795f22548e16281d52fdecea7",
+    "folder": "values-ko"
+  },
+  "entries": {
+    "bar.gallery": {
+      "value": "갤러리에서 이미지 선택",
+      "origin": "native",
+      "native": {
+        "names": [
+          "select_image_from_gallery"
+        ],
+        "text": [
+          "갤러리에서 이미지 선택"
+        ]
+      }
+    },
+    "bar.share": {
+      "value": "결과 공유",
+      "origin": "native",
+      "native": {
+        "names": [
+          "share_results"
+        ],
+        "text": [
+          "결과 공유"
+        ]
+      }
+    },
+    "bar.takePicture": {
+      "value": "사진 찍기",
+      "origin": "native",
+      "native": {
+        "names": [
+          "take_picture"
+        ],
+        "text": [
+          "사진 찍기"
+        ]
+      }
+    },
+    "camera.none": {
+      "value": "카메라가 감지되지 않음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "no_camera_detected_message"
+        ],
+        "text": [
+          "카메라가 감지되지 않음"
+        ]
+      }
+    },
+    "classifier.age": {
+      "value": "나이",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_age"
+        ],
+        "text": [
+          "나이"
+        ]
+      }
+    },
+    "classifier.ancestry": {
+      "value": "조상",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_detect_ancestry"
+        ],
+        "text": [
+          "조상"
+        ]
+      }
+    },
+    "classifier.character": {
+      "value": "성격",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character"
+        ],
+        "text": [
+          "성격"
+        ]
+      }
+    },
+    "classifier.character-flaws": {
+      "value": "성격 결함",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_character_flaws"
+        ],
+        "text": [
+          "성격 결함"
+        ]
+      }
+    },
+    "classifier.emotions": {
+      "value": "감정",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_emotions"
+        ],
+        "text": [
+          "감정"
+        ]
+      }
+    },
+    "classifier.eye-color": {
+      "value": "눈 색깔",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_eye_color"
+        ],
+        "text": [
+          "눈 색깔"
+        ]
+      }
+    },
+    "classifier.face-shape": {
+      "value": "얼굴 모양",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_face_shape"
+        ],
+        "text": [
+          "얼굴 모양"
+        ]
+      }
+    },
+    "classifier.gender": {
+      "value": "성별",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_gender"
+        ],
+        "text": [
+          "성별"
+        ]
+      }
+    },
+    "classifier.hair-color": {
+      "value": "머리 색깔",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_color"
+        ],
+        "text": [
+          "머리 색깔"
+        ]
+      }
+    },
+    "classifier.hair-style": {
+      "value": "헤어스타일",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_hair_style"
+        ],
+        "text": [
+          "헤어스타일"
+        ]
+      }
+    },
+    "classifier.physical-features": {
+      "value": "신체적 특징",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classifier_physical_features"
+        ],
+        "text": [
+          "신체적 특징"
+        ]
+      }
+    },
+    "common.ok": {
+      "value": "확인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ok"
+        ],
+        "text": [
+          "확인"
+        ]
+      }
+    },
+    "lens.switch": {
+      "value": "카메라 보기 전환",
+      "origin": "native",
+      "native": {
+        "names": [
+          "switch_camera_view"
+        ],
+        "text": [
+          "카메라 보기 전환"
+        ]
+      }
+    },
+    "premium.back": {
+      "value": "뒤로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "back_button_text"
+        ],
+        "text": [
+          "뒤로"
+        ]
+      }
+    },
+    "premium.description.premium": {
+      "value": "당신은 엘리트 후원자이며 최고의 최고입니다! 최고 중 최고입니다!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_description_premium_customer"
+        ],
+        "text": [
+          "당신은 엘리트 후원자이며 최고의 최고입니다! 최고 중 최고입니다!"
+        ]
+      }
+    },
+    "premium.outcome.canceled": {
+      "value": "구매가 취소되었습니다.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "message_purchase_canceled"
+        ],
+        "text": [
+          "구매가 취소되었습니다."
+        ]
+      }
+    },
+    "premium.price.unavailable": {
+      "value": "사용할 수 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "product_info_unavailable"
+        ],
+        "text": [
+          "사용할 수 없음"
+        ]
+      }
+    },
+    "premium.purchase": {
+      "value": "프리미엄 구매!",
+      "origin": "native",
+      "native": {
+        "names": [
+          "purchase_premium_button_text"
+        ],
+        "text": [
+          "프리미엄 구매!"
+        ]
+      }
+    },
+    "premium.status.free": {
+      "value": "무료 버전을 사용 중입니다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_free_version"
+        ],
+        "text": [
+          "무료 버전을 사용 중입니다"
+        ]
+      }
+    },
+    "premium.status.pending": {
+      "value": "프리미엄 결제가 진행 중입니다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_your_premium_payment_is_pending"
+        ],
+        "text": [
+          "프리미엄 결제가 진행 중입니다"
+        ]
+      }
+    },
+    "premium.status.premium": {
+      "value": "프리미엄 버전을 사용 중입니다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "premium_status_you_are_using_the_premium_version"
+        ],
+        "text": [
+          "프리미엄 버전을 사용 중입니다"
+        ]
+      }
+    },
+    "result.age.range": {
+      "value": "겉보기 나이: {age} 년 ({min} 에 {max})",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age",
+          "years",
+          "to"
+        ],
+        "text": [
+          "겉보기 나이:",
+          "년",
+          "에"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.age.single": {
+      "value": "겉보기 나이: {age}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "겉보기 나이:"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "result.ancestry_central_and_south_america": {
+      "value": "중남미",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_central_and_south_america"
+        ],
+        "text": [
+          "중남미"
+        ]
+      }
+    },
+    "result.ancestry_china": {
+      "value": "중국",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_china"
+        ],
+        "text": [
+          "중국"
+        ]
+      }
+    },
+    "result.ancestry_east_africa": {
+      "value": "동아프리카 (소말리아, 케냐, 에티오피아, 에리트레아)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_east_africa"
+        ],
+        "text": [
+          "동아프리카 (소말리아, 케냐, 에티오피아, 에리트레아)"
+        ]
+      }
+    },
+    "result.ancestry_eastern_european": {
+      "value": "동유럽 (폴란드, 체코, 루마니아, 불가리아, 러시아)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_eastern_european"
+        ],
+        "text": [
+          "동유럽 (폴란드, 체코, 루마니아, 불가리아, 러시아)"
+        ]
+      }
+    },
+    "result.ancestry_england": {
+      "value": "영국",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_england"
+        ],
+        "text": [
+          "영국"
+        ]
+      }
+    },
+    "result.ancestry_ireland": {
+      "value": "아일랜드, 스코틀랜드, 웨일스",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_ireland"
+        ],
+        "text": [
+          "아일랜드, 스코틀랜드, 웨일스"
+        ]
+      }
+    },
+    "result.ancestry_japan_and_korea": {
+      "value": "일본과 한국",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_japan_and_korea"
+        ],
+        "text": [
+          "일본과 한국"
+        ]
+      }
+    },
+    "result.ancestry_north_africa": {
+      "value": "북아프리카와 중동",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_africa"
+        ],
+        "text": [
+          "북아프리카와 중동"
+        ]
+      }
+    },
+    "result.ancestry_north_america": {
+      "value": "북미",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_america"
+        ],
+        "text": [
+          "북미"
+        ]
+      }
+    },
+    "result.ancestry_north_india": {
+      "value": "북인도",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_north_india"
+        ],
+        "text": [
+          "북인도"
+        ]
+      }
+    },
+    "result.ancestry_polynesia": {
+      "value": "폴리네시아",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_polynesia"
+        ],
+        "text": [
+          "폴리네시아"
+        ]
+      }
+    },
+    "result.ancestry_scandinavia": {
+      "value": "스칸디나비아",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_scandinavia"
+        ],
+        "text": [
+          "스칸디나비아"
+        ]
+      }
+    },
+    "result.ancestry_south_india": {
+      "value": "남인도",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_south_india"
+        ],
+        "text": [
+          "남인도"
+        ]
+      }
+    },
+    "result.ancestry_southeast_asia": {
+      "value": "동남아시아 (베트남, 캄보디아, 태국, 인도네시아)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southeast_asia"
+        ],
+        "text": [
+          "동남아시아 (베트남, 캄보디아, 태국, 인도네시아)"
+        ]
+      }
+    },
+    "result.ancestry_southern_europe": {
+      "value": "남유럽 (스페인, 이탈리아, 그리스와 발칸반도)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_southern_europe"
+        ],
+        "text": [
+          "남유럽 (스페인, 이탈리아, 그리스와 발칸반도)"
+        ]
+      }
+    },
+    "result.ancestry_west_africa": {
+      "value": "서아프리카 (나이지리아, 가나, 콩고, 앙골라, 나미비아)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_west_africa"
+        ],
+        "text": [
+          "서아프리카 (나이지리아, 가나, 콩고, 앙골라, 나미비아)"
+        ]
+      }
+    },
+    "result.ancestry_western_europe": {
+      "value": "서유럽 (프랑스와 독일)",
+      "origin": "native",
+      "native": {
+        "names": [
+          "ancestry_western_europe"
+        ],
+        "text": [
+          "서유럽 (프랑스와 독일)"
+        ]
+      }
+    },
+    "result.apparent_age": {
+      "value": "겉보기 나이:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "apparent_age"
+        ],
+        "text": [
+          "겉보기 나이:"
+        ]
+      }
+    },
+    "result.character_adorable_feminine": {
+      "value": "사랑스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_feminine"
+        ],
+        "text": [
+          "사랑스러운"
+        ]
+      }
+    },
+    "result.character_adorable_masculine": {
+      "value": "귀여운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_adorable_masculine"
+        ],
+        "text": [
+          "귀여운"
+        ]
+      }
+    },
+    "result.character_angelic_feminine": {
+      "value": "천사 같은",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_feminine"
+        ],
+        "text": [
+          "천사 같은"
+        ]
+      }
+    },
+    "result.character_angelic_masculine": {
+      "value": "천사 같은",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_angelic_masculine"
+        ],
+        "text": [
+          "천사 같은"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_feminine": {
+      "value": "고전적으로 아름다운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_feminine"
+        ],
+        "text": [
+          "고전적으로 아름다운"
+        ]
+      }
+    },
+    "result.character_classically_beautiful_masculine": {
+      "value": "고전적인 아름다움",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_classically_beautiful_masculine"
+        ],
+        "text": [
+          "고전적인 아름다움"
+        ]
+      }
+    },
+    "result.character_compassionate_feminine": {
+      "value": "자애로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_feminine"
+        ],
+        "text": [
+          "자애로운"
+        ]
+      }
+    },
+    "result.character_compassionate_masculine": {
+      "value": "자비로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_compassionate_masculine"
+        ],
+        "text": [
+          "자비로운"
+        ]
+      }
+    },
+    "result.character_creative_feminine": {
+      "value": "창의적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_feminine"
+        ],
+        "text": [
+          "창의적인"
+        ]
+      }
+    },
+    "result.character_creative_masculine": {
+      "value": "창의적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_creative_masculine"
+        ],
+        "text": [
+          "창의적인"
+        ]
+      }
+    },
+    "result.character_free_spirited_feminine": {
+      "value": "자유로운 영혼의",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_feminine"
+        ],
+        "text": [
+          "자유로운 영혼의"
+        ]
+      }
+    },
+    "result.character_free_spirited_masculine": {
+      "value": "자유로운 영혼",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_free_spirited_masculine"
+        ],
+        "text": [
+          "자유로운 영혼"
+        ]
+      }
+    },
+    "result.character_honest_feminine": {
+      "value": "정직한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_feminine"
+        ],
+        "text": [
+          "정직한"
+        ]
+      }
+    },
+    "result.character_honest_masculine": {
+      "value": "정직한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_honest_masculine"
+        ],
+        "text": [
+          "정직한"
+        ]
+      }
+    },
+    "result.character_kind_feminine": {
+      "value": "친절한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_feminine"
+        ],
+        "text": [
+          "친절한"
+        ]
+      }
+    },
+    "result.character_kind_masculine": {
+      "value": "친절한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_kind_masculine"
+        ],
+        "text": [
+          "친절한"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_feminine": {
+      "value": "자연스럽게 아름다운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_feminine"
+        ],
+        "text": [
+          "자연스럽게 아름다운"
+        ]
+      }
+    },
+    "result.character_naturally_beautiful_masculine": {
+      "value": "자연스럽게 아름다운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_naturally_beautiful_masculine"
+        ],
+        "text": [
+          "자연스럽게 아름다운"
+        ]
+      }
+    },
+    "result.character_passionate_feminine": {
+      "value": "열정적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_feminine"
+        ],
+        "text": [
+          "열정적인"
+        ]
+      }
+    },
+    "result.character_passionate_masculine": {
+      "value": "열정적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_passionate_masculine"
+        ],
+        "text": [
+          "열정적인"
+        ]
+      }
+    },
+    "result.character_resourceful_feminine": {
+      "value": "자원 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_feminine"
+        ],
+        "text": [
+          "자원 있는"
+        ]
+      }
+    },
+    "result.character_resourceful_masculine": {
+      "value": "지혜로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_resourceful_masculine"
+        ],
+        "text": [
+          "지혜로운"
+        ]
+      }
+    },
+    "result.character_responsible_feminine": {
+      "value": "책임감 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_feminine"
+        ],
+        "text": [
+          "책임감 있는"
+        ]
+      }
+    },
+    "result.character_responsible_masculine": {
+      "value": "책임감 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_responsible_masculine"
+        ],
+        "text": [
+          "책임감 있는"
+        ]
+      }
+    },
+    "result.character_rugged_feminine": {
+      "value": "거친",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_feminine"
+        ],
+        "text": [
+          "거친"
+        ]
+      }
+    },
+    "result.character_rugged_masculine": {
+      "value": "거친",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_rugged_masculine"
+        ],
+        "text": [
+          "거친"
+        ]
+      }
+    },
+    "result.character_strong_feminine": {
+      "value": "강한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_feminine"
+        ],
+        "text": [
+          "강한"
+        ]
+      }
+    },
+    "result.character_strong_masculine": {
+      "value": "강한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_strong_masculine"
+        ],
+        "text": [
+          "강한"
+        ]
+      }
+    },
+    "result.character_virtuous_feminine": {
+      "value": "덕 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_feminine"
+        ],
+        "text": [
+          "덕 있는"
+        ]
+      }
+    },
+    "result.character_virtuous_masculine": {
+      "value": "미덕 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_virtuous_masculine"
+        ],
+        "text": [
+          "미덕 있는"
+        ]
+      }
+    },
+    "result.character_wise_feminine": {
+      "value": "현명한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_feminine"
+        ],
+        "text": [
+          "현명한"
+        ]
+      }
+    },
+    "result.character_wise_masculine": {
+      "value": "지혜로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "character_wise_masculine"
+        ],
+        "text": [
+          "지혜로운"
+        ]
+      }
+    },
+    "result.classification_unknown": {
+      "value": "알 수 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "classification_unknown"
+        ],
+        "text": [
+          "알 수 없음"
+        ]
+      }
+    },
+    "result.emotion_angry_feminine": {
+      "value": "화난",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_feminine"
+        ],
+        "text": [
+          "화난"
+        ]
+      }
+    },
+    "result.emotion_angry_masculine": {
+      "value": "화난",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_angry_masculine"
+        ],
+        "text": [
+          "화난"
+        ]
+      }
+    },
+    "result.emotion_disgusted_feminine": {
+      "value": "혐오스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_feminine"
+        ],
+        "text": [
+          "혐오스러운"
+        ]
+      }
+    },
+    "result.emotion_disgusted_masculine": {
+      "value": "역겨운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_disgusted_masculine"
+        ],
+        "text": [
+          "역겨운"
+        ]
+      }
+    },
+    "result.emotion_happy_feminine": {
+      "value": "행복한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_feminine"
+        ],
+        "text": [
+          "행복한"
+        ]
+      }
+    },
+    "result.emotion_happy_masculine": {
+      "value": "행복한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_happy_masculine"
+        ],
+        "text": [
+          "행복한"
+        ]
+      }
+    },
+    "result.emotion_sad_feminine": {
+      "value": "슬픈",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_feminine"
+        ],
+        "text": [
+          "슬픈"
+        ]
+      }
+    },
+    "result.emotion_sad_masculine": {
+      "value": "슬픈",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_sad_masculine"
+        ],
+        "text": [
+          "슬픈"
+        ]
+      }
+    },
+    "result.emotion_scared_feminine": {
+      "value": "두려운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_feminine"
+        ],
+        "text": [
+          "두려운"
+        ]
+      }
+    },
+    "result.emotion_scared_masculine": {
+      "value": "두려운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_scared_masculine"
+        ],
+        "text": [
+          "두려운"
+        ]
+      }
+    },
+    "result.emotion_serious_feminine": {
+      "value": "진지한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_feminine"
+        ],
+        "text": [
+          "진지한"
+        ]
+      }
+    },
+    "result.emotion_serious_masculine": {
+      "value": "진지한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_serious_masculine"
+        ],
+        "text": [
+          "진지한"
+        ]
+      }
+    },
+    "result.emotion_silly_feminine": {
+      "value": "바보 같은",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_feminine"
+        ],
+        "text": [
+          "바보 같은"
+        ]
+      }
+    },
+    "result.emotion_silly_masculine": {
+      "value": "어리석은",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_silly_masculine"
+        ],
+        "text": [
+          "어리석은"
+        ]
+      }
+    },
+    "result.emotion_stern_feminine": {
+      "value": "엄격한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_feminine"
+        ],
+        "text": [
+          "엄격한"
+        ]
+      }
+    },
+    "result.emotion_stern_masculine": {
+      "value": "엄격한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_stern_masculine"
+        ],
+        "text": [
+          "엄격한"
+        ]
+      }
+    },
+    "result.emotion_surprised_feminine": {
+      "value": "놀란",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_feminine"
+        ],
+        "text": [
+          "놀란"
+        ]
+      }
+    },
+    "result.emotion_surprised_masculine": {
+      "value": "놀란",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_surprised_masculine"
+        ],
+        "text": [
+          "놀란"
+        ]
+      }
+    },
+    "result.emotion_suspicious_feminine": {
+      "value": "의심스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_feminine"
+        ],
+        "text": [
+          "의심스러운"
+        ]
+      }
+    },
+    "result.emotion_suspicious_masculine": {
+      "value": "의심스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "emotion_suspicious_masculine"
+        ],
+        "text": [
+          "의심스러운"
+        ]
+      }
+    },
+    "result.eyecolor_blue_eyes": {
+      "value": "파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_blue_eyes"
+        ],
+        "text": [
+          "파란색"
+        ]
+      }
+    },
+    "result.eyecolor_brown_eyes": {
+      "value": "갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_brown_eyes"
+        ],
+        "text": [
+          "갈색"
+        ]
+      }
+    },
+    "result.eyecolor_closed_eyes": {
+      "value": "눈이 감긴 상태",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_closed_eyes"
+        ],
+        "text": [
+          "눈이 감긴 상태"
+        ]
+      }
+    },
+    "result.eyecolor_green_eyes": {
+      "value": "녹색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_green_eyes"
+        ],
+        "text": [
+          "녹색"
+        ]
+      }
+    },
+    "result.eyecolor_grey_eyes": {
+      "value": "회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_grey_eyes"
+        ],
+        "text": [
+          "회색"
+        ]
+      }
+    },
+    "result.eyecolor_pure_blue": {
+      "value": "순수한 파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_blue"
+        ],
+        "text": [
+          "순수한 파란색"
+        ]
+      }
+    },
+    "result.eyecolor_pure_brown": {
+      "value": "순수한 갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_brown"
+        ],
+        "text": [
+          "순수한 갈색"
+        ]
+      }
+    },
+    "result.eyecolor_pure_green": {
+      "value": "순수한 녹색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_green"
+        ],
+        "text": [
+          "순수한 녹색"
+        ]
+      }
+    },
+    "result.eyecolor_pure_grey": {
+      "value": "순수한 회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_pure_grey"
+        ],
+        "text": [
+          "순수한 회색"
+        ]
+      }
+    },
+    "result.eyecolor_trace_blue": {
+      "value": "미세한 파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_blue"
+        ],
+        "text": [
+          "미세한 파란색"
+        ]
+      }
+    },
+    "result.eyecolor_trace_brown": {
+      "value": "미세한 갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_brown"
+        ],
+        "text": [
+          "미세한 갈색"
+        ]
+      }
+    },
+    "result.eyecolor_trace_green": {
+      "value": "미세한 녹색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_green"
+        ],
+        "text": [
+          "미세한 녹색"
+        ]
+      }
+    },
+    "result.eyecolor_trace_grey": {
+      "value": "미세한 회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "eyecolor_trace_grey"
+        ],
+        "text": [
+          "미세한 회색"
+        ]
+      }
+    },
+    "result.faceshape_diamond": {
+      "value": "다이아몬드",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_diamond"
+        ],
+        "text": [
+          "다이아몬드"
+        ]
+      }
+    },
+    "result.faceshape_heart": {
+      "value": "하트",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_heart"
+        ],
+        "text": [
+          "하트"
+        ]
+      }
+    },
+    "result.faceshape_oblong": {
+      "value": "긴형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oblong"
+        ],
+        "text": [
+          "긴형"
+        ]
+      }
+    },
+    "result.faceshape_oval": {
+      "value": "타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_oval"
+        ],
+        "text": [
+          "타원형"
+        ]
+      }
+    },
+    "result.faceshape_pear": {
+      "value": "배형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_pear"
+        ],
+        "text": [
+          "배형"
+        ]
+      }
+    },
+    "result.faceshape_round": {
+      "value": "둥근형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_round"
+        ],
+        "text": [
+          "둥근형"
+        ]
+      }
+    },
+    "result.faceshape_slightly": {
+      "value": "약간",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly"
+        ],
+        "text": [
+          "약간"
+        ]
+      }
+    },
+    "result.faceshape_slightly_diamond": {
+      "value": "약간 다이아몬드형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_diamond"
+        ],
+        "text": [
+          "약간 다이아몬드형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_heart": {
+      "value": "약간 하트형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_heart"
+        ],
+        "text": [
+          "약간 하트형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oblong": {
+      "value": "약간 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oblong"
+        ],
+        "text": [
+          "약간 타원형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_oval": {
+      "value": "약간 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_oval"
+        ],
+        "text": [
+          "약간 타원형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_pear": {
+      "value": "약간 배형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_pear"
+        ],
+        "text": [
+          "약간 배형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_round": {
+      "value": "약간 원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_round"
+        ],
+        "text": [
+          "약간 원형"
+        ]
+      }
+    },
+    "result.faceshape_slightly_square": {
+      "value": "약간 사각형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_slightly_square"
+        ],
+        "text": [
+          "약간 사각형"
+        ]
+      }
+    },
+    "result.faceshape_square": {
+      "value": "사각형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_square"
+        ],
+        "text": [
+          "사각형"
+        ]
+      }
+    },
+    "result.faceshape_strong_diamond": {
+      "value": "강한 다이아몬드형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_diamond"
+        ],
+        "text": [
+          "강한 다이아몬드형"
+        ]
+      }
+    },
+    "result.faceshape_strong_heart": {
+      "value": "강한 하트형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_heart"
+        ],
+        "text": [
+          "강한 하트형"
+        ]
+      }
+    },
+    "result.faceshape_strong_oblong": {
+      "value": "강한 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oblong"
+        ],
+        "text": [
+          "강한 타원형"
+        ]
+      }
+    },
+    "result.faceshape_strong_oval": {
+      "value": "강한 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_oval"
+        ],
+        "text": [
+          "강한 타원형"
+        ]
+      }
+    },
+    "result.faceshape_strong_pear": {
+      "value": "강한 배형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_pear"
+        ],
+        "text": [
+          "강한 배형"
+        ]
+      }
+    },
+    "result.faceshape_strong_round": {
+      "value": "강한 원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_round"
+        ],
+        "text": [
+          "강한 원형"
+        ]
+      }
+    },
+    "result.faceshape_strong_square": {
+      "value": "강한 사각형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_strong_square"
+        ],
+        "text": [
+          "강한 사각형"
+        ]
+      }
+    },
+    "result.faceshape_unknown": {
+      "value": "알 수 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unknown"
+        ],
+        "text": [
+          "알 수 없음"
+        ]
+      }
+    },
+    "result.faceshape_unlike": {
+      "value": "다르다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike"
+        ],
+        "text": [
+          "다르다"
+        ]
+      }
+    },
+    "result.faceshape_unlike_diamond": {
+      "value": "다이아몬드형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_diamond"
+        ],
+        "text": [
+          "다이아몬드형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_heart": {
+      "value": "하트형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_heart"
+        ],
+        "text": [
+          "하트형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oblong": {
+      "value": "타원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oblong"
+        ],
+        "text": [
+          "타원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_oval": {
+      "value": "타원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_oval"
+        ],
+        "text": [
+          "타원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_pear": {
+      "value": "배형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_pear"
+        ],
+        "text": [
+          "배형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_round": {
+      "value": "원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_round"
+        ],
+        "text": [
+          "원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_unlike_square": {
+      "value": "사각형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_unlike_square"
+        ],
+        "text": [
+          "사각형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_diamond": {
+      "value": "매우 강한 다이아몬드형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_diamond"
+        ],
+        "text": [
+          "매우 강한 다이아몬드형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_heart": {
+      "value": "매우 강한 하트형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_heart"
+        ],
+        "text": [
+          "매우 강한 하트형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oblong": {
+      "value": "매우 강한 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oblong"
+        ],
+        "text": [
+          "매우 강한 타원형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_oval": {
+      "value": "매우 강한 타원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_oval"
+        ],
+        "text": [
+          "매우 강한 타원형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_pear": {
+      "value": "매우 강한 배형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_pear"
+        ],
+        "text": [
+          "매우 강한 배형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_round": {
+      "value": "매우 강한 원형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_round"
+        ],
+        "text": [
+          "매우 강한 원형"
+        ]
+      }
+    },
+    "result.faceshape_very_strong_square": {
+      "value": "매우 강한 사각형",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_strong_square"
+        ],
+        "text": [
+          "매우 강한 사각형"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike": {
+      "value": "매우 다르다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike"
+        ],
+        "text": [
+          "매우 다르다"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_heart": {
+      "value": "매우 하트형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_heart"
+        ],
+        "text": [
+          "매우 하트형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oblong": {
+      "value": "매우 타원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oblong"
+        ],
+        "text": [
+          "매우 타원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_oval": {
+      "value": "매우 타원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_oval"
+        ],
+        "text": [
+          "매우 타원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_pear": {
+      "value": "매우 배형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_pear"
+        ],
+        "text": [
+          "매우 배형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_round": {
+      "value": "매우 원형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_round"
+        ],
+        "text": [
+          "매우 원형이 아님"
+        ]
+      }
+    },
+    "result.faceshape_very_unlike_square": {
+      "value": "매우 사각형이 아님",
+      "origin": "native",
+      "native": {
+        "names": [
+          "faceshape_very_unlike_square"
+        ],
+        "text": [
+          "매우 사각형이 아님"
+        ]
+      }
+    },
+    "result.flaw_anxious_feminine": {
+      "value": "불안한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_feminine"
+        ],
+        "text": [
+          "불안한"
+        ]
+      }
+    },
+    "result.flaw_anxious_masculine": {
+      "value": "불안한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_anxious_masculine"
+        ],
+        "text": [
+          "불안한"
+        ]
+      }
+    },
+    "result.flaw_bossy_feminine": {
+      "value": "주도적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_feminine"
+        ],
+        "text": [
+          "주도적인"
+        ]
+      }
+    },
+    "result.flaw_bossy_masculine": {
+      "value": "지배적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_bossy_masculine"
+        ],
+        "text": [
+          "지배적인"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_feminine": {
+      "value": "까다로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_feminine"
+        ],
+        "text": [
+          "까다로운"
+        ]
+      }
+    },
+    "result.flaw_cantankerous_masculine": {
+      "value": "까다로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_cantankerous_masculine"
+        ],
+        "text": [
+          "까다로운"
+        ]
+      }
+    },
+    "result.flaw_confused_feminine": {
+      "value": "혼란스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_feminine"
+        ],
+        "text": [
+          "혼란스러운"
+        ]
+      }
+    },
+    "result.flaw_confused_masculine": {
+      "value": "혼란스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_confused_masculine"
+        ],
+        "text": [
+          "혼란스러운"
+        ]
+      }
+    },
+    "result.flaw_flirty_feminine": {
+      "value": "간지러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_feminine"
+        ],
+        "text": [
+          "간지러운"
+        ]
+      }
+    },
+    "result.flaw_flirty_masculine": {
+      "value": "장난기 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_flirty_masculine"
+        ],
+        "text": [
+          "장난기 있는"
+        ]
+      }
+    },
+    "result.flaw_grumpy_feminine": {
+      "value": "짜증내는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_feminine"
+        ],
+        "text": [
+          "짜증내는"
+        ]
+      }
+    },
+    "result.flaw_grumpy_masculine": {
+      "value": "투덜거리는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_grumpy_masculine"
+        ],
+        "text": [
+          "투덜거리는"
+        ]
+      }
+    },
+    "result.flaw_impulsive_feminine": {
+      "value": "충동적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_feminine"
+        ],
+        "text": [
+          "충동적인"
+        ]
+      }
+    },
+    "result.flaw_impulsive_masculine": {
+      "value": "충동적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_impulsive_masculine"
+        ],
+        "text": [
+          "충동적인"
+        ]
+      }
+    },
+    "result.flaw_irritating_feminine": {
+      "value": "성가신",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_feminine"
+        ],
+        "text": [
+          "성가신"
+        ]
+      }
+    },
+    "result.flaw_irritating_masculine": {
+      "value": "성가신",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_irritating_masculine"
+        ],
+        "text": [
+          "성가신"
+        ]
+      }
+    },
+    "result.flaw_lazy_feminine": {
+      "value": "게으른",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_feminine"
+        ],
+        "text": [
+          "게으른"
+        ]
+      }
+    },
+    "result.flaw_lazy_masculine": {
+      "value": "게으른",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_lazy_masculine"
+        ],
+        "text": [
+          "게으른"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_feminine": {
+      "value": "감성적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_feminine"
+        ],
+        "text": [
+          "감성적인"
+        ]
+      }
+    },
+    "result.flaw_melodramatic_masculine": {
+      "value": "멜로드라마틱한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_melodramatic_masculine"
+        ],
+        "text": [
+          "멜로드라마틱한"
+        ]
+      }
+    },
+    "result.flaw_pompous_feminine": {
+      "value": "거만한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_feminine"
+        ],
+        "text": [
+          "거만한"
+        ]
+      }
+    },
+    "result.flaw_pompous_masculine": {
+      "value": "거만한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_pompous_masculine"
+        ],
+        "text": [
+          "거만한"
+        ]
+      }
+    },
+    "result.flaw_proud_feminine": {
+      "value": "자랑스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_feminine"
+        ],
+        "text": [
+          "자랑스러운"
+        ]
+      }
+    },
+    "result.flaw_proud_masculine": {
+      "value": "자랑스러운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_proud_masculine"
+        ],
+        "text": [
+          "자랑스러운"
+        ]
+      }
+    },
+    "result.flaw_rebellious_feminine": {
+      "value": "반항적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_feminine"
+        ],
+        "text": [
+          "반항적인"
+        ]
+      }
+    },
+    "result.flaw_rebellious_masculine": {
+      "value": "반항적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_rebellious_masculine"
+        ],
+        "text": [
+          "반항적인"
+        ]
+      }
+    },
+    "result.flaw_spoiled_feminine": {
+      "value": "버릇없는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_feminine"
+        ],
+        "text": [
+          "버릇없는"
+        ]
+      }
+    },
+    "result.flaw_spoiled_masculine": {
+      "value": "응석 부리는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_spoiled_masculine"
+        ],
+        "text": [
+          "응석 부리는"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_feminine": {
+      "value": "억제 없는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_feminine"
+        ],
+        "text": [
+          "억제 없는"
+        ]
+      }
+    },
+    "result.flaw_uninhibited_masculine": {
+      "value": "자유로운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_uninhibited_masculine"
+        ],
+        "text": [
+          "자유로운"
+        ]
+      }
+    },
+    "result.flaw_vain_feminine": {
+      "value": "허영심 있는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_feminine"
+        ],
+        "text": [
+          "허영심 있는"
+        ]
+      }
+    },
+    "result.flaw_vain_masculine": {
+      "value": "자만하는",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_vain_masculine"
+        ],
+        "text": [
+          "자만하는"
+        ]
+      }
+    },
+    "result.flaw_wild_feminine": {
+      "value": "활기찬",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_feminine"
+        ],
+        "text": [
+          "활기찬"
+        ]
+      }
+    },
+    "result.flaw_wild_masculine": {
+      "value": "열정적인",
+      "origin": "native",
+      "native": {
+        "names": [
+          "flaw_wild_masculine"
+        ],
+        "text": [
+          "열정적인"
+        ]
+      }
+    },
+    "result.gender_female_feminine": {
+      "value": "여성",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_feminine"
+        ],
+        "text": [
+          "여성"
+        ]
+      }
+    },
+    "result.gender_female_masculine": {
+      "value": "여성",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_female_masculine"
+        ],
+        "text": [
+          "여성"
+        ]
+      }
+    },
+    "result.gender_male_feminine": {
+      "value": "남성",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_feminine"
+        ],
+        "text": [
+          "남성"
+        ]
+      }
+    },
+    "result.gender_male_masculine": {
+      "value": "남성",
+      "origin": "native",
+      "native": {
+        "names": [
+          "gender_male_masculine"
+        ],
+        "text": [
+          "남성"
+        ]
+      }
+    },
+    "result.haircolor_and": {
+      "value": "와",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_and"
+        ],
+        "text": [
+          "와"
+        ]
+      }
+    },
+    "result.haircolor_auburn_red": {
+      "value": "적갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_auburn_red"
+        ],
+        "text": [
+          "적갈색"
+        ]
+      }
+    },
+    "result.haircolor_black": {
+      "value": "검정색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_black"
+        ],
+        "text": [
+          "검정색"
+        ]
+      }
+    },
+    "result.haircolor_blond": {
+      "value": "금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blond"
+        ],
+        "text": [
+          "금발"
+        ]
+      }
+    },
+    "result.haircolor_blue": {
+      "value": "파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue"
+        ],
+        "text": [
+          "파란색"
+        ]
+      }
+    },
+    "result.haircolor_blue_black": {
+      "value": "파란빛 검은색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_blue_black"
+        ],
+        "text": [
+          "파란빛 검은색"
+        ]
+      }
+    },
+    "result.haircolor_bright_blond": {
+      "value": "밝은 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_blond"
+        ],
+        "text": [
+          "밝은 금발"
+        ]
+      }
+    },
+    "result.haircolor_bright_golden_blond": {
+      "value": "밝은 황금빛 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_golden_blond"
+        ],
+        "text": [
+          "밝은 황금빛 금발"
+        ]
+      }
+    },
+    "result.haircolor_bright_red": {
+      "value": "밝은 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red"
+        ],
+        "text": [
+          "밝은 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_bright_red_orange": {
+      "value": "밝은 빨간빛 오렌지색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_bright_red_orange"
+        ],
+        "text": [
+          "밝은 빨간빛 오렌지색"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red": {
+      "value": "화려한 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red"
+        ],
+        "text": [
+          "화려한 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_red_orange": {
+      "value": "화려한 빨간빛 오렌지색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_red_orange"
+        ],
+        "text": [
+          "화려한 빨간빛 오렌지색"
+        ]
+      }
+    },
+    "result.haircolor_brilliant_strawberry_blond": {
+      "value": "화려한 딸기 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brilliant_strawberry_blond"
+        ],
+        "text": [
+          "화려한 딸기 금발"
+        ]
+      }
+    },
+    "result.haircolor_brown": {
+      "value": "갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_brown"
+        ],
+        "text": [
+          "갈색"
+        ]
+      }
+    },
+    "result.haircolor_cinnamon": {
+      "value": "계피색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_cinnamon"
+        ],
+        "text": [
+          "계피색"
+        ]
+      }
+    },
+    "result.haircolor_crimson_red": {
+      "value": "진홍색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_crimson_red"
+        ],
+        "text": [
+          "진홍색"
+        ]
+      }
+    },
+    "result.haircolor_dark_blond": {
+      "value": "어두운 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_blond"
+        ],
+        "text": [
+          "어두운 금발"
+        ]
+      }
+    },
+    "result.haircolor_dark_brown": {
+      "value": "다크 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_brown"
+        ],
+        "text": [
+          "다크 브라운"
+        ]
+      }
+    },
+    "result.haircolor_dark_golden_brown": {
+      "value": "다크 골든 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_golden_brown"
+        ],
+        "text": [
+          "다크 골든 브라운"
+        ]
+      }
+    },
+    "result.haircolor_dark_honey_brown": {
+      "value": "다크 허니 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_honey_brown"
+        ],
+        "text": [
+          "다크 허니 브라운"
+        ]
+      }
+    },
+    "result.haircolor_dark_neon_red": {
+      "value": "어두운 네온 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_neon_red"
+        ],
+        "text": [
+          "어두운 네온 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_dark_pink": {
+      "value": "어두운 분홍색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_pink"
+        ],
+        "text": [
+          "어두운 분홍색"
+        ]
+      }
+    },
+    "result.haircolor_dark_purple": {
+      "value": "진한 보라색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_purple"
+        ],
+        "text": [
+          "진한 보라색"
+        ]
+      }
+    },
+    "result.haircolor_dark_red": {
+      "value": "진한 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_dark_red"
+        ],
+        "text": [
+          "진한 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown": {
+      "value": "진한 갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown"
+        ],
+        "text": [
+          "진한 갈색"
+        ]
+      }
+    },
+    "result.haircolor_deep_brown_black": {
+      "value": "진한 갈색-검은색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_brown_black"
+        ],
+        "text": [
+          "진한 갈색-검은색"
+        ]
+      }
+    },
+    "result.haircolor_deep_orange": {
+      "value": "진한 오렌지색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_orange"
+        ],
+        "text": [
+          "진한 오렌지색"
+        ]
+      }
+    },
+    "result.haircolor_deep_red": {
+      "value": "진한 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_deep_red"
+        ],
+        "text": [
+          "진한 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_flaming_red": {
+      "value": "불타는 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_flaming_red"
+        ],
+        "text": [
+          "불타는 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_golden_blond": {
+      "value": "황금빛 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_blond"
+        ],
+        "text": [
+          "황금빛 금발"
+        ]
+      }
+    },
+    "result.haircolor_golden_brown": {
+      "value": "황갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_golden_brown"
+        ],
+        "text": [
+          "황갈색"
+        ]
+      }
+    },
+    "result.haircolor_grayish_white": {
+      "value": "회백색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grayish_white"
+        ],
+        "text": [
+          "회백색"
+        ]
+      }
+    },
+    "result.haircolor_green": {
+      "value": "녹색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_green"
+        ],
+        "text": [
+          "녹색"
+        ]
+      }
+    },
+    "result.haircolor_grey": {
+      "value": "회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_grey"
+        ],
+        "text": [
+          "회색"
+        ]
+      }
+    },
+    "result.haircolor_hint_of": {
+      "value": "약간의:",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_hint_of"
+        ],
+        "text": [
+          "약간의:"
+        ]
+      }
+    },
+    "result.haircolor_honey_yellow": {
+      "value": "꿀빛 노란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_honey_yellow"
+        ],
+        "text": [
+          "꿀빛 노란색"
+        ]
+      }
+    },
+    "result.haircolor_light_blond": {
+      "value": "밝은 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_blond"
+        ],
+        "text": [
+          "밝은 금발"
+        ]
+      }
+    },
+    "result.haircolor_light_brown": {
+      "value": "라이트 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_brown"
+        ],
+        "text": [
+          "라이트 브라운"
+        ]
+      }
+    },
+    "result.haircolor_light_golden_blond": {
+      "value": "밝은 황금빛 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_golden_blond"
+        ],
+        "text": [
+          "밝은 황금빛 금발"
+        ]
+      }
+    },
+    "result.haircolor_light_grey": {
+      "value": "밝은 회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_grey"
+        ],
+        "text": [
+          "밝은 회색"
+        ]
+      }
+    },
+    "result.haircolor_light_red": {
+      "value": "밝은 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_red"
+        ],
+        "text": [
+          "밝은 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow": {
+      "value": "밝은 노란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow"
+        ],
+        "text": [
+          "밝은 노란색"
+        ]
+      }
+    },
+    "result.haircolor_light_yellow_blond": {
+      "value": "밝은 노란빛 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_light_yellow_blond"
+        ],
+        "text": [
+          "밝은 노란빛 금발"
+        ]
+      }
+    },
+    "result.haircolor_maroon_red": {
+      "value": "적갈색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_maroon_red"
+        ],
+        "text": [
+          "적갈색"
+        ]
+      }
+    },
+    "result.haircolor_medium_blond": {
+      "value": "중간 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_medium_blond"
+        ],
+        "text": [
+          "중간 금발"
+        ]
+      }
+    },
+    "result.haircolor_midnight_blue": {
+      "value": "한밤중의 파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_midnight_blue"
+        ],
+        "text": [
+          "한밤중의 파란색"
+        ]
+      }
+    },
+    "result.haircolor_natural_red": {
+      "value": "자연스러운 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_natural_red"
+        ],
+        "text": [
+          "자연스러운 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_neon_red": {
+      "value": "네온 빨강",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_neon_red"
+        ],
+        "text": [
+          "네온 빨강"
+        ]
+      }
+    },
+    "result.haircolor_no_hair_detected": {
+      "value": "모발 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_no_hair_detected"
+        ],
+        "text": [
+          "모발 없음"
+        ]
+      }
+    },
+    "result.haircolor_orange": {
+      "value": "오렌지색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_orange"
+        ],
+        "text": [
+          "오렌지색"
+        ]
+      }
+    },
+    "result.haircolor_pink": {
+      "value": "핑크색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pink"
+        ],
+        "text": [
+          "핑크색"
+        ]
+      }
+    },
+    "result.haircolor_platinum_blond": {
+      "value": "플래티넘 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_platinum_blond"
+        ],
+        "text": [
+          "플래티넘 금발"
+        ]
+      }
+    },
+    "result.haircolor_plum_brown": {
+      "value": "플럼 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_plum_brown"
+        ],
+        "text": [
+          "플럼 브라운"
+        ]
+      }
+    },
+    "result.haircolor_pure_black": {
+      "value": "순수한 검은색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_pure_black"
+        ],
+        "text": [
+          "순수한 검은색"
+        ]
+      }
+    },
+    "result.haircolor_purple": {
+      "value": "보라색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_purple"
+        ],
+        "text": [
+          "보라색"
+        ]
+      }
+    },
+    "result.haircolor_raspberry_red": {
+      "value": "라즈베리 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_raspberry_red"
+        ],
+        "text": [
+          "라즈베리 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_red": {
+      "value": "빨강",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red"
+        ],
+        "text": [
+          "빨강"
+        ]
+      }
+    },
+    "result.haircolor_red_brown": {
+      "value": "레드 브라운",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_brown"
+        ],
+        "text": [
+          "레드 브라운"
+        ]
+      }
+    },
+    "result.haircolor_red_orange": {
+      "value": "빨간빛 오렌지색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_red_orange"
+        ],
+        "text": [
+          "빨간빛 오렌지색"
+        ]
+      }
+    },
+    "result.haircolor_salt_and_pepper": {
+      "value": "소금과 후추",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_salt_and_pepper"
+        ],
+        "text": [
+          "소금과 후추"
+        ]
+      }
+    },
+    "result.haircolor_strawberry_blond": {
+      "value": "딸기 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_strawberry_blond"
+        ],
+        "text": [
+          "딸기 금발"
+        ]
+      }
+    },
+    "result.haircolor_touch_of": {
+      "value": "살짝 ",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_touch_of"
+        ],
+        "text": [
+          "살짝 "
+        ]
+      }
+    },
+    "result.haircolor_trace_of": {
+      "value": "약간의",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_trace_of"
+        ],
+        "text": [
+          "약간의"
+        ]
+      }
+    },
+    "result.haircolor_true_blond": {
+      "value": "진정한 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_blond"
+        ],
+        "text": [
+          "진정한 금발"
+        ]
+      }
+    },
+    "result.haircolor_true_red": {
+      "value": "진정한 빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_true_red"
+        ],
+        "text": [
+          "진정한 빨간색"
+        ]
+      }
+    },
+    "result.haircolor_violet_black": {
+      "value": "보라빛 검은색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_violet_black"
+        ],
+        "text": [
+          "보라빛 검은색"
+        ]
+      }
+    },
+    "result.haircolor_white": {
+      "value": "하얀색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_white"
+        ],
+        "text": [
+          "하얀색"
+        ]
+      }
+    },
+    "result.haircolor_with_a_hint_of": {
+      "value": "약간의",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_with_a_hint_of"
+        ],
+        "text": [
+          "약간의"
+        ]
+      }
+    },
+    "result.haircolor_yellow": {
+      "value": "노란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow"
+        ],
+        "text": [
+          "노란색"
+        ]
+      }
+    },
+    "result.haircolor_yellow_blond": {
+      "value": "노란빛 금발",
+      "origin": "native",
+      "native": {
+        "names": [
+          "haircolor_yellow_blond"
+        ],
+        "text": [
+          "노란빛 금발"
+        ]
+      }
+    },
+    "result.hairstyle_afro": {
+      "value": "아프로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro"
+        ],
+        "text": [
+          "아프로"
+        ]
+      }
+    },
+    "result.hairstyle_afro_bob": {
+      "value": "아프로 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_bob"
+        ],
+        "text": [
+          "아프로 보브"
+        ]
+      }
+    },
+    "result.hairstyle_afro_mohawk": {
+      "value": "아프로 모히칸",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_mohawk"
+        ],
+        "text": [
+          "아프로 모히칸"
+        ]
+      }
+    },
+    "result.hairstyle_afro_pixie": {
+      "value": "아프로 픽시",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_afro_pixie"
+        ],
+        "text": [
+          "아프로 픽시"
+        ]
+      }
+    },
+    "result.hairstyle_bob": {
+      "value": "밥",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob"
+        ],
+        "text": [
+          "밥"
+        ]
+      }
+    },
+    "result.hairstyle_bob_pixie": {
+      "value": "보브 픽시",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_pixie"
+        ],
+        "text": [
+          "보브 픽시"
+        ]
+      }
+    },
+    "result.hairstyle_bob_with_curl": {
+      "value": "컬 있는 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_bob_with_curl"
+        ],
+        "text": [
+          "컬 있는 보브"
+        ]
+      }
+    },
+    "result.hairstyle_braided_pig_tails": {
+      "value": "브레이드된 포니테일",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braided_pig_tails"
+        ],
+        "text": [
+          "브레이드된 포니테일"
+        ]
+      }
+    },
+    "result.hairstyle_braids": {
+      "value": "브레이드",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_braids"
+        ],
+        "text": [
+          "브레이드"
+        ]
+      }
+    },
+    "result.hairstyle_buzz_cut": {
+      "value": "버즈컷",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_buzz_cut"
+        ],
+        "text": [
+          "버즈컷"
+        ]
+      }
+    },
+    "result.hairstyle_curly": {
+      "value": "곱슬",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly"
+        ],
+        "text": [
+          "곱슬"
+        ]
+      }
+    },
+    "result.hairstyle_curly_bob": {
+      "value": "곱슬 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_bob"
+        ],
+        "text": [
+          "곱슬 보브"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mohawk": {
+      "value": "곱슬 모히칸",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mohawk"
+        ],
+        "text": [
+          "곱슬 모히칸"
+        ]
+      }
+    },
+    "result.hairstyle_curly_mullet": {
+      "value": "곱슬 멀릿",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_mullet"
+        ],
+        "text": [
+          "곱슬 멀릿"
+        ]
+      }
+    },
+    "result.hairstyle_curly_pixie": {
+      "value": "곱슬 픽시",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_curly_pixie"
+        ],
+        "text": [
+          "곱슬 픽시"
+        ]
+      }
+    },
+    "result.hairstyle_hair_bun": {
+      "value": "헤어 번",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hair_bun"
+        ],
+        "text": [
+          "헤어 번"
+        ]
+      }
+    },
+    "result.hairstyle_hairless": {
+      "value": "대머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_hairless"
+        ],
+        "text": [
+          "대머리"
+        ]
+      }
+    },
+    "result.hairstyle_head_covered": {
+      "value": "머리 덮개",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_head_covered"
+        ],
+        "text": [
+          "머리 덮개"
+        ]
+      }
+    },
+    "result.hairstyle_long_afro": {
+      "value": "긴 아프로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_afro"
+        ],
+        "text": [
+          "긴 아프로"
+        ]
+      }
+    },
+    "result.hairstyle_long_bob": {
+      "value": "긴 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_bob"
+        ],
+        "text": [
+          "긴 보브"
+        ]
+      }
+    },
+    "result.hairstyle_long_curly_hair": {
+      "value": "긴 곱슬머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_curly_hair"
+        ],
+        "text": [
+          "긴 곱슬머리"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair": {
+      "value": "긴 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair"
+        ],
+        "text": [
+          "긴 머리"
+        ]
+      }
+    },
+    "result.hairstyle_long_hair_with_curl": {
+      "value": "컬이 있는 긴 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_hair_with_curl"
+        ],
+        "text": [
+          "컬이 있는 긴 머리"
+        ]
+      }
+    },
+    "result.hairstyle_long_mullet": {
+      "value": "긴 멀릿",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_mullet"
+        ],
+        "text": [
+          "긴 멀릿"
+        ]
+      }
+    },
+    "result.hairstyle_long_thin_hair": {
+      "value": "긴 얇은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_long_thin_hair"
+        ],
+        "text": [
+          "긴 얇은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_afro": {
+      "value": "느슨한 아프로 컬",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_afro"
+        ],
+        "text": [
+          "느슨한 아프로 컬"
+        ]
+      }
+    },
+    "result.hairstyle_loosely_curled_hair": {
+      "value": "느슨한 곱슬머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_loosely_curled_hair"
+        ],
+        "text": [
+          "느슨한 곱슬머리"
+        ]
+      }
+    },
+    "result.hairstyle_medium_bob": {
+      "value": "중간 길이 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_bob"
+        ],
+        "text": [
+          "중간 길이 보브"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_afro": {
+      "value": "중간 길이 아프로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_afro"
+        ],
+        "text": [
+          "중간 길이 아프로"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_curly_hair": {
+      "value": "중간 길이의 곱슬머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_curly_hair"
+        ],
+        "text": [
+          "중간 길이의 곱슬머리"
+        ]
+      }
+    },
+    "result.hairstyle_medium_length_mullet": {
+      "value": "중간 길이의 멀릿",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_length_mullet"
+        ],
+        "text": [
+          "중간 길이의 멀릿"
+        ]
+      }
+    },
+    "result.hairstyle_medium_long_hair": {
+      "value": "중간 길이의 긴 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_medium_long_hair"
+        ],
+        "text": [
+          "중간 길이의 긴 머리"
+        ]
+      }
+    },
+    "result.hairstyle_mens_medium": {
+      "value": "중간 길이",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mens_medium"
+        ],
+        "text": [
+          "중간 길이"
+        ]
+      }
+    },
+    "result.hairstyle_mohawk": {
+      "value": "모호크",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mohawk"
+        ],
+        "text": [
+          "모호크"
+        ]
+      }
+    },
+    "result.hairstyle_mullet": {
+      "value": "멀렛",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_mullet"
+        ],
+        "text": [
+          "멀렛"
+        ]
+      }
+    },
+    "result.hairstyle_pig_tails": {
+      "value": "포니테일",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pig_tails"
+        ],
+        "text": [
+          "포니테일"
+        ]
+      }
+    },
+    "result.hairstyle_pixie": {
+      "value": "픽시",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie"
+        ],
+        "text": [
+          "픽시"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_bob": {
+      "value": "픽시 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_bob"
+        ],
+        "text": [
+          "픽시 보브"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mohawk": {
+      "value": "픽시 모히칸",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mohawk"
+        ],
+        "text": [
+          "픽시 모히칸"
+        ]
+      }
+    },
+    "result.hairstyle_pixie_mullet": {
+      "value": "픽시 멀릿",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_pixie_mullet"
+        ],
+        "text": [
+          "픽시 멀릿"
+        ]
+      }
+    },
+    "result.hairstyle_shaved_or_balding": {
+      "value": "깎은 머리 또는 탈모",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_shaved_or_balding"
+        ],
+        "text": [
+          "깎은 머리 또는 탈모"
+        ]
+      }
+    },
+    "result.hairstyle_short_afro": {
+      "value": "짧은 아프로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_afro"
+        ],
+        "text": [
+          "짧은 아프로"
+        ]
+      }
+    },
+    "result.hairstyle_short_bob": {
+      "value": "짧은 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_bob"
+        ],
+        "text": [
+          "짧은 보브"
+        ]
+      }
+    },
+    "result.hairstyle_short_curly_hair": {
+      "value": "짧은 곱슬머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_curly_hair"
+        ],
+        "text": [
+          "짧은 곱슬머리"
+        ]
+      }
+    },
+    "result.hairstyle_short_hair": {
+      "value": "짧은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_hair"
+        ],
+        "text": [
+          "짧은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_short_mullet": {
+      "value": "짧은 멀릿",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_mullet"
+        ],
+        "text": [
+          "짧은 멀릿"
+        ]
+      }
+    },
+    "result.hairstyle_short_thin_hair": {
+      "value": "짧은 얇은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_short_thin_hair"
+        ],
+        "text": [
+          "짧은 얇은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_thick_braids": {
+      "value": "굵은 땋은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thick_braids"
+        ],
+        "text": [
+          "굵은 땋은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_thin_afro": {
+      "value": "얇은 아프로",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_afro"
+        ],
+        "text": [
+          "얇은 아프로"
+        ]
+      }
+    },
+    "result.hairstyle_thin_curly_hair": {
+      "value": "얇은 곱슬머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_curly_hair"
+        ],
+        "text": [
+          "얇은 곱슬머리"
+        ]
+      }
+    },
+    "result.hairstyle_thin_medium_length_hair": {
+      "value": "중간 길이의 얇은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_medium_length_hair"
+        ],
+        "text": [
+          "중간 길이의 얇은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_thin_short_hair": {
+      "value": "얇은 짧은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_thin_short_hair"
+        ],
+        "text": [
+          "얇은 짧은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_tightly_curled": {
+      "value": "아주 곱슬한 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tightly_curled"
+        ],
+        "text": [
+          "아주 곱슬한 머리"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_bob": {
+      "value": "헝클어진 보브",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_bob"
+        ],
+        "text": [
+          "헝클어진 보브"
+        ]
+      }
+    },
+    "result.hairstyle_tousled_pixie": {
+      "value": "헝클어진 픽시",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_tousled_pixie"
+        ],
+        "text": [
+          "헝클어진 픽시"
+        ]
+      }
+    },
+    "result.hairstyle_very_short_hair": {
+      "value": "매우 짧은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_very_short_hair"
+        ],
+        "text": [
+          "매우 짧은 머리"
+        ]
+      }
+    },
+    "result.hairstyle_womens_medium": {
+      "value": "중간 길이",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_medium"
+        ],
+        "text": [
+          "중간 길이"
+        ]
+      }
+    },
+    "result.hairstyle_womens_short": {
+      "value": "짧은 머리",
+      "origin": "native",
+      "native": {
+        "names": [
+          "hairstyle_womens_short"
+        ],
+        "text": [
+          "짧은 머리"
+        ]
+      }
+    },
+    "result.physicalfeature_acne": {
+      "value": "여드름",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_acne"
+        ],
+        "text": [
+          "여드름"
+        ]
+      }
+    },
+    "result.physicalfeature_baseball_cap": {
+      "value": "야구 모자",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_baseball_cap"
+        ],
+        "text": [
+          "야구 모자"
+        ]
+      }
+    },
+    "result.physicalfeature_beard": {
+      "value": "수염",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_beard"
+        ],
+        "text": [
+          "수염"
+        ]
+      }
+    },
+    "result.physicalfeature_bindi": {
+      "value": "빈디",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_bindi"
+        ],
+        "text": [
+          "빈디"
+        ]
+      }
+    },
+    "result.physicalfeature_clear": {
+      "value": "깨끗한",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_clear"
+        ],
+        "text": [
+          "깨끗한"
+        ]
+      }
+    },
+    "result.physicalfeature_cowboy_hat": {
+      "value": "카우보이 모자",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_cowboy_hat"
+        ],
+        "text": [
+          "카우보이 모자"
+        ]
+      }
+    },
+    "result.physicalfeature_dark_lips": {
+      "value": "어두운 입술",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dark_lips"
+        ],
+        "text": [
+          "어두운 입술"
+        ]
+      }
+    },
+    "result.physicalfeature_dimples": {
+      "value": "보조개",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_dimples"
+        ],
+        "text": [
+          "보조개"
+        ]
+      }
+    },
+    "result.physicalfeature_earrings": {
+      "value": "귀걸이",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_earrings"
+        ],
+        "text": [
+          "귀걸이"
+        ]
+      }
+    },
+    "result.physicalfeature_freckles": {
+      "value": "주근깨",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_freckles"
+        ],
+        "text": [
+          "주근깨"
+        ]
+      }
+    },
+    "result.physicalfeature_full_lips": {
+      "value": "풍성한 입술",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_full_lips"
+        ],
+        "text": [
+          "풍성한 입술"
+        ]
+      }
+    },
+    "result.physicalfeature_glasses": {
+      "value": "안경",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_glasses"
+        ],
+        "text": [
+          "안경"
+        ]
+      }
+    },
+    "result.physicalfeature_goatee": {
+      "value": "염소 수염",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_goatee"
+        ],
+        "text": [
+          "염소 수염"
+        ]
+      }
+    },
+    "result.physicalfeature_hat": {
+      "value": "모자",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_hat"
+        ],
+        "text": [
+          "모자"
+        ]
+      }
+    },
+    "result.physicalfeature_headscarf": {
+      "value": "헤드스카프",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_headscarf"
+        ],
+        "text": [
+          "헤드스카프"
+        ]
+      }
+    },
+    "result.physicalfeature_mask": {
+      "value": "마스크",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_mask"
+        ],
+        "text": [
+          "마스크"
+        ]
+      }
+    },
+    "result.physicalfeature_medium_eyebrows": {
+      "value": "중간 굵기의 눈썹",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_medium_eyebrows"
+        ],
+        "text": [
+          "중간 굵기의 눈썹"
+        ]
+      }
+    },
+    "result.physicalfeature_moustache": {
+      "value": "콧수염",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_moustache"
+        ],
+        "text": [
+          "콧수염"
+        ]
+      }
+    },
+    "result.physicalfeature_no_eyebrows": {
+      "value": "눈썹 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_eyebrows"
+        ],
+        "text": [
+          "눈썹 없음"
+        ]
+      }
+    },
+    "result.physicalfeature_no_physical_features_detected": {
+      "value": "감지된 신체 특징 없음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_no_physical_features_detected"
+        ],
+        "text": [
+          "감지된 신체 특징 없음"
+        ]
+      }
+    },
+    "result.physicalfeature_pink_lips": {
+      "value": "분홍색 입술",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_pink_lips"
+        ],
+        "text": [
+          "분홍색 입술"
+        ]
+      }
+    },
+    "result.physicalfeature_red_lips": {
+      "value": "빨간 입술",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_red_lips"
+        ],
+        "text": [
+          "빨간 입술"
+        ]
+      }
+    },
+    "result.physicalfeature_stubble": {
+      "value": "짧은 수염",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_stubble"
+        ],
+        "text": [
+          "짧은 수염"
+        ]
+      }
+    },
+    "result.physicalfeature_sunglasses": {
+      "value": "선글라스",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_sunglasses"
+        ],
+        "text": [
+          "선글라스"
+        ]
+      }
+    },
+    "result.physicalfeature_thick_eyebrows": {
+      "value": "굵은 눈썹",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thick_eyebrows"
+        ],
+        "text": [
+          "굵은 눈썹"
+        ]
+      }
+    },
+    "result.physicalfeature_thin_eyebrows": {
+      "value": "얇은 눈썹",
+      "origin": "native",
+      "native": {
+        "names": [
+          "physicalfeature_thin_eyebrows"
+        ],
+        "text": [
+          "얇은 눈썹"
+        ]
+      }
+    },
+    "result.to": {
+      "value": "에",
+      "origin": "native",
+      "native": {
+        "names": [
+          "to"
+        ],
+        "text": [
+          "에"
+        ]
+      }
+    },
+    "result.years": {
+      "value": "년",
+      "origin": "native",
+      "native": {
+        "names": [
+          "years"
+        ],
+        "text": [
+          "년"
+        ]
+      }
+    },
+    "settings.analysisTime.summary": {
+      "value": "얼굴의 라이브 비디오를 분석하는 데 소요되는 초 수. 큰 수치는 더 안정적인 결과를 제공하고 작은 수치는 결과가 더 자주 업데이트됩니다.",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_dialog_message"
+        ],
+        "text": [
+          "얼굴의 라이브 비디오를 분석하는 데 소요되는 초 수. 큰 수치는 더 안정적인 결과를 제공하고 작은 수치는 결과가 더 자주 업데이트됩니다."
+        ]
+      }
+    },
+    "settings.analysisTime.title": {
+      "value": "분석 시간",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_analysis_time_title"
+        ],
+        "text": [
+          "분석 시간"
+        ]
+      }
+    },
+    "settings.boxColor.summary": {
+      "value": "얼굴을 둘러싼 사각형의 색상",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_summary"
+        ],
+        "text": [
+          "얼굴을 둘러싼 사각형의 색상"
+        ]
+      }
+    },
+    "settings.boxColor.title": {
+      "value": "사각형 색상",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_color_title"
+        ],
+        "text": [
+          "사각형 색상"
+        ]
+      }
+    },
+    "settings.boxLineWidth.summary": {
+      "value": "얼굴을 둘러싼 사각형의 선 너비",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_summary"
+        ],
+        "text": [
+          "얼굴을 둘러싼 사각형의 선 너비"
+        ]
+      }
+    },
+    "settings.boxLineWidth.title": {
+      "value": "사각형 선 너비",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_rectangle_line_width_title"
+        ],
+        "text": [
+          "사각형 선 너비"
+        ]
+      }
+    },
+    "settings.color.black": {
+      "value": "검정색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_black"
+        ],
+        "text": [
+          "검정색"
+        ]
+      }
+    },
+    "settings.color.blue": {
+      "value": "파란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_blue"
+        ],
+        "text": [
+          "파란색"
+        ]
+      }
+    },
+    "settings.color.cyan": {
+      "value": "청록색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_cyan"
+        ],
+        "text": [
+          "청록색"
+        ]
+      }
+    },
+    "settings.color.darkGray": {
+      "value": "짙은 회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_dark_gray"
+        ],
+        "text": [
+          "짙은 회색"
+        ]
+      }
+    },
+    "settings.color.green": {
+      "value": "녹색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_green"
+        ],
+        "text": [
+          "녹색"
+        ]
+      }
+    },
+    "settings.color.lightGray": {
+      "value": "밝은 회색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_light_gray"
+        ],
+        "text": [
+          "밝은 회색"
+        ]
+      }
+    },
+    "settings.color.magenta": {
+      "value": "자홍색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_magenta"
+        ],
+        "text": [
+          "자홍색"
+        ]
+      }
+    },
+    "settings.color.red": {
+      "value": "빨간색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_red"
+        ],
+        "text": [
+          "빨간색"
+        ]
+      }
+    },
+    "settings.color.transparent": {
+      "value": "투명",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_transparent"
+        ],
+        "text": [
+          "투명"
+        ]
+      }
+    },
+    "settings.color.white": {
+      "value": "흰색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_white"
+        ],
+        "text": [
+          "흰색"
+        ]
+      }
+    },
+    "settings.color.yellow": {
+      "value": "노란색",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_color_yellow"
+        ],
+        "text": [
+          "노란색"
+        ]
+      }
+    },
+    "settings.fontColor.summary": {
+      "value": "인공지능의 놀라운 얼굴 분석에 사용되는 글꼴 색상",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_summary"
+        ],
+        "text": [
+          "인공지능의 놀라운 얼굴 분석에 사용되는 글꼴 색상"
+        ]
+      }
+    },
+    "settings.fontColor.title": {
+      "value": "글꼴 색상",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_text_color_title"
+        ],
+        "text": [
+          "글꼴 색상"
+        ]
+      }
+    },
+    "settings.fontSize.large": {
+      "value": "큼",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_large"
+        ],
+        "text": [
+          "큼"
+        ]
+      }
+    },
+    "settings.fontSize.medium": {
+      "value": "보통",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_medium"
+        ],
+        "text": [
+          "보통"
+        ]
+      }
+    },
+    "settings.fontSize.small": {
+      "value": "작음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_small"
+        ],
+        "text": [
+          "작음"
+        ]
+      }
+    },
+    "settings.fontSize.summary": {
+      "value": "인공지능의 놀라울 정도로 정확한 얼굴 분석에 사용되는 글꼴 크기",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_summary"
+        ],
+        "text": [
+          "인공지능의 놀라울 정도로 정확한 얼굴 분석에 사용되는 글꼴 크기"
+        ]
+      }
+    },
+    "settings.fontSize.title": {
+      "value": "글꼴 크기",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_font_size_title"
+        ],
+        "text": [
+          "글꼴 크기"
+        ]
+      }
+    },
+    "settings.fontSize.veryLarge": {
+      "value": "매우 큼",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_large"
+        ],
+        "text": [
+          "매우 큼"
+        ]
+      }
+    },
+    "settings.fontSize.verySmall": {
+      "value": "매우 작음",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entry_values_size_very_small"
+        ],
+        "text": [
+          "매우 작음"
+        ]
+      }
+    },
+    "settings.group.detection": {
+      "value": "얼굴 탐지",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_face_detection"
+        ],
+        "text": [
+          "얼굴 탐지"
+        ]
+      }
+    },
+    "settings.group.display": {
+      "value": "표시하다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_display"
+        ],
+        "text": [
+          "표시하다"
+        ]
+      }
+    },
+    "settings.group.prediction": {
+      "value": "예측",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_prediction"
+        ],
+        "text": [
+          "예측"
+        ]
+      }
+    },
+    "settings.group.premium": {
+      "value": "프리미엄 상태",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_category_premium_status"
+        ],
+        "text": [
+          "프리미엄 상태"
+        ]
+      }
+    },
+    "settings.group.privacy": {
+      "value": "개인 정보 보호",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_category_privacy"
+        ],
+        "text": [
+          "개인 정보 보호"
+        ]
+      }
+    },
+    "settings.inAppReview.summary": {
+      "value": "아직 하지 않았다면 이 앱이 당신에게 리뷰를 요청하도록 허용하세요",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_summary"
+        ],
+        "text": [
+          "아직 하지 않았다면 이 앱이 당신에게 리뷰를 요청하도록 허용하세요"
+        ]
+      }
+    },
+    "settings.inAppReview.title": {
+      "value": "앱 내 리뷰",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_privacy_in_app_reviews_title"
+        ],
+        "text": [
+          "앱 내 리뷰"
+        ]
+      }
+    },
+    "settings.licenses.summary": {
+      "value": "이 앱을 가능하게 한 모든 멋진 무료 것들",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_summary"
+        ],
+        "text": [
+          "이 앱을 가능하게 한 모든 멋진 무료 것들"
+        ]
+      }
+    },
+    "settings.licenses.title": {
+      "value": "오픈 소스 라이선스",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_title"
+        ],
+        "text": [
+          "오픈 소스 라이선스"
+        ]
+      }
+    },
+    "settings.performanceMode.accurate": {
+      "value": "느리지만 더 정확함",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_accurate"
+        ],
+        "text": [
+          "느리지만 더 정확함"
+        ]
+      }
+    },
+    "settings.performanceMode.fast": {
+      "value": "빠르고 정확함",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_entries_face_detector_performance_mode_fast"
+        ],
+        "text": [
+          "빠르고 정확함"
+        ]
+      }
+    },
+    "settings.performanceMode.summary": {
+      "value": "빠르고 정확하거나 느리고 믿을 수 없을 정도로 정확합니다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_performance_mode_summary"
+        ],
+        "text": [
+          "빠르고 정확하거나 느리고 믿을 수 없을 정도로 정확합니다"
+        ]
+      }
+    },
+    "settings.performanceMode.title": {
+      "value": "성능 모드",
+      "origin": "native",
+      "native": {
+        "names": [
+          "pref_title_face_detector_performance_mode"
+        ],
+        "text": [
+          "성능 모드"
+        ]
+      }
+    },
+    "settings.title": {
+      "value": "설정",
+      "origin": "native",
+      "native": {
+        "names": [
+          "menu_item_settings"
+        ],
+        "text": [
+          "설정"
+        ]
+      }
+    },
+    "share.chooserTitle": {
+      "value": "보내기…",
+      "origin": "native",
+      "native": {
+        "names": [
+          "send_to_title"
+        ],
+        "text": [
+          "보내기…"
+        ]
+      }
+    },
+    "share.failed": {
+      "value": "이미지를 공유하지 못했습니다",
+      "origin": "native",
+      "native": {
+        "names": [
+          "failed_to_share_image_exception"
+        ],
+        "text": [
+          "이미지를 공유하지 못했습니다"
+        ]
+      }
+    },
+    "share.header": {
+      "value": "{classifier} 예측 제공 {logo}",
+      "origin": "derived",
+      "native": {
+        "names": [
+          "brought_to_you_by"
+        ],
+        "text": [
+          "예측 제공"
+        ]
+      },
+      "review": "reviewed"
+    },
+    "still.permission.close": {
+      "value": "닫기",
+      "origin": "native",
+      "native": {
+        "names": [
+          "preference_licenses_close"
+        ],
+        "text": [
+          "닫기"
+        ]
+      }
+    }
+  }
+}

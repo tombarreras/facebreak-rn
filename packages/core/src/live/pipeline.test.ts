@@ -591,3 +591,45 @@ describe('LivePipeline displayed frame (005 data-model.md § Live screen additio
     expect(producedBy.size).toBe(20);
   });
 });
+
+// 008 US5 AC3, spec Edge Cases, FR-015 (tasks T034).
+describe('LivePipeline localization', () => {
+  it('builds the accessibility text from a11y.result and a11y.lineSeparator', async () => {
+    const h = harness({ scores: { a: 1, b: 2 } });
+    const fake = ((key: string, params?: Readonly<Record<string, string | number>>) => {
+      if (key === 'a11y.result') return `${String(params?.classifier)} | ${String(params?.lines)}`;
+      if (key === 'a11y.lineSeparator') return ' / ';
+      return EN(key as never, params);
+    }) as typeof EN;
+    h.pipeline.setLocalization({ messages: fake, formatLocale: 'en', genderedLocale: false });
+    await h.pipeline.process(frame(0));
+    expect(h.pipeline.state.accessibleText).toBe('Echo | a=1 / b=2');
+  });
+
+  it('setLocalization takes effect on the next frame and keeps the averaging window', async () => {
+    const de = messagesFor('de');
+    const switched = harness({ classifier: AGE, scores: { '8': 0.3, '5': 0.3 } });
+    await switched.pipeline.process(frame(0));
+    expect(switched.pipeline.state.lines[0]).toBe('Apparent age: 5 years (5 to 8)');
+    switched.pipeline.setLocalization({ messages: de, formatLocale: 'de', genderedLocale: true });
+    // Nothing changes until the next frame.
+    expect(switched.pipeline.state.lines[0]).toBe('Apparent age: 5 years (5 to 8)');
+    // A pipeline that was German from the start, fed the same frames, gives the same German lines:
+    // the switch kept the averaging window.
+    const german = new LivePipeline({ detectFaces: () => Promise.resolve([FACE]), classify: jest.fn<(m: ModelName, t: Uint8Array) => Promise<Scores>>().mockResolvedValueOnce({ '8': 0.3, '5': 0.3 }).mockResolvedValue({ '12': 0.2, '8': 0.25 }) }, {
+      classifier: AGE,
+      settings: { ...DEFAULT_LIVE_SETTINGS, analysisTimeS: 5 },
+      messages: de,
+      locale: 'de',
+      genderedLocale: true,
+    });
+    await german.process(frame(0));
+    switched.classify.mockResolvedValue({ '12': 0.2, '8': 0.25 });
+    await switched.pipeline.process(frame(100));
+    await german.process(frame(100));
+    expect(switched.pipeline.state.lines).toEqual(german.state.lines);
+    expect(switched.pipeline.state.lines[0]?.startsWith(de('result.apparent_age'))).toBe(true);
+    expect(switched.pipeline.state.accessibleText.startsWith(`${de('classifier.age')}. `)).toBe(true);
+  });
+
+});

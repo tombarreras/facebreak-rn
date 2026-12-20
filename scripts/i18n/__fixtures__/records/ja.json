@@ -1,0 +1,32 @@
+{
+  "locale": "ja",
+  "native": {
+    "repo": "tombarreras/facebreak",
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "folder": "values-ja"
+  },
+  "entries": {
+    "classifier.age": {
+      "value": "年代",
+      "origin": "machine",
+      "replacedNative": {
+        "text": [
+          "年"
+        ]
+      },
+      "batch": "fixture-a",
+      "review": "reviewed"
+    },
+    "result.escapes": {
+      "value": "「引用」",
+      "origin": "human",
+      "replacedNative": {
+        "text": [
+          "'引用'"
+        ]
+      },
+      "batch": "fixture-b",
+      "review": "reviewed"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# 008 US3 AC1 (contracts/test-launch.md § locale-portuguese-permission.yaml): with locale pt and the
+# camera permission denied, the permission message and its action are Portuguese (the generated pt
+# table's permission.denied.bodyWithGallery and permission.denied.askAgain, one sentence each).
+appId: com.thomasjbarrerasconsulting.faces.test
+name: locale-portuguese-permission
+---
+- launchApp:
+    clearState: true
+    arguments:
+      frameSource: fake
+      fixture: age/pipeline-03
+      fps: "15"
+      locale: pt
+      cameraPermission: denied
+- extendedWaitUntil:
+    visible:
+      id: permission-denied
+      text: "O acesso à câmera está desativado, então a análise ao vivo não pode ser executada\\. Você ainda pode analisar fotos da sua galeria\\."
+    timeout: 60000
+- assertVisible:
+    id: permission-ask-again
+    text: "Perguntar novamente"
+- takeScreenshot: locale-portuguese-permission-end

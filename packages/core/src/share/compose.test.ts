@@ -11,6 +11,7 @@ import { classifierName } from '../classifiers/definition.ts';
 import { framingLines } from '../classifiers/framing.ts';
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { EN } from '../i18n/en.ts';
+import { localizationFor } from '../i18n/locales.ts';
 import { RESULT_FONT_SIZE, RESULT_FONT_SIZE_SMALL } from '../live/mapping.ts';
 import { renderPlan } from '../still/viewport.ts';
 import type { ShareComposition, TextRun } from './compose.ts';
@@ -236,6 +237,19 @@ describe('composeShare: text (FR-012 to FR-015)', () => {
     const lastLine = header.filter((t) => t.baseline === logo.baseline);
     // Visually left of the rest of its line.
     for (const run of lastLine.filter((t) => t !== logo)) expect(runBox(logo).right).toBeLessThanOrEqual(runBox(run).left + 1e-6);
+    expectFr016(c);
+  });
+});
+
+// 008 FR-017, FR-018: the real ar-EG table's header and age line (Arabic-Indic digits in ar-EG, research A-30).
+describe('composeShare: generated Arabic tables (008 T058)', () => {
+  it('right-aligns every run and keeps the logo as one italic run', () => {
+    const arEG = localizationFor('ar-EG');
+    const line = arEG.messages('result.age.single', { age: 35 });
+    expect(line).toContain('\u0663\u0665');
+    const c = composeShare(liveSnapshot({ direction: arEG.direction, headerTemplate: arEG.messages('share.header'), classifierName: arEG.messages('classifier.age'), lines: [line] }), FAKE_METRICS);
+    expect(c.texts.every((t) => t.align === 'right')).toBe(true);
+    expect(c.texts.filter((t) => t.role === 'logo')).toEqual([expect.objectContaining({ text: 'FaceBreak', italic: true })]);
     expectFr016(c);
   });
 });

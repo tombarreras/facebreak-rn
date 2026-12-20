@@ -15,6 +15,7 @@ import type { LayoutChangeEvent } from "react-native";
 import { PixelRatio, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { LtrLayer } from "../common/LtrLayer";
 import { FrameSourceErrorScreen } from "../FrameSourceErrorScreen";
 import { PremiumIndicator } from "../premium/PremiumIndicator";
 import {
@@ -110,7 +111,7 @@ export function LiveScreen({
         classifier: session.classifier,
         messages,
         settings,
-        direction: "ltr",
+        direction: env.direction ?? "ltr",
         lens: state.lens,
         mode,
       }),
@@ -159,20 +160,23 @@ export function LiveScreen({
   } else if (cameraShown && session.source && state.lens) {
     content = (
       <>
-        {env.renderPreview({
-          source: session.source,
-          lens: state.lens,
-          mirrored: isMirrored(state.lens),
-          onError: session.sourceFailed,
-        })}
-        <FaceBoxOverlay
-          box={view.box}
-          frameSize={view.frameSize}
-          viewSize={previewSize}
-          lens={state.lens}
-          color={settings.boxColor}
-          widthPt={settings.boxWidthPt}
-        />
+        {/* 008 FR-019: the preview and its face box never mirror in a right-to-left language. */}
+        <LtrLayer testID="live-image-layer">
+          {env.renderPreview({
+            source: session.source,
+            lens: state.lens,
+            mirrored: isMirrored(state.lens),
+            onError: session.sourceFailed,
+          })}
+          <FaceBoxOverlay
+            box={view.box}
+            frameSize={view.frameSize}
+            viewSize={previewSize}
+            lens={state.lens}
+            color={settings.boxColor}
+            widthPt={settings.boxWidthPt}
+          />
+        </LtrLayer>
         {mode !== "analysis-unavailable" && (
           // "Analysis unavailable" replaces the result (spec Edge Cases "Inference fails").
           <ResultText

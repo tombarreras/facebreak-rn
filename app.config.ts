@@ -2,6 +2,8 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 import type { AndroidConfig, ConfigPlugin } from 'expo/config-plugins';
 import { withAndroidManifest, withInfoPlist } from 'expo/config-plugins';
 
+import { iosLocaleStrings } from './packages/core/src/i18n/ios-locale-strings.ts';
+import { SHIPPED_LOCALE_TAGS } from './packages/core/src/i18n/locale-data.ts';
 import { withLicenseReport } from './plugins/with-license-report.ts';
 
 // Build variants (research §3). The default is production so that a build without APP_VARIANT
@@ -56,6 +58,18 @@ export const BLOCKED_ANDROID_PERMISSIONS = [
 
 /** expo-image-picker plugin options: no photo-library or microphone permission (004 research §1). */
 export const IMAGE_PICKER_PLUGIN_OPTIONS = { photosPermission: false, cameraPermission: CAMERA_USAGE_DESCRIPTION, microphonePermission: false } as const;
+
+/**
+ * 008 contracts/platform-and-ui.md § App config (FR-027 to FR-029, FR-032): the shipped locale list
+ * for the iOS CFBundleLocalizations and Android locales_config.xml / resourceConfigurations, RTL
+ * layout support, and per-app language changes on Android 13+ without a restart. Pseudo-locales
+ * (`en-XA`, `ar-XB`) are JS-only and never listed.
+ */
+export const LOCALIZATION_PLUGIN_OPTIONS = {
+  supportsRTL: true,
+  allowDynamicLocaleChangesAndroid: true,
+  supportedLocales: { ios: [...SHIPPED_LOCALE_TAGS], android: [...SHIPPED_LOCALE_TAGS] },
+};
 
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
@@ -241,6 +255,8 @@ export default function appConfig({ config, projectRoot }: ConfigContext): ExpoC
     'react-native-fast-tflite',
     // 004: the system photo picker and capture UI, with no photo-library permission (FR-002, FR-003).
     ['expo-image-picker', IMAGE_PICKER_PLUGIN_OPTIONS],
+    // 008: the shipped locales and RTL support.
+    ['expo-localization', LOCALIZATION_PLUGIN_OPTIONS],
   ];
   if (variant === 'development') plugins.push('expo-dev-client');
 
@@ -264,10 +280,14 @@ export default function appConfig({ config, projectRoot }: ConfigContext): ExpoC
       supportsTablet: false,
       infoPlist: {
         NSCameraUsageDescription: CAMERA_USAGE_DESCRIPTION,
+        // 008: English is the development (fallback) language.
+        CFBundleDevelopmentRegion: 'en',
       },
       privacyManifests: IOS_PRIVACY_MANIFESTS,
     },
     plugins,
+    // 008 research A-16: <tag>.lproj/InfoPlist.strings (app name, localized camera usage text).
+    locales: iosLocaleStrings(name),
     extra: {
       ...config.extra,
       appVariant: variant,

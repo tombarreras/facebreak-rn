@@ -71,8 +71,9 @@ const config: Config = {
     {
       displayName: 'tooling',
       testEnvironment: 'node',
-      roots: ['<rootDir>/scripts', '<rootDir>/tests'],
-      testMatch: ['<rootDir>/scripts/**/*.test.ts', '<rootDir>/tests/**/*.test.ts'],
+      // 008 A-25: the ESLint rule's RuleTester tests live next to the rule in eslint-rules/.
+      roots: ['<rootDir>/scripts', '<rootDir>/tests', '<rootDir>/eslint-rules'],
+      testMatch: ['<rootDir>/scripts/**/*.test.ts', '<rootDir>/tests/**/*.test.ts', '<rootDir>/eslint-rules/**/*.test.ts'],
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/tests/golden/(?!display)'],
       transform: nodeTransform,
       transformIgnorePatterns: nodeIgnore,

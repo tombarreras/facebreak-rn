@@ -14,6 +14,7 @@ export default function Settings() {
       settings={env.settings}
       messages={env.messages}
       decimalSeparator={env.decimalSeparator}
+      locale={env.locale}
       premiumStatus={env.premiumStatus}
       onOpenPremium={() => router.push(premiumHref())}
       onBack={onBack}

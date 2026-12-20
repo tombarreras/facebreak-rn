@@ -63,3 +63,11 @@ export function findClassifier(catalogue: Catalogue, id: string): ClassifierDefi
 export function classifierName(classifier: Pick<ClassifierDefinition, 'nameKey' | 'fixedName'>, messages: Messages): string {
   return classifier.fixedName ?? messages(classifier.nameKey);
 }
+
+/**
+ * The screen-reader text of a result: classifier name and lines as one localized message
+ * (008 FR-015: `a11y.result` and `a11y.lineSeparator`, no sentence built in code).
+ */
+export function accessibleResult(name: string, lines: readonly string[], messages: Messages): string {
+  return messages('a11y.result', { classifier: name, lines: lines.join(messages('a11y.lineSeparator')) });
+}

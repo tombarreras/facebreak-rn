@@ -7,7 +7,8 @@ import type { CiJob, TimingsFile } from '@facebreak/core';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { E2eDriver } from './e2e-device.ts';
 import { flowTimeoutMs } from '../e2e/maestro-runner.ts';
-import { createE2e16kbCheck, createE2eCheck, flowTags } from './e2e-device.ts';
+import { createE2e16kbCheck, createE2eCheck, flowTags, parseDeviceSetup } from './e2e-device.ts';
+import type { DeviceSetup } from './e2e-device.ts';
 
 const TAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: smoke\ntags:\n  - 16kb\n---\n- launchApp\n';
 const UNTAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: other\n---\n- launchApp\n';
@@ -127,5 +128,56 @@ describe('timings.json (010 contracts/flow-timings.md)', () => {
     const timings = JSON.parse(readFileSync(join(root, 'artifacts', 'e2e', 'android-16kb', 'timings.json'), 'utf8')) as TimingsFile;
     expect(timings).toMatchObject({ platform: 'android', limitMs: flowTimeoutMs('android') });
     expect(timings.flows.map((f) => f.flow)).toEqual(['smoke']);
+  });
+});
+
+describe('flow device setup (008 T093)', () => {
+  it('parses the app-locales header and rejects unknown keys or bad tags', () => {
+    expect(parseDeviceSetup('appId: x\n---\n- launchApp\n')).toBeUndefined();
+    expect(parseDeviceSetup('# device-setup: app-locales=he\nappId: x\n')).toEqual({ appLocales: ['he'] });
+    expect(parseDeviceSetup('# device-setup: app-locales=he,en-US\n')).toEqual({ appLocales: ['he', 'en-US'] });
+    expect(() => parseDeviceSetup('# device-setup: night=yes\n')).toThrow(/unknown key "night"/);
+    expect(() => parseDeviceSetup('# device-setup: app-locales=\n')).toThrow(/needs locale tags/);
+    expect(() => parseDeviceSetup('# device-setup: app-locales=he;rm\n')).toThrow(/needs locale tags/);
+    expect(() => parseDeviceSetup('# device-setup:\n')).toThrow(/names no setting/);
+  });
+
+  it('applies the setup before its flow and resets it after, even when the flow fails; other flows get none', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'facebreak-e2e-setup-'));
+    try {
+      mkdirSync(join(root, 'e2e', 'flows'), { recursive: true });
+      writeFileSync(join(root, 'e2e', 'flows', 'a-hebrew.yaml'), `# device-setup: app-locales=he\n${UNTAGGED}`);
+      writeFileSync(join(root, 'e2e', 'flows', 'b-plain.yaml'), UNTAGGED);
+      const events: string[] = [];
+      const driver: E2eDriver = {
+        prepare: () => Promise.resolve(),
+        startRecording: () => ({ stop: () => Promise.resolve() }),
+        applyDeviceSetup: (s: DeviceSetup) => {
+          events.push(`apply ${s.appLocales?.join(',') ?? ''}`);
+          return Promise.resolve();
+        },
+        resetDeviceSetup: () => {
+          events.push('reset');
+          return Promise.resolve();
+        },
+      };
+      const ctx = fakeContext({
+        id: 'e2e-android',
+        repoRoot: root,
+        answer: ({ args }) => {
+          if (args[0] !== 'test') return {};
+          events.push(`run ${args.find((a) => a.endsWith('.yaml'))?.replace(/^.*[\\/]/, '') ?? '?'}`);
+          return args.some((a) => a.endsWith('a-hebrew.yaml')) ? { exitCode: 1, output: 'FAILED' } : {};
+        },
+      });
+      await createE2eCheck('android', () => driver)(ctx);
+      const firstReset = events.indexOf('reset');
+      expect(events[0]).toBe('apply he');
+      expect(events.slice(1, firstReset).every((e) => e === 'run a-hebrew.yaml')).toBe(true);
+      expect(events.slice(firstReset + 1)).toEqual(['run b-plain.yaml']);
+      expect(readFileSync(ctx.logPath, 'utf8')).toContain('device setup for');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

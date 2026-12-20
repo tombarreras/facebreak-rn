@@ -16,7 +16,6 @@ export interface PermissionScreensProps {
 
 /** The permission screen for the mode, or null when the mode is not a permission mode. */
 export function PermissionScreens({ mode, requestingFromExplanation, galleryBuilt, messages, onContinue, onAskAgain, onOpenSettings }: PermissionScreensProps) {
-  const withGallery = (text: string) => (galleryBuilt ? `${text} ${messages('permission.denied.gallery')}` : text);
   if (mode === 'explain' || (mode === 'requesting' && requestingFromExplanation)) {
     return (
       <MessageScreen
@@ -31,7 +30,7 @@ export function PermissionScreens({ mode, requestingFromExplanation, galleryBuil
     return (
       <MessageScreen
         testID="permission-denied"
-        message={withGallery(messages('permission.denied.body'))}
+        message={messages(galleryBuilt ? 'permission.denied.bodyWithGallery' : 'permission.denied.body')}
         action={{ testID: 'permission-ask-again', label: messages('permission.denied.askAgain'), onPress: onAskAgain, disabled: mode === 'requesting' }}
       />
     );
@@ -40,7 +39,7 @@ export function PermissionScreens({ mode, requestingFromExplanation, galleryBuil
     return (
       <MessageScreen
         testID="permission-blocked"
-        message={withGallery(messages('permission.blocked.body'))}
+        message={messages(galleryBuilt ? 'permission.blocked.bodyWithGallery' : 'permission.blocked.body')}
         action={{ testID: 'permission-open-settings', label: messages('permission.blocked.openSettings'), onPress: onOpenSettings }}
       />
     );

@@ -8,6 +8,8 @@ import { useState } from 'react';
 import type { TextLayoutEvent } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useLocalization } from '../localization/use-localization';
+
 import { ResultFraming } from './ResultFraming';
 
 export interface ResultTextProps {
@@ -52,9 +54,11 @@ function ResultLine({ text, index, style, indent, idPrefix }: { text: string; in
 }
 
 export function ResultText({ lines, accessibleText, textColor, fontScale, availableWidth = 0, availableHeight, framing = [], testID = 'live-result' }: ResultTextProps) {
+  // 008 FR-017: the lines read and align in the language's direction (anchored bottom/end).
+  const { direction } = useLocalization();
   if (lines.length === 0) return null;
   const fontSize = resultFontSize(lines.length, availableHeight, fontScale);
-  const style = [styles.line, { color: textColor, fontSize, lineHeight: Math.round(fontSize * 1.25) }];
+  const style = [styles.line, direction === 'rtl' ? styles.rtl : styles.ltr, { color: textColor, fontSize, lineHeight: Math.round(fontSize * 1.25) }];
   return (
     <View testID={`${testID}-area`} style={styles.area} pointerEvents="none">
       <View testID={testID} accessible accessibilityRole="text" accessibilityLabel={accessibleText} style={styles.stack}>
@@ -72,5 +76,7 @@ const styles = StyleSheet.create({
   area: { position: 'absolute', start: 12, end: 12, bottom: 12, alignItems: 'flex-start' },
   stack: { alignItems: 'flex-start' },
   // A-10: native setShadowLayer(5, -5, 5, BLACK) in px, about (-2, 2) dp with radius 3 dp.
+  ltr: { textAlign: 'left', writingDirection: 'ltr' },
+  rtl: { textAlign: 'right', writingDirection: 'rtl' },
   line: { textShadowColor: '#000000', textShadowOffset: { width: -2, height: 2 }, textShadowRadius: 3, fontWeight: '600' },
 });

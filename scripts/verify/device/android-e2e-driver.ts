@@ -1,8 +1,9 @@
 // The Android E2eDriver: device or emulator, the test APK, screenrecord and logcat.
 import { testApkPath } from '../checks/build-android.ts';
-import type { E2eDriver } from '../checks/e2e-device.ts';
+import type { DeviceSetup, E2eDriver } from '../checks/e2e-device.ts';
 import type { CheckContext } from '../types.ts';
 import type { AndroidDevice } from './android.ts';
+import { TEST_PACKAGE } from './android.ts';
 import { androidDevice } from './android-golden-driver.ts';
 import { startAndroidRecording } from './recording.ts';
 
@@ -41,7 +42,17 @@ export function androidE2eDriver(ctx: CheckContext): E2eDriver {
       return result.exitCode === 0 && Number.isInteger(value) && value > 0 ? value : undefined;
     },
     startRecording: (dir) => startAndroidRecording(device.adb, device.serial, dir, { run: (c, a, o) => ctx.run(c, a, o) }),
+    // 008 T096: the per-app language a user sets in system settings (Android 13+ LocaleManager).
+    applyDeviceSetup: (setup: DeviceSetup) => setAppLocales(device, setup.appLocales?.join(',') ?? ''),
+    resetDeviceSetup: () => setAppLocales(device, ''),
   };
+}
+
+/** `cmd locale set-app-locales`; an empty list goes back to the system language. */
+async function setAppLocales(device: AndroidDevice, locales: string): Promise<void> {
+  // adb shell joins its arguments into one remote command line, so the empty list is quoted.
+  const result = await device.adbRun(['shell', 'cmd', 'locale', 'set-app-locales', TEST_PACKAGE, '--locales', locales === '' ? '""' : locales], { timeoutMs: 30_000 });
+  if (result.exitCode !== 0) throw new Error(`device-setup: set-app-locales ${locales || '(reset)'} failed: ${result.output.trim() || `exit code ${String(result.exitCode)}`}`);
 }
 
 const NIGHT_MODE = /Night mode:\s*(\w+)/i;

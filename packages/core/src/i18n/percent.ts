@@ -4,13 +4,9 @@
 // shifts it two places exactly and rounds half-to-even on the digits, without Intl, so Node and
 // Hermes on both platforms give the same text. For a widened float32, value × 100 is exact in
 // binary as well, so this equals the JVM's binary multiply-then-round (research §3 risk).
-import type { AppLocale } from './messages.ts';
-
-/** The locale's percent pattern; `{n}` is the rounded whole number (CLDR, es with a no-break space). */
-const PERCENT_PATTERNS: Readonly<Record<AppLocale, string>> = {
-  en: '{n}%',
-  es: '{n} %',
-};
+// 008 (research §6, FR-012): the pattern, percent sign and digits come from the pinned CLDR table
+// (cldr-data.ts) for every shipped locale; en and es are unchanged from 003.
+import { applyPercentPattern } from './number.ts';
 
 /** The integer nearest to `value` × 100, ties to even, computed on the shortest decimal digits. */
 export function roundPercentHalfEven(value: number): number {
@@ -44,7 +40,7 @@ export function roundPercentHalfEven(value: number): number {
   return negative ? -whole : whole;
 }
 
-/** "12%" (en), "12 %" (es, U+00A0 before %). Throws on NaN or ±Infinity. */
-export function formatPercent(value: number, locale: AppLocale): string {
-  return PERCENT_PATTERNS[locale].replace('{n}', String(roundPercentHalfEven(value)));
+/** "12%" (en), "12 %" (es, U+00A0 before %), "%12" (tr), "٤٥٪\u061c" (ar-EG). Throws on NaN or ±Infinity. */
+export function formatPercent(value: number, locale: string): string {
+  return applyPercentPattern(roundPercentHalfEven(value), locale);
 }

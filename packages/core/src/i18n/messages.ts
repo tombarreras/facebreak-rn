@@ -1,9 +1,12 @@
 // Message keys and the Messages lookup (002 contracts/catalogue.md § Messages; 003
 // contracts/strings.md). The display rules' strings and the classifier names are imported from the
-// native resources (en-results.ts, es-results.ts); the rest are this app's own. 008 adds locales
-// behind the same function and keeps the keys.
+// native resources (en-results.ts); the rest are this app's own. 008 adds every locale behind the
+// same function (tables/, locales.ts) and optional params (message-format.ts).
 import type { ImportedKey } from './en-results.ts';
 import { EN_RESULTS } from './en-results.ts';
+import type { LocaleTag } from './locale-data.ts';
+import type { MessageParams } from './message-format.ts';
+import { formatMessage, MessageParamError, MessageSyntaxError } from './message-format.ts';
 
 /** The app's own keys (not imported from the native app). */
 export const APP_MESSAGE_KEYS = [
@@ -151,6 +154,16 @@ export const APP_MESSAGE_KEYS = [
   'privacy.contact.body',
   'privacy.viewOnline',
   'privacy.updated',
+  // 008 contracts/strings.md § New keys: whole messages instead of concatenation (FR-005, FR-015).
+  'result.age.single',
+  'result.age.range',
+  'picker.premiumLabel',
+  'a11y.result',
+  'a11y.lineSeparator',
+  'permission.denied.bodyWithGallery',
+  'permission.blocked.bodyWithGallery',
+  'permission.ios.cameraUsage',
+  'privacy.translationNote',
 ] as const;
 
 export type AppMessageKey = (typeof APP_MESSAGE_KEYS)[number];
@@ -163,20 +176,75 @@ export type MessageKey = AppMessageKey | ImportedKey;
 /** Every key, the app's own first, then the imported ones in key order. */
 export const MESSAGE_KEYS: readonly MessageKey[] = [...APP_MESSAGE_KEYS, ...(Object.keys(EN_RESULTS) as ImportedKey[])];
 
-/** Returns the localized text of a key. */
-export type Messages = (key: MessageKey) => string;
-
 export type MessageTable = Readonly<Record<MessageKey, string>>;
 
-/** The app's locales with display strings in 003 (data-model.md AppLocale); 008 widens it. */
-export type AppLocale = 'en' | 'es';
-
-export const APP_LOCALES: readonly AppLocale[] = ['en', 'es'];
+/** Named values for a message's placeholders (008 research §4). */
+export type { MessageParams };
 
 /**
- * A Messages function over one table; keys the table lacks come from `fallback` (English for
- * every other locale, research §7). A key in neither gives the key itself, so a gap is visible.
+ * Returns the localized text of a key (008 data-model.md `Localization.messages`). Without params the
+ * stored text is returned as is (placeholders included, as 003-007 callers expect); with params the
+ * message is formatted: numbers in the locale's digits, plurals by CLDR category, Latin text
+ * isolated in right-to-left messages.
  */
-export function createMessages(table: Partial<MessageTable>, fallback?: Partial<MessageTable>): Messages {
-  return (key) => table[key] ?? fallback?.[key] ?? key;
+export type Messages = (key: MessageKey, params?: MessageParams) => string;
+
+/** The app's locales (data-model.md AppLocale): every shipped tag (008 widens 003's 'en' | 'es'). */
+export type AppLocale = LocaleTag;
+
+export interface MessagesOptions {
+  /** Locale for numbers and plurals; default 'en'. */
+  readonly formatLocale?: string;
+  /** Paragraph direction of the messages, for bidi isolation of text params; default 'ltr'. */
+  readonly direction?: 'ltr' | 'rtl';
+  /**
+   * true (default, tests and development): a missing param throws MessageParamError. false
+   * (production): the placeholder text is left in place and the app never crashes.
+   */
+  readonly strict?: boolean;
+}
+
+/**
+ * A Messages function over a chain of tables, first match wins (008 FR-009: active table → parent
+ * table → English). The legacy form `createMessages(table, fallback)` is the two-table chain. A key
+ * in no table gives the key itself; the `Record<AppMessageKey, string>` English table makes that
+ * unreachable for typed keys. A message that does not parse falls back to the next table's text.
+ */
+export function createMessages(
+  tables: Partial<MessageTable> | readonly Partial<MessageTable>[],
+  fallbackOrOptions?: Partial<MessageTable> | MessagesOptions,
+  maybeOptions?: MessagesOptions,
+): Messages {
+  const chain: Partial<MessageTable>[] = Array.isArray(tables) ? [...(tables as readonly Partial<MessageTable>[])] : [tables as Partial<MessageTable>];
+  let options: MessagesOptions = maybeOptions ?? {};
+  if (fallbackOrOptions !== undefined) {
+    if (isOptions(fallbackOrOptions)) options = fallbackOrOptions;
+    else chain.push(fallbackOrOptions);
+  }
+  const formatLocale = options.formatLocale ?? 'en';
+  const direction = options.direction ?? 'ltr';
+  const strict = options.strict ?? true;
+  return (key, params) => {
+    for (const table of chain) {
+      const text = table[key];
+      if (text === undefined) continue;
+      if (params === undefined) return text;
+      try {
+        return formatMessage(text, params, formatLocale, direction);
+      } catch (error) {
+        if (error instanceof MessageParamError) {
+          if (strict) throw error;
+          return text;
+        }
+        if (error instanceof MessageSyntaxError) continue;
+        throw error;
+      }
+    }
+    return key;
+  };
+}
+
+function isOptions(value: Partial<MessageTable> | MessagesOptions): value is MessagesOptions {
+  const keys = Object.keys(value);
+  return keys.length > 0 && keys.every((k) => k === 'formatLocale' || k === 'direction' || k === 'strict');
 }

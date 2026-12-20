@@ -1,7 +1,11 @@
 // About FaceBreak (007 contracts/settings-ui.md § About; T092, T115; FR-060, FR-061).
-import { EN } from "@facebreak/core";
+import { EN, localizationFor } from "@facebreak/core";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import * as Application from "expo-application";
+import type { StyleProp, ViewStyle } from "react-native";
+import { StyleSheet } from "react-native";
+
+import { LocalizationContext } from "../localization/use-localization";
 import { AboutScreen, versionText } from "./AboutScreen";
 
 jest.mock("expo-application", () => ({
@@ -64,5 +68,21 @@ describe("AboutScreen (007)", () => {
 
   it("shows a placeholder when the version is unknown", () => {
     expect(versionText(EN, null, null)).toBe("Version ? (?)");
+  });
+});
+
+// 008 US2 AC3, FR-016: under he the back arrow points along the reading direction.
+describe("AboutScreen in Hebrew (008 T057)", () => {
+  it("flips the back arrow and uses the he table", async () => {
+    const he = localizationFor("he");
+    await render(
+      <LocalizationContext.Provider value={he}>
+        <AboutScreen messages={he.messages} version="1.0.0" build="55" onBack={jest.fn()} onOpenPrivacy={jest.fn()} onOpenLicenses={jest.fn()} />
+      </LocalizationContext.Provider>,
+    );
+    const back = screen.getByTestId("about-back");
+    const icon = StyleSheet.flatten(screen.getByTestId("about-back-icon").props.style as StyleProp<ViewStyle>);
+    expect(icon?.transform).toEqual([{ scaleX: -1 }]);
+    expect(back.props.accessibilityLabel).toBe(he.messages("common.back"));
   });
 });

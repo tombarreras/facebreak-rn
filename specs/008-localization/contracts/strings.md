@@ -14,6 +14,7 @@ its feature spec owns.
 | `a11y.result` | `{classifier}. {lines}` | template in pipeline.ts / still/classify.ts |
 | `a11y.lineSeparator` | `. ` | `.join('. ')` |
 | `permission.denied.bodyWithGallery` | `Camera access is off, so live analysis can't run. You can still analyse photos from your gallery.` | UI concatenation in PermissionScreens.tsx |
+| `permission.blocked.bodyWithGallery` | `Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.` | UI concatenation in PermissionScreens.tsx (blocked state; added in implementation, research A-34) |
 | `permission.ios.cameraUsage` | (002's `CAMERA_USAGE_DESCRIPTION`, unchanged) | constant in app.config.ts; per-locale via Expo `locales` |
 | `privacy.translationNote` | `This translation is provided for convenience. If it differs from the English notice, the English notice applies.` | — (shown only when the active locale is not English) |
 | `common.direction.back` | (none, accessibility only: `Back`) | — only if an icon-only back control lacks a label (audit) |

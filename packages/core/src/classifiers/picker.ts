@@ -33,7 +33,7 @@ export function pickerEntries(catalogue: Catalogue, entitlements: Entitlements, 
       id: classifier.id,
       name,
       premium,
-      accessibilityLabel: premium ? `${name}, ${messages('picker.premium')}` : name,
+      accessibilityLabel: premium ? messages('picker.premiumLabel', { name }) : name,
       locked,
       selected: classifier.id === selectedId,
     };

@@ -1,5 +1,5 @@
 // Permission flow on the live screen (002 tasks T051; FR-002 to FR-006).
-import { EN } from '@facebreak/core';
+import { EN, messagesFor } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { AppStateStatus } from 'react-native';
 import { AppState } from 'react-native';
@@ -134,5 +134,17 @@ describe('PermissionScreens', () => {
   it('keeps the denied screen, disabled, while the prompt opened from it is showing', async () => {
     await render(<PermissionScreens mode="requesting" requestingFromExplanation={false} galleryBuilt={false} messages={EN} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
     expect(screen.getByTestId('permission-ask-again')).toBeDisabled();
+  });
+});
+
+// 008 FR-022 (T070): one translated sentence per state, never two messages joined in code.
+describe('PermissionScreens with the gallery (008)', () => {
+  const noop = () => undefined;
+  it.each(['en', 'pt'] as const)('the denied and blocked messages are single keys in %s', async (tag) => {
+    const messages = messagesFor(tag);
+    const view = await render(<PermissionScreens mode="denied" requestingFromExplanation={false} galleryBuilt messages={messages} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
+    expect(screen.getByTestId('permission-denied')).toHaveTextContent(messages('permission.denied.bodyWithGallery'));
+    await view.rerender(<PermissionScreens mode="permanently-denied" requestingFromExplanation={false} galleryBuilt messages={messages} onContinue={noop} onAskAgain={noop} onOpenSettings={noop} />);
+    expect(screen.getByTestId('permission-blocked')).toHaveTextContent(messages('permission.blocked.bodyWithGallery'));
   });
 });

@@ -4,6 +4,7 @@
 // The hook binds one mounted StillScreen to the controller.
 import type {
   AppLocale,
+  Localization,
   BuiltFeature,
   CameraSet,
   ImageOrigin,
@@ -81,6 +82,10 @@ export interface StillEnvironment {
   readonly settings: SettingsSource;
   readonly messages: Messages;
   readonly locale: AppLocale;
+  /** 008: whether the language has gendered wording; default isGenderedLocale(locale). */
+  readonly genderedLocale?: boolean;
+  /** 008: the layout and share-image direction (FR-017); default ltr. */
+  readonly direction?: Localization['direction'];
   readonly built: ReadonlySet<BuiltFeature>;
   /** Test builds: the `stillViewports` presets. */
   readonly presets: readonly Viewport[];
@@ -118,8 +123,13 @@ export class StillController {
   private exit: (() => void) | null = null;
   private appliedSeqValue = 0;
 
-  constructor(readonly env: StillEnvironment) {
+  constructor(public env: StillEnvironment) {
     this.metrics = new StillMetrics(env.now ?? (() => Date.now()));
+  }
+
+  /** 008: a language change (FR-035) applies to the next classification; results already shown stay. */
+  setLocalization(localization: Pick<Localization, 'messages' | 'formatLocale' | 'genderedLocale'> & { readonly direction?: Localization['direction'] }): void {
+    this.env = { ...this.env, messages: localization.messages, locale: localization.formatLocale, genderedLocale: localization.genderedLocale, ...(localization.direction ? { direction: localization.direction } : {}) };
   }
 
   get appliedSeq(): number {
@@ -250,7 +260,7 @@ export class StillController {
       const { services, locale, messages } = this.env;
       const classifier = findClassifier(services.catalogue, request.classifierId) ?? services.catalogue[0];
       if (!classifier) throw new Error('The classifier catalogue is empty');
-      const genderedLocale = isGenderedLocale(locale);
+      const genderedLocale = this.env.genderedLocale ?? isGenderedLocale(locale);
       await services.models.ensure(modelsToLoad(classifier, genderedLocale));
       const detectFaces = services.createDetector(this.env.settings.get().performanceMode);
       outcome = await classifyStill(frame, classifier, { detectFaces, classify: services.models.classify }, { messages, locale, genderedLocale });

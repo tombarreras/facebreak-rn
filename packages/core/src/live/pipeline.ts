@@ -1,12 +1,13 @@
 // The live classification pipeline (contracts/live-pipeline.md; data-model.md LivePipeline).
 // Platform-free: camera and fake frames both enter here, and the ports do the native work.
 import type { ClassifierDefinition, Scores } from '../classifiers/definition.ts';
-import { classifierName } from '../classifiers/definition.ts';
+import { accessibleResult, classifierName } from '../classifiers/definition.ts';
 import type { ClassifierRun } from '../classifiers/run.ts';
 import { runClassifier } from '../classifiers/run.ts';
 import type { Frame } from '../frames/frame-source.ts';
 import type { Rect } from '../geometry/face-box-expander.ts';
 import { expandedBoundingBox } from '../geometry/face-box-expander.ts';
+import type { Localization } from '../i18n/locales.ts';
 import type { AppLocale, Messages } from '../i18n/messages.ts';
 import type { ModelName } from '../models/model-names.ts';
 import { AveragingWindow } from './averaging.ts';
@@ -90,9 +91,9 @@ export class LivePipeline {
   private readonly ports: LivePipelinePorts;
   private classifier: ClassifierDefinition;
   private settings: LiveSettings;
-  private readonly messages: Messages;
-  private readonly locale: AppLocale;
-  private readonly genderedLocale: boolean;
+  private messages: Messages;
+  private locale: AppLocale;
+  private genderedLocale: boolean;
   private readonly throttle: ScheduleThrottle;
   private readonly minFaceRatio: number;
   private readonly window = new AveragingWindow();
@@ -135,6 +136,16 @@ export class LivePipeline {
 
   get state(): LiveViewState {
     return this.current;
+  }
+
+  /**
+   * The app language changed (008 US5, spec Edge Cases): the next classified frame's lines and
+   * accessibility text use the new strings, digits and gendered rule; the averaging window is kept.
+   */
+  setLocalization(localization: Pick<Localization, 'messages' | 'formatLocale' | 'genderedLocale'>): void {
+    this.messages = localization.messages;
+    this.locale = localization.formatLocale;
+    this.genderedLocale = localization.genderedLocale;
   }
 
   get currentClassifier(): ClassifierDefinition {
@@ -325,7 +336,7 @@ export class LivePipeline {
 
   private compose(base: Omit<LiveViewState, 'accessibleText' | 'metrics'>): LiveViewState {
     let accessibleText = '';
-    if (base.lines.length > 0) accessibleText = `${classifierName(this.classifier, this.messages)}. ${base.lines.join('. ')}`;
+    if (base.lines.length > 0) accessibleText = accessibleResult(classifierName(this.classifier, this.messages), base.lines, this.messages);
     else if (base.noFace) accessibleText = this.messages('live.noFace');
     return { ...base, accessibleText, metrics: this.metrics.snapshot() };
   }

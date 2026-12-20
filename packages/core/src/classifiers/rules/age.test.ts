@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { EN } from '../../i18n/en.ts';
+import { formatNumber } from '../../i18n/number.ts';
 import { MODEL_LABELS } from '../../models/labels.ts';
 import { AGE } from '../age.ts';
 import { ageLines } from './age.ts';
@@ -43,9 +44,26 @@ describe('ageLines (A.2, FR-013)', () => {
     expect(age({ '50': 0.34 })).toEqual(['Apparent age: 50']);
   });
 
-  it('uses the result.apparent_age, result.years and result.to keys', () => {
-    const fake: DisplayContext = { ...en, messages: (key) => `<${key}>` };
-    expect(age({ '8': 0.2, '5': 0.2 }, fake)).toEqual(['<result.apparent_age> 5 <result.years> (5 <result.to> 8)']);
+  // 008 FR-005, FR-015: one message per line (result.age.single / result.age.range) with params,
+  // replacing the concatenation of result.apparent_age, result.years and result.to.
+  it('uses the result.age.range and result.age.single messages with params', () => {
+    const fake: DisplayContext = { ...en, messages: (key, params) => `<${key} ${JSON.stringify(params)}>` };
+    expect(age({ '8': 0.2, '5': 0.2 }, fake)).toEqual(['<result.age.range {"age":5,"min":5,"max":8}>']);
+    expect(age({ '50': 0.34 }, fake)).toEqual(['<result.age.single {"age":50}>']);
+  });
+
+  it.each(['ja', 'ar', 'de', 'es', 'zh-Hant'] as const)('equals the native concatenation of the %s fragments (FR-005)', (locale) => {
+    const c = ctx(locale);
+    const m = c.messages;
+    const digits = (n: number) => formatNumber(n, locale);
+    expect(age({ '8': 0.2, '5': 0.1, '12': 0.05 }, c)).toEqual([
+      `${m('result.apparent_age')} ${digits(8)} ${m('result.years')} (${digits(5)} ${m('result.to')} ${digits(12)})`,
+    ]);
+    expect(age({ '50': 0.34 }, c)).toEqual([`${m('result.apparent_age')} ${digits(50)}`]);
+  });
+
+  it('uses the locale digits where CLDR defaults to non-Latin digits (A-10)', () => {
+    expect(age({ '50': 0.34 }, ctx('ar-EG'))[0]).toContain('٥٠');
   });
 
   it('uses the imported Spanish strings in es', () => {

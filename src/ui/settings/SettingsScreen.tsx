@@ -3,7 +3,7 @@
 // calls SettingsController.set; every rule (defaults, validation, storage) lives in the core. No
 // GDPR, consent, usage-data or personalised-ads entry exists in any build or locale (FR-003).
 import type { ChoiceSettingName, EntitlementStatusSource, MessageKey, Messages, NumberSettingName, SettingName, SettingsValues } from '@facebreak/core';
-import { formatNumberSetting, SETTING_DEFINITIONS } from '@facebreak/core';
+import { formatNumberSetting, localizeDigits, SETTING_DEFINITIONS } from '@facebreak/core';
 import type { ReactNode } from 'react';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -25,6 +25,8 @@ export interface SettingsScreenProps {
   readonly settings: SettingsStore;
   readonly messages: Messages;
   readonly decimalSeparator: string;
+  /** 008: the locale whose digits the values use; absent → Latin digits. */
+  readonly locale?: string;
   readonly onBack: () => void;
   readonly onOpenPrivacy: () => void;
   readonly onOpenLicenses: () => void;
@@ -58,10 +60,14 @@ export function choiceLabel(name: ChoiceSettingName, key: string, messages: Mess
   return messages(`${CHOICE_LABEL_PREFIX[name]}${key}` as MessageKey);
 }
 
-/** The value a number row shows: "5", "7,5" on a comma locale, "5 seconds". */
-export function numberLabel(name: NumberSettingName, value: number, messages: Messages, decimalSeparator: string): string {
+/**
+ * The value a number row shows: "5", "7,5" on a comma locale, the locale's digits (008 FR-013) and
+ * the plural "1 second"/"5 seconds" (008 FR-014, formatted by the messages' own locale).
+ */
+export function numberLabel(name: NumberSettingName, value: number, messages: Messages, decimalSeparator: string, locale?: string): string {
+  if (name === 'analysisTime') return messages('settings.analysisTime.value', { n: value });
   const text = formatNumberSetting(value, decimalSeparator);
-  return name === 'analysisTime' ? messages('settings.analysisTime.value').replace('{n}', text) : text;
+  return locale === undefined ? text : localizeDigits(text, locale);
 }
 
 const title = (name: SettingName, messages: Messages) => messages(`settings.${name}.title` as MessageKey);
@@ -75,7 +81,7 @@ function usePremiumStatus(source: EntitlementStatusSource | undefined) {
 }
 
 export function SettingsScreen(props: SettingsScreenProps) {
-  const { settings, messages, decimalSeparator, onBack, onOpenPrivacy, onOpenLicenses, onOpenAbout, premiumStatus, onOpenPremium, announce } = props;
+  const { settings, messages, decimalSeparator, locale, onBack, onOpenPrivacy, onOpenLicenses, onOpenAbout, premiumStatus, onOpenPremium, announce } = props;
   const subscribe = useCallback((listener: () => void) => settings.subscribe(listener), [settings]);
   const values = useSyncExternalStore(subscribe, () => settings.values());
   const status = usePremiumStatus(premiumStatus);
@@ -96,7 +102,7 @@ export function SettingsScreen(props: SettingsScreenProps) {
       testID={ROW_IDS[name]}
       title={title(name, messages)}
       summary={summary(name, messages)}
-      value={numberLabel(name, values[name], messages, decimalSeparator)}
+      value={numberLabel(name, values[name], messages, decimalSeparator, locale)}
       onPress={() => setDialog({ kind: 'number', name })}
     />
   );

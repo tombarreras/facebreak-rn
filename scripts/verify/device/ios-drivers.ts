@@ -39,5 +39,8 @@ export function iosE2eDriver(ctx: CheckContext): E2eDriver {
       await sim.warmUp(TEST_BUNDLE_ID);
     },
     startRecording: (dir) => startIosRecording(dir, { run: (c, a, o) => ctx.run(c, a, o) }),
+    // 008 T096: the per-app language, as the Settings app sets it.
+    applyDeviceSetup: (setup) => sim.setAppLanguages(TEST_BUNDLE_ID, setup.appLocales),
+    resetDeviceSetup: () => sim.setAppLanguages(TEST_BUNDLE_ID, undefined),
   };
 }

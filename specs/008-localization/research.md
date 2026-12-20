@@ -483,8 +483,77 @@ Decisions taken unattended during `/speckit-tasks`:
   weak-locale pass), then an identical-to-English pass and the zh-Hans pass, each logged separately
   under "Delegated reviews". Keys found later by the errors audit or the lint fixes get a follow-up
   batch before production switches.
+- **A-30 Arabic digits follow CLDR 49 exactly.** CLDR 49's default numbering system for `ar` is
+  `latn`, so `ar` result lines use Latin digits (as the e2e expected line `العمر الظاهري: 100` does);
+  `ar-EG`, `fa` and `bn` default to native digits and use them. A-10 stands: the data decides, not a
+  per-language rule. (Added during implementation.)
+- **A-31 Locale count is 52.** The native checkout at the pinned commit has 50 `values-*` folders that
+  map to a shipped tag (A-8 counted 49), so with `en` and `zh-Hans` (derived through OpenCC, its
+  share header folder is `null`) 52 tags ship. `all-locales.test.ts` iterates `SHIPPED_LOCALE_TAGS`,
+  so the number lives in one place.
+- **A-32 Percent and number details.** French percent uses U+00A0 before `%` as CLDR 49 gives it;
+  percent formatting has no grouping (values are 0-100). `en-results.ts` changed only its header
+  line; the combined fragments keep their result keys. Missing placeholder params throw in tests
+  (strict) and fall back to the raw pattern in production (lenient), so a translation slip cannot
+  crash the app.
+- **A-33 Pseudo-locale release-guard marker.** 009's release-guard marker pattern rejects the bare
+  strings `en-XA` and `ar-XB` as markers (too short and they look like locale data), so the
+  `pseudo-locales` surface uses only the `FACEBREAK_PSEUDO_LOCALE` marker, which sits in the same
+  module as the pseudo tags; the production stub has neither.
+- **A-34 New key `permission.blocked.bodyWithGallery`.** The blocked (Settings) camera message also
+  concatenated the gallery sentence; FR-015 forbids concatenation, so it gets its own key (English:
+  "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak
+  in Settings. You can still analyse photos from your gallery."), added to contracts/strings.md.
+- **A-35 Per-app language flow.** `locale-hebrew-per-app.yaml` carries a `# device-setup:
+  app-locales=he` header that the e2e check applies before the flow and resets after it (Android
+  `cmd locale set-app-locales`, iOS the app's `AppleLanguages` preference via `simctl spawn defaults`).
+  The flow still clears state on its first launch (the repo rule for every flow): Android keeps
+  per-app locales in the system across `pm clear`; on iOS clearing state may delete the preference,
+  so the launch also passes `AppleLanguages: "(he)"`, the launch-argument form of the same per-app
+  language (Xcode's App Language option), which Android ignores and the app's launch-argument
+  parser ignores as an unknown key. A simctl timeout on the new `app languages` step is counted as
+  infrastructure, like the other simulator steps.
+- **A-36 Implementation placement.** The `app.config.ts` locale test lives at
+  `src/config/locale-config.test.ts` (tasks named `tests/repo/`), because the scripts tsconfig that
+  compiles `tests/` cannot import `app.config.ts`. `review.test.ts` is merged into
+  `scripts/i18n/apply.test.ts` (one fixture for both), and the glossary tests sit in
+  `scripts/i18n/status.test.ts` beside the report they share fixtures with. The glossary reads the native checkout through
+  the record header's repo path, like the import.
+- **A-37 Language changes remount the routes.** The `LocalizationProvider` keys its subtree by tag and
+  direction, so a device language change while the app is open re-renders every screen in the new
+  language (US5 AC3) without per-screen subscriptions. Number entry in Settings uses the
+  device-matched locale's decimal symbol even while production text stays English (A-22).
+- **A-38 Production stays English until T085.** The production `test-locale` stub resolves `['en']`
+  until the catalogue is complete (A-22); the test build follows the device or the `locale` argument.
+  About 88 keys added by 002-007 (privacy, premium, the 007 settings keys and others) have no value
+  in any non-English locale yet; translating them (T078-T085, roughly 4,400 values) is left to the
+  next iterations, and the release-only rules C1, C10, C11 stay off until then.
+- **A-39 Superseded contracts.** 002 contracts/catalogue.md § Messages and 003 contracts/strings.md
+  (the English and Spanish result tables, `i18n:import-display`) are superseded by
+  contracts/localization-core.md and contracts/strings.md of this feature. The merged specs are not
+  edited; their behaviour (English wording, the Spanish lines asserted by 003's flows) is unchanged
+  and still tested.
 
 ## Delegated reviews
 
-None yet. Each review done during implementation is added here with what was reviewed, what was checked
-and what was decided.
+- **Native map (T019-T021).** Reviewed every `englishDiffers` entry of `i18n/native-map.json` against
+  the native `values/strings.xml`: each maps a native name to the rewrite key with the same meaning;
+  wording differences are the 002-007 rewrite's English, kept. Superseded names stay exclusions (A-7).
+- **New English wording (T042, T074).** Checked `permission.denied.bodyWithGallery`,
+  `permission.blocked.bodyWithGallery` (A-34), `permission.ios.cameraUsage` (002's text unchanged) and
+  `privacy.translationNote` for plain language, one sentence per idea, and no concatenation. Accepted.
+- **Derived combined entries (T047).** Reviewed `result.age.single`, `result.age.range` and
+  `share.header` in every locale against the native concatenation of the same fragments (the
+  native output). Each derived value equals native output, so all were set `reviewed`, except
+  zh-Hans, which stays `derived` for the zh-Hans pass (T084). Native quirks were kept for parity,
+  for example Spanish "Presentado por Prediction".
+- **Batch 2026-12-19-pt-permission.** Eleven Portuguese `permission.*` values (origin `machine`)
+  needed by `locale-portuguese-permission.yaml`. Checked placeholders, meaning against English, the
+  Brazilian Portuguese of the native `values-pt` folder ("câmera", "galeria"), and length against
+  the English. Accepted and marked `reviewed`.
+- **expo-localization privacy review.** Read the package's native code paths used (locale and
+  calendar reads, the Android per-app locale config); it reads device settings only, sends nothing,
+  and stores nothing. Added to `scripts/licenses/privacy-reviewed.json`.
+- **e2e expected lines for ja, ar, it.** Generated by `golden:e2e-lines` from the display rules and
+  the tables; checked by reading that each line uses the locale's label, its percent pattern and,
+  for `ar` and `it`, the feminine Emotions form for the Female fixture.

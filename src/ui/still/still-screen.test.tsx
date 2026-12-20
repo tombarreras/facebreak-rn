@@ -1,7 +1,7 @@
 // The still screen (004 contracts/still-screen.md; tasks T047, T057, T067, T074) with React Native
 // Testing Library, the still-image module mock, a fake file system and fake ports.
 import type { LiveSettings, SettingsSource, ShareRequest, ShareSnapshot, ShareTarget } from '@facebreak/core';
-import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView } from '@facebreak/core';
+import { CATALOGUE, DEFAULT_LIVE_SETTINGS, EN, findClassifier, frameBoxToView, messagesFor } from '@facebreak/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { AccessibilityInfo, BackHandler, PixelRatio, StyleSheet } from 'react-native';
@@ -56,6 +56,19 @@ beforeEach(() => {
   announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => undefined);
 });
 afterEach(() => jest.restoreAllMocks());
+
+// 008 US1, FR-033: the still result and bar labels in Japanese.
+describe('StillScreen in Japanese (008 T040)', () => {
+  it('shows the ja age line and bottom-bar labels', async () => {
+    const ja = messagesFor('ja');
+    const h = stillHarness({ messages: ja, locale: 'ja' });
+    await openWith(h);
+    expect(screen.getByTestId('still-result')).toHaveTextContent(ja('result.age.single', { age: 35 }));
+    expect(screen.getByTestId('bar-gallery').props.accessibilityLabel).toBe(ja('bar.gallery'));
+    expect(ja('bar.gallery')).toBe('ギャラリーから画像を選択');
+    expect(screen.getByTestId('bar-take-picture').props.accessibilityLabel).toBe(ja('bar.takePicture'));
+  });
+});
 
 describe('StillScreen (part 1, US1)', () => {
   it('lays out the image, box, result and the bottom bar in FR-008 order with labels', async () => {
