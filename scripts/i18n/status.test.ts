@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { buildGlossary, BRAND_RULE, renderGlossary } from './glossary.ts';
 import type { RecordFile } from './records.ts';
-import { releaseRuleViolations } from './release-rules.ts';
+import { releaseRuleViolations, visibleEnglish } from './release-rules.ts';
 import { i18nReport, renderStatus } from './status.ts';
 
 const ENGLISH = { 'settings.title': 'Settings', 'classifier.age': 'Age', 'bar.share': 'Share', 'about.version': 'Version {version}' };
@@ -29,6 +29,25 @@ describe('releaseRuleViolations (C1, C10, C11)', () => {
       'pcm settings.title: identical to English and not marked (C11)',
       'C11: weak locales with unmarked identical-to-English values: pcm 1',
     ]);
+  });
+
+  it('counts a value equal to the English a user sees in a shipped English locale, not only the English source (SC-004)', () => {
+    const records = new Map(COMPLETE);
+    records.set('en-US', record('en-US', { 'bar.share': native('Share Results') }));
+    records.set('pcm', record('pcm', { 'settings.title': { ...native('Settings'), identicalToEnglish: 'same in this language' }, 'classifier.age': native('Age Wey Dey'), 'bar.share': native('Share Results'), 'about.version': native('Vershon {version}') }));
+    expect(releaseRuleViolations(records, ENGLISH)).toEqual(['pcm bar.share: identical to English and not marked (C11)', 'C11: weak locales with unmarked identical-to-English values: pcm 1']);
+    expect(i18nReport(records, { imported: 0, fragments: 0, retired: 0, superseded: 0, total: 0 }, ENGLISH).locales.find((l) => l.tag === 'pcm')?.identicalToEnglishUnmarked).toBe(1);
+  });
+});
+
+describe('visibleEnglish', () => {
+  it('lists the English source first, then each distinct value of the English locales, and ignores other locales', () => {
+    const records = new Map([
+      ['de', record('de', { 'bar.share': native('Teilen') })],
+      ['en-GB', record('en-GB', { 'bar.share': native('Share Results'), 'settings.title': native('Settings') })],
+      ['en-US', record('en-US', { 'bar.share': native('Share Results') })],
+    ]);
+    expect(visibleEnglish(records, ENGLISH)).toMatchObject({ 'bar.share': ['Share', 'Share Results'], 'settings.title': ['Settings'] });
   });
 });
 

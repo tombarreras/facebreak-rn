@@ -9,7 +9,7 @@ import { PRODUCTION_LAUNCH_CONFIG } from '../../adapters/launch-args';
 import type { LayoutDirectionDeps } from '../../adapters/locale/layout-direction';
 import { LAYOUT_DIRECTION_GUARD_KEY } from '../../adapters/locale/layout-direction';
 import { appLocalization } from './app-localization';
-import { LocalizationProvider } from './LocalizationProvider';
+import { LocalizationProvider, RELOAD_FALLBACK_MS } from './LocalizationProvider';
 import { useLocalization } from './use-localization';
 
 const mockLocales = { current: [{ languageTag: 'ja-JP' }] as { languageTag: string }[], listeners: [] as (() => void)[] };
@@ -160,6 +160,56 @@ describe('LocalizationProvider layout direction', () => {
     );
     expect(screen.queryByTestId('probe')).toBeNull();
     expect(calls).toEqual(['allowRTL', 'forceRTL(true)', 'reload']);
+  });
+
+  it('renders anyway with the platform direction, with a local log, when the reload fails (research A-12)', async () => {
+    const { ports, calls } = layoutPorts(() => false);
+    const failing: LayoutDirectionDeps = { ...ports, reload: () => Promise.reject(new Error('reload unavailable')) };
+    await render(
+      <LocalizationProvider readConfig={() => config(['ar-SA'])} layout={failing}>
+        <Probe />
+      </LocalizationProvider>,
+    );
+    expect(await screen.findByTestId('probe')).toHaveTextContent(/^ar\|rtl\|/);
+    expect(calls.some((c) => /^log: layout direction change failed: Error: reload unavailable/.test(c))).toBe(true);
+  });
+
+  it('renders anyway without reloading when the reload guard cannot be stored', async () => {
+    const { ports, calls } = layoutPorts(() => false);
+    const failing: LayoutDirectionDeps = { ...ports, store: { write: () => Promise.reject(new Error('disk full')), readAllSync: () => ({}) } };
+    await render(
+      <LocalizationProvider readConfig={() => config(['ar-SA'])} layout={failing}>
+        <Probe />
+      </LocalizationProvider>,
+    );
+    expect(await screen.findByTestId('probe')).toHaveTextContent(/^ar\|rtl\|/);
+    expect(calls).not.toContain('reload');
+    expect(calls).toEqual(expect.arrayContaining(['allowRTL', 'forceRTL(true)']));
+  });
+
+  it('renders anyway when the requested reload does not happen in time', async () => {
+    jest.useFakeTimers();
+    try {
+      const { ports, calls } = layoutPorts(() => false);
+      await render(
+        <LocalizationProvider readConfig={() => config(['ar-SA'])} layout={ports}>
+          <Probe />
+        </LocalizationProvider>,
+      );
+      expect(screen.queryByTestId('probe')).toBeNull();
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(RELOAD_FALLBACK_MS - 1);
+      });
+      expect(screen.queryByTestId('probe')).toBeNull();
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(1);
+      });
+      expect(screen.getByTestId('probe')).toHaveTextContent(/^ar\|rtl\|/);
+      expect(calls.filter((c) => c === 'reload')).toEqual(['reload']);
+      expect(calls.some((c) => c.startsWith('log: no reload for layout direction rtl'))).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('renders anyway, with a local log, when a reload for this direction already happened', async () => {

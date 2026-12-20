@@ -19,12 +19,35 @@ function inheritsFromParent(tag: string, key: string, records: ReadonlyMap<strin
   return entry?.value !== undefined || entry?.fallback !== undefined;
 }
 
-/** An entry equal to English that no `identicalToEnglish` reason explains (C11, SC-004). */
-export function isIdenticalUnmarked(tag: string, entry: TranslationRecord | undefined, english: string | undefined): boolean {
-  if (tag === 'en' || tag.startsWith('en-')) return false;
-  if (entry?.value === undefined || english === undefined) return false;
-  if (!/\p{L}/u.test(english)) return false;
-  return entry.value === english && entry.identicalToEnglish === undefined;
+/** Whether the locale is an English one (its values are the English the user sees, never C11). */
+const isEnglishTag = (tag: string): boolean => tag === 'en' || tag.startsWith('en-');
+
+/**
+ * Per key, every English text a user can see: the rewrite's English source plus the values shipped
+ * in the English locale records (en-US, en-GB, en-AU keep some native English wording, for example
+ * "Select Image From Gallery"). A weak-locale value equal to any of them is untranslated English
+ * (C11, SC-004: the 408/130/53/32 baseline was measured against the native English).
+ */
+export function visibleEnglish(records: ReadonlyMap<string, RecordFile>, english: Readonly<Record<string, string>>): Record<string, readonly string[]> {
+  const out: Record<string, string[]> = {};
+  for (const [key, text] of Object.entries(english)) out[key] = [text];
+  for (const tag of [...records.keys()].sort(compare)) {
+    if (!isEnglishTag(tag)) continue;
+    for (const [key, entry] of Object.entries(records.get(tag)?.entries ?? {})) {
+      const known = out[key];
+      if (known && entry.value !== undefined && !known.includes(entry.value)) known.push(entry.value);
+    }
+  }
+  return out;
+}
+
+/** An entry equal to an English text the user sees that no `identicalToEnglish` reason explains (C11, SC-004). */
+export function isIdenticalUnmarked(tag: string, entry: TranslationRecord | undefined, english: string | readonly string[] | undefined): boolean {
+  if (isEnglishTag(tag)) return false;
+  if (entry?.value === undefined || english === undefined || entry.identicalToEnglish !== undefined) return false;
+  const value = entry.value;
+  const texts: readonly string[] = typeof english === 'string' ? [english] : english;
+  return texts.some((text) => /\p{L}/u.test(text) && value === text);
 }
 
 /** C1: missing values; C10: unreviewed machine/derived entries; C11: unmarked identical-to-English values. */
@@ -32,6 +55,7 @@ export function releaseRuleViolations(records: ReadonlyMap<string, RecordFile>, 
   const problems: string[] = [];
   const keys = Object.keys(english).sort(compare);
   const unmarked = new Map<string, number>();
+  const visible = visibleEnglish(records, english);
   for (const tag of [...records.keys()].sort(compare)) {
     const file = records.get(tag);
     if (!file) continue;
@@ -39,7 +63,7 @@ export function releaseRuleViolations(records: ReadonlyMap<string, RecordFile>, 
       const entry = file.entries[key];
       if (entry?.value === undefined && entry?.fallback === undefined && !inheritsFromParent(tag, key, records)) problems.push(`${tag} ${key}: missing (C1)`);
       if (entry && (entry.origin === 'machine' || entry.origin === 'derived') && entry.review !== 'reviewed') problems.push(`${tag} ${key}: ${entry.origin} entry not reviewed (C10)`);
-      if (isIdenticalUnmarked(tag, entry, english[key])) {
+      if (isIdenticalUnmarked(tag, entry, visible[key])) {
         problems.push(`${tag} ${key}: identical to English and not marked (C11)`);
         unmarked.set(tag, (unmarked.get(tag) ?? 0) + 1);
       }

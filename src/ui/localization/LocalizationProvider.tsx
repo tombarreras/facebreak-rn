@@ -3,12 +3,14 @@
 // (useDeviceLocaleTags) and remounts its children under the new language, so every screen
 // environment, pipeline and cached message is rebuilt from the new Localization (US5 AC3). The
 // native layout direction is settled first (ensureLayoutDirection, research §7): while a reload for
-// the direction is pending nothing renders.
+// the direction is pending nothing renders. The provider fails open (research A-12, §7): when the
+// reload fails, the guard cannot be stored, or no reload happens within RELOAD_FALLBACK_MS, it renders
+// with the platform direction and logs locally.
 import type { Localization } from '@facebreak/core';
 import { localizationFor } from '@facebreak/core';
 import { reloadAppAsync } from 'expo';
 import type { ReactNode } from 'react';
-import { Fragment, useEffect, useMemo } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { I18nManager } from 'react-native';
 
 import type { LaunchConfig } from '../../adapters/launch-args';
@@ -28,6 +30,9 @@ export interface LocalizationProviderProps {
   /** The native layout direction ports; injectable for tests. */
   readonly layout?: LayoutDirectionDeps;
 }
+
+/** How long to wait for a requested reload before rendering anyway. */
+export const RELOAD_FALLBACK_MS = 5000;
 
 let defaultLayout: LayoutDirectionDeps | undefined;
 
@@ -61,11 +66,31 @@ export function LocalizationProvider({ readConfig, children, onResolved, layout 
   }, [readConfig, device, onResolved]);
   const ports = layout ?? nativeLayout();
   const status = useMemo(() => checkLayoutDirection(localization.direction, ports), [localization.direction, ports]);
+  // The direction for which waiting on a reload was given up: render with the platform direction.
+  const [gaveUp, setGaveUp] = useState<string | null>(null);
   useEffect(() => {
     if (status === 'ok') return;
-    ensureLayoutDirection(localization.direction, ports).catch((error: unknown) => ports.log(`layout direction change failed: ${String(error)}`));
+    const direction = localization.direction;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const renderAnyway = (why?: string) => {
+      if (!active) return;
+      if (why !== undefined) ports.log(why);
+      setGaveUp(direction);
+    };
+    ensureLayoutDirection(direction, ports).then(
+      (result) => {
+        if (result === 'deferred') renderAnyway();
+        else if (result === 'reloading') timer = setTimeout(() => renderAnyway(`no reload for layout direction ${direction} after ${String(RELOAD_FALLBACK_MS)} ms; rendering with the platform direction`), RELOAD_FALLBACK_MS);
+      },
+      (error: unknown) => renderAnyway(`layout direction change failed: ${String(error)}; rendering with the platform direction`),
+    );
+    return () => {
+      active = false;
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, [status, localization.direction, ports]);
-  if (status === 'needs-reload') return null;
+  if (status === 'needs-reload' && gaveUp !== localization.direction) return null;
   return (
     <LocalizationContext.Provider value={localization}>
       <Fragment key={`${localization.tag}:${localization.direction}`}>{children}</Fragment>

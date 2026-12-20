@@ -66,6 +66,9 @@ export const IMAGE_PICKER_PLUGIN_OPTIONS = { photosPermission: false, cameraPerm
  * (`en-XA`, `ar-XB`) are JS-only and never listed.
  */
 export const LOCALIZATION_PLUGIN_OPTIONS = {
+  // `true` is the plugin default, so no ExpoLocalization_supportsRTL resource or plist key is written
+  // and expo-localization applies allowRTL(true) once only; afterwards the app's own allowRTL/forceRTL
+  // calls (src/adapters/locale/layout-direction.ts) persist (research A-48). No `forcesRTL`.
   supportsRTL: true,
   allowDynamicLocaleChangesAndroid: true,
   supportedLocales: { ios: [...SHIPPED_LOCALE_TAGS], android: [...SHIPPED_LOCALE_TAGS] },

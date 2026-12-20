@@ -13,7 +13,7 @@ import { NATIVE_NAMES_PATH } from './import.ts';
 import { NATIVE_MAP } from './native-map.ts';
 import type { Origin, RecordFile } from './records.ts';
 import { loadRecords, ORIGINS, RECORDS_DIR } from './records.ts';
-import { isIdenticalUnmarked, releaseRuleViolations } from './release-rules.ts';
+import { isIdenticalUnmarked, releaseRuleViolations, visibleEnglish } from './release-rules.ts';
 
 export interface LocaleReport {
   readonly tag: string;
@@ -39,7 +39,8 @@ export interface I18nReport {
 
 export const REPORT_PATH = ['artifacts', 'i18n-report.json'];
 
-export function localeReport(file: RecordFile, english: Readonly<Record<string, string>>): LocaleReport {
+/** `english`: per key, the English text(s) a user can see (visibleEnglish); a plain table is the source only. */
+export function localeReport(file: RecordFile, english: Readonly<Record<string, string | readonly string[]>>): LocaleReport {
   const byOrigin = Object.fromEntries(ORIGINS.map((o) => [o, 0])) as Record<Origin, number>;
   let fallbackMarked = 0;
   let identicalToEnglishUnmarked = 0;
@@ -54,7 +55,8 @@ export function localeReport(file: RecordFile, english: Readonly<Record<string, 
 }
 
 export function i18nReport(records: ReadonlyMap<string, RecordFile>, native: NativeTotals, english: Readonly<Record<string, string>> = EN_MESSAGES): I18nReport {
-  return { cldr: CLDR_VERSION, locales: [...records.values()].map((f) => localeReport(f, english)), native };
+  const visible = visibleEnglish(records, english);
+  return { cldr: CLDR_VERSION, locales: [...records.values()].map((f) => localeReport(f, visible)), native };
 }
 
 /** The native import totals from i18n/native-names.json (459 translatable names). */

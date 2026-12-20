@@ -594,6 +594,26 @@ Decisions taken unattended during `/speckit-tasks`:
   share snapshot already carries the resolved direction (live and still environments). Re-recording
   `golden/references/share/{android,ios}/rtl` needs the device lanes of the CI run (T121), which
   this pipeline stage does not run, so the reference case and its images are unchanged here.
+- **A-48 Both RTL flags follow the target direction (review finding).** React Native's Android
+  `I18nUtil.isRTL` is `supportsRtl && (forced || (allowed && device language is RTL))`, so
+  `forceRTL(false)` alone cannot give an LTR layout on a device whose language is right-to-left but
+  not shipped (Pashto, Sorani, Uyghur, Sindhi, Yiddish, Dhivehi resolve to English). The reload now
+  calls `allowRTL(target === 'rtl')` and `forceRTL(target === 'rtl')`. expo-localization 58 does
+  not undo this: `supportsRTL: true` is the plugin default, so the plugin writes no
+  `ExpoLocalization_supportsRTL` resource or plist key, and the module's `resolveRTL` applies the
+  default `allowRTL(true)` on the first start only (it records `supportsRTLSetByConfig = false`
+  and returns nothing afterwards). The app's own flags persist from then on. No `forcesRTL` option.
+- **A-49 The provider fails open on a direction change (review finding).** While a reload for the
+  direction is pending the provider renders nothing, as before. It now renders with the platform
+  direction, and logs locally, when the reload rejects, when the guard cannot be stored (then
+  `ensureLayoutDirection` sets the flags for the next start and does not reload, because a reload
+  without the guard could loop), or when no reload has happened 5 s after it was requested.
+- **A-50 C11 compares with the English a user sees (review finding).** The identical-to-English rule
+  and the `i18n:status` count compare a non-English value with the rewrite's English source and
+  with every value the English locale records ship (en-US, en-GB, en-AU keep native wording such as
+  "Select Image From Gallery"), matching how the spec's 408/130/53/32 baseline was measured against
+  native English. This found eight pcm values that were still native English (see batch
+  2026-12-20-i).
 
 ## Delegated reviews
 
@@ -649,6 +669,16 @@ Decisions taken unattended during `/speckit-tasks`:
 - **Batch 2026-12-20-g (T083; en-US).** Six values with US spelling ("analyze", "analyzes") where
   the base English uses "analyse"; en-GB and en-AU inherit the base. The identical-to-English pass
   for every other locale was folded into batches a-e (each identical value marked with a reason).
+- **Batch 2026-12-20-i (pcm, review finding, A-50).** Eight Nigerian Pidgin values that were still
+  the English an en-US or en-GB user sees, missed by the earlier C11 check: `bar.gallery` "Pick
+  picture from gallery", `bar.takePicture` "Snap picture", `bar.share` "Share di result",
+  `lens.switch` "Change di camera", `premium.purchase` "Oya buy Premium!", `settings.boxColor.title`
+  "Color for di box", `settings.boxLineWidth.title` "How thick di box line be",
+  `settings.licenses.title` "Di open source licenses". Checked against the native pcm summaries'
+  wording ("di rectangle wey surround di face"), placeholders (none), the brand rule and length.
+  Retranslated rather than marked because each is a phrase, per A-44. Native text kept in
+  `replacedNative`. Marked `reviewed`; `i18n:status` now reports 0 unmarked identicals for pcm
+  against the visible English, and the glossary was regenerated.
 - **Batch 2026-12-20-h (th).** The two combined permission messages separate their sentences with
   a space, as Thai does between sentences.
 - **Display-locale goldens (T115).** Sampled `golden/display/locales/{de,it,ar,ru,mt,he}.json`:
