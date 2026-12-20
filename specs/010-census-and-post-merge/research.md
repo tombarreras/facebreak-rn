@@ -587,3 +587,14 @@ added here when it happens.
   Follow-up the same day: the first run with the rule (50074150401) got no macOS runner, and `needs`
   reported the iOS result as `abandoned`, not `cancelled`, so the gate read it as a failure. The gate now
   reads `abandoned` as `cancelled`; any other unknown result still fails.
+- **A-49 A hung simulator is restarted once or twice per run** (2026-12-20): from 005's last run
+  (50506255908) through 008's (50630687216), every iOS job built the app and then lost its device checks
+  the same way: after a normal boot (about 4 minutes) and install, `simctl terminate` of the not yet
+  running app did not return within 30 s, then `launch` timed out, and every later `install` timed out
+  too, so no golden or e2e ran on iOS for 006, 007 or 008. The passing run 50494006838 used the same
+  runner image (macos-26-arm64 20261215.0569) and the same simulator; there `terminate` returned at
+  once ("found nothing to terminate"). So the simulator service hangs at random and stays hung. In CI
+  only, `IosSimulator` now treats a simctl timeout on the booted simulator as a hung service: it kills
+  CoreSimulatorService, shuts the simulator down, boots it again, waits for `bootstatus`, and retries
+  the call once. At most two restarts per verify run (MAX_SIMULATOR_RESTARTS), as each costs a boot. A
+  call that still times out fails as before, so the gate's `infra` classification (A-48) is unchanged.

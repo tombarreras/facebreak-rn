@@ -13,6 +13,14 @@ export const TEST_BUNDLE_ID = 'com.thomasjbarrerasconsulting.faces.test';
  */
 export const BOOT_TIMEOUT_MS = 10 * 60_000;
 export const INSTALL_TIMEOUT_MS = 2 * 60_000;
+/**
+ * Simulator restarts allowed per verify run. In CI a simctl call on the booted simulator sometimes
+ * never returns, and every later call hangs too (runs 50506255908 to 50630687216: `terminate`, then
+ * `launch` and every `install` timed out). Each restart costs a boot of about 4 minutes, so two at
+ * most, inside the iOS job's 45 minutes.
+ */
+export const MAX_SIMULATOR_RESTARTS = 2;
+const SIMULATOR_SERVICE = 'com.apple.CoreSimulator.CoreSimulatorService';
 
 export type IosRunner = (command: string, args: readonly string[], options?: { readonly timeoutMs?: number }) => Promise<CommandResult>;
 
@@ -39,16 +47,40 @@ export function pickSimulator(listJson: string, preferredName?: string): SimDevi
 }
 
 export class IosSimulator {
+  /** Restarts used in this verify run, shared by every check's simulator. */
+  static restarts = 0;
   private readonly run: IosRunner;
+  private readonly restartWhenHung: boolean;
   udid: string | undefined;
+  private booted = false;
   private readonly containers = new Map<string, string>();
 
-  constructor(run: IosRunner) {
+  /** `restartWhenHung`: restart a hung simulator service and retry once (CI only, never a developer's Mac). */
+  constructor(run: IosRunner, options: { readonly restartWhenHung?: boolean } = {}) {
     this.run = run;
+    this.restartWhenHung = options.restartWhenHung ?? false;
+  }
+
+  /** A simctl call; when it times out on the booted simulator, restarts the simulator and retries once. */
+  private async simctl(args: readonly string[], timeoutMs: number): Promise<CommandResult> {
+    const first = await this.run('xcrun', args, { timeoutMs });
+    if (!first.timedOut || !(await this.restart())) return first;
+    return this.run('xcrun', args, { timeoutMs });
+  }
+
+  /** Kills the simulator service, boots the simulator again and waits for it; true when it is up. */
+  private async restart(): Promise<boolean> {
+    if (!this.restartWhenHung || !this.booted || this.udid === undefined || IosSimulator.restarts >= MAX_SIMULATOR_RESTARTS) return false;
+    IosSimulator.restarts++;
+    await this.run('killall', ['-9', SIMULATOR_SERVICE], { timeoutMs: 30_000 });
+    await this.run('xcrun', ['simctl', 'shutdown', this.udid], { timeoutMs: 2 * 60_000 });
+    await this.run('xcrun', ['simctl', 'boot', this.udid], { timeoutMs: 2 * 60_000 });
+    const status = await this.run('xcrun', ['simctl', 'bootstatus', this.udid, '-b'], { timeoutMs: BOOT_TIMEOUT_MS });
+    return !status.timedOut && status.exitCode === 0;
   }
 
   private async xcrun(step: string, args: readonly string[], timeoutMs = 60_000): Promise<CommandResult> {
-    const result = await this.run('xcrun', args, { timeoutMs });
+    const result = await this.simctl(args, timeoutMs);
     if (result.timedOut) throw new DeviceStepError(step, `timed out after ${Math.round(timeoutMs / 60_000)}m`);
     if (result.exitCode !== 0) throw new DeviceStepError(step, result.spawnError ?? (result.tail || `exit code ${String(result.exitCode)}`));
     return result;
@@ -61,6 +93,7 @@ export class IosSimulator {
     this.udid = device.udid;
     if (device.state !== 'Booted') await this.xcrun('simulator boot', ['simctl', 'boot', device.udid]);
     await this.xcrun('simulator boot', ['simctl', 'bootstatus', device.udid, '-b'], BOOT_TIMEOUT_MS);
+    this.booted = true;
     return device.udid;
   }
 
@@ -72,7 +105,7 @@ export class IosSimulator {
 
   /** Launches with launch arguments, passed as `-key value` (react-native-launch-arguments on iOS). */
   async launch(bundleId: string, args: Readonly<Record<string, string>>): Promise<void> {
-    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
     const extras = Object.entries(args).flatMap(([k, v]) => [`-${k}`, v]);
     await this.xcrun('launch', ['simctl', 'launch', 'booted', bundleId, ...extras]);
   }
@@ -82,10 +115,10 @@ export class IosSimulator {
    * Settings app writes for an app's Language choice. Undefined deletes it (the system language).
    */
   async setAppLanguages(bundleId: string, languages: readonly string[] | undefined): Promise<void> {
-    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
     if (languages === undefined) {
       // Deleting a preference that is not there exits non-zero; nothing to undo then.
-      await this.run('xcrun', ['simctl', 'spawn', 'booted', 'defaults', 'delete', bundleId, 'AppleLanguages'], { timeoutMs: 30_000 });
+      await this.simctl(['simctl', 'spawn', 'booted', 'defaults', 'delete', bundleId, 'AppleLanguages'], 30_000);
       return;
     }
     await this.xcrun('app languages', ['simctl', 'spawn', 'booted', 'defaults', 'write', bundleId, 'AppleLanguages', '-array', ...languages]);
@@ -97,7 +130,7 @@ export class IosSimulator {
    */
   async warmUp(bundleId: string): Promise<void> {
     await this.xcrun('warm-up launch', ['simctl', 'launch', 'booted', bundleId]);
-    await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
   }
 
   /**

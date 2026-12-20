@@ -2,7 +2,7 @@ import { join } from 'node:path';
 
 import { result } from '../test-support/fake-context.ts';
 import type { IosRunner } from './ios.ts';
-import { IosSimulator, pickSimulator, TEST_BUNDLE_ID } from './ios.ts';
+import { IosSimulator, MAX_SIMULATOR_RESTARTS, pickSimulator, TEST_BUNDLE_ID } from './ios.ts';
 
 const LIST = JSON.stringify({
   devices: {
@@ -87,5 +87,62 @@ describe('IosSimulator', () => {
     await expect(s.boot()).rejects.toThrow(/simctl list: Unable to boot device/);
     const t = sim(() => ({ exitCode: null, timedOut: true }));
     await expect(t.s.install(__filename)).rejects.toThrow(/install: timed out after 2m/);
+  });
+});
+
+describe('IosSimulator restart of a hung simulator (CI)', () => {
+  afterEach(() => {
+    IosSimulator.restarts = 0;
+  });
+
+  function hung(options: { restartWhenHung: boolean }, hangs: number) {
+    const calls: string[] = [];
+    let left = hangs;
+    const run: IosRunner = (command, args) => {
+      calls.push([command, ...args].join(' '));
+      if (args.includes('list')) return Promise.resolve(result({ output: LIST }));
+      if (args.includes('terminate') && left > 0) {
+        left--;
+        return Promise.resolve(result({ exitCode: null, timedOut: true }));
+      }
+      return Promise.resolve(result({}));
+    };
+    return { s: new IosSimulator(run, options), calls };
+  }
+
+  it('restarts the simulator service and boots again when a simctl call hangs, then retries the call', async () => {
+    const { s, calls } = hung({ restartWhenHung: true }, 1);
+    await s.boot();
+    calls.length = 0;
+    await s.launch(TEST_BUNDLE_ID, { mode: 'golden' });
+    expect(calls).toEqual([
+      `xcrun simctl terminate booted ${TEST_BUNDLE_ID}`,
+      'killall -9 com.apple.CoreSimulator.CoreSimulatorService',
+      'xcrun simctl shutdown NEW',
+      'xcrun simctl boot NEW',
+      'xcrun simctl bootstatus NEW -b',
+      `xcrun simctl terminate booted ${TEST_BUNDLE_ID}`,
+      `xcrun simctl launch booted ${TEST_BUNDLE_ID} -mode golden`,
+    ]);
+  });
+
+  it('never restarts outside CI', async () => {
+    const { s, calls } = hung({ restartWhenHung: false }, 1);
+    await s.boot();
+    calls.length = 0;
+    await s.launch(TEST_BUNDLE_ID, {});
+    expect(calls.some((c) => c.startsWith('killall'))).toBe(false);
+  });
+
+  it('restarts at most MAX_SIMULATOR_RESTARTS times per run, across simulators', async () => {
+    const first = hung({ restartWhenHung: true }, 10);
+    await first.s.boot();
+    await first.s.launch(TEST_BUNDLE_ID, {});
+    await first.s.launch(TEST_BUNDLE_ID, {});
+    const second = hung({ restartWhenHung: true }, 10);
+    await second.s.boot();
+    await second.s.launch(TEST_BUNDLE_ID, {});
+    const kills = [...first.calls, ...second.calls].filter((c) => c.startsWith('killall')).length;
+    expect(kills).toBe(MAX_SIMULATOR_RESTARTS);
   });
 });
