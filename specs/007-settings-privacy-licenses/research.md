@@ -224,6 +224,14 @@ Tasks-stage assumptions (2026-12-19, unattended tasks stage).
 - **A-43 Settings flows scroll to rows below the first screen**. On the CI emulator (320x640 dp)
   the Face Detection and Prediction rows are below the fold, and Maestro's `assertVisible`/`tapOn`
   do not scroll, so settings-detection and settings-numeric scroll to the row's value first.
+- **A-44 The Gradle licence task asks again for POMs that did not resolve** (CI run
+  50577071805). On a docs-only commit, `build-android` failed with 86 of about 900 Maven
+  components reported as having no identifiable licence, among them kotlin-stdlib, javax.inject
+  and fbjni, whose POMs do declare one. The artifact resolution query had left their POMs out
+  without saying why, so a download failure looked like a missing licence. The task now asks
+  again for missing POMs (up to three rounds, 5 s and 10 s apart) and logs every component, POM
+  or parent POM still unresolved with Gradle's reason. A component whose POM truly has no licence
+  still fails the build (FR-053 unchanged). Checked locally: 900 entries.
 
 ## §1 Settings model in the core
 
