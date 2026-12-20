@@ -452,6 +452,25 @@ Decisions taken unattended during `/speckit-plan`:
   otherwise the name becomes `superseded` and the key is machine translated. The decision for each
   `englishDiffers` entry is logged in "Delegated reviews".
 
+Decisions taken unattended during `/speckit-tasks`:
+
+- **A-24 Story phase order follows priority, not spec numbering.** tasks.md orders the phases US1, US2,
+  US3 (P1), US4, US5, US7 (P2), US6 (P3). The importer, records, generated tables and the import-data
+  catalogue rules are Foundational because every story reads them; US7's own phase holds only the lint
+  rule, pseudo-locales, release-guard surface, seeded-failure test and pseudo flow.
+- **A-25 ESLint rule tests run in the `tooling` Jest project.** contracts/checks.md places the rule and
+  its `RuleTester` test in `eslint-rules/`, which no Jest project collected; `jest.config.ts` gains that
+  root (tasks T003) rather than moving the rule under `scripts/`.
+- **A-26 Release-only catalogue rules are written early, enabled late.** C1, C10 and C11 are written
+  first in a separate test file that the gate does not yet collect (tasks T073), checked to fail, and
+  moved into the gate-run catalogue suite in the commit that finishes the last translation batch and
+  switches production off the English stub (T085), per A-22. This is test-first, not a relaxed check.
+- **A-27 Translation batches by script group.** New-key translation runs in five batches (European
+  Latin; Cyrillic and Greek; RTL; Asian scripts; African, Pidgin, Filipino and Maltese with the
+  weak-locale pass), then an identical-to-English pass and the zh-Hans pass, each logged separately
+  under "Delegated reviews". Keys found later by the errors audit or the lint fixes get a follow-up
+  batch before production switches.
+
 ## Delegated reviews
 
 None yet. Each review done during implementation is added here with what was reviewed, what was checked
