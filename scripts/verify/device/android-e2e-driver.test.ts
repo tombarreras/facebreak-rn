@@ -94,7 +94,7 @@ describe('closeOtherAppsNotResponding (008 A-53)', () => {
     };
   }
   const logs: string[] = [];
-  const ctx = { id: 'e2e-android', log: (line: string) => void logs.push(line) };
+  const ctx = { id: 'e2e-android', log: (line: string) => void logs.push(line) } as never;
 
   it("stops another app whose \"isn't responding\" dialog is showing", async () => {
     const { calls, device } = fakeDevice('  Window #3 Window{a1 u0 Application Not Responding: com.google.android.apps.nexuslauncher}:\n');
