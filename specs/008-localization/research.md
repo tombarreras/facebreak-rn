@@ -615,6 +615,13 @@ Decisions taken unattended during `/speckit-tasks`:
   native English. This found eight pcm values that were still native English (see batch
   2026-12-20-i).
 
+- **A-51 The InfoPlist locale strings are iOS-only (CI finding).** Expo writes a locale's top-level
+  keys to both iOS `InfoPlist.strings` and Android `values-b+<tag>/strings.xml`. On Android the keys
+  `CFBundleDisplayName` and `NSCameraUsageDescription` have no default-locale value, so release lint
+  (`ExtraTranslation`, fatal in `lintVitalRelease`) failed the build. `app.config.ts` nests each
+  entry under `ios`, which Expo merges into `InfoPlist.strings` only. Android needs neither key: the
+  app name comes from `app_name` and the camera rationale is shown in JS.
+
 ## Delegated reviews
 
 - **Native map (T019-T021).** Reviewed every `englishDiffers` entry of `i18n/native-map.json` against

@@ -74,6 +74,11 @@ export const LOCALIZATION_PLUGIN_OPTIONS = {
   supportedLocales: { ios: [...SHIPPED_LOCALE_TAGS], android: [...SHIPPED_LOCALE_TAGS] },
 };
 
+/** Expo `locales` entries for iOS only (Expo merges a locale's `ios` object into InfoPlist.strings). */
+export function iosOnlyLocales<T extends object>(strings: Record<string, T>): Record<string, { ios: T }> {
+  return Object.fromEntries(Object.entries(strings).map(([tag, value]) => [tag, { ios: value }]));
+}
+
 export function resolveVariant(value: string | undefined): AppVariant {
   if (value === undefined || value === '') return 'production';
   if (value === 'development' || value === 'test' || value === 'production') return value;
@@ -290,7 +295,10 @@ export default function appConfig({ config, projectRoot }: ConfigContext): ExpoC
     },
     plugins,
     // 008 research A-16: <tag>.lproj/InfoPlist.strings (app name, localized camera usage text).
-    locales: iosLocaleStrings(name),
+    // Nested under `ios` so Expo writes them for iOS only: at the top level Expo also writes them
+    // to Android values-b+<tag>/strings.xml, where lint's ExtraTranslation fails the release build
+    // (research A-51).
+    locales: iosOnlyLocales(iosLocaleStrings(name)),
     extra: {
       ...config.extra,
       appVariant: variant,
