@@ -72,6 +72,8 @@ describe('IosSimulator', () => {
 
   it('sets the per-app language with defaults and deletes it on reset (008 T096)', async () => {
     const { s, calls } = sim();
+    await s.launch(TEST_BUNDLE_ID, {});
+    calls.length = 0;
     await s.setAppLanguages(TEST_BUNDLE_ID, ['he']);
     await s.setAppLanguages(TEST_BUNDLE_ID, undefined);
     expect(calls).toEqual([
@@ -80,6 +82,16 @@ describe('IosSimulator', () => {
       ['simctl', 'terminate', 'booted', TEST_BUNDLE_ID],
       ['simctl', 'spawn', 'booted', 'defaults', 'delete', TEST_BUNDLE_ID, 'AppleLanguages'],
     ]);
+  });
+
+  it('never asks simctl to terminate an app that has not run since install (010 A-49)', async () => {
+    const { s, calls } = sim();
+    await s.install(__filename);
+    await s.launch(TEST_BUNDLE_ID, { mode: 'golden' });
+    await s.launch(TEST_BUNDLE_ID, { mode: 'golden' });
+    await s.install(__filename);
+    await s.launch(TEST_BUNDLE_ID, {});
+    expect(calls.map((a) => a[1])).toEqual(['install', 'launch', 'terminate', 'launch', 'install', 'launch']);
   });
 
   it('names the step that failed', async () => {
@@ -95,13 +107,13 @@ describe('IosSimulator restart of a hung simulator (CI)', () => {
     IosSimulator.restarts = 0;
   });
 
-  function hung(options: { restartWhenHung: boolean }, hangs: number) {
+  function hung(options: { restartWhenHung: boolean }, hangs: number, step = 'terminate') {
     const calls: string[] = [];
     let left = hangs;
     const run: IosRunner = (command, args) => {
       calls.push([command, ...args].join(' '));
       if (args.includes('list')) return Promise.resolve(result({ output: LIST }));
-      if (args.includes('terminate') && left > 0) {
+      if (args[1] === step && left > 0) {
         left--;
         return Promise.resolve(result({ exitCode: null, timedOut: true }));
       }
@@ -111,37 +123,52 @@ describe('IosSimulator restart of a hung simulator (CI)', () => {
   }
 
   it('restarts the simulator service and boots again when a simctl call hangs, then retries the call', async () => {
-    const { s, calls } = hung({ restartWhenHung: true }, 1);
+    const { s, calls } = hung({ restartWhenHung: true }, 1, 'launch');
     await s.boot();
     calls.length = 0;
     await s.launch(TEST_BUNDLE_ID, { mode: 'golden' });
+    expect(calls).toEqual([
+      `xcrun simctl launch booted ${TEST_BUNDLE_ID} -mode golden`,
+      'killall -9 com.apple.CoreSimulator.CoreSimulatorService',
+      'xcrun simctl shutdown NEW',
+      'xcrun simctl boot NEW',
+      'xcrun simctl bootstatus NEW -b',
+      `xcrun simctl launch booted ${TEST_BUNDLE_ID} -mode golden`,
+    ]);
+  });
+
+  it('restarts on a hung terminate without asking again, since the restart stopped the app', async () => {
+    const { s, calls } = hung({ restartWhenHung: true }, 1);
+    await s.boot();
+    await s.launch(TEST_BUNDLE_ID, {});
+    calls.length = 0;
+    await s.launch(TEST_BUNDLE_ID, {});
     expect(calls).toEqual([
       `xcrun simctl terminate booted ${TEST_BUNDLE_ID}`,
       'killall -9 com.apple.CoreSimulator.CoreSimulatorService',
       'xcrun simctl shutdown NEW',
       'xcrun simctl boot NEW',
       'xcrun simctl bootstatus NEW -b',
-      `xcrun simctl terminate booted ${TEST_BUNDLE_ID}`,
-      `xcrun simctl launch booted ${TEST_BUNDLE_ID} -mode golden`,
+      `xcrun simctl launch booted ${TEST_BUNDLE_ID}`,
     ]);
   });
 
   it('never restarts outside CI', async () => {
-    const { s, calls } = hung({ restartWhenHung: false }, 1);
+    const { s, calls } = hung({ restartWhenHung: false }, 1, 'launch');
     await s.boot();
     calls.length = 0;
-    await s.launch(TEST_BUNDLE_ID, {});
+    await expect(s.launch(TEST_BUNDLE_ID, {})).rejects.toThrow(/launch: timed out/);
     expect(calls.some((c) => c.startsWith('killall'))).toBe(false);
   });
 
   it('restarts at most MAX_SIMULATOR_RESTARTS times per run, across simulators', async () => {
-    const first = hung({ restartWhenHung: true }, 10);
+    const first = hung({ restartWhenHung: true }, 10, 'launch');
     await first.s.boot();
-    await first.s.launch(TEST_BUNDLE_ID, {});
-    await first.s.launch(TEST_BUNDLE_ID, {});
-    const second = hung({ restartWhenHung: true }, 10);
+    await expect(first.s.launch(TEST_BUNDLE_ID, {})).rejects.toThrow(/launch: timed out/);
+    await expect(first.s.launch(TEST_BUNDLE_ID, {})).rejects.toThrow(/launch: timed out/);
+    const second = hung({ restartWhenHung: true }, 10, 'launch');
     await second.s.boot();
-    await second.s.launch(TEST_BUNDLE_ID, {});
+    await expect(second.s.launch(TEST_BUNDLE_ID, {})).rejects.toThrow(/launch: timed out/);
     const kills = [...first.calls, ...second.calls].filter((c) => c.startsWith('killall')).length;
     expect(kills).toBe(MAX_SIMULATOR_RESTARTS);
   });

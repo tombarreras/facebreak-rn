@@ -587,7 +587,7 @@ added here when it happens.
   Follow-up the same day: the first run with the rule (50074150401) got no macOS runner, and `needs`
   reported the iOS result as `abandoned`, not `cancelled`, so the gate read it as a failure. The gate now
   reads `abandoned` as `cancelled`; any other unknown result still fails.
-- **A-49 A hung simulator is restarted once or twice per run** (2026-12-20): from 005's last run
+- **A-49 `simctl terminate` of an app that never ran hangs the simulator** (2026-12-20): from 005's last run
   (50506255908) through 008's (50630687216), every iOS job built the app and then lost its device checks
   the same way: after a normal boot (about 4 minutes) and install, `simctl terminate` of the not yet
   running app did not return within 30 s, then `launch` timed out, and every later `install` timed out
@@ -598,3 +598,9 @@ added here when it happens.
   CoreSimulatorService, shuts the simulator down, boots it again, waits for `bootstatus`, and retries
   the call once. At most two restarts per verify run (MAX_SIMULATOR_RESTARTS), as each costs a boot. A
   call that still times out fails as before, so the gate's `infra` classification (A-48) is unchanged.
+  First run with the restart (50643324754): golden-ios's `terminate` hung, the restart worked, and the
+  very first `terminate` after the fresh boot hung again; meanwhile e2e-ios, which launches the app
+  before terminating it, ran its first flow. So the trigger is `simctl terminate` of an installed app
+  that has not run since the install or boot, not a random service hang. `IosSimulator` now
+  terminates only an app launched since the last install or restart (by the harness or by Maestro),
+  and a hung terminate gets a restart without being asked again. The restart stays as the fallback.

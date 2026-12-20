@@ -53,6 +53,12 @@ export class IosSimulator {
   private readonly restartWhenHung: boolean;
   udid: string | undefined;
   private booted = false;
+  /**
+   * Whether the app has been launched since the last install or restart (by us or by Maestro), so it may be running. `simctl terminate`
+   * of an installed app that never ran hung the simulator in every run from 50506255908 on, even
+   * right after a restart, while terminating a launched app returned at once (010 A-49).
+   */
+  private mayBeRunning = false;
   private readonly containers = new Map<string, string>();
 
   /** `restartWhenHung`: restart a hung simulator service and retry once (CI only, never a developer's Mac). */
@@ -72,6 +78,7 @@ export class IosSimulator {
   private async restart(): Promise<boolean> {
     if (!this.restartWhenHung || !this.booted || this.udid === undefined || IosSimulator.restarts >= MAX_SIMULATOR_RESTARTS) return false;
     IosSimulator.restarts++;
+    this.mayBeRunning = false;
     await this.run('killall', ['-9', SIMULATOR_SERVICE], { timeoutMs: 30_000 });
     await this.run('xcrun', ['simctl', 'shutdown', this.udid], { timeoutMs: 2 * 60_000 });
     await this.run('xcrun', ['simctl', 'boot', this.udid], { timeoutMs: 2 * 60_000 });
@@ -100,14 +107,24 @@ export class IosSimulator {
   async install(appPath: string): Promise<void> {
     if (!existsSync(appPath)) throw new DeviceStepError('install', `app not found: ${appPath}`);
     this.containers.clear();
+    this.mayBeRunning = false;
     await this.xcrun('install', ['simctl', 'install', 'booted', appPath], INSTALL_TIMEOUT_MS);
   }
 
   /** Launches with launch arguments, passed as `-key value` (react-native-launch-arguments on iOS). */
   async launch(bundleId: string, args: Readonly<Record<string, string>>): Promise<void> {
-    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
+    await this.terminate(bundleId);
     const extras = Object.entries(args).flatMap(([k, v]) => [`-${k}`, v]);
+    this.mayBeRunning = true;
     await this.xcrun('launch', ['simctl', 'launch', 'booted', bundleId, ...extras]);
+  }
+
+  /** Stops the app if it may be running; never asks simctl to stop an app that has not run. */
+  private async terminate(bundleId: string): Promise<void> {
+    if (!this.mayBeRunning) return;
+    const result = await this.run('xcrun', ['simctl', 'terminate', 'booted', bundleId], { timeoutMs: 30_000 });
+    // A hung terminate gets a restart, which stops the app too; asking again would hang again.
+    if (result.timedOut) await this.restart();
   }
 
   /**
@@ -115,7 +132,7 @@ export class IosSimulator {
    * Settings app writes for an app's Language choice. Undefined deletes it (the system language).
    */
   async setAppLanguages(bundleId: string, languages: readonly string[] | undefined): Promise<void> {
-    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
+    await this.terminate(bundleId);
     if (languages === undefined) {
       // Deleting a preference that is not there exits non-zero; nothing to undo then.
       await this.simctl(['simctl', 'spawn', 'booted', 'defaults', 'delete', bundleId, 'AppleLanguages'], 30_000);
@@ -129,8 +146,9 @@ export class IosSimulator {
    * checks) happens before the first flow attempt instead of inside it (010 R-5 option b).
    */
   async warmUp(bundleId: string): Promise<void> {
+    this.mayBeRunning = true;
     await this.xcrun('warm-up launch', ['simctl', 'launch', 'booted', bundleId]);
-    await this.simctl(['simctl', 'terminate', 'booted', bundleId], 30_000);
+    await this.terminate(bundleId);
   }
 
   /**
