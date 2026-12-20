@@ -411,3 +411,9 @@ English until US3's T085 (research A-22), so no half-translated build ships.
 - No model file, fixture image, secret or signing material is committed; batch files are not committed
   (their effect, the records, is).
 - The native repository is only read.
+
+---
+
+## Phase 11: Convergence
+
+- [ ] T123 [US2] Extend `e2e/flows/locale-arabic.yaml` to meet FR-033 and contracts/test-launch.md § locale-arabic.yaml: tap `classifier-picker` to open it and assert an Arabic option, add a second launch on `emotions/pipeline-01` that selects Emotions and asserts `expected-lines.json` `locales.ar.emotions` with the `ar` CLDR percent pattern (the entry exists but no flow uses it), and assert the result line is right-aligned (`live-result` right edge near the screen's right edge, e.g. `rightOf`/point bounds against `bar-take-picture` or the screen); extend the `locale-arabic.yaml` case in `tests/repo/e2e-flows.test.ts` to require the picker tap, the emotions line and the percent pattern per FR-033, US2 AC2 (partial)
