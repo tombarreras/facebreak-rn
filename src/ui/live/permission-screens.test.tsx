@@ -148,3 +148,21 @@ describe('PermissionScreens with the gallery (008)', () => {
     expect(screen.getByTestId('permission-blocked')).toHaveTextContent(messages('permission.blocked.bodyWithGallery'));
   });
 });
+
+// 008 FR-024, US4 AC1-2 (tasks T087): a failing permission request shows the ko catalogue text;
+// the exception text goes to the local developer log only.
+describe('permission request failure in Korean (008)', () => {
+  it('shows the ko denied message and no part of the error', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ko = messagesFor('ko');
+    const h = liveHarness({ permission: { status: 'not-determined' } });
+    const env = { ...h.env, messages: ko, permissions: { ...h.env.permissions, request: () => Promise.reject(new Error('java.io.IOException: boom')) } };
+    const view = await render(<LiveScreen env={env} />);
+    await settle();
+    await press('permission-continue');
+    expect(screen.getByTestId('permission-denied')).toHaveTextContent(ko('permission.denied.body'), { exact: false });
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom']) expect(json).not.toContain(fragment);
+    expect(warn.mock.calls.some((c) => String(c[0]).includes('java.io.IOException: boom'))).toBe(true);
+  });
+});

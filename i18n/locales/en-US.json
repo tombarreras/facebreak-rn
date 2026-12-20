@@ -210,6 +210,36 @@
         ]
       }
     },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyze photos from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Camera access is off, so live analysis can't run. You can still analyze photos from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "You can still analyze photos from your gallery.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak uses your camera to analyze faces live. The analysis happens on this device: images are never uploaded or stored.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak uses the camera to analyze faces live on this device. Images never leave your phone.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "Back",
       "origin": "native",
@@ -305,6 +335,12 @@
           "You are using the Premium version"
         ]
       }
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analyzes faces on your device. Photos, camera frames and results never leave your device, unless you choose to share a result. When you share, you pick the app that receives the image.",
+      "origin": "machine",
+      "batch": "2026-12-20-g",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Apparent age: {age} years ({min} to {max})",

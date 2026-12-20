@@ -6,6 +6,31 @@
     "folder": "values-ha"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Siga {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Babu nazari",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Zaɓi Hoto Daga Kundin Hotuna",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Zaɓi Hoto Daga Kundin Hotuna"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kyamara kai tsaye",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Raba Sakamako",
@@ -53,6 +84,12 @@
           "Babu Kyamara Da Aka Gano"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Babu kyamara",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Shekaru",
@@ -103,16 +140,15 @@
       }
     },
     "classifier.emotions": {
-      "value": "Emotions",
-      "origin": "native",
-      "native": {
-        "names": [
-          "classifier_emotions"
-        ],
+      "value": "Motsin Rai",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Emotions"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.eye-color": {
       "value": "Launin Ido",
@@ -186,6 +222,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Baya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "Lafiya",
       "origin": "native",
@@ -197,6 +239,60 @@
           "Lafiya"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Sake gwadawa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ta kasa farawa. Rufe manhajar sannan ka sake buɗe ta.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Hasashe ne daga fuska, ba gwajin DNA ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Don nishaɗi kawai! FaceBreak tana da ƙarfin gwiwa sosai kuma ba ta da alaƙa da kimiyya ko kaɗan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Sigar kyauta. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Sayayyar Premium tana jira. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Sigar Premium. Buɗe Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kyamarar baya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kyamarar gaba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Canja Kallon Kyamara",
@@ -210,6 +306,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Abubuwan buɗaɗɗen tushe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Godiya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Siga {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Duba tushe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Ba a gano fuska ba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Don kunna shi, ba wa FaceBreak damar kyamara a cikin Saituna.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Don kunna shi, ba wa FaceBreak damar kyamara a cikin Saituna. Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Buɗe saituna",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Sake tambaya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "An kashe damar kyamara, don haka nazari kai tsaye ba zai yi aiki ba. Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Har yanzu kana iya nazarin hotuna daga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak tana amfani da kyamararka don nazarin fuskoki kai tsaye. Ana yin nazarin a kan wannan na'urar: ba a taɓa ɗora hotuna ko adana su ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Ci gaba",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Samun damar kyamara",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak tana amfani da kyamara don nazarin fuskoki kai tsaye a wannan na'urar. Hotuna ba sa taɓa barin wayarka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Yana buɗe jerin masu rarrabewa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Mai rarrabewa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Baya",
       "origin": "native",
@@ -221,6 +439,18 @@
           "Baya"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Haɓaka don buɗe ƙarin masu rarrabewa biyu masu ban mamaki: Asali da Kurakurai Na Hali!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Abubuwa masu kyau suna jiranka da zarar biyan kuɗinka ko amincewa ya kammala!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Kana ɗaya daga cikin manyan masu biyan kuɗi, mafi kyau na mafi kyau! Na mafi kyau!",
@@ -234,6 +464,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Ana haɗawa da shago…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Sayayyarka tana jiran biyan kuɗi ko amincewa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Kana da Premium tuni.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Babu shagon a yanzu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium ba ya aiki a wannan asusun shago kuma.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium ba ya aiki a wannan asusun shago kuma, don haka FaceBreak ta koma {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Kana da Premium tuni, kuma an dawo da shi.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Sayi an soke.",
       "origin": "native",
@@ -245,6 +517,55 @@
           "Sayi an soke."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Biyan kuɗi bai yi nasara ba. Duba hanyar biyan kuɗinka a shagon, sannan ka sake gwadawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ba a iya kammala sayayyar ba. Da fatan za a sake gwadawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Sayayyarka tana jira. Za ta kammala da zarar biyan kuɗi ko amincewa ya wuce.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Barka da zuwa Premium! An buɗe Asali da Kurakurai Na Hali yanzu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Babu sayayya a wannan na'urar a yanzu. Da fatan za a sake gwadawa daga baya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ba a iya tabbatar da sayayyar ba. Gwada Dawo da sayayya ko tuntuɓi tallafi ta hanyar shagon.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Sayayyar Premium ɗinka da ke jira ba ta yi nasara ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Ba a samu ba",
@@ -258,6 +579,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Yana buɗe masu rarrabewa Asali da Kurakurai Na Hali. Sayayya ɗaya, naka har abada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Sayi Premium!",
       "origin": "native",
@@ -269,6 +603,36 @@
           "Sayi Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Dawo da sayayya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "An dawo da sayayyar Premium ɗinka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Ba a sami sayayyar Premium ta baya ba ga asusun da ya shiga shagon.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Ba a iya isa ga shagon ba. Da fatan za a sake gwadawa daga baya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Ana duba sayayyarka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Kana amfani da sigar Kyauta",
@@ -305,6 +669,109 @@
           "Kana amfani da sigar Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Tambayoyi game da sirri: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Tuntuɓa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Sabis ɗin sayayya da dawowa na shagon manhajojinka (Google Play ko App Store) ne kaɗai ke amfani da hanyar sadarwa, wanda shagon ke gudanarwa bisa manufar sirrinsa. Shagon ko tsarin ne ke nuna buƙatun bita.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Amfani da hanyar sadarwa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ba ta da talla, nazarin bayanai ko bin diddigi. Ba ta tattarawa ko sayar da kowane bayani game da kai.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Babu talla, nazarin bayanai ko bin diddigi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak tana nazarin fuskoki a na'urarka. Hotuna, firam ɗin kyamara da sakamako ba sa taɓa barin na'urarka, sai dai idan ka zaɓi raba sakamako. Lokacin rabawa, kai ne kake zaɓar manhajar da za ta karɓi hoton.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Hotunanka suna zama a na'urarka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Ana amfani da kyamara ne kawai don rarraba fuskoki a na'urarka. Ana zaɓar hotuna da mai zaɓar hotuna na tsarin, wanda ke ba FaceBreak hoton da ka zaɓa kawai; FaceBreak ba ta neman damar shiga ma'ajiyar hotunanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Izini",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Saitunanka, mai rarrabewa na ƙarshe da ka zaɓa, lokacin da manhajar ta nemi bita na ƙarshe, matsayinka na Premium da hotuna na ɗan lokaci da ake gogewa kai tsaye. Cire FaceBreak yana goge su duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Abin da ake adanawa a na'urarka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Sanarwar sirri",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "An samar da wannan fassarar don sauƙi. Idan ta bambanta da sanarwar Turanci, sanarwar Turanci ce ke aiki.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "An sabunta na ƙarshe {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Duba a intanet",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Shekaru masu kama: {age} shekaru ({min} zuwa {max})",
@@ -349,16 +816,15 @@
       }
     },
     "result.ancestry_china": {
-      "value": "China",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_china"
-        ],
+      "value": "Caina",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "China"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_east_africa": {
       "value": "Gabashin Afirka (Somaliya, Kenya, Habasha, Eritrea)",
@@ -466,7 +932,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Scandinavia",
@@ -478,7 +945,8 @@
         "text": [
           "Scandinavia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_south_india": {
       "value": "Indiya ta Kudu",
@@ -1201,16 +1669,15 @@
       }
     },
     "result.eyecolor_brown_eyes": {
-      "value": "Brown",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_brown_eyes"
-        ],
+      "value": "Ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Brown"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.eyecolor_closed_eyes": {
       "value": "Babu idanu da aka gano",
@@ -1237,16 +1704,15 @@
       }
     },
     "result.eyecolor_grey_eyes": {
-      "value": "Grey",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_grey_eyes"
-        ],
+      "value": "Toka-toka",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Grey"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.eyecolor_pure_blue": {
       "value": "Shudi Mai Fari",
@@ -1345,16 +1811,15 @@
       }
     },
     "result.faceshape_diamond": {
-      "value": "Diamond",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_diamond"
-        ],
+      "value": "Lu'u-lu'u",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Diamond"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_heart": {
       "value": "Zuciya",
@@ -1369,52 +1834,48 @@
       }
     },
     "result.faceshape_oblong": {
-      "value": "Oblong",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_oblong"
-        ],
+      "value": "Mai tsayi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Oblong"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_oval": {
-      "value": "Oval",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_oval"
-        ],
+      "value": "Kamar ƙwai",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Oval"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_pear": {
-      "value": "Pear",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_pear"
-        ],
+      "value": "Kamar fiya",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pear"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_round": {
-      "value": "Round",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_round"
-        ],
+      "value": "Zagaye",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Round"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_slightly": {
       "value": "Ƙarami",
@@ -1513,16 +1974,15 @@
       }
     },
     "result.faceshape_square": {
-      "value": "Square",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_square"
-        ],
+      "value": "Murabba'i",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Square"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_strong_diamond": {
       "value": "Diamond Mai Ƙarfi",
@@ -2377,16 +2837,15 @@
       }
     },
     "result.haircolor_blond": {
-      "value": "Blond",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_blond"
-        ],
+      "value": "Ruwan zinariya",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Blond"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_blue": {
       "value": "Shudi",
@@ -2401,16 +2860,15 @@
       }
     },
     "result.haircolor_blue_black": {
-      "value": "Blue-Black",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_blue_black"
-        ],
+      "value": "Baƙi mai shuɗi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Blue-Black"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_bright_blond": {
       "value": "Blond Mai Haske",
@@ -2497,28 +2955,26 @@
       }
     },
     "result.haircolor_brown": {
-      "value": "Brown",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_brown"
-        ],
+      "value": "Ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Brown"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_cinnamon": {
-      "value": "Cinnamon",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_cinnamon"
-        ],
+      "value": "Kirfa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Cinnamon"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_crimson_red": {
       "value": "Ja Crimson",
@@ -2641,16 +3097,15 @@
       }
     },
     "result.haircolor_deep_brown_black": {
-      "value": "Deep Brown-Black",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_deep_brown_black"
-        ],
+      "value": "Baƙi mai duhun ruwan kasa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Deep Brown-Black"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_deep_orange": {
       "value": "Orange Mai Duƙi",
@@ -2737,16 +3192,15 @@
       }
     },
     "result.haircolor_grey": {
-      "value": "Grey",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_grey"
-        ],
+      "value": "Furfura",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Grey"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_hint_of": {
       "value": "Alamar:",
@@ -2905,16 +3359,15 @@
       }
     },
     "result.haircolor_neon_red": {
-      "value": "Neon Red",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_neon_red"
-        ],
+      "value": "Ja mai haske",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Neon Red"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_no_hair_detected": {
       "value": "Babu gashi da aka gano",
@@ -2929,28 +3382,26 @@
       }
     },
     "result.haircolor_orange": {
-      "value": "Orange",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_orange"
-        ],
+      "value": "Ruwan lemu",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Orange"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_pink": {
-      "value": "Pink",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_pink"
-        ],
+      "value": "Ruwan hoda",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pink"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_platinum_blond": {
       "value": "Blond Platinum",
@@ -2989,16 +3440,15 @@
       }
     },
     "result.haircolor_purple": {
-      "value": "Purple",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_purple"
-        ],
+      "value": "Shunayya",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Purple"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_raspberry_red": {
       "value": "Ja Raspberry",
@@ -3121,16 +3571,15 @@
       }
     },
     "result.haircolor_violet_black": {
-      "value": "Violet Black",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_violet_black"
-        ],
+      "value": "Baƙi mai shunayya",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Violet Black"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_white": {
       "value": "Fari",
@@ -3190,7 +3639,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3652,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3665,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3678,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3691,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3704,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob da Curl",
@@ -3277,88 +3732,81 @@
       }
     },
     "result.hairstyle_braids": {
-      "value": "Braids",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_braids"
-        ],
+      "value": "Kitso",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Braids"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_buzz_cut": {
-      "value": "Buzz Cut",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_buzz_cut"
-        ],
+      "value": "Aski ƙasa-ƙasa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Buzz Cut"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly": {
-      "value": "Curly",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly"
-        ],
+      "value": "Gashi mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly_bob": {
-      "value": "Curly Bob",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly_bob"
-        ],
+      "value": "Bob mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly Bob"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly_mohawk": {
-      "value": "Curly Mohawk",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly_mohawk"
-        ],
+      "value": "Mohawk mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly Mohawk"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly_mullet": {
-      "value": "Curly Mullet",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly_mullet"
-        ],
+      "value": "Mullet mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly Mullet"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly_pixie": {
-      "value": "Curly Pixie",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly_pixie"
-        ],
+      "value": "Pixie mai kalwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly Pixie"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_hair_bun": {
       "value": "Gashi Bun",
@@ -3373,16 +3821,15 @@
       }
     },
     "result.hairstyle_hairless": {
-      "value": "Bald",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_hairless"
-        ],
+      "value": "Sanƙo",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Bald"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_head_covered": {
       "value": "Kai Mai Rufe",
@@ -3586,7 +4033,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,19 +4046,19 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
-      "value": "Pig Tails",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_pig_tails"
-        ],
+      "value": "Kitso biyu",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pig Tails"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_pixie": {
       "value": "Pixie",
@@ -3622,7 +4070,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4083,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4096,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4109,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Shaved ko Balding",
@@ -3922,19 +4374,19 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
-      "value": "Clear",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_clear"
-        ],
+      "value": "Babu komai",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Clear"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_cowboy_hat": {
       "value": "Hat Cowboy",
@@ -4009,40 +4461,37 @@
       }
     },
     "result.physicalfeature_glasses": {
-      "value": "Glasses",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_glasses"
-        ],
+      "value": "Tabarau",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Glasses"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_goatee": {
-      "value": "Goatee",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_goatee"
-        ],
+      "value": "Gemun haɓa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Goatee"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_hat": {
-      "value": "Hat",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_hat"
-        ],
+      "value": "Hula",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Hat"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_headscarf": {
       "value": "Kyamata",
@@ -4057,16 +4506,15 @@
       }
     },
     "result.physicalfeature_mask": {
-      "value": "Mask",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_mask"
-        ],
+      "value": "Takunkumi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Mask"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_medium_eyebrows": {
       "value": "Alƙalamin ido Mai Matsakaici",
@@ -4081,16 +4529,15 @@
       }
     },
     "result.physicalfeature_moustache": {
-      "value": "Moustache",
-      "origin": "native",
-      "native": {
-        "names": [
-          "physicalfeature_moustache"
-        ],
+      "value": "Gashin baki",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Moustache"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.physicalfeature_no_eyebrows": {
       "value": "Babu Alƙalamin Ido",
@@ -4212,6 +4659,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Game da FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Shigar da cikakken adadin daƙiƙoƙi daga 1 zuwa 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Adadin sakan da za a ciyar da su wajen nazarin bidiyo na kai tsaye na fuska. Babban adadi yana ba da sakamako mai ɗorewa, yayin da ƙaramin adadi yana ba da sakamako mai saurin sabuntawa.",
       "origin": "native",
@@ -4236,6 +4695,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {daƙiƙa #} other {daƙiƙa #}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Launin alƙalamin da ke kewaye da fuska",
       "origin": "native",
@@ -4259,6 +4724,12 @@
           "Launin Alƙalamin"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Shigar da lamba daga 1 zuwa 20, mai lambar goma ɗaya a mafi yawa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Faɗin layin alƙalamin da ke kewaye da fuska",
@@ -4318,7 +4789,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.darkGray": {
       "value": "Duhu mai duhu",
@@ -4366,7 +4838,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.red": {
       "value": "Ja",
@@ -4415,6 +4888,18 @@
           "Rawaya"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Soke",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Lafiya",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.fontColor.summary": {
       "value": "Launin rubutu da ake amfani da shi don ban mamaki na ilimin kere-kere game da fuska",
@@ -4524,6 +5009,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Game da",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Gano Fuska",
       "origin": "native",
@@ -4632,6 +5123,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Saituna",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "A hankali da daidai sosai",
       "origin": "native",
@@ -4680,6 +5177,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Sanarwar sirri",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Saituna",
       "origin": "native",
@@ -4727,6 +5230,30 @@
           "tsinkayar da aka kawo muku ta"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Soke",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Ana buɗe hoto…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Ba a sami fuska ba. Gwada zuƙowa ko zaɓi wani hoto.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ba a iya buɗe wannan hoton ba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
       "review": "reviewed"
     },
     "still.permission.close": {

@@ -6,6 +6,32 @@
     "folder": "values-sv"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Version {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "analysis.unavailable": {
+      "value": "Analysen är inte tillgänglig",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Välj bild från galleri",
       "origin": "native",
@@ -17,6 +43,12 @@
           "Välj bild från galleri"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Livekamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Dela resultat",
@@ -53,6 +85,12 @@
           "Ingen kamera upptäckt"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kameran är inte tillgänglig",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Ålder",
@@ -186,6 +224,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Tillbaka",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +240,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Försök igen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak kunde inte starta. Stäng appen och öppna den igen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "En gissning utifrån ett ansikte, inte ett DNA-test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Bara för skojs skull! FaceBreak är häpnadsväckande självsäker och inte det minsta vetenskaplig.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Gratisversion. Öppna Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium-köp väntar. Öppna Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premiumversion. Öppna Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Bakre kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Främre kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Byt kameraläge",
@@ -210,6 +309,129 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Komponenter med öppen källkod",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Tack till",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Version {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "licenses.viewSource": {
+      "value": "Visa källkod",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Inget ansikte hittades",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Kameraåtkomsten är avstängd, så liveanalysen kan inte köras. Tillåt kameraåtkomst för FaceBreak i Inställningar för att slå på den.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Kameraåtkomsten är avstängd, så liveanalysen kan inte köras. Tillåt kameraåtkomst för FaceBreak i Inställningar för att slå på den. Du kan fortfarande analysera foton från ditt galleri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Öppna inställningar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Fråga igen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Kameraåtkomsten är avstängd, så liveanalysen kan inte köras.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Kameraåtkomsten är avstängd, så liveanalysen kan inte köras. Du kan fortfarande analysera foton från ditt galleri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Du kan fortfarande analysera foton från ditt galleri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak använder kameran för att analysera ansikten live. Analysen sker på den här enheten: bilder laddas aldrig upp eller sparas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Fortsätt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Kameraåtkomst",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak använder kameran för att analysera ansikten live på den här enheten. Bilder lämnar aldrig din telefon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Öppnar listan med klassificerare",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klassificerare",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Tillbaka",
       "origin": "native",
@@ -221,6 +443,18 @@
           "Tillbaka"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Uppgradera och lås upp två fenomenala extra klassificerare: Härkomst och Karaktärsfel!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Fantastiska saker väntar så snart din betalning eller ditt godkännande går igenom!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Du är en elitkund, den bästa av de bästa av de bästa! Av de bästa!",
@@ -234,6 +468,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Ansluter till butiken…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ditt köp väntar på betalning eller godkännande.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Du har redan Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Butiken är inte tillgänglig just nu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium är inte längre aktivt på det här butikskontot.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium är inte längre aktivt på det här butikskontot, så FaceBreak bytte till {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Du äger redan Premium, och det har återställts.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Köp avbrutet.",
       "origin": "native",
@@ -245,6 +521,55 @@
           "Köp avbrutet."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Betalningen gick inte igenom. Kontrollera din betalningsmetod i butiken och försök sedan igen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Köpet kunde inte slutföras. Försök igen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ditt köp väntar. Det slutförs när betalningen eller godkännandet går igenom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Välkommen till Premium! Härkomst och Karaktärsfel är nu upplåsta.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Köp är inte tillgängliga på den här enheten just nu. Försök igen senare.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Köpet kunde inte verifieras. Prova Återställ köp eller kontakta supporten via butiken.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ditt väntande Premium-köp gick inte igenom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Otillgänglig",
@@ -258,6 +583,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Låser upp klassificerarna Härkomst och Karaktärsfel. Ett köp, ditt för alltid.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Köp Premium!",
       "origin": "native",
@@ -269,6 +607,36 @@
           "Köp Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Återställ köp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Ditt Premium-köp har återställts.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Inget tidigare Premium-köp hittades för kontot som är inloggat i butiken.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Det gick inte att nå butiken. Försök igen senare.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Kontrollerar dina köp…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Du använder gratisversionen",
@@ -305,6 +673,109 @@
           "Du använder premiumversionen"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Frågor om integritet: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Nätverket används bara av appbutikens köp- och återställningstjänst (Google Play eller App Store), som butiken hanterar enligt sin egen integritetspolicy. Förfrågningar om recensioner visas av butiken eller systemet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Nätverksanvändning",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak innehåller ingen reklam, ingen analys och ingen spårning. Appen samlar inte in eller säljer några uppgifter om dig.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Ingen reklam, analys eller spårning",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analyserar ansikten på din enhet. Foton, kamerabilder och resultat lämnar aldrig din enhet, om du inte väljer att dela ett resultat. När du delar väljer du appen som tar emot bilden.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Dina foton stannar på din enhet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kameran används bara för att klassificera ansikten på din enhet. Foton väljs med systemets fotoväljare, som bara ger FaceBreak det foto du väljer; FaceBreak ber inte om åtkomst till ditt fotobibliotek.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Behörigheter",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Dina inställningar, den senast valda klassificeraren, när appen senast bad om en recension, din Premium-status och tillfälliga bilder som raderas automatiskt. Om du avinstallerar FaceBreak tas allt bort.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Vad som sparas på din enhet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Integritetsmeddelande",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Den här översättningen tillhandahålls för enkelhetens skull. Om den skiljer sig från det engelska meddelandet gäller det engelska meddelandet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Senast uppdaterad {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Visa online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Uppskattad ålder: {age} år ({min} till {max})",
@@ -394,7 +865,8 @@
         "text": [
           "England"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_ireland": {
       "value": "Irland, Skottland och Wales",
@@ -1249,100 +1721,92 @@
       }
     },
     "result.eyecolor_pure_blue": {
-      "value": "Pure Blue",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_pure_blue"
-        ],
+      "value": "Helt blå",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pure Blue"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_pure_brown": {
-      "value": "Pure Brown",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_pure_brown"
-        ],
+      "value": "Helt brun",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pure Brown"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_pure_green": {
-      "value": "Pure Green",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_pure_green"
-        ],
+      "value": "Helt grön",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pure Green"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_pure_grey": {
-      "value": "Pure Grey",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_pure_grey"
-        ],
+      "value": "Helt grå",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pure Grey"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_trace_blue": {
-      "value": "Trace of Blue",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_trace_blue"
-        ],
+      "value": "Spår av blått",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Trace of Blue"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_trace_brown": {
-      "value": "Trace of Brown",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_trace_brown"
-        ],
+      "value": "Spår av brunt",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Trace of Brown"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_trace_green": {
-      "value": "Trace of Green",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_trace_green"
-        ],
+      "value": "Spår av grönt",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Trace of Green"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.eyecolor_trace_grey": {
-      "value": "Trace of Grey",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_trace_grey"
-        ],
+      "value": "Spår av grått",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Trace of Grey"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.faceshape_diamond": {
       "value": "Diamant",
@@ -1390,7 +1854,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Päron",
@@ -2386,7 +2851,8 @@
         "text": [
           "Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.haircolor_blue": {
       "value": "Blå",
@@ -2938,7 +3404,8 @@
         "text": [
           "Orange"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.haircolor_pink": {
       "value": "Rosa",
@@ -3190,7 +3657,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afrobob",
@@ -3238,7 +3706,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob pixie",
@@ -3598,7 +4067,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Pigtails",
@@ -3622,7 +4092,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie bob",
@@ -3922,7 +4393,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Klar",
@@ -4066,7 +4538,8 @@
         "text": [
           "Mask"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.physicalfeature_medium_eyebrows": {
       "value": "Mellanbreda ögonbryn",
@@ -4212,6 +4685,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Om FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Ange ett heltal sekunder från 1 till 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Antal sekunder att spendera på att analysera livevideo av ansiktet. Stora antal ger mer stabila resultat, medan små antal ger resultat som uppdateras oftare.",
       "origin": "native",
@@ -4236,6 +4721,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekund} other {# sekunder}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Färg på rektangeln runt ansiktet",
       "origin": "native",
@@ -4259,6 +4750,12 @@
           "Rektangelns färg"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Ange ett tal från 1 till 20, med högst en decimal.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Linjebredd på rektangeln runt ansiktet",
@@ -4318,7 +4815,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.darkGray": {
       "value": "Mörkgrå",
@@ -4366,7 +4864,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Röd",
@@ -4390,7 +4889,8 @@
         "text": [
           "Transparent"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.white": {
       "value": "Vit",
@@ -4415,6 +4915,19 @@
           "Gul"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Avbryt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Textfärg som används för AI:s fantastiska ansiktsanalys",
@@ -4462,7 +4975,8 @@
         "text": [
           "Medium"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.fontSize.small": {
       "value": "Liten",
@@ -4523,6 +5037,12 @@
           "Väldigt liten"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Om",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Ansiktsigenkänning",
@@ -4632,6 +5152,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Inställningar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Långsam men superprecis",
       "origin": "native",
@@ -4680,6 +5206,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Integritetsmeddelande",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Inställningar",
       "origin": "native",
@@ -4727,6 +5259,30 @@
           "förutsägelse sponsrad av"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Avbryt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Öppnar fotot…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Inget ansikte hittades. Försök zooma in eller välj ett annat foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Bilden kunde inte öppnas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

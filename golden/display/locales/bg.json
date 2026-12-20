@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "bg",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Северна Америка (37%)",
+        "Централна и Южна Америка (17%)",
+        "Северна Африка и Близкия изток (14%)",
+        "Югоизточна Азия (Виетнам, Камбоджа, Тайланд, Индонезия) (12%)",
+        "Северна Индия (11%)",
+        "Южна Европа (Испания, Италия, Гърция и Балканите) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Очаквана възраст: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Очарователна (88%)",
+        "Добра (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Очарователен (88%)",
+        "Добър (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Ангелска (68%)",
+        "Страстна (22%)",
+        "Свободен дух (6%)",
+        "Очарователна (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Ангелски (68%)",
+        "Страстен (22%)",
+        "Свободен дух (6%)",
+        "Очарователен (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Флиртуваща (29%)",
+        "Мелодраматична (19%)",
+        "Мързелива (16%)",
+        "Дразнителна (15%)",
+        "Дива (8%)",
+        "Горда (7%)",
+        "Разглезена (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Флиртуващ (29%)",
+        "Мелодраматичен (19%)",
+        "Мързелив (16%)",
+        "Дразнителен (15%)",
+        "Див (8%)",
+        "Горд (7%)",
+        "Разглезен (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Объркана (55%)",
+        "Разкрепостена (35%)",
+        "Дива (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Объркан (55%)",
+        "Разкрепостен (35%)",
+        "Див (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Ядосана (84%)",
+        "Уплашена (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Ядосан (84%)",
+        "Уплашен (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Ядосана (56%)",
+        "Уплашена (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Ядосан (56%)",
+        "Уплашен (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Неизвестно"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Сини-Зелени (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Сърце (25%)",
+        "Леко: Овал, Квадрат, Продълговат, Диамант (17%/16%/14%/13%)",
+        "",
+        "Не прилича: Кръгъл, Круша (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Жена (95%)",
+        "Мъж (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Не е открита коса"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Леко къдрава афро (82% Афро / 18% Къдрава)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Гъсти вежди (66%)"
+      ]
+    }
+  ]
+}

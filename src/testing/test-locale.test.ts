@@ -21,8 +21,8 @@ describe('testLocale (008 contracts/test-launch.md)', () => {
 });
 
 describe('src/testing-stub/test-locale.ts', () => {
-  it('stays on English until the release switch (research A-22)', () => {
-    expect(stub.testLocale(['es'])).toEqual({ kind: stub.TEST_LOCALE_KIND, tags: ['en'] });
+  it('follows the device list after the release switch (research A-22, T085)', () => {
+    expect(stub.testLocale(['es'])).toEqual({ kind: stub.TEST_LOCALE_KIND });
     expect(stub.testLocale(['en-XA']).pseudo).toBeUndefined();
     expect(stub.TEST_LOCALE_KIND).not.toMatch(/^FACEBREAK_/);
   });

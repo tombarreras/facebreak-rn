@@ -6,6 +6,31 @@
     "folder": "values-el"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Έκδοση {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Η ανάλυση δεν είναι διαθέσιμη",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Διαλέξτε Εικόνα από τη Γκαλερί",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Διαλέξτε Εικόνα από τη Γκαλερί"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Ζωντανή κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Μοιραστείτε τα Αποτελέσματα",
@@ -53,6 +84,12 @@
           "Δεν βρέθηκε κάμερα"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Η κάμερα δεν είναι διαθέσιμη",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Ηλικία",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Πίσω",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "Εντάξει",
       "origin": "native",
@@ -197,6 +240,60 @@
           "Εντάξει"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Δοκιμάστε ξανά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Δεν ήταν δυνατή η εκκίνηση του FaceBreak. Κλείστε την εφαρμογή και ανοίξτε την ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Μια εικασία από ένα πρόσωπο, όχι τεστ DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Μόνο για διασκέδαση! Το FaceBreak είναι εκπληκτικά σίγουρο για τον εαυτό του και καθόλου επιστημονικό.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Δωρεάν έκδοση. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Αγορά Premium σε εκκρεμότητα. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Έκδοση Premium. Άνοιγμα Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Πίσω κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Μπροστινή κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Αλλάξτε Θέα Κάμερας",
@@ -210,6 +307,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Στοιχεία ανοιχτού κώδικα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Ευχαριστίες",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Έκδοση {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Προβολή πηγαίου κώδικα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Δεν εντοπίστηκε πρόσωπο",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Για να την ενεργοποιήσετε, επιτρέψτε στο FaceBreak την πρόσβαση στην κάμερα από τις Ρυθμίσεις.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Για να την ενεργοποιήσετε, επιτρέψτε στο FaceBreak την πρόσβαση στην κάμερα από τις Ρυθμίσεις. Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Άνοιγμα ρυθμίσεων",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Ερώτηση ξανά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Η πρόσβαση στην κάμερα είναι απενεργοποιημένη, οπότε η ζωντανή ανάλυση δεν μπορεί να λειτουργήσει. Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Μπορείτε ακόμη να αναλύετε φωτογραφίες από τη συλλογή σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "Το FaceBreak χρησιμοποιεί την κάμερά σας για να αναλύει πρόσωπα ζωντανά. Η ανάλυση γίνεται σε αυτή τη συσκευή: οι εικόνες δεν ανεβαίνουν και δεν αποθηκεύονται ποτέ.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Συνέχεια",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Πρόσβαση στην κάμερα",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "Το FaceBreak χρησιμοποιεί την κάμερα για να αναλύει πρόσωπα ζωντανά σε αυτή τη συσκευή. Οι εικόνες δεν φεύγουν ποτέ από το τηλέφωνό σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Ανοίγει τη λίστα ταξινομητών",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Ταξινομητής",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Πίσω",
       "origin": "native",
@@ -221,6 +440,18 @@
           "Πίσω"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Αναβαθμίστε και ξεκλειδώστε δύο φανταστικούς επιπλέον ταξινομητές: Καταγωγή και Αδυναμίες Χαρακτήρα!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Υπέροχα πράγματα σας περιμένουν μόλις ολοκληρωθεί η πληρωμή ή η έγκρισή σας!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Είστε Premium πελάτης, ο καλύτερος πελάτης!",
@@ -234,6 +465,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Σύνδεση με το κατάστημα…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Η αγορά σας περιμένει πληρωμή ή έγκριση.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Έχετε ήδη Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Το κατάστημα δεν είναι διαθέσιμο αυτή τη στιγμή.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Το Premium δεν είναι πλέον ενεργό σε αυτόν τον λογαριασμό καταστήματος.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Το Premium δεν είναι πλέον ενεργό σε αυτόν τον λογαριασμό καταστήματος, οπότε το FaceBreak άλλαξε σε {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Έχετε ήδη το Premium και έγινε επαναφορά του.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Η αγορά σας ακυρώθηκε.",
       "origin": "native",
@@ -245,6 +518,55 @@
           "Η αγορά σας ακυρώθηκε."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Η πληρωμή δεν ολοκληρώθηκε. Ελέγξτε τον τρόπο πληρωμής στο κατάστημα και δοκιμάστε ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Δεν ήταν δυνατή η ολοκλήρωση της αγοράς. Δοκιμάστε ξανά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Η αγορά σας εκκρεμεί. Θα ολοκληρωθεί μόλις περάσει η πληρωμή ή η έγκριση.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Καλώς ήρθατε στο Premium! Η Καταγωγή και οι Αδυναμίες Χαρακτήρα ξεκλειδώθηκαν.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Οι αγορές δεν είναι διαθέσιμες σε αυτή τη συσκευή αυτή τη στιγμή. Δοκιμάστε αργότερα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Δεν ήταν δυνατή η επαλήθευση της αγοράς. Δοκιμάστε Επαναφορά αγορών ή επικοινωνήστε με την υποστήριξη μέσω του καταστήματος.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Η εκκρεμής αγορά Premium δεν ολοκληρώθηκε.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Μη διαθέσιμο",
@@ -258,6 +580,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Ξεκλειδώνει τους ταξινομητές Καταγωγή και Αδυναμίες Χαρακτήρα. Μία αγορά, δική σας για πάντα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Αγοράστε Premium!",
       "origin": "native",
@@ -269,6 +604,36 @@
           "Αγοράστε Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Επαναφορά αγορών",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Έγινε επαναφορά της αγοράς Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Δεν βρέθηκε προηγούμενη αγορά Premium για τον λογαριασμό που είναι συνδεδεμένος στο κατάστημα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Δεν ήταν δυνατή η σύνδεση με το κατάστημα. Δοκιμάστε αργότερα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Έλεγχος των αγορών σας…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Χρησιμοποιείτε τη δωρεάν έκδοση",
@@ -305,6 +670,109 @@
           "Χρησιμοποιείτε την Premium έκδοση"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Ερωτήσεις απορρήτου: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Επικοινωνία",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Το δίκτυο χρησιμοποιείται μόνο από την υπηρεσία αγορών και επαναφοράς του καταστήματος εφαρμογών σας (Google Play ή App Store), την οποία διαχειρίζεται το κατάστημα σύμφωνα με τη δική του πολιτική απορρήτου. Τα αιτήματα αξιολόγησης εμφανίζονται από το κατάστημα ή το σύστημα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Χρήση δικτύου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "Το FaceBreak δεν περιέχει διαφημίσεις, αναλύσεις ή παρακολούθηση. Δεν συλλέγει και δεν πουλά δεδομένα για εσάς.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Χωρίς διαφημίσεις, αναλύσεις ή παρακολούθηση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "Το FaceBreak αναλύει πρόσωπα στη συσκευή σας. Φωτογραφίες, καρέ κάμερας και αποτελέσματα δεν φεύγουν ποτέ από τη συσκευή σας, εκτός αν επιλέξετε να μοιραστείτε ένα αποτέλεσμα. Όταν μοιράζεστε, εσείς επιλέγετε την εφαρμογή που λαμβάνει την εικόνα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Οι φωτογραφίες σας μένουν στη συσκευή σας",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Η κάμερα χρησιμοποιείται μόνο για την ταξινόμηση προσώπων στη συσκευή σας. Οι φωτογραφίες επιλέγονται με το εργαλείο επιλογής φωτογραφιών του συστήματος, το οποίο δίνει στο FaceBreak μόνο τη φωτογραφία που επιλέγετε· το FaceBreak δεν ζητά πρόσβαση στη βιβλιοθήκη φωτογραφιών σας.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Άδειες",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Οι ρυθμίσεις σας, ο τελευταίος ταξινομητής που επιλέξατε, πότε ζήτησε τελευταία φορά η εφαρμογή αξιολόγηση, η κατάσταση Premium και προσωρινές εικόνες που διαγράφονται αυτόματα. Η απεγκατάσταση του FaceBreak τα αφαιρεί όλα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Τι αποθηκεύεται στη συσκευή σας",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Σημείωμα απορρήτου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Αυτή η μετάφραση παρέχεται για διευκόλυνση. Αν διαφέρει από το σημείωμα στα αγγλικά, ισχύει το σημείωμα στα αγγλικά.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Τελευταία ενημέρωση: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Προβολή στο διαδίκτυο",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Φαίνεται να είναι ηλικίας: {age} χρόνια ({min} έως {max})",
@@ -3289,16 +3757,15 @@
       }
     },
     "result.hairstyle_buzz_cut": {
-      "value": "Buzz Cut",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_buzz_cut"
-        ],
+      "value": "Κοντό κούρεμα",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Buzz Cut"
         ]
-      }
+      },
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "result.hairstyle_curly": {
       "value": "Σγουρά",
@@ -4212,6 +4679,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Σχετικά με το FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Εισαγάγετε ακέραιο αριθμό δευτερολέπτων από 1 έως 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Χρόνος ανάλυσης προσώπου στο ζωντανό βίντεο. Μεγαλύτερος αριθμός για πιο σταθερά αποτελέσματα, μικρότερος για πιο συχνές ενημερώσεις.",
       "origin": "native",
@@ -4236,6 +4715,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Χρώμα γραμμής γύρω από το πρόσωπο",
       "origin": "native",
@@ -4259,6 +4744,12 @@
           "Χρώμα Γραμμής"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Εισαγάγετε έναν αριθμό από 1 έως 20 με το πολύ ένα δεκαδικό ψηφίο.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Πάχος γραμμής γύρω από το πρόσωπο",
@@ -4416,6 +4907,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Ακύρωση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Εντάξει",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "Χρώμα γραμματοσειράς για την ανάλυση AI",
       "origin": "native",
@@ -4523,6 +5026,12 @@
           "Πολύ Μικρό"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Σχετικά",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Ανίχνευση Προσώπου",
@@ -4632,6 +5141,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Ρυθμίσεις",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Αργή και Ακριβής",
       "origin": "native",
@@ -4680,6 +5195,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Σημείωμα απορρήτου",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Ρυθμίσεις",
       "origin": "native",
@@ -4727,6 +5248,30 @@
           "Φέρνει κοντά σας"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Ακύρωση",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Άνοιγμα φωτογραφίας…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Δεν βρέθηκε πρόσωπο. Δοκιμάστε μεγέθυνση ή επιλέξτε άλλη φωτογραφία.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Δεν ήταν δυνατό να ανοίξει αυτή η εικόνα.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
       "review": "reviewed"
     },
     "still.permission.close": {

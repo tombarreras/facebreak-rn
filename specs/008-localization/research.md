@@ -527,12 +527,73 @@ Decisions taken unattended during `/speckit-tasks`:
   until the catalogue is complete (A-22); the test build follows the device or the `locale` argument.
   About 88 keys added by 002-007 (privacy, premium, the 007 settings keys and others) have no value
   in any non-English locale yet; translating them (T078-T085, roughly 4,400 values) is left to the
-  next iterations, and the release-only rules C1, C10, C11 stay off until then.
+  next iterations, and the release-only rules C1, C10, C11 stay off until then. *Resolved in
+  iteration 2:* batches 2026-12-20-a to -g filled every key, C1/C10/C11 pass and run in
+  `scripts/i18n/records.check.test.ts`, and the production stub now gives no list, so production
+  follows the device's preferred list through `resolveLocale` (T085).
 - **A-39 Superseded contracts.** 002 contracts/catalogue.md § Messages and 003 contracts/strings.md
   (the English and Spanish result tables, `i18n:import-display`) are superseded by
   contracts/localization-core.md and contracts/strings.md of this feature. The merged specs are not
   edited; their behaviour (English wording, the Spanish lines asserted by 003's flows) is unchanged
   and still tested.
+- **A-40 One startup error message, detail to the developer log (T089, FR-024).** The frame-source
+  error screen (`src/ui/FrameSourceErrorScreen.tsx`, shown by `app/index.tsx`, `still.tsx`,
+  `premium.tsx` and the settings routes when the launch configuration is broken) showed the raw
+  error code. It now shows the new key `error.startup` ("FaceBreak couldn't start. Close the app and
+  open it again.") with `accessibilityRole="alert"`, and logs the code, fixture and message through
+  `src/adapters/dev-log.ts` (`console.warn` with a `[facebreak:<scope>]` prefix, never shown). The
+  code line (`frame-source-error`) stays visible in test builds, and in production only for a
+  fixture error (which a production build cannot produce), because 001's flows assert it.
+- **A-41 Audited error call sites (T089).** Every user-visible error maps to a catalogue key and
+  sends detail only to the developer log: `ShareFailedBanner` / `use-share.ts` (`share.failed`;
+  compose and hand-off rejections logged), `PremiumNoticeBanner` (`premium.lost.switched` with the
+  translated classifier name, no longer English), `PremiumScreen` outcome and restore messages
+  (`premium.outcome.*`, `premium.restore.*`), `NumberDialog` (`settings.*.invalid`), `StillScreen`
+  (`still.openFailed`, `still.noFace`, `analysis.unavailable`; acquire, prepare and classify
+  failures logged), `LiveScreen` / `MessageScreen` (`camera.none`, `camera.unavailable`;
+  camera-start failures logged), the permission screens (`permission.*`; a rejected permission
+  request is logged and treated as denied), and `FrameSourceErrorScreen` (A-40). `app/golden.tsx`
+  is test-only and its production branch now renders an empty view (its English title was
+  removed, FR-031). The app has no `Alert`, `ToastAndroid` or announcement calls.
+- **A-42 Formatted values go through placeholders.** About, Licenses, License detail and Privacy
+  build their version and date lines with message parameters (`messages(key, params)`) instead of
+  `.replace` on the template, so plural and bidi rules apply. The Premium price line keeps its
+  existing composition: routing it through the message formatter adds bidi isolates around the
+  Arabic price, which 006's tests pin as absent.
+- **A-43 Translation batches are delegated machine translations.** Each batch was written per
+  locale by Claude (delegated by the maintainer), using the native glossary names for Ancestry
+  and Character Flaws and the native address form of each locale (formal: de Sie, fr vous, cs/sk
+  vy, hu Ön, lt/lv jūs, sq ju, tr siz, bs vi, bg/el/ru/uk вы-form, fa/ur formal; informal where the
+  native app is: es, ca, it, ro, hr, sr, pl, nl, nb, sv, fi, et, sw, ha, mt, fil). "FaceBreak" is
+  never inflected: where a language attaches case endings or particles, the sentence is rephrased
+  ("sovellukselle FaceBreak", "FaceBreak 앱은", "FaceBreak-কে"). Composite keys
+  (`settings.open`, `settings.dialog.*`, `common.back`, `picker.premiumLabel`, `a11y.*`,
+  `premium.price`, `permission.*.bodyWithGallery`) are derived from the locale's own values.
+- **A-44 Weak-locale pass decisions (FR-025).** Filipino: English adjectives in Character, Character
+  Flaws, Ancestry and a few hair colours were retranslated (origin `machine`, native kept in
+  `replacedNative`), and the classifier names became "Pinagmulang Lahi", "Pagkatao" and "Mga
+  Kapintasan ng Pagkatao"; Android-Filipino loanwords (Display, Privacy, Classifier, hair-style
+  names) are marked `loanword`. Hausa: colours, face shapes, physical features and "Emotions" were
+  retranslated; hair-style names are `loanword`. Maltese: settings title "Issettjar", face shapes,
+  Flirty/Grumpy, Blond and features were retranslated; the remaining hair-style names are
+  `loanword`. Nigerian Pidgin is English-lexified: single-word labels and settings names are the
+  same words in Pidgin and are marked `same in this language`; sentences (purchase, cancel,
+  share header, chooser, apparent age) were retranslated into Pidgin. Swahili and Somali: the
+  three or two leftover English results were retranslated. Values that are proper nouns
+  (Polynesia, Scandinavia) are marked `proper noun`. Where retranslation made a non-gendered
+  locale's feminine and masculine values equal (Swahili Melodramatic), the locale's gendered flag
+  follows the table (C12).
+- **A-45 Italian gender flow uses Emotions (T116).** No Character fixture has a clear Female margin
+  (003 A-31), so `locale-italian-gender.yaml` uses `emotions/pipeline-01` (A-15), which asserts
+  the feminine "Arrabbiata".
+- **A-46 zh-Hans mainland vocabulary.** The `opencc tw→cn` entries were read in full. Fixed with a
+  `machine` batch: 设定→设置, 人工智慧→人工智能, 即时视讯→实时视频, 应用程式→应用, 太阳眼镜→太阳镜,
+  and the Taiwan transliterations of country names (索马里, 肯尼亚, 埃塞俄比亚, 意大利, 尼日利亚,
+  朝鲜和韩国). The rest reads as standard mainland Chinese and was set `reviewed`.
+- **A-47 The `rtl` share reference stays on its test strings until CI re-records it (T064).** The
+  share snapshot already carries the resolved direction (live and still environments). Re-recording
+  `golden/references/share/{android,ios}/rtl` needs the device lanes of the CI run (T121), which
+  this pipeline stage does not run, so the reference case and its images are unchanged here.
 
 ## Delegated reviews
 
@@ -557,3 +618,57 @@ Decisions taken unattended during `/speckit-tasks`:
 - **e2e expected lines for ja, ar, it.** Generated by `golden:e2e-lines` from the display rules and
   the tables; checked by reading that each line uses the locale's label, its percent pattern and,
   for `ar` and `it`, the feminine Emotions form for the Female fixture.
+- **Batch 2026-12-20-a (T078; ca, cs, de, es, et, fi, fr, hr, hu, it, lt, lv, nl, nb, pl, pt, ro,
+  sk, sq, sv, tr, bs, sr, id, jv, vi).** 2,167 values and 551 identical-to-English marks: the 90
+  keys with no value (live, permission, still, premium, settings About/Licenses, privacy notice,
+  `error.startup`) plus derived composites. Checked by `i18n:apply` (placeholders, plural
+  categories per CLDR, brand form) and by reading each locale for meaning against English, the
+  glossary's Ancestry/Character Flaws names, the native address form (A-43), no English fragments,
+  and no inflected "FaceBreak" (Finnish and Estonian sentences rephrased). Decisions: German
+  `result.flaw_bossy_feminine` → "Dominant"; Swedish eye colours (8) and Norwegian "Middels
+  blond/bob" retranslated; Albanian Stern retranslated ("I rreptë"/"E rreptë"); Lithuanian Buzz
+  Cut and Pig Tails retranslated; hair-style names, OK, Bindi, Magenta marked `loanword` or `same in
+  this language`; Vietnamese Polynesia and Scandinavia marked `proper noun`. Marked `reviewed`.
+- **Batch 2026-12-20-b (T079; bg, el, ru, uk).** 344 values, 18 marks. Same checks; Russian and
+  Ukrainian use one/few/many/other; Greek Buzz Cut retranslated ("Κοντό κούρεμα"); Bulgarian OK is
+  a `loanword`. Marked `reviewed`.
+- **Batch 2026-12-20-c (T080; ar, fa, he, ur; ar-EG inherits ar).** 352 values. Same checks plus
+  bidi: every Latin run ("FaceBreak", "Google Play", "App Store", "DNA") sits between neutral
+  punctuation or spaces and needs no marks; placeholders `{classifier}`, `{version}`, `{build}`,
+  `{date}` stay as whole tokens; Arabic uses zero/one/two/few/many/other, Hebrew one/two/other.
+  Arabic-specific text uses "لـ FaceBreak" (prefix separated so the brand is not attached).
+  Marked `reviewed`.
+- **Batch 2026-12-20-d (T081; bn, hi, ja, ko, th, zh-Hant).** 531 values. Same checks; CJK and Thai
+  use the locale's own punctuation in derived composites; Korean particles never attach to the
+  brand ("FaceBreak 앱은"); Japanese OK is a `loanword`. Marked `reviewed`.
+- **Batch 2026-12-20-e (T082; sw, so, ha, pcm, fil, mt) and the weak-locale pass.** 632 values and
+  519 marks; decisions per A-44. `i18n:status` reports 0 unmarked identicals for pcm, fil, ha and
+  mt (and every other locale). Marked `reviewed`.
+- **Batch 2026-12-20-f (T084; zh-Hans).** 100 values (the new keys, mainland vocabulary, A-46) and
+  the 384 `derived` entries read and set `reviewed` with `i18n:review --locale zh-Hans --keys`.
+- **Batch 2026-12-20-g (T083; en-US).** Six values with US spelling ("analyze", "analyzes") where
+  the base English uses "analyse"; en-GB and en-AU inherit the base. The identical-to-English pass
+  for every other locale was folded into batches a-e (each identical value marked with a reason).
+- **Batch 2026-12-20-h (th).** The two combined permission messages separate their sentences with
+  a space, as Thai does between sentences.
+- **Display-locale goldens (T115).** Sampled `golden/display/locales/{de,it,ar,ru,mt,he}.json`:
+  each case renders the locale's own feminine and masculine forms where they differ, the shared
+  case equals the table value, and the files regenerate byte-identically.
+- **Lint clip review (T105, A-17).** The two `numberOfLines` uses kept (`ClassifierPicker` one line,
+  `ScreenHeader` two lines) carry an `i18n-clip-ok` reason; the longest titles in de, fi and ru
+  fit two lines at the default font scale by character count against English.
+  The on-device screenshot review of `locale-pseudo` belongs to the CI run (T110, T121).
+- **Quickstart §2 run (T119, 2026-12-20, Windows).** `i18n:cldr` unchanged on a second run;
+  `i18n:import` exit 0 with 459 = 388 + 4 + 16 + 51 and 51 record files, and a second import
+  leaves `i18n` and `packages/core/src/i18n` unchanged; `i18n:status` reports 0 unmarked identicals
+  in every locale and "release rules C1, C10, C11: pass"; `npx jest packages/core/src/i18n
+  scripts/i18n eslint-rules` 411 passed; the seeded-failure and lint steps are covered by
+  `scripts/i18n/seeded-failure.test.ts` and `eslint-rules/no-literal-ui-text.test.ts`;
+  `npm run verify:fast` PASS (gitleaks is not installed on this host: `secrets` not run).
+  The first re-import found a defect: `i18n:apply` dropped the native evidence when a value
+  replaced a `derived` entry (zh-Hans, and the fil/pcm `share.header`), so the import reported
+  CONFLICTs. `applyBatch` now keeps a derived entry's native text as `replacedNative` (test added
+  in `scripts/i18n/apply.test.ts`) and the twelve affected entries were repaired from the
+  committed evidence.
+- **Batch 2026-12-20-i (ar, he).** The seconds plural shows the number in every category ("# ثانية",
+  "# שנייה"), as `formatSettingValue` requires for each CLDR category.

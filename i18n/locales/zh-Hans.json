@@ -6,6 +6,30 @@
     "folder": null
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": "。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}。{lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "版本 {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "无法进行分析",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "从图库中选择图片",
       "origin": "derived",
@@ -18,7 +42,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "bar.live": {
+      "value": "实时相机",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "分享结果",
@@ -32,7 +62,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "bar.takePicture": {
       "value": "拍张照片",
@@ -46,7 +76,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "camera.none": {
       "value": "未检测到相机。也许它在躲猫猫？",
@@ -60,7 +90,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "camera.unavailable": {
+      "value": "相机不可用",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "年龄",
@@ -74,7 +110,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.ancestry": {
       "value": "民族血统",
@@ -88,7 +124,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.character": {
       "value": "性格",
@@ -102,7 +138,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.character-flaws": {
       "value": "性格缺陷",
@@ -116,7 +152,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.emotions": {
       "value": "情感",
@@ -130,7 +166,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.eye-color": {
       "value": "眼睛颜色",
@@ -144,7 +180,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.face-shape": {
       "value": "脸型",
@@ -158,7 +194,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.gender": {
       "value": "性别",
@@ -172,7 +208,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.hair-color": {
       "value": "发色",
@@ -186,7 +222,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.hair-style": {
       "value": "发型",
@@ -200,7 +236,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "classifier.physical-features": {
       "value": "物理特征",
@@ -214,7 +250,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "common.back": {
+      "value": "返回",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "common.ok": {
       "value": "好的",
@@ -228,7 +270,61 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "common.tryAgain": {
+      "value": "重试",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak 无法启动。请关闭应用后重新打开。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "根据人脸做出的猜测，并非 DNA 检测。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "仅供娱乐！FaceBreak 自信得惊人，而且一点也不科学。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "免费版。打开高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "高级版购买处理中。打开高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "高级版。打开高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "后置相机",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "前置相机",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "切换相机视图",
@@ -242,7 +338,127 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "licenses.components": {
+      "value": "开源组件",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "致谢",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "版本 {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "查看源代码",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "未检测到人脸",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "相机访问权限已关闭，因此无法进行实时分析。如需开启，请在“设置”中允许 FaceBreak 访问相机。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "相机访问权限已关闭，因此无法进行实时分析。如需开启，请在“设置”中允许 FaceBreak 访问相机。您仍可以分析相册中的照片。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "打开设置",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "再次询问",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "相机访问权限已关闭，因此无法进行实时分析。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "相机访问权限已关闭，因此无法进行实时分析。您仍可以分析相册中的照片。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "您仍可以分析相册中的照片。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak 会使用您的相机实时分析人脸。分析在这台设备上进行：图像绝不会上传或保存。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "继续",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "相机访问权限",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak 会使用相机在这台设备上实时分析人脸。图像绝不会离开您的手机。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "打开分类器列表",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "分类器",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}（高级版）",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "premium.back": {
       "value": "返回",
@@ -256,7 +472,19 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.description.free": {
+      "value": "升级即可解锁两个超赞的额外分类器：民族血统和性格缺陷！",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "付款或审批完成后，精彩内容就在等着您！",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "您是精英用户，最棒的之一！",
@@ -270,7 +498,49 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.disabled.busy": {
+      "value": "正在连接商店…",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "您的购买正在等待付款或审批。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "您已拥有高级版。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "商店目前不可用。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "此商店账户的高级版已失效。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "此商店账户的高级版已失效，因此 FaceBreak 已切换为{classifier}。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "您已拥有高级版，并已恢复。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "premium.outcome.canceled": {
       "value": "购买已取消。",
@@ -284,7 +554,56 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.outcome.declined": {
+      "value": "付款未成功。请在商店中检查您的付款方式，然后重试。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "无法完成购买。请重试。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "您的购买正在处理中，付款或审批完成后即会完成。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "欢迎使用高级版！民族血统和性格缺陷现已解锁。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "这台设备目前无法购买。请稍后重试。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "无法验证购买。请尝试“恢复购买”，或通过商店联系支持团队。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "您处理中的高级版购买未成功。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "无法获取",
@@ -298,7 +617,19 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.product.description": {
+      "value": "解锁民族血统和性格缺陷分类器。一次购买，永久拥有。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak 高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "premium.purchase": {
       "value": "购买高级功能！",
@@ -312,7 +643,37 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.restore": {
+      "value": "恢复购买",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "您购买的高级版已恢复。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "登录商店的账户没有找到以前的高级版购买记录。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "无法连接商店。请稍后重试。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "正在检查您的购买项目…",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "您正在使用免费版本",
@@ -326,7 +687,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "premium.status.pending": {
       "value": "您的高级购买正在等待处理",
@@ -340,7 +701,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "premium.status.premium": {
       "value": "您正在使用高级版",
@@ -354,7 +715,109 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "premium.title": {
+      "value": "高级版",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "隐私问题：{email}",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "联系我们",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "只有您应用商店 (Google Play 或 App Store) 的购买与恢复服务会使用网络，该服务由商店按照其隐私政策运营。评分请求由商店或系统显示。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "网络使用",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak 不含广告、分析或跟踪，也不会收集或出售任何关于您的数据。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "没有广告、分析或跟踪",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak 会在您的设备上分析人脸。除非您选择分享结果，否则照片、相机画面和结果绝不会离开您的设备。分享时，由您自己选择接收图像的应用。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "您的照片会留在您的设备上",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "相机仅用于在您的设备上对人脸进行分类。照片通过系统照片选择器选择，只会将您选择的照片提供给 FaceBreak；FaceBreak 不会请求访问您的照片库。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "权限",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "您的设置、上次选择的分类器、应用上次请求评分的时间、您的高级版状态，以及会自动删除的临时图像。卸载 FaceBreak 会移除所有内容。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "存储在您设备上的内容",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "隐私声明",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "本译文仅为方便而提供。如与英文声明有所不同，以英文声明为准。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "最后更新日期：{date}",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "在线查看",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "显示年龄： {age} 岁 ({min} 至 {max})",
@@ -372,7 +835,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.age.single": {
       "value": "显示年龄： {age}",
@@ -386,7 +849,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_central_and_south_america": {
       "value": "中美洲和南美洲",
@@ -400,7 +863,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_china": {
       "value": "中国",
@@ -414,21 +877,18 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_east_africa": {
-      "value": "东非（索马利亚、肯亚、衣索比亚、厄立特里亚）",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "ancestry_east_africa"
-        ],
+      "value": "东非（索马里、肯尼亚、埃塞俄比亚、厄立特里亚）",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "東非（索馬利亞、肯亞、衣索比亞、厄立特里亞）"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.ancestry_eastern_european": {
       "value": "东欧（波兰、捷克共和国、罗马尼亚、保加利亚、俄罗斯）",
@@ -442,7 +902,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_england": {
       "value": "英格兰",
@@ -456,7 +916,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_ireland": {
       "value": "爱尔兰、苏格兰和威尔士",
@@ -470,21 +930,18 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_japan_and_korea": {
-      "value": "日本、北韩和南韩",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "ancestry_japan_and_korea"
-        ],
+      "value": "日本、朝鲜和韩国",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "日本、北韓和南韓"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.ancestry_north_africa": {
       "value": "北非和中东",
@@ -498,7 +955,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_north_america": {
       "value": "北美洲",
@@ -512,7 +969,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_north_india": {
       "value": "印度北部",
@@ -526,7 +983,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_polynesia": {
       "value": "波利尼西亚",
@@ -540,7 +997,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_scandinavia": {
       "value": "斯堪的纳维亚",
@@ -554,7 +1011,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_south_india": {
       "value": "印度南部",
@@ -568,7 +1025,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_southeast_asia": {
       "value": "东南亚（越南、柬埔寨、泰国、印尼）",
@@ -582,35 +1039,29 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.ancestry_southern_europe": {
-      "value": "南欧（西班牙、义大利、希腊和巴尔干地区）",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "ancestry_southern_europe"
-        ],
+      "value": "南欧（西班牙、意大利、希腊和巴尔干地区）",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "南歐（西班牙、義大利、希臘和巴爾幹地區）"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.ancestry_west_africa": {
-      "value": "西非（奈及利亚、加纳、刚果、安哥拉、纳米比亚）",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "ancestry_west_africa"
-        ],
+      "value": "西非（尼日利亚、加纳、刚果、安哥拉、纳米比亚）",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "西非（奈及利亞、加納、剛果、安哥拉、納米比亞）"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.ancestry_western_europe": {
       "value": "西欧（法国和德国）",
@@ -624,7 +1075,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.apparent_age": {
       "value": "显示年龄：",
@@ -638,7 +1089,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_adorable_feminine": {
       "value": "可爱的",
@@ -652,7 +1103,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_adorable_masculine": {
       "value": "可爱的",
@@ -666,7 +1117,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_angelic_feminine": {
       "value": "天使般的",
@@ -680,7 +1131,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_angelic_masculine": {
       "value": "天使般的",
@@ -694,7 +1145,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_classically_beautiful_feminine": {
       "value": "经典美丽的",
@@ -708,7 +1159,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_classically_beautiful_masculine": {
       "value": "经典美丽的",
@@ -722,7 +1173,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_compassionate_feminine": {
       "value": "富有同情心的",
@@ -736,7 +1187,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_compassionate_masculine": {
       "value": "富有同情心的",
@@ -750,7 +1201,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_creative_feminine": {
       "value": "有创造力的",
@@ -764,7 +1215,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_creative_masculine": {
       "value": "有创造力的",
@@ -778,7 +1229,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_free_spirited_feminine": {
       "value": "自由奔放的",
@@ -792,7 +1243,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_free_spirited_masculine": {
       "value": "自由奔放的",
@@ -806,7 +1257,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_honest_feminine": {
       "value": "诚实的",
@@ -820,7 +1271,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_honest_masculine": {
       "value": "诚实的",
@@ -834,7 +1285,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_kind_feminine": {
       "value": "善良的",
@@ -848,7 +1299,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_kind_masculine": {
       "value": "善良的",
@@ -862,7 +1313,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_naturally_beautiful_feminine": {
       "value": "自然美丽的",
@@ -876,7 +1327,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_naturally_beautiful_masculine": {
       "value": "自然美丽的",
@@ -890,7 +1341,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_passionate_feminine": {
       "value": "充满激情的",
@@ -904,7 +1355,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_passionate_masculine": {
       "value": "充满激情的",
@@ -918,7 +1369,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_resourceful_feminine": {
       "value": "足智多谋的",
@@ -932,7 +1383,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_resourceful_masculine": {
       "value": "足智多谋的",
@@ -946,7 +1397,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_responsible_feminine": {
       "value": "负责任的",
@@ -960,7 +1411,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_responsible_masculine": {
       "value": "负责任的",
@@ -974,7 +1425,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_rugged_feminine": {
       "value": "坚韧不拔的",
@@ -988,7 +1439,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_rugged_masculine": {
       "value": "粗犷的",
@@ -1002,7 +1453,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_strong_feminine": {
       "value": "坚强的",
@@ -1016,7 +1467,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_strong_masculine": {
       "value": "坚强的",
@@ -1030,7 +1481,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_virtuous_feminine": {
       "value": "有美德的",
@@ -1044,7 +1495,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_virtuous_masculine": {
       "value": "有德行的",
@@ -1058,7 +1509,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_wise_feminine": {
       "value": "智慧的",
@@ -1072,7 +1523,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.character_wise_masculine": {
       "value": "智慧的",
@@ -1086,7 +1537,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.classification_unknown": {
       "value": "未知",
@@ -1100,7 +1551,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_angry_feminine": {
       "value": "生气",
@@ -1114,7 +1565,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_angry_masculine": {
       "value": "生气的",
@@ -1128,7 +1579,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_disgusted_feminine": {
       "value": "厌恶",
@@ -1142,7 +1593,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_disgusted_masculine": {
       "value": "厌恶的",
@@ -1156,7 +1607,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_happy_feminine": {
       "value": "快乐",
@@ -1170,7 +1621,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_happy_masculine": {
       "value": "幸福的",
@@ -1184,7 +1635,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_sad_feminine": {
       "value": "悲伤",
@@ -1198,7 +1649,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_sad_masculine": {
       "value": "伤心的",
@@ -1212,7 +1663,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_scared_feminine": {
       "value": "害怕",
@@ -1226,7 +1677,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_scared_masculine": {
       "value": "害怕的",
@@ -1240,7 +1691,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_serious_feminine": {
       "value": "严肃",
@@ -1254,7 +1705,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_serious_masculine": {
       "value": "严肃的",
@@ -1268,7 +1719,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_silly_feminine": {
       "value": "傻乎乎",
@@ -1282,7 +1733,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_silly_masculine": {
       "value": "滑稽的",
@@ -1296,7 +1747,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_stern_feminine": {
       "value": "严厉",
@@ -1310,7 +1761,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_stern_masculine": {
       "value": "严肃的",
@@ -1324,7 +1775,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_surprised_feminine": {
       "value": "惊讶",
@@ -1338,7 +1789,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_surprised_masculine": {
       "value": "惊讶的",
@@ -1352,7 +1803,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_suspicious_feminine": {
       "value": "怀疑",
@@ -1366,7 +1817,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.emotion_suspicious_masculine": {
       "value": "怀疑的",
@@ -1380,7 +1831,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_blue_eyes": {
       "value": "蓝色眼睛",
@@ -1394,7 +1845,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_brown_eyes": {
       "value": "棕色眼睛",
@@ -1408,7 +1859,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_closed_eyes": {
       "value": "未检测到眼睛",
@@ -1422,7 +1873,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_green_eyes": {
       "value": "绿色眼睛",
@@ -1436,7 +1887,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_grey_eyes": {
       "value": "灰色眼睛",
@@ -1450,7 +1901,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_pure_blue": {
       "value": "纯蓝色",
@@ -1464,7 +1915,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_pure_brown": {
       "value": "纯棕色",
@@ -1478,7 +1929,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_pure_green": {
       "value": "纯绿色",
@@ -1492,7 +1943,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_pure_grey": {
       "value": "纯灰色",
@@ -1506,7 +1957,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_trace_blue": {
       "value": "微蓝",
@@ -1520,7 +1971,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_trace_brown": {
       "value": "微棕",
@@ -1534,7 +1985,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_trace_green": {
       "value": "微绿",
@@ -1548,7 +1999,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.eyecolor_trace_grey": {
       "value": "微灰",
@@ -1562,7 +2013,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_diamond": {
       "value": "钻石型",
@@ -1576,7 +2027,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_heart": {
       "value": "心型",
@@ -1590,7 +2041,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_oblong": {
       "value": "长方型",
@@ -1604,7 +2055,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_oval": {
       "value": "椭圆型",
@@ -1618,7 +2069,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_pear": {
       "value": "梨形",
@@ -1632,7 +2083,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_round": {
       "value": "圆形",
@@ -1646,7 +2097,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly": {
       "value": "稍微",
@@ -1660,7 +2111,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_diamond": {
       "value": "稍微菱形",
@@ -1674,7 +2125,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_heart": {
       "value": "稍微心形",
@@ -1688,7 +2139,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_oblong": {
       "value": "稍微长形",
@@ -1702,7 +2153,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_oval": {
       "value": "稍微椭圆形",
@@ -1716,7 +2167,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_pear": {
       "value": "稍微梨形",
@@ -1730,7 +2181,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_round": {
       "value": "稍微圆形",
@@ -1744,7 +2195,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_slightly_square": {
       "value": "稍微方形",
@@ -1758,7 +2209,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_square": {
       "value": "方形",
@@ -1772,7 +2223,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_diamond": {
       "value": "明显菱形",
@@ -1786,7 +2237,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_heart": {
       "value": "明显心形",
@@ -1800,7 +2251,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_oblong": {
       "value": "明显长形",
@@ -1814,7 +2265,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_oval": {
       "value": "明显椭圆形",
@@ -1828,7 +2279,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_pear": {
       "value": "明显梨形",
@@ -1842,7 +2293,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_round": {
       "value": "明显圆形",
@@ -1856,7 +2307,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_strong_square": {
       "value": "明显方形",
@@ -1870,7 +2321,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unknown": {
       "value": "未知",
@@ -1884,7 +2335,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike": {
       "value": "不像",
@@ -1898,7 +2349,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_diamond": {
       "value": "不像菱形",
@@ -1912,7 +2363,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_heart": {
       "value": "不像心形",
@@ -1926,7 +2377,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_oblong": {
       "value": "不像长形",
@@ -1940,7 +2391,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_oval": {
       "value": "不像椭圆形",
@@ -1954,7 +2405,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_pear": {
       "value": "不像梨形",
@@ -1968,7 +2419,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_round": {
       "value": "不像圆形",
@@ -1982,7 +2433,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_unlike_square": {
       "value": "不像方形",
@@ -1996,7 +2447,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_diamond": {
       "value": "非常明显菱形",
@@ -2010,7 +2461,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_heart": {
       "value": "非常明显心形",
@@ -2024,7 +2475,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_oblong": {
       "value": "非常明显长形",
@@ -2038,7 +2489,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_oval": {
       "value": "非常明显椭圆形",
@@ -2052,7 +2503,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_pear": {
       "value": "非常明显梨形",
@@ -2066,7 +2517,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_round": {
       "value": "非常明显圆形",
@@ -2080,7 +2531,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_strong_square": {
       "value": "非常明显方形",
@@ -2094,7 +2545,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike": {
       "value": "非常不像",
@@ -2108,7 +2559,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_heart": {
       "value": "非常不像心形",
@@ -2122,7 +2573,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_oblong": {
       "value": "非常不像长形",
@@ -2136,7 +2587,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_oval": {
       "value": "非常不像椭圆形",
@@ -2150,7 +2601,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_pear": {
       "value": "非常不像梨形",
@@ -2164,7 +2615,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_round": {
       "value": "非常不像圆形",
@@ -2178,7 +2629,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.faceshape_very_unlike_square": {
       "value": "非常不像方形",
@@ -2192,7 +2643,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_anxious_feminine": {
       "value": "焦虑的",
@@ -2206,7 +2657,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_anxious_masculine": {
       "value": "焦虑的",
@@ -2220,7 +2671,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_bossy_feminine": {
       "value": "专横的",
@@ -2234,7 +2685,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_bossy_masculine": {
       "value": "专横的",
@@ -2248,7 +2699,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_cantankerous_feminine": {
       "value": "脾气暴躁的",
@@ -2262,7 +2713,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_cantankerous_masculine": {
       "value": "脾气暴躁的",
@@ -2276,7 +2727,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_confused_feminine": {
       "value": "困惑的",
@@ -2290,7 +2741,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_confused_masculine": {
       "value": "迷茫的",
@@ -2304,7 +2755,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_flirty_feminine": {
       "value": "爱调情的",
@@ -2318,7 +2769,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_flirty_masculine": {
       "value": "爱调情的",
@@ -2332,7 +2783,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_grumpy_feminine": {
       "value": "脾气坏的",
@@ -2346,7 +2797,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_grumpy_masculine": {
       "value": "脾气坏的",
@@ -2360,7 +2811,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_impulsive_feminine": {
       "value": "冲动的",
@@ -2374,7 +2825,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_impulsive_masculine": {
       "value": "冲动的",
@@ -2388,7 +2839,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_irritating_feminine": {
       "value": "惹人生气的",
@@ -2402,7 +2853,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_irritating_masculine": {
       "value": "惹人生气的",
@@ -2416,7 +2867,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_lazy_feminine": {
       "value": "懒惰的",
@@ -2430,7 +2881,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_lazy_masculine": {
       "value": "懒惰的",
@@ -2444,7 +2895,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_melodramatic_feminine": {
       "value": "戏剧化的",
@@ -2458,7 +2909,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_melodramatic_masculine": {
       "value": "戏剧化的",
@@ -2472,7 +2923,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_pompous_feminine": {
       "value": "自负的",
@@ -2486,7 +2937,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_pompous_masculine": {
       "value": "自负的",
@@ -2500,7 +2951,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_proud_feminine": {
       "value": "骄傲的",
@@ -2514,7 +2965,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_proud_masculine": {
       "value": "骄傲的",
@@ -2528,7 +2979,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_rebellious_feminine": {
       "value": "叛逆的",
@@ -2542,7 +2993,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_rebellious_masculine": {
       "value": "叛逆的",
@@ -2556,7 +3007,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_spoiled_feminine": {
       "value": "被宠坏的",
@@ -2570,7 +3021,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_spoiled_masculine": {
       "value": "被宠坏的",
@@ -2584,7 +3035,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_uninhibited_feminine": {
       "value": "放肆的",
@@ -2598,7 +3049,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_uninhibited_masculine": {
       "value": "放肆的",
@@ -2612,7 +3063,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_vain_feminine": {
       "value": "虚荣的",
@@ -2626,7 +3077,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_vain_masculine": {
       "value": "虚荣的",
@@ -2640,7 +3091,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_wild_feminine": {
       "value": "野性的",
@@ -2654,7 +3105,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.flaw_wild_masculine": {
       "value": "野性的",
@@ -2668,7 +3119,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.gender_female_feminine": {
       "value": "女性",
@@ -2682,7 +3133,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.gender_female_masculine": {
       "value": "女性",
@@ -2696,7 +3147,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.gender_male_feminine": {
       "value": "男性",
@@ -2710,7 +3161,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.gender_male_masculine": {
       "value": "男性",
@@ -2724,7 +3175,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_and": {
       "value": "和",
@@ -2738,7 +3189,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_auburn_red": {
       "value": "栗红色",
@@ -2752,7 +3203,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_black": {
       "value": "黑色",
@@ -2766,7 +3217,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_blond": {
       "value": "金色",
@@ -2780,7 +3231,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_blue": {
       "value": "蓝色",
@@ -2794,7 +3245,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_blue_black": {
       "value": "蓝黑色",
@@ -2808,7 +3259,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_bright_blond": {
       "value": "亮金色",
@@ -2822,7 +3273,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_bright_golden_blond": {
       "value": "亮金色",
@@ -2836,7 +3287,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_bright_red": {
       "value": "鲜红色",
@@ -2850,7 +3301,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_bright_red_orange": {
       "value": "鲜红橙色",
@@ -2864,7 +3315,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_brilliant_red": {
       "value": "鲜红色",
@@ -2878,7 +3329,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_brilliant_red_orange": {
       "value": "鲜红橙色",
@@ -2892,7 +3343,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_brilliant_strawberry_blond": {
       "value": "鲜草莓金色",
@@ -2906,7 +3357,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_brown": {
       "value": "棕色",
@@ -2920,7 +3371,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_cinnamon": {
       "value": "肉桂色",
@@ -2934,7 +3385,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_crimson_red": {
       "value": "深红色",
@@ -2948,7 +3399,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_blond": {
       "value": "深金色",
@@ -2962,7 +3413,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_brown": {
       "value": "深棕色",
@@ -2976,7 +3427,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_golden_brown": {
       "value": "深金棕色",
@@ -2990,7 +3441,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_honey_brown": {
       "value": "深蜜棕色",
@@ -3004,7 +3455,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_neon_red": {
       "value": "暗霓虹红色",
@@ -3018,7 +3469,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_pink": {
       "value": "深粉色",
@@ -3032,7 +3483,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_purple": {
       "value": "深紫色",
@@ -3046,7 +3497,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_dark_red": {
       "value": "深红色",
@@ -3060,7 +3511,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_deep_brown": {
       "value": "深棕色",
@@ -3074,7 +3525,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_deep_brown_black": {
       "value": "深棕黑色",
@@ -3088,7 +3539,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_deep_orange": {
       "value": "深橙色",
@@ -3102,7 +3553,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_deep_red": {
       "value": "深红色",
@@ -3116,7 +3567,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_flaming_red": {
       "value": "火红色",
@@ -3130,7 +3581,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_golden_blond": {
       "value": "金黄色",
@@ -3144,7 +3595,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_golden_brown": {
       "value": "金棕色",
@@ -3158,7 +3609,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_grayish_white": {
       "value": "灰白色",
@@ -3172,7 +3623,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_green": {
       "value": "绿色",
@@ -3186,7 +3637,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_grey": {
       "value": "灰色",
@@ -3200,7 +3651,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_hint_of": {
       "value": "略带：",
@@ -3214,7 +3665,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_honey_yellow": {
       "value": "蜜黄色",
@@ -3228,7 +3679,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_blond": {
       "value": "浅金色",
@@ -3242,7 +3693,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_brown": {
       "value": "浅棕色",
@@ -3256,7 +3707,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_golden_blond": {
       "value": "浅金色",
@@ -3270,7 +3721,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_grey": {
       "value": "浅灰色",
@@ -3284,7 +3735,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_red": {
       "value": "浅红色",
@@ -3298,7 +3749,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_yellow": {
       "value": "浅黄色",
@@ -3312,7 +3763,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_light_yellow_blond": {
       "value": "浅黄金色",
@@ -3326,7 +3777,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_maroon_red": {
       "value": "栗红色",
@@ -3340,7 +3791,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_medium_blond": {
       "value": "中金色",
@@ -3354,7 +3805,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_midnight_blue": {
       "value": "午夜蓝色",
@@ -3368,7 +3819,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_natural_red": {
       "value": "自然红色",
@@ -3382,7 +3833,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_neon_red": {
       "value": "霓虹红色",
@@ -3396,7 +3847,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_no_hair_detected": {
       "value": "未检测到毛发",
@@ -3410,7 +3861,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_orange": {
       "value": "橙色",
@@ -3424,7 +3875,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_pink": {
       "value": "粉红色",
@@ -3438,7 +3889,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_platinum_blond": {
       "value": "白金色",
@@ -3452,7 +3903,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_plum_brown": {
       "value": "梅子棕色",
@@ -3466,7 +3917,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_pure_black": {
       "value": "纯黑色",
@@ -3480,7 +3931,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_purple": {
       "value": "紫色",
@@ -3494,7 +3945,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_raspberry_red": {
       "value": "覆盆子红色",
@@ -3508,7 +3959,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_red": {
       "value": "红色",
@@ -3522,7 +3973,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_red_brown": {
       "value": "红棕色",
@@ -3536,7 +3987,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_red_orange": {
       "value": "红橙色",
@@ -3550,7 +4001,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_salt_and_pepper": {
       "value": "盐椒色",
@@ -3564,7 +4015,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_strawberry_blond": {
       "value": "草莓金色",
@@ -3578,7 +4029,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_touch_of": {
       "value": "略带",
@@ -3592,7 +4043,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_trace_of": {
       "value": "微",
@@ -3606,7 +4057,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_true_blond": {
       "value": "真金色",
@@ -3620,7 +4071,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_true_red": {
       "value": "真红色",
@@ -3634,7 +4085,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_violet_black": {
       "value": "紫黑色",
@@ -3648,7 +4099,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_white": {
       "value": "白色",
@@ -3662,7 +4113,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_with_a_hint_of": {
       "value": "略带",
@@ -3676,7 +4127,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_yellow": {
       "value": "黄色",
@@ -3690,7 +4141,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.haircolor_yellow_blond": {
       "value": "黄金色",
@@ -3704,7 +4155,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_afro": {
       "value": "阿非罗",
@@ -3718,7 +4169,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_afro_bob": {
       "value": "阿非罗波波头",
@@ -3732,7 +4183,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "阿非罗摩霍克",
@@ -3746,7 +4197,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_afro_pixie": {
       "value": "阿非罗精灵头",
@@ -3760,7 +4211,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_bob": {
       "value": "波波头",
@@ -3774,7 +4225,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_bob_pixie": {
       "value": "波波头精灵头",
@@ -3788,7 +4239,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "卷曲波波头",
@@ -3802,7 +4253,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_braided_pig_tails": {
       "value": "辫子马尾",
@@ -3816,7 +4267,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_braids": {
       "value": "辫子",
@@ -3830,7 +4281,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_buzz_cut": {
       "value": "光头",
@@ -3844,7 +4295,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_curly": {
       "value": "卷发",
@@ -3858,7 +4309,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_curly_bob": {
       "value": "卷曲波波头",
@@ -3872,7 +4323,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_curly_mohawk": {
       "value": "卷曲摩霍克",
@@ -3886,7 +4337,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_curly_mullet": {
       "value": "卷曲鱼尾",
@@ -3900,7 +4351,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_curly_pixie": {
       "value": "卷曲精灵头",
@@ -3914,7 +4365,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_hair_bun": {
       "value": "发髻",
@@ -3928,7 +4379,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_hairless": {
       "value": "秃头",
@@ -3942,7 +4393,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_head_covered": {
       "value": "头巾",
@@ -3956,7 +4407,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_afro": {
       "value": "长阿非罗",
@@ -3970,7 +4421,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_bob": {
       "value": "长波波头",
@@ -3984,7 +4435,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_curly_hair": {
       "value": "长卷曲发",
@@ -3998,7 +4449,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_hair": {
       "value": "长发",
@@ -4012,7 +4463,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_hair_with_curl": {
       "value": "长卷发",
@@ -4026,7 +4477,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_mullet": {
       "value": "长鱼尾",
@@ -4040,7 +4491,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_long_thin_hair": {
       "value": "长细发",
@@ -4054,7 +4505,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_loosely_curled_afro": {
       "value": "松松卷曲的阿非罗",
@@ -4068,7 +4519,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_loosely_curled_hair": {
       "value": "松松卷曲发",
@@ -4082,7 +4533,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_medium_bob": {
       "value": "中波波头",
@@ -4096,7 +4547,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_medium_length_afro": {
       "value": "中长阿非罗",
@@ -4110,7 +4561,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_medium_length_curly_hair": {
       "value": "中长卷曲发",
@@ -4124,7 +4575,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_medium_length_mullet": {
       "value": "中长鱼尾",
@@ -4138,7 +4589,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_medium_long_hair": {
       "value": "中长发",
@@ -4152,7 +4603,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_mens_medium": {
       "value": "中长发",
@@ -4166,7 +4617,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_mohawk": {
       "value": "摩霍克",
@@ -4180,7 +4631,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_mullet": {
       "value": "鱼尾发型",
@@ -4194,7 +4645,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_pig_tails": {
       "value": "辫子马尾",
@@ -4208,7 +4659,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_pixie": {
       "value": "精灵发型",
@@ -4222,7 +4673,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_pixie_bob": {
       "value": "精灵波波头",
@@ -4236,7 +4687,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "精灵头摩霍克",
@@ -4250,7 +4701,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "精灵头鱼尾",
@@ -4264,7 +4715,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "剃头或秃头",
@@ -4278,7 +4729,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_afro": {
       "value": "短阿非罗",
@@ -4292,7 +4743,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_bob": {
       "value": "短波波头",
@@ -4306,7 +4757,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_curly_hair": {
       "value": "短卷曲发",
@@ -4320,7 +4771,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_hair": {
       "value": "短发",
@@ -4334,7 +4785,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_mullet": {
       "value": "短鱼尾",
@@ -4348,7 +4799,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_short_thin_hair": {
       "value": "短细发",
@@ -4362,7 +4813,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_thick_braids": {
       "value": "厚辫子",
@@ -4376,7 +4827,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_thin_afro": {
       "value": "细松散的阿非罗",
@@ -4390,7 +4841,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_thin_curly_hair": {
       "value": "细卷曲发",
@@ -4404,7 +4855,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_thin_medium_length_hair": {
       "value": "中长细发",
@@ -4418,7 +4869,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_thin_short_hair": {
       "value": "短细发",
@@ -4432,7 +4883,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_tightly_curled": {
       "value": "紧密卷曲的发型",
@@ -4446,7 +4897,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_tousled_bob": {
       "value": "凌乱波波头",
@@ -4460,7 +4911,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_tousled_pixie": {
       "value": "凌乱精灵头",
@@ -4474,7 +4925,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_very_short_hair": {
       "value": "极短发",
@@ -4488,7 +4939,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_womens_medium": {
       "value": "中长发",
@@ -4502,7 +4953,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.hairstyle_womens_short": {
       "value": "短发",
@@ -4516,7 +4967,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_acne": {
       "value": "粉刺",
@@ -4530,7 +4981,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_baseball_cap": {
       "value": "棒球帽",
@@ -4544,7 +4995,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_beard": {
       "value": "胡须",
@@ -4558,7 +5009,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_bindi": {
       "value": "凤点",
@@ -4572,7 +5023,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_clear": {
       "value": "洁白",
@@ -4586,7 +5037,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_cowboy_hat": {
       "value": "牛仔帽",
@@ -4600,7 +5051,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_dark_lips": {
       "value": "深色嘴唇",
@@ -4614,7 +5065,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_dimples": {
       "value": "酒窝",
@@ -4628,7 +5079,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_earrings": {
       "value": "耳环",
@@ -4642,7 +5093,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_freckles": {
       "value": "雀斑",
@@ -4656,7 +5107,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_full_lips": {
       "value": "丰满的嘴唇",
@@ -4670,7 +5121,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_glasses": {
       "value": "眼镜",
@@ -4684,7 +5135,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_goatee": {
       "value": "山羊胡",
@@ -4698,7 +5149,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_hat": {
       "value": "帽子",
@@ -4712,7 +5163,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_headscarf": {
       "value": "头巾",
@@ -4726,7 +5177,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_mask": {
       "value": "口罩",
@@ -4740,7 +5191,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_medium_eyebrows": {
       "value": "中等眉毛",
@@ -4754,7 +5205,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_moustache": {
       "value": "髭",
@@ -4768,7 +5219,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_no_eyebrows": {
       "value": "没有眉毛",
@@ -4782,7 +5233,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_no_physical_features_detected": {
       "value": "未检测到身体特征",
@@ -4796,7 +5247,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_pink_lips": {
       "value": "粉色嘴唇",
@@ -4810,7 +5261,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_red_lips": {
       "value": "红色嘴唇",
@@ -4824,7 +5275,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_stubble": {
       "value": "胡渣",
@@ -4838,21 +5289,18 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_sunglasses": {
-      "value": "太阳眼镜",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "physicalfeature_sunglasses"
-        ],
+      "value": "太阳镜",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "太陽眼鏡"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "result.physicalfeature_thick_eyebrows": {
       "value": "浓眉",
@@ -4866,7 +5314,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.physicalfeature_thin_eyebrows": {
       "value": "细眉",
@@ -4880,7 +5328,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.to": {
       "value": "至",
@@ -4894,7 +5342,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "result.years": {
       "value": "岁",
@@ -4908,21 +5356,30 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.about.title": {
+      "value": "关于 FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "请输入 1 到 30 之间的整数秒数。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.analysisTime.summary": {
-      "value": "分析脸部即时视讯所花费的秒数。大数字能提供更稳定的结果，小数字则更新更快。",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "preference_analysis_time_dialog_message"
-        ],
+      "value": "分析人脸实时视频所用的秒数。数字越大结果越稳定，数字越小更新越快。",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "分析臉部即時視訊所花費的秒數。大數字能提供更穩定的結果，小數字則更新更快。"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.analysisTime.title": {
       "value": "分析时间",
@@ -4936,7 +5393,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# 秒}}",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.boxColor.summary": {
       "value": "脸部周围矩形的颜色",
@@ -4950,7 +5413,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.boxColor.title": {
       "value": "矩形颜色",
@@ -4964,7 +5427,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "请输入 1 到 20 之间的数字，最多一位小数。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "脸部周围矩形的线宽",
@@ -4978,7 +5447,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.boxLineWidth.title": {
       "value": "矩形的线宽",
@@ -4992,7 +5461,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.black": {
       "value": "黑色",
@@ -5006,7 +5475,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.blue": {
       "value": "蓝色",
@@ -5020,7 +5489,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.cyan": {
       "value": "青色",
@@ -5034,7 +5503,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.darkGray": {
       "value": "深灰色",
@@ -5048,7 +5517,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.green": {
       "value": "绿色",
@@ -5062,7 +5531,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.lightGray": {
       "value": "浅灰色",
@@ -5076,7 +5545,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.magenta": {
       "value": "品红色",
@@ -5090,7 +5559,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.red": {
       "value": "红色",
@@ -5104,7 +5573,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.transparent": {
       "value": "透明",
@@ -5118,7 +5587,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.white": {
       "value": "白色",
@@ -5132,7 +5601,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.color.yellow": {
       "value": "黄色",
@@ -5146,21 +5615,30 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.dialog.cancel": {
+      "value": "取消",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "好的",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.fontColor.summary": {
-      "value": "使用人工智慧进行酷炫脸部分析的字体颜色",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "preference_text_color_summary"
-        ],
+      "value": "用人工智能进行酷炫人脸分析的字体颜色",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "使用人工智慧進行酷炫臉部分析的字體顏色"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.fontColor.title": {
       "value": "字体颜色",
@@ -5174,7 +5652,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.large": {
       "value": "大",
@@ -5188,7 +5666,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.medium": {
       "value": "中",
@@ -5202,7 +5680,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.small": {
       "value": "小",
@@ -5216,21 +5694,18 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.summary": {
-      "value": "用于人工智慧对脸部进行超准确分析的字体大小",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "preference_font_size_summary"
-        ],
+      "value": "用人工智能对人脸进行超准确分析的字体大小",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "用於人工智慧對臉部進行超準確分析的字體大小"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.fontSize.title": {
       "value": "字体大小",
@@ -5244,7 +5719,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.veryLarge": {
       "value": "非常大",
@@ -5258,7 +5733,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.fontSize.verySmall": {
       "value": "非常小",
@@ -5272,7 +5747,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.group.about": {
+      "value": "关于",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "脸部检测",
@@ -5286,7 +5767,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.group.display": {
       "value": "显示",
@@ -5300,7 +5781,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.group.prediction": {
       "value": "预测",
@@ -5314,7 +5795,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.group.premium": {
       "value": "高级身份",
@@ -5328,7 +5809,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.group.privacy": {
       "value": "隐私",
@@ -5342,21 +5823,18 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.inAppReview.summary": {
-      "value": "允许此应用程式请求您的评论",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "pref_privacy_in_app_reviews_summary"
-        ],
+      "value": "允许此应用请求您的评价",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "允許此應用程式請求您的評論"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.inAppReview.title": {
       "value": "应用内评论",
@@ -5370,7 +5848,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.licenses.summary": {
       "value": "使这个应用成为可能的所有酷炫免费资源",
@@ -5384,7 +5862,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.licenses.title": {
       "value": "开源许可证",
@@ -5398,7 +5876,13 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.open": {
+      "value": "设置",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.performanceMode.accurate": {
       "value": "慢速但更准确",
@@ -5412,7 +5896,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.performanceMode.fast": {
       "value": "快速且准确",
@@ -5426,7 +5910,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.performanceMode.summary": {
       "value": "快速且准确，或慢速但极度准确",
@@ -5440,7 +5924,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "settings.performanceMode.title": {
       "value": "脸部检测性能模式",
@@ -5454,21 +5938,24 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "settings.privacy.title": {
+      "value": "隐私声明",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "settings.title": {
-      "value": "设定",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "menu_item_settings"
-        ],
+      "value": "设置",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "設定"
         ]
       },
-      "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "share.chooserTitle": {
       "value": "发送到…",
@@ -5482,7 +5969,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "share.failed": {
       "value": "分享图片失败。再试一次吧！",
@@ -5496,7 +5983,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     },
     "share.header": {
       "value": "{classifier} 由我们为您带来的分析 {logo}",
@@ -5510,7 +5997,31 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "取消",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "正在打开照片…",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "未找到人脸。请尝试放大，或选择其他照片。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "无法打开这张图像。",
+      "origin": "machine",
+      "batch": "2026-12-20-f",
+      "review": "reviewed"
     },
     "still.permission.close": {
       "value": "关闭",
@@ -5524,7 +6035,7 @@
         ]
       },
       "derivedFrom": "opencc tw→cn",
-      "review": "pending"
+      "review": "reviewed"
     }
   }
 }

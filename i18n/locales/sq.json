@@ -6,6 +6,31 @@
     "folder": "values-sq"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versioni {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiza nuk është e disponueshme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Zgjidhni Imazh nga Galeria",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Zgjidhni Imazh nga Galeria"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kamera drejtpërdrejt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Ndani Rezultatet",
@@ -53,6 +84,12 @@
           "Nuk u gjet Kamera"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nuk është e disponueshme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Mosha",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Prapa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Provo përsëri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak nuk mundi të niset. Mbyllni aplikacionin dhe hapeni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Një hamendësim nga një fytyrë, jo një test ADN-je.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Vetëm për argëtim! FaceBreak është çuditërisht i sigurt dhe aspak shkencor.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Version falas. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Blerje Premium në pritje. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Version Premium. Hap Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera e pasme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera e përparme",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Ndryshoni Pamjen e Kamerës",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Komponentë me burim të hapur",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mirënjohje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versioni {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Shiko burimin",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Nuk u zbulua asnjë fytyrë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Për ta aktivizuar, lejoni qasjen te kamera për FaceBreak te Cilësimet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Për ta aktivizuar, lejoni qasjen te kamera për FaceBreak te Cilësimet. Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Hap cilësimet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Pyet përsëri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Qasja te kamera është e çaktivizuar, ndaj analiza drejtpërdrejt nuk mund të funksionojë. Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Mund të analizoni ende foto nga galeria juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak përdor kamerën tuaj për të analizuar fytyrat drejtpërdrejt. Analiza bëhet në këtë pajisje: imazhet nuk ngarkohen dhe nuk ruhen kurrë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Vazhdo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Qasja te kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak përdor kamerën për të analizuar fytyrat drejtpërdrejt në këtë pajisje. Imazhet nuk largohen kurrë nga telefoni juaj.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Hap listën e klasifikuesve",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikuesi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Prapa",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Prapa"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Përmirësoni dhe zhbllokoni dy klasifikues shtesë fenomenalë: Prejardhje dhe Defektet e karakterit!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Gjëra të mrekullueshme ju presin sapo të kalojë pagesa ose miratimi juaj!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Jeni një klient elitar, më i miri nga më të mirët nga më të mirët! Nga më të mirët!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Po lidhet me dyqanin…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Blerja juaj po pret pagesën ose miratimin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "E keni tashmë Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Dyqani nuk është i disponueshëm tani.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium nuk është më aktiv në këtë llogari të dyqanit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium nuk është më aktiv në këtë llogari të dyqanit, ndaj FaceBreak kaloi te {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "E zotëroni tashmë Premium dhe u rikthye.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Blerja u anulua.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Blerja u anulua."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Pagesa nuk kaloi. Kontrolloni mënyrën e pagesës në dyqan dhe provoni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Blerja nuk mund të përfundohej. Ju lutemi provoni përsëri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Blerja juaj është në pritje. Do të përfundojë sapo të kalojë pagesa ose miratimi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Mirë se vini në Premium! Prejardhje dhe Defektet e karakterit tani janë të zhbllokuara.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Blerjet nuk janë të disponueshme në këtë pajisje tani. Ju lutemi provoni më vonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Blerja nuk mund të verifikohej. Provoni Rikthe blerjet ose kontaktoni mbështetjen përmes dyqanit.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Blerja juaj Premium në pritje nuk kaloi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "I pa disponueshëm",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Zhbllokon klasifikuesit Prejardhje dhe Defektet e karakterit. Një blerje, e juaja përgjithmonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Bleni Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Bleni Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Rikthe blerjet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Blerja juaj Premium u rikthye.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Nuk u gjet asnjë blerje e mëparshme Premium për llogarinë e identifikuar në dyqan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Dyqani nuk u arrit. Ju lutemi provoni më vonë.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Po kontrollohen blerjet tuaja…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Jeni duke përdorur versionin Falas",
@@ -305,6 +671,109 @@
           "Jeni duke përdorur versionin Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pyetje për privatësinë: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Rrjeti përdoret vetëm nga shërbimi i blerjes dhe rikthimit të dyqanit tuaj të aplikacioneve (Google Play ose App Store), i menaxhuar nga dyqani sipas politikës së tij të privatësisë. Kërkesat për vlerësim shfaqen nga dyqani ose sistemi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Përdorimi i rrjetit",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nuk përmban reklama, analitikë apo gjurmim. Nuk mbledh dhe nuk shet asnjë të dhënë për ju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Pa reklama, analitikë apo gjurmim",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizon fytyrat në pajisjen tuaj. Fotot, pamjet e kamerës dhe rezultatet nuk largohen kurrë nga pajisja juaj, përveç nëse zgjidhni të ndani një rezultat. Kur ndani, ju zgjidhni aplikacionin që merr imazhin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Fotot tuaja mbeten në pajisjen tuaj",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera përdoret vetëm për të klasifikuar fytyrat në pajisjen tuaj. Fotot zgjidhen me zgjedhësin e fotove të sistemit, i cili i jep FaceBreak vetëm foton që zgjidhni; FaceBreak nuk kërkon qasje në bibliotekën tuaj të fotove.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Lejet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Cilësimet tuaja, klasifikuesi i fundit që zgjodhët, kur aplikacioni kërkoi për herë të fundit një vlerësim, statusi juaj Premium dhe imazhe të përkohshme që fshihen automatikisht. Çinstalimi i FaceBreak i heq të gjitha.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Çfarë ruhet në pajisjen tuaj",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Njoftim për privatësinë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Ky përkthim ofrohet për lehtësi. Nëse ndryshon nga njoftimi në anglisht, vlen njoftimi në anglisht.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Përditësuar së fundi më {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Shiko në internet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Mosha e dukshme: {age} vite ({min} për {max})",
@@ -1117,28 +1586,26 @@
       }
     },
     "result.emotion_stern_feminine": {
-      "value": "Stern",
-      "origin": "native",
-      "native": {
-        "names": [
-          "emotion_stern_feminine"
-        ],
+      "value": "E rreptë",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Stern"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.emotion_stern_masculine": {
-      "value": "Stern",
-      "origin": "native",
-      "native": {
-        "names": [
-          "emotion_stern_masculine"
-        ],
+      "value": "I rreptë",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Stern"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.emotion_surprised_feminine": {
       "value": "E befasuar",
@@ -1390,7 +1857,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Dardhë",
@@ -2038,7 +2506,8 @@
         "text": [
           "Impulsive"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.flaw_impulsive_masculine": {
       "value": "Impulsiv",
@@ -3190,7 +3659,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3672,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3685,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3698,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3711,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3724,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob me onde",
@@ -3586,7 +4061,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4074,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Bishta",
@@ -3622,7 +4099,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4112,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4125,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4138,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "E rruar ose pa flokë",
@@ -3922,7 +4403,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "E pastër",
@@ -4212,6 +4694,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Rreth FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Futni një numër të plotë sekondash nga 1 deri në 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Numri i sekondave për të kaluar në analizën e videos së drejtpërdrejtë të fytyrës. Numrat e mëdhenj japin rezultate më të qëndrueshme, ndërsa numrat e vegjël japin rezultate që përditësohen më shpesh.",
       "origin": "native",
@@ -4236,6 +4730,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekondë} other {# sekonda}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Ngjyra e drejtkëndëshit që rrethon fytyrën",
       "origin": "native",
@@ -4259,6 +4759,12 @@
           "Ngjyra e Drejtkëndëshit"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Futni një numër nga 1 deri në 20, me më së shumti një shifër dhjetore.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Gjerësia e vijës së drejtkëndëshit që rrethon fytyrën",
@@ -4318,7 +4824,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.darkGray": {
       "value": "Gri e Errët",
@@ -4366,7 +4873,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "E Kuqe",
@@ -4390,7 +4898,8 @@
         "text": [
           "Transparent"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.white": {
       "value": "E Bardhë",
@@ -4415,6 +4924,19 @@
           "E Verdhë"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Anulo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Ngjyra e fontit e përdorur për analizën e mrekullueshme të inteligjencës artificiale për fytyrën",
@@ -4524,6 +5046,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Rreth",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Zbulimi i fytyrës",
       "origin": "native",
@@ -4632,6 +5160,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Cilësimet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "E ngadaltë dhe akoma më e saktë",
       "origin": "native",
@@ -4680,6 +5214,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Njoftim për privatësinë",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Cilësimet",
       "origin": "native",
@@ -4727,6 +5267,30 @@
           "parashikimi sjellë për ju nga"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Anulo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Po hapet fotoja…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Nuk u gjet asnjë fytyrë. Provoni ta zmadhoni ose zgjidhni një foto tjetër.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ky imazh nuk mund të hapej.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

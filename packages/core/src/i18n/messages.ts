@@ -164,6 +164,7 @@ export const APP_MESSAGE_KEYS = [
   'permission.blocked.bodyWithGallery',
   'permission.ios.cameraUsage',
   'privacy.translationNote',
+  'error.startup',
 ] as const;
 
 export type AppMessageKey = (typeof APP_MESSAGE_KEYS)[number];

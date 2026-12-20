@@ -6,6 +6,31 @@
     "folder": "values-sw"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Toleo {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Uchanganuzi haupatikani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Chagua Picha Kutoka kwa Galeria",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Chagua Picha Kutoka kwa Galeria"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kamera ya moja kwa moja",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Shiriki Matokeo",
@@ -53,6 +84,12 @@
           "Hakuna Kamera Iliyogunduliwa"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera haipatikani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Umri",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Rudi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "Sawa",
       "origin": "native",
@@ -197,6 +240,60 @@
           "Sawa"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Jaribu tena",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak haikuweza kuanza. Funga programu kisha uifungue tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Ni kisio kutokana na uso, si kipimo cha DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Kwa burudani tu! FaceBreak inajiamini kupita kiasi na si ya kisayansi hata kidogo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Toleo la bure. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Ununuzi wa Premium unasubiri. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Toleo la Premium. Fungua Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera ya nyuma",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera ya mbele",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Badilisha Mwonekano wa Kamera",
@@ -210,6 +307,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Vipengele vya programu huria",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Shukrani",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Toleo {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Angalia msimbo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Hakuna uso uliogunduliwa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Ili kuuwasha, ruhusu FaceBreak kufikia kamera katika Mipangilio.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Ili kuuwasha, ruhusu FaceBreak kufikia kamera katika Mipangilio. Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Fungua mipangilio",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Uliza tena",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Ufikiaji wa kamera umezimwa, kwa hivyo uchanganuzi wa moja kwa moja hauwezi kufanya kazi. Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Bado unaweza kuchanganua picha kutoka kwenye matunzio yako.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak hutumia kamera yako kuchanganua nyuso moja kwa moja. Uchanganuzi hufanyika kwenye kifaa hiki: picha hazipakiwi wala kuhifadhiwa kamwe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Endelea",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Ufikiaji wa kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak hutumia kamera kuchanganua nyuso moja kwa moja kwenye kifaa hiki. Picha haziondoki kwenye simu yako kamwe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Hufungua orodha ya viainishi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Kiainishi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Rudi",
       "origin": "native",
@@ -221,6 +440,18 @@
           "Rudi"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Pata toleo jipya ili ufungue viainishi viwili vya ziada vya ajabu: Asili na Kasoro za tabia!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Mambo mazuri yanakusubiri mara tu malipo au idhini yako itakapokamilika!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Wewe ni mteja wa kipekee, bora zaidi ya bora!",
@@ -234,6 +465,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Inaunganisha na duka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ununuzi wako unasubiri malipo au idhini.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Tayari una Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Duka halipatikani kwa sasa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium haitumiki tena kwenye akaunti hii ya duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium haitumiki tena kwenye akaunti hii ya duka, kwa hivyo FaceBreak imebadilisha kuwa {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Tayari unamiliki Premium, na imerejeshwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Ununuzi umekataliwa.",
       "origin": "native",
@@ -245,6 +518,55 @@
           "Ununuzi umekataliwa."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Malipo hayakufaulu. Angalia njia yako ya kulipa kwenye duka, kisha ujaribu tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ununuzi haukuweza kukamilika. Tafadhali jaribu tena.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ununuzi wako unasubiri. Utakamilika mara tu malipo au idhini itakapopita.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Karibu kwenye Premium! Asili na Kasoro za tabia sasa zimefunguliwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Ununuzi haupatikani kwenye kifaa hiki kwa sasa. Tafadhali jaribu tena baadaye.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ununuzi haukuweza kuthibitishwa. Jaribu Rejesha ununuzi au wasiliana na usaidizi kupitia duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ununuzi wako wa Premium uliokuwa ukisubiri haukufaulu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Haipatikani",
@@ -258,6 +580,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Hufungua viainishi vya Asili na Kasoro za tabia. Ununuzi mmoja, wako milele.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Nunua Premium!",
       "origin": "native",
@@ -269,6 +604,36 @@
           "Nunua Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Rejesha ununuzi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Ununuzi wako wa Premium umerejeshwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Hakuna ununuzi wa awali wa Premium uliopatikana kwa akaunti iliyoingia kwenye duka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Duka halikuweza kufikiwa. Tafadhali jaribu tena baadaye.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Inakagua ununuzi wako…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Unatumia toleo la bure",
@@ -305,6 +670,109 @@
           "Unatumia toleo la Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Maswali kuhusu faragha: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Mawasiliano",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mtandao hutumiwa tu na huduma ya ununuzi na urejeshaji ya duka lako la programu (Google Play au App Store), inayoendeshwa na duka chini ya sera yake ya faragha. Maombi ya maoni huonyeshwa na duka au mfumo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Matumizi ya mtandao",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak haina matangazo, takwimu wala ufuatiliaji. Haikusanyi wala kuuza data yoyote kukuhusu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Hakuna matangazo, takwimu wala ufuatiliaji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak huchanganua nyuso kwenye kifaa chako. Picha, fremu za kamera na matokeo hayaondoki kwenye kifaa chako kamwe, isipokuwa ukichagua kushiriki tokeo. Unaposhiriki, wewe mwenyewe huchagua programu inayopokea picha.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Picha zako hubaki kwenye kifaa chako",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera hutumika tu kuainisha nyuso kwenye kifaa chako. Picha huchaguliwa kwa kiteua picha cha mfumo, ambacho huipa FaceBreak picha uliyochagua pekee; FaceBreak haiombi kufikia maktaba yako ya picha.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Ruhusa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Mipangilio yako, kiainishi ulichochagua mwisho, wakati programu ilipoomba maoni mara ya mwisho, hali yako ya Premium na picha za muda ambazo hufutwa kiotomatiki. Kuondoa FaceBreak huondoa vyote.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Kinachohifadhiwa kwenye kifaa chako",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Ilani ya faragha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Tafsiri hii imetolewa kwa urahisi. Ikitofautiana na ilani ya Kiingereza, ilani ya Kiingereza ndiyo inayotumika.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Ilisasishwa mwisho {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Angalia mtandaoni",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Umri wa kuonekana: {age} miaka ({min} hadi {max})",
@@ -1201,16 +1669,15 @@
       }
     },
     "result.eyecolor_brown_eyes": {
-      "value": "Brown",
-      "origin": "native",
-      "native": {
-        "names": [
-          "eyecolor_brown_eyes"
-        ],
+      "value": "Kahawia",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Brown"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.eyecolor_closed_eyes": {
       "value": "Hakuna macho yaliyoonekana",
@@ -1393,16 +1860,15 @@
       }
     },
     "result.faceshape_pear": {
-      "value": "Pear",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_pear"
-        ],
+      "value": "Umbo la pea",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pear"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_round": {
       "value": "Duara",
@@ -2113,16 +2579,15 @@
       }
     },
     "result.flaw_melodramatic_masculine": {
-      "value": "Melodramatic",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_melodramatic_masculine"
-        ],
+      "value": "Mwenye Drama",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Melodramatic"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_pompous_feminine": {
       "value": "Mwenye Kujigamba",
@@ -3190,7 +3655,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3668,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3681,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3694,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3707,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3720,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob yenye Kijikuku",
@@ -3586,7 +4057,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4070,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Mikia",
@@ -3622,7 +4095,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Bob Pixie",
@@ -3646,7 +4120,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4133,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Kichwa Kilichonyolewa au Laini",
@@ -3922,7 +4398,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Safu",
@@ -4212,6 +4689,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Kuhusu FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Weka idadi kamili ya sekunde kati ya 1 na 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Idadi ya sekunde za kutumia katika kuchambua video ya uso katika wakati halisi. Nambari kubwa hutoa matokeo thabiti zaidi, wakati nambari ndogo hutoa matokeo yanayosasishwa mara kwa mara.",
       "origin": "native",
@@ -4236,6 +4725,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {sekunde #} other {sekunde #}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Rangi ya mraba unaozunguka uso",
       "origin": "native",
@@ -4259,6 +4754,12 @@
           "Rangi ya mraba"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Weka nambari kati ya 1 na 20, yenye tarakimu moja ya desimali kwa kiwango cha juu.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Upana wa mstari wa mraba unaozunguka uso",
@@ -4318,7 +4819,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.darkGray": {
       "value": "Kijivu Kizito",
@@ -4366,7 +4868,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.red": {
       "value": "Nyekundu",
@@ -4415,6 +4918,18 @@
           "Njano"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Ghairi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Sawa",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.fontColor.summary": {
       "value": "Rangi ya fonti inayotumika kwa uchambuzi wa kushangaza wa uso na akili bandia",
@@ -4524,6 +5039,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Kuhusu",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Uchunguzi wa Uso",
       "origin": "native",
@@ -4632,6 +5153,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Mipangilio",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Polepole na Hata Sahihi Zaidi",
       "origin": "native",
@@ -4680,6 +5207,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Ilani ya faragha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Mipangilio",
       "origin": "native",
@@ -4727,6 +5260,30 @@
           "utabiri umeletwa kwako na"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Ghairi",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Inafungua picha…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Hakuna uso uliopatikana. Jaribu kukuza au uchague picha nyingine.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Picha hii haikuweza kufunguliwa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
       "review": "reviewed"
     },
     "still.permission.close": {

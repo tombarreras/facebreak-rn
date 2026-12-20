@@ -6,6 +6,31 @@
     "folder": "values-ca"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versió {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Anàlisi no disponible",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Selecciona imatge de la galeria",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Selecciona imatge de la galeria"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Càmera en directe",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Compartir resultats",
@@ -53,6 +84,12 @@
           "No s'ha detectat càmera"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Càmera no disponible",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Edat",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Enrere",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "D'acord",
       "origin": "native",
@@ -197,6 +240,60 @@
           "D'acord"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Torna-ho a provar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak no s'ha pogut iniciar. Tanca l'aplicació i torna-la a obrir.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Una suposició a partir d'una cara, no una prova d'ADN.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Només per divertir-se! FaceBreak té una confiança sorprenent i no és gens científic.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Versió gratuïta. Obre Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Compra de Premium pendent. Obre Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Versió Premium. Obre Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Càmera posterior",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Càmera frontal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Canvia la vista de la càmera",
@@ -210,6 +307,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Components de codi obert",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Crèdits",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versió {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Mostra el codi font",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "No s'ha detectat cap cara",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "L'accés a la càmera està desactivat, així que l'anàlisi en directe no pot funcionar. Per activar-lo, permet l'accés a la càmera per a FaceBreak a Configuració.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "L'accés a la càmera està desactivat, així que l'anàlisi en directe no pot funcionar. Per activar-lo, permet l'accés a la càmera per a FaceBreak a Configuració. Encara pots analitzar fotos de la teva galeria.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Obre la configuració",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Torna a preguntar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "L'accés a la càmera està desactivat, així que l'anàlisi en directe no pot funcionar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "L'accés a la càmera està desactivat, així que l'anàlisi en directe no pot funcionar. Encara pots analitzar fotos de la teva galeria.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Encara pots analitzar fotos de la teva galeria.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak fa servir la càmera per analitzar cares en directe. L'anàlisi es fa en aquest dispositiu: les imatges mai no es pugen ni es desen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Continua",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Accés a la càmera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak fa servir la càmera per analitzar cares en directe en aquest dispositiu. Les imatges mai no surten del telèfon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Obre la llista de classificadors",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Classificador",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Enrere",
       "origin": "native",
@@ -221,6 +440,18 @@
           "Enrere"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Millora la teva versió i desbloqueja dos classificadors extra fenomenals: Ascendència i Defectes de caràcter!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Et esperen grans coses tan bon punt es completi el pagament o l'aprovació!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Ets un client de primera, el millor del millor del millor! Del millor!",
@@ -234,6 +465,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "S'està connectant amb la botiga…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "La teva compra està esperant el pagament o l'aprovació.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Ja tens Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "La botiga no està disponible ara mateix.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium ja no està actiu en aquest compte de la botiga.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium ja no està actiu en aquest compte de la botiga, així que FaceBreak ha canviat a {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Ja tens Premium i s'ha restaurat.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Compra cancel·lada.",
       "origin": "native",
@@ -245,6 +518,55 @@
           "Compra cancel·lada."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "El pagament no s'ha completat. Revisa el mètode de pagament a la botiga i torna-ho a provar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "No s'ha pogut completar la compra. Torna-ho a provar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "La teva compra està pendent. Es completarà quan es confirmi el pagament o l'aprovació.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Benvingut a Premium! Ascendència i Defectes de caràcter ja estan desbloquejats.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Les compres no estan disponibles en aquest dispositiu ara mateix. Torna-ho a provar més tard.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "No s'ha pogut verificar la compra. Prova de restaurar les compres o contacta amb el suport a través de la botiga.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "La teva compra pendent de Premium no s'ha completat.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "No disponible",
@@ -258,6 +580,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Desbloqueja els classificadors Ascendència i Defectes de caràcter. Una sola compra, per sempre.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Compra Premium!",
       "origin": "native",
@@ -269,6 +604,36 @@
           "Compra Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Restaura les compres",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "S'ha restaurat la teva compra de Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "No s'ha trobat cap compra anterior de Premium per al compte amb què has iniciat la sessió a la botiga.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "No s'ha pogut connectar amb la botiga. Torna-ho a provar més tard.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "S'estan comprovant les teves compres…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Estàs utilitzant la versió gratuïta",
@@ -305,6 +670,109 @@
           "Estàs utilitzant la versió Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Preguntes sobre privadesa: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Contacte",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "La xarxa només s'utilitza per al servei de compra i restauració de la teva botiga d'aplicacions (Google Play o App Store), que gestiona la botiga segons la seva pròpia política de privadesa. Les sol·licituds de valoració les mostra la botiga o el sistema.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Ús de la xarxa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak no conté publicitat, analítiques ni seguiment. No recull ni ven cap dada sobre tu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Sense anuncis, analítiques ni seguiment",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analitza les cares al teu dispositiu. Les fotos, els fotogrames de la càmera i els resultats mai no surten del dispositiu, tret que decideixis compartir un resultat. Quan comparteixes, tries l'aplicació que rep la imatge.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Les teves fotos es queden al teu dispositiu",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "La càmera només s'utilitza per classificar cares al teu dispositiu. Les fotos es trien amb el selector de fotos del sistema, que només dona a FaceBreak la foto que tries; FaceBreak no demana accés a la teva fototeca.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Permisos",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "La teva configuració, l'últim classificador que vas triar, quan l'aplicació va demanar una valoració per última vegada, el teu estat Premium i imatges temporals que s'eliminen automàticament. Si desinstal·les FaceBreak, s'elimina tot.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Què es desa al teu dispositiu",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Avís de privadesa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Aquesta traducció s'ofereix per comoditat. Si difereix de l'avís en anglès, preval l'avís en anglès.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Última actualització: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Mostra en línia",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Edat aparent: {age} anys ({min} a {max})",
@@ -562,7 +1030,8 @@
         "text": [
           "Adorable"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.character_adorable_masculine": {
       "value": "Adorable",
@@ -574,7 +1043,8 @@
         "text": [
           "Adorable"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.character_angelic_feminine": {
       "value": "Angèlica",
@@ -718,7 +1188,8 @@
         "text": [
           "Honest"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.character_kind_feminine": {
       "value": "Amable",
@@ -1390,7 +1861,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Pera",
@@ -3190,7 +3662,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Bob Afro",
@@ -3238,7 +3711,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3724,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob amb rínxol",
@@ -3586,7 +4061,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4074,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Coletes",
@@ -3622,7 +4099,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Bob Pixie",
@@ -3646,7 +4124,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4137,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Rapats o calbs",
@@ -3886,7 +4366,8 @@
         "text": [
           "Acne"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.physicalfeature_baseball_cap": {
       "value": "Gorra de beisbol",
@@ -3922,7 +4403,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Clar",
@@ -4212,6 +4694,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Quant a FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Introdueix un nombre enter de segons de l'1 al 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Nombre de segons dedicats a analitzar el vídeo en directe de la cara. Nombres grans donen resultats més estables, mentre que nombres petits donen resultats que s'actualitzen més freqüentment.",
       "origin": "native",
@@ -4236,6 +4730,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# segon} many {# segons} other {# segons}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Color del rectangle que envolta la cara",
       "origin": "native",
@@ -4259,6 +4759,12 @@
           "Color del rectangle"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Introdueix un nombre de l'1 al 20, amb un decimal com a màxim.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Amplada de la línia del rectangle que envolta la cara",
@@ -4366,7 +4872,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Vermell",
@@ -4390,7 +4897,8 @@
         "text": [
           "Transparent"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.white": {
       "value": "Blanc",
@@ -4415,6 +4923,18 @@
           "Groc"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Cancel·la",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "D'acord",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.fontColor.summary": {
       "value": "Color de la font utilitzada per a l'anàlisi impressionant de la cara per la intel·ligència artificial",
@@ -4524,6 +5044,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Quant a",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Detecció de cares",
       "origin": "native",
@@ -4632,6 +5158,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Configuració",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Lent però ultra precís",
       "origin": "native",
@@ -4680,6 +5212,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Avís de privadesa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Configuració",
       "origin": "native",
@@ -4727,6 +5265,30 @@
           "predicció a càrrec de"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Cancel·la",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "S'està obrint la foto…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "No s'ha trobat cap cara. Prova d'ampliar la imatge o tria una altra foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "No s'ha pogut obrir aquesta imatge.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

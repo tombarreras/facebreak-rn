@@ -7,7 +7,8 @@ import { join, resolve } from 'node:path';
 import { parseAllDocuments } from 'yaml';
 
 import type { ReferenceFile } from '@facebreak/core';
-import { MESSAGE_TABLES } from '@facebreak/core';
+import type { MessageKey } from '@facebreak/core';
+import { EN, formatPercent, MESSAGE_TABLES, pseudoLocalize } from '@facebreak/core';
 
 import type { ExpectedLines } from '../../scripts/golden/e2e-lines.ts';
 import { expectedLinesText } from '../../scripts/golden/e2e-lines.ts';
@@ -202,9 +203,11 @@ describe('e2e/flows', () => {
       'live-permission.yaml',
       'locale-arabic.yaml',
       'locale-hebrew-per-app.yaml',
+      'locale-italian-gender.yaml',
       'locale-japanese.yaml',
       'locale-korean-share-failure.yaml',
       'locale-portuguese-permission.yaml',
+      'locale-pseudo.yaml',
       'missing-fixture.yaml',
       'premium-first-launch.yaml',
       'premium-locked-classifier.yaml',
@@ -1035,9 +1038,21 @@ describe('008 locale flows', () => {
   it('locale-arabic.yaml launches ar-SA, asserts rtl diagnostics, the mirrored layout, the computed line and the ar table', () => {
     const steps = stepsOf('locale-arabic.yaml');
     const ar = MESSAGE_TABLES.ar;
-    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([['ar-SA', expected.locales.ar?.age?.fixture]]);
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([
+      ['ar-SA', expected.locales.ar?.age?.fixture],
+      ['ar-SA', expected.locales.ar?.emotions?.fixture],
+    ]);
     expect(textsFor(steps, 'locale-info')[0]).toContain('locale=ar dir=rtl');
-    expect(textsFor(steps, 'live-result')[0]).toContain(expected.locales.ar?.age?.line.text ?? '(missing)');
+    const results = textsFor(steps, 'live-result');
+    expect(results[0]).toContain(expected.locales.ar?.age?.line.text ?? '(missing)');
+    // T123: the Emotions line with the ar CLDR percent pattern (Latin digits, LRM around the sign).
+    expect(results[1]).toContain(expected.locales.ar?.emotions?.line.text ?? '(missing)');
+    expect(results[1]).toContain(`(d+${formatPercent(0.5, 'ar').replace(/\d+/, '')})`);
+    // T123: the picker is opened and lists an Arabic option; Emotions is selected after the second launch.
+    const taps = tapped(steps);
+    expect(taps.filter((id) => id === 'classifier-picker')).toHaveLength(2);
+    expect(textsFor(steps, 'classifier-option-emotions')).toEqual([`.*${ar['classifier.emotions'] ?? '(missing)'}.*`]);
+    expect(taps.at(-1)).toBe('classifier-option-emotions');
     expect(textsFor(steps, 'classifier-picker')[0]).toContain(ar['classifier.age'] ?? '(missing)');
     expect(textsFor(steps, 'premium-status-free')[0]).toContain(ar['premium.status.free'] ?? '(missing)');
     expect(textsFor(steps, 'settings-group-display')).toEqual([ar['settings.group.display']]);
@@ -1048,6 +1063,8 @@ describe('008 locale flows', () => {
     expect(rightOf).toEqual([
       ['premium-indicator', 'settings-button'],
       ['bar-gallery', 'bar-take-picture'],
+      // T123: the result line is right-aligned (right of the gear, which RTL puts at the left edge).
+      ['live-result', 'settings-button'],
     ]);
   });
 
@@ -1071,6 +1088,45 @@ describe('008 locale flows', () => {
     expect(textsFor(steps, 'premium-purchase')[0]).toContain(ja['premium.purchase'] ?? '(missing)');
     expect(textsFor(steps, 'settings-group-display')).toEqual([ja['settings.group.display']]);
     expect(textsFor(steps, 'settings-group-prediction')).toEqual([ja['settings.group.prediction']]);
+  });
+
+  it('locale-italian-gender.yaml launches it on the clear-Female fixture and asserts the feminine Emotions line (T113, T116, US6 AC1)', () => {
+    const steps = stepsOf('locale-italian-gender.yaml');
+    const lines = expected.locales.it;
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([['it', lines?.emotions?.fixture]]);
+    expect(lines?.emotions?.fixture).toBe(expected.spanish.female.fixture);
+    expect(textsFor(steps, 'locale-info')[0]).toContain('locale=it dir=ltr gendered=true');
+    expect(tapped(steps)).toContain('classifier-option-emotions');
+    const result = textsFor(steps, 'live-result')[0] ?? '';
+    expect(result).toContain(lines?.emotions?.line.text ?? '(missing)');
+    // The it percent pattern "#,##0%": no space before the sign.
+    expect(result).toContain('(d+%)');
+    expect(textsFor(steps, 'classifier-picker')[0]).toContain(MESSAGE_TABLES.it['classifier.emotions'] ?? '(missing)');
+  });
+
+  it('locale-pseudo.yaml launches en-XA and asserts the full bracketed pseudo text on the live screen, picker, Premium and Settings (T103, T110, FR-033)', () => {
+    const steps = stepsOf('locale-pseudo.yaml');
+    const pseudo = (key: MessageKey) => pseudoLocalize(EN(key), 'accented');
+    const parity = expected.classifiers.age;
+    expect(launches(steps).map((l) => [l.arguments?.locale, l.arguments?.fixture])).toEqual([['en-XA', parity && 'fixture' in parity ? parity.fixture : '(missing)']]);
+    expect(textsFor(steps, 'locale-info')[0]).toContain('locale=en-XA dir=ltr');
+    const results = textsFor(steps, 'live-result');
+    expect(results[0]).toContain(pseudo('result.age.single').replace('{age}', '100'));
+    // Emotions after the picker: the en percent format en-XA uses (formatLocale en).
+    expect(results[1]).toContain('] (d+%)');
+    const contains = (id: string, key: MessageKey) => expect(textsFor(steps, id)[0]).toContain(pseudo(key));
+    contains('classifier-picker', 'classifier.age');
+    contains('bar-gallery', 'bar.gallery');
+    contains('bar-take-picture', 'bar.takePicture');
+    contains('classifier-option-emotions', 'classifier.emotions');
+    contains('premium-status-free', 'premium.status.free');
+    contains('premium-purchase', 'premium.purchase');
+    contains('premium-restore', 'premium.restore');
+    contains('settings-group-display', 'settings.group.display');
+    // Every asserted pseudo text keeps its closing bracket (SC-007, A-17).
+    for (const key of ['bar.gallery', 'premium.restore', 'settings.group.display'] as const) expect(pseudo(key).endsWith(']')).toBe(true);
+    const shots = steps.flatMap((s) => (typeof s.takeScreenshot === 'string' ? [s.takeScreenshot] : []));
+    expect(shots).toEqual(['locale-pseudo-live', 'locale-pseudo-picker', 'locale-pseudo-premium', 'locale-pseudo-end']);
   });
 
   it('locale-hebrew-per-app.yaml sets the per-app language outside the app and launches with no locale (T093, T097)', () => {

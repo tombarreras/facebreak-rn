@@ -48,6 +48,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncE
 import { AppState } from 'react-native';
 
 import type { PermissionAdapter } from '../../adapters/camera/permissions';
+import { logDeveloperDetail } from '../../adapters/dev-log';
 import type { AppServices, LoadedModel, ModelCache } from '../app-services';
 import { createAppServices } from '../app-services';
 import type { ShareEnvironment } from '../share/share-environment';
@@ -352,7 +353,11 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
       lastAnswer.current = granted ? 'granted' : 'refused';
       dispatch({ type: 'permission-answered', permission: mapPermission(env.permissions.status(), true, lastAnswer.current) });
     };
-    env.permissions.request().then(answered, () => answered(false));
+    env.permissions.request().then(answered, (error: unknown) => {
+      // 008 FR-024: the user sees the denied screen; the detail goes to the local log only.
+      logDeveloperDetail('permission', error);
+      answered(false);
+    });
   }, [state.requesting, env]);
 
   // --- lifecycle (FR-005, FR-036) -------------------------------------------------------------
@@ -426,7 +431,10 @@ export function useLiveSession(env: LiveEnvironment, focused: boolean): LiveSess
       else dispatch({ type: 'source-error', error });
     };
     const offErrors = next.onError(onFailure);
-    next.start().catch((error: unknown) => onFailure(toSourceError(error)));
+    next.start().catch((error: unknown) => {
+      logDeveloperDetail('camera', error);
+      onFailure(toSourceError(error));
+    });
     return () => {
       stopped = true;
       offFrames();

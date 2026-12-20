@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "lt",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Šiaurės Amerika (37 %)",
+        "Centrinė ir Pietų Amerika (17 %)",
+        "Šiaurės Afrika ir Vidurio Rytai (14 %)",
+        "Pietryčių Azija (Vietnamas, Kambodža, Tailandas, Indonezija) (12 %)",
+        "Šiaurės Indija (11 %)",
+        "Pietų Europa (Ispanija, Italija, Graikija ir Balkanai) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Atrodo, kad amžius: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Miela (88 %)",
+        "Maloni (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Mielas (88 %)",
+        "Malonus (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angeliška (68 %)",
+        "Aistringa (22 %)",
+        "Laisva Dvasia (6 %)",
+        "Miela (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angeliškas (68 %)",
+        "Aistringas (22 %)",
+        "Laisvas Dvasia (6 %)",
+        "Mielas (5 %)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Nežinoma"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtuojanti (29 %)",
+        "Melodramatiška (19 %)",
+        "Tingėjanti (16 %)",
+        "Vangi (15 %)",
+        "Laukine (8 %)",
+        "Išdidi (7 %)",
+        "Sugedusi (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtuojantis (29 %)",
+        "Melodramatiškas (19 %)",
+        "Tingus (16 %)",
+        "Vangus (15 %)",
+        "Laukinis (8 %)",
+        "Išdidus (7 %)",
+        "Sugedęs (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Sumišusi (55 %)",
+        "Nepasitikinti (35 %)",
+        "Laukine (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Sumišęs (55 %)",
+        "Nepasitikintis (35 %)",
+        "Laukinis (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Nežinoma"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Pikta (84 %)",
+        "Išsigandusi (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Piktas (84 %)",
+        "Išsigandęs (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Pikta (56 %)",
+        "Išsigandusi (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Piktas (56 %)",
+        "Išsigandęs (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Nežinoma"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Mėlynos-Žalios (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Širdis (25 %)",
+        "Šiek tiek: Ovalas, Kvadratas, Ilgas, Deimantas (17 %/16 %/14 %/13 %)",
+        "",
+        "Skirtinga: Apvalus, Kriaušė (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Moteris (95 %)",
+        "Vyras (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nėra plaukų"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Laisvai Garbanotas Afro (82 % Afro / 18 % Garbanoti)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Stori Antakiai (66 %)"
+      ]
+    }
+  ]
+}

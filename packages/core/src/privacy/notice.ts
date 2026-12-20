@@ -38,6 +38,11 @@ export interface RenderedPrivacySection {
 }
 
 /** Substitutes `{email}`, `{url}` and `{date}` into a notice text. */
+/** The privacy placeholders as message params (008 FR-015: substituted by the message format). */
+export function privacyParams(config: PrivacyConfig): { readonly email: string; readonly url: string; readonly date: string } {
+  return { email: config.contactEmail, url: config.policyUrl, date: PRIVACY_NOTICE_UPDATED };
+}
+
 export function fillPrivacyText(text: string, config: PrivacyConfig): string {
   return text.replaceAll('{email}', config.contactEmail).replaceAll('{url}', config.policyUrl).replaceAll('{date}', PRIVACY_NOTICE_UPDATED);
 }
@@ -46,7 +51,7 @@ export function fillPrivacyText(text: string, config: PrivacyConfig): string {
 export function renderPrivacyNotice(messages: Messages, config: PrivacyConfig): readonly RenderedPrivacySection[] {
   return PRIVACY_NOTICE.map((section) => ({
     id: section.id,
-    heading: fillPrivacyText(messages(section.heading), config),
-    body: section.body.map((key) => fillPrivacyText(messages(key), config)),
+    heading: messages(section.heading, privacyParams(config)),
+    body: section.body.map((key) => messages(key, privacyParams(config))),
   }));
 }

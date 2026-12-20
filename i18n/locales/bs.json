@@ -6,6 +6,31 @@
     "folder": "values-bs"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Verzija {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiza nije dostupna",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Odaberi sliku iz galerije",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Odaberi sliku iz galerije"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kamera uživo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Podijeli rezultate",
@@ -53,6 +84,12 @@
           "Kamera nije pronađena"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nije dostupna",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Dob",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Nazad",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Pokušaj ponovo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak se nije mogao pokrenuti. Zatvorite aplikaciju i ponovo je otvorite.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Nagađanje na osnovu lica, a ne DNK test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Samo za zabavu! FaceBreak je zapanjujuće samouvjeren i nimalo naučan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Besplatna verzija. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Kupovina Premiuma na čekanju. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium verzija. Otvori Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Zadnja kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Prednja kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Promijeni pogled kamere",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Komponente otvorenog koda",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Zasluge",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Verzija {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Prikaži izvor",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Lice nije prepoznato",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. Da biste je uključili, dozvolite aplikaciji FaceBreak pristup kameri u Postavkama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. Da biste je uključili, dozvolite aplikaciji FaceBreak pristup kameri u Postavkama. I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Otvori postavke",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Pitaj ponovo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Pristup kameri je isključen, pa analiza uživo ne može raditi. I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "I dalje možete analizirati fotografije iz galerije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak koristi vašu kameru za analizu lica uživo. Analiza se odvija na ovom uređaju: slike se nikada ne otpremaju niti pohranjuju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Nastavi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Pristup kameri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak koristi kameru za analizu lica uživo na ovom uređaju. Slike nikada ne napuštaju vaš telefon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Otvara listu klasifikatora",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikator",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Nazad",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Nazad"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Nadogradite i otključajte dva fenomenalna dodatna klasifikatora: Porijeklo i Mane karaktera!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Sjajne stvari vas čekaju čim vaša uplata ili odobrenje prođe!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Vi ste elitni klijent, najbolji od najboljih od najboljih! Od najboljih!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Povezivanje s trgovinom…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Vaša kupovina čeka uplatu ili odobrenje.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Već imate Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Trgovina trenutno nije dostupna.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium više nije aktivan na ovom računu trgovine.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium više nije aktivan na ovom računu trgovine, pa je FaceBreak prešao na {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Već posjedujete Premium i vraćen je.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Kupovina otkazana.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Kupovina otkazana."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Uplata nije prošla. Provjerite način plaćanja u trgovini, a zatim pokušajte ponovo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Kupovinu nije bilo moguće završiti. Pokušajte ponovo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Vaša kupovina je na čekanju. Završit će se čim uplata ili odobrenje prođe.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Dobro došli u Premium! Porijeklo i Mane karaktera su sada otključani.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Kupovine trenutno nisu dostupne na ovom uređaju. Pokušajte ponovo kasnije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Kupovinu nije bilo moguće potvrditi. Pokušajte s Vrati kupovine ili kontaktirajte podršku putem trgovine.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Vaša kupovina Premiuma na čekanju nije uspjela.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Nije dostupno",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Otključava klasifikatore Porijeklo i Mane karaktera. Jedna kupovina, zauvijek vaša.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Kupite Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Kupite Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Vrati kupovine",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Vaša kupovina Premiuma je vraćena.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Za račun prijavljen u trgovinu nije pronađena nijedna ranija kupovina Premiuma.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Trgovina nije dostupna. Pokušajte ponovo kasnije.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Provjera vaših kupovina…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Koristite besplatnu verziju",
@@ -305,6 +671,109 @@
           "Koristite Premium verziju"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pitanja o privatnosti: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mrežu koristi samo usluga kupovine i vraćanja vaše trgovine aplikacija (Google Play ili App Store), kojom upravlja trgovina prema vlastitoj politici privatnosti. Zahtjeve za recenziju prikazuje trgovina ili sistem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Korištenje mreže",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ne sadrži oglase, analitiku ni praćenje. Ne prikuplja niti prodaje nikakve podatke o vama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Bez oglasa, analitike i praćenja",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizira lica na vašem uređaju. Fotografije, kadrovi kamere i rezultati nikada ne napuštaju vaš uređaj, osim ako ne odlučite podijeliti rezultat. Pri dijeljenju sami birate aplikaciju koja prima sliku.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Vaše fotografije ostaju na vašem uređaju",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera se koristi samo za klasifikaciju lica na vašem uređaju. Fotografije se biraju sistemskim alatom za odabir fotografija, koji aplikaciji FaceBreak daje samo odabranu fotografiju; FaceBreak ne traži pristup vašoj biblioteci fotografija.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Dozvole",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Vaše postavke, posljednji odabrani klasifikator, kada je aplikacija posljednji put zatražila recenziju, vaš Premium status i privremene slike koje se automatski brišu. Deinstaliranjem aplikacije FaceBreak sve se uklanja.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Šta se pohranjuje na vašem uređaju",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Obavještenje o privatnosti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Ovaj prijevod je pružen radi praktičnosti. Ako se razlikuje od obavještenja na engleskom, važi obavještenje na engleskom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Posljednje ažuriranje: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Prikaži online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Izgledna dob: {age} godine ({min} do {max})",
@@ -3190,7 +3659,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3672,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3685,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3698,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3711,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3724,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob s kovrčom",
@@ -3586,7 +4061,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4074,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Repovi",
@@ -3622,7 +4099,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4112,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4125,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4138,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Ošišan ili ćelav",
@@ -3922,7 +4403,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Čisto",
@@ -4212,6 +4694,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "O aplikaciji FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Unesite cijeli broj sekundi od 1 do 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Broj sekundi za analizu uživo videa lica. Veći brojevi daju stabilnije rezultate, dok manji brojevi daju rezultate koji se češće ažuriraju.",
       "origin": "native",
@@ -4236,6 +4730,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekunda} few {# sekunde} other {# sekundi}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Boja pravokutnika oko lica",
       "origin": "native",
@@ -4259,6 +4759,12 @@
           "Boja pravokutnika"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Unesite broj od 1 do 20 s najviše jednim decimalnim mjestom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Širina linije pravokutnika oko lica",
@@ -4366,7 +4872,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Crvena",
@@ -4415,6 +4922,19 @@
           "Žuta"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Otkaži",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Boja fonta za nevjerojatnu analizu umjetne inteligencije lica",
@@ -4524,6 +5044,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "O aplikaciji",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Detekcija Lica",
       "origin": "native",
@@ -4570,7 +5096,8 @@
         "text": [
           "Premium Status"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.group.privacy": {
       "value": "Privatnost",
@@ -4632,6 +5159,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Postavke",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Sporo, ali super tačno",
       "origin": "native",
@@ -4680,6 +5213,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Obavještenje o privatnosti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Postavke",
       "origin": "native",
@@ -4727,6 +5266,30 @@
           "predikcija donijeta vama od"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Otkaži",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Otvaranje fotografije…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Lice nije pronađeno. Pokušajte uvećati prikaz ili odaberite drugu fotografiju.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Ovu sliku nije moguće otvoriti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

@@ -6,6 +6,31 @@
     "folder": "values-no"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versjon {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analysen er ikke tilgjengelig",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Velg bilde fra galleriet",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Velg bilde fra galleriet"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Direktekamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Del resultater",
@@ -54,6 +85,12 @@
         ]
       }
     },
+    "camera.unavailable": {
+      "value": "Kameraet er ikke tilgjengelig",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "classifier.age": {
       "value": "Alder",
       "origin": "native",
@@ -76,7 +113,8 @@
         "text": [
           "Ancestry"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "classifier.character": {
       "value": "Karakter",
@@ -186,6 +224,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Tilbake",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +240,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Prøv igjen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak kunne ikke starte. Lukk appen og åpne den igjen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "En gjetning ut fra et ansikt, ikke en DNA-test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Bare for moro skyld! FaceBreak er forbløffende selvsikker og ikke det minste vitenskapelig.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Gratisversjon. Åpne Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium-kjøp venter. Åpne Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premiumversjon. Åpne Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Bakkamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Frontkamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Bytt kameravisning",
@@ -210,6 +309,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Komponenter med åpen kildekode",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Takk til",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versjon {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Vis kildekode",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Ingen ansikt oppdaget",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Kameratilgang er slått av, så direkteanalysen kan ikke kjøre. For å slå den på, gi FaceBreak kameratilgang i Innstillinger.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Kameratilgang er slått av, så direkteanalysen kan ikke kjøre. For å slå den på, gi FaceBreak kameratilgang i Innstillinger. Du kan fortsatt analysere bilder fra galleriet ditt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Åpne innstillinger",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Spør igjen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Kameratilgang er slått av, så direkteanalysen kan ikke kjøre.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Kameratilgang er slått av, så direkteanalysen kan ikke kjøre. Du kan fortsatt analysere bilder fra galleriet ditt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Du kan fortsatt analysere bilder fra galleriet ditt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak bruker kameraet til å analysere ansikter direkte. Analysen skjer på denne enheten: bilder blir aldri lastet opp eller lagret.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Fortsett",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Kameratilgang",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak bruker kameraet til å analysere ansikter direkte på denne enheten. Bilder forlater aldri telefonen din.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Åpner listen over klassifiserere",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klassifiserer",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Tilbake",
       "origin": "native",
@@ -221,6 +442,18 @@
           "Tilbake"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Oppgrader og lås opp to fenomenale ekstra klassifiserere: Ancestry og Karakterfeil!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Flotte ting venter på deg så snart betalingen eller godkjenningen går gjennom!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Du er en elitepatron, den beste av de beste! Av de beste!",
@@ -234,6 +467,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Kobler til butikken…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Kjøpet ditt venter på betaling eller godkjenning.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Du har allerede Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Butikken er ikke tilgjengelig akkurat nå.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium er ikke lenger aktivt på denne butikkontoen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium er ikke lenger aktivt på denne butikkontoen, så FaceBreak byttet til {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Du eier allerede Premium, og det er gjenopprettet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Kjøpet er kansellert.",
       "origin": "native",
@@ -245,6 +520,55 @@
           "Kjøpet er kansellert."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Betalingen gikk ikke gjennom. Sjekk betalingsmåten i butikken, og prøv igjen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Kjøpet kunne ikke fullføres. Prøv igjen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Kjøpet ditt venter. Det fullføres så snart betalingen eller godkjenningen går gjennom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Velkommen til Premium! Ancestry og Karakterfeil er nå låst opp.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Kjøp er ikke tilgjengelige på denne enheten akkurat nå. Prøv igjen senere.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Kjøpet kunne ikke bekreftes. Prøv Gjenopprett kjøp, eller kontakt brukerstøtte via butikken.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Det ventende Premium-kjøpet ditt gikk ikke gjennom.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Utilgjengelig",
@@ -258,6 +582,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Låser opp klassifisererne Ancestry og Karakterfeil. Ett kjøp, ditt for alltid.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Kjøp Premium!",
       "origin": "native",
@@ -269,6 +606,36 @@
           "Kjøp Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Gjenopprett kjøp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Premium-kjøpet ditt er gjenopprettet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Fant ikke noe tidligere Premium-kjøp for kontoen som er logget på butikken.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Fikk ikke kontakt med butikken. Prøv igjen senere.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Sjekker kjøpene dine…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Du bruker gratisversjonen",
@@ -305,6 +672,109 @@
           "Du bruker premiumversjonen"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Spørsmål om personvern: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Nettverket brukes bare av kjøps- og gjenopprettingstjenesten i appbutikken din (Google Play eller App Store), som butikken håndterer etter sin egen personvernerklæring. Forespørsler om vurdering vises av butikken eller systemet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Nettverksbruk",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak inneholder ingen reklame, ingen analyse og ingen sporing. Appen samler ikke inn eller selger data om deg.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Ingen reklame, analyse eller sporing",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analyserer ansikter på enheten din. Bilder, kamerabilder og resultater forlater aldri enheten din, med mindre du velger å dele et resultat. Når du deler, velger du appen som mottar bildet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Bildene dine blir på enheten din",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kameraet brukes bare til å klassifisere ansikter på enheten din. Bilder velges med systemets bildevelger, som bare gir FaceBreak bildet du velger; FaceBreak ber ikke om tilgang til bildebiblioteket ditt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Tillatelser",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Innstillingene dine, den sist valgte klassifisereren, når appen sist ba om en vurdering, Premium-statusen din og midlertidige bilder som slettes automatisk. Hvis du avinstallerer FaceBreak, fjernes alt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Hva som lagres på enheten din",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Personvernerklæring",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Denne oversettelsen er gitt for enkelhets skyld. Hvis den avviker fra den engelske erklæringen, gjelder den engelske erklæringen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Sist oppdatert {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Vis på nett",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Tilsynelatende alder: {age} år ({min} til {max})",
@@ -394,7 +864,8 @@
         "text": [
           "England"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_ireland": {
       "value": "Irland, Skottland og Wales",
@@ -466,7 +937,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Skandinavia",
@@ -1390,7 +1862,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Pære",
@@ -2386,7 +2859,8 @@
         "text": [
           "Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.haircolor_blue": {
       "value": "Blå",
@@ -2869,16 +3343,15 @@
       }
     },
     "result.haircolor_medium_blond": {
-      "value": "Medium Blond",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_medium_blond"
-        ],
+      "value": "Middels blond",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Medium Blond"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.haircolor_midnight_blue": {
       "value": "Midnatt Blå",
@@ -3190,7 +3663,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3676,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3689,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3702,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3715,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3728,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob med Krøll",
@@ -3505,16 +3984,15 @@
       }
     },
     "result.hairstyle_medium_bob": {
-      "value": "Medium Bob",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_medium_bob"
-        ],
+      "value": "Middels bob",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Medium Bob"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.hairstyle_medium_length_afro": {
       "value": "Mellomlang Afro",
@@ -3586,7 +4064,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4077,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Musefletter",
@@ -3622,7 +4102,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4115,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4128,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4141,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Barbert eller Tynn",
@@ -3922,7 +4406,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Klar",
@@ -4212,6 +4697,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Om FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Skriv inn et helt antall sekunder fra 1 til 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Antall sekunder brukt på å analysere live video av ansiktet. Større tall gir mer stabile resultater, mens mindre tall gir resultater som oppdateres oftere.",
       "origin": "native",
@@ -4236,6 +4733,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekund} other {# sekunder}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Farge på rektangelet rundt ansiktet",
       "origin": "native",
@@ -4259,6 +4762,12 @@
           "Rektangel farge"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Skriv inn et tall fra 1 til 20, med høyst én desimal.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Linje bredde på rektangelet rundt ansiktet",
@@ -4318,7 +4827,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.darkGray": {
       "value": "Mørk grå",
@@ -4366,7 +4876,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Rød",
@@ -4416,6 +4927,19 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Avbryt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "settings.fontColor.summary": {
       "value": "Fontfarge brukt for kunstig intelligens sin fantastiske analyse av ansiktet",
       "origin": "native",
@@ -4462,7 +4986,8 @@
         "text": [
           "Medium"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.fontSize.small": {
       "value": "Liten",
@@ -4524,6 +5049,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Om",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Ansiktsgjenkjenning",
       "origin": "native",
@@ -4570,7 +5101,8 @@
         "text": [
           "Premium Status"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.group.privacy": {
       "value": "Personvern",
@@ -4632,6 +5164,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Innstillinger",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Langsom men presis",
       "origin": "native",
@@ -4680,6 +5218,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Personvernerklæring",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Innstillinger",
       "origin": "native",
@@ -4727,6 +5271,30 @@
           "prediksjon levert av"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Avbryt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Åpner bildet…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Fant ikke noe ansikt. Prøv å zoome inn, eller velg et annet bilde.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Kunne ikke åpne dette bildet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

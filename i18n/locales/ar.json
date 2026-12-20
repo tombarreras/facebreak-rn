@@ -6,6 +6,31 @@
     "folder": "values-ar"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "الإصدار {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "التحليل غير متاح",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "اختر صورة من المعرض",
       "origin": "native",
@@ -17,6 +42,12 @@
           "اختر صورة من المعرض"
         ]
       }
+    },
+    "bar.live": {
+      "value": "الكاميرا المباشرة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "مشاركة النتائج",
@@ -53,6 +84,12 @@
           "لم يتم الكشف عن كاميرا"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "الكاميرا غير متاحة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "العمر",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "عودة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "موافق",
       "origin": "native",
@@ -197,6 +240,60 @@
           "موافق"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "حاول مرة أخرى",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "تعذّر تشغيل FaceBreak. أغلق التطبيق ثم افتحه مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "تخمين من الوجه، وليس اختبار حمض نووي.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "للتسلية فقط! FaceBreak واثق من نفسه بشكل مذهل وليس علميًا على الإطلاق.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "النسخة المجانية. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "شراء النسخة المميزة معلّق. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "النسخة المميزة. فتح النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "الكاميرا الخلفية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "الكاميرا الأمامية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "تبديل عرض الكاميرا",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "مكونات مفتوحة المصدر",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "شكر وتقدير",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "الإصدار {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "عرض المصدر",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "لم يتم اكتشاف أي وجه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لتشغيله، اسمح لـ FaceBreak بالوصول إلى الكاميرا من الإعدادات.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لتشغيله، اسمح لـ FaceBreak بالوصول إلى الكاميرا من الإعدادات. لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "فتح الإعدادات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "اسأل مرة أخرى",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "الوصول إلى الكاميرا متوقف، لذا لا يمكن إجراء التحليل المباشر. لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "لا يزال بإمكانك تحليل الصور من المعرض.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "يستخدم FaceBreak الكاميرا لتحليل الوجوه مباشرةً. يتم التحليل على هذا الجهاز: لا يتم رفع الصور أو حفظها أبدًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "متابعة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "الوصول إلى الكاميرا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "يستخدم FaceBreak الكاميرا لتحليل الوجوه مباشرةً على هذا الجهاز. لا تغادر الصور هاتفك أبدًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "يفتح قائمة المصنِّفات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "المصنِّف",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "مميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}، مميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "عودة",
       "origin": "native",
@@ -221,6 +438,18 @@
           "عودة"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "قم بالترقية لفتح مصنِّفين إضافيين رائعين: الأصل وعيوب الشخصية!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "أشياء رائعة بانتظارك بمجرد اكتمال الدفع أو الموافقة!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "أنت عميل مميز، الأفضل من الأفضل! الأفضل!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "جارٍ الاتصال بالمتجر…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "عملية الشراء بانتظار الدفع أو الموافقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "لديك النسخة المميزة بالفعل.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "المتجر غير متاح الآن.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "لم تعد النسخة المميزة نشطة على حساب المتجر هذا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "لم تعد النسخة المميزة نشطة على حساب المتجر هذا، لذا انتقل FaceBreak إلى {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "أنت تملك النسخة المميزة بالفعل، وقد تمت استعادتها.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "تم إلغاء عملية الشراء.",
       "origin": "native",
@@ -245,6 +516,55 @@
           "تم إلغاء عملية الشراء."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "لم يتم الدفع. تحقّق من طريقة الدفع في المتجر، ثم حاول مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "تعذّر إكمال عملية الشراء. يُرجى المحاولة مرة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "عملية الشراء معلّقة. ستكتمل بمجرد اكتمال الدفع أو الموافقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "مرحبًا بك في النسخة المميزة! أصبح الأصل وعيوب الشخصية متاحين الآن.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "عمليات الشراء غير متاحة على هذا الجهاز الآن. يُرجى المحاولة لاحقًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "تعذّر التحقق من عملية الشراء. جرّب استعادة المشتريات أو تواصل مع الدعم عبر المتجر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "لم تكتمل عملية شراء النسخة المميزة المعلّقة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "غير متوفر",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "يفتح مصنِّفَي الأصل وعيوب الشخصية. عملية شراء واحدة، لك إلى الأبد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak المميز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "اشترِ النسخة المميزة!",
       "origin": "native",
@@ -269,6 +601,36 @@
           "اشترِ النسخة المميزة!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "استعادة المشتريات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "تمت استعادة شرائك للنسخة المميزة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "لم يتم العثور على عملية شراء سابقة للنسخة المميزة للحساب المسجَّل في المتجر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "تعذّر الوصول إلى المتجر. يُرجى المحاولة لاحقًا.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "جارٍ التحقق من مشترياتك…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "أنت تستخدم النسخة المجانية",
@@ -305,6 +667,108 @@
           "أنت تستخدم النسخة المميزة"
         ]
       }
+    },
+    "premium.title": {
+      "value": "النسخة المميزة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "أسئلة الخصوصية: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "التواصل",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "لا تُستخدم الشبكة إلا من قِبل خدمة الشراء والاستعادة في متجر التطبيقات لديك (Google Play أو App Store)، والتي يديرها المتجر وفق سياسة الخصوصية الخاصة به. يعرض المتجر أو النظام طلبات التقييم.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "استخدام الشبكة",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "لا يحتوي FaceBreak على إعلانات أو تحليلات أو تتبّع. ولا يجمع أو يبيع أي بيانات عنك.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "لا إعلانات ولا تحليلات ولا تتبّع",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "يحلّل FaceBreak الوجوه على جهازك. لا تغادر الصور وإطارات الكاميرا والنتائج جهازك أبدًا ما لم تختر مشاركة نتيجة. عند المشاركة، أنت من يختار التطبيق الذي يستلم الصورة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "تبقى صورك على جهازك",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "تُستخدم الكاميرا فقط لتصنيف الوجوه على جهازك. تُختار الصور باستخدام أداة اختيار الصور في النظام، والتي تمنح FaceBreak الصورة التي تختارها فقط؛ ولا يطلب FaceBreak الوصول إلى مكتبة صورك.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "الأذونات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "إعداداتك، وآخر مصنِّف اخترته، ووقت آخر طلب تقييم من التطبيق، وحالة النسخة المميزة، وصور مؤقتة تُحذف تلقائيًا. إلغاء تثبيت FaceBreak يزيلها كلها.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "ما يُحفظ على جهازك",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "إشعار الخصوصية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "هذه الترجمة مقدَّمة للتيسير. إذا اختلفت عن الإشعار باللغة الإنجليزية، فالإشعار باللغة الإنجليزية هو المعتمد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "آخر تحديث: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "عرض على الإنترنت",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "العمر الظاهري: {age} سنوات ({min} إلى {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "حول FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "أدخل عددًا صحيحًا من الثواني من 1 إلى 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "عدد الثواني المخصصة لتحليل الفيديو المباشر للوجه. الأرقام الكبيرة تعطي نتائج أكثر استقرارًا، بينما الأرقام الصغيرة تعطي نتائج متكررة أكثر.",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, zero {# ثانية} one {# ثانية} two {# ثانيتان} few {# ثوانٍ} many {# ثانية} other {# ثانية}}",
+      "origin": "machine",
+      "batch": "2026-12-20-i",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "لون المستطيل المحيط بالوجه",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "لون المستطيل"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "أدخل رقمًا من 1 إلى 20 بخانة عشرية واحدة على الأكثر.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "عرض خط المستطيل المحيط بالوجه",
@@ -4416,6 +4904,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "إلغاء",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "موافق",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "لون الخط المستخدم في التحليل المذهل للذكاء الاصطناعي للوجه",
       "origin": "native",
@@ -4523,6 +5023,12 @@
           "صغير جدًا"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "حول",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "كشف الوجه",
@@ -4632,6 +5138,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "الإعدادات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "بطيء وأكثر دقة",
       "origin": "native",
@@ -4680,6 +5192,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "إشعار الخصوصية",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "الإعدادات",
       "origin": "native",
@@ -4727,6 +5245,30 @@
           "التنبؤ مقدم من"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "إلغاء",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "جارٍ فتح الصورة…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "لم يتم العثور على وجه. جرّب التكبير أو اختر صورة أخرى.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "تعذّر فتح هذه الصورة.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
       "review": "reviewed"
     },
     "still.permission.close": {

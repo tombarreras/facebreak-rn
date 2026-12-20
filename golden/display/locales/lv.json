@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "lv",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Ziemeļamerika (37%)",
+        "Centrālā un Dienvidamerika (17%)",
+        "Ziemeļāfrika un Tuvo Austrumi (14%)",
+        "Dienvidaustrumāzija (Vjetnama, Kambodža, Taizeme, Indonēzija) (12%)",
+        "Ziemeļindija (11%)",
+        "Dienvideiropa (Spānija, Itālija, Grieķija un Balkāni) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Acīmredzamais vecums: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Burvīga (88%)",
+        "Laipna (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Burvīgs (88%)",
+        "Laipns (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Eņģeliska (68%)",
+        "Kaislīga (22%)",
+        "Brīva Gara (6%)",
+        "Burvīga (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Eņģelisks (68%)",
+        "Kaislīgs (22%)",
+        "Brīva Gara (6%)",
+        "Burvīgs (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Nezināms"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtējoša (29%)",
+        "Melodramatiska (19%)",
+        "Slinka (16%)",
+        "Kāra (15%)",
+        "Savvaļas (8%)",
+        "Lepna (7%)",
+        "Izlaidīga (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtējošs (29%)",
+        "Melodramatisks (19%)",
+        "Slinks (16%)",
+        "Kārs (15%)",
+        "Savvaļas (8%)",
+        "Lepns (7%)",
+        "Izlaidīgs (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Apjukusi (55%)",
+        "Neatlaidīga (35%)",
+        "Savvaļas (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Apjucis (55%)",
+        "Neatlaidīgs (35%)",
+        "Savvaļas (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Nezināms"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Dusmīga (84%)",
+        "Baidos (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Dusmīgs (84%)",
+        "Baidos (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Dusmīga (56%)",
+        "Baidos (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Dusmīgs (56%)",
+        "Baidos (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Nezināms"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Zila-Zaļa (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Sirds (25%)",
+        "Nedaudz: Ovāls, Kvadrāts, Garens, Dimants (17%/16%/14%/13%)",
+        "",
+        "Atšķirībā: Apaļš, Bumbieris (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Sieviete (95%)",
+        "Vīrietis (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nav konstatēti mati"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Brīvi Cirtains Afro (82% Afro / 18% Cirtaini)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Biezas Uzacis (66%)"
+      ]
+    }
+  ]
+}

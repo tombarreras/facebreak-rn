@@ -6,6 +6,31 @@
     "folder": "values-uk"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Версія {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Аналіз недоступний",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Вибрати зображення з галереї",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Вибрати зображення з галереї"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Камера в реальному часі",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Поділитися результатами",
@@ -53,6 +84,12 @@
           "Камера не знайдена. Можливо, вона ховається?"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Камера недоступна",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Вік",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Назад",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "Все ок!",
       "origin": "native",
@@ -197,6 +240,60 @@
           "Все ок!"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Спробувати ще раз",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Не вдалося запустити FaceBreak. Закрийте застосунок і відкрийте його знову.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Здогадка за обличчям, а не ДНК-тест.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Лише для розваги! FaceBreak приголомшливо самовпевнений і зовсім не науковий.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Безкоштовна версія. Відкрити Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Покупка Premium очікує завершення. Відкрити Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Версія Premium. Відкрити Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Основна камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Фронтальна камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Перемкнути вид камери",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Компоненти з відкритим кодом",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Подяки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Версія {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Вихідний код",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Обличчя не виявлено",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Доступ до камери вимкнено, тому аналіз у реальному часі не працює. Щоб увімкнути його, дозвольте FaceBreak доступ до камери в Налаштуваннях.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Доступ до камери вимкнено, тому аналіз у реальному часі не працює. Щоб увімкнути його, дозвольте FaceBreak доступ до камери в Налаштуваннях. Ви й надалі можете аналізувати фото з галереї.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Відкрити налаштування",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Запитати знову",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Доступ до камери вимкнено, тому аналіз у реальному часі не працює.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Доступ до камери вимкнено, тому аналіз у реальному часі не працює. Ви й надалі можете аналізувати фото з галереї.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Ви й надалі можете аналізувати фото з галереї.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak використовує камеру, щоб аналізувати обличчя в реальному часі. Аналіз виконується на цьому пристрої: зображення ніколи не завантажуються й не зберігаються.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Продовжити",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Доступ до камери",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak використовує камеру, щоб аналізувати обличчя в реальному часі на цьому пристрої. Зображення ніколи не залишають ваш телефон.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Відкриває список класифікаторів",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Класифікатор",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "преміум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, преміум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "Назад",
       "origin": "native",
@@ -221,6 +438,18 @@
           "Назад"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Перейдіть на Premium і відкрийте два феноменальні додаткові класифікатори: Походження та Недоліки характеру!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "На вас чекають чудові речі, щойно оплата або схвалення пройдуть!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Ви елітний клієнт, найкращий із найкращих!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Підключення до магазину…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ваша покупка очікує оплати або схвалення.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "У вас уже є Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Магазин зараз недоступний.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium більше не активний у цьому обліковому записі магазину.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium більше не активний у цьому обліковому записі магазину, тому FaceBreak перемкнувся на класифікатор «{classifier}».",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Premium у вас уже є, і його відновлено.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Покупку скасовано.",
       "origin": "native",
@@ -245,6 +516,55 @@
           "Покупку скасовано."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Оплата не пройшла. Перевірте спосіб оплати в магазині й спробуйте ще раз.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Не вдалося завершити покупку. Спробуйте ще раз.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ваша покупка очікує завершення. Вона завершиться, щойно пройде оплата або схвалення.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Ласкаво просимо до Premium! Походження та Недоліки характеру тепер відкриті.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Покупки на цьому пристрої зараз недоступні. Спробуйте пізніше.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Не вдалося підтвердити покупку. Спробуйте «Відновити покупки» або зверніться до підтримки через магазин.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ваша очікувана покупка Premium не пройшла.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Інформація недоступна",
@@ -258,6 +578,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Відкриває класифікатори Походження та Недоліки характеру. Одна покупка — назавжди ваша.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Купити Premium!",
       "origin": "native",
@@ -269,6 +602,36 @@
           "Купити Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Відновити покупки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Вашу покупку Premium відновлено.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Для облікового запису, з яким виконано вхід у магазин, попередніх покупок Premium не знайдено.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Не вдалося зв'язатися з магазином. Спробуйте пізніше.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Перевіряємо ваші покупки…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Ви використовуєте безкоштовну версію",
@@ -305,6 +668,109 @@
           "Ви використовуєте версію Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Питання щодо конфіденційності: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Контакти",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Мережу використовує лише служба покупок і відновлення вашого магазину застосунків (Google Play або App Store), якою керує магазин відповідно до власної політики конфіденційності. Запити на відгук показує магазин або система.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Використання мережі",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "У FaceBreak немає реклами, аналітики й відстеження. Застосунок не збирає й не продає жодних даних про вас.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Без реклами, аналітики й відстеження",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak аналізує обличчя на вашому пристрої. Фото, кадри з камери й результати ніколи не залишають ваш пристрій, якщо ви не вирішите поділитися результатом. Ділячись, ви самі вибираєте застосунок, який отримає зображення.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Ваші фото залишаються на вашому пристрої",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Камера використовується лише для класифікації облич на вашому пристрої. Фото вибираються через системний засіб вибору фото, який передає FaceBreak лише вибране вами фото; FaceBreak не запитує доступу до вашої медіатеки.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Дозволи",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Ваші налаштування, останній вибраний класифікатор, час останнього запиту відгуку, ваш статус Premium і тимчасові зображення, які видаляються автоматично. Видалення FaceBreak стирає все це.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Що зберігається на вашому пристрої",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Повідомлення про конфіденційність",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Цей переклад надано для зручності. Якщо він відрізняється від повідомлення англійською мовою, чинним є повідомлення англійською.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Останнє оновлення: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Відкрити в інтернеті",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Видимий вік: {age} років ({min} до {max})",
@@ -4212,6 +4678,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Про FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Введіть ціле число секунд від 1 до 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Час, витрачений на аналіз відео в реальному часі. Більший час дає більш стабільні результати, а менший - частіші оновлення.",
       "origin": "native",
@@ -4236,6 +4714,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# секунда} few {# секунди} many {# секунд} other {# секунди}}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Колір прямокутника, що оточує обличчя",
       "origin": "native",
@@ -4259,6 +4743,12 @@
           "Колір прямокутника"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Введіть число від 1 до 20, не більше одного знака після коми.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Ширина лінії прямокутника, що оточує обличчя",
@@ -4416,6 +4906,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Скасувати",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Все ок!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "Колір шрифту для чудового аналізу обличчя штучним інтелектом",
       "origin": "native",
@@ -4523,6 +5025,12 @@
           "Дуже маленький"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Про застосунок",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Виявлення обличчя",
@@ -4632,6 +5140,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Налаштування",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Повільно, але дуже точно",
       "origin": "native",
@@ -4680,6 +5194,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Повідомлення про конфіденційність",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Налаштування",
       "origin": "native",
@@ -4727,6 +5247,30 @@
           "Це прогноз для вас"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Скасувати",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Відкриття фото…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Обличчя не знайдено. Спробуйте збільшити зображення або виберіть інше фото.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Не вдалося відкрити це зображення.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
       "review": "reviewed"
     },
     "still.permission.close": {

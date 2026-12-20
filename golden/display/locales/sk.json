@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "sk",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Severná Amerika (37 %)",
+        "Stredná a Južná Amerika (17 %)",
+        "Severná Afrika a Blízky východ (14 %)",
+        "Juhovýchodná Ázia (Vietnam, Kambodža, Thajsko, Indonézia) (12 %)",
+        "Severná India (11 %)",
+        "Južná Európa (Španielsko, Taliansko, Grécko a Balkán) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Zjavný vek: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Roztomilá (88 %)",
+        "Láskavá (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Roztomilý (88 %)",
+        "Láskavý (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Anjelská (68 %)",
+        "Vášnivá (22 %)",
+        "Slobodný Duch (6 %)",
+        "Roztomilá (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Anjelský (68 %)",
+        "Vášnivý (22 %)",
+        "Slobodný Duch (6 %)",
+        "Roztomilý (5 %)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Neznáme"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtujúca (29 %)",
+        "Melodramatická (19 %)",
+        "Lenivá (16 %)",
+        "Svárivá (15 %)",
+        "Divoká (8 %)",
+        "Hrdá (7 %)",
+        "Rozmaznaná (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtujúci (29 %)",
+        "Melodramatický (19 %)",
+        "Lenivý (16 %)",
+        "Svárivý (15 %)",
+        "Divoký (8 %)",
+        "Hrdý (7 %)",
+        "Rozmaznaný (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Zmätená (55 %)",
+        "Nespútaná (35 %)",
+        "Divoká (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Zmätený (55 %)",
+        "Nespútaný (35 %)",
+        "Divoký (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Neznáme"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Napríklad (84 %)",
+        "Vydesená (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Napríklad (84 %)",
+        "Vydesený (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Napríklad (56 %)",
+        "Vydesená (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Napríklad (56 %)",
+        "Vydesený (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Neznáme"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Modré-Zelené (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Srdce (25 %)",
+        "Mierne: Ovál, Štvorec, Oblúk, Diamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Nepodobné: Okrúhly, Hruška (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Žena (95 %)",
+        "Muž (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Žiadne vlasy nezistené"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Voľne Krútené Afro (82 % Afro / 18 % Kučeravý)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Husté obočie (66 %)"
+      ]
+    }
+  ]
+}

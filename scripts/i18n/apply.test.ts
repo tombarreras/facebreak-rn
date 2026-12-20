@@ -31,6 +31,12 @@ describe('applyBatch', () => {
     expect(out.get('de')?.entries['settings.title']).toEqual({ value: 'Optionen', origin: 'human', replacedNative: { text: ['Einstellungen'] }, batch: 'b1', review: 'pending' });
   });
 
+  it('keeps the native evidence of a derived entry it replaces, so a re-import sees no conflict (FR-025)', () => {
+    const zh = new Map([...RECORDS, ['zh-Hans', record('zh-Hans', { 'settings.title': { value: '设定', origin: 'derived', native: { names: ['menu_item_settings'], text: ['設定'] }, derivedFrom: 'opencc tw→cn', review: 'pending' } })]]);
+    const out = applyBatch(zh, batch({ entries: { 'zh-Hans': { 'settings.title': '设置' } } }), ENGLISH);
+    expect(out.get('zh-Hans')?.entries['settings.title']).toEqual({ value: '设置', origin: 'machine', replacedNative: { text: ['設定'] }, batch: 'b1', review: 'pending' });
+  });
+
   it('marks identical-to-English values and fallbacks with their reasons', () => {
     const out = applyBatch(RECORDS, batch({ identicalToEnglish: { pcm: { 'bar.live': 'loanword' } }, fallback: { sw: { 'settings.title': 'awaiting translation' } } }), ENGLISH);
     expect(out.get('pcm')?.entries['bar.live']).toMatchObject({ value: 'Live camera', identicalToEnglish: 'loanword' });

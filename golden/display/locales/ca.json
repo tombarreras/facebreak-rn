@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "locale": "ca",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Amèrica del Nord (37 %)",
+        "Amèrica Central i del Sud (17 %)",
+        "Nord d'Àfrica i el Pròxim Orient (14 %)",
+        "Sud-est asiàtic (Vietnam, Cambodja, Tailàndia, Indonèsia) (12 %)",
+        "Nord de l'Índia (11 %)",
+        "Europa del Sud (Espanya, Itàlia, Grècia i els Balcans) (9 %)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Edat aparent: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Adorable (88 %)",
+        "Amable (12 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Angèlica (68 %)",
+        "Apasionada (22 %)",
+        "Lliure d'esperit (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Angèlic (68 %)",
+        "Apasionat (22 %)",
+        "Lliure d'esperit (6 %)",
+        "Adorable (5 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Clàssicament bella (66 %)",
+        "Forta (20 %)",
+        "Apasionada (15 %)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-03",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Clàssicament bell (66 %)",
+        "Fort (20 %)",
+        "Apasionat (15 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Coqueta (29 %)",
+        "Melodramàtica (19 %)",
+        "Mandrosa (16 %)",
+        "Cascarrabies (15 %)",
+        "Salvatge (8 %)",
+        "Orgullosa (7 %)",
+        "Malcriada (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Coquet (29 %)",
+        "Melodramàtic (19 %)",
+        "Mandrós (16 %)",
+        "Cascarrabies (15 %)",
+        "Salvatge (8 %)",
+        "Orgullós (7 %)",
+        "Malcriat (6 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Confosa (55 %)",
+        "Desinhibida (35 %)",
+        "Salvatge (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Confós (55 %)",
+        "Desinhibit (35 %)",
+        "Salvatge (11 %)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Desconegut"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Enfadada (84 %)",
+        "Espantada (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Enfadat (84 %)",
+        "Espantat (16 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Enfadada (56 %)",
+        "Espantada (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Enfadat (56 %)",
+        "Espantat (44 %)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Desconegut"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Blaus-Verds (85 %/15 %)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Cor (25 %)",
+        "Lleugerament: Oval, Quadrada, Oblongo, Diamant (17 %/16 %/14 %/13 %)",
+        "",
+        "Desigual: Rodona, Pera (8 %/6 %)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Dona (95 %)",
+        "Home (5 %)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "No s'ha detectat cabell"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Afro arrissat lleugerament (82 % Afro / 18 % Arrissat)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Celles gruixudes (66 %)"
+      ]
+    }
+  ]
+}

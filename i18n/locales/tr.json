@@ -6,6 +6,31 @@
     "folder": "values-tr"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Sürüm {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analiz kullanılamıyor",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Galeriden Resim Seç",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Galeriden Resim Seç"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Canlı kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Sonuçları Paylaş",
@@ -53,6 +84,12 @@
           "Kamera bulunamadı. Bir şeyler ters gitti gibi."
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera kullanılamıyor",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Yaş",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Geri",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "Tamamdır!",
       "origin": "native",
@@ -197,6 +240,60 @@
           "Tamamdır!"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "Tekrar dene",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak başlatılamadı. Uygulamayı kapatıp yeniden açın.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Bir yüze dayalı tahmin, DNA testi değil.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Sadece eğlence için! FaceBreak inanılmaz derecede kendinden emin ve hiç de bilimsel değil.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Ücretsiz sürüm. Premium'u aç",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium satın alımı beklemede. Premium'u aç",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium sürüm. Premium'u aç",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Arka kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Ön kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Kamerayı Çevir",
@@ -210,6 +307,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Açık kaynak bileşenler",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Katkıda bulunanlar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Sürüm {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Kaynağı görüntüle",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Yüz algılanmadı",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Kamera erişimi kapalı olduğu için canlı analiz çalışamaz. Açmak için Ayarlar'dan FaceBreak uygulamasına kamera erişimi verin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Kamera erişimi kapalı olduğu için canlı analiz çalışamaz. Açmak için Ayarlar'dan FaceBreak uygulamasına kamera erişimi verin. Galerinizdeki fotoğrafları yine de analiz edebilirsiniz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Ayarları aç",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Tekrar sor",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Kamera erişimi kapalı olduğu için canlı analiz çalışamaz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Kamera erişimi kapalı olduğu için canlı analiz çalışamaz. Galerinizdeki fotoğrafları yine de analiz edebilirsiniz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Galerinizdeki fotoğrafları yine de analiz edebilirsiniz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak, yüzleri canlı analiz etmek için kameranızı kullanır. Analiz bu cihazda yapılır: görüntüler asla yüklenmez veya saklanmaz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Devam",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Kamera erişimi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak, bu cihazda yüzleri canlı analiz etmek için kamerayı kullanır. Görüntüler telefonunuzdan asla çıkmaz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Sınıflandırıcı listesini açar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Sınıflandırıcı",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Geri",
       "origin": "native",
@@ -221,6 +440,18 @@
           "Geri"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Yükseltin ve iki muhteşem ek sınıflandırıcının kilidini açın: Köken ve Karakter Kusurları!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Ödemeniz veya onayınız tamamlanır tamamlanmaz harika şeyler sizi bekliyor!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Elit bir müşteri olduğunuz için en iyilerin en iyisisiniz!",
@@ -234,6 +465,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Mağazaya bağlanılıyor…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Satın alımınız ödeme veya onay bekliyor.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Zaten Premium'a sahipsiniz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Mağaza şu anda kullanılamıyor.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium bu mağaza hesabında artık etkin değil.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium bu mağaza hesabında artık etkin değil, bu yüzden FaceBreak {classifier} sınıflandırıcısına geçti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Premium'a zaten sahipsiniz ve geri yüklendi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Satın alma iptal edildi.",
       "origin": "native",
@@ -245,6 +518,55 @@
           "Satın alma iptal edildi."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Ödeme gerçekleşmedi. Mağazadaki ödeme yönteminizi kontrol edip tekrar deneyin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Satın alım tamamlanamadı. Lütfen tekrar deneyin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Satın alımınız beklemede. Ödeme veya onay tamamlanır tamamlanmaz bitecek.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Premium'a hoş geldiniz! Köken ve Karakter Kusurları artık açık.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Satın alımlar şu anda bu cihazda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Satın alım doğrulanamadı. Satın alımları geri yükle'yi deneyin veya mağaza üzerinden destekle iletişime geçin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Bekleyen Premium satın alımınız gerçekleşmedi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Mevcut Değil",
@@ -258,6 +580,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Köken ve Karakter Kusurları sınıflandırıcılarının kilidini açar. Tek seferlik satın alım, sonsuza dek sizin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Premium Satın Al!",
       "origin": "native",
@@ -269,6 +604,36 @@
           "Premium Satın Al!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Satın alımları geri yükle",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Premium satın alımınız geri yüklendi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Mağazada oturum açmış hesap için önceki bir Premium satın alımı bulunamadı.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Mağazaya ulaşılamadı. Lütfen daha sonra tekrar deneyin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Satın alımlarınız kontrol ediliyor…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Ücretsiz sürümü kullanıyorsunuz",
@@ -305,6 +670,109 @@
           "Premium sürümü kullanıyorsunuz"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Gizlilik soruları: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "İletişim",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Ağ yalnızca uygulama mağazanızın (Google Play veya App Store) satın alma ve geri yükleme hizmeti tarafından kullanılır; bu hizmet mağaza tarafından kendi gizlilik politikasına göre yönetilir. Değerlendirme istekleri mağaza veya sistem tarafından gösterilir.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Ağ kullanımı",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak reklam, analiz veya izleme içermez. Hakkınızda hiçbir veri toplamaz veya satmaz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Reklam, analiz veya izleme yok",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak yüzleri cihazınızda analiz eder. Bir sonucu paylaşmayı seçmediğiniz sürece fotoğraflar, kamera kareleri ve sonuçlar cihazınızdan asla çıkmaz. Paylaşırken görüntüyü alacak uygulamayı siz seçersiniz.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Fotoğraflarınız cihazınızda kalır",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera yalnızca cihazınızdaki yüzleri sınıflandırmak için kullanılır. Fotoğraflar, FaceBreak'e yalnızca seçtiğiniz fotoğrafı veren sistem fotoğraf seçicisiyle seçilir; FaceBreak fotoğraf kitaplığınıza erişim istemez.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "İzinler",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Ayarlarınız, en son seçtiğiniz sınıflandırıcı, uygulamanın en son ne zaman değerlendirme istediği, Premium durumunuz ve otomatik olarak silinen geçici görüntüler. FaceBreak kaldırıldığında hepsi silinir.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Cihazınızda neler saklanır",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Gizlilik bildirimi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Bu çeviri kolaylık sağlamak amacıyla sunulmuştur. İngilizce bildirimden farklıysa İngilizce bildirim geçerlidir.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Son güncelleme: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Çevrimiçi görüntüle",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Görünüşe göre yaş: {age} yıllar ({min} -e kadar {max})",
@@ -1390,7 +1858,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Armut",
@@ -3190,7 +3659,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3672,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3685,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3698,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3711,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3724,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Kıvrımlı Bob",
@@ -3586,7 +4061,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4074,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "At Kuyruğu",
@@ -3622,7 +4099,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4112,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4125,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4138,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Tıraşlı veya Seyrekleşen",
@@ -3922,7 +4403,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Temiz",
@@ -4212,6 +4694,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "FaceBreak hakkında",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 ile 30 arasında tam sayı olarak saniye girin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Canlı video analizinde yüzü incelemek için harcanacak süre. Daha büyük sayılar daha istikrarlı sonuçlar verir, daha küçük sayılar ise daha sık güncellenen sonuçlar sağlar.",
       "origin": "native",
@@ -4236,6 +4730,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# saniye} other {# saniye}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Yüzü çevreleyen dikdörtgenin rengi",
       "origin": "native",
@@ -4259,6 +4759,12 @@
           "Dikdörtgen Rengi"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 ile 20 arasında, en fazla bir ondalık basamaklı bir sayı girin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Yüzü çevreleyen dikdörtgenin çizgi kalınlığı",
@@ -4416,6 +4922,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "İptal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "Tamamdır!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "Yapay zeka ile yüz analizi için kullanılan yazı tipi rengi",
       "origin": "native",
@@ -4523,6 +5041,12 @@
           "Minik!"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Hakkında",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Yüz Tanıma",
@@ -4632,6 +5156,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Ayarlar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Yavaş ama Süper Doğru",
       "origin": "native",
@@ -4680,6 +5210,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Gizlilik bildirimi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Ayarlar",
       "origin": "native",
@@ -4727,6 +5263,30 @@
           "Bu tahmin size sundu"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "İptal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Fotoğraf açılıyor…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Yüz bulunamadı. Yakınlaştırmayı deneyin veya başka bir fotoğraf seçin.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Bu görüntü açılamadı.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

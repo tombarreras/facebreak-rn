@@ -6,6 +6,30 @@
     "folder": "values-bn"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": "। ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}। {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "সংস্করণ {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "বিশ্লেষণ উপলভ্য নয়",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "গ্যালারি থেকে চিত্র নির্বাচন করুন",
       "origin": "native",
@@ -17,6 +41,12 @@
           "গ্যালারি থেকে চিত্র নির্বাচন করুন"
         ]
       }
+    },
+    "bar.live": {
+      "value": "লাইভ ক্যামেরা",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "ফলাফল শেয়ার করুন",
@@ -53,6 +83,12 @@
           "ক্যামেরা পাওয়া যায়নি"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "ক্যামেরা উপলভ্য নয়",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "বয়স",
@@ -186,6 +222,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "পিছনে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "ঠিক আছে",
       "origin": "native",
@@ -197,6 +239,60 @@
           "ঠিক আছে"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "আবার চেষ্টা করুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak চালু করা যায়নি। অ্যাপটি বন্ধ করে আবার খুলুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "মুখ দেখে অনুমান, ডিএনএ পরীক্ষা নয়।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "শুধু বিনোদনের জন্য! FaceBreak আশ্চর্য রকম আত্মবিশ্বাসী এবং একেবারেই বৈজ্ঞানিক নয়।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "বিনামূল্যের সংস্করণ। প্রিমিয়াম খুলুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "প্রিমিয়াম কেনাকাটা মুলতুবি। প্রিমিয়াম খুলুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "প্রিমিয়াম সংস্করণ। প্রিমিয়াম খুলুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "পেছনের ক্যামেরা",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "সামনের ক্যামেরা",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "ক্যামেরার ভিউ পরিবর্তন করুন",
@@ -210,6 +306,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "ওপেন সোর্স উপাদান",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "কৃতজ্ঞতা",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "সংস্করণ {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "সোর্স দেখুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "কোনো মুখ শনাক্ত হয়নি",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "ক্যামেরা অ্যাক্সেস বন্ধ আছে, তাই লাইভ বিশ্লেষণ কাজ করতে পারবে না। চালু করতে, সেটিংসে FaceBreak-কে ক্যামেরা অ্যাক্সেসের অনুমতি দিন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "ক্যামেরা অ্যাক্সেস বন্ধ আছে, তাই লাইভ বিশ্লেষণ কাজ করতে পারবে না। চালু করতে, সেটিংসে FaceBreak-কে ক্যামেরা অ্যাক্সেসের অনুমতি দিন। আপনি এখনও গ্যালারির ছবি বিশ্লেষণ করতে পারবেন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "সেটিংস খুলুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "আবার জিজ্ঞাসা করুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "ক্যামেরা অ্যাক্সেস বন্ধ আছে, তাই লাইভ বিশ্লেষণ কাজ করতে পারবে না।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "ক্যামেরা অ্যাক্সেস বন্ধ আছে, তাই লাইভ বিশ্লেষণ কাজ করতে পারবে না। আপনি এখনও গ্যালারির ছবি বিশ্লেষণ করতে পারবেন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "আপনি এখনও গ্যালারির ছবি বিশ্লেষণ করতে পারবেন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak মুখের লাইভ বিশ্লেষণের জন্য আপনার ক্যামেরা ব্যবহার করে। বিশ্লেষণ এই ডিভাইসেই হয়: ছবি কখনো আপলোড বা সংরক্ষণ করা হয় না।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "চালিয়ে যান",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "ক্যামেরা অ্যাক্সেস",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak এই ডিভাইসে মুখের লাইভ বিশ্লেষণের জন্য ক্যামেরা ব্যবহার করে। ছবি কখনো আপনার ফোন ছেড়ে যায় না।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "ক্লাসিফায়ারের তালিকা খোলে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "ক্লাসিফায়ার",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "প্রিমিয়াম",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, প্রিমিয়াম",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "পিছনে",
       "origin": "native",
@@ -221,6 +437,18 @@
           "পিছনে"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "আপগ্রেড করে দুটি অসাধারণ অতিরিক্ত ক্লাসিফায়ার আনলক করুন: উৎপত্তি এবং চরিত্রের ত্রুটি!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "আপনার পেমেন্ট বা অনুমোদন সম্পন্ন হলেই দারুণ সব জিনিস আপনার অপেক্ষায়!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "আপনি প্রিমিয়াম গ্রাহক, সেরা গ্রাহক!",
@@ -234,6 +462,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "স্টোরের সাথে সংযোগ করা হচ্ছে…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "আপনার কেনাকাটা পেমেন্ট বা অনুমোদনের অপেক্ষায় আছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "আপনার কাছে ইতিমধ্যে প্রিমিয়াম আছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "স্টোর এখন উপলভ্য নয়।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "এই স্টোর অ্যাকাউন্টে প্রিমিয়াম আর সক্রিয় নেই।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "এই স্টোর অ্যাকাউন্টে প্রিমিয়াম আর সক্রিয় নেই, তাই FaceBreak {classifier}-এ চলে গেছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "প্রিমিয়াম আগে থেকেই আপনার, এবং এটি পুনরুদ্ধার করা হয়েছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "ক্রয় বাতিল করা হয়েছে।",
       "origin": "native",
@@ -245,6 +515,55 @@
           "ক্রয় বাতিল করা হয়েছে।"
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "পেমেন্ট সম্পন্ন হয়নি। স্টোরে আপনার পেমেন্ট পদ্ধতি দেখে আবার চেষ্টা করুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "কেনাকাটা সম্পন্ন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "আপনার কেনাকাটা মুলতুবি আছে। পেমেন্ট বা অনুমোদন সম্পন্ন হলেই এটি শেষ হবে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "প্রিমিয়ামে স্বাগতম! উৎপত্তি এবং চরিত্রের ত্রুটি এখন আনলক হয়েছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "এই ডিভাইসে এখন কেনাকাটা উপলভ্য নয়। অনুগ্রহ করে পরে চেষ্টা করুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "কেনাকাটা যাচাই করা যায়নি। কেনাকাটা পুনরুদ্ধার করুন চেষ্টা করুন বা স্টোরের মাধ্যমে সহায়তার সাথে যোগাযোগ করুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "আপনার মুলতুবি প্রিমিয়াম কেনাকাটা সম্পন্ন হয়নি।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "অপ্রাপ্য",
@@ -258,6 +577,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "উৎপত্তি এবং চরিত্রের ত্রুটি ক্লাসিফায়ার আনলক করে। একবার কিনুন, চিরকাল আপনার।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak প্রিমিয়াম",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "প্রিমিয়াম কিনুন!",
       "origin": "native",
@@ -269,6 +600,36 @@
           "প্রিমিয়াম কিনুন!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "কেনাকাটা পুনরুদ্ধার করুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "আপনার প্রিমিয়াম কেনাকাটা পুনরুদ্ধার করা হয়েছে।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "স্টোরে সাইন ইন করা অ্যাকাউন্টের জন্য আগের কোনো প্রিমিয়াম কেনাকাটা পাওয়া যায়নি।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "স্টোরে পৌঁছানো যায়নি। অনুগ্রহ করে পরে চেষ্টা করুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "আপনার কেনাকাটা যাচাই করা হচ্ছে…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "আপনি ফ্রি সংস্করণ ব্যবহার করছেন",
@@ -305,6 +666,108 @@
           "আপনি প্রিমিয়াম সংস্করণ ব্যবহার করছেন"
         ]
       }
+    },
+    "premium.title": {
+      "value": "প্রিমিয়াম",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "গোপনীয়তা সংক্রান্ত প্রশ্ন: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "যোগাযোগ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "নেটওয়ার্ক শুধু আপনার অ্যাপ স্টোরের (Google Play বা App Store) কেনাকাটা ও পুনরুদ্ধার পরিষেবা ব্যবহার করে, যা স্টোর তার নিজস্ব গোপনীয়তা নীতি অনুযায়ী পরিচালনা করে। রিভিউয়ের অনুরোধ স্টোর বা সিস্টেম দেখায়।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "নেটওয়ার্ক ব্যবহার",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak-এ কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং নেই। এটি আপনার সম্পর্কে কোনো ডেটা সংগ্রহ বা বিক্রি করে না।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং নেই",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak আপনার ডিভাইসে মুখ বিশ্লেষণ করে। আপনি কোনো ফলাফল শেয়ার করতে না চাইলে ছবি, ক্যামেরা ফ্রেম এবং ফলাফল কখনো আপনার ডিভাইস ছেড়ে যায় না। শেয়ার করার সময় ছবি গ্রহণকারী অ্যাপটি আপনিই বেছে নেন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "আপনার ছবি আপনার ডিভাইসেই থাকে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "ক্যামেরা শুধু আপনার ডিভাইসে মুখ শ্রেণিবদ্ধ করতে ব্যবহৃত হয়। ছবি সিস্টেমের ফটো পিকার দিয়ে বেছে নেওয়া হয়, যা FaceBreak-কে শুধু আপনার বেছে নেওয়া ছবিটি দেয়; FaceBreak আপনার ফটো লাইব্রেরিতে অ্যাক্সেস চায় না।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "অনুমতি",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "আপনার সেটিংস, আপনার শেষ বেছে নেওয়া ক্লাসিফায়ার, অ্যাপ শেষবার কখন রিভিউ চেয়েছিল, আপনার প্রিমিয়াম স্ট্যাটাস এবং অস্থায়ী ছবি যা স্বয়ংক্রিয়ভাবে মুছে যায়। FaceBreak আনইনস্টল করলে সব মুছে যায়।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "আপনার ডিভাইসে কী সংরক্ষিত থাকে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "গোপনীয়তা বিজ্ঞপ্তি",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "এই অনুবাদ সুবিধার জন্য দেওয়া হয়েছে। ইংরেজি বিজ্ঞপ্তির সাথে পার্থক্য থাকলে ইংরেজি বিজ্ঞপ্তিই প্রযোজ্য।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "সর্বশেষ আপডেট: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "অনলাইনে দেখুন",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "প্রকাশ্য বয়স: {age} বছর ({min} থেকে {max})",
@@ -4212,6 +4675,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "FaceBreak সম্পর্কে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 থেকে 30-এর মধ্যে পূর্ণ সংখ্যায় সেকেন্ড লিখুন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "লাইভ ভিডিও মুখ বিশ্লেষণের সময়। বড় সংখ্যা ক্রমাগত ফলাফল দেয়, ছোট সংখ্যা আরও আপডেট দেয়।",
       "origin": "native",
@@ -4236,6 +4711,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# সেকেন্ড} other {# সেকেন্ড}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "মুখের চারপাশের রেখার রঙ",
       "origin": "native",
@@ -4259,6 +4740,12 @@
           "লাইন রঙ"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 থেকে 20-এর মধ্যে একটি সংখ্যা লিখুন, দশমিকের পরে সর্বোচ্চ একটি অঙ্ক।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "মুখের চারপাশের রেখার প্রস্থ",
@@ -4416,6 +4903,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "বাতিল",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "ঠিক আছে",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "কৃত্রিম বুদ্ধিমত্তা বিশ্লেষণের জন্য ব্যবহৃত পাঠ্যের রঙ",
       "origin": "native",
@@ -4523,6 +5022,12 @@
           "খুব ছোট"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "পরিচিতি",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "মুখ সনাক্তকরণ",
@@ -4632,6 +5137,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "সেটিংস",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "ধীর এবং অত্যন্ত সঠিক",
       "origin": "native",
@@ -4680,6 +5191,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "গোপনীয়তা বিজ্ঞপ্তি",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "সেটিংস",
       "origin": "native",
@@ -4727,6 +5244,30 @@
           "আপনার জন্য আনা হয়েছে প্রিডিকশন"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "বাতিল",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "ছবি খোলা হচ্ছে…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "কোনো মুখ পাওয়া যায়নি। জুম ইন করে দেখুন বা অন্য একটি ছবি বেছে নিন।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "এই ছবিটি খোলা যায়নি।",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
       "review": "reviewed"
     },
     "still.permission.close": {

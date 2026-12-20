@@ -2,7 +2,7 @@
 // the core's PRIVACY_NOTICE as native text: no fetch and no web view, so it is complete offline.
 // "View online" opens the hosted policy in the browser; a failure to open (no browser) is ignored.
 import type { Messages, PrivacyConfig } from '@facebreak/core';
-import { fillPrivacyText, renderPrivacyNotice } from '@facebreak/core';
+import { privacyParams, renderPrivacyNotice } from '@facebreak/core';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -64,7 +64,7 @@ export function PrivacyScreen({ messages, config, onBack, openUrl, tag }: Privac
           </View>
         ))}
         <Text testID="privacy-updated" style={styles.updated}>
-          {fillPrivacyText(messages('privacy.updated'), config)}
+          {messages('privacy.updated', privacyParams(config))}
         </Text>
         <Pressable testID="privacy-view-online" accessibilityRole="link" accessibilityLabel={messages('privacy.viewOnline')} onPress={() => openSafely(open, config.policyUrl)} style={styles.viewOnline}>
           <Text style={styles.link}>{messages('privacy.viewOnline')}</Text>

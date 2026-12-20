@@ -6,6 +6,30 @@
     "folder": "values-zh"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": "。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}。{lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "版本 {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "無法進行分析",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "從圖庫中選擇圖片",
       "origin": "native",
@@ -17,6 +41,12 @@
           "從圖庫中選擇圖片"
         ]
       }
+    },
+    "bar.live": {
+      "value": "即時相機",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "分享結果",
@@ -53,6 +83,12 @@
           "未檢測到相機。也許它在躲貓貓？"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "無法使用相機",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "年齡",
@@ -186,6 +222,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "返回",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "好的",
       "origin": "native",
@@ -197,6 +239,60 @@
           "好的"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "再試一次",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak 無法啟動。請關閉應用程式後再重新開啟。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "根據臉孔做出的猜測，並非 DNA 檢測。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "僅供娛樂！FaceBreak 自信得驚人，而且一點也不科學。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "免費版。開啟進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "進階版購買處理中。開啟進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "進階版。開啟進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "後置相機",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "前置相機",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "切換相機視圖",
@@ -210,6 +306,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "開放原始碼元件",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "致謝",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "版本 {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "檢視原始碼",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "未偵測到臉孔",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "相機存取權已關閉，因此無法進行即時分析。若要開啟，請在「設定」中允許 FaceBreak 存取相機。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "相機存取權已關閉，因此無法進行即時分析。若要開啟，請在「設定」中允許 FaceBreak 存取相機。您仍可分析相簿中的相片。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "開啟設定",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "再次詢問",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "相機存取權已關閉，因此無法進行即時分析。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "相機存取權已關閉，因此無法進行即時分析。您仍可分析相簿中的相片。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "您仍可分析相簿中的相片。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak 會使用您的相機即時分析臉孔。分析在這部裝置上進行：影像絕不會上傳或儲存。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "繼續",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "相機存取權",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak 會使用相機在這部裝置上即時分析臉孔。影像絕不會離開您的手機。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "開啟分類器清單",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "分類器",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}（進階版）",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "返回",
       "origin": "native",
@@ -221,6 +437,18 @@
           "返回"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "升級即可解鎖兩個超讚的額外分類器：民族血統和性格缺陷！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "付款或核准完成後，精彩內容就在等著您！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "您是精英用戶，最棒的之一！",
@@ -234,6 +462,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "正在連線至商店…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "您的購買正在等待付款或核准。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "您已擁有進階版。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "商店目前無法使用。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "此商店帳戶的進階版已不再有效。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "此商店帳戶的進階版已不再有效，因此 FaceBreak 已切換為{classifier}。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "您已擁有進階版，並已恢復。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "購買已取消。",
       "origin": "native",
@@ -245,6 +515,55 @@
           "購買已取消。"
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "付款未成功。請在商店中檢查您的付款方式，然後再試一次。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "無法完成購買。請再試一次。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "您的購買正在處理中，付款或核准完成後即會完成。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "歡迎使用進階版！民族血統和性格缺陷現已解鎖。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "這部裝置目前無法購買。請稍後再試。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "無法驗證購買。請嘗試「恢復購買項目」，或透過商店聯絡支援團隊。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "您處理中的進階版購買未成功。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "無法獲取",
@@ -258,6 +577,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "解鎖民族血統和性格缺陷分類器。購買一次，永久擁有。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak 進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "購買高級功能！",
       "origin": "native",
@@ -269,6 +600,36 @@
           "購買高級功能！"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "恢復購買項目",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "您的進階版購買已恢復。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "登入商店的帳戶找不到先前的進階版購買記錄。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "無法連線至商店。請稍後再試。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "正在檢查您的購買項目…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "您正在使用免費版本",
@@ -305,6 +666,108 @@
           "您正在使用高級版"
         ]
       }
+    },
+    "premium.title": {
+      "value": "進階版",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "隱私權問題：{email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "聯絡我們",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "只有您應用程式商店 (Google Play 或 App Store) 的購買與恢復服務會使用網路，該服務由商店依其隱私權政策運作。評分請求由商店或系統顯示。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "網路使用",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak 不含廣告、分析或追蹤，也不會收集或出售任何關於您的資料。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "沒有廣告、分析或追蹤",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak 會在您的裝置上分析臉孔。除非您選擇分享結果，否則相片、相機畫面和結果絕不會離開您的裝置。分享時，由您自行選擇接收影像的應用程式。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "您的相片會留在您的裝置上",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "相機僅用於在您的裝置上分類臉孔。相片透過系統相片挑選器選取，只會將您選擇的相片提供給 FaceBreak；FaceBreak 不會要求存取您的相片圖庫。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "權限",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "您的設定、上次選擇的分類器、應用程式上次請求評分的時間、您的進階版狀態，以及會自動刪除的暫存影像。解除安裝 FaceBreak 會移除所有內容。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "儲存在您裝置上的內容",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "隱私權聲明",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "本譯文僅為方便而提供。如與英文聲明有所不同，以英文聲明為準。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "最後更新日期：{date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "線上檢視",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "顯示年齡： {age} 歲 ({min} 至 {max})",
@@ -4212,6 +4675,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "關於 FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "請輸入 1 到 30 之間的整數秒數。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "分析臉部即時視訊所花費的秒數。大數字能提供更穩定的結果，小數字則更新更快。",
       "origin": "native",
@@ -4236,6 +4711,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# 秒}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "臉部周圍矩形的顏色",
       "origin": "native",
@@ -4259,6 +4740,12 @@
           "矩形顏色"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "請輸入 1 到 20 之間的數字，最多一位小數。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "臉部周圍矩形的線寬",
@@ -4416,6 +4903,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "取消",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "好的",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "使用人工智慧進行酷炫臉部分析的字體顏色",
       "origin": "native",
@@ -4523,6 +5022,12 @@
           "非常小"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "關於",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "臉部檢測",
@@ -4632,6 +5137,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "設定",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "慢速但更準確",
       "origin": "native",
@@ -4680,6 +5191,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "隱私權聲明",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "設定",
       "origin": "native",
@@ -4727,6 +5244,30 @@
           "由我們為您帶來的分析"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "取消",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "正在開啟相片…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "找不到臉孔。請嘗試放大，或選擇其他相片。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "無法開啟這張影像。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
       "review": "reviewed"
     },
     "still.permission.close": {

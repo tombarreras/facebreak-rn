@@ -6,6 +6,31 @@
     "folder": "values-th"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "เวอร์ชัน {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "ไม่สามารถวิเคราะห์ได้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "เลือกภาพจากแกลเลอรี",
       "origin": "native",
@@ -17,6 +42,12 @@
           "เลือกภาพจากแกลเลอรี"
         ]
       }
+    },
+    "bar.live": {
+      "value": "กล้องสด",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "แชร์ผลลัพธ์",
@@ -53,6 +84,12 @@
           "ไม่พบกล้อง"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "ไม่สามารถใช้กล้องได้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "อายุ",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "ย้อนกลับ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "โอเค",
       "origin": "native",
@@ -197,6 +240,60 @@
           "โอเค"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "ลองอีกครั้ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "ไม่สามารถเริ่ม FaceBreak ได้ ปิดแอปแล้วเปิดใหม่อีกครั้ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "เป็นการเดาจากใบหน้า ไม่ใช่การตรวจ DNA",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "เพื่อความบันเทิงเท่านั้น! FaceBreak มั่นใจในตัวเองอย่างน่าทึ่งและไม่เป็นวิทยาศาสตร์เลยสักนิด",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "เวอร์ชันฟรี เปิดพรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "การซื้อพรีเมียมรอดำเนินการ เปิดพรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "เวอร์ชันพรีเมียม เปิดพรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "กล้องหลัง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "กล้องหน้า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "สลับมุมกล้อง",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "คอมโพเนนต์โอเพนซอร์ส",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "เครดิต",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "เวอร์ชัน {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "ดูซอร์ส",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "ไม่พบใบหน้า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "การเข้าถึงกล้องปิดอยู่ จึงไม่สามารถวิเคราะห์แบบสดได้ หากต้องการเปิด ให้อนุญาตให้ FaceBreak เข้าถึงกล้องในการตั้งค่า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "การเข้าถึงกล้องปิดอยู่ จึงไม่สามารถวิเคราะห์แบบสดได้ หากต้องการเปิด ให้อนุญาตให้ FaceBreak เข้าถึงกล้องในการตั้งค่า คุณยังวิเคราะห์รูปภาพจากแกลเลอรีได้",
+      "origin": "machine",
+      "batch": "2026-12-20-h",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "เปิดการตั้งค่า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "ถามอีกครั้ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "การเข้าถึงกล้องปิดอยู่ จึงไม่สามารถวิเคราะห์แบบสดได้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "การเข้าถึงกล้องปิดอยู่ จึงไม่สามารถวิเคราะห์แบบสดได้ คุณยังวิเคราะห์รูปภาพจากแกลเลอรีได้",
+      "origin": "machine",
+      "batch": "2026-12-20-h",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "คุณยังวิเคราะห์รูปภาพจากแกลเลอรีได้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak ใช้กล้องของคุณเพื่อวิเคราะห์ใบหน้าแบบสด การวิเคราะห์เกิดขึ้นบนอุปกรณ์นี้ ภาพจะไม่ถูกอัปโหลดหรือจัดเก็บเลย",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "ดำเนินการต่อ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "การเข้าถึงกล้อง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak ใช้กล้องเพื่อวิเคราะห์ใบหน้าแบบสดบนอุปกรณ์นี้ ภาพจะไม่ออกจากโทรศัพท์ของคุณ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "เปิดรายการตัวจำแนก",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "ตัวจำแนก",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "พรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, พรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "ย้อนกลับ",
       "origin": "native",
@@ -221,6 +438,18 @@
           "ย้อนกลับ"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "อัปเกรดเพื่อปลดล็อกตัวจำแนกเพิ่มเติมสุดยอดสองตัว: เชื้อสายและข้อบกพร่องของลักษณะ!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "สิ่งดีๆ รอคุณอยู่ทันทีที่การชำระเงินหรือการอนุมัติเสร็จสิ้น!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "คุณเป็นลูกค้าระดับสุดยอด ดีที่สุดของที่สุดของที่สุด! ของที่สุด!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "กำลังเชื่อมต่อกับร้านค้า…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "การซื้อของคุณกำลังรอการชำระเงินหรือการอนุมัติ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "คุณมีพรีเมียมอยู่แล้ว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "ร้านค้าไม่พร้อมใช้งานในขณะนี้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "พรีเมียมไม่ได้ใช้งานในบัญชีร้านค้านี้อีกต่อไป",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "พรีเมียมไม่ได้ใช้งานในบัญชีร้านค้านี้อีกต่อไป FaceBreak จึงเปลี่ยนไปใช้{classifier}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "คุณเป็นเจ้าของพรีเมียมอยู่แล้ว และได้กู้คืนแล้ว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "ยกเลิกการซื้อแล้ว",
       "origin": "native",
@@ -245,6 +516,55 @@
           "ยกเลิกการซื้อแล้ว"
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "การชำระเงินไม่สำเร็จ ตรวจสอบวิธีการชำระเงินในร้านค้า แล้วลองอีกครั้ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "ไม่สามารถทำการซื้อให้เสร็จสิ้นได้ โปรดลองอีกครั้ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "การซื้อของคุณอยู่ระหว่างดำเนินการ จะเสร็จสมบูรณ์ทันทีที่การชำระเงินหรือการอนุมัติผ่าน",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "ยินดีต้อนรับสู่พรีเมียม! ปลดล็อกเชื้อสายและข้อบกพร่องของลักษณะแล้ว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "ไม่สามารถซื้อบนอุปกรณ์นี้ได้ในขณะนี้ โปรดลองอีกครั้งภายหลัง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "ไม่สามารถยืนยันการซื้อได้ ลองกู้คืนการซื้อหรือติดต่อฝ่ายสนับสนุนผ่านร้านค้า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "การซื้อพรีเมียมที่รอดำเนินการของคุณไม่สำเร็จ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "ไม่สามารถใช้งานได้",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "ปลดล็อกตัวจำแนกเชื้อสายและข้อบกพร่องของลักษณะ ซื้อครั้งเดียว เป็นของคุณตลอดไป",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak พรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "ซื้อพรีเมี่ยม!",
       "origin": "native",
@@ -269,6 +601,36 @@
           "ซื้อพรีเมี่ยม!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "กู้คืนการซื้อ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "กู้คืนการซื้อพรีเมียมของคุณแล้ว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "ไม่พบการซื้อพรีเมียมก่อนหน้าสำหรับบัญชีที่ลงชื่อเข้าใช้ร้านค้า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "ไม่สามารถเชื่อมต่อร้านค้าได้ โปรดลองอีกครั้งภายหลัง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "กำลังตรวจสอบการซื้อของคุณ…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "คุณกำลังใช้เวอร์ชันฟรี",
@@ -305,6 +667,108 @@
           "คุณกำลังใช้เวอร์ชันพรีเมียม"
         ]
       }
+    },
+    "premium.title": {
+      "value": "พรีเมียม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "คำถามเกี่ยวกับความเป็นส่วนตัว: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "ติดต่อ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "มีเพียงบริการซื้อและกู้คืนของร้านแอป (Google Play หรือ App Store) เท่านั้นที่ใช้เครือข่าย ซึ่งร้านค้าเป็นผู้ดูแลตามนโยบายความเป็นส่วนตัวของตนเอง คำขอให้รีวิวแสดงโดยร้านค้าหรือระบบ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "การใช้เครือข่าย",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ไม่มีโฆษณา การวิเคราะห์ หรือการติดตาม และไม่เก็บหรือขายข้อมูลใดๆ เกี่ยวกับคุณ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "ไม่มีโฆษณา การวิเคราะห์ หรือการติดตาม",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak วิเคราะห์ใบหน้าบนอุปกรณ์ของคุณ รูปภาพ เฟรมจากกล้อง และผลลัพธ์จะไม่ออกจากอุปกรณ์ของคุณ เว้นแต่คุณเลือกที่จะแชร์ผลลัพธ์ เมื่อแชร์ คุณเป็นผู้เลือกแอปที่จะได้รับภาพเอง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "รูปภาพของคุณอยู่บนอุปกรณ์ของคุณ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "กล้องใช้เพื่อจำแนกใบหน้าบนอุปกรณ์ของคุณเท่านั้น รูปภาพเลือกผ่านตัวเลือกรูปภาพของระบบ ซึ่งให้ FaceBreak เฉพาะรูปที่คุณเลือก FaceBreak ไม่ขอเข้าถึงคลังรูปภาพของคุณ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "สิทธิ์",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "การตั้งค่าของคุณ ตัวจำแนกที่คุณเลือกล่าสุด เวลาที่แอปขอรีวิวครั้งล่าสุด สถานะพรีเมียมของคุณ และภาพชั่วคราวที่ลบโดยอัตโนมัติ การถอนการติดตั้ง FaceBreak จะลบทั้งหมด",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "สิ่งที่จัดเก็บบนอุปกรณ์ของคุณ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "ประกาศความเป็นส่วนตัว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "คำแปลนี้จัดทำขึ้นเพื่อความสะดวก หากแตกต่างจากประกาศภาษาอังกฤษ ให้ถือประกาศภาษาอังกฤษเป็นหลัก",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "อัปเดตล่าสุด {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "ดูออนไลน์",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "อายุที่เห็นได้ชัด: {age} ปี ({min} ถึง {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "เกี่ยวกับ FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "ป้อนจำนวนวินาทีเป็นจำนวนเต็มตั้งแต่ 1 ถึง 30",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "จำนวนวินาทีที่ใช้ในการวิเคราะห์วิดีโอสดของใบหน้า จำนวนมากให้ผลลัพธ์ที่มีเสถียรภาพมากขึ้น ขณะที่จำนวนน้อยให้ผลลัพธ์ที่อัปเดตบ่อยขึ้น",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# วินาที}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "สีของเส้นสี่เหลี่ยมรอบใบหน้า",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "สีของเส้นสี่เหลี่ยม"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "ป้อนตัวเลขตั้งแต่ 1 ถึง 20 โดยมีทศนิยมไม่เกินหนึ่งตำแหน่ง",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "ความกว้างของเส้นสี่เหลี่ยมรอบใบหน้า",
@@ -4416,6 +4904,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "ยกเลิก",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "โอเค",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "สีฟอนต์ที่ใช้สำหรับการวิเคราะห์สุดเจ๋งของปัญญาประดิษฐ์",
       "origin": "native",
@@ -4523,6 +5023,12 @@
           "เล็กมาก"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "เกี่ยวกับ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "การตรวจจับใบหน้า",
@@ -4632,6 +5138,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "การตั้งค่า",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "ช้าแต่แม่นยำกว่า",
       "origin": "native",
@@ -4680,6 +5192,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "ประกาศความเป็นส่วนตัว",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "การตั้งค่า",
       "origin": "native",
@@ -4727,6 +5245,30 @@
           "การทำนายที่นำเสนอโดย"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "ยกเลิก",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "กำลังเปิดรูปภาพ…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "ไม่พบใบหน้า ลองซูมเข้าหรือเลือกรูปภาพอื่น",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "ไม่สามารถเปิดภาพนี้ได้",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
       "review": "reviewed"
     },
     "still.permission.close": {

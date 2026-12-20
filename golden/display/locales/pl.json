@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "pl",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "Ameryka Północna (37%)",
+        "Ameryka Środkowa i Południowa (17%)",
+        "Afryka Północna i Bliski Wschód (14%)",
+        "Azja Południowo-Wschodnia (Wietnam, Kambodża, Tajlandia, Indonezja) (12%)",
+        "Północne Indie (11%)",
+        "Południowa Europa (Hiszpania, Włochy, Grecja i Bałkany) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "Wygląd wieku: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Urocza (88%)",
+        "Życzliwa (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Uroczy (88%)",
+        "Życzliwy (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "Anielska (68%)",
+        "Pasjonująca (22%)",
+        "Wolny Duch (6%)",
+        "Urocza (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Anielski (68%)",
+        "Pasjonujący (22%)",
+        "Wolny Duch (6%)",
+        "Uroczy (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "Nieznane"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Flirtująca (29%)",
+        "Melodramatyczna (19%)",
+        "Leniwa (16%)",
+        "Kłótliwa (15%)",
+        "Dzikie (8%)",
+        "Dumna (7%)",
+        "Rozpieszczona (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Flirtujący (29%)",
+        "Melodramatyczny (19%)",
+        "Leniwy (16%)",
+        "Zrzędliwy (15%)",
+        "Dziki (8%)",
+        "Dumny (7%)",
+        "Rozpieszczony (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "Zagubiona (55%)",
+        "Bez zahamowań (35%)",
+        "Dzikie (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Zdezorientowany (55%)",
+        "Bez zahamowań (35%)",
+        "Dziki (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "Nieznane"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Zła (84%)",
+        "Przestraszona (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Zły (84%)",
+        "Przestraszony (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "Zła (56%)",
+        "Przestraszona (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Zły (56%)",
+        "Przestraszony (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "Nieznane"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "Niebieskie-Zielone (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "Serce (25%)",
+        "Nieco: Owalny, Kwadratowy, Podłużny, Diamentowy (17%/16%/14%/13%)",
+        "",
+        "Niepodobny: Okrągły, Gruszkowy (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "Kobieta (95%)",
+        "Mężczyzna (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "Nie wykryto włosów"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "Luźno Kręcone Afro (82% Afro / 18% Kręcone)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "Grube brwi (66%)"
+      ]
+    }
+  ]
+}

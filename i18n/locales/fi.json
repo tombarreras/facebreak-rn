@@ -6,6 +6,31 @@
     "folder": "values-fi"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versio {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analyysi ei ole käytettävissä",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Valitse kuva galleriasta",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Valitse kuva galleriasta"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Reaaliaikainen kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Jaa tulokset",
@@ -53,6 +84,12 @@
           "Kameraa ei löydy"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera ei ole käytettävissä",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Ikä",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Takaisin",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Yritä uudelleen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ei käynnistynyt. Sulje sovellus ja avaa se uudelleen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Arvaus kasvojen perusteella, ei DNA-testi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Vain huvin vuoksi! FaceBreak on hämmästyttävän itsevarma eikä lainkaan tieteellinen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Ilmaisversio. Avaa Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium-osto odottaa. Avaa Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium-versio. Avaa Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Takakamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Etukamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Vaihda kameranäkymää",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Avoimen lähdekoodin komponentit",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Kiitokset",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versio {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Näytä lähdekoodi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Kasvoja ei havaittu",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Kameran käyttöoikeus on pois päältä, joten reaaliaikainen analyysi ei voi toimia. Ota se käyttöön sallimalla kameran käyttö sovellukselle FaceBreak Asetuksissa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Kameran käyttöoikeus on pois päältä, joten reaaliaikainen analyysi ei voi toimia. Ota se käyttöön sallimalla kameran käyttö sovellukselle FaceBreak Asetuksissa. Voit silti analysoida kuvia galleriastasi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Avaa asetukset",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Kysy uudelleen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Kameran käyttöoikeus on pois päältä, joten reaaliaikainen analyysi ei voi toimia.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Kameran käyttöoikeus on pois päältä, joten reaaliaikainen analyysi ei voi toimia. Voit silti analysoida kuvia galleriastasi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Voit silti analysoida kuvia galleriastasi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak käyttää kameraasi kasvojen analysointiin reaaliajassa. Analyysi tehdään tällä laitteella: kuvia ei koskaan ladata palvelimelle eikä tallenneta.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Jatka",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Kameran käyttöoikeus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak käyttää kameraa kasvojen analysointiin reaaliajassa tällä laitteella. Kuvat eivät koskaan poistu puhelimestasi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Avaa luokittelijoiden luettelon",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Luokittelija",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Takaisin",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Takaisin"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Päivitä ja avaa kaksi ilmiömäistä lisäluokittelijaa: Sukutausta ja Luonteen virheet!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Upeita asioita on luvassa heti, kun maksusi tai hyväksyntäsi menee läpi!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Olet eliittiasiakas, paras parhaista! Paras!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Yhdistetään kauppaan…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ostoksesi odottaa maksua tai hyväksyntää.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Sinulla on jo Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Kauppa ei ole juuri nyt käytettävissä.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium ei ole enää aktiivinen tällä kaupan tilillä.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium ei ole enää aktiivinen tällä kaupan tilillä, joten FaceBreak vaihtoi luokittelijaan {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Omistat jo Premiumin, ja se on palautettu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Osto peruttu.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Osto peruttu."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Maksu ei mennyt läpi. Tarkista maksutapasi kaupassa ja yritä sitten uudelleen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Ostoa ei voitu viedä loppuun. Yritä uudelleen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ostoksesi odottaa. Se valmistuu, kun maksu tai hyväksyntä menee läpi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Tervetuloa Premiumiin! Sukutausta ja Luonteen virheet ovat nyt käytössä.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Ostot eivät ole juuri nyt käytettävissä tällä laitteella. Yritä myöhemmin uudelleen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Ostoa ei voitu vahvistaa. Kokeile Palauta ostot -toimintoa tai ota yhteyttä tukeen kaupan kautta.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Odottava Premium-ostoksesi ei mennyt läpi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Ei saatavilla",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Avaa luokittelijat Sukutausta ja Luonteen virheet. Yksi osto, sinun ikuisesti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Osta Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Osta Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Palauta ostot",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Premium-ostoksesi on palautettu.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Kauppaan kirjautuneelle tilille ei löytynyt aiempaa Premium-ostoa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Kauppaan ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Tarkistetaan ostoksiasi…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Käytät ilmaisversiota",
@@ -305,6 +671,109 @@
           "Käytät Premium-versiota"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Tietosuojaa koskevat kysymykset: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Yhteystiedot",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Verkkoa käyttää vain sovelluskauppasi osto- ja palautuspalvelu (Google Play tai App Store), jota kauppa hoitaa oman tietosuojakäytäntönsä mukaisesti. Arviopyynnöt näyttää kauppa tai järjestelmä.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Verkon käyttö",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ei sisällä mainoksia, analytiikkaa eikä seurantaa. Se ei kerää eikä myy sinusta mitään tietoja.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Ei mainoksia, analytiikkaa tai seurantaa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analysoi kasvot laitteellasi. Kuvat, kameran kuvat ja tulokset eivät koskaan poistu laitteeltasi, ellet päätä jakaa tulosta. Jakaessasi valitset sovelluksen, joka vastaanottaa kuvan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Kuvasi pysyvät laitteellasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kameraa käytetään vain kasvojen luokitteluun laitteellasi. Kuvat valitaan järjestelmän kuvavalitsimella, joka antaa sovellukselle FaceBreak vain valitsemasi kuvan; FaceBreak ei pyydä pääsyä kuvakirjastoosi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Käyttöoikeudet",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Asetuksesi, viimeksi valitsemasi luokittelija, milloin sovellus viimeksi pyysi arviota, Premium-tilasi sekä väliaikaiset kuvat, jotka poistetaan automaattisesti. Sovelluksen FaceBreak poistaminen poistaa ne kaikki.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Mitä laitteellesi tallennetaan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Tietosuojailmoitus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Tämä käännös on tarjottu helpottamaan lukemista. Jos se poikkeaa englanninkielisestä ilmoituksesta, englanninkielinen ilmoitus on voimassa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Päivitetty viimeksi {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Näytä verkossa",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Ilmeinen ikä: {age} vuosia ({min} vuotiaana {max})",
@@ -466,7 +935,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Skandinavia",
@@ -3190,7 +3660,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro bob",
@@ -3238,7 +3709,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob pixie",
@@ -3622,7 +4094,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie bob",
@@ -3922,7 +4395,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Kirkas",
@@ -4212,6 +4686,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Tietoja: FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Anna kokonainen sekuntimäärä väliltä 1–30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Analyysiin käytettävien sekuntien määrä. Suuremmat numerot antavat vakaampia tuloksia, kun taas pienet numerot antavat nopeammin päivittyviä tuloksia.",
       "origin": "native",
@@ -4236,6 +4722,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekunti} other {# sekuntia}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Kasvojen ympäröivän suorakulmion väri",
       "origin": "native",
@@ -4259,6 +4751,12 @@
           "Suorakulmion väri"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Anna luku väliltä 1–20, enintään yhdellä desimaalilla.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Kasvojen ympäröivän suorakulmion viivan leveys",
@@ -4366,7 +4864,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Punainen",
@@ -4415,6 +4914,19 @@
           "Keltainen"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Peruuta",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Fontin väri, jota tekoäly käyttää hämmästyttävän analyysin tekemiseen",
@@ -4524,6 +5036,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Tietoja",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Kasvojentunnistus",
       "origin": "native",
@@ -4632,6 +5150,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Asetukset",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Hitaampi, mutta supertarkka",
       "origin": "native",
@@ -4680,6 +5204,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Tietosuojailmoitus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Asetukset",
       "origin": "native",
@@ -4727,6 +5257,30 @@
           "ennuste tuotu sinulle"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Peruuta",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Avataan kuvaa…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Kasvoja ei löytynyt. Kokeile lähentää tai valitse toinen kuva.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Tätä kuvaa ei voitu avata.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

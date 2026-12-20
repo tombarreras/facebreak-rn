@@ -6,6 +6,31 @@
     "folder": "values-lt"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versija {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analizė nepasiekiama",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Pasirinkti Vaizdą iš Galerijos",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Pasirinkti Vaizdą iš Galerijos"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Tiesioginė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Dalintis Rezultatais",
@@ -53,6 +84,12 @@
           "Kameros neaptikta"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nepasiekiama",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Amžius",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Atgal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Bandyti dar kartą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak nepavyko paleisti. Uždarykite programėlę ir atidarykite ją iš naujo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Spėjimas pagal veidą, o ne DNR testas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Tik pramogai! FaceBreak stebėtinai savimi pasitiki ir visai nėra mokslinis.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Nemokama versija. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium pirkinys laukia. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium versija. Atidaryti Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Galinė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Priekinė kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Pakeisti Kameros Vaizdą",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Atvirojo kodo komponentai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Padėkos",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versija {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Žiūrėti šaltinį",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Veidas neaptiktas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Norėdami ją įjungti, nustatymuose leiskite programėlei FaceBreak naudoti kamerą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Norėdami ją įjungti, nustatymuose leiskite programėlei FaceBreak naudoti kamerą. Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Atidaryti nustatymus",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Klausti dar kartą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Prieiga prie kameros išjungta, todėl tiesioginė analizė negali veikti. Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Vis tiek galite analizuoti nuotraukas iš galerijos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak naudoja jūsų kamerą veidams analizuoti tiesiogiai. Analizė atliekama šiame įrenginyje: vaizdai niekada neįkeliami ir nesaugomi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Tęsti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Prieiga prie kameros",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak naudoja kamerą veidams analizuoti tiesiogiai šiame įrenginyje. Vaizdai niekada nepalieka jūsų telefono.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Atidaro klasifikatorių sąrašą",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klasifikatorius",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Atgal",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Atgal"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Atnaujinkite ir atrakinkite du fenomenalius papildomus klasifikatorius: Kilmė ir Charakterio Trūkumai!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Puikūs dalykai jūsų laukia, kai tik praeis mokėjimas arba patvirtinimas!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Esate elitinis rėmėjas, geriausias iš geriausių!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Jungiamasi prie parduotuvės…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Jūsų pirkinys laukia mokėjimo arba patvirtinimo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Jūs jau turite Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Parduotuvė šiuo metu nepasiekiama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium šioje parduotuvės paskyroje nebeaktyvus.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium šioje parduotuvės paskyroje nebeaktyvus, todėl FaceBreak perjungė į {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Jūs jau turite Premium, ir jis atkurtas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Pirkimas atšauktas.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Pirkimas atšauktas."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Mokėjimas nepraėjo. Patikrinkite mokėjimo būdą parduotuvėje ir bandykite dar kartą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Pirkinio užbaigti nepavyko. Bandykite dar kartą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Jūsų pirkinys laukia. Jis bus užbaigtas, kai tik praeis mokėjimas arba patvirtinimas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Sveiki atvykę į Premium! Kilmė ir Charakterio Trūkumai dabar atrakinti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Pirkiniai šiame įrenginyje šiuo metu nepasiekiami. Bandykite vėliau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Pirkinio patvirtinti nepavyko. Pabandykite Atkurti pirkinius arba susisiekite su pagalba per parduotuvę.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Jūsų laukiantis Premium pirkinys nepraėjo.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Nepasiekiama",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Atrakina klasifikatorius Kilmė ir Charakterio Trūkumai. Vienas pirkinys, jūsų visam laikui.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Pirkti Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Pirkti Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Atkurti pirkinius",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Jūsų Premium pirkinys atkurtas.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Parduotuvėje prisijungusiai paskyrai ankstesnio Premium pirkinio nerasta.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Nepavyko pasiekti parduotuvės. Bandykite vėliau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Tikrinami jūsų pirkiniai…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Naudojate nemokamą versiją",
@@ -305,6 +671,109 @@
           "Naudojate Premium versiją"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Klausimai apie privatumą: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontaktai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Tinklą naudoja tik jūsų programėlių parduotuvės (Google Play arba App Store) pirkimo ir atkūrimo paslauga, kurią valdo parduotuvė pagal savo privatumo politiką. Prašymus įvertinti rodo parduotuvė arba sistema.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Tinklo naudojimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak neturi reklamų, analitikos ar sekimo. Jis nerenka ir neparduoda jokių duomenų apie jus.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Jokių reklamų, analitikos ar sekimo",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analizuoja veidus jūsų įrenginyje. Nuotraukos, kameros kadrai ir rezultatai niekada nepalieka jūsų įrenginio, nebent nuspręsite bendrinti rezultatą. Bendrindami patys pasirenkate programėlę, kuri gaus vaizdą.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Jūsų nuotraukos lieka jūsų įrenginyje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera naudojama tik veidams klasifikuoti jūsų įrenginyje. Nuotraukos pasirenkamos sistemos nuotraukų parinkikliu, kuris FaceBreak perduoda tik jūsų pasirinktą nuotrauką; FaceBreak neprašo prieigos prie jūsų nuotraukų bibliotekos.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Leidimai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Jūsų nustatymai, paskutinis pasirinktas klasifikatorius, kada programėlė paskutinį kartą prašė įvertinimo, jūsų Premium būsena ir laikini vaizdai, kurie ištrinami automatiškai. Pašalinus FaceBreak viskas ištrinama.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Kas saugoma jūsų įrenginyje",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Privatumo pranešimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Šis vertimas pateikiamas patogumui. Jei jis skiriasi nuo pranešimo anglų kalba, galioja pranešimas anglų kalba.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Paskutinį kartą atnaujinta {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Žiūrėti internete",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Atrodo, kad amžius: {age} metai ({min} iki {max})",
@@ -3190,7 +3659,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3672,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohikanas",
@@ -3226,7 +3697,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3710,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3723,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob su Garbanomis",
@@ -3289,16 +3763,15 @@
       }
     },
     "result.hairstyle_buzz_cut": {
-      "value": "Buzz Cut",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_buzz_cut"
-        ],
+      "value": "Trumpai kirpti plaukai",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Buzz Cut"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.hairstyle_curly": {
       "value": "Garbanoti",
@@ -3598,19 +4071,19 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
-      "value": "Pig Tails",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_pig_tails"
-        ],
+      "value": "Kasytės",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pig Tails"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.hairstyle_pixie": {
       "value": "Pixie",
@@ -3622,7 +4095,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4108,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohikanas",
@@ -3658,7 +4133,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Nuskustas arba Plikantis",
@@ -3922,7 +4398,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Skaidri",
@@ -4212,6 +4689,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Apie FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Įveskite sveiką sekundžių skaičių nuo 1 iki 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Sekundžių skaičius, praleidžiamas analizuojant tiesioginį vaizdo įrašą. Dideli skaičiai suteikia stabilesnius rezultatus, o maži - dažniau atnaujinamus rezultatus.",
       "origin": "native",
@@ -4236,6 +4725,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# sekundė} few {# sekundės} other {# sekundžių}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Stačiakampio, apgaubiančio veidą, spalva",
       "origin": "native",
@@ -4259,6 +4754,12 @@
           "Stačiakampio spalva"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Įveskite skaičių nuo 1 iki 20, ne daugiau kaip su vienu skaitmeniu po kablelio.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Stačiakampio, apgaubiančio veidą, linijos plotis",
@@ -4366,7 +4867,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Raudona",
@@ -4415,6 +4917,19 @@
           "Geltona"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Atšaukti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Šrifto spalva, naudojama dirbtinio intelekto nuostabiame veido analizės procese",
@@ -4524,6 +5039,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Apie",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Veido Aptikimas",
       "origin": "native",
@@ -4632,6 +5153,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Nustatymai",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Lėtas, bet labai tikslus",
       "origin": "native",
@@ -4680,6 +5207,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Privatumo pranešimas",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Nustatymai",
       "origin": "native",
@@ -4727,6 +5260,30 @@
           "prognozė pateikta"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Atšaukti",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Atidaroma nuotrauka…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Veidas nerastas. Pabandykite priartinti arba pasirinkite kitą nuotrauką.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Šio vaizdo atidaryti nepavyko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

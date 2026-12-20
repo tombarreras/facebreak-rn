@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "locale": "ja",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "北アメリカ (37%)",
+        "中央および南アメリカ (17%)",
+        "北アフリカと中東 (14%)",
+        "東南アジア（ベトナム、カンボジア、タイ、インドネシア） (12%)",
+        "北インド (11%)",
+        "南ヨーロッパ（スペイン、イタリア、ギリシャ、バルカン） (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "見た目の年齢： 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "愛らしい (88%)",
+        "優しい (12%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-resourceful",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "機転が利く (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-resourceful",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "資源豊富な (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-virtuous",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "美徳のある (100%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/only-virtuous",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "高潔な (100%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "おどけた (29%)",
+        "メロドラマ的な (19%)",
+        "怠け者の (16%)",
+        "気難しい (15%)",
+        "野性的な (8%)",
+        "誇り高い (7%)",
+        "甘やかされた (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "色っぽい (29%)",
+        "メロドラマ的な (19%)",
+        "怠惰な (16%)",
+        "厄介な (15%)",
+        "野性的な (8%)",
+        "誇り高い (7%)",
+        "甘やかされた (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "混乱した (55%)",
+        "抑制のない (35%)",
+        "野性的な (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-03",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "おどけた (29%)",
+        "指導的な (28%)",
+        "反抗的な (20%)",
+        "メロドラマ的な (18%)",
+        "甘やかされた (5%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-03",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "色っぽい (29%)",
+        "威圧的な (28%)",
+        "反抗的な (20%)",
+        "メロドラマ的な (18%)",
+        "甘やかされた (5%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "怒っている (84%)",
+        "怖がっている (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "悲しい (52%)",
+        "嫌悪している (48%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-04",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "悲しい (52%)",
+        "嫌悪感を抱いている (48%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "怒っている (100%)",
+        "嫌悪している (0%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/only-angry",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "怒っている (100%)",
+        "嫌悪感を抱いている (0%)"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "青い-緑の (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "ハート型 (25%)",
+        "やや: 楕円形, 四角形, 長方形, ダイヤモンド型 (17%/16%/14%/13%)",
+        "",
+        "違う: 丸型, 梨型 (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "女性 (95%)",
+        "男性 (5%)"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "髪が検出されません"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "緩いカールのアフロ (82% アフロ / 18% カール)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "太い眉毛 (66%)"
+      ]
+    }
+  ]
+}

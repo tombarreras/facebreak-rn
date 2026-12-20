@@ -6,6 +6,31 @@
     "folder": "values-b+fil"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Bersyon {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Hindi available ang pagsusuri",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Pumili ng Larawan Mula sa Gallery",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Pumili ng Larawan Mula sa Gallery"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Live na camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Ibahagi ang Resulta",
@@ -54,6 +85,12 @@
         ]
       }
     },
+    "camera.unavailable": {
+      "value": "Hindi available ang camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "classifier.age": {
       "value": "Edad",
       "origin": "native",
@@ -67,40 +104,37 @@
       }
     },
     "classifier.ancestry": {
-      "value": "Ancestry",
-      "origin": "native",
-      "native": {
-        "names": [
-          "classifier_detect_ancestry"
-        ],
+      "value": "Pinagmulang Lahi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Ancestry"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.character": {
-      "value": "Character",
-      "origin": "native",
-      "native": {
-        "names": [
-          "classifier_character"
-        ],
+      "value": "Pagkatao",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Character"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.character-flaws": {
-      "value": "Mga Kapintasan ng Character",
-      "origin": "native",
-      "native": {
-        "names": [
-          "classifier_character_flaws"
-        ],
+      "value": "Mga Kapintasan ng Pagkatao",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Mga Kapintasan ng Character"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.emotions": {
       "value": "Mga Emosyon",
@@ -186,6 +220,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Balik",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +236,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Subukan ulit",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Hindi makapagsimula ang FaceBreak. Isara ang app at buksan itong muli.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Hula mula sa mukha, hindi DNA test.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Para sa libangan lang! Nakakagulat ang kumpiyansa ng FaceBreak at hindi ito siyentipiko kahit kaunti.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Libreng bersyon. Buksan ang Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Nakabinbin ang pagbili ng Premium. Buksan ang Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium na bersyon. Buksan ang Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Camera sa likod",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Camera sa harap",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Palitan ang View ng Camera",
@@ -210,6 +305,129 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Mga open source na component",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mga pagkilala",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Bersyon {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Tingnan ang source",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Walang natukoy na mukha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Naka-off ang access sa camera, kaya hindi gagana ang live na pagsusuri. Para i-on ito, payagan ang FaceBreak na ma-access ang camera sa Mga Setting.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Naka-off ang access sa camera, kaya hindi gagana ang live na pagsusuri. Para i-on ito, payagan ang FaceBreak na ma-access ang camera sa Mga Setting. Puwede mo pa ring suriin ang mga larawan mula sa gallery mo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Buksan ang mga setting",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Magtanong ulit",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Naka-off ang access sa camera, kaya hindi gagana ang live na pagsusuri.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Naka-off ang access sa camera, kaya hindi gagana ang live na pagsusuri. Puwede mo pa ring suriin ang mga larawan mula sa gallery mo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Puwede mo pa ring suriin ang mga larawan mula sa gallery mo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "Ginagamit ng FaceBreak ang camera mo para suriin ang mga mukha nang live. Sa device na ito ginagawa ang pagsusuri: hindi kailanman ina-upload o sine-save ang mga larawan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Magpatuloy",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Access sa camera",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "Ginagamit ng FaceBreak ang camera para suriin ang mga mukha nang live sa device na ito. Hindi kailanman umaalis sa phone mo ang mga larawan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Binubuksan ang listahan ng mga classifier",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Classifier",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Balik",
       "origin": "native",
@@ -221,6 +439,18 @@
           "Balik"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Mag-upgrade para ma-unlock ang dalawang kahanga-hangang dagdag na classifier: Pinagmulang Lahi at Mga Kapintasan ng Pagkatao!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Naghihintay sa iyo ang magagandang bagay sa sandaling matapos ang bayad o pag-apruba mo!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Ikaw ay isang elite na patron, ang pinakamagaling sa pinakamagaling! Ng pinakamagaling!",
@@ -234,6 +464,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Kumokonekta sa store…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Naghihintay ng bayad o pag-apruba ang binili mo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Mayroon ka nang Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Hindi available ang store sa ngayon.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Hindi na aktibo ang Premium sa store account na ito.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Hindi na aktibo ang Premium sa store account na ito, kaya lumipat ang FaceBreak sa {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Pagmamay-ari mo na ang Premium, at naibalik na ito.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Kinansela ang pagbili.",
       "origin": "native",
@@ -245,6 +517,55 @@
           "Kinansela ang pagbili."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Hindi natuloy ang bayad. Tingnan ang paraan ng pagbabayad mo sa store, pagkatapos ay subukan ulit.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Hindi makumpleto ang pagbili. Pakisubukan ulit.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Nakabinbin ang binili mo. Makukumpleto ito sa sandaling dumaan ang bayad o pag-apruba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Maligayang pagdating sa Premium! Naka-unlock na ang Pinagmulang Lahi at Mga Kapintasan ng Pagkatao.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Hindi available ang pagbili sa device na ito sa ngayon. Pakisubukan ulit mamaya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Hindi ma-verify ang pagbili. Subukan ang Ibalik ang mga binili o makipag-ugnayan sa suporta sa pamamagitan ng store.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Hindi natuloy ang nakabinbing pagbili mo ng Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Hindi magagamit",
@@ -258,6 +579,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Ina-unlock ang mga classifier na Pinagmulang Lahi at Mga Kapintasan ng Pagkatao. Isang bili, sa iyo na habambuhay.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Bilhin ang Premium!",
       "origin": "native",
@@ -269,6 +603,36 @@
           "Bilhin ang Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Ibalik ang mga binili",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Naibalik na ang binili mong Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Walang nakitang naunang pagbili ng Premium para sa account na naka-sign in sa store.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Hindi maabot ang store. Pakisubukan ulit mamaya.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Sinusuri ang mga binili mo…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Ginagamit mo ang libreng bersyon",
@@ -305,6 +669,109 @@
           "Ginagamit mo ang Premium na bersyon"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Mga tanong tungkol sa privacy: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Makipag-ugnayan",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Ang network ay ginagamit lang ng serbisyo sa pagbili at pagbabalik ng app store mo (Google Play o App Store), na pinapatakbo ng store ayon sa sarili nitong patakaran sa privacy. Ang mga kahilingan ng review ay ipinapakita ng store o ng system.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Paggamit ng network",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "Walang ad, analytics, o pagsubaybay ang FaceBreak. Hindi ito nangongolekta o nagbebenta ng anumang data tungkol sa iyo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Walang ad, analytics, o pagsubaybay",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "Sinusuri ng FaceBreak ang mga mukha sa device mo. Hindi kailanman umaalis sa device mo ang mga larawan, frame ng camera, at resulta, maliban kung piliin mong ibahagi ang isang resulta. Kapag nagbabahagi, ikaw ang pumipili ng app na tatanggap ng larawan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Nananatili sa device mo ang mga larawan mo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Ginagamit lang ang camera para i-classify ang mga mukha sa device mo. Pinipili ang mga larawan gamit ang photo picker ng system, na nagbibigay sa FaceBreak ng larawang pinili mo lang; hindi humihingi ang FaceBreak ng access sa photo library mo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Mga pahintulot",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Ang mga setting mo, ang huling classifier na pinili mo, kung kailan huling humingi ng review ang app, ang status ng Premium mo, at mga pansamantalang larawan na awtomatikong nabubura. Kapag in-uninstall ang FaceBreak, maaalis ang lahat ng ito.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Ano ang naka-store sa device mo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Abiso sa privacy",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Ibinigay ang salin na ito para sa kaginhawahan. Kung iba ito sa abiso sa Ingles, ang abiso sa Ingles ang masusunod.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Huling na-update noong {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Tingnan online",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Tinatayang edad: {age} taon ({min} sa {max})",
@@ -349,52 +816,48 @@
       }
     },
     "result.ancestry_china": {
-      "value": "China",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_china"
-        ],
+      "value": "Tsina",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "China"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_east_africa": {
-      "value": "East Africa (Somalia, Kenya, Ethiopia, Eritrea)",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_east_africa"
-        ],
+      "value": "Silangang Aprika (Somalia, Kenya, Ethiopia, Eritrea)",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "East Africa (Somalia, Kenya, Ethiopia, Eritrea)"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_eastern_european": {
-      "value": "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_eastern_european"
-        ],
+      "value": "Silangang Europa (Poland, Czech Republic, Romania, Bulgaria, Russia)",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Eastern Europe (Poland, Czech Republic, Romania, Bulgaria, Russia)"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_england": {
-      "value": "England",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_england"
-        ],
+      "value": "Inglatera",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "England"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_ireland": {
       "value": "Ireland, Scotland at Wales",
@@ -433,28 +896,26 @@
       }
     },
     "result.ancestry_north_america": {
-      "value": "North America",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_north_america"
-        ],
+      "value": "Hilagang Amerika",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "North America"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_north_india": {
-      "value": "North India",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_north_india"
-        ],
+      "value": "Hilagang India",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "North India"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_polynesia": {
       "value": "Polynesia",
@@ -466,7 +927,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Scandinavia",
@@ -478,31 +940,30 @@
         "text": [
           "Scandinavia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_south_india": {
-      "value": "South India",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_south_india"
-        ],
+      "value": "Timog India",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "South India"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_southeast_asia": {
-      "value": "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_southeast_asia"
-        ],
+      "value": "Timog-silangang Asya (Vietnam, Cambodia, Thailand, Indonesia)",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Southeast Asia (Vietnam, Cambodia, Thailand, Indonesia)"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_southern_europe": {
       "value": "Southern Europe (Spain, Italy, Greece at Balkans)",
@@ -517,16 +978,15 @@
       }
     },
     "result.ancestry_west_africa": {
-      "value": "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)",
-      "origin": "native",
-      "native": {
-        "names": [
-          "ancestry_west_africa"
-        ],
+      "value": "Kanlurang Aprika (Nigeria, Ghana, Congo, Angola, Namibia)",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "West Africa (Nigeria, Ghana, Congo, Angola, Namibia)"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.ancestry_western_europe": {
       "value": "Western Europe (France at Germany)",
@@ -553,388 +1013,356 @@
       }
     },
     "result.character_adorable_feminine": {
-      "value": "Adorable",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_adorable_feminine"
-        ],
+      "value": "Kaibig-ibig",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Adorable"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_adorable_masculine": {
-      "value": "Adorable",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_adorable_masculine"
-        ],
+      "value": "Kaibig-ibig",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Adorable"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_angelic_feminine": {
-      "value": "Angelic",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_angelic_feminine"
-        ],
+      "value": "Parang Anghel",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Angelic"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_angelic_masculine": {
-      "value": "Angelic",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_angelic_masculine"
-        ],
+      "value": "Parang Anghel",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Angelic"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_classically_beautiful_feminine": {
-      "value": "Classically Beautiful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_classically_beautiful_feminine"
-        ],
+      "value": "Klasikong Kagandahan",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Classically Beautiful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_classically_beautiful_masculine": {
-      "value": "Classically Beautiful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_classically_beautiful_masculine"
-        ],
+      "value": "Klasikong Kagandahan",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Classically Beautiful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_compassionate_feminine": {
-      "value": "Compassionate",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_compassionate_feminine"
-        ],
+      "value": "Mahabagin",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Compassionate"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_compassionate_masculine": {
-      "value": "Compassionate",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_compassionate_masculine"
-        ],
+      "value": "Mahabagin",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Compassionate"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_creative_feminine": {
-      "value": "Creative",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_creative_feminine"
-        ],
+      "value": "Malikhain",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Creative"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_creative_masculine": {
-      "value": "Creative",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_creative_masculine"
-        ],
+      "value": "Malikhain",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Creative"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_free_spirited_feminine": {
-      "value": "Free Spirited",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_free_spirited_feminine"
-        ],
+      "value": "Malaya ang Diwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Free Spirited"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_free_spirited_masculine": {
-      "value": "Free Spirited",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_free_spirited_masculine"
-        ],
+      "value": "Malaya ang Diwa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Free Spirited"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_honest_feminine": {
-      "value": "Honest",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_honest_feminine"
-        ],
+      "value": "Tapat",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Honest"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_honest_masculine": {
-      "value": "Honest",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_honest_masculine"
-        ],
+      "value": "Tapat",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Honest"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_kind_feminine": {
-      "value": "Kind",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_kind_feminine"
-        ],
+      "value": "Mabait",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Kind"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_kind_masculine": {
-      "value": "Kind",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_kind_masculine"
-        ],
+      "value": "Mabait",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Kind"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_naturally_beautiful_feminine": {
-      "value": "Naturally Beautiful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_naturally_beautiful_feminine"
-        ],
+      "value": "Likas na Maganda",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Naturally Beautiful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_naturally_beautiful_masculine": {
-      "value": "Naturally Beautiful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_naturally_beautiful_masculine"
-        ],
+      "value": "Likas na Maganda",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Naturally Beautiful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_passionate_feminine": {
-      "value": "Passionate",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_passionate_feminine"
-        ],
+      "value": "Masigasig",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Passionate"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_passionate_masculine": {
-      "value": "Passionate",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_passionate_masculine"
-        ],
+      "value": "Masigasig",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Passionate"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_resourceful_feminine": {
-      "value": "Resourceful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_resourceful_feminine"
-        ],
+      "value": "Maparaan",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Resourceful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_resourceful_masculine": {
-      "value": "Resourceful",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_resourceful_masculine"
-        ],
+      "value": "Maparaan",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Resourceful"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_responsible_feminine": {
-      "value": "Responsible",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_responsible_feminine"
-        ],
+      "value": "Responsable",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Responsible"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_responsible_masculine": {
-      "value": "Responsible",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_responsible_masculine"
-        ],
+      "value": "Responsable",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Responsible"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_rugged_feminine": {
-      "value": "Rugged",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_rugged_feminine"
-        ],
+      "value": "Matipuno",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Rugged"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_rugged_masculine": {
-      "value": "Rugged",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_rugged_masculine"
-        ],
+      "value": "Matipuno",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Rugged"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_strong_feminine": {
-      "value": "Strong",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_strong_feminine"
-        ],
+      "value": "Malakas",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Strong"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_strong_masculine": {
-      "value": "Strong",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_strong_masculine"
-        ],
+      "value": "Malakas",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Strong"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_virtuous_feminine": {
-      "value": "Virtuous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_virtuous_feminine"
-        ],
+      "value": "Marangal",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Virtuous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_virtuous_masculine": {
-      "value": "Virtuous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_virtuous_masculine"
-        ],
+      "value": "Marangal",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Virtuous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_wise_feminine": {
-      "value": "Wise",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_wise_feminine"
-        ],
+      "value": "Marunong",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Wise"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.character_wise_masculine": {
-      "value": "Wise",
-      "origin": "native",
-      "native": {
-        "names": [
-          "character_wise_masculine"
-        ],
+      "value": "Marunong",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Wise"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.classification_unknown": {
       "value": "Hindi Alam",
@@ -1345,16 +1773,15 @@
       }
     },
     "result.faceshape_diamond": {
-      "value": "Diamond",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_diamond"
-        ],
+      "value": "Diyamante",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Diamond"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_heart": {
       "value": "Puso",
@@ -1369,16 +1796,15 @@
       }
     },
     "result.faceshape_oblong": {
-      "value": "Oblong",
-      "origin": "native",
-      "native": {
-        "names": [
-          "faceshape_oblong"
-        ],
+      "value": "Pahaba",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Oblong"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.faceshape_oval": {
       "value": "Owal",
@@ -1885,412 +2311,378 @@
       }
     },
     "result.flaw_anxious_feminine": {
-      "value": "Anxious",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_anxious_feminine"
-        ],
+      "value": "Balisa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Anxious"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_anxious_masculine": {
-      "value": "Anxious",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_anxious_masculine"
-        ],
+      "value": "Balisa",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Anxious"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_bossy_feminine": {
-      "value": "Bossy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_bossy_feminine"
-        ],
+      "value": "Mapag-utos",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Bossy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_bossy_masculine": {
-      "value": "Bossy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_bossy_masculine"
-        ],
+      "value": "Mapag-utos",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Bossy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_cantankerous_feminine": {
-      "value": "Cantankerous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_cantankerous_feminine"
-        ],
+      "value": "Mainitin ang Ulo",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Cantankerous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_cantankerous_masculine": {
-      "value": "Cantankerous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_cantankerous_masculine"
-        ],
+      "value": "Mainitin ang Ulo",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Cantankerous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_confused_feminine": {
-      "value": "Confused",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_confused_feminine"
-        ],
+      "value": "Nalilito",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Confused"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_confused_masculine": {
-      "value": "Confused",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_confused_masculine"
-        ],
+      "value": "Nalilito",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Confused"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_flirty_feminine": {
-      "value": "Flirty",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_flirty_feminine"
-        ],
+      "value": "Malandi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Flirty"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_flirty_masculine": {
-      "value": "Flirty",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_flirty_masculine"
-        ],
+      "value": "Malandi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Flirty"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_grumpy_feminine": {
-      "value": "Grumpy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_grumpy_feminine"
-        ],
+      "value": "Masungit",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Grumpy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_grumpy_masculine": {
-      "value": "Grumpy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_grumpy_masculine"
-        ],
+      "value": "Masungit",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Grumpy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_impulsive_feminine": {
-      "value": "Impulsive",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_impulsive_feminine"
-        ],
+      "value": "Padalos-dalos",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Impulsive"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_impulsive_masculine": {
-      "value": "Impulsive",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_impulsive_masculine"
-        ],
+      "value": "Padalos-dalos",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Impulsive"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_irritating_feminine": {
-      "value": "Irritating",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_irritating_feminine"
-        ],
+      "value": "Nakakainis",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Irritating"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_irritating_masculine": {
-      "value": "Irritating",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_irritating_masculine"
-        ],
+      "value": "Nakakainis",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Irritating"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_lazy_feminine": {
-      "value": "Lazy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_lazy_feminine"
-        ],
+      "value": "Tamad",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Lazy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_lazy_masculine": {
-      "value": "Lazy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_lazy_masculine"
-        ],
+      "value": "Tamad",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Lazy"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_melodramatic_feminine": {
-      "value": "Melodramatic",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_melodramatic_feminine"
-        ],
+      "value": "Madrama",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Melodramatic"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_melodramatic_masculine": {
-      "value": "Melodramatic",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_melodramatic_masculine"
-        ],
+      "value": "Madrama",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Melodramatic"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_pompous_feminine": {
-      "value": "Pompous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_pompous_feminine"
-        ],
+      "value": "Mayabang",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pompous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_pompous_masculine": {
-      "value": "Pompous",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_pompous_masculine"
-        ],
+      "value": "Mayabang",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pompous"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_proud_feminine": {
-      "value": "Proud",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_proud_feminine"
-        ],
+      "value": "Mapagmataas",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Proud"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_proud_masculine": {
-      "value": "Proud",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_proud_masculine"
-        ],
+      "value": "Mapagmataas",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Proud"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_rebellious_feminine": {
-      "value": "Rebellious",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_rebellious_feminine"
-        ],
+      "value": "Rebelde",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Rebellious"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_rebellious_masculine": {
-      "value": "Rebellious",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_rebellious_masculine"
-        ],
+      "value": "Rebelde",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Rebellious"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_spoiled_feminine": {
-      "value": "Spoiled",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_spoiled_feminine"
-        ],
+      "value": "Layaw",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Spoiled"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_spoiled_masculine": {
-      "value": "Spoiled",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_spoiled_masculine"
-        ],
+      "value": "Layaw",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Spoiled"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_uninhibited_feminine": {
-      "value": "Uninhibited",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_uninhibited_feminine"
-        ],
+      "value": "Walang Pigil",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Uninhibited"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_uninhibited_masculine": {
-      "value": "Uninhibited",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_uninhibited_masculine"
-        ],
+      "value": "Walang Pigil",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Uninhibited"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_vain_feminine": {
-      "value": "Vain",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_vain_feminine"
-        ],
+      "value": "Palaayos sa Sarili",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Vain"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_vain_masculine": {
-      "value": "Vain",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_vain_masculine"
-        ],
+      "value": "Palaayos sa Sarili",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Vain"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_wild_feminine": {
-      "value": "Wild",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_wild_feminine"
-        ],
+      "value": "Ligaw",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Wild"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.flaw_wild_masculine": {
-      "value": "Wild",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_wild_masculine"
-        ],
+      "value": "Ligaw",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Wild"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.gender_female_feminine": {
       "value": "Babae",
@@ -2353,16 +2745,15 @@
       }
     },
     "result.haircolor_auburn_red": {
-      "value": "Auburn Red",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_auburn_red"
-        ],
+      "value": "Mapulang Auburn",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Auburn Red"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_black": {
       "value": "Itim",
@@ -2386,7 +2777,8 @@
         "text": [
           "Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.haircolor_blue": {
       "value": "Asul",
@@ -2509,28 +2901,26 @@
       }
     },
     "result.haircolor_cinnamon": {
-      "value": "Cinnamon",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_cinnamon"
-        ],
+      "value": "Kanela",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Cinnamon"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_crimson_red": {
-      "value": "Crimson Red",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_crimson_red"
-        ],
+      "value": "Matingkad na Pula",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Crimson Red"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_dark_blond": {
       "value": "Madilim na Blond",
@@ -2713,16 +3103,15 @@
       }
     },
     "result.haircolor_grayish_white": {
-      "value": "Grayish White",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_grayish_white"
-        ],
+      "value": "Puting Abuhin",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Grayish White"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_green": {
       "value": "Berde",
@@ -2761,16 +3150,15 @@
       }
     },
     "result.haircolor_honey_yellow": {
-      "value": "Honey Yellow",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_honey_yellow"
-        ],
+      "value": "Dilaw na Parang Pulot",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Honey Yellow"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_light_blond": {
       "value": "Maliwanag na Blond",
@@ -2881,16 +3269,15 @@
       }
     },
     "result.haircolor_midnight_blue": {
-      "value": "Midnight Blue",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_midnight_blue"
-        ],
+      "value": "Asul na Hatinggabi",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Midnight Blue"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_natural_red": {
       "value": "Likas na Pula",
@@ -2962,7 +3349,8 @@
         "text": [
           "Platinum Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.haircolor_plum_brown": {
       "value": "Plum na Kayumanggi",
@@ -3001,16 +3389,15 @@
       }
     },
     "result.haircolor_raspberry_red": {
-      "value": "Raspberry Red",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_raspberry_red"
-        ],
+      "value": "Pulang Raspberry",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Raspberry Red"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_red": {
       "value": "Pula",
@@ -3070,7 +3457,8 @@
         "text": [
           "Strawberry Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.haircolor_touch_of": {
       "value": "May touch ng ",
@@ -3190,7 +3578,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3591,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3604,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3617,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3630,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,55 +3643,52 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
-      "value": "Bob with Curl",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_bob_with_curl"
-        ],
+      "value": "Bob na may Kulot",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Bob with Curl"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_braided_pig_tails": {
-      "value": "Braided Pig Tails",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_braided_pig_tails"
-        ],
+      "value": "Tinirintas na Pigtails",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Braided Pig Tails"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_braids": {
-      "value": "Braids",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_braids"
-        ],
+      "value": "Tirintas",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Braids"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_buzz_cut": {
-      "value": "Buzz Cut",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_buzz_cut"
-        ],
+      "value": "Semi-kalbo",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Buzz Cut"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly": {
       "value": "Kulot",
@@ -3481,28 +3871,26 @@
       }
     },
     "result.hairstyle_loosely_curled_afro": {
-      "value": "Loosely-Curled Afro",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_loosely_curled_afro"
-        ],
+      "value": "Afro na Maluwag ang Kulot",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Loosely-Curled Afro"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_loosely_curled_hair": {
-      "value": "Loosely-Curled Hair",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_loosely_curled_hair"
-        ],
+      "value": "Buhok na Maluwag ang Kulot",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Loosely-Curled Hair"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_medium_bob": {
       "value": "Katamtamang Bob",
@@ -3586,7 +3974,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,19 +3987,19 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
-      "value": "Pig Tails",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_pig_tails"
-        ],
+      "value": "Pigtails",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Pig Tails"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_pixie": {
       "value": "Pixie",
@@ -3622,7 +4011,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4024,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4037,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4050,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Kalbo o Nabubunot",
@@ -3898,7 +4291,8 @@
         "text": [
           "Baseball Cap"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_beard": {
       "value": "Balbas",
@@ -3922,7 +4316,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Malinaw",
@@ -4212,6 +4607,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Tungkol sa FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Maglagay ng buong bilang ng segundo mula 1 hanggang 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Bilang ng segundo para sa pag-analyze ng live video ng mukha. Mas malaking numero, mas matatag ang resulta, mas maliit na numero, mas madalas ang update ng resulta.",
       "origin": "native",
@@ -4236,6 +4643,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# segundo} other {# segundo}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Kulay ng rectangle sa paligid ng mukha",
       "origin": "native",
@@ -4259,6 +4672,12 @@
           "Kulay ng rectangle"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Maglagay ng numero mula 1 hanggang 20, na may hanggang isang decimal place.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Lapad ng linya ng rectangle sa paligid ng mukha",
@@ -4318,7 +4737,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.darkGray": {
       "value": "Madilim na Abu-abo",
@@ -4366,7 +4786,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.red": {
       "value": "Pula",
@@ -4390,7 +4811,8 @@
         "text": [
           "Transparent"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.color.white": {
       "value": "Puti",
@@ -4415,6 +4837,19 @@
           "Dilaw"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Kanselahin",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Kulay ng font na ginamit para sa amazing na analysis ng mukha ng artificial intelligence",
@@ -4524,17 +4959,22 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Tungkol dito",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
-      "value": "Face Detection",
-      "origin": "native",
-      "native": {
-        "names": [
-          "pref_category_face_detection"
-        ],
+      "value": "Pagtukoy ng Mukha",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Face Detection"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.group.display": {
       "value": "Display",
@@ -4546,7 +4986,8 @@
         "text": [
           "Display"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.group.prediction": {
       "value": "Paghuhula",
@@ -4561,16 +5002,15 @@
       }
     },
     "settings.group.premium": {
-      "value": "Premium Status",
-      "origin": "native",
-      "native": {
-        "names": [
-          "preference_category_premium_status"
-        ],
+      "value": "Status ng Premium",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Premium Status"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.group.privacy": {
       "value": "Privacy",
@@ -4582,7 +5022,8 @@
         "text": [
           "Privacy"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "settings.inAppReview.summary": {
       "value": "Pahintulutan ang app na ito na humingi sa iyo ng review, kung hindi mo pa nagawa",
@@ -4632,6 +5073,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Mga Setting",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Mabagal ngunit super tumpak",
       "origin": "native",
@@ -4669,28 +5116,32 @@
       }
     },
     "settings.performanceMode.title": {
-      "value": "Performance mode",
-      "origin": "native",
-      "native": {
-        "names": [
-          "pref_title_face_detector_performance_mode"
-        ],
+      "value": "Mode ng performance",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Performance mode"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.privacy.title": {
+      "value": "Abiso sa privacy",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.title": {
-      "value": "Settings",
-      "origin": "native",
-      "native": {
-        "names": [
-          "menu_item_settings"
-        ],
+      "value": "Mga Setting",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Settings"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "share.chooserTitle": {
       "value": "Ipadala sa…",
@@ -4717,16 +5168,38 @@
       }
     },
     "share.header": {
-      "value": "{classifier} prediction brought to you by {logo}",
-      "origin": "derived",
-      "native": {
-        "names": [
-          "brought_to_you_by"
-        ],
+      "value": "Hula ng {classifier} hatid sa iyo ng {logo}",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "prediction brought to you by"
         ]
       },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Kanselahin",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Binubuksan ang larawan…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Walang nakitang mukha. Subukang mag-zoom in o pumili ng ibang larawan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Hindi mabuksan ang larawang ito.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
       "review": "reviewed"
     },
     "still.permission.close": {

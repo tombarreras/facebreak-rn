@@ -167,6 +167,7 @@ const APP_EN: Readonly<Record<AppMessageKey, string>> = {
     "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.",
   'permission.ios.cameraUsage': 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.',
   'privacy.translationNote': 'This translation is provided for convenience. If it differs from the English notice, the English notice applies.',
+  'error.startup': "FaceBreak couldn't start. Close the app and open it again.",
 };
 
 export const EN_MESSAGES: MessageTable = { ...EN_RESULTS, ...APP_EN };

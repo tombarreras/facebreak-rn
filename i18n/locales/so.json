@@ -6,6 +6,31 @@
     "folder": "values-so"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Nooca {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Falanqeyntu lama heli karo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Doora Sawir Ka Galeriya",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Doora Sawir Ka Galeriya"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kamarad toos ah",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "La Wadaag Natiijooyinka",
@@ -53,6 +84,12 @@
           "Kamarad lama helin"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamaraddu lama heli karo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Da'da",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Soo Laabo",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Isku day mar kale",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak ma bilaabmi karin. Xir barnaamijka kadibna mar kale fur.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Qiyaas laga sameeyay weji, ma aha baaritaan DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Madadaalo keliya! FaceBreak si la yaab leh ayay isugu kalsoon tahay, mana aha mid cilmiyeed gabi ahaanba.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Nooca bilaashka ah. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Iibsashada Premium waa sugitaan. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Nooca Premium. Fur Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamaradda dambe",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamaradda hore",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Bedel Aragtida Kaamirada",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Qaybaha isha furan",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Mahadnaq",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Nooca {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Eeg isha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Weji lama helin",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Si aad u shido, u oggolow FaceBreak gelitaanka kamaradda gudaha Dejinta.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Si aad u shido, u oggolow FaceBreak gelitaanka kamaradda gudaha Dejinta. Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Fur dejinta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Mar kale weydii",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Gelitaanka kamaradda waa dansan yahay, sidaas darteed falanqeynta tooska ah ma shaqeyn karto. Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Weli waad falanqeyn kartaa sawirrada kaydka sawirrada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak waxay isticmaashaa kamaraddaada si ay wejiyada si toos ah u falanqeyso. Falanqeynta waxay ka dhacdaa qalabkan: sawirrada weligood lama soo geliyo lamana kaydiyo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Sii wad",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Gelitaanka kamaradda",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak waxay isticmaashaa kamaradda si ay wejiyada si toos ah ugu falanqeyso qalabkan. Sawirradu weligood kama baxaan taleefankaaga.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Wuxuu furaa liiska kala-saarayaasha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Kala-saare",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Soo Laabo",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Soo Laabo"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Kor u qaad si aad u furto laba kala-saare oo dheeraad ah oo cajiib ah: Asalka iyo Cilladaha Dabeecadda!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Waxyaabo wanaagsan ayaa ku sugaya marka lacag-bixintaada ama oggolaanshahaagu dhammaato!",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Waxaad Tahay Macaamiil Premium!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Waxaa lagu xirayaa dukaanka…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Iibsashadaadu waxay sugaysaa lacag-bixin ama oggolaansho.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Horey ayaad u haysataa Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Dukaanka hadda lama heli karo.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium mar dambe kuma shaqeynayo akoonkan dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium mar dambe kuma shaqeynayo akoonkan dukaanka, sidaas darteed FaceBreak waxay u wareegtay {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Horey ayaad u lahayd Premium, waana la soo celiyay.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Iibsigu waa la kansalay.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Iibsigu waa la kansalay."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Lacag-bixintu ma dhicin. Hubi habka lacag-bixinta ee dukaanka, kadibna isku day mar kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Iibsashada lama dhammaystiri karin. Fadlan isku day mar kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Iibsashadaadu waa sugitaan. Waxay dhammaan doontaa marka lacag-bixinta ama oggolaanshuhu dhacaan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Ku soo dhowow Premium! Asalka iyo Cilladaha Dabeecadda hadda waa furan yihiin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Iibsashadu hadda lagama heli karo qalabkan. Fadlan isku day mar dambe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Iibsashada lama xaqiijin karin. Isku day Soo celi iibsashada ama la xiriir taageerada adoo maraya dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Iibsashadaada Premium ee sugitaanka ahayd ma dhicin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Lama Heli Karo",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Wuxuu furaa kala-saarayaasha Asalka iyo Cilladaha Dabeecadda. Hal iibsasho, weligaa adigaa leh.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Iibso Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Iibso Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Soo celi iibsashada",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Iibsashadaada Premium waa la soo celiyay.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Lama helin iibsasho Premium oo hore oo loogu talagalay akoonka ku jira dukaanka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Dukaanka lama gaari karin. Fadlan isku day mar dambe.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Waxaa la hubinayaa iibsashadaada…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Waxaad Isticmaaleysaa Nooca Bilaashka ah",
@@ -305,6 +671,109 @@
           "Waxaad Isticmaaleysaa Nooca Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Su'aalaha asturnaanta: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "La xiriir",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Shabakadda waxaa isticmaala oo keliya adeegga iibsashada iyo soo celinta ee dukaanka barnaamijyadaada (Google Play ama App Store), oo uu maamulo dukaanku sida ku qoran siyaasaddiisa asturnaanta. Codsiyada dib-u-eegista waxaa muujiya dukaanka ama nidaamka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Isticmaalka shabakadda",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak kuma jiraan xayeysiis, falanqeyn xog ama raadraac. Ma ururiso mana iibiso xog kasta oo adiga kugu saabsan.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Xayeysiis, falanqeyn xog ama raadraac midna ma jiro",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak waxay wejiyada ku falanqeysaa qalabkaaga. Sawirrada, qaababka kamaradda iyo natiijooyinku weligood kama baxaan qalabkaaga, haddii aadan dooran inaad wadaagto natiijo. Markaad wadaagto, adiga ayaa dooranaya barnaamijka helaya sawirka.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Sawirradaadu waxay ku jiraan qalabkaaga",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamaradda waxaa loo isticmaalaa oo keliya kala-saaridda wejiyada qalabkaaga. Sawirrada waxaa lagu doortaa xulaha sawirrada ee nidaamka, kaas oo FaceBreak siiya oo keliya sawirka aad doorato; FaceBreak ma codsato gelitaanka kaydka sawirradaada.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Oggolaanshaha",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Dejintaada, kala-saarihii ugu dambeeyay ee aad dooratay, goorta barnaamijku ugu dambeysay codsaday dib-u-eegis, xaaladdaada Premium iyo sawirro ku meel gaar ah oo si toos ah loo tirtiro. Ka saaridda FaceBreak way wada tirtirtaa.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Waxa lagu kaydiyo qalabkaaga",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Ogeysiiska asturnaanta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Turjumaaddan waxaa loo bixiyay fududeyn. Haddii ay ka duwan tahay ogeysiiska Ingiriisiga, ogeysiiska Ingiriisiga ayaa ansax ah.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Markii ugu dambeysay la cusbooneysiiyay {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Ku eeg khadka",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Da'da La Arag: {age} sano ({min} Ku {max})",
@@ -466,7 +935,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Scandinavia",
@@ -478,7 +948,8 @@
         "text": [
           "Scandinavia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_south_india": {
       "value": "Koonfurta Hindiya",
@@ -2953,16 +3424,15 @@
       }
     },
     "result.haircolor_platinum_blond": {
-      "value": "Platinum Blond",
-      "origin": "native",
-      "native": {
-        "names": [
-          "haircolor_platinum_blond"
-        ],
+      "value": "Jaalle Bilaatiin ah",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Platinum Blond"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.haircolor_plum_brown": {
       "value": "Brown plum",
@@ -3190,7 +3660,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3673,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3686,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3699,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3712,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3725,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob leh curl",
@@ -3325,16 +3801,15 @@
       }
     },
     "result.hairstyle_curly_mohawk": {
-      "value": "Curly Mohawk",
-      "origin": "native",
-      "native": {
-        "names": [
-          "hairstyle_curly_mohawk"
-        ],
+      "value": "Mohawk Qaniinyo ah",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Curly Mohawk"
         ]
-      }
+      },
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "result.hairstyle_curly_mullet": {
       "value": "Mullet qaniinyo leh",
@@ -3586,7 +4061,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4074,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Gabi",
@@ -3622,7 +4099,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4112,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4125,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4138,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Madaxa Xiiran ama Go'ay",
@@ -3922,7 +4403,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Nadiif",
@@ -4212,6 +4694,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Ku saabsan FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Geli tirada ilbiriqsiyada oo dhan oo u dhaxaysa 1 ilaa 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Waqtiga falanqaynta fiidiyowga tooska ah ee wajiga. Nambar weyn wuxuu bixiyaa natiijooyin joogto ah, halka nambar yar uu bixiyo natiijooyin soo kordhin badan.",
       "origin": "native",
@@ -4236,6 +4730,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# ilbiriqsi} other {# ilbiriqsi}}",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Midabka xariiqda ku wareegsan wajiga",
       "origin": "native",
@@ -4259,6 +4759,12 @@
           "Midabka Xariiqda"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Geli tiro u dhaxaysa 1 ilaa 20, oo leh ugu badnaan hal god jajab ah.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Dhererka Xariiqda ku wareegsan Wajiga",
@@ -4416,6 +4922,19 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Jooji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "settings.fontColor.summary": {
       "value": "Midabka farta ee loo isticmaalo falanqaynta sirdoonka macmalka ah",
       "origin": "native",
@@ -4523,6 +5042,12 @@
           "Yar Yar"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Ku saabsan",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Ognaanta Wajiga",
@@ -4632,6 +5157,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Dejinta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Saxan",
       "origin": "native",
@@ -4680,6 +5211,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Ogeysiiska asturnaanta",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Dejinta",
       "origin": "native",
@@ -4727,6 +5264,30 @@
           "Waxaa kuu soo gudbiyay"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Jooji",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Sawirka ayaa la furayaa…",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Weji lama helin. Isku day inaad weyneyso ama dooro sawir kale.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Sawirkan lama furi karin.",
+      "origin": "machine",
+      "batch": "2026-12-20-e",
       "review": "reviewed"
     },
     "still.permission.close": {

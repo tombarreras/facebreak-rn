@@ -6,6 +6,30 @@
     "folder": "values-ja"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": "。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}。{lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "about.version": {
+      "value": "バージョン {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "分析を利用できません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "ギャラリーから画像を選択",
       "origin": "native",
@@ -17,6 +41,12 @@
           "ギャラリーから画像を選択"
         ]
       }
+    },
+    "bar.live": {
+      "value": "ライブカメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "結果を共有",
@@ -53,6 +83,12 @@
           "カメラが見つかりませんでした"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "カメラを利用できません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "年齢",
@@ -186,6 +222,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "戻る",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +238,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "再試行",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak を起動できませんでした。アプリを閉じてから、もう一度開いてください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "顔からの推測であり、DNA 検査ではありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "エンターテインメント専用です！FaceBreak は驚くほど自信満々で、まったく科学的ではありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "無料版。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "プレミアム購入保留中。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "プレミアム版。プレミアムを開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "背面カメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "前面カメラ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "カメラビューを切り替える",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "オープンソースコンポーネント",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "クレジット",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "バージョン {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "ソースを表示",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "顔が検出されません",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。オンにするには、設定で FaceBreak のカメラへのアクセスを許可してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。オンにするには、設定で FaceBreak のカメラへのアクセスを許可してください。ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "設定を開く",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "もう一度確認",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "カメラへのアクセスがオフのため、リアルタイム分析を実行できません。ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "ギャラリーの写真は引き続き分析できます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak はカメラを使って顔をリアルタイムで分析します。分析はこのデバイス上で行われ、画像がアップロードされたり保存されたりすることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "続ける",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "カメラへのアクセス",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak はこのデバイス上で顔をリアルタイムで分析するためにカメラを使用します。画像がスマートフォンの外に出ることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "分類器の一覧を開きます",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "分類器",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}（プレミアム）",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "戻る",
       "origin": "native",
@@ -221,6 +438,18 @@
           "戻る"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "アップグレードして、2 つの驚異的な追加分類器「祖先」と「性格の欠陥」を解放しましょう！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "お支払いまたは承認が完了すると、すばらしい機能が使えるようになります！",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "あなたはエリート顧客です、最高の中の最高です！",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "ストアに接続しています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "購入はお支払いまたは承認待ちです。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "すでにプレミアムをお持ちです。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "現在ストアを利用できません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "このストアアカウントではプレミアムが無効になりました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "このストアアカウントではプレミアムが無効になったため、FaceBreak は「{classifier}」に切り替えました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "プレミアムはすでに購入済みで、復元されました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "購入キャンセルされました。",
       "origin": "native",
@@ -245,6 +516,55 @@
           "購入キャンセルされました。"
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "お支払いが完了しませんでした。ストアでお支払い方法を確認してから、もう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "購入を完了できませんでした。もう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "購入は保留中です。お支払いまたは承認が完了すると購入が完了します。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "プレミアムへようこそ！「祖先」と「性格の欠陥」が使えるようになりました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "現在このデバイスでは購入できません。後でもう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "購入を確認できませんでした。「購入を復元」を試すか、ストアからサポートにお問い合わせください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "保留中のプレミアム購入は完了しませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "利用不可",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "「祖先」と「性格の欠陥」の分類器を解放します。一度の購入でずっと使えます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "プレミアム購入！",
       "origin": "native",
@@ -269,6 +601,36 @@
           "プレミアム購入！"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "購入を復元",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "プレミアムの購入が復元されました。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "ストアにサインインしているアカウントでは、以前のプレミアム購入が見つかりませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "ストアに接続できませんでした。後でもう一度お試しください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "購入状況を確認しています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "無料版を使用しています",
@@ -305,6 +667,108 @@
           "プレミアム版を使用しています"
         ]
       }
+    },
+    "premium.title": {
+      "value": "プレミアム",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "プライバシーに関するご質問: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "お問い合わせ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "ネットワークを使用するのは、アプリストア (Google Play または App Store) の購入と復元のサービスだけです。このサービスはストアが独自のプライバシーポリシーに基づいて運営しています。レビューのリクエストはストアまたはシステムが表示します。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "ネットワークの使用",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak には広告、分析、トラッキングは一切ありません。お客様に関するデータを収集したり販売したりすることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "広告、分析、トラッキングなし",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak はお使いのデバイス上で顔を分析します。結果を共有しない限り、写真、カメラのフレーム、結果がデバイスの外に出ることはありません。共有するときは、画像を受け取るアプリをご自身で選びます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "写真はお使いのデバイスにとどまります",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "カメラはデバイス上で顔を分類するためだけに使用されます。写真はシステムの写真ピッカーで選択し、FaceBreak には選んだ写真だけが渡されます。FaceBreak がフォトライブラリへのアクセスを求めることはありません。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "権限",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "設定、最後に選んだ分類器、アプリが最後にレビューを依頼した日時、プレミアムの状態、自動的に削除される一時画像。FaceBreak をアンインストールするとすべて削除されます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "デバイスに保存される情報",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "プライバシーに関する通知",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "この翻訳は便宜上提供されています。英語の通知と異なる場合は、英語の通知が優先されます。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "最終更新日: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "オンラインで表示",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "見た目の年齢： {age} 年 ({min} まで {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "FaceBreak について",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 から 30 までの整数の秒数を入力してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "顔のライブビデオ分析にかける秒数。大きな数値はより安定した結果を提供し、小さな数値はより頻繁に更新される結果を提供します。",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# 秒}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "顔を囲む矩形の色",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "矩形の色"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 から 20 までの数値を、小数点以下 1 桁までで入力してください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "顔を囲む矩形の線の太さ",
@@ -4416,6 +4904,19 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "キャンセル",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "settings.fontColor.summary": {
       "value": "人工知能による顔の素晴らしい分析に使用されるフォントの色",
       "origin": "native",
@@ -4523,6 +5024,12 @@
           "非常に小さい"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "アプリについて",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "顔検出",
@@ -4632,6 +5139,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "設定",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "遅くてさらに正確",
       "origin": "native",
@@ -4680,6 +5193,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "プライバシーに関する通知",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "設定",
       "origin": "native",
@@ -4727,6 +5246,30 @@
           "予測は提供されました"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "キャンセル",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "写真を開いています…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "顔が見つかりません。拡大してみるか、別の写真を選んでください。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "この画像を開けませんでした。",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
       "review": "reviewed"
     },
     "still.permission.close": {

@@ -48,6 +48,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { AccessibilityInfo } from 'react-native';
 
 import { closeImage, openImage, prepareImage } from '../../../modules/still-image';
+import { logDeveloperDetail } from '../../adapters/dev-log';
 import type { PermissionAdapter } from '../../adapters/camera/permissions';
 import { cacheRootUri, deleteFile, workingCopyPath } from '../../adapters/still/still-files';
 import { renderStillFrame } from '../../adapters/still/still-renderer';
@@ -214,8 +215,11 @@ export class StillController {
         }
         this.dispatch({ type: 'acquire-finished', token, result });
       },
-      (error: unknown) =>
-        this.dispatch({ type: 'acquire-finished', token, result: { type: 'error', reason: 'failed', message: error instanceof Error ? error.message : String(error) } }),
+      (error: unknown) => {
+        // 008 FR-024: the user sees still.openFailed; the detail goes to the local log only.
+        logDeveloperDetail('still', error);
+        this.dispatch({ type: 'acquire-finished', token, result: { type: 'error', reason: 'failed', message: error instanceof Error ? error.message : String(error) } });
+      },
     );
   }
 
@@ -234,7 +238,10 @@ export class StillController {
           const image: StillImage = { token, path, width: prepared.width, height: prepared.height, origin };
           this.dispatch({ type: 'prepared', token, image });
         },
-        () => this.dispatch({ type: 'prepare-failed', token }),
+        (error: unknown) => {
+          logDeveloperDetail('still', error);
+          this.dispatch({ type: 'prepare-failed', token });
+        },
       )
       .finally(() => {
         // The picker's (or the scripted source's) copy is no longer needed; a user's original is never touched (FR-021).
@@ -264,7 +271,8 @@ export class StillController {
       await services.models.ensure(modelsToLoad(classifier, genderedLocale));
       const detectFaces = services.createDetector(this.env.settings.get().performanceMode);
       outcome = await classifyStill(frame, classifier, { detectFaces, classify: services.models.classify }, { messages, locale, genderedLocale });
-    } catch {
+    } catch (error) {
+      logDeveloperDetail('still', error);
       outcome = { type: 'failed' };
     }
     this.dispatch({ type: 'classified', seq: request.seq, outcome, announcement: stillAnnouncement(outcome, this.env.messages) });

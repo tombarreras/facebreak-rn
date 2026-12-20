@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "locale": "he",
+  "generatedFrom": "golden/display/cases.json",
+  "outputs": [
+    {
+      "id": "ancestry/model/ancestry-model-01",
+      "classifier": "ancestry",
+      "form": "masculine",
+      "lines": [
+        "צפון אמריקה (37%)",
+        "אמריקה המרכזית והדרומית (17%)",
+        "צפון אפריקה והמזרח התיכון (14%)",
+        "דרום-מזרח אסיה (ויאטנם, קמבודיה, תאילנד, אינדונזיה) (12%)",
+        "צפון הודו (11%)",
+        "דרום אירופה (ספרד, איטליה, יוון והבלקן) (9%)"
+      ]
+    },
+    {
+      "id": "age/model/age-model-01",
+      "classifier": "age",
+      "form": "masculine",
+      "lines": [
+        "גיל משוער: 1"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "חמודה (88%)",
+        "נדיבה (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-01",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "חמוד (88%)",
+        "נדיב (12%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "feminine",
+      "lines": [
+        "מלאכית (68%)",
+        "נלהבת (22%)",
+        "רוח חופשית (6%)",
+        "חמודה (5%)"
+      ]
+    },
+    {
+      "id": "character/model/character-model-02",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "מלאכי (68%)",
+        "נלהב (22%)",
+        "רוח חופשית (6%)",
+        "חמוד (5%)"
+      ]
+    },
+    {
+      "id": "character/synthetic/all-zero",
+      "classifier": "character",
+      "form": "masculine",
+      "lines": [
+        "לא ידוע"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "מפלרטטת (29%)",
+        "דרמטית (19%)",
+        "עצלנית (16%)",
+        "עקשנית (15%)",
+        "פרועה (8%)",
+        "גאה (7%)",
+        "מפונקת (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-01",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "מפלרטט (29%)",
+        "דרמטי (19%)",
+        "עצלן (16%)",
+        "עקשן (15%)",
+        "פרוע (8%)",
+        "גאה (7%)",
+        "מפונק (6%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "feminine",
+      "lines": [
+        "מבולבלת (55%)",
+        "משוחררת (35%)",
+        "פרועה (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/model/character-flaws-model-02",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "מבולבל (55%)",
+        "משוחרר (35%)",
+        "פרוע (11%)"
+      ]
+    },
+    {
+      "id": "character-flaws/synthetic/all-zero",
+      "classifier": "character-flaws",
+      "form": "masculine",
+      "lines": [
+        "לא ידוע"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "כועסת (84%)",
+        "מפוחדת (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-01",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "כועס (84%)",
+        "מפוחד (16%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "feminine",
+      "lines": [
+        "כועסת (56%)",
+        "מפוחדת (44%)"
+      ]
+    },
+    {
+      "id": "emotions/model/emotions-model-02",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "כועס (56%)",
+        "מפוחד (44%)"
+      ]
+    },
+    {
+      "id": "emotions/synthetic/all-zero",
+      "classifier": "emotions",
+      "form": "masculine",
+      "lines": [
+        "לא ידוע"
+      ]
+    },
+    {
+      "id": "eye-color/model/eye-color-model-01",
+      "classifier": "eye-color",
+      "form": "masculine",
+      "lines": [
+        "כחול-ירוק (85%/15%)"
+      ]
+    },
+    {
+      "id": "face-shape/model/face-shape-model-01",
+      "classifier": "face-shape",
+      "form": "masculine",
+      "lines": [
+        "לב (25%)",
+        "קצת: סגלגל, מרובע, מלבן, יהלום (17%/16%/14%/13%)",
+        "",
+        "לא דומה: עגול, אגס (8%/6%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "נקבה (95%)",
+        "זכר (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-01",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "אישה (95%)",
+        "גבר (5%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "feminine",
+      "lines": [
+        "זכר (96%)",
+        "נקבה (4%)"
+      ]
+    },
+    {
+      "id": "gender/model/gender-model-02",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "גבר (96%)",
+        "אישה (4%)"
+      ]
+    },
+    {
+      "id": "gender/synthetic/all-zero",
+      "classifier": "gender",
+      "form": "masculine",
+      "lines": [
+        "לא ידוע"
+      ]
+    },
+    {
+      "id": "hair-color/model/hair-color-model-01",
+      "classifier": "hair-color",
+      "form": "masculine",
+      "lines": [
+        "לא זוהה שיער"
+      ]
+    },
+    {
+      "id": "hair-style/model/hair-style-model-01",
+      "classifier": "hair-style",
+      "form": "masculine",
+      "lines": [
+        "אפרו מתולתל רפוי (82% אפרו / 18% מתולתל)"
+      ]
+    },
+    {
+      "id": "physical-features/model/eyebrows-model-01",
+      "classifier": "physical-features",
+      "form": "masculine",
+      "lines": [
+        "גבות עבות (66%)"
+      ]
+    }
+  ]
+}

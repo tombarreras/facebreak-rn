@@ -21,7 +21,12 @@ export function ScreenHeader({ backTestID, title, backLabel, onBack }: ScreenHea
           <MaterialIcons name="arrow-back" size={24} color="#FFFFFF" />
         </DirectionalIcon>
       </Pressable>
-      <Text accessibilityRole="header" style={styles.title} numberOfLines={2}>
+      <Text
+        accessibilityRole="header"
+        style={styles.title}
+        // i18n-clip-ok: two lines fit every shipped title (pseudo-locale review, A-17); the screen body repeats the context
+        numberOfLines={2}
+      >
         {title}
       </Text>
     </View>

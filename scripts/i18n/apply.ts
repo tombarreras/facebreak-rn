@@ -57,6 +57,11 @@ export function batchShapeProblems(batch: unknown): string[] {
  * `review: pending`; `identicalToEnglish` marks a value equal to English with its reason;
  * `fallback` removes the value and records why English is shown (FR-010).
  */
+/** The native evidence a new value replaces: a native or derived entry's own native text, else what it already replaced (FR-025). */
+function replacedEvidence(old: TranslationRecord | undefined): { readonly text: readonly string[] } | undefined {
+  return (old?.origin === 'native' || old?.origin === 'derived') && old.native ? { text: old.native.text } : old?.replacedNative;
+}
+
 export function applyBatch(records: ReadonlyMap<string, RecordFile>, batch: Batch, english: Readonly<Record<string, string>> = EN_MESSAGES): Map<string, RecordFile> {
   const problems: string[] = [];
   const out = new Map(records);
@@ -82,7 +87,7 @@ export function applyBatch(records: ReadonlyMap<string, RecordFile>, batch: Batc
         continue;
       }
       touch(tag, key, (old) => {
-        const replaced = old?.origin === 'native' && old.native ? { text: old.native.text } : old?.replacedNative;
+        const replaced = replacedEvidence(old);
         return {
           value,
           origin: batch.origin,
@@ -110,7 +115,7 @@ export function applyBatch(records: ReadonlyMap<string, RecordFile>, batch: Batc
   for (const [tag, keys] of Object.entries(batch.fallback ?? {})) {
     for (const [key, reason] of Object.entries(keys)) {
       touch(tag, key, (old) => {
-        const replaced = old?.origin === 'native' && old.native ? { text: old.native.text } : old?.replacedNative;
+        const replaced = replacedEvidence(old);
         return { origin: batch.origin, ...(replaced ? { replacedNative: replaced } : {}), batch: batch.batch, review: 'pending', fallback: reason };
       });
     }

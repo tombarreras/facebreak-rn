@@ -6,6 +6,32 @@
     "folder": "values-de"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Version {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "analysis.unavailable": {
+      "value": "Analyse nicht verfügbar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Bild aus Galerie wählen",
       "origin": "native",
@@ -17,6 +43,12 @@
           "Bild aus Galerie wählen"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Live-Kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Ergebnisse teilen",
@@ -53,6 +85,12 @@
           "Keine Kamera erkannt"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera nicht verfügbar",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Alter",
@@ -186,6 +224,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Zurück",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +240,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Erneut versuchen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak konnte nicht starten. Schließen Sie die App und öffnen Sie sie erneut.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Eine Schätzung anhand eines Gesichts, kein DNA-Test.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Nur zum Spaß! FaceBreak ist erstaunlich selbstsicher und kein bisschen wissenschaftlich.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Kostenlose Version. Premium öffnen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Premium-Kauf ausstehend. Premium öffnen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Premium-Version. Premium öffnen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Rückkamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Frontkamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Kamerablick wechseln",
@@ -210,6 +309,127 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Open-Source-Komponenten",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Danksagungen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Version {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "same in this language"
+    },
+    "licenses.viewSource": {
+      "value": "Quelle ansehen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Kein Gesicht erkannt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Der Kamerazugriff ist deaktiviert, daher kann die Live-Analyse nicht laufen. Erlauben Sie FaceBreak in den Einstellungen den Kamerazugriff, um sie zu aktivieren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Der Kamerazugriff ist deaktiviert, daher kann die Live-Analyse nicht laufen. Erlauben Sie FaceBreak in den Einstellungen den Kamerazugriff, um sie zu aktivieren. Sie können weiterhin Fotos aus Ihrer Galerie analysieren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Einstellungen öffnen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Erneut fragen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Der Kamerazugriff ist deaktiviert, daher kann die Live-Analyse nicht laufen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Der Kamerazugriff ist deaktiviert, daher kann die Live-Analyse nicht laufen. Sie können weiterhin Fotos aus Ihrer Galerie analysieren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Sie können weiterhin Fotos aus Ihrer Galerie analysieren.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak nutzt Ihre Kamera, um Gesichter live zu analysieren. Die Analyse findet auf diesem Gerät statt: Bilder werden nie hochgeladen oder gespeichert.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Weiter",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Kamerazugriff",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak nutzt die Kamera, um Gesichter live auf diesem Gerät zu analysieren. Bilder verlassen nie Ihr Telefon.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Öffnet die Liste der Klassifikatoren",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Klassifikator",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "Zurück",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Zurück"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Führen Sie ein Upgrade durch und schalten Sie zwei phänomenale zusätzliche Klassifikatoren frei: Herkunft und Charaktermängel!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Großartiges erwartet Sie, sobald Ihre Zahlung oder Genehmigung durch ist!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Sie sind ein Elite-Kunde, der Beste der Besten!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Verbindung mit dem Store…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Ihr Kauf wartet auf Zahlung oder Genehmigung.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Sie haben bereits Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Der Store ist gerade nicht verfügbar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium ist für dieses Store-Konto nicht mehr aktiv.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium ist für dieses Store-Konto nicht mehr aktiv, daher hat FaceBreak zu {classifier} gewechselt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Sie besitzen Premium bereits, und es wurde wiederhergestellt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Kauf storniert.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Kauf storniert."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Die Zahlung wurde nicht durchgeführt. Prüfen Sie Ihre Zahlungsmethode im Store und versuchen Sie es dann erneut.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Der Kauf konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Ihr Kauf ist ausstehend. Er wird abgeschlossen, sobald die Zahlung oder Genehmigung durch ist.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Willkommen bei Premium! Herkunft und Charaktermängel sind jetzt freigeschaltet.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Käufe sind auf diesem Gerät gerade nicht verfügbar. Bitte versuchen Sie es später erneut.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Der Kauf konnte nicht bestätigt werden. Versuchen Sie „Käufe wiederherstellen“ oder wenden Sie sich über den Store an den Support.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Ihr ausstehender Premium-Kauf wurde nicht abgeschlossen.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Nicht verfügbar",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Schaltet die Klassifikatoren Herkunft und Charaktermängel frei. Ein Kauf, der Ihnen gehört.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Premium kaufen!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Premium kaufen!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Käufe wiederherstellen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Ihr Premium-Kauf wurde wiederhergestellt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Für das im Store angemeldete Konto wurde kein früherer Premium-Kauf gefunden.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Der Store war nicht erreichbar. Bitte versuchen Sie es später erneut.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Ihre Käufe werden geprüft…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Sie verwenden die kostenlose Version",
@@ -305,6 +671,109 @@
           "Sie verwenden die Premium-Version"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Fragen zum Datenschutz: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontakt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Das Netzwerk wird nur für den Kauf- und Wiederherstellungsdienst Ihres App-Stores (Google Play oder App Store) genutzt, den der Store unter seiner eigenen Datenschutzerklärung abwickelt. Bewertungsanfragen werden vom Store oder vom System angezeigt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Netzwerknutzung",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak enthält keine Werbung, keine Analysen und kein Tracking. Es erhebt oder verkauft keine Daten über Sie.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Keine Werbung, keine Analysen, kein Tracking",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak analysiert Gesichter auf Ihrem Gerät. Fotos, Kamerabilder und Ergebnisse verlassen Ihr Gerät nie, außer Sie entscheiden sich, ein Ergebnis zu teilen. Beim Teilen wählen Sie die App, die das Bild erhält.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Ihre Fotos bleiben auf Ihrem Gerät",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Die Kamera wird nur verwendet, um Gesichter auf Ihrem Gerät zu klassifizieren. Fotos werden mit der Fotoauswahl des Systems gewählt, die FaceBreak nur das gewählte Foto gibt; FaceBreak fragt nicht nach Zugriff auf Ihre Fotomediathek.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Berechtigungen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Ihre Einstellungen, der zuletzt gewählte Klassifikator, wann die App zuletzt um eine Bewertung gebeten hat, Ihr Premium-Status und temporäre Bilder, die automatisch gelöscht werden. Wenn Sie FaceBreak deinstallieren, wird all das entfernt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Was auf Ihrem Gerät gespeichert wird",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Datenschutzhinweis",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Diese Übersetzung dient nur der Bequemlichkeit. Weicht sie vom englischen Hinweis ab, gilt der englische Hinweis.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Zuletzt aktualisiert: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Online ansehen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Erscheinungsalter: {age} Jahre ({min} bis {max})",
@@ -358,7 +827,8 @@
         "text": [
           "China"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_east_africa": {
       "value": "Ostafrika (Somalia, Kenia, Äthiopien, Eritrea)",
@@ -394,7 +864,8 @@
         "text": [
           "England"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_ireland": {
       "value": "Irland, Schottland und Wales",
@@ -1390,7 +1861,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Birne",
@@ -1909,16 +2381,15 @@
       }
     },
     "result.flaw_bossy_feminine": {
-      "value": "Bossy",
-      "origin": "native",
-      "native": {
-        "names": [
-          "flaw_bossy_feminine"
-        ],
+      "value": "Dominant",
+      "origin": "machine",
+      "replacedNative": {
         "text": [
           "Bossy"
         ]
-      }
+      },
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.flaw_bossy_masculine": {
       "value": "Dominant",
@@ -2278,7 +2749,8 @@
         "text": [
           "Wild"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.flaw_wild_masculine": {
       "value": "Wild",
@@ -2290,7 +2762,8 @@
         "text": [
           "Wild"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.gender_female_feminine": {
       "value": "Weiblich",
@@ -2386,7 +2859,8 @@
         "text": [
           "Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.haircolor_blue": {
       "value": "Blau",
@@ -2938,7 +3412,8 @@
         "text": [
           "Orange"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.haircolor_pink": {
       "value": "Rosa",
@@ -3190,7 +3665,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3678,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3691,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3704,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3717,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3730,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob mit Welle",
@@ -3298,7 +3779,8 @@
         "text": [
           "Buzz Cut"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_curly": {
       "value": "Lockig",
@@ -3586,7 +4068,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Vokuhila",
@@ -3622,7 +4105,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4118,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4131,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Vokuhila",
@@ -3922,7 +4408,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Klar",
@@ -4212,6 +4699,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Über FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Geben Sie eine ganze Zahl von Sekunden zwischen 1 und 30 ein.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Anzahl der Sekunden, die für die Analyse des Live-Videos des Gesichts verwendet werden. Große Zahlen liefern stabilere Ergebnisse, während kleine Zahlen häufigere Aktualisierungen bieten.",
       "origin": "native",
@@ -4236,6 +4735,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# Sekunde} other {# Sekunden}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Farbe des Rechtecks, das das Gesicht umgibt",
       "origin": "native",
@@ -4259,6 +4764,12 @@
           "Farbe des Rechtecks"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Geben Sie eine Zahl von 1 bis 20 mit höchstens einer Nachkommastelle ein.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Linienstärke des Rechtecks, das das Gesicht umgibt",
@@ -4318,7 +4829,8 @@
         "text": [
           "Cyan"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.darkGray": {
       "value": "Dunkelgrau",
@@ -4366,7 +4878,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Rot",
@@ -4390,7 +4903,8 @@
         "text": [
           "Transparent"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.white": {
       "value": "Weiß",
@@ -4415,6 +4929,19 @@
           "Gelb"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Abbrechen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Schriftfarbe, die für die erstaunliche Analyse des Gesichts durch die künstliche Intelligenz verwendet wird",
@@ -4524,6 +5051,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Info",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Gesichtserkennung",
       "origin": "native",
@@ -4632,6 +5165,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Einstellungen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Langsam und noch genauer",
       "origin": "native",
@@ -4680,6 +5219,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Datenschutzhinweis",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Einstellungen",
       "origin": "native",
@@ -4727,6 +5272,30 @@
           "Vorhersage bereitgestellt von"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Abbrechen",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Foto wird geöffnet…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Kein Gesicht gefunden. Zoomen Sie hinein oder wählen Sie ein anderes Foto.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Dieses Bild konnte nicht geöffnet werden.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

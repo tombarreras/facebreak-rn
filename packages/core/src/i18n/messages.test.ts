@@ -10,7 +10,7 @@ import { APP_MESSAGE_KEYS, createMessages, MESSAGE_KEYS } from './messages.ts';
 // 007's keys are checked against SETTINGS_CONTRACT below.
 type Keys007 = `settings.${string}` | `privacy.${string}` | `about.${string}` | `licenses.${string}` | 'common.back';
 // 008's keys are checked against CONTRACT_008 below.
-type Keys008 = 'result.age.single' | 'result.age.range' | 'picker.premiumLabel' | `a11y.${string}` | 'permission.denied.bodyWithGallery' | 'permission.blocked.bodyWithGallery' | 'permission.ios.cameraUsage';
+type Keys008 = 'result.age.single' | 'result.age.range' | 'picker.premiumLabel' | `a11y.${string}` | 'permission.denied.bodyWithGallery' | 'permission.blocked.bodyWithGallery' | 'permission.ios.cameraUsage' | 'error.startup';
 const APP_CONTRACT: Record<Exclude<(typeof APP_MESSAGE_KEYS)[number], Keys007 | Keys008>, string> = {
   'live.noFace': 'No face detected',
   'permission.explain.title': 'Camera access',
@@ -374,6 +374,7 @@ const CONTRACT_008: Record<Keys008 | 'privacy.translationNote', string> = {
     "Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.",
   'permission.ios.cameraUsage': 'FaceBreak uses the camera to analyse faces live on this device. Images never leave your phone.',
   'privacy.translationNote': 'This translation is provided for convenience. If it differs from the English notice, the English notice applies.',
+  'error.startup': "FaceBreak couldn't start. Close the app and open it again.",
 };
 
 describe('008 strings', () => {

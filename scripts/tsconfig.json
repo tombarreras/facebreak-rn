@@ -14,7 +14,7 @@
     "erasableSyntaxOnly": true,
     "tsBuildInfoFile": "../node_modules/.cache/tsc/scripts.tsbuildinfo"
   },
-  "include": ["**/*.ts", "../tests/**/*.ts"],
+  "include": ["**/*.ts", "../tests/**/*.ts", "../eslint-rules/**/*.ts"],
   "exclude": ["**/__fixtures__/**"],
   "references": [{ "path": "../packages/core" }]
 }

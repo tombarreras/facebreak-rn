@@ -6,6 +6,31 @@
     "folder": "values-fa"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "نسخهٔ {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "تحلیل در دسترس نیست",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "انتخاب تصویر از گالری",
       "origin": "native",
@@ -17,6 +42,12 @@
           "انتخاب تصویر از گالری"
         ]
       }
+    },
+    "bar.live": {
+      "value": "دوربین زنده",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "اشتراک‌گذاری نتایج",
@@ -53,6 +84,12 @@
           "دوربینی یافت نشد"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "دوربین در دسترس نیست",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "سن",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "بازگشت",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "باشه",
       "origin": "native",
@@ -197,6 +240,60 @@
           "باشه"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "تلاش دوباره",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak اجرا نشد. برنامه را ببندید و دوباره باز کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "حدسی از روی چهره، نه آزمایش DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "فقط برای سرگرمی! FaceBreak به‌طرز شگفت‌انگیزی مطمئن است و اصلاً علمی نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "نسخهٔ رایگان. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "خرید پریمیوم در انتظار. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "نسخهٔ پریمیوم. باز کردن پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "دوربین عقب",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "دوربین جلو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "تغییر نمای دوربین",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "مؤلفه‌های متن‌باز",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "قدردانی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "نسخهٔ {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "مشاهدهٔ منبع",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "هیچ چهره‌ای شناسایی نشد",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. برای روشن کردن آن، در تنظیمات به FaceBreak اجازهٔ دسترسی به دوربین بدهید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. برای روشن کردن آن، در تنظیمات به FaceBreak اجازهٔ دسترسی به دوربین بدهید. همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "باز کردن تنظیمات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "دوباره بپرس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "دسترسی به دوربین خاموش است، بنابراین تحلیل زنده کار نمی‌کند. همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "همچنان می‌توانید عکس‌های گالری را تحلیل کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak از دوربین شما برای تحلیل زنده چهره‌ها استفاده می‌کند. تحلیل روی همین دستگاه انجام می‌شود: تصاویر هرگز بارگذاری یا ذخیره نمی‌شوند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "ادامه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "دسترسی به دوربین",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak از دوربین برای تحلیل زندهٔ چهره‌ها روی همین دستگاه استفاده می‌کند. تصاویر هرگز تلفن شما را ترک نمی‌کنند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "فهرست طبقه‌بندها را باز می‌کند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "طبقه‌بند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}، پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "بازگشت",
       "origin": "native",
@@ -221,6 +438,18 @@
           "بازگشت"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "ارتقا دهید و دو طبقه‌بند فوق‌العادهٔ دیگر را باز کنید: نژاد و نقص‌های شخصیت!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "به‌محض انجام پرداخت یا تأیید، چیزهای عالی در انتظار شماست!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "شما یک مشتری ویژه هستید، بهترین از بهترین‌ها! از بهترین‌ها!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "در حال اتصال به فروشگاه…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "خرید شما در انتظار پرداخت یا تأیید است.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "شما از قبل پریمیوم دارید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "فروشگاه اکنون در دسترس نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "پریمیوم دیگر روی این حساب فروشگاه فعال نیست.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "پریمیوم دیگر روی این حساب فروشگاه فعال نیست، بنابراین FaceBreak به {classifier} تغییر کرد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "شما از قبل پریمیوم را دارید و بازیابی شد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "خرید لغو شد.",
       "origin": "native",
@@ -245,6 +516,55 @@
           "خرید لغو شد."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "پرداخت انجام نشد. روش پرداخت خود را در فروشگاه بررسی کنید و دوباره تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "خرید تکمیل نشد. لطفاً دوباره تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "خرید شما در انتظار است. به‌محض انجام پرداخت یا تأیید تکمیل می‌شود.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "به پریمیوم خوش آمدید! نژاد و نقص‌های شخصیت اکنون باز شده‌اند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "خرید روی این دستگاه اکنون در دسترس نیست. لطفاً بعداً تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "خرید تأیید نشد. بازیابی خریدها را امتحان کنید یا از طریق فروشگاه با پشتیبانی تماس بگیرید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "خرید در انتظار پریمیوم شما انجام نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "در دسترس نیست",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "طبقه‌بندهای نژاد و نقص‌های شخصیت را باز می‌کند. یک بار خرید، برای همیشه مال شما.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "خرید پریمیوم!",
       "origin": "native",
@@ -269,6 +601,36 @@
           "خرید پریمیوم!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "بازیابی خریدها",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "خرید پریمیوم شما بازیابی شد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "هیچ خرید قبلی پریمیوم برای حسابی که در فروشگاه وارد شده پیدا نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "اتصال به فروشگاه ممکن نشد. لطفاً بعداً تلاش کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "در حال بررسی خریدهای شما…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "شما از نسخه رایگان استفاده می‌کنید",
@@ -305,6 +667,108 @@
           "شما از نسخه پریمیوم استفاده می‌کنید"
         ]
       }
+    },
+    "premium.title": {
+      "value": "پریمیوم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "پرسش‌های حریم خصوصی: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "تماس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "شبکه فقط توسط سرویس خرید و بازیابی فروشگاه برنامهٔ شما (Google Play یا App Store) استفاده می‌شود که فروشگاه طبق سیاست حریم خصوصی خود آن را مدیریت می‌کند. درخواست‌های نظرسنجی را فروشگاه یا سیستم نمایش می‌دهد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "استفاده از شبکه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak هیچ تبلیغ، تحلیل داده یا ردیابی ندارد. هیچ داده‌ای دربارهٔ شما جمع‌آوری نمی‌کند و نمی‌فروشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "بدون تبلیغ، تحلیل داده یا ردیابی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak چهره‌ها را روی دستگاه شما تحلیل می‌کند. عکس‌ها، فریم‌های دوربین و نتایج هرگز دستگاه شما را ترک نمی‌کنند، مگر اینکه خودتان اشتراک‌گذاری نتیجه‌ای را انتخاب کنید. هنگام اشتراک‌گذاری، خودتان برنامه‌ای را که تصویر را دریافت می‌کند انتخاب می‌کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "عکس‌های شما روی دستگاهتان می‌مانند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "دوربین فقط برای طبقه‌بندی چهره‌ها روی دستگاه شما استفاده می‌شود. عکس‌ها با انتخابگر عکس سیستم انتخاب می‌شوند که فقط عکس انتخابی شما را به FaceBreak می‌دهد؛ FaceBreak درخواست دسترسی به کتابخانهٔ عکس‌های شما را نمی‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "مجوزها",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "تنظیمات شما، آخرین طبقه‌بندی که انتخاب کردید، زمان آخرین درخواست نظر برنامه، وضعیت پریمیوم شما و تصاویر موقتی که خودکار حذف می‌شوند. حذف نصب FaceBreak همهٔ آن‌ها را پاک می‌کند.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "چه چیزی روی دستگاه شما ذخیره می‌شود",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "اطلاعیهٔ حریم خصوصی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "این ترجمه برای سهولت ارائه شده است. در صورت مغایرت با اطلاعیهٔ انگلیسی، اطلاعیهٔ انگلیسی معتبر است.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "آخرین به‌روزرسانی: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "مشاهدهٔ آنلاین",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "سن ظاهری: {age} سال ({min} تا {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "دربارهٔ FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "تعداد ثانیه را به‌صورت عدد صحیح از ۱ تا ۳۰ وارد کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "تعداد ثانیه‌هایی که برای تحلیل ویدئوی زنده صورت سپری می‌شود. اعداد بزرگ نتایج پایدارتری ارائه می‌دهند، در حالی که اعداد کوچک نتایج را با فرکانس بیشتری به‌روزرسانی می‌کنند.",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# ثانیه} other {# ثانیه}}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "رنگ مستطیل دور صورت",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "رنگ مستطیل"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "عددی از ۱ تا ۲۰ با حداکثر یک رقم اعشار وارد کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "عرض خط مستطیل دور صورت",
@@ -4416,6 +4904,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "لغو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "باشه",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "رنگ فونت برای تحلیل شگفت‌انگیز هوش مصنوعی از صورت",
       "origin": "native",
@@ -4523,6 +5023,12 @@
           "خیلی کوچک"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "درباره",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "تشخیص چهره",
@@ -4632,6 +5138,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "تنظیمات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "آرام و خیلی دقیق",
       "origin": "native",
@@ -4680,6 +5192,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "اطلاعیهٔ حریم خصوصی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "تنظیمات",
       "origin": "native",
@@ -4727,6 +5245,30 @@
           "پیش‌بینی توسط"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "لغو",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "در حال باز کردن عکس…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "چهره‌ای پیدا نشد. بزرگ‌نمایی کنید یا عکس دیگری انتخاب کنید.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "این تصویر باز نشد.",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
       "review": "reviewed"
     },
     "still.permission.close": {

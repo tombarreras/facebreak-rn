@@ -6,6 +6,31 @@
     "folder": "values-ko"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "버전 {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "분석을 사용할 수 없음",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "갤러리에서 이미지 선택",
       "origin": "native",
@@ -17,6 +42,12 @@
           "갤러리에서 이미지 선택"
         ]
       }
+    },
+    "bar.live": {
+      "value": "실시간 카메라",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "결과 공유",
@@ -53,6 +84,12 @@
           "카메라가 감지되지 않음"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "카메라를 사용할 수 없음",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "나이",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "뒤로",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "확인",
       "origin": "native",
@@ -197,6 +240,60 @@
           "확인"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "다시 시도",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak 앱을 시작할 수 없습니다. 앱을 닫고 다시 여세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "얼굴을 보고 한 추측일 뿐, DNA 검사가 아닙니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "재미로만 즐기세요! FaceBreak 앱은 놀라울 만큼 자신만만하고 전혀 과학적이지 않습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "무료 버전. 프리미엄 열기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "프리미엄 구매 대기 중. 프리미엄 열기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "프리미엄 버전. 프리미엄 열기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "후면 카메라",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "전면 카메라",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "카메라 보기 전환",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "오픈 소스 구성 요소",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "크레딧",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "버전 {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "소스 보기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "얼굴이 감지되지 않음",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "카메라 접근이 꺼져 있어 실시간 분석을 할 수 없습니다. 켜려면 설정에서 FaceBreak 앱의 카메라 접근을 허용하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "카메라 접근이 꺼져 있어 실시간 분석을 할 수 없습니다. 켜려면 설정에서 FaceBreak 앱의 카메라 접근을 허용하세요. 갤러리의 사진은 계속 분석할 수 있습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "설정 열기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "다시 묻기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "카메라 접근이 꺼져 있어 실시간 분석을 할 수 없습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "카메라 접근이 꺼져 있어 실시간 분석을 할 수 없습니다. 갤러리의 사진은 계속 분석할 수 있습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "갤러리의 사진은 계속 분석할 수 있습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak 앱은 카메라로 얼굴을 실시간 분석합니다. 분석은 이 기기에서 이루어지며, 이미지는 절대 업로드되거나 저장되지 않습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "계속",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "카메라 접근",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak 앱은 이 기기에서 얼굴을 실시간 분석하기 위해 카메라를 사용합니다. 이미지는 절대 휴대전화를 벗어나지 않습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "분류기 목록을 엽니다",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "분류기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "프리미엄",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, 프리미엄",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "뒤로",
       "origin": "native",
@@ -221,6 +438,18 @@
           "뒤로"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "업그레이드하고 놀라운 추가 분류기 두 가지, 조상과 성격 결함을 잠금 해제하세요!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "결제나 승인이 완료되면 멋진 기능이 기다리고 있습니다!",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "당신은 엘리트 후원자이며 최고의 최고입니다! 최고 중 최고입니다!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "스토어에 연결 중…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "구매가 결제 또는 승인을 기다리고 있습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "이미 프리미엄을 이용 중입니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "지금은 스토어를 사용할 수 없습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "이 스토어 계정에서 프리미엄이 더 이상 활성 상태가 아닙니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "이 스토어 계정에서 프리미엄이 더 이상 활성 상태가 아니어서 FaceBreak 앱이 {classifier}(으)로 전환했습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "이미 프리미엄을 보유하고 있으며 복원되었습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "구매가 취소되었습니다.",
       "origin": "native",
@@ -245,6 +516,55 @@
           "구매가 취소되었습니다."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "결제가 완료되지 않았습니다. 스토어에서 결제 수단을 확인한 후 다시 시도하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "구매를 완료할 수 없습니다. 다시 시도하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "구매가 대기 중입니다. 결제나 승인이 완료되는 대로 마무리됩니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "프리미엄에 오신 것을 환영합니다! 이제 조상과 성격 결함이 잠금 해제되었습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "지금은 이 기기에서 구매할 수 없습니다. 나중에 다시 시도하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "구매를 확인할 수 없습니다. 구매 복원을 시도하거나 스토어를 통해 지원팀에 문의하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "대기 중이던 프리미엄 구매가 완료되지 않았습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "사용할 수 없음",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "조상 및 성격 결함 분류기를 잠금 해제합니다. 한 번 구매로 영원히 사용하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak 프리미엄",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "프리미엄 구매!",
       "origin": "native",
@@ -269,6 +601,36 @@
           "프리미엄 구매!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "구매 복원",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "프리미엄 구매가 복원되었습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "스토어에 로그인된 계정에서 이전 프리미엄 구매 내역을 찾지 못했습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "스토어에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "구매 내역 확인 중…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "무료 버전을 사용 중입니다",
@@ -305,6 +667,108 @@
           "프리미엄 버전을 사용 중입니다"
         ]
       }
+    },
+    "premium.title": {
+      "value": "프리미엄",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "개인정보 관련 문의: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "문의",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "네트워크는 앱 스토어(Google Play 또는 App Store)의 구매 및 복원 서비스만 사용하며, 이 서비스는 스토어가 자체 개인정보 처리방침에 따라 운영합니다. 리뷰 요청은 스토어나 시스템이 표시합니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "네트워크 사용",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak 앱에는 광고, 분석, 추적이 없습니다. 사용자에 관한 어떤 데이터도 수집하거나 판매하지 않습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "광고, 분석, 추적 없음",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak 앱은 기기에서 얼굴을 분석합니다. 결과를 공유하기로 선택하지 않는 한 사진, 카메라 프레임, 결과는 절대 기기를 벗어나지 않습니다. 공유할 때는 이미지를 받을 앱을 직접 선택합니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "사진은 기기에만 남습니다",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "카메라는 기기에서 얼굴을 분류하는 데에만 사용됩니다. 사진은 시스템 사진 선택기로 선택하며, 선택한 사진만 FaceBreak 앱에 전달됩니다. FaceBreak 앱은 사진 보관함 접근 권한을 요청하지 않습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "권한",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "설정, 마지막으로 선택한 분류기, 앱이 마지막으로 리뷰를 요청한 시점, 프리미엄 상태, 자동으로 삭제되는 임시 이미지. FaceBreak 앱을 제거하면 모두 삭제됩니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "기기에 저장되는 정보",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "개인정보 보호 고지",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "이 번역은 편의를 위해 제공됩니다. 영어 고지와 다를 경우 영어 고지가 우선합니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "최종 업데이트: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "온라인으로 보기",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "겉보기 나이: {age} 년 ({min} 에 {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "FaceBreak 정보",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1부터 30까지의 정수 초를 입력하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "얼굴의 라이브 비디오를 분석하는 데 소요되는 초 수. 큰 수치는 더 안정적인 결과를 제공하고 작은 수치는 결과가 더 자주 업데이트됩니다.",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {#초}}",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "얼굴을 둘러싼 사각형의 색상",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "사각형 색상"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1부터 20까지의 숫자를 소수점 이하 한 자리까지 입력하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "얼굴을 둘러싼 사각형의 선 너비",
@@ -4416,6 +4904,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "취소",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "확인",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "인공지능의 놀라운 얼굴 분석에 사용되는 글꼴 색상",
       "origin": "native",
@@ -4523,6 +5023,12 @@
           "매우 작음"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "정보",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "얼굴 탐지",
@@ -4632,6 +5138,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "설정",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "느리지만 더 정확함",
       "origin": "native",
@@ -4680,6 +5192,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "개인정보 보호 고지",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "설정",
       "origin": "native",
@@ -4727,6 +5245,30 @@
           "예측 제공"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "취소",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "사진 여는 중…",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "얼굴을 찾지 못했습니다. 확대해 보거나 다른 사진을 선택하세요.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "이 이미지를 열 수 없습니다.",
+      "origin": "machine",
+      "batch": "2026-12-20-d",
       "review": "reviewed"
     },
     "still.permission.close": {

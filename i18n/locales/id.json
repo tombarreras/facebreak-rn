@@ -6,6 +6,31 @@
     "folder": "values-in"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Versi {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Analisis tidak tersedia",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Pilih Gambar Dari Galeri",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Pilih Gambar Dari Galeri"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Kamera langsung",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Bagikan Hasil",
@@ -53,6 +84,12 @@
           "Kamera Tidak Terdeteksi"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Kamera tidak tersedia",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Usia",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Kembali",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Coba lagi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak tidak dapat dimulai. Tutup aplikasi lalu buka lagi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Tebakan dari wajah, bukan tes DNA.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Hanya untuk hiburan! FaceBreak sangat percaya diri dan sama sekali tidak ilmiah.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Versi gratis. Buka Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Pembelian Premium tertunda. Buka Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Versi Premium. Buka Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Kamera belakang",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Kamera depan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Ganti Tampilan Kamera",
@@ -210,6 +308,128 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Komponen sumber terbuka",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Kredit",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Versi {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Lihat sumber",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Tidak ada wajah terdeteksi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Akses kamera dinonaktifkan, sehingga analisis langsung tidak dapat berjalan. Untuk mengaktifkannya, izinkan akses kamera untuk FaceBreak di Setelan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Akses kamera dinonaktifkan, sehingga analisis langsung tidak dapat berjalan. Untuk mengaktifkannya, izinkan akses kamera untuk FaceBreak di Setelan. Anda tetap dapat menganalisis foto dari galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Buka setelan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Tanya lagi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Akses kamera dinonaktifkan, sehingga analisis langsung tidak dapat berjalan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Akses kamera dinonaktifkan, sehingga analisis langsung tidak dapat berjalan. Anda tetap dapat menganalisis foto dari galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Anda tetap dapat menganalisis foto dari galeri.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak menggunakan kamera Anda untuk menganalisis wajah secara langsung. Analisis dilakukan di perangkat ini: gambar tidak pernah diunggah atau disimpan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Lanjutkan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Akses kamera",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak menggunakan kamera untuk menganalisis wajah secara langsung di perangkat ini. Gambar tidak pernah meninggalkan ponsel Anda.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Membuka daftar pengklasifikasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Pengklasifikasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "premium.back": {
       "value": "Kembali",
       "origin": "native",
@@ -221,6 +441,18 @@
           "Kembali"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Tingkatkan dan buka dua pengklasifikasi tambahan yang fenomenal: Keturunan dan Kekurangan Karakter!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Hal-hal hebat menanti Anda segera setelah pembayaran atau persetujuan Anda selesai!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Anda adalah pelanggan elit, yang terbaik dari yang terbaik! Dari yang terbaik!",
@@ -234,6 +466,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Menghubungkan ke toko…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Pembelian Anda menunggu pembayaran atau persetujuan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Anda sudah memiliki Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Toko sedang tidak tersedia.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium tidak lagi aktif di akun toko ini.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium tidak lagi aktif di akun toko ini, sehingga FaceBreak beralih ke {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Anda sudah memiliki Premium, dan Premium telah dipulihkan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Pembelian dibatalkan.",
       "origin": "native",
@@ -245,6 +519,55 @@
           "Pembelian dibatalkan."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Pembayaran tidak berhasil. Periksa metode pembayaran Anda di toko, lalu coba lagi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Pembelian tidak dapat diselesaikan. Silakan coba lagi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Pembelian Anda tertunda. Pembelian akan selesai segera setelah pembayaran atau persetujuan selesai.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Selamat datang di Premium! Keturunan dan Kekurangan Karakter kini terbuka.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Pembelian sedang tidak tersedia di perangkat ini. Silakan coba lagi nanti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Pembelian tidak dapat diverifikasi. Coba Pulihkan pembelian atau hubungi dukungan melalui toko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Pembelian Premium Anda yang tertunda tidak berhasil.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Tidak Tersedia",
@@ -258,6 +581,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Membuka pengklasifikasi Keturunan dan Kekurangan Karakter. Sekali beli, milik Anda selamanya.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Beli Premium!",
       "origin": "native",
@@ -269,6 +605,36 @@
           "Beli Premium!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Pulihkan pembelian",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Pembelian Premium Anda telah dipulihkan.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Tidak ditemukan pembelian Premium sebelumnya untuk akun yang masuk ke toko.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Toko tidak dapat dihubungi. Silakan coba lagi nanti.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Memeriksa pembelian Anda…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Anda menggunakan versi Gratis",
@@ -305,6 +671,109 @@
           "Anda menggunakan versi Premium"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Pertanyaan privasi: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Kontak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Jaringan hanya digunakan oleh layanan pembelian dan pemulihan dari toko aplikasi Anda (Google Play atau App Store), yang dikelola oleh toko sesuai kebijakan privasinya sendiri. Permintaan ulasan ditampilkan oleh toko atau sistem.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Penggunaan jaringan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak tidak berisi iklan, analitik, atau pelacakan. FaceBreak tidak mengumpulkan atau menjual data apa pun tentang Anda.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Tanpa iklan, analitik, atau pelacakan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak menganalisis wajah di perangkat Anda. Foto, bingkai kamera, dan hasil tidak pernah meninggalkan perangkat Anda kecuali Anda memilih untuk membagikan hasil. Saat membagikan, Anda sendiri yang memilih aplikasi penerima gambar.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Foto Anda tetap di perangkat Anda",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Kamera hanya digunakan untuk mengklasifikasikan wajah di perangkat Anda. Foto dipilih dengan pemilih foto sistem, yang hanya memberikan foto yang Anda pilih kepada FaceBreak; FaceBreak tidak meminta akses ke galeri foto Anda.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Izin",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Setelan Anda, pengklasifikasi terakhir yang Anda pilih, kapan aplikasi terakhir meminta ulasan, status Premium Anda, dan gambar sementara yang dihapus secara otomatis. Mencopot pemasangan FaceBreak akan menghapus semuanya.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Yang disimpan di perangkat Anda",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Pemberitahuan privasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Terjemahan ini disediakan untuk kemudahan. Jika berbeda dengan pemberitahuan dalam bahasa Inggris, pemberitahuan bahasa Inggris yang berlaku.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Terakhir diperbarui {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Lihat online",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Usia terlihat: {age} tahun ({min} ke {max})",
@@ -1390,7 +1859,8 @@
         "text": [
           "Oval"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "result.faceshape_pear": {
       "value": "Pir",
@@ -2386,7 +2856,8 @@
         "text": [
           "Blond"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.haircolor_blue": {
       "value": "Biru",
@@ -3190,7 +3661,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Afro Bob",
@@ -3202,7 +3674,8 @@
         "text": [
           "Afro Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_mohawk": {
       "value": "Afro Mohawk",
@@ -3214,7 +3687,8 @@
         "text": [
           "Afro Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_pixie": {
       "value": "Afro Pixie",
@@ -3226,7 +3700,8 @@
         "text": [
           "Afro Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob": {
       "value": "Bob",
@@ -3238,7 +3713,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Bob Pixie",
@@ -3250,7 +3726,8 @@
         "text": [
           "Bob Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_with_curl": {
       "value": "Bob dengan Ikal",
@@ -3586,7 +4063,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4076,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Ekor Babi",
@@ -3622,7 +4101,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Pixie Bob",
@@ -3634,7 +4114,8 @@
         "text": [
           "Pixie Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mohawk": {
       "value": "Pixie Mohawk",
@@ -3646,7 +4127,8 @@
         "text": [
           "Pixie Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_mullet": {
       "value": "Pixie Mullet",
@@ -3658,7 +4140,8 @@
         "text": [
           "Pixie Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_shaved_or_balding": {
       "value": "Dicukur atau Botak",
@@ -3922,7 +4405,8 @@
         "text": [
           "Bindi"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.physicalfeature_clear": {
       "value": "Bersih",
@@ -4212,6 +4696,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Tentang FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Masukkan jumlah detik bulat dari 1 hingga 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Jumlah detik yang dihabiskan untuk menganalisis video langsung dari wajah. Angka besar memberikan hasil yang lebih stabil, sedangkan angka kecil memberikan hasil yang diperbarui lebih sering.",
       "origin": "native",
@@ -4236,6 +4732,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, other {# detik}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Warna persegi panjang yang mengelilingi wajah",
       "origin": "native",
@@ -4259,6 +4761,12 @@
           "Warna persegi panjang"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Masukkan angka dari 1 hingga 20 dengan paling banyak satu angka desimal.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Lebar garis persegi panjang yang mengelilingi wajah",
@@ -4366,7 +4874,8 @@
         "text": [
           "Magenta"
         ]
-      }
+      },
+      "identicalToEnglish": "same in this language"
     },
     "settings.color.red": {
       "value": "Merah",
@@ -4415,6 +4924,19 @@
           "Kuning"
         ]
       }
+    },
+    "settings.dialog.cancel": {
+      "value": "Batal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
     },
     "settings.fontColor.summary": {
       "value": "Warna font yang digunakan untuk analisis wajah yang menakjubkan dari kecerdasan buatan",
@@ -4524,6 +5046,12 @@
         ]
       }
     },
+    "settings.group.about": {
+      "value": "Tentang",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.group.detection": {
       "value": "Deteksi Wajah",
       "origin": "native",
@@ -4632,6 +5160,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Pengaturan",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Lambat dan lebih akurat",
       "origin": "native",
@@ -4680,6 +5214,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Pemberitahuan privasi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Pengaturan",
       "origin": "native",
@@ -4727,6 +5267,30 @@
           "prediksi dibawakan oleh"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Batal",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Membuka foto…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Wajah tidak ditemukan. Coba perbesar atau pilih foto lain.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Gambar ini tidak dapat dibuka.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {

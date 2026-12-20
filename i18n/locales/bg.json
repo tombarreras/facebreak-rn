@@ -6,6 +6,31 @@
     "folder": "values-bg"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Версия {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Анализът не е наличен",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Изберете изображение от галерията",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Изберете изображение от галерията"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Камера на живо",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Споделете резултатите",
@@ -53,6 +84,12 @@
           "Не е открита камера"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Камерата не е налична",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Възраст",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Назад",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Опитайте отново",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak не можа да стартира. Затворете приложението и го отворете отново.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Предположение по лицето, а не ДНК тест.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Само за забавление! FaceBreak е изумително самоуверен и никак не е научен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Безплатна версия. Отваряне на Премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Покупката на Премиум чака. Отваряне на Премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Премиум версия. Отваряне на Премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Задна камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Предна камера",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Превключете изгледа на камерата",
@@ -210,6 +308,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Компоненти с отворен код",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Благодарности",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Версия {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Преглед на изходния код",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Не е открито лице",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Достъпът до камерата е изключен, така че анализът на живо не може да работи. За да го включите, разрешете достъп до камерата за FaceBreak в Настройки.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Достъпът до камерата е изключен, така че анализът на живо не може да работи. За да го включите, разрешете достъп до камерата за FaceBreak в Настройки. Все още можете да анализирате снимки от галерията.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Отваряне на настройките",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Попитай отново",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Достъпът до камерата е изключен, така че анализът на живо не може да работи.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Достъпът до камерата е изключен, така че анализът на живо не може да работи. Все още можете да анализирате снимки от галерията.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Все още можете да анализирате снимки от галерията.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak използва камерата ви, за да анализира лица на живо. Анализът се извършва на това устройство: изображенията никога не се качват и не се съхраняват.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Продължете",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Достъп до камерата",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak използва камерата, за да анализира лица на живо на това устройство. Изображенията никога не напускат телефона ви.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Отваря списъка с класификатори",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Класификатор",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "Назад",
       "origin": "native",
@@ -221,6 +439,18 @@
           "Назад"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Надградете и отключете два феноменални допълнителни класификатора: Произход и Характерни недостатъци!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Страхотни неща ви очакват веднага щом плащането или одобрението преминат!",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Вие сте елитен покровител, най-добрият от най-добрите! От най-добрите!",
@@ -234,6 +464,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Свързване с магазина…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Покупката ви чака плащане или одобрение.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Вече имате Премиум.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Магазинът в момента не е наличен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Премиум вече не е активен в този акаунт в магазина.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Премиум вече не е активен в този акаунт в магазина, затова FaceBreak превключи на {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Вече притежавате Премиум и той е възстановен.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Покупката е анулирана.",
       "origin": "native",
@@ -245,6 +517,55 @@
           "Покупката е анулирана."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Плащането не премина. Проверете начина на плащане в магазина и опитайте отново.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Покупката не можа да бъде завършена. Моля, опитайте отново.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Покупката ви е в изчакване. Тя ще завърши веднага щом плащането или одобрението преминат.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Добре дошли в Премиум! Произход и Характерни недостатъци вече са отключени.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Покупките в момента не са налични на това устройство. Моля, опитайте по-късно.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Покупката не можа да бъде потвърдена. Опитайте Възстановяване на покупки или се свържете с поддръжката чрез магазина.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Чакащата ви покупка на Премиум не премина.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Няма налична информация",
@@ -258,6 +579,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Отключва класификаторите Произход и Характерни недостатъци. Една покупка, ваша завинаги.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "Купете премиум!",
       "origin": "native",
@@ -269,6 +602,36 @@
           "Купете премиум!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Възстановяване на покупки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Покупката ви на Премиум е възстановена.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Не е открита предишна покупка на Премиум за акаунта, влязъл в магазина.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Няма връзка с магазина. Моля, опитайте по-късно.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Проверяваме покупките ви…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Използвате безплатната версия",
@@ -305,6 +668,108 @@
           "Използвате премиум версията"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Премиум",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "Въпроси за поверителността: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Контакт",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Мрежата се използва само от услугата за покупка и възстановяване на вашия магазин за приложения (Google Play или App Store), управлявана от магазина според собствената му политика за поверителност. Заявките за отзив се показват от магазина или системата.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Използване на мрежата",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak не съдържа реклами, анализи или проследяване. Не събира и не продава никакви данни за вас.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Без реклами, анализи и проследяване",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak анализира лица на устройството ви. Снимките, кадрите от камерата и резултатите никога не напускат устройството ви, освен ако не решите да споделите резултат. Когато споделяте, вие избирате приложението, което получава изображението.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Снимките ви остават на устройството ви",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Камерата се използва само за класифициране на лица на устройството ви. Снимките се избират със системния инструмент за избор на снимки, който предоставя на FaceBreak само избраната от вас снимка; FaceBreak не иска достъп до библиотеката ви със снимки.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Разрешения",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Настройките ви, последно избраният класификатор, кога приложението последно е поискало отзив, статусът ви на Премиум и временни изображения, които се изтриват автоматично. Деинсталирането на FaceBreak премахва всичко.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Какво се съхранява на устройството ви",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Известие за поверителност",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Този превод е предоставен за удобство. Ако се различава от известието на английски, валидно е известието на английски.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Последна актуализация: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Преглед онлайн",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Очаквана възраст: {age} години ({min} до {max})",
@@ -4212,6 +4677,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "За FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Въведете цял брой секунди от 1 до 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Брой секунди, които ще се използват за анализ на видео на живо на лицето. Големите числа дават по-стабилни резултати, докато малките числа дават резултати, които се актуализират по-често.",
       "origin": "native",
@@ -4236,6 +4713,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# секунда} other {# секунди}}",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Цвят на правоъгълника, обгръщащ лицето",
       "origin": "native",
@@ -4259,6 +4742,12 @@
           "Цвят на правоъгълника"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Въведете число от 1 до 20 с най-много един знак след десетичната запетая.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Ширина на линията на правоъгълника, обгръщащ лицето",
@@ -4416,6 +4905,19 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Отказ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "settings.fontColor.summary": {
       "value": "Цвят на шрифта, използван за невероятния анализ на лицето на изкуствения интелект",
       "origin": "native",
@@ -4523,6 +5025,12 @@
           "Много малко"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Информация",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Откриване на лице",
@@ -4632,6 +5140,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Настройки",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Бавно и още по-точно",
       "origin": "native",
@@ -4680,6 +5194,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Известие за поверителност",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Настройки",
       "origin": "native",
@@ -4727,6 +5247,30 @@
           "предсказанието ви е предоставено от"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Отказ",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Снимката се отваря…",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Не е намерено лице. Опитайте да увеличите или изберете друга снимка.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Това изображение не можа да се отвори.",
+      "origin": "machine",
+      "batch": "2026-12-20-b",
       "review": "reviewed"
     },
     "still.permission.close": {

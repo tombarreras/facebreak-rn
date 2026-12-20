@@ -6,6 +6,31 @@
     "folder": "values-ur"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "ورژن {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "تجزیہ دستیاب نہیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "گیلری سے تصویر منتخب کریں",
       "origin": "native",
@@ -17,6 +42,12 @@
           "گیلری سے تصویر منتخب کریں"
         ]
       }
+    },
+    "bar.live": {
+      "value": "لائیو کیمرا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "نتائج شیئر کریں",
@@ -53,6 +84,12 @@
           "کوئی کیمرہ دریافت نہیں ہوا"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "کیمرا دستیاب نہیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "عمر",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "پیچھے",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "ٹھیک ہے",
       "origin": "native",
@@ -197,6 +240,60 @@
           "ٹھیک ہے"
         ]
       }
+    },
+    "common.tryAgain": {
+      "value": "دوبارہ کوشش کریں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "FaceBreak شروع نہیں ہو سکا۔ ایپ بند کر کے دوبارہ کھولیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "چہرے سے لگایا گیا اندازہ، ڈی این اے ٹیسٹ نہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "صرف تفریح کے لیے! FaceBreak حیرت انگیز حد تک پُراعتماد ہے اور بالکل سائنسی نہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "مفت ورژن۔ پریمیم کھولیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "پریمیم خریداری زیرِ التوا۔ پریمیم کھولیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "پریمیم ورژن۔ پریمیم کھولیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "پیچھے کا کیمرا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "سامنے کا کیمرا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "کیمرہ ویو سوئچ کریں",
@@ -210,6 +307,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "اوپن سورس اجزاء",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "اعترافات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "ورژن {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "سورس دیکھیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "کوئی چہرہ نہیں ملا",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "کیمرے تک رسائی بند ہے، اس لیے براہِ راست تجزیہ کام نہیں کر سکتا۔ اسے آن کرنے کے لیے ترتیبات میں FaceBreak کو کیمرے تک رسائی دیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "کیمرے تک رسائی بند ہے، اس لیے براہِ راست تجزیہ کام نہیں کر سکتا۔ اسے آن کرنے کے لیے ترتیبات میں FaceBreak کو کیمرے تک رسائی دیں۔ آپ اب بھی گیلری کی تصاویر کا تجزیہ کر سکتے ہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "ترتیبات کھولیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "دوبارہ پوچھیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "کیمرے تک رسائی بند ہے، اس لیے براہِ راست تجزیہ کام نہیں کر سکتا۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "کیمرے تک رسائی بند ہے، اس لیے براہِ راست تجزیہ کام نہیں کر سکتا۔ آپ اب بھی گیلری کی تصاویر کا تجزیہ کر سکتے ہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "آپ اب بھی گیلری کی تصاویر کا تجزیہ کر سکتے ہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak چہروں کا براہِ راست تجزیہ کرنے کے لیے آپ کا کیمرا استعمال کرتا ہے۔ تجزیہ اسی ڈیوائس پر ہوتا ہے: تصاویر کبھی اپ لوڈ یا محفوظ نہیں کی جاتیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "جاری رکھیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "کیمرے تک رسائی",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak اس ڈیوائس پر چہروں کا براہِ راست تجزیہ کرنے کے لیے کیمرا استعمال کرتا ہے۔ تصاویر کبھی آپ کے فون سے باہر نہیں جاتیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "درجہ بندوں کی فہرست کھولتا ہے",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "درجہ بند",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "پریمیم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}، پریمیم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "پیچھے",
       "origin": "native",
@@ -221,6 +438,18 @@
           "پیچھے"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "اپ گریڈ کریں اور دو شاندار اضافی درجہ بند کھولیں: آباؤ اجداد اور کردار کی خامیاں!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "جیسے ہی آپ کی ادائیگی یا منظوری مکمل ہو، زبردست چیزیں آپ کی منتظر ہیں!",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "آپ ایک ایلیٹ پیٹرن ہیں، بہترین کے بہترین میں سے بہترین! بہترین!",
@@ -234,6 +463,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "اسٹور سے رابطہ ہو رہا ہے…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "آپ کی خریداری ادائیگی یا منظوری کی منتظر ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "آپ کے پاس پہلے سے پریمیم ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "اسٹور ابھی دستیاب نہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "اس اسٹور اکاؤنٹ پر پریمیم اب فعال نہیں ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "اس اسٹور اکاؤنٹ پر پریمیم اب فعال نہیں ہے، اس لیے FaceBreak نے {classifier} پر منتقل کر دیا۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "پریمیم پہلے سے آپ کا ہے اور اسے بحال کر دیا گیا ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "خریداری منسوخ کر دی گئی۔",
       "origin": "native",
@@ -245,6 +516,55 @@
           "خریداری منسوخ کر دی گئی۔"
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "ادائیگی نہیں ہو سکی۔ اسٹور میں اپنا ادائیگی کا طریقہ چیک کریں، پھر دوبارہ کوشش کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "خریداری مکمل نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "آپ کی خریداری زیرِ التوا ہے۔ ادائیگی یا منظوری ہوتے ہی مکمل ہو جائے گی۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "پریمیم میں خوش آمدید! آباؤ اجداد اور کردار کی خامیاں اب کھل گئے ہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "اس ڈیوائس پر ابھی خریداری دستیاب نہیں۔ براہِ کرم بعد میں کوشش کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "خریداری کی تصدیق نہیں ہو سکی۔ خریداریاں بحال کریں آزمائیں یا اسٹور کے ذریعے سپورٹ سے رابطہ کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "آپ کی زیرِ التوا پریمیم خریداری مکمل نہیں ہو سکی۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "دستیاب نہیں",
@@ -258,6 +578,18 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "آباؤ اجداد اور کردار کی خامیاں درجہ بند کھولتا ہے۔ ایک بار خریدیں، ہمیشہ کے لیے آپ کا۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak پریمیم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "premium.purchase": {
       "value": "پریمیم خریدیں!",
       "origin": "native",
@@ -269,6 +601,36 @@
           "پریمیم خریدیں!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "خریداریاں بحال کریں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "آپ کی پریمیم خریداری بحال کر دی گئی ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "اسٹور میں سائن اِن اکاؤنٹ کے لیے کوئی سابقہ پریمیم خریداری نہیں ملی۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "اسٹور تک رسائی نہیں ہو سکی۔ براہِ کرم بعد میں کوشش کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "آپ کی خریداریوں کی جانچ ہو رہی ہے…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "آپ فری ورژن استعمال کر رہے ہیں",
@@ -305,6 +667,108 @@
           "آپ پریمیم ورژن استعمال کر رہے ہیں"
         ]
       }
+    },
+    "premium.title": {
+      "value": "پریمیم",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.body": {
+      "value": "رازداری کے سوالات: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "رابطہ",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "نیٹ ورک صرف آپ کے ایپ اسٹور (Google Play یا App Store) کی خریداری اور بحالی کی سروس استعمال کرتی ہے، جسے اسٹور اپنی رازداری پالیسی کے تحت چلاتا ہے۔ جائزے کی درخواستیں اسٹور یا سسٹم دکھاتا ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "نیٹ ورک کا استعمال",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak میں کوئی اشتہار، تجزیات یا ٹریکنگ نہیں۔ یہ آپ کے بارے میں کوئی ڈیٹا جمع یا فروخت نہیں کرتا۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "کوئی اشتہار، تجزیات یا ٹریکنگ نہیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak چہروں کا تجزیہ آپ کی ڈیوائس پر کرتا ہے۔ تصاویر، کیمرے کے فریم اور نتائج کبھی آپ کی ڈیوائس سے باہر نہیں جاتے، جب تک آپ کوئی نتیجہ شیئر کرنے کا انتخاب نہ کریں۔ شیئر کرتے وقت تصویر وصول کرنے والی ایپ آپ خود چنتے ہیں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "آپ کی تصاویر آپ کی ڈیوائس پر رہتی ہیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "کیمرا صرف آپ کی ڈیوائس پر چہروں کی درجہ بندی کے لیے استعمال ہوتا ہے۔ تصاویر سسٹم کے فوٹو پکر سے منتخب کی جاتی ہیں، جو FaceBreak کو صرف آپ کی منتخب کردہ تصویر دیتا ہے؛ FaceBreak آپ کی فوٹو لائبریری تک رسائی نہیں مانگتا۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "اجازتیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "آپ کی ترتیبات، آپ کا آخری منتخب کردہ درجہ بند، ایپ نے آخری بار کب جائزہ مانگا، آپ کی پریمیم حیثیت اور عارضی تصاویر جو خودکار طور پر حذف ہو جاتی ہیں۔ FaceBreak ان انسٹال کرنے سے سب کچھ ہٹ جاتا ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "آپ کی ڈیوائس پر کیا محفوظ ہوتا ہے",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "رازداری کا نوٹس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "یہ ترجمہ سہولت کے لیے فراہم کیا گیا ہے۔ اگر یہ انگریزی نوٹس سے مختلف ہو تو انگریزی نوٹس ہی معتبر ہے۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "آخری تازہ کاری: {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "آن لائن دیکھیں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "ظاہر عمر: {age} سال ({min} سے {max})",
@@ -4212,6 +4676,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "FaceBreak کا تعارف",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "1 سے 30 تک سیکنڈوں کی پوری تعداد درج کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "چہرے کی براہ راست ویڈیو کے تجزیے کے لیے سیکنڈز کی تعداد۔ بڑی تعداد زیادہ مستحکم نتائج دیتی ہے، جبکہ چھوٹی تعداد نتائج کو زیادہ بار اپ ڈیٹ کرتی ہے۔",
       "origin": "native",
@@ -4236,6 +4712,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# سیکنڈ} other {# سیکنڈ}}",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "چہرے کے گرد مستطیل کا رنگ",
       "origin": "native",
@@ -4259,6 +4741,12 @@
           "مستطیل کا رنگ"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "1 سے 20 تک کوئی عدد درج کریں، زیادہ سے زیادہ ایک اعشاریہ ہندسے کے ساتھ۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "چہرے کے گرد مستطیل کی لائن کی چوڑائی",
@@ -4416,6 +4904,18 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "منسوخ کریں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "ٹھیک ہے",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.fontColor.summary": {
       "value": "چہرے کے بارے میں مصنوعی ذہانت کے شاندار تجزیے کے لیے فونٹ کا رنگ",
       "origin": "native",
@@ -4523,6 +5023,12 @@
           "بہت چھوٹا"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "تعارف",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "چہرے کی شناخت",
@@ -4632,6 +5138,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "ترتیبات",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "آہستہ لیکن مزید درست",
       "origin": "native",
@@ -4680,6 +5192,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "رازداری کا نوٹس",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "ترتیبات",
       "origin": "native",
@@ -4727,6 +5245,30 @@
           "پیشن گوئی کی طرف سے لایا گیا"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "منسوخ کریں",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "تصویر کھل رہی ہے…",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "کوئی چہرہ نہیں ملا۔ زوم کر کے دیکھیں یا کوئی اور تصویر منتخب کریں۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "یہ تصویر نہیں کھل سکی۔",
+      "origin": "machine",
+      "batch": "2026-12-20-c",
       "review": "reviewed"
     },
     "still.permission.close": {

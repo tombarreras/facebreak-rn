@@ -836,3 +836,23 @@ describe('StillScreen: review interactions (007 US7)', () => {
     expect(interaction.mock.calls).toEqual([['button']]);
   });
 });
+
+// 008 FR-024, US4 AC1-2 (tasks T087): an image load failure shows the ko catalogue text only; the
+// exception text goes to the local developer log.
+describe('StillScreen image load failure in Korean (008)', () => {
+  it('renders ko still.openFailed and no part of the error message', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const ko = messagesFor('ko');
+    const h = stillHarness({ messages: ko, locale: 'ko' });
+    const view = await render(ui(<StillScreen controller={h.controller} source="library" onExit={jest.fn()} />));
+    await settle();
+    await layout();
+    mock.prepareImage.mockImplementationOnce(() => Promise.reject(new Error('java.io.IOException: boom')));
+    await h.respond({ type: 'image', uri: pickedImage(1), origin: 'library' });
+    await settle();
+    expect(screen.getByTestId('still-open-failed')).toHaveTextContent(ko('still.openFailed'), { exact: false });
+    const json = JSON.stringify(view.toJSON());
+    for (const fragment of ['java', 'IOException', 'boom']) expect(json).not.toContain(fragment);
+    expect(warn.mock.calls.some((c) => String(c[0]).includes('java.io.IOException: boom'))).toBe(true);
+  });
+});

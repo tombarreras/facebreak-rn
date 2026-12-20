@@ -17,6 +17,7 @@ its feature spec owns.
 | `permission.blocked.bodyWithGallery` | `Camera access is off, so live analysis can't run. To turn it on, allow camera access for FaceBreak in Settings. You can still analyse photos from your gallery.` | UI concatenation in PermissionScreens.tsx (blocked state; added in implementation, research A-34) |
 | `permission.ios.cameraUsage` | (002's `CAMERA_USAGE_DESCRIPTION`, unchanged) | constant in app.config.ts; per-locale via Expo `locales` |
 | `privacy.translationNote` | `This translation is provided for convenience. If it differs from the English notice, the English notice applies.` | — (shown only when the active locale is not English) |
+| `error.startup` | `FaceBreak couldn't start. Close the app and open it again.` | the error code and exception text shown by `FrameSourceErrorScreen` (errors audit, FR-024; research A-40) |
 | `common.direction.back` | (none, accessibility only: `Back`) | — only if an icon-only back control lacks a label (audit) |
 
 Errors audit (FR-024): every `Alert`, banner, toast and error screen in `src/ui/**` and `app/**`

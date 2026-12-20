@@ -6,6 +6,31 @@
     "folder": "values-vi"
   },
   "entries": {
+    "a11y.lineSeparator": {
+      "value": ". ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "a11y.result": {
+      "value": "{classifier}. {lines}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
+    },
+    "about.version": {
+      "value": "Phiên bản {version} ({build})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "analysis.unavailable": {
+      "value": "Không thể phân tích",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "bar.gallery": {
       "value": "Chọn hình ảnh từ thư viện",
       "origin": "native",
@@ -17,6 +42,12 @@
           "Chọn hình ảnh từ thư viện"
         ]
       }
+    },
+    "bar.live": {
+      "value": "Máy ảnh trực tiếp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "bar.share": {
       "value": "Chia sẻ kết quả",
@@ -53,6 +84,12 @@
           "Không phát hiện máy ảnh"
         ]
       }
+    },
+    "camera.unavailable": {
+      "value": "Máy ảnh không khả dụng",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "classifier.age": {
       "value": "Tuổi",
@@ -186,6 +223,12 @@
         ]
       }
     },
+    "common.back": {
+      "value": "Trở lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "common.ok": {
       "value": "OK",
       "origin": "native",
@@ -196,7 +239,62 @@
         "text": [
           "OK"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
+    },
+    "common.tryAgain": {
+      "value": "Thử lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "error.startup": {
+      "value": "Không thể khởi động FaceBreak. Hãy đóng ứng dụng rồi mở lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.ancestry": {
+      "value": "Một phỏng đoán từ khuôn mặt, không phải xét nghiệm ADN.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "framing.entertainment": {
+      "value": "Chỉ để giải trí! FaceBreak tự tin đến kinh ngạc và chẳng khoa học chút nào.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.free": {
+      "value": "Phiên bản miễn phí. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.pending": {
+      "value": "Giao dịch mua Premium đang chờ. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "indicator.premium": {
+      "value": "Phiên bản Premium. Mở Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.back": {
+      "value": "Máy ảnh sau",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "lens.front": {
+      "value": "Máy ảnh trước",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "lens.switch": {
       "value": "Chuyển đổi chế độ xem máy ảnh",
@@ -210,6 +308,126 @@
         ]
       }
     },
+    "licenses.components": {
+      "value": "Thành phần mã nguồn mở",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.credits": {
+      "value": "Ghi công",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.version": {
+      "value": "Phiên bản {version}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "licenses.viewSource": {
+      "value": "Xem mã nguồn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "live.noFace": {
+      "value": "Không phát hiện khuôn mặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.body": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Để bật, hãy cho phép FaceBreak truy cập máy ảnh trong Cài đặt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.bodyWithGallery": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Để bật, hãy cho phép FaceBreak truy cập máy ảnh trong Cài đặt. Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.blocked.openSettings": {
+      "value": "Mở cài đặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.askAgain": {
+      "value": "Hỏi lại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.body": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.bodyWithGallery": {
+      "value": "Quyền truy cập máy ảnh đang tắt nên không thể phân tích trực tiếp. Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.denied.gallery": {
+      "value": "Bạn vẫn có thể phân tích ảnh từ thư viện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.body": {
+      "value": "FaceBreak dùng máy ảnh của bạn để phân tích khuôn mặt trực tiếp. Việc phân tích diễn ra trên thiết bị này: hình ảnh không bao giờ được tải lên hay lưu lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.continue": {
+      "value": "Tiếp tục",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.explain.title": {
+      "value": "Quyền truy cập máy ảnh",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "permission.ios.cameraUsage": {
+      "value": "FaceBreak dùng máy ảnh để phân tích khuôn mặt trực tiếp trên thiết bị này. Hình ảnh không bao giờ rời khỏi điện thoại của bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.hint": {
+      "value": "Mở danh sách bộ phân loại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.label": {
+      "value": "Bộ phân loại",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premium": {
+      "value": "cao cấp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "picker.premiumLabel": {
+      "value": "{name}, cao cấp",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.back": {
       "value": "Trở lại",
       "origin": "native",
@@ -221,6 +439,18 @@
           "Trở lại"
         ]
       }
+    },
+    "premium.description.free": {
+      "value": "Nâng cấp và mở khóa hai bộ phân loại bổ sung tuyệt vời: Tổ tiên và Nhược điểm tính cách!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.description.pending": {
+      "value": "Những điều tuyệt vời đang chờ bạn ngay khi thanh toán hoặc phê duyệt hoàn tất!",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.description.premium": {
       "value": "Bạn là khách hàng cao cấp, tốt nhất của những người tốt nhất! Của những người tốt nhất!",
@@ -234,6 +464,48 @@
         ]
       }
     },
+    "premium.disabled.busy": {
+      "value": "Đang kết nối với cửa hàng…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.pending": {
+      "value": "Giao dịch mua của bạn đang chờ thanh toán hoặc phê duyệt.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.premium": {
+      "value": "Bạn đã có Premium.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.disabled.unavailable": {
+      "value": "Cửa hàng hiện không khả dụng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost": {
+      "value": "Premium không còn hoạt động trên tài khoản cửa hàng này.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.lost.switched": {
+      "value": "Premium không còn hoạt động trên tài khoản cửa hàng này nên FaceBreak đã chuyển sang {classifier}.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.alreadyOwned": {
+      "value": "Bạn đã sở hữu Premium và Premium đã được khôi phục.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "premium.outcome.canceled": {
       "value": "Mua đã bị hủy.",
       "origin": "native",
@@ -245,6 +517,55 @@
           "Mua đã bị hủy."
         ]
       }
+    },
+    "premium.outcome.declined": {
+      "value": "Thanh toán không thành công. Hãy kiểm tra phương thức thanh toán trong cửa hàng rồi thử lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.error": {
+      "value": "Không thể hoàn tất giao dịch mua. Vui lòng thử lại.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.pending": {
+      "value": "Giao dịch mua của bạn đang chờ xử lý. Giao dịch sẽ hoàn tất ngay khi thanh toán hoặc phê duyệt được thực hiện.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.success": {
+      "value": "Chào mừng bạn đến với Premium! Tổ tiên và Nhược điểm tính cách đã được mở khóa.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unavailable": {
+      "value": "Hiện không thể mua trên thiết bị này. Vui lòng thử lại sau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.outcome.unverified": {
+      "value": "Không thể xác minh giao dịch mua. Hãy thử Khôi phục giao dịch mua hoặc liên hệ hỗ trợ qua cửa hàng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.pending.failed": {
+      "value": "Giao dịch mua Premium đang chờ của bạn không thành công.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.price": {
+      "value": "{price} ({currency})",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "number/punctuation"
     },
     "premium.price.unavailable": {
       "value": "Không có sẵn",
@@ -258,6 +579,19 @@
         ]
       }
     },
+    "premium.product.description": {
+      "value": "Mở khóa bộ phân loại Tổ tiên và Nhược điểm tính cách. Mua một lần, của bạn mãi mãi.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.product.name": {
+      "value": "FaceBreak Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "brand"
+    },
     "premium.purchase": {
       "value": "Mua Cao cấp!",
       "origin": "native",
@@ -269,6 +603,36 @@
           "Mua Cao cấp!"
         ]
       }
+    },
+    "premium.restore": {
+      "value": "Khôi phục giao dịch mua",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.found": {
+      "value": "Giao dịch mua Premium của bạn đã được khôi phục.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.none": {
+      "value": "Không tìm thấy giao dịch mua Premium nào trước đây cho tài khoản đã đăng nhập vào cửa hàng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.restore.unreachable": {
+      "value": "Không thể kết nối với cửa hàng. Vui lòng thử lại sau.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "premium.status.checking": {
+      "value": "Đang kiểm tra giao dịch mua của bạn…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "premium.status.free": {
       "value": "Bạn đang sử dụng phiên bản miễn phí",
@@ -305,6 +669,109 @@
           "Bạn đang sử dụng phiên bản cao cấp"
         ]
       }
+    },
+    "premium.title": {
+      "value": "Premium",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
+    "privacy.contact.body": {
+      "value": "Câu hỏi về quyền riêng tư: {email}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.contact.heading": {
+      "value": "Liên hệ",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.body": {
+      "value": "Mạng chỉ được dùng bởi dịch vụ mua và khôi phục của cửa hàng ứng dụng (Google Play hoặc App Store), do cửa hàng quản lý theo chính sách quyền riêng tư của họ. Yêu cầu đánh giá do cửa hàng hoặc hệ thống hiển thị.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.network.heading": {
+      "value": "Sử dụng mạng",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak không có quảng cáo, công cụ phân tích hay theo dõi. Ứng dụng không thu thập hay bán bất kỳ dữ liệu nào về bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.heading": {
+      "value": "Không quảng cáo, phân tích hay theo dõi",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.body": {
+      "value": "FaceBreak phân tích khuôn mặt trên thiết bị của bạn. Ảnh, khung hình máy ảnh và kết quả không bao giờ rời khỏi thiết bị của bạn, trừ khi bạn chọn chia sẻ một kết quả. Khi chia sẻ, chính bạn chọn ứng dụng nhận hình ảnh.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.onDevice.heading": {
+      "value": "Ảnh của bạn luôn ở trên thiết bị của bạn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.body": {
+      "value": "Máy ảnh chỉ được dùng để phân loại khuôn mặt trên thiết bị của bạn. Ảnh được chọn bằng công cụ chọn ảnh của hệ thống, công cụ này chỉ cung cấp cho FaceBreak ảnh bạn chọn; FaceBreak không yêu cầu quyền truy cập thư viện ảnh của bạn.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.permissions.heading": {
+      "value": "Quyền",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.body": {
+      "value": "Cài đặt của bạn, bộ phân loại bạn chọn gần nhất, thời điểm ứng dụng yêu cầu đánh giá gần nhất, trạng thái Premium của bạn và các hình ảnh tạm thời được tự động xóa. Gỡ cài đặt FaceBreak sẽ xóa tất cả.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.stored.heading": {
+      "value": "Những gì được lưu trên thiết bị của bạn",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.title": {
+      "value": "Thông báo quyền riêng tư",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.translationNote": {
+      "value": "Bản dịch này được cung cấp để thuận tiện. Nếu có khác biệt với thông báo tiếng Anh, thông báo tiếng Anh sẽ được áp dụng.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.updated": {
+      "value": "Cập nhật lần cuối {date}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "privacy.viewOnline": {
+      "value": "Xem trực tuyến",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "result.age.range": {
       "value": "Tuổi rõ ràng: {age} năm ({min} đến {max})",
@@ -466,7 +933,8 @@
         "text": [
           "Polynesia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_scandinavia": {
       "value": "Scandinavia",
@@ -478,7 +946,8 @@
         "text": [
           "Scandinavia"
         ]
-      }
+      },
+      "identicalToEnglish": "proper noun"
     },
     "result.ancestry_south_india": {
       "value": "Nam Ấn Độ",
@@ -3190,7 +3659,8 @@
         "text": [
           "Afro"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_afro_bob": {
       "value": "Kiểu tóc bob Afro",
@@ -3238,7 +3708,8 @@
         "text": [
           "Bob"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_bob_pixie": {
       "value": "Tóc bob Pixie",
@@ -3586,7 +4057,8 @@
         "text": [
           "Mohawk"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_mullet": {
       "value": "Mullet",
@@ -3598,7 +4070,8 @@
         "text": [
           "Mullet"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pig_tails": {
       "value": "Tóc đuôi ngựa",
@@ -3622,7 +4095,8 @@
         "text": [
           "Pixie"
         ]
-      }
+      },
+      "identicalToEnglish": "loanword"
     },
     "result.hairstyle_pixie_bob": {
       "value": "Kiểu tóc bob Pixie",
@@ -4212,6 +4686,18 @@
         ]
       }
     },
+    "settings.about.title": {
+      "value": "Giới thiệu FaceBreak",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.analysisTime.invalid": {
+      "value": "Nhập số giây nguyên từ 1 đến 30.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.analysisTime.summary": {
       "value": "Số giây để phân tích video trực tiếp về khuôn mặt. Số lớn hơn cung cấp kết quả ổn định hơn, trong khi số nhỏ hơn cung cấp kết quả cập nhật thường xuyên hơn.",
       "origin": "native",
@@ -4236,6 +4722,12 @@
         ]
       }
     },
+    "settings.analysisTime.value": {
+      "value": "{n, plural, one {# giây} other {# giây}}",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.boxColor.summary": {
       "value": "Màu sắc của đường viền bao quanh khuôn mặt",
       "origin": "native",
@@ -4259,6 +4751,12 @@
           "Màu sắc đường viền hình chữ nhật"
         ]
       }
+    },
+    "settings.boxLineWidth.invalid": {
+      "value": "Nhập một số từ 1 đến 20, tối đa một chữ số thập phân.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.boxLineWidth.summary": {
       "value": "Độ rộng đường viền hình chữ nhật bao quanh khuôn mặt",
@@ -4416,6 +4914,19 @@
         ]
       }
     },
+    "settings.dialog.cancel": {
+      "value": "Hủy",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "settings.dialog.ok": {
+      "value": "OK",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed",
+      "identicalToEnglish": "loanword"
+    },
     "settings.fontColor.summary": {
       "value": "Màu phông chữ được sử dụng cho phân tích tuyệt vời của trí tuệ nhân tạo",
       "origin": "native",
@@ -4523,6 +5034,12 @@
           "Rất nhỏ"
         ]
       }
+    },
+    "settings.group.about": {
+      "value": "Giới thiệu",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
     },
     "settings.group.detection": {
       "value": "Phát hiện khuôn mặt",
@@ -4632,6 +5149,12 @@
         ]
       }
     },
+    "settings.open": {
+      "value": "Cài đặt",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.performanceMode.accurate": {
       "value": "Chậm và chính xác hơn",
       "origin": "native",
@@ -4680,6 +5203,12 @@
         ]
       }
     },
+    "settings.privacy.title": {
+      "value": "Thông báo quyền riêng tư",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
     "settings.title": {
       "value": "Cài đặt",
       "origin": "native",
@@ -4727,6 +5256,30 @@
           "Dự đoán được cung cấp bởi"
         ]
       },
+      "review": "reviewed"
+    },
+    "still.cancel": {
+      "value": "Hủy",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.loading": {
+      "value": "Đang mở ảnh…",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.noFace": {
+      "value": "Không tìm thấy khuôn mặt. Hãy thử phóng to hoặc chọn ảnh khác.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
+      "review": "reviewed"
+    },
+    "still.openFailed": {
+      "value": "Không thể mở hình ảnh này.",
+      "origin": "machine",
+      "batch": "2026-12-20-a",
       "review": "reviewed"
     },
     "still.permission.close": {
