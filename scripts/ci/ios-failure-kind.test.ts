@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { classifyIosRun, SIMULATOR_STEPS } from './ios-failure-kind.ts';
+import { classifyIosRun, ranOutOfTime, SIMULATOR_STEPS } from './ios-failure-kind.ts';
 
 const check = (id: string, status: 'pass' | 'fail' | 'flaky' | 'not-run', reason?: string) => ({ id, status, reason, durationMs: 1, attempts: 1, details: [] });
 
@@ -29,6 +29,20 @@ describe('classifyIosRun (001 FR-020, amended 2026-12-17)', () => {
     expect(classifyIosRun({ checks: [check('build-ios', 'fail', 'xcodebuild exit code 65')] })).toBe('test');
     expect(classifyIosRun(undefined)).toBe('test');
     expect(classifyIosRun({})).toBe('test');
+  });
+
+  it('is infra when the verify step ran out of its time limit without a summary (010 A-50)', () => {
+    expect(classifyIosRun(undefined, true)).toBe('infra');
+    expect(classifyIosRun({}, true)).toBe('infra');
+    expect(classifyIosRun({ checks: [check('golden-ios', 'fail', 'HairStyleModel4  gender/model-01  model  top-label-mismatch')] }, true)).toBe('test');
+  });
+
+  it('counts a step as out of time only within a minute of its limit (010 A-50)', () => {
+    expect(ranOutOfTime(1000, 38, 1000 + 38 * 60)).toBe(true);
+    expect(ranOutOfTime(1000, 38, 1000 + 37 * 60)).toBe(true);
+    expect(ranOutOfTime(1000, 38, 1000 + 30 * 60)).toBe(false);
+    expect(ranOutOfTime(undefined, 38, 5000)).toBe(false);
+    expect(ranOutOfTime(1000, undefined, 5000)).toBe(false);
   });
 
   it('names exactly the simulator steps scripts/verify/device/ios.ts runs', () => {

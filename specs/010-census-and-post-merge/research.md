@@ -587,3 +587,30 @@ added here when it happens.
   Follow-up the same day: the first run with the rule (50074150401) got no macOS runner, and `needs`
   reported the iOS result as `abandoned`, not `cancelled`, so the gate read it as a failure. The gate now
   reads `abandoned` as `cancelled`; any other unknown result still fails.
+- **A-49 `simctl terminate` of an app that never ran hangs the simulator** (2026-12-20): from 005's last run
+  (50506255908) through 008's (50630687216), every iOS job built the app and then lost its device checks
+  the same way: after a normal boot (about 4 minutes) and install, `simctl terminate` of the not yet
+  running app did not return within 30 s, then `launch` timed out, and every later `install` timed out
+  too, so no golden or e2e ran on iOS for 006, 007 or 008. The passing run 50494006838 used the same
+  runner image (macos-26-arm64 20261215.0569) and the same simulator; there `terminate` returned at
+  once ("found nothing to terminate"). So the simulator service hangs at random and stays hung. In CI
+  only, `IosSimulator` now treats a simctl timeout on the booted simulator as a hung service: it kills
+  CoreSimulatorService, shuts the simulator down, boots it again, waits for `bootstatus`, and retries
+  the call once. At most two restarts per verify run (MAX_SIMULATOR_RESTARTS), as each costs a boot. A
+  call that still times out fails as before, so the gate's `infra` classification (A-48) is unchanged.
+  First run with the restart (50643324754): golden-ios's `terminate` hung, the restart worked, and the
+  very first `terminate` after the fresh boot hung again; meanwhile e2e-ios, which launches the app
+  before terminating it, ran its first flow. So the trigger is `simctl terminate` of an installed app
+  that has not run since the install or boot, not a random service hang. `IosSimulator` now
+  terminates only an app launched since the last install or restart (by the harness or by Maestro),
+  and a hung terminate gets a restart without being asked again. The restart stays as the fallback.
+- **A-50 The iOS verify step stops before the job does, so a slow run leaves its evidence** (2026-12-22):
+  dispatched run 51091020311 (with A-49) ran Verify for its full 43 minutes before the job's 45-minute
+  limit cancelled it; the upload step then failed and no job log was published, so nothing showed
+  how far golden-ios and e2e-ios got. The Verify step now has `timeout-minutes: 38`, which leaves the
+  recording, summary and upload steps time to run. A step timeout fails the job instead of cancelling
+  it, and a verify stopped that way may have written no summary, which A-48 classifies as `test`. So
+  the step records its start time (`IOS_VERIFY_STARTED`) and the Classify step, given the limit
+  (`IOS_VERIFY_LIMIT_MIN`), classifies a missing summary as `infra` when the step ran within a minute
+  of its limit: a slow run still only warns, as the job timeout did. A summary that exists is
+  classified as before.
