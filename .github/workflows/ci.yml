@@ -541,7 +541,11 @@ jobs:
           "$HOME/.maestro/bin/maestro" test --help || true
       - name: Verify (iOS device checks)
         if: steps.mode.outputs.mode == 'full'
+        # Ends before the job's 45 minutes (setup takes about 3), so the recording, summary and upload
+        # steps still run and a slow run leaves its artifact (010 A-41, A-50).
+        timeout-minutes: 38
         run: |
+          echo "IOS_VERIFY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
           ccache --zero-stats
           status=0
           npm run verify -- --job ios || status=$?
@@ -578,6 +582,9 @@ jobs:
       - name: Classify iOS failure
         id: failure-kind
         if: always() && steps.mode.outputs.mode == 'full'
+        env:
+          # The verify step's timeout-minutes above (010 A-50).
+          IOS_VERIFY_LIMIT_MIN: '38'
         run: node scripts/ci/ios-failure-kind.ts
       - name: Step summary
         if: always()

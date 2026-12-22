@@ -604,3 +604,13 @@ added here when it happens.
   that has not run since the install or boot, not a random service hang. `IosSimulator` now
   terminates only an app launched since the last install or restart (by the harness or by Maestro),
   and a hung terminate gets a restart without being asked again. The restart stays as the fallback.
+- **A-50 The iOS verify step stops before the job does, so a slow run leaves its evidence** (2026-12-22):
+  dispatched run 51091020311 (with A-49) ran Verify for its full 43 minutes before the job's 45-minute
+  limit cancelled it; the upload step then failed and no job log was published, so nothing showed
+  how far golden-ios and e2e-ios got. The Verify step now has `timeout-minutes: 38`, which leaves the
+  recording, summary and upload steps time to run. A step timeout fails the job instead of cancelling
+  it, and a verify stopped that way may have written no summary, which A-48 classifies as `test`. So
+  the step records its start time (`IOS_VERIFY_STARTED`) and the Classify step, given the limit
+  (`IOS_VERIFY_LIMIT_MIN`), classifies a missing summary as `infra` when the step ran within a minute
+  of its limit: a slow run still only warns, as the job timeout did. A summary that exists is
+  classified as before.
