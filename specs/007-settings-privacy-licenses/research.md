@@ -379,3 +379,13 @@ and clock (A-25); diagnostics fields (A-24). Seven flows (contracts/test-launch.
   references are unchanged in this commit: the CI `ios` lane was skipped for this pull request, so
   there is no iOS golden-share artifact to record from; they are re-recorded from the first iOS
   device run (still part of T024).
+- **2026-12-22, CI stage: iOS share references re-recorded** (T024, iOS half; A-6, A-33, FR-010; `golden/references/share/ios/*.png`).
+  Recorded with `npm run golden:record-share -- --from` the `verify-ios` golden-share artifact of
+  CI run 51139051938 (head df43d8b, the first iOS run to reach `golden-share-ios`, after 010 A-49).
+  Reviewed every image (still-fit, still-zoom-pan, live-front-mirrored, long-result, ancestry, rtl)
+  side by side with the previous reference and with a per-pixel diff (threshold 24, as the check
+  uses). Checked: same size (720x1280, long-result 480x1280); 0.73-0.98 % of pixels differ, all on
+  the face box stroke, which is now drawn in points (thicker); header, photo, result lines, framing
+  text and shadow are unchanged; no EXIF/XMP (the recorder refuses it). The `rtl` image keeps 008's
+  right-to-left layout, and its Arabic title "توقع العمر مقدم من FaceBreak" has ordinary spacing
+  before the Latin name (005 A-39). Decision: approved, approvedBy "claude (delegated by tombarreras)".
