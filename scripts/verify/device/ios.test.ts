@@ -130,6 +130,7 @@ describe('IosSimulator restart of a hung simulator (CI)', () => {
     expect(calls).toEqual([
       `xcrun simctl launch booted ${TEST_BUNDLE_ID} -mode golden`,
       'killall -9 com.apple.CoreSimulator.CoreSimulatorService',
+      'pkill -9 -f launchd_sim',
       'xcrun simctl shutdown NEW',
       'xcrun simctl boot NEW',
       'xcrun simctl bootstatus NEW -b',
@@ -146,6 +147,7 @@ describe('IosSimulator restart of a hung simulator (CI)', () => {
     expect(calls).toEqual([
       `xcrun simctl terminate booted ${TEST_BUNDLE_ID}`,
       'killall -9 com.apple.CoreSimulator.CoreSimulatorService',
+      'pkill -9 -f launchd_sim',
       'xcrun simctl shutdown NEW',
       'xcrun simctl boot NEW',
       'xcrun simctl bootstatus NEW -b',

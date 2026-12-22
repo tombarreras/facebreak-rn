@@ -21,6 +21,8 @@ export const INSTALL_TIMEOUT_MS = 2 * 60_000;
  */
 export const MAX_SIMULATOR_RESTARTS = 2;
 const SIMULATOR_SERVICE = 'com.apple.CoreSimulator.CoreSimulatorService';
+/** The simulated device's own launchd: killing it stops the device, which the service alone does not (010 A-51). */
+const SIMULATOR_RUNTIME = 'launchd_sim';
 
 export type IosRunner = (command: string, args: readonly string[], options?: { readonly timeoutMs?: number }) => Promise<CommandResult>;
 
@@ -74,12 +76,17 @@ export class IosSimulator {
     return this.run('xcrun', args, { timeoutMs });
   }
 
-  /** Kills the simulator service, boots the simulator again and waits for it; true when it is up. */
+  /**
+   * Kills the simulator service and the simulated device, boots it again and waits for it; true when
+   * it is up. Killing only the service left the device running: the new service saw it as shut down,
+   * `boot` returned at once and the next call hung again (run 51152292053, 010 A-51).
+   */
   private async restart(): Promise<boolean> {
     if (!this.restartWhenHung || !this.booted || this.udid === undefined || IosSimulator.restarts >= MAX_SIMULATOR_RESTARTS) return false;
     IosSimulator.restarts++;
     this.mayBeRunning = false;
     await this.run('killall', ['-9', SIMULATOR_SERVICE], { timeoutMs: 30_000 });
+    await this.run('pkill', ['-9', '-f', SIMULATOR_RUNTIME], { timeoutMs: 30_000 });
     await this.run('xcrun', ['simctl', 'shutdown', this.udid], { timeoutMs: 2 * 60_000 });
     await this.run('xcrun', ['simctl', 'boot', this.udid], { timeoutMs: 2 * 60_000 });
     const status = await this.run('xcrun', ['simctl', 'bootstatus', this.udid, '-b'], { timeoutMs: BOOT_TIMEOUT_MS });

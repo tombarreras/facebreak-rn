@@ -614,3 +614,15 @@ added here when it happens.
   (`IOS_VERIFY_LIMIT_MIN`), classifies a missing summary as `infra` when the step ran within a minute
   of its limit: a slow run still only warns, as the job timeout did. A summary that exists is
   classified as before.
+- **A-51 The simulator restart must stop the simulated device, not only the service** (2026-12-22):
+  run 51139051938 (with A-49 and A-50) passed golden-ios 181/181, golden-still-ios and
+  golden-share-ios with no restart, so A-49's trigger was real. The next run, 51152292053 on the
+  same code, hung anyway: golden-ios's first `launch` after a fresh install, e2e-ios's `terminate`
+  right after its warm-up launch, and later `install` calls all timed out. So the service also hangs
+  without A-49's trigger, at random. The restart did not help: after `killall` of CoreSimulatorService
+  the new service reported the device as already shut down (`shutdown` exit 149, "current state:
+  Shutdown"), `bootstatus` said "Device already booted" at once, and the retried `launch` hung again.
+  The device's own processes kept running under the dead service. The restart now also kills the
+  device's `launchd_sim` (`pkill -9 -f launchd_sim`) before `shutdown`, `boot` and `bootstatus`, so it
+  boots a fresh device. The retry of that run (attempt 2) got no macOS runner ("not acquired …
+  capacity constraints"), which the gate counts as cancelled (A-48).
