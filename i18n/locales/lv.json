@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Tīklu izmanto tikai jūsu lietotņu veikala (Google Play vai App Store) pirkšanas un atjaunošanas pakalpojums, ko pārvalda veikals saskaņā ar savu privātuma politiku. Pārskatu pieprasījumus rāda veikals vai sistēma.",
+      "value": "Vienīgā cita tīkla lietošana ir jūsu lietotņu veikala (Google Play vai App Store) pirkšanas un atjaunošanas pakalpojums, ko pārvalda veikals saskaņā ar savu privātuma politiku. Pārskatu pieprasījumus rāda veikals vai sistēma.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak nesatur reklāmas, analītiku vai izsekošanu. Tā nevāc un nepārdod nekādus datus par jums.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak atrod sejas, izmantojot Google rīku ML Kit, kas darbojas jūsu ierīcē. ML Kit nosūta uzņēmumam Google tehnisku informāciju par savu darbību: ierīces un lietotnes datus, veiktspējas mērījumus, notikumus un kļūdu kodus, kā arī šīs instalācijas identifikatoru, kas jūs neidentificē. Jūsu fotoattēli, kameras kadri un rezultāti nekad netiek nosūtīti. Google izmanto šo informāciju, lai uzturētu un uzlabotu ML Kit, kā aprakstīts Google privātuma politikā.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nesatur reklāmas vai izsekošanu un nepārdod nekādus datus par jums. Vienīgā informācija, kas atstāj jūsu ierīci, ir aprakstīta sadaļā “Tīkla lietošana”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Bez reklāmām, analītikas un izsekošanas",
+      "value": "Bez reklāmām un izsekošanas",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

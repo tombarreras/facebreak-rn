@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "La rete viene usata solo per il servizio di acquisto e ripristino del tuo app store (Google Play o App Store), gestito dallo store secondo la propria informativa sulla privacy. Le richieste di recensione vengono mostrate dallo store o dal sistema.",
+      "value": "L'unico altro uso della rete è il servizio di acquisto e ripristino del tuo app store (Google Play o App Store), gestito dallo store secondo la propria informativa sulla privacy. Le richieste di recensione vengono mostrate dallo store o dal sistema.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak non contiene pubblicità, statistiche né tracciamento. Non raccoglie né vende alcun dato su di te.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak rileva i volti con ML Kit di Google, che funziona sul tuo dispositivo. ML Kit invia a Google informazioni tecniche sul proprio funzionamento: dettagli del dispositivo e dell'app, misurazioni delle prestazioni, eventi e codici di errore e un identificatore di questa installazione che non ti identifica. Le tue foto, i fotogrammi della fotocamera e i risultati non vengono mai inviati. Google usa queste informazioni per mantenere e migliorare ML Kit, come descritto nell'informativa sulla privacy di Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak non contiene pubblicità né tracciamento e non vende alcun dato su di te. Le uniche informazioni che lasciano il tuo dispositivo sono descritte in «Uso della rete».",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Niente pubblicità, statistiche o tracciamento",
+      "value": "Niente pubblicità né tracciamento",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

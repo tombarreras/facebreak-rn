@@ -29,10 +29,12 @@ describe('PRIVACY_NOTICE (data-model.md § PrivacyNotice)', () => {
     // On-device processing; nothing leaves the device unless shared.
     expect(text).toMatch(/on your device/);
     expect(text).toMatch(/never leave your device, unless you choose to share/);
-    // No ads, analytics or tracking.
-    expect(text).toMatch(/no advertising, no analytics and no tracking/);
-    // Network only for the store.
-    expect(text).toMatch(/only network use is your app store's purchase and restore service/);
+    // No ads or tracking; ML Kit's diagnostics disclosed (FR-040 amended 2026-12-22, A-45).
+    expect(text).toMatch(/no advertising and no tracking/);
+    expect(text).toMatch(/Google's ML Kit/);
+    expect(text).toMatch(/Your photos, camera frames and results are never sent/);
+    // Otherwise network only for the store.
+    expect(text).toMatch(/only other network use is your app store's purchase and restore service/);
     // Stored items, the last classifier and review timing included.
     for (const item of ['settings', 'the last classifier you chose', 'last asked for a review', 'Premium status', 'temporary images']) expect(text).toContain(item);
     // Camera and photo picker.

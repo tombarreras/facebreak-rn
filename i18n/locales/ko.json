@@ -687,9 +687,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "네트워크는 앱 스토어(Google Play 또는 App Store)의 구매 및 복원 서비스만 사용하며, 이 서비스는 스토어가 자체 개인정보 처리방침에 따라 운영합니다. 리뷰 요청은 스토어나 시스템이 표시합니다.",
+      "value": "그 밖에 네트워크를 사용하는 것은 앱 스토어(Google Play 또는 App Store)의 구매 및 복원 서비스뿐이며, 이 서비스는 스토어가 자체 개인정보 처리방침에 따라 운영합니다. 리뷰 요청은 스토어나 시스템이 표시합니다.",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -698,16 +698,22 @@
       "batch": "2026-12-20-d",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak 앱에는 광고, 분석, 추적이 없습니다. 사용자에 관한 어떤 데이터도 수집하거나 판매하지 않습니다.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak 앱은 기기에서 실행되는 Google의 ML Kit로 얼굴을 찾습니다. ML Kit는 작동 방식에 관한 기술 정보를 Google에 보냅니다. 여기에는 기기 및 앱 세부정보, 성능 측정값, 이벤트 및 오류 코드, 그리고 사용자를 식별하지 않는 이 설치의 식별자가 포함됩니다. 사용자의 사진, 카메라 프레임, 결과는 절대 전송되지 않습니다. Google은 Google 개인정보 처리방침에 설명된 대로 이 정보를 ML Kit의 유지 관리와 개선에 사용합니다.",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak 앱에는 광고나 추적이 없으며, 사용자에 관한 어떤 데이터도 판매하지 않습니다. 기기 밖으로 나가는 정보는 '네트워크 사용'에 설명된 것뿐입니다.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "광고, 분석, 추적 없음",
+      "value": "광고, 추적 없음",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

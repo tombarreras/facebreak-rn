@@ -47,7 +47,7 @@ onFlowComplete:
 - assertVisible:
     text: ".*never leave your device.*"
 - assertVisible:
-    text: ".*no advertising, no analytics and no tracking.*"
+    text: ".*no advertising and no tracking.*"
 - scrollUntilVisible:
     element:
       id: privacy-view-online

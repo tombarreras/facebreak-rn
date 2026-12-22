@@ -694,9 +694,9 @@
       "identicalToEnglish": "same in this language"
     },
     "privacy.network.body": {
-      "value": "Het netwerk wordt alleen gebruikt door de aankoop- en herstelservice van je appwinkel (Google Play of de App Store), die de winkel afhandelt volgens zijn eigen privacybeleid. Verzoeken om een beoordeling worden getoond door de winkel of het systeem.",
+      "value": "Het enige andere netwerkgebruik is de aankoop- en herstelservice van je appwinkel (Google Play of de App Store), die de winkel afhandelt volgens zijn eigen privacybeleid. Verzoeken om een beoordeling worden getoond door de winkel of het systeem.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -705,16 +705,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak bevat geen advertenties, geen analyses en geen tracking. Het verzamelt of verkoopt geen gegevens over jou.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak vindt gezichten met ML Kit van Google, dat op je apparaat draait. ML Kit stuurt Google technische informatie over hoe het draait: gegevens over het apparaat en de app, prestatiemetingen, gebeurtenissen en foutcodes, en een ID voor deze installatie die jou niet identificeert. Je foto's, camerabeelden en resultaten worden nooit verstuurd. Google gebruikt deze informatie om ML Kit te onderhouden en te verbeteren, zoals beschreven in het privacybeleid van Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak bevat geen advertenties en geen tracking, en verkoopt geen gegevens over jou. De enige informatie die je apparaat verlaat, staat beschreven onder 'Netwerkgebruik'.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Geen advertenties, analyses of tracking",
+      "value": "Geen advertenties of tracking",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

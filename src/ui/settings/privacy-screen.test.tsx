@@ -25,7 +25,7 @@ describe('PrivacyScreen (007)', () => {
       expect(screen.getByRole('header', { name: EN(section.heading) })).toBeTruthy();
     }
     expect(screen.getByText(/never leave your device/)).toBeTruthy();
-    expect(screen.getByText(/no advertising, no analytics and no tracking/)).toBeTruthy();
+    expect(screen.getByText(/no advertising and no tracking/)).toBeTruthy();
   });
 
   it('shows the contact email as text and opens a mailto: link', async () => {

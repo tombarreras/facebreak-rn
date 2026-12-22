@@ -751,3 +751,24 @@ Decisions taken unattended during `/speckit-tasks`:
   nothing is cut off or overlaps, apart from the test-only overlay at the top of the screen. The
   result line's percent uses the `en` format. Decision: approved. Reviewer: claude (delegated by
   tombarreras). iOS screenshots: not available (simulator timeouts).
+- **Batch 2026-12-22-a (privacy notice, ML Kit disclosure, 007 A-45).** 188 values, 4 keys in each
+  of the 47 translated locales (ar-EG inherits ar): `privacy.noTracking.heading`,
+  `privacy.noTracking.body` and `privacy.network.body` replaced, `privacy.network.mlkit` added. The
+  old values said there was no analytics and that the store was the only network use; both are
+  false now that ML Kit sends Google diagnostics. Checked by `i18n:apply` (brand form, no
+  placeholders) and by reading each locale for meaning against English: no ads, no tracking, no
+  sale of data; ML Kit runs on the device; what it sends (device and app details, performance
+  measurements, events and error codes, a per-installation identifier that does not identify the
+  user); photos, camera frames and results never sent; Google's use per its privacy policy; the
+  store as the only other network use. `privacy.noTracking.body` names the section with the
+  locale's own `privacy.network.heading` text, verbatim, in the locale's quotation marks (checked
+  by the batch script). "FaceBreak", "Google", "ML Kit", "Google Play" and "App Store" kept
+  in Latin script; FaceBreak never inflected (Finnish, Estonian and Hungarian rephrased; Slavic
+  and Baltic locales use "alat/sada/zestaw ML Kit" or "kompanije/společnosti Google" where the
+  name would otherwise decline). Address form as in each locale's existing notice (Sie, vous,
+  vy, Ön, Anda, Sampeyan; tú/tu/du/ti where the notice already uses them). RTL (ar, fa, he, ur):
+  Latin runs sit between spaces or neutral punctuation and need no marks; Hebrew keeps the
+  prefix hyphen ("ל-Google"). Lower-confidence locales, read for meaning but worth a native
+  check: ha, so, jv, mt, pcm. `i18n:status` release rules C1, C10, C11: pass; `npx jest
+  packages/core/src/i18n scripts/i18n` 374 passed. Decision: approved. Reviewer: claude
+  (delegated by tombarreras). Marked `reviewed` with `i18n:review --batch 2026-12-22-a`.
