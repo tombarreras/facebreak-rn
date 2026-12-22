@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Mrežu koristi samo usluga kupnje i vraćanja tvoje trgovine aplikacija (Google Play ili App Store), kojom upravlja trgovina prema vlastitim pravilima o privatnosti. Zahtjeve za recenziju prikazuje trgovina ili sustav.",
+      "value": "Jedina druga upotreba mreže je usluga kupnje i vraćanja tvoje trgovine aplikacija (Google Play ili App Store), kojom upravlja trgovina prema vlastitim pravilima o privatnosti. Zahtjeve za recenziju prikazuje trgovina ili sustav.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak ne sadrži oglase, analitiku ni praćenje. Ne prikuplja niti prodaje nikakve podatke o tebi.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak pronalazi lica pomoću alata ML Kit tvrtke Google, koji radi na tvom uređaju. ML Kit šalje tvrtki Google tehničke informacije o svom radu: podatke o uređaju i aplikaciji, mjerenja performansi, događaje i kodove pogrešaka te identifikator ove instalacije koji te ne identificira. Tvoje fotografije, okviri s kamere i rezultati nikad se ne šalju. Google te informacije koristi za održavanje i poboljšanje alata ML Kit, kako je opisano u pravilima o privatnosti tvrtke Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ne sadrži oglase ni praćenje i ne prodaje nikakve podatke o tebi. Jedine informacije koje napuštaju tvoj uređaj opisane su u odjeljku „Korištenje mreže”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Bez oglasa, analitike i praćenja",
+      "value": "Bez oglasa i praćenja",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

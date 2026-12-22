@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Das Netzwerk wird nur für den Kauf- und Wiederherstellungsdienst Ihres App-Stores (Google Play oder App Store) genutzt, den der Store unter seiner eigenen Datenschutzerklärung abwickelt. Bewertungsanfragen werden vom Store oder vom System angezeigt.",
+      "value": "Die einzige weitere Netzwerknutzung ist der Kauf- und Wiederherstellungsdienst Ihres App-Stores (Google Play oder App Store), den der Store unter seiner eigenen Datenschutzerklärung abwickelt. Bewertungsanfragen werden vom Store oder vom System angezeigt.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak enthält keine Werbung, keine Analysen und kein Tracking. Es erhebt oder verkauft keine Daten über Sie.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak erkennt Gesichter mit ML Kit von Google, das auf Ihrem Gerät läuft. ML Kit sendet Google technische Informationen über seinen Betrieb: Geräte- und App-Details, Leistungsmessungen, Ereignisse und Fehlercodes sowie eine Kennung für diese Installation, die Sie nicht identifiziert. Ihre Fotos, Kamerabilder und Ergebnisse werden nie gesendet. Google verwendet diese Informationen, um ML Kit zu warten und zu verbessern, wie in der Datenschutzerklärung von Google beschrieben.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak enthält keine Werbung und kein Tracking und verkauft keine Daten über Sie. Die einzigen Informationen, die Ihr Gerät verlassen, sind unter „Netzwerknutzung“ beschrieben.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Keine Werbung, keine Analysen, kein Tracking",
+      "value": "Keine Werbung, kein Tracking",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

@@ -233,7 +233,19 @@ export function withPrivacyEmailRequired(variant: AppVariant, readEmail: () => s
 export const IOS_PRIVACY_MANIFESTS = {
   NSPrivacyTracking: false,
   NSPrivacyTrackingDomains: [] as string[],
-  NSPrivacyCollectedDataTypes: [] as { NSPrivacyCollectedDataType: string; NSPrivacyCollectedDataTypeLinked: boolean; NSPrivacyCollectedDataTypeTracking: boolean; NSPrivacyCollectedDataTypePurposes: string[] }[],
+  // Google ML Kit's diagnostics (its iOS data disclosure, all features), not linked and not used for
+  // tracking (007 FR-043 amended 2026-12-22, research A-45). Nothing else is collected.
+  NSPrivacyCollectedDataTypes: [
+    'NSPrivacyCollectedDataTypeDeviceID',
+    'NSPrivacyCollectedDataTypePerformanceData',
+    'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+    'NSPrivacyCollectedDataTypeProductInteraction',
+  ].map((type) => ({
+    NSPrivacyCollectedDataType: type,
+    NSPrivacyCollectedDataTypeLinked: false,
+    NSPrivacyCollectedDataTypeTracking: false,
+    NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAnalytics'],
+  })),
   NSPrivacyAccessedAPITypes: [
     { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults', NSPrivacyAccessedAPITypeReasons: ['CA92.1'] },
     { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp', NSPrivacyAccessedAPITypeReasons: ['C617.1'] },

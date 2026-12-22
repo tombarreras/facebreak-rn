@@ -693,9 +693,9 @@
       "identicalToEnglish": "same in this language"
     },
     "privacy.network.body": {
-      "value": "Rețeaua este folosită doar de serviciul de achiziție și restabilire al magazinului tău de aplicații (Google Play sau App Store), gestionat de magazin conform propriei politici de confidențialitate. Solicitările de recenzie sunt afișate de magazin sau de sistem.",
+      "value": "Singura altă utilizare a rețelei este serviciul de achiziție și restabilire al magazinului tău de aplicații (Google Play sau App Store), gestionat de magazin conform propriei politici de confidențialitate. Solicitările de recenzie sunt afișate de magazin sau de sistem.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -704,16 +704,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak nu conține reclame, analize sau urmărire. Nu colectează și nu vinde date despre tine.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak detectează fețele cu ML Kit de la Google, care rulează pe dispozitivul tău. ML Kit trimite către Google informații tehnice despre modul în care funcționează: detalii despre dispozitiv și aplicație, măsurători de performanță, evenimente și coduri de eroare, precum și un identificator pentru această instalare care nu te identifică. Fotografiile tale, cadrele camerei și rezultatele nu sunt trimise niciodată. Google folosește aceste informații pentru a menține și a îmbunătăți ML Kit, așa cum este descris în politica de confidențialitate Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nu conține reclame sau urmărire și nu vinde date despre tine. Singurele informații care părăsesc dispozitivul tău sunt descrise la „Utilizarea rețelei”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Fără reclame, analize sau urmărire",
+      "value": "Fără reclame sau urmărire",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

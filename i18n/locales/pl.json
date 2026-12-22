@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Z sieci korzysta tylko usługa zakupu i przywracania Twojego sklepu z aplikacjami (Google Play lub App Store), obsługiwana przez sklep zgodnie z jego własną polityką prywatności. Prośby o ocenę wyświetla sklep lub system.",
+      "value": "Jedynym innym wykorzystaniem sieci jest usługa zakupu i przywracania Twojego sklepu z aplikacjami (Google Play lub App Store), obsługiwana przez sklep zgodnie z jego własną polityką prywatności. Prośby o ocenę wyświetla sklep lub system.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak nie zawiera reklam, analityki ani śledzenia. Nie zbiera ani nie sprzedaje żadnych danych o Tobie.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak wykrywa twarze za pomocą zestawu ML Kit firmy Google, który działa na Twoim urządzeniu. ML Kit wysyła do firmy Google informacje techniczne o swoim działaniu: dane urządzenia i aplikacji, pomiary wydajności, zdarzenia i kody błędów oraz identyfikator tej instalacji, który nie pozwala Cię zidentyfikować. Twoje zdjęcia, klatki z aparatu i wyniki nigdy nie są wysyłane. Google wykorzystuje te informacje do utrzymania i ulepszania zestawu ML Kit, zgodnie z opisem w polityce prywatności firmy Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nie zawiera reklam ani śledzenia i nie sprzedaje żadnych danych o Tobie. Jedyne informacje, które opuszczają Twoje urządzenie, opisano w sekcji „Korzystanie z sieci”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Bez reklam, analityki i śledzenia",
+      "value": "Bez reklam i śledzenia",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

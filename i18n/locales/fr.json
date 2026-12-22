@@ -695,9 +695,9 @@
       "identicalToEnglish": "same in this language"
     },
     "privacy.network.body": {
-      "value": "Le réseau sert uniquement au service d'achat et de restauration de votre boutique d'applications (Google Play ou l'App Store), géré par la boutique selon sa propre politique de confidentialité. Les demandes d'avis sont affichées par la boutique ou par le système.",
+      "value": "La seule autre utilisation du réseau est le service d'achat et de restauration de votre boutique d'applications (Google Play ou l'App Store), géré par la boutique selon sa propre politique de confidentialité. Les demandes d'avis sont affichées par la boutique ou par le système.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -706,16 +706,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak ne contient ni publicité, ni statistiques, ni pistage. Il ne collecte ni ne vend aucune donnée vous concernant.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak détecte les visages avec ML Kit de Google, qui fonctionne sur votre appareil. ML Kit envoie à Google des informations techniques sur son fonctionnement : informations sur l'appareil et l'application, mesures de performances, événements et codes d'erreur, ainsi qu'un identifiant propre à cette installation qui ne permet pas de vous identifier. Vos photos, les images de la caméra et les résultats ne sont jamais envoyés. Google utilise ces informations pour maintenir et améliorer ML Kit, comme décrit dans la politique de confidentialité de Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ne contient ni publicité ni pistage, et ne vend aucune donnée vous concernant. Les seules informations qui quittent votre appareil sont décrites dans la section « Utilisation du réseau ».",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Ni publicité, ni statistiques, ni pistage",
+      "value": "Ni publicité, ni pistage",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

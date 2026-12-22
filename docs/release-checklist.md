@@ -17,23 +17,23 @@ requirement it comes from.
 - [ ] The contact email is the same address as the developer contact email in both the Play Console
       and App Store Connect listings (A-28).
 - [ ] App Store Connect: Privacy Policy URL is `https://tombarreras.github.io/facebreak-rn/privacy/`.
-- [ ] App Store Connect: App Privacy is "Data Not Collected".
+- [ ] **App Store Connect: App Privacy (update before the first release, 007 A-45).** Data is
+      collected, by Google ML Kit only. Declare Identifiers > Device ID, Diagnostics > Performance
+      Data, Diagnostics > Other Diagnostic Data and Usage Data > Product Interaction; for each: not
+      linked to the user, not used for tracking, purpose Analytics. Nothing else is collected.
 - [ ] Play Console: Privacy policy is the same URL.
-- [ ] Play Console Data safety: collects data = No; shares data = No; encryption in transit and
-      deletion requests = not applicable (no data collected).
+- [ ] **Play Console Data safety (update before the first release, 007 A-45).** Collects data =
+      Yes, shares data = No (ML Kit sends to Google as a service provider; Google says it does not
+      transfer the data to third parties). Data types: Device or other IDs; App info and performance
+      (crash logs, diagnostics, other app performance data); App activity (app interactions). For
+      each: collected, not shared, processed not ephemerally, required, purpose Analytics. Encrypted
+      in transit = Yes (HTTPS). Deletion requests: the app holds no account; uninstalling removes local data.
 - [ ] The iOS build contains the privacy manifest from `app.config.ts` `ios.privacyManifests`
-      (no tracking, no tracking domains, no collected data types; required-reason entries CA92.1,
-      C617.1, 35F9.1, E174.1). Xcode's privacy report for the archive lists no collected data.
-- [ ] **Release blocker (007 research A-41).** Google ML Kit (face detection, bundled model) sends
-      API usage and performance metrics to Google (Google's ML Kit Android and iOS data disclosures).
-      The app removes datatransport's upload backend on Android (`withoutDatatransportUploads` in
-      `app.config.ts`), but ML Kit's Google Play services telemetry on Android and all of its iOS
-      telemetry cannot be switched off from the app. Until the maintainer decides, the privacy notice
-      ("no analytics", "the only network use is ..."), the "Data Not Collected" / "collects = No"
-      answers above and the empty iOS NSPrivacyCollectedDataTypes are not accurate. Decide one of:
-      (a) disclose ML Kit diagnostics in the notice, the store answers and the iOS privacy manifest,
-      with a constitution amendment (Privacy) and legal sign-off; or (b) replace ML Kit with a
-      detector that sends nothing. Do not release before this is resolved.
+      (no tracking, no tracking domains; collected data types Device ID, Performance Data, Other
+      Diagnostic Data and Product Interaction for ML Kit; required-reason entries CA92.1, C617.1,
+      35F9.1, E174.1). Xcode's privacy report for the archive matches the App Privacy answers above.
+- [ ] ML Kit diagnostics (007 research A-41, resolved by A-45): the notice, the hosted policy and the
+      iOS privacy manifest disclose them; the two store forms above must say the same.
 - [ ] FR-044 re-check rule: whenever a production dependency is added, re-check the notice and the
       store declarations above, then add it to `scripts/licenses/privacy-reviewed.json`
       (`tests/repo/privacy-review.test.ts` fails until it is listed).

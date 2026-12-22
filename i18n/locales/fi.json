@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Verkkoa käyttää vain sovelluskauppasi osto- ja palautuspalvelu (Google Play tai App Store), jota kauppa hoitaa oman tietosuojakäytäntönsä mukaisesti. Arviopyynnöt näyttää kauppa tai järjestelmä.",
+      "value": "Ainoa muu verkon käyttö on sovelluskauppasi osto- ja palautuspalvelu (Google Play tai App Store), jota kauppa hoitaa oman tietosuojakäytäntönsä mukaisesti. Arviopyynnöt näyttää kauppa tai järjestelmä.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak ei sisällä mainoksia, analytiikkaa eikä seurantaa. Se ei kerää eikä myy sinusta mitään tietoja.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak tunnistaa kasvot Googlen ML Kit -kirjaston avulla, joka toimii laitteellasi. ML Kit lähettää Googlelle teknisiä tietoja toiminnastaan: laitteen ja sovelluksen tietoja, suorituskykymittauksia, tapahtumia ja virhekoodeja sekä tämän asennuksen tunnisteen, joka ei yksilöi sinua. Kuviasi, kameran kuvia ja tuloksia ei koskaan lähetetä. Google käyttää näitä tietoja ML Kit -kirjaston ylläpitoon ja parantamiseen, kuten Googlen tietosuojakäytännössä kuvataan.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak ei sisällä mainoksia eikä seurantaa, eikä se myy sinusta mitään tietoja. Ainoat laitteeltasi lähtevät tiedot on kuvattu kohdassa ”Verkon käyttö”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Ei mainoksia, analytiikkaa tai seurantaa",
+      "value": "Ei mainoksia eikä seurantaa",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

@@ -232,6 +232,19 @@ Tasks-stage assumptions (2026-12-19, unattended tasks stage).
   again for missing POMs (up to three rounds, 5 s and 10 s apart) and logs every component, POM
   or parent POM still unresolved with Gradle's reason. A component whose POM truly has no licence
   still fails the build (FR-053 unchanged). Checked locally: 900 entries.
+- **A-45 ML Kit's diagnostics are disclosed, not removed** (2026-12-22, decided by the maintainer;
+  resolves A-41). Google documents no way to turn ML Kit's metrics off (ML Kit terms; Android and iOS
+  data disclosures, all features: device and app information, a per-installation identifier,
+  performance metrics, API configuration, event types and error codes, "for diagnostics and usage
+  analytics", HTTPS, not transferred to third parties). Detectors that send nothing (BlazeFace or YuNet
+  through the app's TFLite runner, Apple Vision on iOS) would change every face box and break parity
+  with the native app's goldens, so ML Kit stays. The notice now says "No ads or tracking", adds an
+  ML Kit paragraph under Network use, and calls the store service "the only other network use"
+  (FR-040 amended). The iOS privacy manifest declares Device ID, Performance Data, Other Diagnostic
+  Data and Product Interaction, not linked, not tracking, purpose Analytics (FR-043 amended). The
+  constitution's Privacy rule is amended to allow this one SDK's diagnostics (v1.4.0). The store
+  forms are updated by the maintainer before release (docs/release-checklist.md). The
+  `withoutDatatransportUploads` plugin stays: it removes one Android upload path at no cost.
 
 ## §1 Settings model in the core
 

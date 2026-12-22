@@ -694,9 +694,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Nätverket används bara av appbutikens köp- och återställningstjänst (Google Play eller App Store), som butiken hanterar enligt sin egen integritetspolicy. Förfrågningar om recensioner visas av butiken eller systemet.",
+      "value": "Den enda andra nätverksanvändningen är appbutikens köp- och återställningstjänst (Google Play eller App Store), som butiken hanterar enligt sin egen integritetspolicy. Förfrågningar om recensioner visas av butiken eller systemet.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -705,16 +705,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak innehåller ingen reklam, ingen analys och ingen spårning. Appen samlar inte in eller säljer några uppgifter om dig.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak hittar ansikten med ML Kit från Google, som körs på din enhet. ML Kit skickar teknisk information till Google om hur det körs: uppgifter om enheten och appen, prestandamätningar, händelser och felkoder samt en identifierare för den här installationen som inte identifierar dig. Dina foton, kamerabilder och resultat skickas aldrig. Google använder informationen för att underhålla och förbättra ML Kit, enligt beskrivningen i Googles integritetspolicy.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak innehåller ingen reklam och ingen spårning, och appen säljer inga uppgifter om dig. Den enda information som lämnar din enhet beskrivs under ”Nätverksanvändning”.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Ingen reklam, analys eller spårning",
+      "value": "Ingen reklam eller spårning",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

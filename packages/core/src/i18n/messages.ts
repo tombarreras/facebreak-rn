@@ -145,6 +145,7 @@ export const APP_MESSAGE_KEYS = [
   'privacy.noTracking.heading',
   'privacy.noTracking.body',
   'privacy.network.heading',
+  'privacy.network.mlkit',
   'privacy.network.body',
   'privacy.stored.heading',
   'privacy.stored.body',
