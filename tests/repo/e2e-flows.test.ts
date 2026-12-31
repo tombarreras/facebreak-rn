@@ -323,6 +323,8 @@ describe('e2e/flows tags', () => {
 // --- 003 classifier flows (contracts/test-launch.md § Maestro flows) ----------------------------
 
 type Steps = Record<string, unknown>[];
+/** The frame rate of the live flows that also run on iOS: 15 fps overloads its simulator (010 A-53). */
+const IOS_2_FPS = "${maestro.platform === 'ios' ? '2' : '15'}";
 const stepsOf = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[1]?.toJS() as Steps;
 const json = (value: unknown) => JSON.stringify(value);
 /** The live-result text patterns waited for, in order. */
@@ -643,12 +645,12 @@ describe('005 share flows', () => {
     expect(steps.slice(cancelAt).some((s) => 'assertNotVisible' in s && json(s).includes('share-failed'))).toBe(true);
   });
 
-  it('share-live.yaml: the census pair at 15 fps, one share, frame match, the result again within 5 s (T054)', () => {
+  it('share-live.yaml: the census pair at 15 fps (2 on iOS), one share, frame match, the result again within 5 s (T054)', () => {
     const steps = stepsOf('share-live.yaml');
     const l = launches(steps);
     const inputs = readGoldenFiles(resolve(__dirname, '..', '..'));
     const sets = Object.values(inputs.referenceSets).filter((s): s is ReferenceFile[] => s !== undefined);
-    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: shareLiveFixtures(inputs.manifest, sets).join(','), fps: '15', shareScript: 'complete' });
+    expect(l[0]?.arguments).toMatchObject({ frameSource: 'fake', fixture: shareLiveFixtures(inputs.manifest, sets).join(','), fps: IOS_2_FPS, shareScript: 'complete' });
     expect(waitedText(steps, 'share-count')).toEqual(['1']);
     expect(asserted(steps, 'share-frame-match')).toEqual([{ id: 'share-frame-match', text: 'yes' }]);
     const shareAt = steps.findIndex((s) => 'tapOn' in s && json(s).includes('bar-share'));

@@ -653,3 +653,11 @@ added here when it happens.
   scripts/ci/ios-failure-kind.ts reads both, annotates every failure, and answers `test` if one is
   real. A driver that did not start is `infra` (001 FR-020 amended). The restart of A-51 does reboot
   the device: SpringBoard, backboardd and locationd had new process ids after it.
+  First run with these changes (52912765401): `smoke` passed and the driver started every time.
+  `share-live` showed a result, but its Share tap took 78 s and the next check failed; on the retry the
+  main screen was not found within its limit. The app did not crash. The likely cause is load:
+  `share-live` and the Hebrew flow run live classification at 15 fps, `smoke` does not, and each
+  `share-live` recording was over 700 MB. Both now use 2 fps on iOS and keep 15 on Android. The
+  1.6 GB artifact also took the upload past the 45-minute job limit, and the gate read the cancelled job
+  as a runner problem although the classifier had said `test`; a cancelled iOS job with `test` now
+  fails the gate.

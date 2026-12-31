@@ -53,6 +53,9 @@ export function decideGate(input: GateInput): GateDecision {
   if (input.ios === 'skipped') {
     if (iosRequired || !iosMayBeSkipped) problems.push('ios skipped, but it is required on a ready pull request and on manual runs');
     else note = IOS_PENDING;
+  } else if (input.ios === 'cancelled' && input.iosFailureKind === 'test') {
+    // Cancelled by the job limit after a check or flow had really failed (010 A-53).
+    problems.push('ios cancelled after a real failure');
   } else if (input.ios === 'cancelled') {
     // A job timeout or no macOS runner: GitHub cancels the job either way (010 A-45).
     note = `${IOS_INFRA}: ios cancelled (job timeout or no macOS runner)`;

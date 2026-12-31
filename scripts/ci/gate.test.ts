@@ -68,6 +68,11 @@ describe('decideGate', () => {
     expect(simctl).toEqual({ ok: true, message: `gate: PASS; ${IOS_INFRA}: ios failed only on simulator commands timing out` });
   });
 
+  it('fails when ios was cancelled after a real failure (010 A-53)', () => {
+    const decision = decideGate({ ...ok, ios: 'cancelled', iosFailureKind: 'test', event: 'pull_request', draft: false });
+    expect(decision).toEqual({ ok: false, message: 'gate: FAIL (ios cancelled after a real failure)' });
+  });
+
   it('still fails on an Android failure when ios only warns', () => {
     const decision = decideGate({ ...ok, android: 'failure', ios: 'cancelled', event: 'pull_request', draft: false });
     expect(decision.ok).toBe(false);
