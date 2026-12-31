@@ -20,8 +20,8 @@ dashboard reads this table, so keep its five columns.
 | 008 | [Localization](../specs/008-localization/spec.md) | 008 | 007 | Done 2026-12-20 (#14) |
 | C1 | iOS CI made reliable: simulator restart, three-flow subset, 2 fps ([010 research](../specs/010-census-and-post-merge/research.md) A-51 to A-53) | 010 | 008 | Done 2026-12-30 (#20, after #15, #18 and #19) |
 | C2 | ML Kit diagnostics disclosed in the notice, policy and iOS manifest ([007 research](../specs/007-settings-privacy-licenses/research.md) A-45) | 007 | 007 | Done 2026-12-30 (#16) |
-| R1 | Publish the privacy policy page | REL | C2 | Blocked: needs the `FACEBREAK_PRIVACY_EMAIL` repository variable and GitHub Pages turned on (maintainer) |
-| R2 | Store privacy forms: App Store App Privacy and Play Data safety | REL | R1 | Blocked: store accounts (maintainer), and R1 for the policy URL |
+| R1 | Publish the privacy policy page | REL | C2 | Blocked: needs the privacy contact email variable and GitHub Pages turned on (maintainer) |
+| R2 | App Store and Play privacy forms | REL | R1 | Blocked: store accounts (maintainer), and R1 for the policy URL |
 | R3 | Premium store set-up: iOS `premium` product with Family Sharing, and the Play licensing key | PREM | 006 | Blocked: store accounts (maintainer) |
 | R4 | Signed release builds for Google Play and the App Store | — | R1, R3 | Blocked: D-7 decides where they are built |
 | R5 | Store listing text and screenshots, and an App Review note for Ancestry (003, Risks for the Maintainer) | — | — | Ready |
