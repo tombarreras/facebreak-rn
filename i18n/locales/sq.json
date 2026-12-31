@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Rrjeti përdoret vetëm nga shërbimi i blerjes dhe rikthimit të dyqanit tuaj të aplikacioneve (Google Play ose App Store), i menaxhuar nga dyqani sipas politikës së tij të privatësisë. Kërkesat për vlerësim shfaqen nga dyqani ose sistemi.",
+      "value": "I vetmi përdorim tjetër i rrjetit është shërbimi i blerjes dhe rikthimit të dyqanit tuaj të aplikacioneve (Google Play ose App Store), i menaxhuar nga dyqani sipas politikës së tij të privatësisë. Kërkesat për vlerësim shfaqen nga dyqani ose sistemi.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak nuk përmban reklama, analitikë apo gjurmim. Nuk mbledh dhe nuk shet asnjë të dhënë për ju.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak i gjen fytyrat me ML Kit të Google, që funksionon në pajisjen tuaj. ML Kit i dërgon Google informacione teknike për mënyrën se si funksionon: të dhëna për pajisjen dhe aplikacionin, matje të performancës, ngjarje dhe kode gabimesh, si dhe një identifikues për këtë instalim që nuk ju identifikon. Fotot tuaja, pamjet e kamerës dhe rezultatet nuk dërgohen kurrë. Google i përdor këto informacione për të mirëmbajtur dhe përmirësuar ML Kit, siç përshkruhet në politikën e privatësisë së Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak nuk përmban reklama apo gjurmim dhe nuk shet asnjë të dhënë për ju. I vetmi informacion që largohet nga pajisja juaj përshkruhet te «Përdorimi i rrjetit».",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Pa reklama, analitikë apo gjurmim",
+      "value": "Pa reklama apo gjurmim",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

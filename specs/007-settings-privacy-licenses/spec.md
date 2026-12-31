@@ -352,8 +352,11 @@ the clock by an hour → assert no further request.
   in plain language:
   - photos, camera frames and classification results are processed on the device and never leave it,
     unless the user explicitly shares a result;
-  - the app contains no advertising, analytics, or tracking;
-  - the only network use is the app store's purchase and restore service;
+  - the app contains no advertising and no tracking, and sells no data;
+  - Google ML Kit, which finds faces on the device, sends Google technical diagnostics and usage
+    metrics (device and app details, performance, events and error codes, a per-installation
+    identifier), never photos, frames or results (amended 2026-12-22, research A-45);
+  - the only other network use is the app store's purchase and restore service;
   - what is stored on the device (settings, the last chosen classifier (003 FR-033), review-prompt
     timing, the premium status described in 006, and temporary working and share images that are
     deleted automatically (004 FR-022, 005 FR-026)) and that uninstalling the app removes it;
@@ -370,9 +373,12 @@ the clock by an hour → assert no further request.
   repository is private, so the plan must choose a Pages setup that publishes only the policy page, such as
   a separate public repository or Pages visibility settings.
 - **FR-042**: The same policy URL MUST be entered in the App Store Connect and Play Console listings.
-- **FR-043**: The App Store privacy declaration MUST be "Data Not Collected", the iOS build's privacy
-  manifest MUST declare no tracking and no collected data, and the Play Data safety form MUST declare that
-  no data is collected and no data is shared.
+- **FR-043**: The App Store privacy declaration, the iOS build's privacy manifest and the Play Data
+  safety form MUST declare no tracking and only the diagnostics ML Kit collects: on iOS Device ID,
+  Performance Data, Other Diagnostic Data and Product Interaction, not linked to the user, not used for
+  tracking, for analytics; on Play the matching device-ID, app-info-and-performance and app-activity
+  types, collected, not shared, encrypted in transit. Nothing else is collected (amended 2026-12-22,
+  research A-45; it replaced "Data Not Collected").
 - **FR-044**: The release checklist MUST require re-checking FR-040 to FR-043 whenever a dependency that
   touches the network, storage, or device identifiers is added.
 

@@ -736,9 +736,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "只有您应用商店 (Google Play 或 App Store) 的购买与恢复服务会使用网络，该服务由商店按照其隐私政策运营。评分请求由商店或系统显示。",
+      "value": "除此之外，只有您应用商店 (Google Play 或 App Store) 的购买与恢复服务会使用网络，该服务由商店按照其隐私政策运营。评分请求由商店或系统显示。",
       "origin": "machine",
-      "batch": "2026-12-20-f",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -747,16 +747,22 @@
       "batch": "2026-12-20-f",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak 不含广告、分析或跟踪，也不会收集或出售任何关于您的数据。",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak 使用 Google 的 ML Kit 检测人脸，ML Kit 在您的设备上运行。ML Kit 会向 Google 发送有关其运行情况的技术信息：设备和应用详情、性能测量数据、事件和错误代码，以及此次安装的一个标识符（该标识符不会识别您的身份）。您的照片、相机画面和结果绝不会被发送。如 Google 隐私政策所述，Google 使用这些信息来维护和改进 ML Kit。",
       "origin": "machine",
-      "batch": "2026-12-20-f",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak 不含广告或跟踪，也不会出售任何关于您的数据。离开您设备的信息仅限于“网络使用”中所述的内容。",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "没有广告、分析或跟踪",
+      "value": "没有广告或跟踪",
       "origin": "machine",
-      "batch": "2026-12-20-f",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Tinklą naudoja tik jūsų programėlių parduotuvės (Google Play arba App Store) pirkimo ir atkūrimo paslauga, kurią valdo parduotuvė pagal savo privatumo politiką. Prašymus įvertinti rodo parduotuvė arba sistema.",
+      "value": "Vienintelis kitas tinklo naudojimas – jūsų programėlių parduotuvės (Google Play arba App Store) pirkimo ir atkūrimo paslauga, kurią valdo parduotuvė pagal savo privatumo politiką. Prašymus įvertinti rodo parduotuvė arba sistema.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak neturi reklamų, analitikos ar sekimo. Jis nerenka ir neparduoda jokių duomenų apie jus.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak aptinka veidus naudodamas Google įrankį ML Kit, kuris veikia jūsų įrenginyje. ML Kit siunčia Google techninę informaciją apie savo veikimą: įrenginio ir programėlės duomenis, našumo matavimus, įvykius ir klaidų kodus bei šio įdiegimo identifikatorių, kuris jūsų neidentifikuoja. Jūsų nuotraukos, kameros kadrai ir rezultatai niekada nesiunčiami. Google šią informaciją naudoja ML Kit priežiūrai ir tobulinimui, kaip aprašyta Google privatumo politikoje.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak neturi reklamų ar sekimo ir neparduoda jokių duomenų apie jus. Vienintelė informacija, kuri palieka jūsų įrenginį, aprašyta skiltyje „Tinklo naudojimas“.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Jokių reklamų, analitikos ar sekimo",
+      "value": "Jokių reklamų ar sekimo",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

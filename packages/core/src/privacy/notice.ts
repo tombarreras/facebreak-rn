@@ -20,12 +20,12 @@ export interface PrivacyConfig {
 }
 
 /** Changed together with the notice's text (contracts/privacy.md § Notice structure). */
-export const PRIVACY_NOTICE_UPDATED = '2026-12-19';
+export const PRIVACY_NOTICE_UPDATED = '2026-12-22';
 
 export const PRIVACY_NOTICE: readonly PrivacySection[] = [
   { id: 'onDevice', heading: 'privacy.onDevice.heading', body: ['privacy.onDevice.body'] },
   { id: 'noTracking', heading: 'privacy.noTracking.heading', body: ['privacy.noTracking.body'] },
-  { id: 'network', heading: 'privacy.network.heading', body: ['privacy.network.body'] },
+  { id: 'network', heading: 'privacy.network.heading', body: ['privacy.network.mlkit', 'privacy.network.body'] },
   { id: 'stored', heading: 'privacy.stored.heading', body: ['privacy.stored.body'] },
   { id: 'permissions', heading: 'privacy.permissions.heading', body: ['privacy.permissions.body'] },
   { id: 'contact', heading: 'privacy.contact.heading', body: ['privacy.contact.body'] },

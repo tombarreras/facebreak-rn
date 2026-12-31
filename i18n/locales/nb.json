@@ -693,9 +693,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Nettverket brukes bare av kjøps- og gjenopprettingstjenesten i appbutikken din (Google Play eller App Store), som butikken håndterer etter sin egen personvernerklæring. Forespørsler om vurdering vises av butikken eller systemet.",
+      "value": "Den eneste andre nettverksbruken er kjøps- og gjenopprettingstjenesten i appbutikken din (Google Play eller App Store), som butikken håndterer etter sin egen personvernerklæring. Forespørsler om vurdering vises av butikken eller systemet.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -704,16 +704,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak inneholder ingen reklame, ingen analyse og ingen sporing. Appen samler ikke inn eller selger data om deg.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak finner ansikter med ML Kit fra Google, som kjører på enheten din. ML Kit sender Google teknisk informasjon om hvordan det kjører: detaljer om enheten og appen, ytelsesmålinger, hendelser og feilkoder, og en identifikator for denne installasjonen som ikke identifiserer deg. Bildene dine, kamerabildene og resultatene sendes aldri. Google bruker denne informasjonen til å vedlikeholde og forbedre ML Kit, som beskrevet i Googles personvernerklæring.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak inneholder ingen reklame og ingen sporing, og appen selger ingen data om deg. Den eneste informasjonen som forlater enheten din, er beskrevet under «Nettverksbruk».",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Ingen reklame, analyse eller sporing",
+      "value": "Ingen reklame eller sporing",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

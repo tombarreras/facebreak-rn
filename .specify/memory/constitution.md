@@ -79,12 +79,21 @@ Rationale: this is a public résumé repository, and a leaked signing key cannot
 - Humorous models are a deliberate part of the product. Specs MUST describe their intended tone,
   and they MUST be presented as entertainment.
 - Privacy:
-  - The app MUST NOT include advertising, analytics, or tracking SDKs.
+  - The app MUST NOT include advertising or tracking SDKs, and MUST NOT add analytics of its own.
+  - One exception is allowed: Google ML Kit (on-device face detection) sends Google diagnostics
+    and usage metrics about the API (device and app details, performance, events, error codes,
+    a per-installation identifier), never photos, frames, or results. Google documents no way to
+    turn this off. It MUST be disclosed in the in-app privacy notice, the hosted policy, the iOS
+    privacy manifest, and both store privacy forms.
   - Photos, camera frames, and classification results MUST NOT leave the device, except when
     the user explicitly shares a result.
-  - Network access is limited to the app stores' purchase APIs.
-  - Because nothing is collected, no consent form or iOS App Tracking Transparency prompt is
-    needed. Adding any data collection requires an amendment to this constitution.
+  - Network access is limited to the app stores' purchase APIs and ML Kit's diagnostics.
+  - No data is used for tracking, so no iOS App Tracking Transparency prompt is needed; ML Kit's
+    diagnostics are disclosed, not consented to by a form. Adding any other data collection
+    requires an amendment to this constitution.
+
+  Rationale (amended 2026-12-22): no face detector without telemetry keeps parity with the native
+  app's ML Kit face boxes and golden references (007 research A-41, A-45).
 
 ## Release & Migration Constraints
 
@@ -151,4 +160,4 @@ iOS build is a new App Store listing.
 - Specs, plans, and reviews MUST verify compliance. Any added complexity or exception MUST be
   justified in the plan.
 
-**Version**: 1.3.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-11-29
+**Version**: 1.4.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-22

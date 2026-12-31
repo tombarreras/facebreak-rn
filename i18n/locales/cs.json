@@ -690,9 +690,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Síť využívá pouze služba nákupu a obnovy vašeho obchodu s aplikacemi (Google Play nebo App Store), kterou obchod zajišťuje podle svých vlastních zásad ochrany soukromí. Žádosti o hodnocení zobrazuje obchod nebo systém.",
+      "value": "Jediným dalším využitím sítě je služba nákupu a obnovy vašeho obchodu s aplikacemi (Google Play nebo App Store), kterou obchod zajišťuje podle svých vlastních zásad ochrany soukromí. Žádosti o hodnocení zobrazuje obchod nebo systém.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -701,16 +701,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak neobsahuje žádné reklamy, analytiku ani sledování. Nesbírá ani neprodává žádné údaje o vás.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak hledá obličeje pomocí sady ML Kit od společnosti Google, která běží ve vašem zařízení. ML Kit odesílá společnosti Google technické informace o svém fungování: údaje o zařízení a aplikaci, měření výkonu, události a chybové kódy a identifikátor této instalace, který vás neidentifikuje. Vaše fotky, snímky z kamery a výsledky se nikdy neodesílají. Google tyto informace používá k údržbě a vylepšování sady ML Kit, jak je popsáno v zásadách ochrany soukromí společnosti Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak neobsahuje žádné reklamy ani sledování a neprodává žádné údaje o vás. Jediné informace, které opouštějí vaše zařízení, jsou popsány v části „Používání sítě“.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Žádné reklamy, analytika ani sledování",
+      "value": "Žádné reklamy ani sledování",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

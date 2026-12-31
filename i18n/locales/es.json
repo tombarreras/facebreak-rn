@@ -691,9 +691,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "La red solo se usa para el servicio de compra y restauración de tu tienda de aplicaciones (Google Play o App Store), que gestiona la tienda según su propia política de privacidad. Las solicitudes de valoración las muestra la tienda o el sistema.",
+      "value": "El único otro uso de la red es el servicio de compra y restauración de tu tienda de aplicaciones (Google Play o App Store), que gestiona la tienda según su propia política de privacidad. Las solicitudes de valoración las muestra la tienda o el sistema.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -702,16 +702,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak no contiene publicidad, análisis ni seguimiento. No recopila ni vende ningún dato sobre ti.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak detecta caras con ML Kit de Google, que se ejecuta en tu dispositivo. ML Kit envía a Google información técnica sobre su funcionamiento: datos del dispositivo y de la aplicación, mediciones de rendimiento, eventos y códigos de error, y un identificador de esta instalación que no te identifica. Tus fotos, los fotogramas de la cámara y los resultados nunca se envían. Google usa esta información para mantener y mejorar ML Kit, tal como se describe en la política de privacidad de Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak no contiene publicidad ni seguimiento, y no vende ningún dato sobre ti. La única información que sale de tu dispositivo se describe en «Uso de la red».",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Sin anuncios, análisis ni seguimiento",
+      "value": "Sin anuncios ni seguimiento",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

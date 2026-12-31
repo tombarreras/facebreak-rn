@@ -692,9 +692,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Jaringan hanya digunakan oleh layanan pembelian dan pemulihan dari toko aplikasi Anda (Google Play atau App Store), yang dikelola oleh toko sesuai kebijakan privasinya sendiri. Permintaan ulasan ditampilkan oleh toko atau sistem.",
+      "value": "Satu-satunya penggunaan jaringan lainnya adalah layanan pembelian dan pemulihan dari toko aplikasi Anda (Google Play atau App Store), yang dikelola oleh toko sesuai kebijakan privasinya sendiri. Permintaan ulasan ditampilkan oleh toko atau sistem.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -703,16 +703,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak tidak berisi iklan, analitik, atau pelacakan. FaceBreak tidak mengumpulkan atau menjual data apa pun tentang Anda.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak menemukan wajah dengan ML Kit dari Google, yang berjalan di perangkat Anda. ML Kit mengirimkan informasi teknis kepada Google tentang cara kerjanya: detail perangkat dan aplikasi, pengukuran performa, peristiwa dan kode error, serta ID untuk penginstalan ini yang tidak mengidentifikasi Anda. Foto, bingkai kamera, dan hasil Anda tidak pernah dikirim. Google menggunakan informasi ini untuk memelihara dan meningkatkan ML Kit, sebagaimana dijelaskan dalam kebijakan privasi Google.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak tidak berisi iklan atau pelacakan, dan tidak menjual data apa pun tentang Anda. Satu-satunya informasi yang keluar dari perangkat Anda dijelaskan di bagian \"Penggunaan jaringan\".",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Tanpa iklan, analitik, atau pelacakan",
+      "value": "Tanpa iklan atau pelacakan",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

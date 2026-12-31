@@ -687,9 +687,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "ネットワークを使用するのは、アプリストア (Google Play または App Store) の購入と復元のサービスだけです。このサービスはストアが独自のプライバシーポリシーに基づいて運営しています。レビューのリクエストはストアまたはシステムが表示します。",
+      "value": "その他にネットワークを使用するのは、アプリストア (Google Play または App Store) の購入と復元のサービスだけです。このサービスはストアが独自のプライバシーポリシーに基づいて運営しています。レビューのリクエストはストアまたはシステムが表示します。",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -698,16 +698,22 @@
       "batch": "2026-12-20-d",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak には広告、分析、トラッキングは一切ありません。お客様に関するデータを収集したり販売したりすることはありません。",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak は、お使いのデバイス上で動作する Google の ML Kit を使って顔を検出します。ML Kit は、その動作に関する技術情報を Google に送信します。送信されるのは、デバイスとアプリの詳細、パフォーマンスの測定値、イベントとエラーコード、およびお客様個人を特定しないこのインストールの識別子です。写真、カメラのフレーム、結果が送信されることはありません。Google のプライバシーポリシーに記載のとおり、Google はこの情報を ML Kit の保守と改善に使用します。",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak には広告やトラッキングは一切なく、お客様に関するデータを販売することもありません。お使いのデバイスから外部に出る情報は、「ネットワークの使用」に記載されているものだけです。",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "広告、分析、トラッキングなし",
+      "value": "広告、トラッキングなし",
       "origin": "machine",
-      "batch": "2026-12-20-d",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

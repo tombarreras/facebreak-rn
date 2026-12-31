@@ -690,9 +690,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Ang network ay ginagamit lang ng serbisyo sa pagbili at pagbabalik ng app store mo (Google Play o App Store), na pinapatakbo ng store ayon sa sarili nitong patakaran sa privacy. Ang mga kahilingan ng review ay ipinapakita ng store o ng system.",
+      "value": "Ang tanging iba pang paggamit ng network ay ang serbisyo sa pagbili at pagbabalik ng app store mo (Google Play o App Store), na pinapatakbo ng store ayon sa sarili nitong patakaran sa privacy. Ang mga kahilingan ng review ay ipinapakita ng store o ng system.",
       "origin": "machine",
-      "batch": "2026-12-20-e",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -701,16 +701,22 @@
       "batch": "2026-12-20-e",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "Walang ad, analytics, o pagsubaybay ang FaceBreak. Hindi ito nangongolekta o nagbebenta ng anumang data tungkol sa iyo.",
+    "privacy.network.mlkit": {
+      "value": "Naghahanap ng mga mukha ang FaceBreak gamit ang ML Kit ng Google, na tumatakbo sa device mo. Nagpapadala ang ML Kit sa Google ng teknikal na impormasyon tungkol sa kung paano ito tumatakbo: mga detalye ng device at app, mga sukat ng performance, mga event at error code, at isang identifier para sa installation na ito na hindi nagpapakilala sa iyo. Hindi kailanman ipinapadala ang mga larawan, frame ng camera, at resulta mo. Ginagamit ng Google ang impormasyong ito para panatilihin at pahusayin ang ML Kit, gaya ng inilalarawan sa patakaran sa privacy ng Google.",
       "origin": "machine",
-      "batch": "2026-12-20-e",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "Walang ad o pagsubaybay ang FaceBreak, at hindi ito nagbebenta ng anumang data tungkol sa iyo. Ang tanging impormasyong umaalis sa device mo ay inilalarawan sa ilalim ng \"Paggamit ng network\".",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Walang ad, analytics, o pagsubaybay",
+      "value": "Walang ad o pagsubaybay",
       "origin": "machine",
-      "batch": "2026-12-20-e",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

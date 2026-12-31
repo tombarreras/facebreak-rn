@@ -691,9 +691,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "Ağ yalnızca uygulama mağazanızın (Google Play veya App Store) satın alma ve geri yükleme hizmeti tarafından kullanılır; bu hizmet mağaza tarafından kendi gizlilik politikasına göre yönetilir. Değerlendirme istekleri mağaza veya sistem tarafından gösterilir.",
+      "value": "Ağın diğer tek kullanımı, uygulama mağazanızın (Google Play veya App Store) satın alma ve geri yükleme hizmetidir; bu hizmet mağaza tarafından kendi gizlilik politikasına göre yönetilir. Değerlendirme istekleri mağaza veya sistem tarafından gösterilir.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -702,16 +702,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "FaceBreak reklam, analiz veya izleme içermez. Hakkınızda hiçbir veri toplamaz veya satmaz.",
+    "privacy.network.mlkit": {
+      "value": "FaceBreak, yüzleri cihazınızda çalışan Google ML Kit ile bulur. ML Kit, Google'a nasıl çalıştığına dair teknik bilgiler gönderir: cihaz ve uygulama ayrıntıları, performans ölçümleri, olaylar ve hata kodları ile bu kuruluma ait, kimliğinizi belirlemeyen bir tanımlayıcı. Fotoğraflarınız, kamera kareleri ve sonuçlar asla gönderilmez. Google bu bilgileri, Google'ın gizlilik politikasında açıklandığı gibi ML Kit'in bakımı ve iyileştirilmesi için kullanır.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "FaceBreak reklam veya izleme içermez ve hakkınızda hiçbir veri satmaz. Cihazınızdan çıkan bilgiler yalnızca \"Ağ kullanımı\" bölümünde açıklananlardır.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Reklam, analiz veya izleme yok",
+      "value": "Reklam veya izleme yok",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

@@ -688,9 +688,9 @@
       "review": "reviewed"
     },
     "privacy.network.body": {
-      "value": "A hálózatot csak az alkalmazásáruház vásárlási és visszaállítási szolgáltatása használja (Google Play vagy App Store), amelyet az áruház a saját adatvédelmi szabályzata szerint kezel. Az értékelési kéréseket az áruház vagy a rendszer jeleníti meg.",
+      "value": "A hálózatot ezen kívül csak az alkalmazásáruház vásárlási és visszaállítási szolgáltatása használja (Google Play vagy App Store), amelyet az áruház a saját adatvédelmi szabályzata szerint kezel. Az értékelési kéréseket az áruház vagy a rendszer jeleníti meg.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.network.heading": {
@@ -699,16 +699,22 @@
       "batch": "2026-12-20-a",
       "review": "reviewed"
     },
-    "privacy.noTracking.body": {
-      "value": "A FaceBreak nem tartalmaz hirdetést, analitikát vagy nyomkövetést. Nem gyűjt és nem ad el Önről semmilyen adatot.",
+    "privacy.network.mlkit": {
+      "value": "A FaceBreak a Google ML Kit szolgáltatásával ismeri fel az arcokat, amely az Ön eszközén fut. Az ML Kit technikai információkat küld a Google-nek a működéséről: az eszköz és az alkalmazás adatait, teljesítménymérési adatokat, eseményeket és hibakódokat, valamint ennek a telepítésnek egy azonosítóját, amely nem azonosítja Önt. Az Ön fotói, a kameraképek és az eredmények soha nem kerülnek elküldésre. A Google ezeket az információkat az ML Kit karbantartására és fejlesztésére használja, a Google adatvédelmi szabályzatában leírtak szerint.",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
+      "review": "reviewed"
+    },
+    "privacy.noTracking.body": {
+      "value": "A FaceBreak nem tartalmaz hirdetést és nyomkövetést, és nem ad el Önről semmilyen adatot. Az eszközét csak a „Hálózathasználat” részben leírt információk hagyják el.",
+      "origin": "machine",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.noTracking.heading": {
-      "value": "Nincs hirdetés, analitika vagy nyomkövetés",
+      "value": "Nincs hirdetés és nyomkövetés",
       "origin": "machine",
-      "batch": "2026-12-20-a",
+      "batch": "2026-12-22-a",
       "review": "reviewed"
     },
     "privacy.onDevice.body": {

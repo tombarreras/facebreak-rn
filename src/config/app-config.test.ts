@@ -353,11 +353,18 @@ describe('app.config.ts privacy (007)', () => {
     expect(() => withEnv({ [PRIVACY_EMAIL_ENV]: undefined }, () => evaluate('production'))).not.toThrow();
   });
 
-  it.each(['development', 'test', 'production'])('%s: the iOS privacy manifest declares no tracking and no collected data', (variant) => {
+  it.each(['development', 'test', 'production'])('%s: the iOS privacy manifest declares no tracking and only ML Kit\'s diagnostics (FR-043 amended, A-45)', (variant) => {
     const manifests = evaluate(variant).ios?.privacyManifests;
     expect(manifests?.NSPrivacyTracking).toBe(false);
     expect(manifests?.NSPrivacyTrackingDomains).toEqual([]);
-    expect(manifests?.NSPrivacyCollectedDataTypes).toEqual([]);
+    expect(manifests?.NSPrivacyCollectedDataTypes).toEqual(
+      ['DeviceID', 'PerformanceData', 'OtherDiagnosticData', 'ProductInteraction'].map((type) => ({
+        NSPrivacyCollectedDataType: `NSPrivacyCollectedDataType${type}`,
+        NSPrivacyCollectedDataTypeLinked: false,
+        NSPrivacyCollectedDataTypeTracking: false,
+        NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAnalytics'],
+      })),
+    );
     const reasons = Object.fromEntries((manifests?.NSPrivacyAccessedAPITypes ?? []).map((entry) => [entry.NSPrivacyAccessedAPIType, entry.NSPrivacyAccessedAPITypeReasons]));
     expect(reasons).toEqual({
       NSPrivacyAccessedAPICategoryUserDefaults: ['CA92.1'],
