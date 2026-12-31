@@ -8,7 +8,7 @@ dashboard reads this table, so keep its five columns.
 
 | ID | Milestone | Spec | Depends on | Status |
 |----|-----------|------|------------|--------|
-| 001 | [Test and CI foundation](../specs/001-test-ci-foundation/spec.md) | 001 | — | Done 2026-11-29 (#1); three validation tasks left open, see D-6 |
+| 001 | [Test and CI foundation](../specs/001-test-ci-foundation/spec.md) | 001 | — | Done 2026-11-29 (#1); three validation tasks closed as not needed, see D-6 |
 | 009 | [Foundation amendments](../specs/009-foundation-amendments/spec.md) | 009 | 001 | Done 2026-12-01 (#6) |
 | 010 | [Face census, new pipeline fixtures, post-merge validation](../specs/010-census-and-post-merge/spec.md) | 010 | 009 | Done 2026-12-17 (#7) |
 | 002 | [Live camera classification](../specs/002-live-camera-classification/spec.md) | 002 | 010 | Done 2026-12-18 (#8) |
