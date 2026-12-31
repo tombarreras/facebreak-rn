@@ -8,7 +8,6 @@ a pull request. The status dashboard reads the Open table, so keep its columns.
 
 | ID | Question | Raised | Default until decided |
 |----|----------|--------|-----------------------|
-| D-8 | The strings the native app did not have were machine-translated and reviewed by the agent. Should native speakers check the privacy notice before the first release, mainly in Hausa, Somali, Javanese, Maltese and Nigerian Pidgin? | 2026-12-30 | Ship the agent-reviewed translations. |
 
 ## Decided
 
@@ -21,3 +20,4 @@ a pull request. The status dashboard reads the Open table, so keep its columns.
 | D-5 | iOS runs three Maestro flows; Android runs them all. | 2026-12-30 | [010 research](../specs/010-census-and-post-merge/research.md) A-52, constitution 1.5.0 |
 | D-6 | The four leftover CI validation tasks are closed as not needed, without being carried out: 001 T120 (planted failures on throwaway pull requests), T122 (full quickstart walk) and T124 (20 runs on one commit), and 002 T093 (all flows on both platforms). | 2026-12-31 | [001 tasks](../specs/001-test-ci-foundation/tasks.md), [002 tasks](../specs/002-live-camera-classification/tasks.md) |
 | D-7 | Release builds are made and signed in GitHub Actions: started by hand from `main`, with the signing keys in a protected environment that waits for the maintainer's approval. Builds go to Play's internal testing track and TestFlight only; the maintainer releases to the public in the store consoles. Android first, then iOS. Signed builds are not saved as downloadable artifacts. | 2026-12-31 | this log |
+| D-8 | The translations ship as they are: machine-translated where the native app had no text, and reviewed by the agent. No native-speaker check is needed before the first release. | 2026-12-31 | this log |
