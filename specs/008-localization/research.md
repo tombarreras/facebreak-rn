@@ -772,3 +772,13 @@ Decisions taken unattended during `/speckit-tasks`:
   check: ha, so, jv, mt, pcm. `i18n:status` release rules C1, C10, C11: pass; `npx jest
   packages/core/src/i18n scripts/i18n` 374 passed. Decision: approved. Reviewer: claude
   (delegated by tombarreras). Marked `reviewed` with `i18n:review --batch 2026-12-22-a`.
+- **2026-12-22, CI stage: iOS share references re-recorded** (T064, iOS half; A-13, 005 A-39; `golden/references/share/ios/*.png`).
+  Recorded with `npm run golden:record-share -- --from` the `verify-ios` golden-share artifact of
+  CI run 51139051938 (head df43d8b, the first iOS run to reach `golden-share-ios`, after 010 A-49).
+  Reviewed every image (still-fit, still-zoom-pan, live-front-mirrored, long-result, ancestry, rtl)
+  side by side with the previous reference and with a per-pixel diff (threshold 24, as the check
+  uses). Checked: same size (720x1280, long-result 480x1280); 0.73-0.98 % of pixels differ, all on
+  the face box stroke, which is now drawn in points (thicker); header, photo, result lines, framing
+  text and shadow are unchanged; no EXIF/XMP (the recorder refuses it). The `rtl` image keeps 008's
+  right-to-left layout, and its Arabic title "توقع العمر مقدم من FaceBreak" has ordinary spacing
+  before the Latin name (005 A-39). Decision: approved, approvedBy "claude (delegated by tombarreras)".

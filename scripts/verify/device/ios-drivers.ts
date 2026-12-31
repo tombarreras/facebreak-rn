@@ -11,7 +11,7 @@ import { startIosRecording } from './recording.ts';
 export const IOS_RESULTS_FILE = 'golden-results.json';
 
 function simulator(ctx: CheckContext): IosSimulator {
-  return new IosSimulator((command, args, options) => ctx.run(command, args, options));
+  return new IosSimulator((command, args, options) => ctx.run(command, args, options), { restartWhenHung: ctx.ci });
 }
 
 async function bootAndInstall(ctx: CheckContext, sim: IosSimulator): Promise<void> {
