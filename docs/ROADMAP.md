@@ -8,7 +8,7 @@ dashboard reads this table, so keep its five columns.
 
 | ID | Milestone | Spec | Depends on | Status |
 |----|-----------|------|------------|--------|
-| 001 | [Test and CI foundation](../specs/001-test-ci-foundation/spec.md) | 001 | — | Done 2026-11-29 (#1); three validation tasks left open, see D-6 |
+| 001 | [Test and CI foundation](../specs/001-test-ci-foundation/spec.md) | 001 | — | Done 2026-11-29 (#1); three validation tasks closed as not needed, see D-6 |
 | 009 | [Foundation amendments](../specs/009-foundation-amendments/spec.md) | 009 | 001 | Done 2026-12-01 (#6) |
 | 010 | [Face census, new pipeline fixtures, post-merge validation](../specs/010-census-and-post-merge/spec.md) | 010 | 009 | Done 2026-12-17 (#7) |
 | 002 | [Live camera classification](../specs/002-live-camera-classification/spec.md) | 002 | 010 | Done 2026-12-18 (#8) |
@@ -23,7 +23,7 @@ dashboard reads this table, so keep its five columns.
 | R1 | Publish the privacy policy page | REL | C2 | Blocked: needs the privacy contact email variable and GitHub Pages turned on (maintainer) |
 | R2 | App Store and Play privacy forms | REL | R1 | Blocked: store accounts (maintainer), and R1 for the policy URL |
 | R3 | Premium store set-up: iOS `premium` product with Family Sharing, and the Play licensing key | PREM | 006 | Blocked: store accounts (maintainer) |
-| R4 | Signed release builds for Google Play and the App Store | — | R1, R3 | Blocked: D-7 decides where they are built |
+| R4 | Signed release builds for Google Play and the App Store | — | R1, R3 | In progress: the Android release workflow (D-7); iOS follows |
 | R5 | Store listing text and screenshots, and an App Review note for Ancestry (003, Risks for the Maintainer) | — | — | Ready |
 | R6 | Checks on real devices and real stores: purchase, restore, refund, upgrade from native 1.54, and the 002 measurements not yet taken (SC-003, SC-004, SC-007) | PREM | R4 | Blocked: needs R4's builds |
 | R7 | First release: staged rollout on Google Play, and App Store submission | REL | R2, R5, R6 | Blocked: needs R2, R5 and R6 |
