@@ -5,6 +5,9 @@
 # "Delegated reviews"). The real share sheet is never opened.
 appId: com.thomasjbarrerasconsulting.faces.test
 name: share-live
+# 010 A-52: one of the few flows that also run on iOS.
+tags:
+  - ios
 ---
 - launchApp:
     clearState: true

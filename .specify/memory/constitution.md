@@ -54,9 +54,14 @@ make drift visible.
 - Every user-facing feature MUST have at least one Maestro end-to-end flow that covers its primary
   acceptance scenario.
 - End-to-end flows MUST run against the fake (injected) camera, never a live one.
-- A feature is not done until its Maestro flows pass on both iOS and Android.
+- A feature is not done until its Maestro flows pass on Android and the iOS flows pass on iOS.
+- The iOS flows are a small subset of the Maestro flows, tagged `ios`. They MUST include the smoke
+  flow and a flow that shows a classification result. A feature whose behaviour depends on iOS-only
+  native code that no iOS check covers MUST add or extend an iOS flow, or justify in its plan why not.
 
 Rationale: unit tests prove the core; end-to-end tests prove the shipped app actually works.
+(Amended 2026-12-30: ML Kit has no arm64 simulator build, so CI runs the iOS app under Rosetta, too
+slowly for the full set to finish; 010 research A-52.)
 
 ### VI. No Secrets in the Repository
 
@@ -160,4 +165,4 @@ iOS build is a new App Store listing.
 - Specs, plans, and reviews MUST verify compliance. Any added complexity or exception MUST be
   justified in the plan.
 
-**Version**: 1.4.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-22
+**Version**: 1.5.0 | **Ratified**: 2026-11-24 | **Last Amended**: 2026-12-30

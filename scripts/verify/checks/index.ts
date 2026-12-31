@@ -6,7 +6,7 @@ import { androidE2eDriver } from '../device/android-e2e-driver.ts';
 import { androidGoldenDriver } from '../device/android-golden-driver.ts';
 import { iosE2eDriver, iosGoldenDriver } from '../device/ios-drivers.ts';
 import { buildIos } from './build-ios.ts';
-import { createE2e16kbCheck, createE2eCheck } from './e2e-device.ts';
+import { createE2e16kbCheck, createE2eCheck, createIosE2eCheck } from './e2e-device.ts';
 import { coreBoundary } from './core-boundary.ts';
 import { createGoldenDeviceCheck, createShareReferenceCheck, createStillOrientationCheck } from './golden-device.ts';
 import { goldenPreflight } from './golden-preflight.ts';
@@ -41,7 +41,7 @@ export const RUNNERS: RunnerRegistry = {
   'golden-ios': createGoldenDeviceCheck('ios', iosGoldenDriver),
   'golden-still-ios': createStillOrientationCheck('ios', iosGoldenDriver),
   'golden-share-ios': createShareReferenceCheck('ios', iosGoldenDriver),
-  'e2e-ios': createE2eCheck('ios', iosE2eDriver),
+  'e2e-ios': createIosE2eCheck(iosE2eDriver),
 };
 
 /**

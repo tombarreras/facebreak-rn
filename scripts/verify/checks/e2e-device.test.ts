@@ -7,7 +7,7 @@ import type { CiJob, TimingsFile } from '@facebreak/core';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { E2eDriver } from './e2e-device.ts';
 import { flowTimeoutMs } from '../e2e/maestro-runner.ts';
-import { createE2e16kbCheck, createE2eCheck, flowTags, parseDeviceSetup } from './e2e-device.ts';
+import { createE2e16kbCheck, createE2eCheck, createIosE2eCheck, flowTags, parseDeviceSetup } from './e2e-device.ts';
 import type { DeviceSetup } from './e2e-device.ts';
 
 const TAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: smoke\ntags:\n  - 16kb\n---\n- launchApp\n';
@@ -76,6 +76,35 @@ describe('e2e-android-16kb (009 contracts/native-16kb.md)', () => {
   it('reads the tags of a flow', () => {
     expect(flowTags(join(root, 'e2e', 'flows', 'smoke.yaml'))).toEqual(['16kb']);
     expect(flowTags(join(root, 'e2e', 'flows', 'other.yaml'))).toEqual([]);
+  });
+});
+
+describe('e2e-ios (001 FR-015 as amended, 010 A-52)', () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'facebreak-e2e-ios-'));
+    mkdirSync(join(root, 'e2e', 'flows'), { recursive: true });
+    writeFileSync(join(root, 'e2e', 'flows', 'smoke.yaml'), TAGGED.replace('- 16kb', '- 16kb\n  - ios'));
+    writeFileSync(join(root, 'e2e', 'flows', 'other.yaml'), UNTAGGED);
+  });
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+  const driver: E2eDriver = { prepare: () => Promise.resolve(), startRecording: () => ({ stop: () => Promise.resolve() }) };
+
+  it('runs only the flows tagged ios, into artifacts/e2e/ios/<flow>/', async () => {
+    const ctx = fakeContext({ id: 'e2e-ios', repoRoot: root });
+    expect((await createIosE2eCheck(() => driver)(ctx)).status).toBe('pass');
+    const tests = ctx.commands.filter((c) => c.args[0] === 'test');
+    expect(tests.map((c) => c.args)).toEqual([
+      ['test', join(root, 'e2e', 'flows', 'smoke.yaml'), '--include-tags', 'ios', '--test-output-dir', join(root, 'artifacts', 'e2e', 'ios', 'smoke', 'attempt-1')],
+    ]);
+  });
+
+  it('fails when no flow is tagged ios', async () => {
+    writeFileSync(join(root, 'e2e', 'flows', 'smoke.yaml'), TAGGED);
+    const outcome = await createIosE2eCheck(() => driver)(fakeContext({ id: 'e2e-ios', repoRoot: root }));
+    expect(outcome).toEqual({ status: 'fail', reason: 'no flows tagged ios' });
   });
 });
 

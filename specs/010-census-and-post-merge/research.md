@@ -626,3 +626,16 @@ added here when it happens.
   device's `launchd_sim` (`pkill -9 -f launchd_sim`) before `shutdown`, `boot` and `bootstatus`, so it
   boots a fresh device. The retry of that run (attempt 2) got no macOS runner ("not acquired …
   capacity constraints"), which the gate counts as cancelled (A-48).
+- **A-52 iOS runs three end-to-end flows, not all of them** (2026-12-30, maintainer's decision): the
+  full set never finished on iOS after 002. The CI app is x86_64 under Rosetta (001 A-13). In run
+  51139051938 e2e-ios had about 13 minutes left after the build and the golden checks; a launch took
+  42 to 88 s, the first result about 60 s and each tap about 20 s, so `classifier-persistence` timed
+  out at 6 minutes twice and only the second flow was reached. `e2e-ios` now runs only the flows
+  tagged `ios`, each with one launch and at most one tap: `smoke` (launch, camera frames),
+  `share-live` (detector, model, result, share composition) and `locale-hebrew-per-app` (iOS per-app
+  language, right-to-left layout). Estimate from those step times: about 9 minutes without a retry.
+  Lost on iOS: end-to-end runs of the still screen, the other classifiers, premium, settings and the
+  other locales. Android still runs those flows, and on iOS the golden, still-orientation and
+  share-image checks still run. Rejected: splitting the flows over several macOS jobs (runners are
+  often not assigned, A-48) and a simulator-only face detector (it would not test the shipped one).
+  001 FR-015 and constitution Principle V (1.5.0) are amended.

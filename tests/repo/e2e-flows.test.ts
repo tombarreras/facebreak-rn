@@ -292,7 +292,7 @@ describe('e2e/flows', () => {
 // contracts/test-launch.md § still-large.yaml: the 50 MP memory flow carries the `large` tag (it still
 // runs in every e2e lane; the tag lets a lane select or leave out the large-image flows).
 describe('e2e/flows tags', () => {
-  const DOCUMENTED_TAGS = ['16kb', 'large'];
+  const DOCUMENTED_TAGS = ['16kb', 'ios', 'large'];
   const config = (flow: string) => parseAllDocuments(readFileSync(join(flowsDir, flow), 'utf8'))[0]?.toJS() as { tags?: unknown };
 
   it('tags smoke.yaml 16kb, so it runs on the 16 KB-page emulator', () => {
@@ -301,6 +301,12 @@ describe('e2e/flows tags', () => {
 
   it('tags live-age.yaml 16kb: the camera, detector and model path runs on 16 KB pages (002 FR-038)', () => {
     expect(config('live-age.yaml').tags).toEqual(expect.arrayContaining(['16kb']));
+  });
+
+  // 001 FR-015 as amended, 010 A-52: the iOS runner has time for about three short flows.
+  it('tags exactly the three iOS flows ios', () => {
+    const tagged = flows.filter((f) => ((config(f).tags ?? []) as unknown[]).includes('ios'));
+    expect(tagged.sort()).toEqual(['locale-hebrew-per-app.yaml', 'share-live.yaml', 'smoke.yaml']);
   });
 
   it('tags still-large.yaml large (004 T086)', () => {

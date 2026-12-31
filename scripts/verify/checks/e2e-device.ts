@@ -1,5 +1,5 @@
-// e2e-android / e2e-ios (FR-014 - FR-016): runs every Maestro flow in e2e/flows/ on the installed
-// test build. Maestro missing in full mode is a failure with install instructions (A-19).
+// e2e-android (FR-014 - FR-016): runs every Maestro flow in e2e/flows/ on the installed test build.
+// e2e-ios runs only the flows tagged `ios` (001 FR-015 as amended; 010 A-52). Maestro missing in full mode is a failure with install instructions (A-19).
 // e2e-android-16kb (009 FR-004 - FR-006, contracts/native-16kb.md): the flows tagged `16kb`, on a
 // device whose page size is 16384.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -76,9 +76,10 @@ export interface E2eCheckOptions {
   readonly ciJob?: string;
 }
 
-/** Tags a flow may use (contracts/native-16kb.md, "Adding a flow to the 16 KB lane"). */
-export const DOCUMENTED_TAGS = ['16kb'] as const;
+/** Flows tagged `16kb` also run in the 16 KB lane (contracts/native-16kb.md). */
 export const TAG_16KB = '16kb';
+/** The few flows that also run on the iOS simulator (001 FR-015 as amended; 010 A-52). */
+export const TAG_IOS = 'ios';
 export const PAGE_SIZE_16KB = 16384;
 /** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
 export const TIMINGS_FILE = 'timings.json';
@@ -213,6 +214,11 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
       details: [ctx.rel(combined.dir ?? platformDir)],
     };
   };
+}
+
+/** The iOS lane: only the flows tagged `ios`, which fit the slow macOS runners (010 A-52). */
+export function createIosE2eCheck(makeDriver: (ctx: CheckContext) => E2eDriver): CheckRunner {
+  return createE2eCheck('ios', makeDriver, { tag: TAG_IOS });
 }
 
 /** The 16 KB lane: smoke and every other flow tagged 16kb, on a 16 KB-page emulator. */
