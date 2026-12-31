@@ -23,6 +23,7 @@ with pinch-zoom and pan to pick the face. Specs, plans and tasks live in [`specs
 | `scripts/` | Node 24 tooling run directly from TypeScript: the verify harness, asset and fixture tools, golden recording, CI helpers |
 | `tests/` | repository tests (`tests/repo/`) and the golden input-parity tests (`tests/golden/`) |
 | `e2e/flows/` | Maestro flows |
+| `docs/` | [roadmap](docs/ROADMAP.md), [decision log](docs/DECISIONS.md), [review index](docs/reviews/README.md) and [release checklist](docs/release-checklist.md) |
 | `golden/` | committed golden files: model lock, fixture manifest, reference outputs |
 | `fixtures/synthetic/` | committed synthetic fixtures (no people) for the fake camera |
 | `tools/golden-recorder/` | the native instrumentation test that records the golden references |
