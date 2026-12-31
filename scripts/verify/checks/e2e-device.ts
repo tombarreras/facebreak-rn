@@ -10,7 +10,7 @@ import { parseAllDocuments } from 'yaml';
 
 import type { Recording } from '../device/recording.ts';
 import type { FlowOutcome, FlowRunnerDeps } from '../e2e/maestro-runner.ts';
-import { combineFlows, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
+import { combineFlows, flowName, flowTimeoutMs, MAESTRO_INSTALL_HELP, runFlow } from '../e2e/maestro-runner.ts';
 import type { CheckContext, CheckOutcome, CheckRunner } from '../types.ts';
 
 export interface E2eDriver {
@@ -74,6 +74,8 @@ export interface E2eCheckOptions {
   readonly pageSize?: number;
   /** The CI job in which a wrong page size is a failure rather than `not-run`. */
   readonly ciJob?: string;
+  /** The order to run the flows in (default: by name). */
+  readonly order?: (flows: readonly string[]) => string[];
 }
 
 /** Flows tagged `16kb` also run in the 16 KB lane (contracts/native-16kb.md). */
@@ -83,6 +85,14 @@ export const TAG_IOS = 'ios';
 export const PAGE_SIZE_16KB = 16384;
 /** artifacts/e2e/<dir>/timings.json (010 contracts/flow-timings.md). */
 export const TIMINGS_FILE = 'timings.json';
+/** The outcomes so far, rewritten after every flow, so a job stopped mid-run still tells which flows failed (010 A-53). */
+export const PROGRESS_FILE = 'progress.json';
+
+/** smoke first, then the other flows, and those that change the device's settings last (010 A-53). */
+export function iosFlowOrder(flows: readonly string[]): string[] {
+  const rank = (flow: string) => (flowName(flow) === 'smoke' ? 0 : flowDeviceSetup(flow) ? 2 : 1);
+  return [...flows].sort((a, b) => rank(a) - rank(b));
+}
 
 /**
  * FACEBREAK_E2E_SHARD="k/n": the main Android lane runs as n CI jobs, the k-th running every n-th flow
@@ -137,7 +147,8 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
     } catch (error) {
       return { status: 'fail', reason: error instanceof Error ? error.message : String(error) };
     }
-    const flows = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : shardFlows(all, shard);
+    const selected = options.tag ? all.filter((f) => flowTags(f).includes(options.tag ?? '')) : shardFlows(all, shard);
+    const flows = options.order ? options.order(selected) : selected;
     if (shard) ctx.log(`[e2e-${platform}] shard ${shard.index}/${shard.count}: ${flows.length} of ${all.length} flows\n`);
     if (flows.length === 0) return { status: 'fail', reason: options.tag ? `no flows tagged ${options.tag}` : 'no flows found in e2e/flows/' };
     const driver = makeDriver(ctx);
@@ -185,7 +196,16 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
         if (driver.resetDeviceSetup) await driver.resetDeviceSetup(setup);
       }
     };
-    for (const [index, flow] of flows.entries()) outcomes.push(await runWithSetup(flow, flowDeps(index)));
+    const writeProgress = () => {
+      mkdirSync(platformDir, { recursive: true });
+      const done = outcomes.map((o) => ({ flow: o.flow, status: o.status, ...(o.reason ? { reason: o.reason } : {}) }));
+      writeFileSync(join(platformDir, PROGRESS_FILE), `${JSON.stringify({ flows: done }, null, 2)}\n`);
+    };
+    writeProgress();
+    for (const [index, flow] of flows.entries()) {
+      outcomes.push(await runWithSetup(flow, flowDeps(index)));
+      writeProgress();
+    }
     // 005 A-37: a flow whose every attempt failed only because Maestro lost the device gets one more
     // attempt after the other flows, once the device has recovered. Its steps must still pass.
     for (const [index, outcome] of outcomes.entries()) {
@@ -198,6 +218,7 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
         deferred.status === 'fail'
           ? { ...deferred, timings }
           : { ...deferred, status: 'flaky', reason: `${deferred.flow}.yaml passed on a deferred retry ${deferred.attempts} after the device was lost`, timings };
+      writeProgress();
     }
     const name = options.dirName ?? platform;
     // 010 R-5, contracts/flow-timings.md: per-attempt timings, inside the existing verify artifact.
@@ -218,7 +239,7 @@ export function createE2eCheck(platform: GoldenPlatform, makeDriver: (ctx: Check
 
 /** The iOS lane: only the flows tagged `ios`, which fit the slow macOS runners (010 A-52). */
 export function createIosE2eCheck(makeDriver: (ctx: CheckContext) => E2eDriver): CheckRunner {
-  return createE2eCheck('ios', makeDriver, { tag: TAG_IOS });
+  return createE2eCheck('ios', makeDriver, { tag: TAG_IOS, order: iosFlowOrder });
 }
 
 /** The 16 KB lane: smoke and every other flow tagged 16kb, on a 16 KB-page emulator. */

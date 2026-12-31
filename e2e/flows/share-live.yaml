@@ -14,7 +14,8 @@ tags:
     arguments:
       frameSource: fake
       fixture: "age/pipeline-03,age/pipeline-02"
-      fps: "15"
+      # 15 fps overloads the macOS runner's simulator (010 A-53).
+      fps: "${maestro.platform === 'ios' ? '2' : '15'}"
       shareScript: complete
 - extendedWaitUntil:
     visible:

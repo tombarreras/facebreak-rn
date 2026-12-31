@@ -57,7 +57,7 @@ budget 3 min Android / 6 min iOS. The real share sheet is never opened.
 
 ### `share-live.yaml` (US2, SC-002)
 `fixture: <a face sequence whose result changes between frames>` *(chosen by
-`golden:e2e-fixtures` from the census; delegated review in implement)*, `fps: "15"`,
+`golden:e2e-fixtures` from the census; delegated review in implement)*, `fps: "15"` (`"2"` on iOS, 010 A-53),
 `shareScript: complete` → `live-result` visible → tap `bar-share` → `share-count` = 1,
 `share-frame-match` = `yes`, `live-result` visible again within 5 s (classification continues).
 

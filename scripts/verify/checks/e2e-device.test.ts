@@ -7,7 +7,7 @@ import type { CiJob, TimingsFile } from '@facebreak/core';
 import { fakeContext } from '../test-support/fake-context.ts';
 import type { E2eDriver } from './e2e-device.ts';
 import { flowTimeoutMs } from '../e2e/maestro-runner.ts';
-import { createE2e16kbCheck, createE2eCheck, createIosE2eCheck, flowTags, parseDeviceSetup } from './e2e-device.ts';
+import { createE2e16kbCheck, createE2eCheck, createIosE2eCheck, flowTags, iosFlowOrder, parseDeviceSetup } from './e2e-device.ts';
 import type { DeviceSetup } from './e2e-device.ts';
 
 const TAGGED = 'appId: com.thomasjbarrerasconsulting.faces.test\nname: smoke\ntags:\n  - 16kb\n---\n- launchApp\n';
@@ -99,6 +99,32 @@ describe('e2e-ios (001 FR-015 as amended, 010 A-52)', () => {
     expect(tests.map((c) => c.args)).toEqual([
       ['test', join(root, 'e2e', 'flows', 'smoke.yaml'), '--include-tags', 'ios', '--test-output-dir', join(root, 'artifacts', 'e2e', 'ios', 'smoke', 'attempt-1')],
     ]);
+  });
+
+  it('runs smoke first and flows that change device settings last (010 A-53)', () => {
+    const dir = join(root, 'e2e', 'flows');
+    writeFileSync(join(dir, 'a-setup.yaml'), `# device-setup: app-locales=he\n${UNTAGGED}`);
+    const flows = ['a-setup', 'other', 'smoke'].map((n) => join(dir, `${n}.yaml`));
+    expect(iosFlowOrder(flows)).toEqual(['smoke', 'other', 'a-setup'].map((n) => join(dir, `${n}.yaml`)));
+  });
+
+  it('records each finished flow in progress.json before the next one starts (010 A-53)', async () => {
+    writeFileSync(join(root, 'e2e', 'flows', 'other.yaml'), UNTAGGED.replace('---', 'tags:\n  - ios\n---'));
+    const file = join(root, 'artifacts', 'e2e', 'ios', 'progress.json');
+    const seen: unknown[] = [];
+    const ctx = fakeContext({
+      id: 'e2e-ios',
+      repoRoot: root,
+      answer: ({ args }) => {
+        if (args[0] !== 'test') return {};
+        seen.push(JSON.parse(readFileSync(file, 'utf8')));
+        return args[1]?.endsWith('smoke.yaml') ? { exitCode: 1, output: 'IOSDriverTimeoutException: iOS driver not ready in time\n\tat x' } : {};
+      },
+    });
+    const outcome = await createIosE2eCheck(() => driver)(ctx);
+    const smoke = { flow: 'smoke', status: 'fail', reason: "smoke.yaml: Maestro's iOS driver did not start in time" };
+    expect(seen).toEqual([{ flows: [] }, { flows: [] }, { flows: [smoke] }]);
+    expect(outcome).toMatchObject({ status: 'fail', reason: smoke.reason });
   });
 
   it('fails when no flow is tagged ios', async () => {

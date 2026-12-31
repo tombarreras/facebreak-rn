@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { DRIVER_NOT_STARTED } from '../verify/e2e/maestro-runner.ts';
 import { classifyIosRun, ranOutOfTime, SIMULATOR_STEPS } from './ios-failure-kind.ts';
 
 const check = (id: string, status: 'pass' | 'fail' | 'flaky' | 'not-run', reason?: string) => ({ id, status, reason, durationMs: 1, attempts: 1, details: [] });
@@ -35,6 +36,20 @@ describe('classifyIosRun (001 FR-020, amended 2026-12-17)', () => {
     expect(classifyIosRun(undefined, true)).toBe('infra');
     expect(classifyIosRun({}, true)).toBe('infra');
     expect(classifyIosRun({ checks: [check('golden-ios', 'fail', 'HairStyleModel4  gender/model-01  model  top-label-mismatch')] }, true)).toBe('test');
+  });
+
+  it('is test when a check or flow had really failed before the time limit (010 A-53)', () => {
+    const golden = { checks: [check('golden-ios', 'fail', 'HairStyleModel4  gender/model-01  model  top-label-mismatch')] };
+    expect(classifyIosRun(undefined, true, golden)).toBe('test');
+    expect(classifyIosRun(undefined, true, { flows: [{ flow: 'smoke', status: 'fail', reason: 'smoke.yaml: Assertion is false: frame-count increases' }] })).toBe('test');
+    expect(classifyIosRun(undefined, true, { flows: [{ flow: 'smoke', status: 'fail', reason: 'smoke.yaml: timed out after 6m' }] })).toBe('test');
+    expect(classifyIosRun(undefined, true, { checks: [check('golden-ios', 'pass')], flows: [{ flow: 'smoke', status: 'pass' }] })).toBe('infra');
+  });
+
+  it("is infra when Maestro's iOS driver did not start (010 A-53)", () => {
+    const reason = `share-live.yaml: ${DRIVER_NOT_STARTED}`;
+    expect(classifyIosRun({ checks: [check('e2e-ios', 'fail', reason)] })).toBe('infra');
+    expect(classifyIosRun(undefined, true, { flows: [{ flow: 'share-live', status: 'fail', reason }] })).toBe('infra');
   });
 
   it('counts a step as out of time only within a minute of its limit (010 A-50)', () => {

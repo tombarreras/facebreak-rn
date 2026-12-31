@@ -19,7 +19,8 @@ tags:
     arguments:
       frameSource: fake
       fixture: age/pipeline-03
-      fps: "15"
+      # 15 fps overloads the macOS runner's simulator (010 A-53).
+      fps: "${maestro.platform === 'ios' ? '2' : '15'}"
       AppleLanguages: "(he)"
 # The first launch may reload once to switch the native layout direction (research §7).
 - extendedWaitUntil:
