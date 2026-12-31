@@ -303,6 +303,8 @@ downloaded.
   its time limit or for want of a macOS runner, or one whose only failures are simulator commands
   timing out, passes the gate with a warning. A golden mismatch, a failing e2e flow, a build failure
   or any failure CI cannot classify still fails it.
+  Amended 2026-12-30 (010 A-53): a real failure recorded before the iOS time limit also fails the gate.
+  Maestro's iOS driver not starting counts as a runner problem, so it only warns.
 - **FR-021**: Changes reach main only through pull requests with green CI. The hosting plan
   doesn't enforce this on a private repository, so it MUST be enforced on the agent side:
   - the coding agent's permission rules deny pushing to main, force-pushing, and merging with

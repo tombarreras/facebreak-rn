@@ -639,3 +639,17 @@ added here when it happens.
   share-image checks still run. Rejected: splitting the flows over several macOS jobs (runners are
   often not assigned, A-48) and a simulator-only face detector (it would not test the shipped one).
   001 FR-015 and constitution Principle V (1.5.0) are amended.
+- **A-53 iOS e2e: driver start-up limit, flow order and results kept on a time-out** (2026-12-30): the
+  first runs with three flows (A-52, run 52880280992) passed no flow. With a warm cache the build took
+  7 minutes and e2e-ios had 19. (1) Maestro's iOS driver was ready 140 s after its first start, past
+  the default limit, and did not start in either `share-live` attempt after the simulator restart.
+  `iosE2eDriver` now sets MAESTRO_DRIVER_STARTUP_TIMEOUT to 4 minutes, below the 6-minute flow limit.
+  (2) The second Hebrew attempt launched the app, then the driver's first query of it hung to the
+  limit: one app process, no crash, no reload loop; an app freeze and a simulator hang are not told
+  apart yet. `smoke` now runs first and flows with a `# device-setup:` last, so that flow cannot
+  use up the others' time. (3) Verify was stopped at 38 minutes with no summary.json, which A-50
+  classes as `infra`, so failures before the limit were hidden. The harness now rewrites
+  artifacts/verify/progress.json after each check and e2e does the same per flow; on a time-out,
+  scripts/ci/ios-failure-kind.ts reads both, annotates every failure, and answers `test` if one is
+  real. A driver that did not start is `infra` (001 FR-020 amended). The restart of A-51 does reboot
+  the device: SpringBoard, backboardd and locationd had new process ids after it.

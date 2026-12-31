@@ -196,6 +196,8 @@ async function runVerifyUnsafe(options: HarnessOptions, write: (text: string) =>
       };
     }
     results.push(result);
+    // A job stopped by its time limit never writes summary.json; this keeps what had finished (010 A-53).
+    writeFileSync(join(verifyDir, 'progress.json'), `${JSON.stringify({ checks: results }, null, 2)}\n`);
   }
 
   const checks = resolveBlocked(results);

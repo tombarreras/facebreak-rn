@@ -9,6 +9,11 @@ import { IosSimulator, TEST_BUNDLE_ID } from './ios.ts';
 import { startIosRecording } from './recording.ts';
 
 export const IOS_RESULTS_FILE = 'golden-results.json';
+/**
+ * Maestro's iOS driver start-up limit (MAESTRO_DRIVER_STARTUP_TIMEOUT). On a macOS runner the first
+ * start took 140 s, past the default (run 52880280992, 010 A-53). It stays below the 6-minute flow limit.
+ */
+export const MAESTRO_IOS_DRIVER_TIMEOUT_MS = 4 * 60_000;
 
 function simulator(ctx: CheckContext): IosSimulator {
   return new IosSimulator((command, args, options) => ctx.run(command, args, options), { restartWhenHung: ctx.ci });
@@ -34,6 +39,7 @@ export function iosGoldenDriver(ctx: CheckContext): GoldenDriver {
 export function iosE2eDriver(ctx: CheckContext): E2eDriver {
   const sim = simulator(ctx);
   return {
+    maestroEnv: { MAESTRO_DRIVER_STARTUP_TIMEOUT: String(MAESTRO_IOS_DRIVER_TIMEOUT_MS) },
     prepare: async () => {
       await bootAndInstall(ctx, sim);
       await sim.warmUp(TEST_BUNDLE_ID);

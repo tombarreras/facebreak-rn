@@ -101,8 +101,12 @@ export function readMaestroCommands(attemptDir: string): unknown {
   }
 }
 
+/** Maestro never got its iOS driver running, so no step of the flow ran (010 A-53). */
+export const DRIVER_NOT_STARTED = "Maestro's iOS driver did not start in time";
+
 /** The first failing step Maestro reports, or the last meaningful output line. */
 export function failingStep(output: string): string {
+  if (/IOSDriverTimeoutException|iOS driver not ready in time/.test(output)) return DRIVER_NOT_STARTED;
   const lines = output.split(/\r?\n/).map((l) => l.trim()).filter((l) => l !== '');
   const marked = lines.find((l) => /❌|FAILED|Assertion is false|not found|Element not found|is not visible/i.test(l));
   return (marked ?? lines.at(-1) ?? 'flow failed').replace(/^❌\s*/, '');
@@ -163,7 +167,9 @@ export async function runFlow(flowPath: string, platformDir: string, deps: FlowR
 
 /** Combines the flow outcomes into one check result: any fail fails, else any flaky is flaky. */
 export function combineFlows(outcomes: readonly FlowOutcome[]): { status: Exclude<CheckStatus, 'not-run'>; attempts: number; reason?: string; dir?: string } {
-  const failed = outcomes.find((o) => o.status === 'fail');
+  // A flow that failed on its steps says more than one whose driver never started (010 A-53).
+  const allFailed = outcomes.filter((o) => o.status === 'fail');
+  const failed = allFailed.find((o) => !o.reason?.endsWith(DRIVER_NOT_STARTED)) ?? allFailed[0];
   const attempts = Math.max(1, ...outcomes.map((o) => o.attempts));
   if (failed) return { status: 'fail', attempts, ...(failed.reason ? { reason: failed.reason } : {}), dir: failed.dir };
   const flaky = outcomes.find((o) => o.status === 'flaky');
