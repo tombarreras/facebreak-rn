@@ -1,0 +1,170 @@
+# Android release builds (specs/011-release-builds; set-up: docs/release-android.md).
+# Started by hand on main: `build` makes and inspects the production app bundle without the signing key;
+# `publish` waits for approval in the play-release environment, then signs and uploads it to Google
+# Play's internal testing track. Pull requests that change these files run `build` only, with throwaway
+# keys. Third-party actions are pinned by full commit SHA, with the release tag in a comment.
+name: release-android
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/release-android.yml
+      - scripts/release/**
+
+# A real release is never cancelled part-way; a newer push to a pull request replaces its older run.
+concurrency:
+  group: release-android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Require a green gate on this commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=gate&filter=latest" \
+            --jq '[.check_runs[] | select(.app.slug == "github-actions")] | sort_by(.started_at) | last | .conclusion // "missing"')
+          if [ "$conclusion" != success ]; then
+            echo "::error::The CI gate on $GITHUB_SHA is '$conclusion', not 'success'. Wait for CI on main to pass, then start the release again."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL /usr/local/share/powershell \
+            /usr/share/swift /usr/local/julia* /opt/az /opt/microsoft
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Fetch models and fixtures
+        run: npm run assets:fetch
+        env:
+          FACEBREAK_ASSETS_TOKEN: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+      # Restore only: ci.yml on main owns this cache.
+      - name: Restore Gradle cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - name: Throwaway values (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          key=$(openssl genrsa 2048 2> /dev/null | openssl rsa -pubout -outform DER 2> /dev/null | base64 -w0)
+          {
+            echo "FACEBREAK_PLAY_PUBLIC_KEY=$key"
+            echo "FACEBREAK_PRIVACY_EMAIL=privacy@example.com"
+          } >> "$GITHUB_ENV"
+      - name: Release values
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PLAY_KEY: ${{ secrets.FACEBREAK_PLAY_PUBLIC_KEY }}
+          EMAIL: ${{ vars.FACEBREAK_PRIVACY_EMAIL }}
+        run: |
+          if [ -z "$PLAY_KEY" ]; then echo "::error::Set the repository secret FACEBREAK_PLAY_PUBLIC_KEY (docs/release-android.md)."; exit 1; fi
+          if [ -z "$EMAIL" ]; then echo "::error::Set the repository variable FACEBREAK_PRIVACY_EMAIL (docs/release-android.md)."; exit 1; fi
+          {
+            echo "FACEBREAK_PLAY_PUBLIC_KEY=$(tr -d '[:space:]' <<< "$PLAY_KEY")"
+            echo "FACEBREAK_PRIVACY_EMAIL=$EMAIL"
+          } >> "$GITHUB_ENV"
+      # 011 A-1: above the native app's 55 and rising with every run.
+      - name: Build and inspect
+        run: |
+          export FACEBREAK_VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
+          node scripts/release/build-android.ts
+      - name: Sign with a throwaway key (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          export UPLOAD_STORE_PASSWORD=throwaway UPLOAD_KEY_PASSWORD=throwaway UPLOAD_KEY_ALIAS=throwaway
+          keytool -genkeypair -keystore "$RUNNER_TEMP/throwaway.keystore" -alias throwaway -keyalg RSA -keysize 2048 \
+            -validity 1 -dname 'CN=Throwaway' -storepass:env UPLOAD_STORE_PASSWORD -keypass:env UPLOAD_KEY_PASSWORD
+          bash scripts/release/sign-bundle.sh artifacts/release/app-release.aab "$RUNNER_TEMP/throwaway.keystore"
+      # The bundle contains the private models and artifacts of a public repository can be downloaded by
+      # anyone signed in, so only an encrypted copy leaves the job (011 FR-008).
+      - name: Encrypt the app bundle
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BUNDLE_KEY: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+        run: |
+          if [ -z "$BUNDLE_KEY" ]; then echo "::error::FACEBREAK_ASSETS_TOKEN is not available"; exit 1; fi
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BUNDLE_KEY \
+            -in artifacts/release/app-release.aab -out "$RUNNER_TEMP/app-release.aab.enc"
+      - name: Hand over the app bundle (encrypted)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-aab
+          path: ${{ runner.temp }}/app-release.aab.enc
+          retention-days: 3
+          if-no-files-found: error
+
+  # The only job that can read the upload key. It installs no packages (011 FR-003).
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: play-release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-aab
+          path: ${{ runner.temp }}/release
+      - name: Decrypt the app bundle
+        env:
+          BUNDLE_KEY: ${{ secrets.FACEBREAK_ASSETS_TOKEN }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BUNDLE_KEY \
+            -in "$RUNNER_TEMP/release/app-release.aab.enc" -out "$RUNNER_TEMP/app-release.aab"
+      - name: Sign with the upload key
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$UPLOAD_KEYSTORE_BASE64" ]; then echo "::error::ANDROID_UPLOAD_KEYSTORE_BASE64 is not set in the play-release environment (docs/release-android.md)."; exit 1; fi
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/upload.keystore"' EXIT
+          base64 -d <<< "$UPLOAD_KEYSTORE_BASE64" > "$RUNNER_TEMP/upload.keystore"
+          bash scripts/release/sign-bundle.sh "$RUNNER_TEMP/app-release.aab" "$RUNNER_TEMP/upload.keystore"
+      - name: Upload to the internal testing track
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/release/play-upload.ts "$RUNNER_TEMP/app-release.aab" com.thomasjbarrerasconsulting.faces
