@@ -10,6 +10,9 @@
 # follows it whatever its stored preferences; Android ignores it (research A-35).
 appId: com.thomasjbarrerasconsulting.faces.test
 name: locale-hebrew-per-app
+# 010 A-52: one of the few flows that also run on iOS.
+tags:
+  - ios
 ---
 - launchApp:
     clearState: false

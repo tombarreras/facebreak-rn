@@ -63,7 +63,8 @@ To add a check, see [scripts/verify/README.md](scripts/verify/README.md): one de
 runner, and it runs in its CI job. Test-only code under `src/testing/` must be registered with the
 release guard: see [scripts/verify/release-guard/README.md](scripts/verify/release-guard/README.md).
 Android native libraries are checked for 16 KB pages by `native-16kb` (after `build-android`), and
-flows tagged `16kb` also run on a 16 KB-page emulator in the CI job `android-16kb`.
+flows tagged `16kb` also run on a 16 KB-page emulator in the CI job `android-16kb`. Android runs every
+flow; `e2e-ios` runs only the few tagged `ios`, because the macOS runners are slow (010 research A-52).
 `permissions-android` (after `build-android`, from `aapt2 dump xmltree` of the test APK's manifest)
 and `permissions-ios` (after `build-ios`, from the simulator build's `Info.plist`) fail when the app
 asks for a photo-library, media or microphone permission (004 SC-006): Gallery uses the system picker
@@ -306,7 +307,7 @@ The fake store's controls (`fake-store-pending-completes`, `fake-store-pending-d
 builds only (release-guard surface `fake-store`). The Maestro flows `premium-first-launch`,
 `premium-purchase`, `premium-locked-classifier`, `premium-outcome-canceled`,
 `premium-outcome-failures`, `premium-pending`, `premium-restore` and `premium-revoke` cover every
-story on both platforms with the fake store.
+story on Android with the fake store.
 
 **Play public key.** Android verifies each purchase's signature with the app's Play licensing public
 key, read at build time from the environment variable `FACEBREAK_PLAY_PUBLIC_KEY` (Play Console →

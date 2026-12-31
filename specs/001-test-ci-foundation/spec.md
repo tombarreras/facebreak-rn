@@ -268,6 +268,9 @@ downloaded.
 - **FR-014**: There MUST be an end-to-end smoke flow that launches the test build with the fake
   source and confirms the placeholder main screen appears.
 - **FR-015**: The smoke flow MUST run on an Android emulator and an iOS simulator.
+  (Amended 2026-12-30, 010 A-52: Android runs every end-to-end flow. iOS runs only the flows tagged
+  `ios`: `smoke`, `share-live` and `locale-hebrew-per-app`. This also applies to FR-017, FR-020 and
+  to later features' flows. iOS builds and golden checks are unchanged.)
 - **FR-016**: End-to-end flows MUST fail within **3 minutes** when the app doesn't reach the
   expected state. They MUST capture screenshots and a screen recording whether they pass or fail.
   (Amended 2026-12-01: on iOS the harness ceiling per flow attempt is **6 minutes**, because Maestro's
