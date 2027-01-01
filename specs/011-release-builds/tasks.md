@@ -7,5 +7,5 @@
 - [X] T005 `scripts/release/play-upload.ts` with tests (FR-003, FR-007)
 - [X] T006 `.github/workflows/release-android.yml` with `tests/repo/release-workflow.test.ts` (FR-001 to FR-003, FR-008)
 - [X] T007 Set-up guide in `docs/release-android.md`; link it from the release checklist (FR-009)
-- [ ] T008 A pull request run passes every check with throwaway keys (SC-001)
+- [X] T008 A pull request run passes every check with throwaway keys (SC-001). Done 2026-12-31: run 53060333006 on 15cfbb9. The run before it failed as it should: the build had no models, because the bundled-models map was written before they were downloaded
 - [ ] T009 BLOCKED: needs the maintainer's keys. The first real run reaches the internal testing track (SC-002)
