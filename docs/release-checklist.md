@@ -4,7 +4,8 @@ Steps only the maintainer can do before a store submission. Each section names t
 requirement it comes from.
 
 Android builds are made with the `release-android` workflow; its keys and steps are in
-[release-android.md](release-android.md).
+[release-android.md](release-android.md). The store text and the App Review note are in
+[store-listing.md](store-listing.md).
 
 ## Privacy (007 FR-040 to FR-044; contracts/privacy.md § Store declarations)
 
