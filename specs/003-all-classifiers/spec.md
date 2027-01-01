@@ -539,7 +539,8 @@ choose Character, and confirm the feminine strings appear; repeat with a male fi
   it gets a full first review. **Decided by the maintainer (2026-11-25): Ancestry ships on both
   platforms as-is, as part of the fun.** The release task is to prepare an App Review note. The note
   should cite the FR-030 Ancestry line, entertainment framing, on-device processing and that no data
-  is collected.
+  is collected. (Updated 2026-12-31: the note is in `docs/store-listing.md`. It does not say that no
+  data is collected, because ML Kit sends diagnostics, 007 research A-45.)
 - **Gender and Character Flaws** are lower-risk but sit near the same policies (binary gender
   inference; unflattering labels). The entertainment line covers them; no extra action is proposed.
 

@@ -24,6 +24,6 @@ dashboard reads this table, so keep its five columns.
 | R2 | App Store and Play privacy forms | REL | R1 | Blocked: store accounts (maintainer), and R1 for the policy URL |
 | R3 | Premium store set-up: iOS `premium` product with Family Sharing, and the Play licensing key | PREM | 006 | Blocked: store accounts (maintainer) |
 | R4 | [Signed release builds](../specs/011-release-builds/spec.md) for Google Play and the App Store | 011 | R1, R3 | In progress: the Android workflow is merged (#23) and waits for the maintainer's keys; iOS follows |
-| R5 | Store listing text and screenshots, and an App Review note for Ancestry (003, Risks for the Maintainer) | — | — | Ready |
+| R5 | Store listing text and screenshots, and an App Review note for Ancestry (003, Risks for the Maintainer) | — | R4 for the screenshots | In progress: the [text and the note](store-listing.md) are drafted; screenshots need R4's builds |
 | R6 | Checks on real devices and real stores: purchase, restore, refund, upgrade from native 1.54, and the 002 measurements not yet taken (SC-003, SC-004, SC-007) | PREM | R4 | Blocked: needs R4's builds |
 | R7 | First release: staged rollout on Google Play, and App Store submission | REL | R2, R5, R6 | Blocked: needs R2, R5 and R6 |
