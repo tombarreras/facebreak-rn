@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import appConfig, {
   addPlayPublicKey,
   ANDROID_VERSION_CODE,
+  androidVersionCode,
   BASE_APP_ID,
   CAMERA_USAGE_DESCRIPTION,
   DATATRANSPORT_BACKEND_DISCOVERY,
@@ -91,13 +92,20 @@ describe('app.config.ts', () => {
     expect(() => evaluate('staging')).toThrow(/APP_VARIANT/);
   });
 
-  it('sets an integer android.versionCode greater than 54', () => {
+  it('sets an integer android.versionCode above the native app\'s last one, 55 (011 A-1)', () => {
     for (const variant of ['development', 'test', 'production']) {
       const versionCode = evaluate(variant).android?.versionCode;
       expect(Number.isInteger(versionCode)).toBe(true);
-      expect(versionCode).toBeGreaterThan(54);
+      expect(versionCode).toBeGreaterThan(55);
     }
-    expect(ANDROID_VERSION_CODE).toBeGreaterThan(54);
+    expect(ANDROID_VERSION_CODE).toBeGreaterThan(55);
+  });
+
+  it('takes a production build\'s version code from FACEBREAK_VERSION_CODE, and refuses a bad one (011 FR-006)', () => {
+    expect(androidVersionCode('production', '101')).toBe(101);
+    expect(androidVersionCode('production', undefined)).toBe(ANDROID_VERSION_CODE);
+    expect(androidVersionCode('test', '101')).toBe(ANDROID_VERSION_CODE);
+    for (const bad of ['55', '-1', '1.5', 'abc', '2100000001']) expect(() => androidVersionCode('production', bad)).toThrow(/FACEBREAK_VERSION_CODE/);
   });
 
   it.each(['development', 'test', 'production'])('%s: the iOS camera usage text is the reviewed wording (002 FR-001)', (variant) => {

@@ -12,8 +12,18 @@ export type AppVariant = 'development' | 'test' | 'production';
 
 export const BASE_APP_ID = 'com.thomasjbarrerasconsulting.faces';
 
-/** Floor for Android versionCode: the native app shipped up to 54 (constitution, Release & Migration). */
-export const ANDROID_VERSION_CODE = 55;
+/** Floor for Android versionCode: the native app shipped up to 55 (011 A-1), and Google Play refuses a repeat. */
+export const ANDROID_VERSION_CODE = 56;
+export const VERSION_CODE_ENV = 'FACEBREAK_VERSION_CODE';
+
+/** 011 FR-006: the release workflow sets a production build's code; every other build uses the floor. */
+export function androidVersionCode(variant: AppVariant, value: string | undefined): number {
+  if (variant !== 'production' || value === undefined || value === '') return ANDROID_VERSION_CODE;
+  const code = /^\d{1,10}$/.test(value) ? Number(value) : NaN;
+  // 2100000000 is the highest code Google Play accepts.
+  if (!(code >= ANDROID_VERSION_CODE && code <= 2_100_000_000)) throw new Error(`${VERSION_CODE_ENV} must be a whole number from ${ANDROID_VERSION_CODE} to 2100000000 (got "${value}")`);
+  return code;
+}
 
 const VARIANTS: Record<AppVariant, { name: string; idSuffix: string }> = {
   development: { name: 'FaceBreak (dev)', idSuffix: '.dev' },
@@ -285,13 +295,13 @@ export default function appConfig({ config, projectRoot }: ConfigContext): ExpoC
     name,
     slug: 'facebreak',
     scheme: 'facebreak',
-    version: '1.55.0',
+    version: '1.56.0',
     // 002 A-21: the live screen follows the device in portrait and landscape, as the native app.
     orientation: 'default',
     userInterfaceStyle: 'automatic',
     android: {
       package: appId,
-      versionCode: ANDROID_VERSION_CODE,
+      versionCode: androidVersionCode(variant, env[VERSION_CODE_ENV]),
       permissions: ['android.permission.CAMERA'],
       blockedPermissions: [...BLOCKED_ANDROID_PERMISSIONS],
     },

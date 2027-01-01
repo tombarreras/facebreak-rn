@@ -3,6 +3,9 @@
 Steps only the maintainer can do before a store submission. Each section names the feature and the
 requirement it comes from.
 
+Android builds are made with the `release-android` workflow; its keys and steps are in
+[release-android.md](release-android.md).
+
 ## Privacy (007 FR-040 to FR-044; contracts/privacy.md § Store declarations)
 
 - [ ] The in-app privacy notice (Settings → Privacy notice) matches the hosted policy at
