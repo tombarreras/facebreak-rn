@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { parseSurfaceRegistry } from '@facebreak/core';
 
 import { readGoldenInputs } from '../assets/fetch.ts';
+import { generateFixtureMap } from '../fixtures/generate-map.ts';
 import { findAapt2 } from '../verify/checks/permissions.ts';
 import { nodeTool } from '../verify/checks/tool.ts';
 import { REGISTRY_FILE } from '../verify/release-guard/release-guard.ts';
@@ -53,6 +54,8 @@ function main(): void {
   const expected: Expected = { packageName: config.android.package, versionCode: config.android.versionCode, versionName: config.version };
   if (String(expected.versionCode) !== process.env.FACEBREAK_VERSION_CODE) throw new Error(`the app config has version code ${expected.versionCode}, not FACEBREAK_VERSION_CODE`);
 
+  // npm ci wrote the bundled-models map before assets:fetch had downloaded any model, so it is empty.
+  generateFixtureMap(repoRoot);
   run(process.execPath, [expo, 'prebuild', '--platform', 'android', '--no-install', '--clean']);
   run(join(androidDir, 'gradlew'), [':app:bundleRelease', ':app:assembleRelease', `-PreactNativeArchitectures=${RELEASE_ABIS.join(',')}`, '--console=plain'], androidDir);
 
